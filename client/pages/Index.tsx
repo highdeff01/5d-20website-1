@@ -16,9 +16,79 @@ import { Link } from "react-router-dom";
 
 export default function Index() {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background relative overflow-hidden">
+      {/* Falling Lilies Animation */}
+      <div className="fixed inset-0 pointer-events-none z-10">
+        <div className="lily-fall lily-1">🌸</div>
+        <div className="lily-fall lily-2">🌺</div>
+        <div className="lily-fall lily-3">🌸</div>
+        <div className="lily-fall lily-4">🌷</div>
+        <div className="lily-fall lily-5">🌸</div>
+        <div className="lily-fall lily-6">🌺</div>
+        <div className="lily-fall lily-7">🌸</div>
+        <div className="lily-fall lily-8">🌷</div>
+      </div>
+
+      {/* Flower Decorations at Top */}
+      <div className="fixed top-0 left-0 right-0 z-20 pointer-events-none">
+        <div className="relative h-32 overflow-hidden">
+          {/* Left side flowers */}
+          <div className="absolute top-2 left-4 opacity-60">
+            <img
+              src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fe84c507f323c4696b9d923fc2532826b?format=webp&width=800"
+              alt="Morning Glory floral fragrance"
+              className="w-16 h-20 object-contain animate-pulse"
+            />
+          </div>
+          <div className="absolute top-6 left-20 opacity-40">
+            <span
+              className="text-2xl animate-bounce"
+              style={{ animationDelay: "0.5s" }}
+            >
+              🌸
+            </span>
+          </div>
+
+          {/* Right side flowers */}
+          <div className="absolute top-2 right-4 opacity-60">
+            <img
+              src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fe84c507f323c4696b9d923fc2532826b?format=webp&width=800"
+              alt="Morning Glory floral fragrance"
+              className="w-16 h-20 object-contain animate-pulse"
+              style={{ animationDelay: "1s" }}
+            />
+          </div>
+          <div className="absolute top-6 right-20 opacity-50">
+            <span
+              className="text-2xl animate-bounce"
+              style={{ animationDelay: "1.5s" }}
+            >
+              🌺
+            </span>
+          </div>
+
+          {/* Center decorative flowers */}
+          <div className="absolute top-8 left-1/4 opacity-30">
+            <span
+              className="text-lg animate-pulse"
+              style={{ animationDelay: "2s" }}
+            >
+              🌷
+            </span>
+          </div>
+          <div className="absolute top-4 right-1/3 opacity-35">
+            <span
+              className="text-xl animate-bounce"
+              style={{ animationDelay: "2.5s" }}
+            >
+              🌸
+            </span>
+          </div>
+        </div>
+      </div>
+
       {/* Navigation */}
-      <nav className="border-b border-border/20 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 fixed top-0 left-0 right-0 z-50">
+      <nav className="border-b border-border/20 bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/40 fixed top-0 left-0 right-0 z-50">
         <div className="container mx-auto px-6 py-6">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-12">
