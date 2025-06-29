@@ -52,51 +52,89 @@ export default function Index() {
         </div>
       </nav>
 
+      {/* Featured Products Header */}
+      <section className="bg-black py-8">
+        <div className="container mx-auto px-6">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 items-center">
+            <div className="text-center">
+              <img
+                src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fe76507be9cdb40118fc21bfbbe7b74fe?format=webp&width=800"
+                alt="Luxury handbag"
+                className="w-32 h-32 object-cover mx-auto rounded-lg"
+              />
+            </div>
+            <div className="text-center">
+              <img
+                src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fe76507be9cdb40118fc21bfbbe7b74fe?format=webp&width=800"
+                alt="Designer pants"
+                className="w-32 h-32 object-cover mx-auto rounded-lg"
+              />
+            </div>
+            <div className="text-center">
+              <img
+                src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fe76507be9cdb40118fc21bfbbe7b74fe?format=webp&width=800"
+                alt="Luxury jewelry"
+                className="w-32 h-32 object-cover mx-auto rounded-lg"
+              />
+            </div>
+            <div className="text-center">
+              <img
+                src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fe76507be9cdb40118fc21bfbbe7b74fe?format=webp&width=800"
+                alt="Fresh roses"
+                className="w-32 h-32 object-cover mx-auto rounded-lg"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Hero Section */}
-      <section className="relative h-screen flex items-center justify-center overflow-hidden">
+      <section className="relative h-screen flex items-center overflow-hidden">
         <div className="absolute inset-0 z-0">
           <img
-            src="https://images.pexels.com/photos/32764121/pexels-photo-32764121.jpeg"
-            alt="Luxury fashion model"
+            src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fe76507be9cdb40118fc21bfbbe7b74fe?format=webp&width=800"
+            alt="Lilly's Fashion Couture Model"
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-black/40"></div>
+          <div className="absolute inset-0 bg-gradient-to-r from-black/60 to-transparent"></div>
         </div>
 
-        <div className="relative z-10 text-center text-white max-w-4xl mx-auto px-6">
-          <Badge
-            variant="secondary"
-            className="mb-6 bg-white/20 text-white border-white/30"
-          >
-            <Sparkles className="w-4 h-4 mr-2" />
-            Haute Couture Collection 2024
-          </Badge>
-          <h1 className="text-5xl md:text-7xl font-bold mb-6 tracking-tight">
-            Elegance
-            <span className="block text-accent">Redefined</span>
-          </h1>
-          <p className="text-xl md:text-2xl mb-8 text-white/90 max-w-2xl mx-auto leading-relaxed">
-            Where timeless sophistication meets contemporary artistry.
-            Experience bespoke fashion crafted exclusively for you.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link to="/collections">
+        <div className="relative z-10 max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 items-center h-full">
+          <div className="text-white">
+            <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">
+              WELCOME TO
+              <br />
+              LILLY'S
+              <br />
+              FASHION
+              <br />
+              <span className="text-amber-300">COUTURE</span>
+            </h1>
+            <p className="text-xl md:text-2xl mb-8 text-white/90 max-w-2xl leading-relaxed">
+              Discover the epitome of elegance and sophistication with our
+              exclusive haute couture collection. Each piece is meticulously
+              crafted to perfection.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4">
+              <Link to="/collections">
+                <Button
+                  size="lg"
+                  className="bg-amber-300 text-black hover:bg-amber-400 font-semibold"
+                >
+                  Explore Collections
+                  <ArrowRight className="ml-2 w-5 h-5" />
+                </Button>
+              </Link>
               <Button
                 size="lg"
-                className="bg-white text-black hover:bg-white/90"
+                variant="outline"
+                className="border-white text-white hover:bg-white hover:text-black"
               >
-                Explore Collections
-                <ArrowRight className="ml-2 w-5 h-5" />
+                Book Consultation
               </Button>
-            </Link>
-            <Button
-              size="lg"
-              variant="outline"
-              className="border-white text-white hover:bg-white hover:text-black"
-            >
-              Book Private Fitting
-            </Button>
+            </div>
           </div>
+          <div className="hidden lg:block"></div>
         </div>
       </section>
 
