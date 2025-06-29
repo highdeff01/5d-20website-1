@@ -57,31 +57,47 @@ export default function Index() {
         <div className="container mx-auto px-6">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 items-center">
             <div className="text-center">
-              <img
-                src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fe76507be9cdb40118fc21bfbbe7b74fe?format=webp&width=800"
-                alt="Luxury handbag"
-                className="w-32 h-32 object-cover mx-auto rounded-lg"
+              <div
+                className="w-32 h-32 mx-auto rounded-lg bg-cover bg-center"
+                style={{
+                  backgroundImage: `url(https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fe76507be9cdb40118fc21bfbbe7b74fe?format=webp&width=800)`,
+                  backgroundPosition: "15% 25%",
+                }}
+                role="img"
+                aria-label="Luxury burgundy handbag"
               />
             </div>
             <div className="text-center">
-              <img
-                src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fe76507be9cdb40118fc21bfbbe7b74fe?format=webp&width=800"
-                alt="Designer pants"
-                className="w-32 h-32 object-cover mx-auto rounded-lg"
+              <div
+                className="w-32 h-32 mx-auto rounded-lg bg-cover bg-center"
+                style={{
+                  backgroundImage: `url(https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fe76507be9cdb40118fc21bfbbe7b74fe?format=webp&width=800)`,
+                  backgroundPosition: "50% 25%",
+                }}
+                role="img"
+                aria-label="Designer burgundy pants"
               />
             </div>
             <div className="text-center">
-              <img
-                src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fe76507be9cdb40118fc21bfbbe7b74fe?format=webp&width=800"
-                alt="Luxury jewelry"
-                className="w-32 h-32 object-cover mx-auto rounded-lg"
+              <div
+                className="w-32 h-32 mx-auto rounded-lg bg-cover bg-center"
+                style={{
+                  backgroundImage: `url(https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fe76507be9cdb40118fc21bfbbe7b74fe?format=webp&width=800)`,
+                  backgroundPosition: "50% 50%",
+                }}
+                role="img"
+                aria-label="Luxury jewelry and accessories"
               />
             </div>
             <div className="text-center">
-              <img
-                src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fe76507be9cdb40118fc21bfbbe7b74fe?format=webp&width=800"
-                alt="Fresh roses"
-                className="w-32 h-32 object-cover mx-auto rounded-lg"
+              <div
+                className="w-32 h-32 mx-auto rounded-lg bg-cover bg-center"
+                style={{
+                  backgroundImage: `url(https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fe76507be9cdb40118fc21bfbbe7b74fe?format=webp&width=800)`,
+                  backgroundPosition: "85% 25%",
+                }}
+                role="img"
+                aria-label="Fresh pink roses"
               />
             </div>
           </div>
@@ -91,10 +107,12 @@ export default function Index() {
       {/* Hero Section */}
       <section className="relative h-screen flex items-center overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <img
-            src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fe76507be9cdb40118fc21bfbbe7b74fe?format=webp&width=800"
-            alt="Lilly's Fashion Couture Model"
-            className="w-full h-full object-cover"
+          <div
+            className="w-full h-full bg-cover bg-center"
+            style={{
+              backgroundImage: `url(https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fe76507be9cdb40118fc21bfbbe7b74fe?format=webp&width=800)`,
+              backgroundPosition: "50% 75%",
+            }}
           />
           <div className="absolute inset-0 bg-gradient-to-r from-black/60 to-transparent"></div>
         </div>
