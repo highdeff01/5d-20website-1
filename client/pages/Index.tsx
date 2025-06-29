@@ -30,7 +30,7 @@ export default function Index() {
       </div>
 
       {/* Lily Flower Decorations at Top */}
-      <div className="fixed top-0 left-0 right-0 z-20 pointer-events-none">
+      <div className="fixed top-0 left-0 right-0 z-[60] pointer-events-none">
         <div className="relative h-40 overflow-hidden">
           {/* Left side lilies */}
           <div className="absolute top-2 left-4 opacity-70">
