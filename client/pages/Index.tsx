@@ -45,7 +45,7 @@ export default function Index() {
               src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F4cf90f08f27f43079c417e7d83b0f2e7?format=webp&width=800"
               alt="Single orange lily flower"
               className="w-16 h-20 object-contain animate-bounce"
-              style={{ animationDelay: '0.5s' }}
+              style={{ animationDelay: "0.5s" }}
             />
           </div>
 
@@ -55,7 +55,7 @@ export default function Index() {
               src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F7f2d69a6493c429eb77a783de2aedece?format=webp&width=800"
               alt="Yellow lily with fashion items"
               className="w-20 h-24 object-contain animate-pulse"
-              style={{ animationDelay: '1s' }}
+              style={{ animationDelay: "1s" }}
             />
           </div>
           <div className="absolute top-6 right-28 opacity-60">
@@ -63,7 +63,7 @@ export default function Index() {
               src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F1ca035e3e68648e4b8e47828b1eec3d3?format=webp&width=800"
               alt="Pink lily with cosmetics"
               className="w-16 h-18 object-contain animate-bounce"
-              style={{ animationDelay: '1.5s' }}
+              style={{ animationDelay: "1.5s" }}
             />
           </div>
 
@@ -73,7 +73,7 @@ export default function Index() {
               src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F6471d62efcb64d009d46da8503513512?format=webp&width=800"
               alt="Multicolored lily flower"
               className="w-14 h-16 object-contain animate-pulse"
-              style={{ animationDelay: '2s' }}
+              style={{ animationDelay: "2s" }}
             />
           </div>
           <div className="absolute top-8 right-1/3 opacity-45">
@@ -81,7 +81,7 @@ export default function Index() {
               src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F4ce7d00a15eb4da39795ccd4fc4e783c?format=webp&width=800"
               alt="Orange and pink lily"
               className="w-12 h-14 object-contain animate-bounce"
-              style={{ animationDelay: '2.5s' }}
+              style={{ animationDelay: "2.5s" }}
             />
           </div>
           <div className="absolute top-2 left-1/2 opacity-35">
@@ -89,7 +89,7 @@ export default function Index() {
               src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fa3df8665b3ba448a9e3748252ecdf5ad?format=webp&width=800"
               alt="Yellow lily with blue items"
               className="w-14 h-16 object-contain animate-pulse"
-              style={{ animationDelay: '3s' }}
+              style={{ animationDelay: "3s" }}
             />
           </div>
         </div>
@@ -270,7 +270,7 @@ export default function Index() {
             src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F98c9162090064a05a85343bf31be8930?format=webp&width=800"
             alt="Blue evil eye bracelet"
             className="w-18 h-18 object-contain animate-bounce shadow-lg rounded-full"
-            style={{ animationDelay: '0.5s' }}
+            style={{ animationDelay: "0.5s" }}
           />
         </div>
         <div className="absolute bottom-32 left-1/4 hidden xl:block opacity-45">
@@ -278,7 +278,7 @@ export default function Index() {
             src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F6471d62efcb64d009d46da8503513512?format=webp&width=800"
             alt="Multicolored lily"
             className="w-16 h-18 object-contain animate-pulse"
-            style={{ animationDelay: '1s' }}
+            style={{ animationDelay: "1s" }}
           />
         </div>
         <div className="absolute bottom-20 right-1/3 hidden xl:block opacity-35">
@@ -286,7 +286,7 @@ export default function Index() {
             src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F1ca035e3e68648e4b8e47828b1eec3d3?format=webp&width=800"
             alt="Pink lily with cosmetics"
             className="w-14 h-16 object-contain animate-bounce"
-            style={{ animationDelay: '1.5s' }}
+            style={{ animationDelay: "1.5s" }}
           />
         </div>
       </section>
@@ -436,24 +436,24 @@ export default function Index() {
                   <Badge className="mb-4 bg-purple-500 text-white border-none">
                     ✨ Fine Jewelry
                   </Badge>
-                  <h3 className="text-3xl font-bold mb-4 text-gray-800">Protective Luxury</h3>
+                  <h3 className="text-3xl font-bold mb-4 text-gray-800">
+                    Protective Luxury
+                  </h3>
                   <p className="text-gray-600 text-lg leading-relaxed">
-                    Exquisite protective jewelry featuring evil eye designs and clover motifs,
-                    combining spiritual significance with elegant luxury craftsmanship.
+                    Exquisite protective jewelry featuring evil eye designs and
+                    clover motifs, combining spiritual significance with elegant
+                    luxury craftsmanship.
                   </p>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-2xl font-bold text-purple-600">From $890</span>
+                  <span className="text-2xl font-bold text-purple-600">
+                    From $890
+                  </span>
                   <Button
                     variant="outline"
                     className="group-hover:bg-purple-500 group-hover:text-white transition-colors border-purple-300"
                   >
                     View Collection
-                    <ArrowRight className="ml-2 w-4 h-4" />
-                  </Button>
-                </div>
-              </div>
-            </Card>
                     <ArrowRight className="ml-2 w-4 h-4" />
                   </Button>
                 </div>
@@ -474,14 +474,19 @@ export default function Index() {
                   <Badge className="mb-4 bg-pink-500 text-white border-none">
                     💕 Intimate Collection
                   </Badge>
-                  <h3 className="text-3xl font-bold mb-4 text-gray-800">Silk & Lace</h3>
+                  <h3 className="text-3xl font-bold mb-4 text-gray-800">
+                    Silk & Lace
+                  </h3>
                   <p className="text-gray-600 text-lg leading-relaxed">
-                    Luxurious intimate apparel crafted from the finest silks and delicate laces,
-                    designed for comfort, elegance, and feminine confidence.
+                    Luxurious intimate apparel crafted from the finest silks and
+                    delicate laces, designed for comfort, elegance, and feminine
+                    confidence.
                   </p>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-2xl font-bold text-pink-600">From $125</span>
+                  <span className="text-2xl font-bold text-pink-600">
+                    From $125
+                  </span>
                   <Button
                     variant="outline"
                     className="group-hover:bg-pink-500 group-hover:text-white transition-colors border-pink-300"
