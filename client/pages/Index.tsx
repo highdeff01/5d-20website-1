@@ -70,48 +70,50 @@ export default function Index() {
         </div>
       </nav>
 
-      {/* Floral Header Strip */}
-      <section className="bg-gradient-to-r from-pink-50 via-purple-50 to-pink-50 py-6 mt-20">
+      {/* Featured Products Header */}
+      <section className="bg-gradient-to-r from-pink-50 via-purple-50 to-pink-50 py-8 mt-20">
         <div className="container mx-auto px-6">
-          <div className="flex items-center justify-center space-x-8 overflow-hidden">
-            <div className="flex-shrink-0">
-              <div
-                className="w-16 h-16 rounded-full bg-cover bg-center border-2 border-pink-200"
-                style={{
-                  backgroundImage: `url(https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fe76507be9cdb40118fc21bfbbe7b74fe?format=webp&width=800)`,
-                  backgroundPosition: "85% 25%",
-                }}
-                aria-label="Fresh pink roses"
+          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6 items-center">
+            <div className="flex justify-center">
+              <img
+                src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F9f9f5e0484a343fe810daef579fa8ac1?format=webp&width=800"
+                alt="Luxury burgundy handbag"
+                className="w-20 h-20 object-contain rounded-xl shadow-md hover:scale-105 transition-transform duration-300"
               />
             </div>
-            <div className="flex-shrink-0">
-              <div
-                className="w-16 h-16 rounded-full bg-cover bg-center border-2 border-purple-200"
-                style={{
-                  backgroundImage: `url(https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fe76507be9cdb40118fc21bfbbe7b74fe?format=webp&width=800)`,
-                  backgroundPosition: "50% 50%",
-                }}
-                aria-label="Luxury jewelry"
+            <div className="flex justify-center">
+              <img
+                src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F30c05568e663495381159e3834a93778?format=webp&width=800"
+                alt="Gold and teal jewelry bracelet"
+                className="w-20 h-20 object-contain rounded-xl shadow-md hover:scale-105 transition-transform duration-300"
               />
             </div>
-            <div className="flex-shrink-0">
-              <div
-                className="w-16 h-16 rounded-full bg-cover bg-center border-2 border-pink-200"
-                style={{
-                  backgroundImage: `url(https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fe76507be9cdb40118fc21bfbbe7b74fe?format=webp&width=800)`,
-                  backgroundPosition: "15% 25%",
-                }}
-                aria-label="Luxury handbag"
+            <div className="flex justify-center hidden md:block">
+              <img
+                src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Ff3a40d7520804d348e817d35756fc207?format=webp&width=800"
+                alt="Designer blue patterned leggings"
+                className="w-20 h-20 object-contain rounded-xl shadow-md hover:scale-105 transition-transform duration-300"
               />
             </div>
-            <div className="flex-shrink-0 hidden md:block">
-              <div
-                className="w-16 h-16 rounded-full bg-cover bg-center border-2 border-purple-200"
-                style={{
-                  backgroundImage: `url(https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fe76507be9cdb40118fc21bfbbe7b74fe?format=webp&width=800)`,
-                  backgroundPosition: "50% 25%",
-                }}
-                aria-label="Designer pants"
+            <div className="flex justify-center hidden md:block">
+              <img
+                src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F587206fd8a8541e78416d1f5c59af256?format=webp&width=800"
+                alt="Black patterned activewear"
+                className="w-20 h-20 object-contain rounded-xl shadow-md hover:scale-105 transition-transform duration-300"
+              />
+            </div>
+            <div className="flex justify-center hidden lg:block">
+              <img
+                src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F672d04d0bd474d7ab67f454b4a14ed3f?format=webp&width=800"
+                alt="Colorful jewelry collection"
+                className="w-20 h-20 object-contain rounded-xl shadow-md hover:scale-105 transition-transform duration-300"
+              />
+            </div>
+            <div className="flex justify-center hidden lg:block">
+              <img
+                src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fb25a876080174e488d953d04b8e5cdca?format=webp&width=800"
+                alt="Black beaded luxury bracelet"
+                className="w-20 h-20 object-contain rounded-xl shadow-md hover:scale-105 transition-transform duration-300"
               />
             </div>
           </div>
@@ -163,34 +165,28 @@ export default function Index() {
           </div>
         </div>
 
-        {/* Floating Floral Elements */}
+        {/* Floating Product Elements */}
         <div className="absolute top-20 left-10 hidden xl:block opacity-60">
-          <div
-            className="w-24 h-24 rounded-full bg-cover bg-center animate-pulse"
-            style={{
-              backgroundImage: `url(https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fe76507be9cdb40118fc21bfbbe7b74fe?format=webp&width=800)`,
-              backgroundPosition: "85% 25%",
-            }}
+          <img
+            src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F9f9f5e0484a343fe810daef579fa8ac1?format=webp&width=800"
+            alt="Luxury handbag"
+            className="w-24 h-24 object-contain rounded-xl animate-pulse shadow-lg"
           />
         </div>
         <div className="absolute top-1/3 right-16 hidden xl:block opacity-40">
-          <div
-            className="w-20 h-20 rounded-full bg-cover bg-center animate-bounce"
-            style={{
-              backgroundImage: `url(https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fe76507be9cdb40118fc21bfbbe7b74fe?format=webp&width=800)`,
-              backgroundPosition: "50% 50%",
-              animationDelay: "0.5s",
-            }}
+          <img
+            src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F30c05568e663495381159e3834a93778?format=webp&width=800"
+            alt="Gold jewelry bracelet"
+            className="w-20 h-20 object-contain rounded-xl animate-bounce shadow-lg"
+            style={{ animationDelay: "0.5s" }}
           />
         </div>
         <div className="absolute bottom-32 left-1/4 hidden xl:block opacity-50">
-          <div
-            className="w-16 h-16 rounded-full bg-cover bg-center animate-pulse"
-            style={{
-              backgroundImage: `url(https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fe76507be9cdb40118fc21bfbbe7b74fe?format=webp&width=800)`,
-              backgroundPosition: "15% 25%",
-              animationDelay: "1s",
-            }}
+          <img
+            src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Ff3a40d7520804d348e817d35756fc207?format=webp&width=800"
+            alt="Designer leggings"
+            className="w-16 h-16 object-contain rounded-lg animate-pulse shadow-lg"
+            style={{ animationDelay: "1s" }}
           />
         </div>
         <div className="absolute bottom-20 right-1/3 hidden xl:block opacity-30">
@@ -215,69 +211,55 @@ export default function Index() {
             <div className="text-center group">
               <div className="relative w-20 h-20 mx-auto mb-8 group-hover:scale-110 transition-transform duration-300">
                 <div className="absolute inset-0 bg-gradient-to-br from-pink-400 to-purple-500 rounded-2xl opacity-20"></div>
-                <div
-                  className="w-full h-full rounded-2xl bg-cover bg-center border-2 border-pink-200"
-                  style={{
-                    backgroundImage: `url(https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fe76507be9cdb40118fc21bfbbe7b74fe?format=webp&width=800)`,
-                    backgroundPosition: "85% 25%",
-                  }}
+                <img
+                  src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F9f9f5e0484a343fe810daef579fa8ac1?format=webp&width=800"
+                  alt="Luxury handbag collection"
+                  className="w-full h-full rounded-2xl object-contain border-2 border-pink-200 bg-white p-2"
                 />
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <Star className="w-8 h-8 text-white drop-shadow-lg" />
-                </div>
               </div>
               <h3 className="text-2xl font-bold mb-4 text-gray-800">
-                Floral Couture
+                Luxury Handbags
               </h3>
               <p className="text-gray-600 text-lg leading-relaxed">
-                Uniquely crafted pieces inspired by nature's beauty, with
-                delicate floral motifs and botanical elegance
+                Exquisite handbags crafted with premium materials, featuring
+                unique textures and sophisticated designs for the modern woman
               </p>
             </div>
 
             <div className="text-center group">
               <div className="relative w-20 h-20 mx-auto mb-8 group-hover:scale-110 transition-transform duration-300">
                 <div className="absolute inset-0 bg-gradient-to-br from-purple-400 to-pink-500 rounded-2xl opacity-20"></div>
-                <div
-                  className="w-full h-full rounded-2xl bg-cover bg-center border-2 border-purple-200"
-                  style={{
-                    backgroundImage: `url(https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fe76507be9cdb40118fc21bfbbe7b74fe?format=webp&width=800)`,
-                    backgroundPosition: "50% 50%",
-                  }}
+                <img
+                  src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F30c05568e663495381159e3834a93778?format=webp&width=800"
+                  alt="Gold and gemstone jewelry"
+                  className="w-full h-full rounded-2xl object-contain border-2 border-purple-200 bg-white p-2"
                 />
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <Sparkles className="w-8 h-8 text-white drop-shadow-lg" />
-                </div>
               </div>
               <h3 className="text-2xl font-bold mb-4 text-gray-800">
-                Jewelry Collection
+                Fine Jewelry
               </h3>
               <p className="text-gray-600 text-lg leading-relaxed">
-                Exquisite jewelry pieces and accessories that complement your
-                couture wardrobe with luxury and sophistication
+                Stunning jewelry pieces featuring precious metals and gemstones,
+                designed to complement your couture wardrobe with timeless
+                elegance
               </p>
             </div>
 
             <div className="text-center group">
               <div className="relative w-20 h-20 mx-auto mb-8 group-hover:scale-110 transition-transform duration-300">
                 <div className="absolute inset-0 bg-gradient-to-br from-pink-400 to-purple-500 rounded-2xl opacity-20"></div>
-                <div
-                  className="w-full h-full rounded-2xl bg-cover bg-center border-2 border-pink-200"
-                  style={{
-                    backgroundImage: `url(https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fe76507be9cdb40118fc21bfbbe7b74fe?format=webp&width=800)`,
-                    backgroundPosition: "15% 25%",
-                  }}
+                <img
+                  src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Ff3a40d7520804d348e817d35756fc207?format=webp&width=800"
+                  alt="Designer activewear collection"
+                  className="w-full h-full rounded-2xl object-contain border-2 border-pink-200 bg-white p-2"
                 />
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <Award className="w-8 h-8 text-white drop-shadow-lg" />
-                </div>
               </div>
               <h3 className="text-2xl font-bold mb-4 text-gray-800">
-                Luxury Accessories
+                Designer Activewear
               </h3>
               <p className="text-gray-600 text-lg leading-relaxed">
-                Handcrafted accessories and bags that embody elegance, featuring
-                premium materials and distinctive design details
+                High-fashion activewear that combines functionality with style,
+                featuring unique patterns and premium performance fabrics
               </p>
             </div>
           </div>
@@ -298,34 +280,32 @@ export default function Index() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            {/* Garden Elegance */}
+            {/* Luxury Handbags */}
             <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-gradient-to-br from-pink-50 to-rose-100 relative">
               <div className="p-8 h-96 flex flex-col justify-between relative overflow-hidden">
-                <div className="absolute top-4 right-4 opacity-30">
-                  <div
-                    className="w-20 h-20 rounded-full bg-cover bg-center"
-                    style={{
-                      backgroundImage: `url(https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fe76507be9cdb40118fc21bfbbe7b74fe?format=webp&width=800)`,
-                      backgroundPosition: "85% 25%",
-                    }}
+                <div className="absolute top-4 right-4 opacity-60">
+                  <img
+                    src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F9f9f5e0484a343fe810daef579fa8ac1?format=webp&width=800"
+                    alt="Burgundy textured handbag"
+                    className="w-20 h-20 object-contain rounded-lg"
                   />
                 </div>
                 <div>
                   <Badge className="mb-4 bg-pink-500 text-white border-none">
-                    🌸 Garden Collection
+                    👜 Handbag Collection
                   </Badge>
                   <h3 className="text-3xl font-bold mb-4 text-gray-800">
-                    Rose Garden
+                    Textured Elegance
                   </h3>
                   <p className="text-gray-600 text-lg leading-relaxed">
-                    Romantic pieces inspired by blooming roses, featuring
-                    delicate florals and soft, feminine silhouettes that capture
-                    spring's essence.
+                    Sophisticated handbags featuring unique textures and premium
+                    materials, designed for the modern woman who values both
+                    style and functionality.
                   </p>
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="text-2xl font-bold text-pink-600">
-                    From $2,500
+                    From $1,850
                   </span>
                   <Button
                     variant="outline"
@@ -341,26 +321,24 @@ export default function Index() {
             {/* Jewelry & Accessories */}
             <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-gradient-to-br from-purple-50 to-violet-100 relative">
               <div className="p-8 h-96 flex flex-col justify-between relative overflow-hidden">
-                <div className="absolute top-4 right-4 opacity-30">
-                  <div
-                    className="w-20 h-20 rounded-full bg-cover bg-center"
-                    style={{
-                      backgroundImage: `url(https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fe76507be9cdb40118fc21bfbbe7b74fe?format=webp&width=800)`,
-                      backgroundPosition: "50% 50%",
-                    }}
+                <div className="absolute top-4 right-4 opacity-60">
+                  <img
+                    src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F30c05568e663495381159e3834a93778?format=webp&width=800"
+                    alt="Gold and teal gemstone bracelet"
+                    className="w-20 h-20 object-contain rounded-lg"
                   />
                 </div>
                 <div>
                   <Badge className="mb-4 bg-purple-500 text-white border-none">
-                    ✨ Jewelry Collection
+                    ✨ Fine Jewelry
                   </Badge>
                   <h3 className="text-3xl font-bold mb-4 text-gray-800">
-                    Diamond Dreams
+                    Gemstone Luxury
                   </h3>
                   <p className="text-gray-600 text-lg leading-relaxed">
-                    Exquisite jewelry and accessories that complement your
-                    wardrobe with sparkling elegance and timeless
-                    sophistication.
+                    Exquisite jewelry featuring precious metals and stunning
+                    gemstones, each piece carefully crafted to complement your
+                    couture wardrobe.
                   </p>
                 </div>
                 <div className="flex items-center justify-between">
@@ -378,38 +356,36 @@ export default function Index() {
               </div>
             </Card>
 
-            {/* Luxury Handbags */}
-            <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-gradient-to-br from-rose-50 to-pink-100 relative">
+            {/* Designer Activewear */}
+            <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-gradient-to-br from-blue-50 to-indigo-100 relative">
               <div className="p-8 h-96 flex flex-col justify-between relative overflow-hidden">
-                <div className="absolute top-4 right-4 opacity-30">
-                  <div
-                    className="w-20 h-20 rounded-full bg-cover bg-center"
-                    style={{
-                      backgroundImage: `url(https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fe76507be9cdb40118fc21bfbbe7b74fe?format=webp&width=800)`,
-                      backgroundPosition: "15% 25%",
-                    }}
+                <div className="absolute top-4 right-4 opacity-60">
+                  <img
+                    src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Ff3a40d7520804d348e817d35756fc207?format=webp&width=800"
+                    alt="Blue patterned designer leggings"
+                    className="w-20 h-20 object-contain rounded-lg"
                   />
                 </div>
                 <div>
-                  <Badge className="mb-4 bg-rose-500 text-white border-none">
-                    👜 Luxury Bags
+                  <Badge className="mb-4 bg-indigo-500 text-white border-none">
+                    🏃‍♀️ Activewear
                   </Badge>
                   <h3 className="text-3xl font-bold mb-4 text-gray-800">
-                    Couture Bags
+                    Athletic Chic
                   </h3>
                   <p className="text-gray-600 text-lg leading-relaxed">
-                    Handcrafted luxury handbags and accessories that embody
-                    elegance, featuring premium materials and distinctive design
-                    details.
+                    High-performance activewear with artistic patterns and
+                    premium fabrics, bridging the gap between fitness and
+                    fashion.
                   </p>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-2xl font-bold text-rose-600">
-                    From $850
+                  <span className="text-2xl font-bold text-indigo-600">
+                    From $285
                   </span>
                   <Button
                     variant="outline"
-                    className="group-hover:bg-rose-500 group-hover:text-white transition-colors border-rose-300"
+                    className="group-hover:bg-indigo-500 group-hover:text-white transition-colors border-indigo-300"
                   >
                     View Collection
                     <ArrowRight className="ml-2 w-4 h-4" />
@@ -503,21 +479,24 @@ export default function Index() {
       {/* CTA Section */}
       <section className="py-24 bg-gradient-to-br from-pink-100 via-purple-100 to-rose-100 relative overflow-hidden">
         <div className="absolute top-10 left-10 opacity-20">
-          <div
-            className="w-32 h-32 rounded-full bg-cover bg-center"
-            style={{
-              backgroundImage: `url(https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fe76507be9cdb40118fc21bfbbe7b74fe?format=webp&width=800)`,
-              backgroundPosition: "85% 25%",
-            }}
+          <img
+            src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F672d04d0bd474d7ab67f454b4a14ed3f?format=webp&width=800"
+            alt="Colorful jewelry collection"
+            className="w-32 h-32 object-contain rounded-xl"
           />
         </div>
         <div className="absolute bottom-10 right-10 opacity-20">
-          <div
-            className="w-24 h-24 rounded-full bg-cover bg-center"
-            style={{
-              backgroundImage: `url(https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fe76507be9cdb40118fc21bfbbe7b74fe?format=webp&width=800)`,
-              backgroundPosition: "50% 50%",
-            }}
+          <img
+            src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fb25a876080174e488d953d04b8e5cdca?format=webp&width=800"
+            alt="Black beaded bracelet"
+            className="w-24 h-24 object-contain rounded-xl"
+          />
+        </div>
+        <div className="absolute top-1/2 left-1/4 opacity-15 hidden lg:block">
+          <img
+            src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F587206fd8a8541e78416d1f5c59af256?format=webp&width=800"
+            alt="Black activewear"
+            className="w-20 h-20 object-contain rounded-lg"
           />
         </div>
         <div className="container mx-auto px-6 text-center relative z-10">
