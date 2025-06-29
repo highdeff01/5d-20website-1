@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { ArrowRight, Star, Sparkles, Users, Award, Heart } from "lucide-react";
+import { Link } from "react-router-dom";
 
 export default function Index() {
   return (
@@ -15,12 +16,12 @@ export default function Index() {
                 Lilly's Fashion Couture
               </h1>
               <div className="hidden md:flex items-center space-x-6 text-sm">
-                <a
-                  href="#collections"
+                <Link
+                  to="/collections"
                   className="hover:text-primary transition-colors"
                 >
                   Collections
-                </a>
+                </Link>
                 <a
                   href="#about"
                   className="hover:text-primary transition-colors"
@@ -79,10 +80,15 @@ export default function Index() {
             Experience bespoke fashion crafted exclusively for you.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" className="bg-white text-black hover:bg-white/90">
-              Explore Collections
-              <ArrowRight className="ml-2 w-5 h-5" />
-            </Button>
+            <Link to="/collections">
+              <Button
+                size="lg"
+                className="bg-white text-black hover:bg-white/90"
+              >
+                Explore Collections
+                <ArrowRight className="ml-2 w-5 h-5" />
+              </Button>
+            </Link>
             <Button
               size="lg"
               variant="outline"
