@@ -501,24 +501,46 @@ export default function Index() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-24 bg-gradient-to-br from-secondary/30 to-accent/20">
-        <div className="container mx-auto px-6 text-center">
-          <h2 className="text-4xl md:text-5xl font-bold mb-6">
-            Ready to Experience True Luxury?
+      <section className="py-24 bg-gradient-to-br from-pink-100 via-purple-100 to-rose-100 relative overflow-hidden">
+        <div className="absolute top-10 left-10 opacity-20">
+          <div
+            className="w-32 h-32 rounded-full bg-cover bg-center"
+            style={{
+              backgroundImage: `url(https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fe76507be9cdb40118fc21bfbbe7b74fe?format=webp&width=800)`,
+              backgroundPosition: "85% 25%",
+            }}
+          />
+        </div>
+        <div className="absolute bottom-10 right-10 opacity-20">
+          <div
+            className="w-24 h-24 rounded-full bg-cover bg-center"
+            style={{
+              backgroundImage: `url(https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fe76507be9cdb40118fc21bfbbe7b74fe?format=webp&width=800)`,
+              backgroundPosition: "50% 50%",
+            }}
+          />
+        </div>
+        <div className="container mx-auto px-6 text-center relative z-10">
+          <h2 className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-pink-600 to-purple-600 bg-clip-text text-transparent">
+            Ready to Bloom in Style?
           </h2>
-          <p className="text-xl text-muted-foreground mb-12 max-w-3xl mx-auto">
+          <p className="text-xl text-gray-700 mb-12 max-w-3xl mx-auto">
             Schedule a private consultation with our expert stylists and
-            discover the art of bespoke fashion tailored exclusively for you.
+            discover the art of floral couture, luxury jewelry, and bespoke
+            fashion.
           </p>
           <div className="flex flex-col sm:flex-row gap-6 justify-center">
-            <Button size="lg" className="text-lg px-8 py-6">
+            <Button
+              size="lg"
+              className="text-lg px-8 py-6 bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 shadow-lg"
+            >
               <Heart className="mr-3 w-5 h-5" />
               Book Consultation
             </Button>
             <Button
               size="lg"
               variant="outline"
-              className="text-lg px-8 py-6 border-2"
+              className="text-lg px-8 py-6 border-2 border-purple-300 hover:bg-purple-50 bg-white/80 backdrop-blur"
             >
               View Lookbook
             </Button>
@@ -527,22 +549,22 @@ export default function Index() {
       </section>
 
       {/* Footer */}
-      <footer className="bg-primary text-primary-foreground">
+      <footer className="bg-gradient-to-br from-purple-900 to-pink-900 text-white">
         <div className="container mx-auto px-6 py-16">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
             <div className="md:col-span-2">
-              <h3 className="text-3xl font-bold mb-6">
+              <h3 className="text-3xl font-bold mb-6 bg-gradient-to-r from-pink-200 to-purple-200 bg-clip-text text-transparent">
                 LILLY'S FASHION COUTURE
               </h3>
               <p className="text-lg opacity-90 mb-6 max-w-md">
-                Creating timeless elegance through bespoke fashion and
-                exceptional craftsmanship since 1985.
+                Creating timeless elegance through floral-inspired fashion,
+                luxury jewelry, and exceptional craftsmanship since 1985.
               </p>
               <div className="flex space-x-4">
                 <Button
                   variant="outline"
                   size="sm"
-                  className="border-white/20 text-white hover:bg-white hover:text-primary"
+                  className="border-pink-300/30 text-pink-200 hover:bg-pink-200 hover:text-purple-900"
                 >
                   Follow Us
                 </Button>
@@ -550,56 +572,63 @@ export default function Index() {
             </div>
 
             <div>
-              <h4 className="text-lg font-semibold mb-6">Collections</h4>
+              <h4 className="text-lg font-semibold mb-6 text-pink-200">
+                Collections
+              </h4>
               <ul className="space-y-3">
                 <li>
                   <a
                     href="#"
-                    className="opacity-75 hover:opacity-100 transition-opacity"
+                    className="opacity-75 hover:opacity-100 hover:text-pink-200 transition-all"
                   >
-                    Evening Wear
+                    Rose Garden
                   </a>
                 </li>
                 <li>
                   <a
                     href="#"
-                    className="opacity-75 hover:opacity-100 transition-opacity"
+                    className="opacity-75 hover:opacity-100 hover:text-pink-200 transition-all"
                   >
-                    Business Attire
+                    Jewelry & Accessories
                   </a>
                 </li>
                 <li>
                   <a
                     href="#"
-                    className="opacity-75 hover:opacity-100 transition-opacity"
+                    className="opacity-75 hover:opacity-100 hover:text-pink-200 transition-all"
                   >
-                    Casual Luxury
+                    Luxury Handbags
                   </a>
                 </li>
                 <li>
                   <a
                     href="#"
-                    className="opacity-75 hover:opacity-100 transition-opacity"
+                    className="opacity-75 hover:opacity-100 hover:text-pink-200 transition-all"
                   >
-                    Accessories
+                    Floral Couture
                   </a>
                 </li>
               </ul>
             </div>
 
             <div>
-              <h4 className="text-lg font-semibold mb-6">Contact</h4>
+              <h4 className="text-lg font-semibold mb-6 text-purple-200">
+                Contact
+              </h4>
               <ul className="space-y-3 opacity-75">
-                <li>123 Fashion Avenue</li>
+                <li>123 Blossom Boulevard</li>
                 <li>New York, NY 10001</li>
-                <li>+1 (555) 123-4567</li>
-                <li>hello@lillysfashion.com</li>
+                <li>+1 (555) 123-ROSE</li>
+                <li>bloom@lillysfashion.com</li>
               </ul>
             </div>
           </div>
 
           <div className="border-t border-white/20 mt-12 pt-8 text-center opacity-75">
-            <p>&copy; 2024 Lilly's Fashion Couture. All rights reserved.</p>
+            <p>
+              &copy; 2024 Lilly's Fashion Couture. Where elegance blooms. All
+              rights reserved.
+            </p>
           </div>
         </div>
       </footer>
