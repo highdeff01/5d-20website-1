@@ -29,72 +29,6 @@ export default function Index() {
         <div className="lily-fall lily-8">🌷</div>
       </div>
 
-      {/* Lily Flower Decorations at Top */}
-      <div className="fixed top-0 left-0 right-0 z-[60] pointer-events-none">
-        <div className="relative h-60 overflow-hidden">
-          {/* Left side lilies */}
-          <div className="absolute top-2 left-4 opacity-30">
-            <img
-              src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fb65846a8e371453b823161180ec00856?format=webp&width=800"
-              alt="Pink and orange lily with clothing items"
-              className="w-32 h-40 object-contain animate-pulse"
-            />
-          </div>
-          <div className="absolute top-6 left-40 opacity-25">
-            <img
-              src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F4cf90f08f27f43079c417e7d83b0f2e7?format=webp&width=800"
-              alt="Single orange lily flower"
-              className="w-28 h-36 object-contain animate-bounce"
-              style={{ animationDelay: "0.5s" }}
-            />
-          </div>
-
-          {/* Right side lilies */}
-          <div className="absolute top-2 right-4 opacity-30">
-            <img
-              src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F7f2d69a6493c429eb77a783de2aedece?format=webp&width=800"
-              alt="Yellow lily with fashion items"
-              className="w-32 h-40 object-contain animate-pulse"
-              style={{ animationDelay: "1s" }}
-            />
-          </div>
-          <div className="absolute top-8 right-40 opacity-25">
-            <img
-              src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F1ca035e3e68648e4b8e47828b1eec3d3?format=webp&width=800"
-              alt="Pink lily with cosmetics"
-              className="w-28 h-32 object-contain animate-bounce"
-              style={{ animationDelay: "1.5s" }}
-            />
-          </div>
-
-          {/* Center decorative lilies */}
-          <div className="absolute top-6 left-1/3 opacity-20">
-            <img
-              src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F6471d62efcb64d009d46da8503513512?format=webp&width=800"
-              alt="Multicolored lily flower"
-              className="w-24 h-28 object-contain animate-pulse"
-              style={{ animationDelay: "2s" }}
-            />
-          </div>
-          <div className="absolute top-12 right-1/3 opacity-22">
-            <img
-              src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F4ce7d00a15eb4da39795ccd4fc4e783c?format=webp&width=800"
-              alt="Orange and pink lily"
-              className="w-20 h-24 object-contain animate-bounce"
-              style={{ animationDelay: "2.5s" }}
-            />
-          </div>
-          <div className="absolute top-4 left-1/2 opacity-18">
-            <img
-              src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fa3df8665b3ba448a9e3748252ecdf5ad?format=webp&width=800"
-              alt="Yellow lily with blue items"
-              className="w-24 h-28 object-contain animate-pulse"
-              style={{ animationDelay: "3s" }}
-            />
-          </div>
-        </div>
-      </div>
-
       {/* Navigation */}
       <nav className="border-b border-border/20 bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/40 fixed top-0 left-0 right-0 z-50">
         <div className="container mx-auto px-6 py-6">
@@ -257,35 +191,35 @@ export default function Index() {
           </div>
         </div>
 
-        {/* Floating Lily Elements */}
-        <div className="absolute top-20 left-10 hidden xl:block opacity-50">
+        {/* Floating Product Elements */}
+        <div className="absolute top-20 left-10 hidden xl:block opacity-40">
           <img
-            src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F4cf90f08f27f43079c417e7d83b0f2e7?format=webp&width=800"
-            alt="Orange lily flower"
-            className="w-20 h-24 object-contain animate-pulse"
+            src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F9f9f5e0484a343fe810daef579fa8ac1?format=webp&width=800"
+            alt="Luxury burgundy handbag"
+            className="w-20 h-20 object-contain animate-pulse rounded-lg shadow-lg"
           />
         </div>
-        <div className="absolute top-1/3 right-16 hidden xl:block opacity-40">
+        <div className="absolute top-1/3 right-16 hidden xl:block opacity-35">
           <img
-            src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F98c9162090064a05a85343bf31be8930?format=webp&width=800"
-            alt="Blue evil eye bracelet"
+            src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F58b088204c5941629cce86cf5b2878f9?format=webp&width=800"
+            alt="White gold clover necklace"
             className="w-18 h-18 object-contain animate-bounce shadow-lg rounded-full"
             style={{ animationDelay: "0.5s" }}
           />
         </div>
-        <div className="absolute bottom-32 left-1/4 hidden xl:block opacity-45">
+        <div className="absolute bottom-32 left-1/4 hidden xl:block opacity-30">
           <img
-            src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F6471d62efcb64d009d46da8503513512?format=webp&width=800"
-            alt="Multicolored lily"
-            className="w-16 h-18 object-contain animate-pulse"
+            src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fad71e3b8a0b74bd7bdf9c6564286c0b8?format=webp&width=800"
+            alt="Pink luxury lingerie"
+            className="w-16 h-16 object-contain animate-pulse rounded-lg"
             style={{ animationDelay: "1s" }}
           />
         </div>
-        <div className="absolute bottom-20 right-1/3 hidden xl:block opacity-35">
+        <div className="absolute bottom-20 right-1/3 hidden xl:block opacity-25">
           <img
-            src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F1ca035e3e68648e4b8e47828b1eec3d3?format=webp&width=800"
-            alt="Pink lily with cosmetics"
-            className="w-14 h-16 object-contain animate-bounce"
+            src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F98c9162090064a05a85343bf31be8930?format=webp&width=800"
+            alt="Blue evil eye bracelet"
+            className="w-14 h-14 object-contain animate-bounce rounded-full"
             style={{ animationDelay: "1.5s" }}
           />
         </div>
@@ -327,8 +261,8 @@ export default function Index() {
               <div className="relative w-20 h-20 mx-auto mb-8 group-hover:scale-110 transition-transform duration-300">
                 <div className="absolute inset-0 bg-gradient-to-br from-purple-400 to-pink-500 rounded-2xl opacity-20"></div>
                 <img
-                  src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F30c05568e663495381159e3834a93778?format=webp&width=800"
-                  alt="Gold and gemstone jewelry"
+                  src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F58b088204c5941629cce86cf5b2878f9?format=webp&width=800"
+                  alt="White gold clover jewelry"
                   className="w-full h-full rounded-2xl object-contain border-2 border-purple-200 bg-white p-2"
                 />
               </div>
@@ -336,9 +270,9 @@ export default function Index() {
                 Fine Jewelry
               </h3>
               <p className="text-gray-600 text-lg leading-relaxed">
-                Stunning jewelry pieces featuring precious metals and gemstones,
-                designed to complement your couture wardrobe with timeless
-                elegance
+                Stunning jewelry pieces featuring precious metals and elegant
+                designs, crafted to complement your couture wardrobe with
+                timeless sophistication
               </p>
             </div>
 
@@ -346,17 +280,17 @@ export default function Index() {
               <div className="relative w-20 h-20 mx-auto mb-8 group-hover:scale-110 transition-transform duration-300">
                 <div className="absolute inset-0 bg-gradient-to-br from-pink-400 to-purple-500 rounded-2xl opacity-20"></div>
                 <img
-                  src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Ff3a40d7520804d348e817d35756fc207?format=webp&width=800"
-                  alt="Designer activewear collection"
+                  src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fad71e3b8a0b74bd7bdf9c6564286c0b8?format=webp&width=800"
+                  alt="Luxury lingerie collection"
                   className="w-full h-full rounded-2xl object-contain border-2 border-pink-200 bg-white p-2"
                 />
               </div>
               <h3 className="text-2xl font-bold mb-4 text-gray-800">
-                Designer Activewear
+                Intimate Collection
               </h3>
               <p className="text-gray-600 text-lg leading-relaxed">
-                High-fashion activewear that combines functionality with style,
-                featuring unique patterns and premium performance fabrics
+                Luxurious intimate apparel crafted from the finest materials,
+                designed for comfort, elegance, and feminine confidence
               </p>
             </div>
           </div>
