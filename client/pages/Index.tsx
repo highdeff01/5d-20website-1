@@ -31,64 +31,64 @@ export default function Index() {
 
       {/* Lily Flower Decorations at Top */}
       <div className="fixed top-0 left-0 right-0 z-[60] pointer-events-none">
-        <div className="relative h-40 overflow-hidden">
+        <div className="relative h-60 overflow-hidden">
           {/* Left side lilies */}
-          <div className="absolute top-2 left-4 opacity-70">
+          <div className="absolute top-2 left-4 opacity-30">
             <img
               src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fb65846a8e371453b823161180ec00856?format=webp&width=800"
               alt="Pink and orange lily with clothing items"
-              className="w-20 h-24 object-contain animate-pulse"
+              className="w-32 h-40 object-contain animate-pulse"
             />
           </div>
-          <div className="absolute top-4 left-28 opacity-50">
+          <div className="absolute top-6 left-40 opacity-25">
             <img
               src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F4cf90f08f27f43079c417e7d83b0f2e7?format=webp&width=800"
               alt="Single orange lily flower"
-              className="w-16 h-20 object-contain animate-bounce"
+              className="w-28 h-36 object-contain animate-bounce"
               style={{ animationDelay: "0.5s" }}
             />
           </div>
 
           {/* Right side lilies */}
-          <div className="absolute top-2 right-4 opacity-70">
+          <div className="absolute top-2 right-4 opacity-30">
             <img
               src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F7f2d69a6493c429eb77a783de2aedece?format=webp&width=800"
               alt="Yellow lily with fashion items"
-              className="w-20 h-24 object-contain animate-pulse"
+              className="w-32 h-40 object-contain animate-pulse"
               style={{ animationDelay: "1s" }}
             />
           </div>
-          <div className="absolute top-6 right-28 opacity-60">
+          <div className="absolute top-8 right-40 opacity-25">
             <img
               src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F1ca035e3e68648e4b8e47828b1eec3d3?format=webp&width=800"
               alt="Pink lily with cosmetics"
-              className="w-16 h-18 object-contain animate-bounce"
+              className="w-28 h-32 object-contain animate-bounce"
               style={{ animationDelay: "1.5s" }}
             />
           </div>
 
           {/* Center decorative lilies */}
-          <div className="absolute top-4 left-1/3 opacity-40">
+          <div className="absolute top-6 left-1/3 opacity-20">
             <img
               src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F6471d62efcb64d009d46da8503513512?format=webp&width=800"
               alt="Multicolored lily flower"
-              className="w-14 h-16 object-contain animate-pulse"
+              className="w-24 h-28 object-contain animate-pulse"
               style={{ animationDelay: "2s" }}
             />
           </div>
-          <div className="absolute top-8 right-1/3 opacity-45">
+          <div className="absolute top-12 right-1/3 opacity-22">
             <img
               src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F4ce7d00a15eb4da39795ccd4fc4e783c?format=webp&width=800"
               alt="Orange and pink lily"
-              className="w-12 h-14 object-contain animate-bounce"
+              className="w-20 h-24 object-contain animate-bounce"
               style={{ animationDelay: "2.5s" }}
             />
           </div>
-          <div className="absolute top-2 left-1/2 opacity-35">
+          <div className="absolute top-4 left-1/2 opacity-18">
             <img
               src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fa3df8665b3ba448a9e3748252ecdf5ad?format=webp&width=800"
               alt="Yellow lily with blue items"
-              className="w-14 h-16 object-contain animate-pulse"
+              className="w-24 h-28 object-contain animate-pulse"
               style={{ animationDelay: "3s" }}
             />
           </div>
