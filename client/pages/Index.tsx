@@ -285,38 +285,51 @@ export default function Index() {
       </section>
 
       {/* Featured Collections */}
-      <section className="py-24">
+      <section className="py-24 bg-white">
         <div className="container mx-auto px-6">
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold mb-6">
+            <h2 className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-pink-600 to-purple-600 bg-clip-text text-transparent">
               Signature Collections
             </h2>
-            <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-              Discover our curated selection of timeless pieces, each embodying
-              elegance and sophistication
+            <p className="text-xl text-gray-700 max-w-3xl mx-auto">
+              Discover our curated selection of floral-inspired pieces, luxury
+              accessories, and timeless elegance that captures nature's beauty
             </p>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            {/* Evening Elegance */}
-            <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-gradient-to-br from-background to-secondary/30">
+            {/* Garden Elegance */}
+            <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-gradient-to-br from-pink-50 to-rose-100 relative">
               <div className="p-8 h-96 flex flex-col justify-between relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-primary/10 to-accent/10 rounded-full -translate-y-16 translate-x-16"></div>
+                <div className="absolute top-4 right-4 opacity-30">
+                  <div
+                    className="w-20 h-20 rounded-full bg-cover bg-center"
+                    style={{
+                      backgroundImage: `url(https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fe76507be9cdb40118fc21bfbbe7b74fe?format=webp&width=800)`,
+                      backgroundPosition: "85% 25%",
+                    }}
+                  />
+                </div>
                 <div>
-                  <Badge className="mb-4 bg-primary/10 text-primary border-primary/20">
-                    Evening Collection
+                  <Badge className="mb-4 bg-pink-500 text-white border-none">
+                    🌸 Garden Collection
                   </Badge>
-                  <h3 className="text-3xl font-bold mb-4">Midnight Elegance</h3>
-                  <p className="text-muted-foreground text-lg leading-relaxed">
-                    Sophisticated evening gowns featuring intricate beadwork and
-                    flowing silhouettes for unforgettable occasions.
+                  <h3 className="text-3xl font-bold mb-4 text-gray-800">
+                    Rose Garden
+                  </h3>
+                  <p className="text-gray-600 text-lg leading-relaxed">
+                    Romantic pieces inspired by blooming roses, featuring
+                    delicate florals and soft, feminine silhouettes that capture
+                    spring's essence.
                   </p>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-2xl font-bold">From $2,500</span>
+                  <span className="text-2xl font-bold text-pink-600">
+                    From $2,500
+                  </span>
                   <Button
                     variant="outline"
-                    className="group-hover:bg-primary group-hover:text-white transition-colors"
+                    className="group-hover:bg-pink-500 group-hover:text-white transition-colors border-pink-300"
                   >
                     View Collection
                     <ArrowRight className="ml-2 w-4 h-4" />
@@ -325,25 +338,38 @@ export default function Index() {
               </div>
             </Card>
 
-            {/* Business Attire */}
-            <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-gradient-to-br from-background to-secondary/30">
+            {/* Jewelry & Accessories */}
+            <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-gradient-to-br from-purple-50 to-violet-100 relative">
               <div className="p-8 h-96 flex flex-col justify-between relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-accent/10 to-primary/10 rounded-full -translate-y-16 translate-x-16"></div>
+                <div className="absolute top-4 right-4 opacity-30">
+                  <div
+                    className="w-20 h-20 rounded-full bg-cover bg-center"
+                    style={{
+                      backgroundImage: `url(https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fe76507be9cdb40118fc21bfbbe7b74fe?format=webp&width=800)`,
+                      backgroundPosition: "50% 50%",
+                    }}
+                  />
+                </div>
                 <div>
-                  <Badge className="mb-4 bg-accent/10 text-accent border-accent/20">
-                    Business Collection
+                  <Badge className="mb-4 bg-purple-500 text-white border-none">
+                    ✨ Jewelry Collection
                   </Badge>
-                  <h3 className="text-3xl font-bold mb-4">Executive Power</h3>
-                  <p className="text-muted-foreground text-lg leading-relaxed">
-                    Precision-tailored suits and blazers crafted from premium
-                    fabrics for the modern professional.
+                  <h3 className="text-3xl font-bold mb-4 text-gray-800">
+                    Diamond Dreams
+                  </h3>
+                  <p className="text-gray-600 text-lg leading-relaxed">
+                    Exquisite jewelry and accessories that complement your
+                    wardrobe with sparkling elegance and timeless
+                    sophistication.
                   </p>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-2xl font-bold">From $1,800</span>
+                  <span className="text-2xl font-bold text-purple-600">
+                    From $1,200
+                  </span>
                   <Button
                     variant="outline"
-                    className="group-hover:bg-accent group-hover:text-white transition-colors"
+                    className="group-hover:bg-purple-500 group-hover:text-white transition-colors border-purple-300"
                   >
                     View Collection
                     <ArrowRight className="ml-2 w-4 h-4" />
@@ -352,25 +378,38 @@ export default function Index() {
               </div>
             </Card>
 
-            {/* Casual Luxury */}
-            <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-gradient-to-br from-background to-secondary/30">
+            {/* Luxury Handbags */}
+            <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-gradient-to-br from-rose-50 to-pink-100 relative">
               <div className="p-8 h-96 flex flex-col justify-between relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-primary/10 to-secondary/20 rounded-full -translate-y-16 translate-x-16"></div>
+                <div className="absolute top-4 right-4 opacity-30">
+                  <div
+                    className="w-20 h-20 rounded-full bg-cover bg-center"
+                    style={{
+                      backgroundImage: `url(https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fe76507be9cdb40118fc21bfbbe7b74fe?format=webp&width=800)`,
+                      backgroundPosition: "15% 25%",
+                    }}
+                  />
+                </div>
                 <div>
-                  <Badge className="mb-4 bg-secondary/50 text-primary border-secondary">
-                    Casual Collection
+                  <Badge className="mb-4 bg-rose-500 text-white border-none">
+                    👜 Luxury Bags
                   </Badge>
-                  <h3 className="text-3xl font-bold mb-4">Effortless Chic</h3>
-                  <p className="text-muted-foreground text-lg leading-relaxed">
-                    Relaxed yet refined pieces that bridge comfort and
-                    sophistication for everyday luxury.
+                  <h3 className="text-3xl font-bold mb-4 text-gray-800">
+                    Couture Bags
+                  </h3>
+                  <p className="text-gray-600 text-lg leading-relaxed">
+                    Handcrafted luxury handbags and accessories that embody
+                    elegance, featuring premium materials and distinctive design
+                    details.
                   </p>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-2xl font-bold">From $850</span>
+                  <span className="text-2xl font-bold text-rose-600">
+                    From $850
+                  </span>
                   <Button
                     variant="outline"
-                    className="group-hover:bg-primary group-hover:text-white transition-colors"
+                    className="group-hover:bg-rose-500 group-hover:text-white transition-colors border-rose-300"
                   >
                     View Collection
                     <ArrowRight className="ml-2 w-4 h-4" />
