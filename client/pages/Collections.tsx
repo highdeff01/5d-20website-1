@@ -36,7 +36,11 @@ export default function Collections() {
               src="https://images.pexels.com/photos/7291705/pexels-photo-7291705.jpeg"
               alt="Pink roses isolated"
               className="w-28 h-20 object-contain animate-pulse drop-shadow-lg"
-              style={{ filter: "brightness(1.1) contrast(1.2)" }}
+              style={{
+                filter: "brightness(1.3) contrast(1.5) saturate(1.2)",
+                mixBlendMode: "multiply",
+                backgroundColor: "transparent",
+              }}
             />
           </div>
 
@@ -48,7 +52,9 @@ export default function Collections() {
               className="w-24 h-28 object-contain animate-bounce drop-shadow-lg"
               style={{
                 animationDelay: "1s",
-                filter: "brightness(1.1) contrast(1.2)",
+                filter: "brightness(1.3) contrast(1.5) saturate(1.2)",
+                mixBlendMode: "multiply",
+                backgroundColor: "transparent",
               }}
             />
           </div>
@@ -61,7 +67,9 @@ export default function Collections() {
               className="w-28 h-20 object-contain animate-pulse drop-shadow-lg"
               style={{
                 animationDelay: "2s",
-                filter: "brightness(1.1) contrast(1.2)",
+                filter: "brightness(1.3) contrast(1.5) saturate(1.2)",
+                mixBlendMode: "multiply",
+                backgroundColor: "transparent",
               }}
             />
           </div>
@@ -74,7 +82,9 @@ export default function Collections() {
               className="w-20 h-14 object-contain animate-bounce drop-shadow-md"
               style={{
                 animationDelay: "0.5s",
-                filter: "brightness(1.1) contrast(1.2)",
+                filter: "brightness(1.3) contrast(1.5) saturate(1.2)",
+                mixBlendMode: "multiply",
+                backgroundColor: "transparent",
               }}
             />
           </div>
@@ -85,7 +95,9 @@ export default function Collections() {
               className="w-18 h-22 object-contain animate-pulse drop-shadow-md"
               style={{
                 animationDelay: "1.5s",
-                filter: "brightness(1.1) contrast(1.2)",
+                filter: "brightness(1.3) contrast(1.5) saturate(1.2)",
+                mixBlendMode: "multiply",
+                backgroundColor: "transparent",
               }}
             />
           </div>
@@ -194,7 +206,12 @@ export default function Collections() {
                 <img
                   src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F9f9f5e0484a343fe810daef579fa8ac1?format=webp&width=800"
                   alt="Burgundy textured handbag"
-                  className="w-full h-80 object-contain bg-white group-hover:scale-105 transition-transform duration-500 p-8"
+                  className="w-full h-80 object-contain group-hover:scale-105 transition-transform duration-500 p-8"
+                  style={{
+                    filter: "brightness(1.2) contrast(1.3) saturate(1.1)",
+                    mixBlendMode: "multiply",
+                    backgroundColor: "transparent",
+                  }}
                 />
                 <div className="absolute top-4 left-4">
                   <Badge className="bg-pink-500 text-white">
@@ -239,7 +256,12 @@ export default function Collections() {
                 <img
                   src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F98c9162090064a05a85343bf31be8930?format=webp&width=800"
                   alt="Blue evil eye protective bracelet"
-                  className="w-full h-80 object-contain bg-white group-hover:scale-105 transition-transform duration-500 p-8"
+                  className="w-full h-80 object-contain group-hover:scale-105 transition-transform duration-500 p-8"
+                  style={{
+                    filter: "brightness(1.2) contrast(1.3) saturate(1.1)",
+                    mixBlendMode: "multiply",
+                    backgroundColor: "transparent",
+                  }}
                 />
                 <div className="absolute top-4 left-4">
                   <Badge className="bg-purple-500 text-white">
@@ -284,7 +306,12 @@ export default function Collections() {
                 <img
                   src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fad71e3b8a0b74bd7bdf9c6564286c0b8?format=webp&width=800"
                   alt="Pink luxury lingerie"
-                  className="w-full h-80 object-contain bg-white group-hover:scale-105 transition-transform duration-500 p-8"
+                  className="w-full h-80 object-contain group-hover:scale-105 transition-transform duration-500 p-8"
+                  style={{
+                    filter: "brightness(1.2) contrast(1.3) saturate(1.1)",
+                    mixBlendMode: "multiply",
+                    backgroundColor: "transparent",
+                  }}
                 />
                 <div className="absolute top-4 left-4">
                   <Badge className="bg-rose-500 text-white">💕 Intimate</Badge>
@@ -327,7 +354,12 @@ export default function Collections() {
                 <img
                   src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Ff3a40d7520804d348e817d35756fc207?format=webp&width=800"
                   alt="Blue patterned designer leggings"
-                  className="w-full h-80 object-contain bg-white group-hover:scale-105 transition-transform duration-500 p-8"
+                  className="w-full h-80 object-contain group-hover:scale-105 transition-transform duration-500 p-8"
+                  style={{
+                    filter: "brightness(1.2) contrast(1.3) saturate(1.1)",
+                    mixBlendMode: "multiply",
+                    backgroundColor: "transparent",
+                  }}
                 />
                 <div className="absolute top-4 left-4">
                   <Badge className="bg-indigo-500 text-white">🏃‍♀️ Active</Badge>
@@ -369,7 +401,12 @@ export default function Collections() {
                 <img
                   src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F30c05568e663495381159e3834a93778?format=webp&width=800"
                   alt="Gold and teal jewelry bracelet"
-                  className="w-full h-80 object-contain bg-white group-hover:scale-105 transition-transform duration-500 p-8"
+                  className="w-full h-80 object-contain group-hover:scale-105 transition-transform duration-500 p-8"
+                  style={{
+                    filter: "brightness(1.2) contrast(1.3) saturate(1.1)",
+                    mixBlendMode: "multiply",
+                    backgroundColor: "transparent",
+                  }}
                 />
                 <div className="absolute top-4 left-4">
                   <Badge className="bg-teal-500 text-white">💎 Precious</Badge>
@@ -412,7 +449,12 @@ export default function Collections() {
                 <img
                   src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F58b088204c5941629cce86cf5b2878f9?format=webp&width=800"
                   alt="White gold clover necklace"
-                  className="w-full h-80 object-contain bg-white group-hover:scale-105 transition-transform duration-500 p-8"
+                  className="w-full h-80 object-contain group-hover:scale-105 transition-transform duration-500 p-8"
+                  style={{
+                    filter: "brightness(1.2) contrast(1.3) saturate(1.1)",
+                    mixBlendMode: "multiply",
+                    backgroundColor: "transparent",
+                  }}
                 />
                 <div className="absolute top-4 left-4">
                   <Badge className="bg-amber-500 text-white">🍀 Lucky</Badge>
