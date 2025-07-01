@@ -38,7 +38,11 @@ export default function Index() {
               src="https://images.pexels.com/photos/7291705/pexels-photo-7291705.jpeg"
               alt="Pink roses isolated"
               className="w-28 h-20 object-contain animate-pulse drop-shadow-lg"
-              style={{ filter: "brightness(1.1) contrast(1.2)" }}
+              style={{
+                filter: "brightness(1.3) contrast(1.5) saturate(1.2)",
+                mixBlendMode: "multiply",
+                backgroundColor: "transparent",
+              }}
             />
           </div>
 
@@ -50,7 +54,9 @@ export default function Index() {
               className="w-24 h-28 object-contain animate-bounce drop-shadow-lg"
               style={{
                 animationDelay: "1s",
-                filter: "brightness(1.1) contrast(1.2)",
+                filter: "brightness(1.3) contrast(1.5) saturate(1.2)",
+                mixBlendMode: "multiply",
+                backgroundColor: "transparent",
               }}
             />
           </div>
@@ -63,7 +69,9 @@ export default function Index() {
               className="w-28 h-20 object-contain animate-pulse drop-shadow-lg"
               style={{
                 animationDelay: "2s",
-                filter: "brightness(1.1) contrast(1.2)",
+                filter: "brightness(1.3) contrast(1.5) saturate(1.2)",
+                mixBlendMode: "multiply",
+                backgroundColor: "transparent",
               }}
             />
           </div>
@@ -76,7 +84,9 @@ export default function Index() {
               className="w-20 h-14 object-contain animate-bounce drop-shadow-md"
               style={{
                 animationDelay: "0.5s",
-                filter: "brightness(1.1) contrast(1.2)",
+                filter: "brightness(1.3) contrast(1.5) saturate(1.2)",
+                mixBlendMode: "multiply",
+                backgroundColor: "transparent",
               }}
             />
           </div>
@@ -87,7 +97,9 @@ export default function Index() {
               className="w-18 h-22 object-contain animate-pulse drop-shadow-md"
               style={{
                 animationDelay: "1.5s",
-                filter: "brightness(1.1) contrast(1.2)",
+                filter: "brightness(1.3) contrast(1.5) saturate(1.2)",
+                mixBlendMode: "multiply",
+                backgroundColor: "transparent",
               }}
             />
           </div>
@@ -156,6 +168,11 @@ export default function Index() {
                 src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F9f9f5e0484a343fe810daef579fa8ac1?format=webp&width=800"
                 alt="Luxury burgundy handbag"
                 className="w-32 h-32 object-contain hover:scale-110 transition-transform duration-300 drop-shadow-lg"
+                style={{
+                  filter: "brightness(1.2) contrast(1.3) saturate(1.1)",
+                  mixBlendMode: "multiply",
+                  backgroundColor: "transparent",
+                }}
               />
             </div>
             <div className="flex justify-center">
@@ -163,6 +180,11 @@ export default function Index() {
                 src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F98c9162090064a05a85343bf31be8930?format=webp&width=800"
                 alt="Blue evil eye protective bracelet"
                 className="w-32 h-32 object-contain hover:scale-110 transition-transform duration-300 drop-shadow-lg"
+                style={{
+                  filter: "brightness(1.2) contrast(1.3) saturate(1.1)",
+                  mixBlendMode: "multiply",
+                  backgroundColor: "transparent",
+                }}
               />
             </div>
             <div className="flex justify-center">
@@ -170,6 +192,11 @@ export default function Index() {
                 src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fad71e3b8a0b74bd7bdf9c6564286c0b8?format=webp&width=800"
                 alt="Pink luxury lingerie"
                 className="w-32 h-32 object-contain hover:scale-110 transition-transform duration-300 drop-shadow-lg"
+                style={{
+                  filter: "brightness(1.2) contrast(1.3) saturate(1.1)",
+                  mixBlendMode: "multiply",
+                  backgroundColor: "transparent",
+                }}
               />
             </div>
             <div className="flex justify-center hidden md:block">
@@ -177,6 +204,11 @@ export default function Index() {
                 src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F58b088204c5941629cce86cf5b2878f9?format=webp&width=800"
                 alt="White gold clover necklace"
                 className="w-32 h-32 object-contain hover:scale-110 transition-transform duration-300 drop-shadow-lg"
+                style={{
+                  filter: "brightness(1.2) contrast(1.3) saturate(1.1)",
+                  mixBlendMode: "multiply",
+                  backgroundColor: "transparent",
+                }}
               />
             </div>
             <div className="flex justify-center hidden lg:block">
@@ -184,6 +216,11 @@ export default function Index() {
                 src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Ff3a40d7520804d348e817d35756fc207?format=webp&width=800"
                 alt="Designer blue patterned leggings"
                 className="w-32 h-32 object-contain hover:scale-110 transition-transform duration-300 drop-shadow-lg"
+                style={{
+                  filter: "brightness(1.2) contrast(1.3) saturate(1.1)",
+                  mixBlendMode: "multiply",
+                  backgroundColor: "transparent",
+                }}
               />
             </div>
             <div className="flex justify-center hidden lg:block">
@@ -191,6 +228,11 @@ export default function Index() {
                 src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F30c05568e663495381159e3834a93778?format=webp&width=800"
                 alt="Gold and teal jewelry bracelet"
                 className="w-32 h-32 object-contain hover:scale-110 transition-transform duration-300 drop-shadow-lg"
+                style={{
+                  filter: "brightness(1.2) contrast(1.3) saturate(1.1)",
+                  mixBlendMode: "multiply",
+                  backgroundColor: "transparent",
+                }}
               />
             </div>
           </div>
@@ -247,31 +289,51 @@ export default function Index() {
           <img
             src="https://images.pexels.com/photos/32745902/pexels-photo-32745902.jpeg"
             alt="Pink roses floating"
-            className="w-20 h-14 object-cover animate-pulse rounded-full shadow-lg border-2 border-pink-200/50"
+            className="w-20 h-14 object-contain animate-pulse rounded-full shadow-lg"
+            style={{
+              filter: "brightness(1.3) contrast(1.4) saturate(1.2)",
+              mixBlendMode: "multiply",
+              backgroundColor: "transparent",
+            }}
           />
         </div>
         <div className="absolute top-1/3 right-16 hidden xl:block opacity-25">
           <img
             src="https://images.pexels.com/photos/12924123/pexels-photo-12924123.jpeg"
             alt="White lilies floating"
-            className="w-16 h-20 object-cover animate-bounce shadow-lg rounded-lg border border-white/50"
-            style={{ animationDelay: "0.5s" }}
+            className="w-16 h-20 object-contain animate-bounce shadow-lg rounded-lg"
+            style={{
+              animationDelay: "0.5s",
+              filter: "brightness(1.3) contrast(1.4) saturate(1.2)",
+              mixBlendMode: "multiply",
+              backgroundColor: "transparent",
+            }}
           />
         </div>
         <div className="absolute bottom-32 left-1/4 hidden xl:block opacity-20">
           <img
             src="https://images.pexels.com/photos/32731193/pexels-photo-32731193.jpeg"
             alt="Orange tulips floating"
-            className="w-18 h-12 object-cover animate-pulse rounded-full shadow-lg border border-orange-200/50"
-            style={{ animationDelay: "1s" }}
+            className="w-18 h-12 object-contain animate-pulse rounded-full shadow-lg"
+            style={{
+              animationDelay: "1s",
+              filter: "brightness(1.3) contrast(1.4) saturate(1.2)",
+              mixBlendMode: "multiply",
+              backgroundColor: "transparent",
+            }}
           />
         </div>
         <div className="absolute bottom-20 right-1/3 hidden xl:block opacity-18">
           <img
             src="https://images.pexels.com/photos/32745902/pexels-photo-32745902.jpeg"
             alt="Pink roses accent"
-            className="w-14 h-10 object-cover animate-bounce rounded-full shadow-lg border border-pink-200/30"
-            style={{ animationDelay: "1.5s" }}
+            className="w-14 h-10 object-contain animate-bounce rounded-full shadow-lg"
+            style={{
+              animationDelay: "1.5s",
+              filter: "brightness(1.3) contrast(1.4) saturate(1.2)",
+              mixBlendMode: "multiply",
+              backgroundColor: "transparent",
+            }}
           />
         </div>
       </section>
@@ -296,7 +358,12 @@ export default function Index() {
                 <img
                   src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F9f9f5e0484a343fe810daef579fa8ac1?format=webp&width=800"
                   alt="Luxury handbag collection"
-                  className="w-full h-full rounded-2xl object-contain border-2 border-pink-200 bg-white p-2"
+                  className="w-full h-full rounded-2xl object-contain border-2 border-pink-200 p-2"
+                  style={{
+                    filter: "brightness(1.2) contrast(1.3) saturate(1.1)",
+                    mixBlendMode: "multiply",
+                    backgroundColor: "transparent",
+                  }}
                 />
               </div>
               <h3 className="text-2xl font-bold mb-4 text-gray-800">
@@ -314,7 +381,12 @@ export default function Index() {
                 <img
                   src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F58b088204c5941629cce86cf5b2878f9?format=webp&width=800"
                   alt="White gold clover jewelry"
-                  className="w-full h-full rounded-2xl object-contain border-2 border-purple-200 bg-white p-2"
+                  className="w-full h-full rounded-2xl object-contain border-2 border-purple-200 p-2"
+                  style={{
+                    filter: "brightness(1.2) contrast(1.3) saturate(1.1)",
+                    mixBlendMode: "multiply",
+                    backgroundColor: "transparent",
+                  }}
                 />
               </div>
               <h3 className="text-2xl font-bold mb-4 text-gray-800">
@@ -333,7 +405,12 @@ export default function Index() {
                 <img
                   src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fad71e3b8a0b74bd7bdf9c6564286c0b8?format=webp&width=800"
                   alt="Luxury lingerie collection"
-                  className="w-full h-full rounded-2xl object-contain border-2 border-pink-200 bg-white p-2"
+                  className="w-full h-full rounded-2xl object-contain border-2 border-pink-200 p-2"
+                  style={{
+                    filter: "brightness(1.2) contrast(1.3) saturate(1.1)",
+                    mixBlendMode: "multiply",
+                    backgroundColor: "transparent",
+                  }}
                 />
               </div>
               <h3 className="text-2xl font-bold mb-4 text-gray-800">
@@ -370,6 +447,11 @@ export default function Index() {
                     src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F9f9f5e0484a343fe810daef579fa8ac1?format=webp&width=800"
                     alt="Burgundy textured handbag"
                     className="w-20 h-20 object-contain rounded-lg"
+                    style={{
+                      filter: "brightness(1.2) contrast(1.3) saturate(1.1)",
+                      mixBlendMode: "multiply",
+                      backgroundColor: "transparent",
+                    }}
                   />
                 </div>
                 <div>
@@ -408,6 +490,11 @@ export default function Index() {
                     src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fad71e3b8a0b74bd7bdf9c6564286c0b8?format=webp&width=800"
                     alt="Pink luxury lingerie"
                     className="w-20 h-20 object-contain rounded-lg"
+                    style={{
+                      filter: "brightness(1.2) contrast(1.3) saturate(1.1)",
+                      mixBlendMode: "multiply",
+                      backgroundColor: "transparent",
+                    }}
                   />
                 </div>
                 <div className="absolute top-4 left-4 opacity-40">
@@ -415,6 +502,11 @@ export default function Index() {
                     src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F58b088204c5941629cce86cf5b2878f9?format=webp&width=800"
                     alt="White gold clover necklace"
                     className="w-16 h-16 object-contain rounded-lg"
+                    style={{
+                      filter: "brightness(1.2) contrast(1.3) saturate(1.1)",
+                      mixBlendMode: "multiply",
+                      backgroundColor: "transparent",
+                    }}
                   />
                 </div>
                 <div>
@@ -453,6 +545,11 @@ export default function Index() {
                     src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F98c9162090064a05a85343bf31be8930?format=webp&width=800"
                     alt="Blue evil eye protective bracelet"
                     className="w-20 h-20 object-contain rounded-lg"
+                    style={{
+                      filter: "brightness(1.2) contrast(1.3) saturate(1.1)",
+                      mixBlendMode: "multiply",
+                      backgroundColor: "transparent",
+                    }}
                   />
                 </div>
                 <div>
@@ -491,6 +588,11 @@ export default function Index() {
                     src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Ff3a40d7520804d348e817d35756fc207?format=webp&width=800"
                     alt="Blue patterned designer leggings"
                     className="w-20 h-20 object-contain rounded-lg"
+                    style={{
+                      filter: "brightness(1.2) contrast(1.3) saturate(1.1)",
+                      mixBlendMode: "multiply",
+                      backgroundColor: "transparent",
+                    }}
                   />
                 </div>
                 <div>
