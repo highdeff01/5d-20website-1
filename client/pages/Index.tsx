@@ -29,8 +29,60 @@ export default function Index() {
         <div className="lily-fall lily-8">🌷</div>
       </div>
 
+      {/* Extracted Lily Flowers at Top */}
+      <div className="fixed top-0 left-0 right-0 z-[60] pointer-events-none">
+        <div className="relative h-48 overflow-hidden">
+          {/* Left side - Pink/Orange lily with cosmetics */}
+          <div className="absolute top-2 left-4 opacity-80">
+            <img
+              src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fc7dfd9162d424ae69ca41859578755e1?format=webp&width=800"
+              alt="Pink orange lily with cosmetics"
+              className="w-28 h-32 object-contain animate-pulse"
+            />
+          </div>
+
+          {/* Center - Yellow lily with fashion items */}
+          <div className="absolute top-1 left-1/2 transform -translate-x-1/2 opacity-75">
+            <img
+              src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F4e002a87996a4f1b98b7059be9bf9d43?format=webp&width=800"
+              alt="Yellow lily with fashion items"
+              className="w-32 h-36 object-contain animate-bounce"
+              style={{ animationDelay: "1s" }}
+            />
+          </div>
+
+          {/* Right side - Pink/White lily with accessories */}
+          <div className="absolute top-2 right-4 opacity-80">
+            <img
+              src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F8c72982f47194656a4c11dcebb26d4f6?format=webp&width=800"
+              alt="Pink white lily with fashion accessories"
+              className="w-28 h-32 object-contain animate-pulse"
+              style={{ animationDelay: "2s" }}
+            />
+          </div>
+
+          {/* Additional smaller decorative lilies */}
+          <div className="absolute top-8 left-1/4 opacity-60">
+            <img
+              src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fc7dfd9162d424ae69ca41859578755e1?format=webp&width=800"
+              alt="Pink orange lily accent"
+              className="w-20 h-24 object-contain animate-bounce"
+              style={{ animationDelay: "0.5s" }}
+            />
+          </div>
+          <div className="absolute top-6 right-1/4 opacity-65">
+            <img
+              src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F8c72982f47194656a4c11dcebb26d4f6?format=webp&width=800"
+              alt="Pink white lily accent"
+              className="w-18 h-22 object-contain animate-pulse"
+              style={{ animationDelay: "1.5s" }}
+            />
+          </div>
+        </div>
+      </div>
+
       {/* Navigation */}
-      <nav className="border-b border-border/20 bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/40 fixed top-0 left-0 right-0 z-50">
+      <nav className="border-b border-border/20 bg-background/60 backdrop-blur supports-[backdrop-filter]:bg-background/30 fixed top-0 left-0 right-0 z-50">
         <div className="container mx-auto px-6 py-6">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-12">
