@@ -135,63 +135,49 @@ export default function Index() {
       </nav>
 
       {/* Featured Products Header */}
-      <section className="py-8 mt-20">
+      <section className="py-12 mt-20">
         <div className="container mx-auto px-6">
-          <div className="grid grid-cols-3 md:grid-cols-6 lg:grid-cols-8 gap-4 items-center">
+          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-8 items-center">
             <div className="flex justify-center">
               <img
                 src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F9f9f5e0484a343fe810daef579fa8ac1?format=webp&width=800"
                 alt="Luxury burgundy handbag"
-                className="w-20 h-20 object-contain hover:scale-105 transition-transform duration-300"
+                className="w-32 h-32 object-contain hover:scale-110 transition-transform duration-300 drop-shadow-lg"
               />
             </div>
             <div className="flex justify-center">
               <img
                 src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F98c9162090064a05a85343bf31be8930?format=webp&width=800"
                 alt="Blue evil eye protective bracelet"
-                className="w-20 h-20 object-contain hover:scale-105 transition-transform duration-300"
+                className="w-32 h-32 object-contain hover:scale-110 transition-transform duration-300 drop-shadow-lg"
               />
             </div>
             <div className="flex justify-center">
               <img
                 src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fad71e3b8a0b74bd7bdf9c6564286c0b8?format=webp&width=800"
                 alt="Pink luxury lingerie"
-                className="w-20 h-20 object-contain hover:scale-105 transition-transform duration-300"
+                className="w-32 h-32 object-contain hover:scale-110 transition-transform duration-300 drop-shadow-lg"
               />
             </div>
             <div className="flex justify-center hidden md:block">
               <img
                 src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F58b088204c5941629cce86cf5b2878f9?format=webp&width=800"
                 alt="White gold clover necklace"
-                className="w-20 h-20 object-contain hover:scale-105 transition-transform duration-300"
+                className="w-32 h-32 object-contain hover:scale-110 transition-transform duration-300 drop-shadow-lg"
               />
             </div>
-            <div className="flex justify-center hidden md:block">
-              <img
-                src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fa92077dfda934b97abc0c6965581fa03?format=webp&width=800"
-                alt="Black gold clover necklace"
-                className="w-20 h-20 object-contain hover:scale-105 transition-transform duration-300"
-              />
-            </div>
-            <div className="flex justify-center hidden md:block">
+            <div className="flex justify-center hidden lg:block">
               <img
                 src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Ff3a40d7520804d348e817d35756fc207?format=webp&width=800"
                 alt="Designer blue patterned leggings"
-                className="w-20 h-20 object-contain hover:scale-105 transition-transform duration-300"
+                className="w-32 h-32 object-contain hover:scale-110 transition-transform duration-300 drop-shadow-lg"
               />
             </div>
             <div className="flex justify-center hidden lg:block">
               <img
                 src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F30c05568e663495381159e3834a93778?format=webp&width=800"
                 alt="Gold and teal jewelry bracelet"
-                className="w-20 h-20 object-contain hover:scale-105 transition-transform duration-300"
-              />
-            </div>
-            <div className="flex justify-center hidden lg:block">
-              <img
-                src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F587206fd8a8541e78416d1f5c59af256?format=webp&width=800"
-                alt="Black patterned activewear"
-                className="w-20 h-20 object-contain hover:scale-105 transition-transform duration-300"
+                className="w-32 h-32 object-contain hover:scale-110 transition-transform duration-300 drop-shadow-lg"
               />
             </div>
           </div>
