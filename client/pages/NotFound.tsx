@@ -26,7 +26,11 @@ const NotFound = () => {
               src="https://images.pexels.com/photos/7291705/pexels-photo-7291705.jpeg"
               alt="Pink roses isolated"
               className="w-28 h-20 object-contain animate-pulse drop-shadow-lg"
-              style={{ filter: "brightness(1.1) contrast(1.2)" }}
+              style={{
+                filter: "brightness(1.3) contrast(1.5) saturate(1.2)",
+                mixBlendMode: "multiply",
+                backgroundColor: "transparent",
+              }}
             />
           </div>
 
@@ -38,7 +42,9 @@ const NotFound = () => {
               className="w-24 h-28 object-contain animate-bounce drop-shadow-lg"
               style={{
                 animationDelay: "1s",
-                filter: "brightness(1.1) contrast(1.2)",
+                filter: "brightness(1.3) contrast(1.5) saturate(1.2)",
+                mixBlendMode: "multiply",
+                backgroundColor: "transparent",
               }}
             />
           </div>
@@ -51,7 +57,9 @@ const NotFound = () => {
               className="w-28 h-20 object-contain animate-pulse drop-shadow-lg"
               style={{
                 animationDelay: "2s",
-                filter: "brightness(1.1) contrast(1.2)",
+                filter: "brightness(1.3) contrast(1.5) saturate(1.2)",
+                mixBlendMode: "multiply",
+                backgroundColor: "transparent",
               }}
             />
           </div>
@@ -64,7 +72,9 @@ const NotFound = () => {
               className="w-20 h-14 object-contain animate-bounce drop-shadow-md"
               style={{
                 animationDelay: "0.5s",
-                filter: "brightness(1.1) contrast(1.2)",
+                filter: "brightness(1.3) contrast(1.5) saturate(1.2)",
+                mixBlendMode: "multiply",
+                backgroundColor: "transparent",
               }}
             />
           </div>
@@ -75,7 +85,9 @@ const NotFound = () => {
               className="w-18 h-22 object-contain animate-pulse drop-shadow-md"
               style={{
                 animationDelay: "1.5s",
-                filter: "brightness(1.1) contrast(1.2)",
+                filter: "brightness(1.3) contrast(1.5) saturate(1.2)",
+                mixBlendMode: "multiply",
+                backgroundColor: "transparent",
               }}
             />
           </div>
@@ -179,6 +191,11 @@ const NotFound = () => {
           src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F9f9f5e0484a343fe810daef579fa8ac1?format=webp&width=800"
           alt="Luxury handbag"
           className="w-24 h-24 object-contain animate-pulse rounded-xl"
+          style={{
+            filter: "brightness(1.2) contrast(1.3) saturate(1.1)",
+            mixBlendMode: "multiply",
+            backgroundColor: "transparent",
+          }}
         />
       </div>
 
@@ -187,7 +204,12 @@ const NotFound = () => {
           src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F58b088204c5941629cce86cf5b2878f9?format=webp&width=800"
           alt="Gold jewelry"
           className="w-20 h-20 object-contain animate-bounce rounded-full"
-          style={{ animationDelay: "0.5s" }}
+          style={{
+            animationDelay: "0.5s",
+            filter: "brightness(1.2) contrast(1.3) saturate(1.1)",
+            mixBlendMode: "multiply",
+            backgroundColor: "transparent",
+          }}
         />
       </div>
 
@@ -196,7 +218,12 @@ const NotFound = () => {
           src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fad71e3b8a0b74bd7bdf9c6564286c0b8?format=webp&width=800"
           alt="Pink lingerie"
           className="w-18 h-18 object-contain animate-pulse rounded-lg"
-          style={{ animationDelay: "1s" }}
+          style={{
+            animationDelay: "1s",
+            filter: "brightness(1.2) contrast(1.3) saturate(1.1)",
+            mixBlendMode: "multiply",
+            backgroundColor: "transparent",
+          }}
         />
       </div>
     </div>
