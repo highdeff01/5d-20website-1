@@ -37,12 +37,7 @@ export default function Index() {
             <img
               src="https://images.pexels.com/photos/7291705/pexels-photo-7291705.jpeg"
               alt="Pink roses isolated"
-              className="w-28 h-20 object-contain animate-pulse drop-shadow-lg"
-              style={{
-                filter: "brightness(1.3) contrast(1.5) saturate(1.2)",
-                mixBlendMode: "multiply",
-                backgroundColor: "transparent",
-              }}
+              className="w-28 h-20 object-contain animate-pulse drop-shadow-lg flower-decoration"
             />
           </div>
 
@@ -51,12 +46,9 @@ export default function Index() {
             <img
               src="https://images.pexels.com/photos/132466/pexels-photo-132466.jpeg"
               alt="Pink lilies isolated"
-              className="w-24 h-28 object-contain animate-bounce drop-shadow-lg"
+              className="w-24 h-28 object-contain animate-bounce drop-shadow-lg flower-decoration"
               style={{
                 animationDelay: "1s",
-                filter: "brightness(1.3) contrast(1.5) saturate(1.2)",
-                mixBlendMode: "multiply",
-                backgroundColor: "transparent",
               }}
             />
           </div>
@@ -66,12 +58,9 @@ export default function Index() {
             <img
               src="https://images.pexels.com/photos/65589/flower-orange-bright-garden-flower-65589.jpeg"
               alt="Orange flowers isolated"
-              className="w-28 h-20 object-contain animate-pulse drop-shadow-lg"
+              className="w-28 h-20 object-contain animate-pulse drop-shadow-lg flower-decoration"
               style={{
                 animationDelay: "2s",
-                filter: "brightness(1.3) contrast(1.5) saturate(1.2)",
-                mixBlendMode: "multiply",
-                backgroundColor: "transparent",
               }}
             />
           </div>
@@ -81,12 +70,9 @@ export default function Index() {
             <img
               src="https://images.pexels.com/photos/7291705/pexels-photo-7291705.jpeg"
               alt="Pink roses accent"
-              className="w-20 h-14 object-contain animate-bounce drop-shadow-md"
+              className="w-20 h-14 object-contain animate-bounce drop-shadow-md flower-decoration"
               style={{
                 animationDelay: "0.5s",
-                filter: "brightness(1.3) contrast(1.5) saturate(1.2)",
-                mixBlendMode: "multiply",
-                backgroundColor: "transparent",
               }}
             />
           </div>
@@ -94,12 +80,9 @@ export default function Index() {
             <img
               src="https://images.pexels.com/photos/132466/pexels-photo-132466.jpeg"
               alt="Pink lilies accent"
-              className="w-18 h-22 object-contain animate-pulse drop-shadow-md"
+              className="w-18 h-22 object-contain animate-pulse drop-shadow-md flower-decoration"
               style={{
                 animationDelay: "1.5s",
-                filter: "brightness(1.3) contrast(1.5) saturate(1.2)",
-                mixBlendMode: "multiply",
-                backgroundColor: "transparent",
               }}
             />
           </div>
