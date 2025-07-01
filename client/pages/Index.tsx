@@ -135,63 +135,63 @@ export default function Index() {
       </nav>
 
       {/* Featured Products Header */}
-      <section className="bg-gradient-to-r from-pink-50 via-purple-50 to-pink-50 py-8 mt-20">
+      <section className="py-8 mt-20">
         <div className="container mx-auto px-6">
           <div className="grid grid-cols-3 md:grid-cols-6 lg:grid-cols-8 gap-4 items-center">
             <div className="flex justify-center">
               <img
                 src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F9f9f5e0484a343fe810daef579fa8ac1?format=webp&width=800"
                 alt="Luxury burgundy handbag"
-                className="w-16 h-16 object-contain rounded-xl shadow-md hover:scale-105 transition-transform duration-300"
+                className="w-20 h-20 object-contain hover:scale-105 transition-transform duration-300"
               />
             </div>
             <div className="flex justify-center">
               <img
                 src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F98c9162090064a05a85343bf31be8930?format=webp&width=800"
                 alt="Blue evil eye protective bracelet"
-                className="w-16 h-16 object-contain rounded-xl shadow-md hover:scale-105 transition-transform duration-300"
+                className="w-20 h-20 object-contain hover:scale-105 transition-transform duration-300"
               />
             </div>
             <div className="flex justify-center">
               <img
                 src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fad71e3b8a0b74bd7bdf9c6564286c0b8?format=webp&width=800"
                 alt="Pink luxury lingerie"
-                className="w-16 h-16 object-contain rounded-xl shadow-md hover:scale-105 transition-transform duration-300"
+                className="w-20 h-20 object-contain hover:scale-105 transition-transform duration-300"
               />
             </div>
             <div className="flex justify-center hidden md:block">
               <img
                 src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F58b088204c5941629cce86cf5b2878f9?format=webp&width=800"
                 alt="White gold clover necklace"
-                className="w-16 h-16 object-contain rounded-xl shadow-md hover:scale-105 transition-transform duration-300"
+                className="w-20 h-20 object-contain hover:scale-105 transition-transform duration-300"
               />
             </div>
             <div className="flex justify-center hidden md:block">
               <img
                 src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fa92077dfda934b97abc0c6965581fa03?format=webp&width=800"
                 alt="Black gold clover necklace"
-                className="w-16 h-16 object-contain rounded-xl shadow-md hover:scale-105 transition-transform duration-300"
+                className="w-20 h-20 object-contain hover:scale-105 transition-transform duration-300"
               />
             </div>
             <div className="flex justify-center hidden md:block">
               <img
                 src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Ff3a40d7520804d348e817d35756fc207?format=webp&width=800"
                 alt="Designer blue patterned leggings"
-                className="w-16 h-16 object-contain rounded-xl shadow-md hover:scale-105 transition-transform duration-300"
+                className="w-20 h-20 object-contain hover:scale-105 transition-transform duration-300"
               />
             </div>
             <div className="flex justify-center hidden lg:block">
               <img
                 src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F30c05568e663495381159e3834a93778?format=webp&width=800"
                 alt="Gold and teal jewelry bracelet"
-                className="w-16 h-16 object-contain rounded-xl shadow-md hover:scale-105 transition-transform duration-300"
+                className="w-20 h-20 object-contain hover:scale-105 transition-transform duration-300"
               />
             </div>
             <div className="flex justify-center hidden lg:block">
               <img
                 src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F587206fd8a8541e78416d1f5c59af256?format=webp&width=800"
                 alt="Black patterned activewear"
-                className="w-16 h-16 object-contain rounded-xl shadow-md hover:scale-105 transition-transform duration-300"
+                className="w-20 h-20 object-contain hover:scale-105 transition-transform duration-300"
               />
             </div>
           </div>
@@ -606,34 +606,6 @@ export default function Index() {
 
       {/* CTA Section */}
       <section className="py-24 bg-gradient-to-br from-pink-100 via-purple-100 to-rose-100 relative overflow-hidden">
-        <div className="absolute top-10 left-10 opacity-25">
-          <img
-            src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fb65846a8e371453b823161180ec00856?format=webp&width=800"
-            alt="Pink lily with fashion items"
-            className="w-28 h-32 object-contain"
-          />
-        </div>
-        <div className="absolute bottom-10 right-10 opacity-25">
-          <img
-            src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F7f2d69a6493c429eb77a783de2aedece?format=webp&width=800"
-            alt="Yellow lily with clothing"
-            className="w-24 h-28 object-contain"
-          />
-        </div>
-        <div className="absolute top-1/2 left-1/4 opacity-20 hidden lg:block">
-          <img
-            src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F4cf90f08f27f43079c417e7d83b0f2e7?format=webp&width=800"
-            alt="Orange lily flower"
-            className="w-18 h-20 object-contain"
-          />
-        </div>
-        <div className="absolute top-1/3 right-1/4 opacity-15 hidden lg:block">
-          <img
-            src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F1ca035e3e68648e4b8e47828b1eec3d3?format=webp&width=800"
-            alt="Pink lily with cosmetics"
-            className="w-16 h-18 object-contain"
-          />
-        </div>
         <div className="container mx-auto px-6 text-center relative z-10">
           <h2 className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-pink-600 to-purple-600 bg-clip-text text-transparent">
             Ready to Bloom in Style?
