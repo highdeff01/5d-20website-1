@@ -17,16 +17,68 @@ import { Link } from "react-router-dom";
 export default function Index() {
   return (
     <div className="min-h-screen bg-background relative overflow-hidden">
-      {/* Falling Lilies Animation */}
+      {/* Falling Flowers Animation */}
       <div className="fixed inset-0 pointer-events-none z-10">
-        <div className="lily-fall lily-1">🌸</div>
+        <div className="lily-fall lily-1">🌹</div>
         <div className="lily-fall lily-2">🌺</div>
-        <div className="lily-fall lily-3">🌸</div>
+        <div className="lily-fall lily-3">🌻</div>
         <div className="lily-fall lily-4">🌷</div>
-        <div className="lily-fall lily-5">🌸</div>
-        <div className="lily-fall lily-6">🌺</div>
-        <div className="lily-fall lily-7">🌸</div>
-        <div className="lily-fall lily-8">🌷</div>
+        <div className="lily-fall lily-5">🌹</div>
+        <div className="lily-fall lily-6">🌸</div>
+        <div className="lily-fall lily-7">🌺</div>
+        <div className="lily-fall lily-8">🌻</div>
+      </div>
+
+      {/* Realistic Flower Decorations at Top */}
+      <div className="fixed top-0 left-0 right-0 z-[60] pointer-events-none">
+        <div className="relative h-40 overflow-hidden">
+          {/* Left side - Pink roses */}
+          <div className="absolute top-2 left-4 opacity-60">
+            <img
+              src="https://images.pexels.com/photos/32745902/pexels-photo-32745902.jpeg"
+              alt="Pink roses bouquet"
+              className="w-24 h-16 object-cover rounded-full animate-pulse border-2 border-pink-200/50"
+            />
+          </div>
+
+          {/* Center - White lilies */}
+          <div className="absolute top-1 left-1/2 transform -translate-x-1/2 opacity-65">
+            <img
+              src="https://images.pexels.com/photos/12924123/pexels-photo-12924123.jpeg"
+              alt="White lilies in bloom"
+              className="w-20 h-24 object-cover rounded-lg animate-bounce border-2 border-white/50"
+              style={{ animationDelay: "1s" }}
+            />
+          </div>
+
+          {/* Right side - Orange tulips */}
+          <div className="absolute top-2 right-4 opacity-60">
+            <img
+              src="https://images.pexels.com/photos/32731193/pexels-photo-32731193.jpeg"
+              alt="Orange tulips in spring"
+              className="w-24 h-16 object-cover rounded-full animate-pulse border-2 border-orange-200/50"
+              style={{ animationDelay: "2s" }}
+            />
+          </div>
+
+          {/* Additional smaller decorative flowers */}
+          <div className="absolute top-6 left-1/4 opacity-40">
+            <img
+              src="https://images.pexels.com/photos/32745902/pexels-photo-32745902.jpeg"
+              alt="Pink roses accent"
+              className="w-16 h-12 object-cover rounded-full animate-bounce border border-pink-200/30"
+              style={{ animationDelay: "0.5s" }}
+            />
+          </div>
+          <div className="absolute top-4 right-1/4 opacity-45">
+            <img
+              src="https://images.pexels.com/photos/12924123/pexels-photo-12924123.jpeg"
+              alt="White lilies accent"
+              className="w-14 h-18 object-cover rounded-lg animate-pulse border border-white/30"
+              style={{ animationDelay: "1.5s" }}
+            />
+          </div>
+        </div>
       </div>
 
       {/* Navigation */}
@@ -191,35 +243,35 @@ export default function Index() {
           </div>
         </div>
 
-        {/* Floating Product Elements */}
-        <div className="absolute top-20 left-10 hidden xl:block opacity-40">
+        {/* Floating Flower Elements */}
+        <div className="absolute top-20 left-10 hidden xl:block opacity-30">
           <img
-            src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F9f9f5e0484a343fe810daef579fa8ac1?format=webp&width=800"
-            alt="Luxury burgundy handbag"
-            className="w-20 h-20 object-contain animate-pulse rounded-lg shadow-lg"
+            src="https://images.pexels.com/photos/32745902/pexels-photo-32745902.jpeg"
+            alt="Pink roses floating"
+            className="w-20 h-14 object-cover animate-pulse rounded-full shadow-lg border-2 border-pink-200/50"
           />
         </div>
-        <div className="absolute top-1/3 right-16 hidden xl:block opacity-35">
+        <div className="absolute top-1/3 right-16 hidden xl:block opacity-25">
           <img
-            src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F58b088204c5941629cce86cf5b2878f9?format=webp&width=800"
-            alt="White gold clover necklace"
-            className="w-18 h-18 object-contain animate-bounce shadow-lg rounded-full"
+            src="https://images.pexels.com/photos/12924123/pexels-photo-12924123.jpeg"
+            alt="White lilies floating"
+            className="w-16 h-20 object-cover animate-bounce shadow-lg rounded-lg border border-white/50"
             style={{ animationDelay: "0.5s" }}
           />
         </div>
-        <div className="absolute bottom-32 left-1/4 hidden xl:block opacity-30">
+        <div className="absolute bottom-32 left-1/4 hidden xl:block opacity-20">
           <img
-            src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fad71e3b8a0b74bd7bdf9c6564286c0b8?format=webp&width=800"
-            alt="Pink luxury lingerie"
-            className="w-16 h-16 object-contain animate-pulse rounded-lg"
+            src="https://images.pexels.com/photos/32731193/pexels-photo-32731193.jpeg"
+            alt="Orange tulips floating"
+            className="w-18 h-12 object-cover animate-pulse rounded-full shadow-lg border border-orange-200/50"
             style={{ animationDelay: "1s" }}
           />
         </div>
-        <div className="absolute bottom-20 right-1/3 hidden xl:block opacity-25">
+        <div className="absolute bottom-20 right-1/3 hidden xl:block opacity-18">
           <img
-            src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F98c9162090064a05a85343bf31be8930?format=webp&width=800"
-            alt="Blue evil eye bracelet"
-            className="w-14 h-14 object-contain animate-bounce rounded-full"
+            src="https://images.pexels.com/photos/32745902/pexels-photo-32745902.jpeg"
+            alt="Pink roses accent"
+            className="w-14 h-10 object-cover animate-bounce rounded-full shadow-lg border border-pink-200/30"
             style={{ animationDelay: "1.5s" }}
           />
         </div>
