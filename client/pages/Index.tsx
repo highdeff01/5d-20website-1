@@ -32,50 +32,63 @@ export default function Index() {
       {/* Realistic Flower Decorations at Top */}
       <div className="fixed top-0 left-0 right-0 z-[60] pointer-events-none">
         <div className="relative h-40 overflow-hidden">
-          {/* Left side - Pink roses */}
-          <div className="absolute top-2 left-4 opacity-60">
+          {/* Left side - Pink roses isolated */}
+          <div className="absolute top-2 left-4 opacity-70">
             <img
-              src="https://images.pexels.com/photos/32745902/pexels-photo-32745902.jpeg"
-              alt="Pink roses bouquet"
-              className="w-24 h-16 object-cover rounded-full animate-pulse border-2 border-pink-200/50"
+              src="https://images.pexels.com/photos/7291705/pexels-photo-7291705.jpeg"
+              alt="Pink roses isolated"
+              className="w-28 h-20 object-contain animate-pulse drop-shadow-lg"
+              style={{ filter: "brightness(1.1) contrast(1.2)" }}
             />
           </div>
 
-          {/* Center - White lilies */}
-          <div className="absolute top-1 left-1/2 transform -translate-x-1/2 opacity-65">
+          {/* Center - Pink lilies isolated */}
+          <div className="absolute top-1 left-1/2 transform -translate-x-1/2 opacity-75">
             <img
-              src="https://images.pexels.com/photos/12924123/pexels-photo-12924123.jpeg"
-              alt="White lilies in bloom"
-              className="w-20 h-24 object-cover rounded-lg animate-bounce border-2 border-white/50"
-              style={{ animationDelay: "1s" }}
+              src="https://images.pexels.com/photos/132466/pexels-photo-132466.jpeg"
+              alt="Pink lilies isolated"
+              className="w-24 h-28 object-contain animate-bounce drop-shadow-lg"
+              style={{
+                animationDelay: "1s",
+                filter: "brightness(1.1) contrast(1.2)",
+              }}
             />
           </div>
 
-          {/* Right side - Orange tulips */}
-          <div className="absolute top-2 right-4 opacity-60">
+          {/* Right side - Orange flowers isolated */}
+          <div className="absolute top-2 right-4 opacity-70">
             <img
-              src="https://images.pexels.com/photos/32731193/pexels-photo-32731193.jpeg"
-              alt="Orange tulips in spring"
-              className="w-24 h-16 object-cover rounded-full animate-pulse border-2 border-orange-200/50"
-              style={{ animationDelay: "2s" }}
+              src="https://images.pexels.com/photos/65589/flower-orange-bright-garden-flower-65589.jpeg"
+              alt="Orange flowers isolated"
+              className="w-28 h-20 object-contain animate-pulse drop-shadow-lg"
+              style={{
+                animationDelay: "2s",
+                filter: "brightness(1.1) contrast(1.2)",
+              }}
             />
           </div>
 
           {/* Additional smaller decorative flowers */}
-          <div className="absolute top-6 left-1/4 opacity-40">
+          <div className="absolute top-6 left-1/4 opacity-50">
             <img
-              src="https://images.pexels.com/photos/32745902/pexels-photo-32745902.jpeg"
+              src="https://images.pexels.com/photos/7291705/pexels-photo-7291705.jpeg"
               alt="Pink roses accent"
-              className="w-16 h-12 object-cover rounded-full animate-bounce border border-pink-200/30"
-              style={{ animationDelay: "0.5s" }}
+              className="w-20 h-14 object-contain animate-bounce drop-shadow-md"
+              style={{
+                animationDelay: "0.5s",
+                filter: "brightness(1.1) contrast(1.2)",
+              }}
             />
           </div>
-          <div className="absolute top-4 right-1/4 opacity-45">
+          <div className="absolute top-4 right-1/4 opacity-55">
             <img
-              src="https://images.pexels.com/photos/12924123/pexels-photo-12924123.jpeg"
-              alt="White lilies accent"
-              className="w-14 h-18 object-cover rounded-lg animate-pulse border border-white/30"
-              style={{ animationDelay: "1.5s" }}
+              src="https://images.pexels.com/photos/132466/pexels-photo-132466.jpeg"
+              alt="Pink lilies accent"
+              className="w-18 h-22 object-contain animate-pulse drop-shadow-md"
+              style={{
+                animationDelay: "1.5s",
+                filter: "brightness(1.1) contrast(1.2)",
+              }}
             />
           </div>
         </div>
