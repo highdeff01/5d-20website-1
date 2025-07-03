@@ -408,6 +408,445 @@ export default function Index() {
         </div>
       </section>
 
+      {/* Featured Products from Each Category */}
+      <section className="py-20 bg-white">
+        <div className="container mx-auto px-6">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-pink-600 to-purple-600 bg-clip-text text-transparent">
+              Featured Products
+            </h2>
+            <p className="text-xl text-gray-700 max-w-3xl mx-auto">
+              Discover our handpicked selection from each category, featuring
+              the latest designs and premium quality craftsmanship
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
+            {/* Black Elegant Dress - Clothing */}
+            <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-gradient-to-br from-gray-50 to-slate-100 relative cursor-move">
+              <div className="relative overflow-hidden">
+                <img
+                  src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F0822c9a99e90454e90fb2668b0c76933?format=webp&width=800"
+                  alt="Black Elegant Dress"
+                  className="w-full h-96 object-contain group-hover:scale-105 transition-transform duration-500 p-6"
+                  style={{
+                    filter: "brightness(1.2) contrast(1.3) saturate(1.1)",
+                    mixBlendMode: "multiply",
+                    backgroundColor: "transparent",
+                  }}
+                />
+                <div className="absolute top-4 left-4">
+                  <Badge className="bg-black text-white">✨ New Arrival</Badge>
+                </div>
+                <div className="absolute top-4 right-4 flex space-x-2">
+                  <Button
+                    size="sm"
+                    variant="secondary"
+                    className="h-10 w-10 p-0"
+                  >
+                    <Heart className="w-5 h-5" />
+                  </Button>
+                </div>
+              </div>
+              <CardContent className="p-6">
+                <div className="flex justify-between items-start mb-3">
+                  <h3 className="text-xl font-bold">Black Elegance Dress</h3>
+                  <span className="text-xl font-bold text-gray-800">$285</span>
+                </div>
+                <p className="text-gray-600 text-base mb-4">
+                  Sophisticated black dress with premium fabric and elegant
+                  silhouette
+                </p>
+                <div className="flex space-x-2 mb-4">
+                  <Badge variant="outline" className="text-sm">
+                    Clothing
+                  </Badge>
+                  <Badge variant="outline" className="text-sm">
+                    Premium
+                  </Badge>
+                </div>
+                <Link to="/shop/clothing">
+                  <Button className="w-full text-lg py-3 bg-gradient-to-r from-gray-700 to-black hover:from-gray-800 hover:to-gray-900">
+                    Shop Now
+                  </Button>
+                </Link>
+              </CardContent>
+            </Card>
+
+            {/* Blue Tie-Dye Dress - Clothing */}
+            <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-gradient-to-br from-blue-50 to-cyan-100 relative cursor-move">
+              <div className="relative overflow-hidden">
+                <img
+                  src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fa1c557bde8fe4b8bbd85882c9aaa8df3?format=webp&width=800"
+                  alt="Blue Tie-Dye Dress"
+                  className="w-full h-96 object-contain group-hover:scale-105 transition-transform duration-500 p-6"
+                  style={{
+                    filter: "brightness(1.2) contrast(1.3) saturate(1.1)",
+                    mixBlendMode: "multiply",
+                    backgroundColor: "transparent",
+                  }}
+                />
+                <div className="absolute top-4 left-4">
+                  <Badge className="bg-blue-500 text-white">🎨 Artistic</Badge>
+                </div>
+                <div className="absolute top-4 right-4 flex space-x-2">
+                  <Button
+                    size="sm"
+                    variant="secondary"
+                    className="h-10 w-10 p-0"
+                  >
+                    <Heart className="w-5 h-5" />
+                  </Button>
+                </div>
+              </div>
+              <CardContent className="p-6">
+                <div className="flex justify-between items-start mb-3">
+                  <h3 className="text-xl font-bold">Ocean Dreams Dress</h3>
+                  <span className="text-xl font-bold text-blue-600">$320</span>
+                </div>
+                <p className="text-gray-600 text-base mb-4">
+                  Stunning blue tie-dye pattern with flowing design and
+                  comfortable fit
+                </p>
+                <div className="flex space-x-2 mb-4">
+                  <Badge variant="outline" className="text-sm">
+                    Clothing
+                  </Badge>
+                  <Badge variant="outline" className="text-sm">
+                    Artistic
+                  </Badge>
+                </div>
+                <Link to="/shop/clothing">
+                  <Button className="w-full text-lg py-3 bg-gradient-to-r from-blue-500 to-cyan-600 hover:from-blue-600 hover:to-cyan-700">
+                    Shop Now
+                  </Button>
+                </Link>
+              </CardContent>
+            </Card>
+
+            {/* Rainbow Tie-Dye Scarf - Accessories */}
+            <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-gradient-to-br from-yellow-50 to-orange-100 relative cursor-move">
+              <div className="relative overflow-hidden">
+                <img
+                  src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F1856dd4a29f54d25aab2a1f95437b145?format=webp&width=800"
+                  alt="Rainbow Tie-Dye Scarf"
+                  className="w-full h-96 object-contain group-hover:scale-105 transition-transform duration-500 p-6"
+                  style={{
+                    filter: "brightness(1.2) contrast(1.3) saturate(1.1)",
+                    mixBlendMode: "multiply",
+                    backgroundColor: "transparent",
+                  }}
+                />
+                <div className="absolute top-4 left-4">
+                  <Badge className="bg-rainbow bg-gradient-to-r from-red-500 via-yellow-500 to-purple-500 text-white">
+                    🌈 Rainbow
+                  </Badge>
+                </div>
+                <div className="absolute top-4 right-4 flex space-x-2">
+                  <Button
+                    size="sm"
+                    variant="secondary"
+                    className="h-10 w-10 p-0"
+                  >
+                    <Heart className="w-5 h-5" />
+                  </Button>
+                </div>
+              </div>
+              <CardContent className="p-6">
+                <div className="flex justify-between items-start mb-3">
+                  <h3 className="text-xl font-bold">Rainbow Burst Scarf</h3>
+                  <span className="text-xl font-bold text-orange-600">
+                    $185
+                  </span>
+                </div>
+                <p className="text-gray-600 text-base mb-4">
+                  Vibrant rainbow tie-dye scarf with soft fabric and stunning
+                  color blend
+                </p>
+                <div className="flex space-x-2 mb-4">
+                  <Badge variant="outline" className="text-sm">
+                    Accessories
+                  </Badge>
+                  <Badge variant="outline" className="text-sm">
+                    Colorful
+                  </Badge>
+                </div>
+                <Link to="/shop/shoes-accessories">
+                  <Button className="w-full text-lg py-3 bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-600 hover:to-red-700">
+                    Shop Now
+                  </Button>
+                </Link>
+              </CardContent>
+            </Card>
+
+            {/* Blue Patterned Top - Clothing */}
+            <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-gradient-to-br from-teal-50 to-blue-100 relative cursor-move">
+              <div className="relative overflow-hidden">
+                <img
+                  src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F96d971342d9f489a899785b4254dba6c?format=webp&width=800"
+                  alt="Blue Patterned Top"
+                  className="w-full h-96 object-contain group-hover:scale-105 transition-transform duration-500 p-6"
+                  style={{
+                    filter: "brightness(1.2) contrast(1.3) saturate(1.1)",
+                    mixBlendMode: "multiply",
+                    backgroundColor: "transparent",
+                  }}
+                />
+                <div className="absolute top-4 left-4">
+                  <Badge className="bg-teal-500 text-white">🌊 Pattern</Badge>
+                </div>
+                <div className="absolute top-4 right-4 flex space-x-2">
+                  <Button
+                    size="sm"
+                    variant="secondary"
+                    className="h-10 w-10 p-0"
+                  >
+                    <Heart className="w-5 h-5" />
+                  </Button>
+                </div>
+              </div>
+              <CardContent className="p-6">
+                <div className="flex justify-between items-start mb-3">
+                  <h3 className="text-xl font-bold">Azure Pattern Top</h3>
+                  <span className="text-xl font-bold text-teal-600">$245</span>
+                </div>
+                <p className="text-gray-600 text-base mb-4">
+                  Intricate blue pattern design with comfortable fit and elegant
+                  style
+                </p>
+                <div className="flex space-x-2 mb-4">
+                  <Badge variant="outline" className="text-sm">
+                    Clothing
+                  </Badge>
+                  <Badge variant="outline" className="text-sm">
+                    Patterned
+                  </Badge>
+                </div>
+                <Link to="/shop/clothing">
+                  <Button className="w-full text-lg py-3 bg-gradient-to-r from-teal-500 to-blue-600 hover:from-teal-600 hover:to-blue-700">
+                    Shop Now
+                  </Button>
+                </Link>
+              </CardContent>
+            </Card>
+
+            {/* Red Plaid Robe - Home & Kitchen */}
+            <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-gradient-to-br from-red-50 to-rose-100 relative cursor-move">
+              <div className="relative overflow-hidden">
+                <img
+                  src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F43bf2e35e44b458fb944c73fb35a5605?format=webp&width=800"
+                  alt="Red Plaid Robe"
+                  className="w-full h-96 object-contain group-hover:scale-105 transition-transform duration-500 p-6"
+                  style={{
+                    filter: "brightness(1.2) contrast(1.3) saturate(1.1)",
+                    mixBlendMode: "multiply",
+                    backgroundColor: "transparent",
+                  }}
+                />
+                <div className="absolute top-4 left-4">
+                  <Badge className="bg-red-500 text-white">🏠 Comfort</Badge>
+                </div>
+                <div className="absolute top-4 right-4 flex space-x-2">
+                  <Button
+                    size="sm"
+                    variant="secondary"
+                    className="h-10 w-10 p-0"
+                  >
+                    <Heart className="w-5 h-5" />
+                  </Button>
+                </div>
+              </div>
+              <CardContent className="p-6">
+                <div className="flex justify-between items-start mb-3">
+                  <h3 className="text-xl font-bold">Classic Plaid Robe</h3>
+                  <span className="text-xl font-bold text-red-600">$165</span>
+                </div>
+                <p className="text-gray-600 text-base mb-4">
+                  Cozy red plaid robe perfect for relaxing at home with premium
+                  comfort
+                </p>
+                <div className="flex space-x-2 mb-4">
+                  <Badge variant="outline" className="text-sm">
+                    Home & Kitchen
+                  </Badge>
+                  <Badge variant="outline" className="text-sm">
+                    Comfort
+                  </Badge>
+                </div>
+                <Link to="/shop/home-kitchen">
+                  <Button className="w-full text-lg py-3 bg-gradient-to-r from-red-500 to-rose-600 hover:from-red-600 hover:to-rose-700">
+                    Shop Now
+                  </Button>
+                </Link>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* New Arrivals Section */}
+      <section className="py-20 bg-gradient-to-br from-pink-50 via-purple-50 to-pink-100">
+        <div className="container mx-auto px-6">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
+              New Additions
+            </h2>
+            <p className="text-xl text-gray-700 max-w-3xl mx-auto">
+              Fresh arrivals from our latest collections, featuring innovative
+              designs and seasonal favorites
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
+            {/* Repeat the same products with "New" badges and different styling */}
+            <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-white relative cursor-move">
+              <div className="relative overflow-hidden">
+                <img
+                  src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fa1c557bde8fe4b8bbd85882c9aaa8df3?format=webp&width=800"
+                  alt="Ocean Dreams Collection"
+                  className="w-full h-80 object-contain group-hover:scale-105 transition-transform duration-500 p-4"
+                  style={{
+                    filter: "brightness(1.2) contrast(1.3) saturate(1.1)",
+                    mixBlendMode: "multiply",
+                    backgroundColor: "transparent",
+                  }}
+                />
+                <div className="absolute top-3 left-3">
+                  <Badge className="bg-green-500 text-white text-sm">
+                    ✨ Just Added
+                  </Badge>
+                </div>
+              </div>
+              <CardContent className="p-4">
+                <h3 className="text-lg font-bold mb-2">
+                  Ocean Dreams Collection
+                </h3>
+                <p className="text-gray-600 text-sm mb-3">
+                  Flowing designs inspired by ocean waves
+                </p>
+                <span className="text-lg font-bold text-primary">$320</span>
+              </CardContent>
+            </Card>
+
+            <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-white relative cursor-move">
+              <div className="relative overflow-hidden">
+                <img
+                  src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F1856dd4a29f54d25aab2a1f95437b145?format=webp&width=800"
+                  alt="Rainbow Burst Collection"
+                  className="w-full h-80 object-contain group-hover:scale-105 transition-transform duration-500 p-4"
+                  style={{
+                    filter: "brightness(1.2) contrast(1.3) saturate(1.1)",
+                    mixBlendMode: "multiply",
+                    backgroundColor: "transparent",
+                  }}
+                />
+                <div className="absolute top-3 left-3">
+                  <Badge className="bg-green-500 text-white text-sm">
+                    ✨ Just Added
+                  </Badge>
+                </div>
+              </div>
+              <CardContent className="p-4">
+                <h3 className="text-lg font-bold mb-2">
+                  Rainbow Burst Collection
+                </h3>
+                <p className="text-gray-600 text-sm mb-3">
+                  Vibrant colors that celebrate life
+                </p>
+                <span className="text-lg font-bold text-primary">$185</span>
+              </CardContent>
+            </Card>
+
+            <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-white relative cursor-move">
+              <div className="relative overflow-hidden">
+                <img
+                  src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F96d971342d9f489a899785b4254dba6c?format=webp&width=800"
+                  alt="Azure Pattern Collection"
+                  className="w-full h-80 object-contain group-hover:scale-105 transition-transform duration-500 p-4"
+                  style={{
+                    filter: "brightness(1.2) contrast(1.3) saturate(1.1)",
+                    mixBlendMode: "multiply",
+                    backgroundColor: "transparent",
+                  }}
+                />
+                <div className="absolute top-3 left-3">
+                  <Badge className="bg-green-500 text-white text-sm">
+                    ✨ Just Added
+                  </Badge>
+                </div>
+              </div>
+              <CardContent className="p-4">
+                <h3 className="text-lg font-bold mb-2">
+                  Azure Pattern Collection
+                </h3>
+                <p className="text-gray-600 text-sm mb-3">
+                  Intricate patterns with modern appeal
+                </p>
+                <span className="text-lg font-bold text-primary">$245</span>
+              </CardContent>
+            </Card>
+
+            <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-white relative cursor-move">
+              <div className="relative overflow-hidden">
+                <img
+                  src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F43bf2e35e44b458fb944c73fb35a5605?format=webp&width=800"
+                  alt="Classic Comfort Collection"
+                  className="w-full h-80 object-contain group-hover:scale-105 transition-transform duration-500 p-4"
+                  style={{
+                    filter: "brightness(1.2) contrast(1.3) saturate(1.1)",
+                    mixBlendMode: "multiply",
+                    backgroundColor: "transparent",
+                  }}
+                />
+                <div className="absolute top-3 left-3">
+                  <Badge className="bg-green-500 text-white text-sm">
+                    ✨ Just Added
+                  </Badge>
+                </div>
+              </div>
+              <CardContent className="p-4">
+                <h3 className="text-lg font-bold mb-2">
+                  Classic Comfort Collection
+                </h3>
+                <p className="text-gray-600 text-sm mb-3">
+                  Timeless plaid for cozy moments
+                </p>
+                <span className="text-lg font-bold text-primary">$165</span>
+              </CardContent>
+            </Card>
+
+            <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-white relative cursor-move">
+              <div className="relative overflow-hidden">
+                <img
+                  src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F0822c9a99e90454e90fb2668b0c76933?format=webp&width=800"
+                  alt="Black Elegance Collection"
+                  className="w-full h-80 object-contain group-hover:scale-105 transition-transform duration-500 p-4"
+                  style={{
+                    filter: "brightness(1.2) contrast(1.3) saturate(1.1)",
+                    mixBlendMode: "multiply",
+                    backgroundColor: "transparent",
+                  }}
+                />
+                <div className="absolute top-3 left-3">
+                  <Badge className="bg-green-500 text-white text-sm">
+                    ✨ Just Added
+                  </Badge>
+                </div>
+              </div>
+              <CardContent className="p-4">
+                <h3 className="text-lg font-bold mb-2">
+                  Black Elegance Collection
+                </h3>
+                <p className="text-gray-600 text-sm mb-3">
+                  Sophisticated black pieces for any occasion
+                </p>
+                <span className="text-lg font-bold text-primary">$285</span>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
       {/* Featured Collections */}
       <section className="py-24 bg-white">
         <div className="container mx-auto px-6">
