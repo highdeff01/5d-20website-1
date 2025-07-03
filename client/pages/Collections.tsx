@@ -239,8 +239,8 @@ export default function Collections() {
             <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-gradient-to-br from-purple-50 to-violet-100">
               <div className="relative overflow-hidden">
                 <img
-                  src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F98c9162090064a05a85343bf31be8930?format=webp&width=800"
-                  alt="Blue evil eye protective bracelet"
+                  src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F58b088204c5941629cce86cf5b2878f9?format=webp&width=800"
+                  alt="Gold clover necklace jewelry"
                   className="w-full h-80 object-contain group-hover:scale-105 transition-transform duration-500 p-8"
                   style={{
                     filter: "brightness(1.2) contrast(1.3) saturate(1.1)",
@@ -291,8 +291,8 @@ export default function Collections() {
             <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-gradient-to-br from-rose-50 to-pink-100">
               <div className="relative overflow-hidden">
                 <img
-                  src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fad71e3b8a0b74bd7bdf9c6564286c0b8?format=webp&width=800"
-                  alt="Pink luxury lingerie"
+                  src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F98c9162090064a05a85343bf31be8930?format=webp&width=800"
+                  alt="Blue evil eye protective bracelet"
                   className="w-full h-80 object-contain group-hover:scale-105 transition-transform duration-500 p-8"
                   style={{
                     filter: "brightness(1.2) contrast(1.3) saturate(1.1)",
