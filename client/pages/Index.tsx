@@ -1623,6 +1623,7 @@ export default function Index() {
                   variant="outline"
                   size="sm"
                   className="border-pink-300/30 text-pink-200 hover:bg-pink-200 hover:text-purple-900"
+                  onClick={() => setShowSocialPopup(true)}
                 >
                   Follow Us
                 </Button>
@@ -1635,36 +1636,44 @@ export default function Index() {
               </h4>
               <ul className="space-y-3">
                 <li>
-                  <a
-                    href="#"
+                  <Link
+                    to="/shop/jewelry"
                     className="opacity-75 hover:opacity-100 hover:text-pink-200 transition-all"
                   >
-                    Rose Garden
-                  </a>
+                    Jewelry
+                  </Link>
                 </li>
                 <li>
-                  <a
-                    href="#"
+                  <Link
+                    to="/shop/home-kitchen"
                     className="opacity-75 hover:opacity-100 hover:text-pink-200 transition-all"
                   >
-                    Jewelry & Accessories
-                  </a>
+                    Home & Kitchen
+                  </Link>
                 </li>
                 <li>
-                  <a
-                    href="#"
+                  <Link
+                    to="/shop/clothing"
                     className="opacity-75 hover:opacity-100 hover:text-pink-200 transition-all"
                   >
-                    Luxury Handbags
-                  </a>
+                    Clothing
+                  </Link>
                 </li>
                 <li>
-                  <a
-                    href="#"
+                  <Link
+                    to="/shop/shoes-accessories"
                     className="opacity-75 hover:opacity-100 hover:text-pink-200 transition-all"
                   >
-                    Floral Couture
-                  </a>
+                    Shoes & Accessories
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to="/shop/beauty"
+                    className="opacity-75 hover:opacity-100 hover:text-pink-200 transition-all"
+                  >
+                    Beauty
+                  </Link>
                 </li>
               </ul>
             </div>
