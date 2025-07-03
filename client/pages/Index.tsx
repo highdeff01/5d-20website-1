@@ -755,7 +755,7 @@ export default function Index() {
                   >
                     Add to Cart
                   </Button>
-                  <Link to="/shop/clothing">
+                  <Link to="/product/azure-pattern-top">
                     <Button variant="outline" className="px-6 py-3">
                       View
                     </Button>
