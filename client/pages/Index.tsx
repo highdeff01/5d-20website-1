@@ -551,11 +551,28 @@ export default function Index() {
                     Artistic
                   </Badge>
                 </div>
-                <Link to="/shop/clothing">
-                  <Button className="w-full text-lg py-3 bg-gradient-to-r from-blue-500 to-cyan-600 hover:from-blue-600 hover:to-cyan-700">
-                    Shop Now
+                <div className="flex space-x-2">
+                  <Button
+                    onClick={() =>
+                      handleAddToCart({
+                        id: "ocean-dreams-dress",
+                        name: "Ocean Dreams Dress",
+                        price: 320,
+                        image:
+                          "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fa1c557bde8fe4b8bbd85882c9aaa8df3?format=webp&width=800",
+                        category: "Clothing",
+                      })
+                    }
+                    className="flex-1 text-lg py-3 bg-gradient-to-r from-blue-500 to-cyan-600 hover:from-blue-600 hover:to-cyan-700"
+                  >
+                    Add to Cart
                   </Button>
-                </Link>
+                  <Link to="/shop/clothing">
+                    <Button variant="outline" className="px-6 py-3">
+                      View
+                    </Button>
+                  </Link>
+                </div>
               </CardContent>
             </Card>
 
@@ -606,11 +623,28 @@ export default function Index() {
                     Colorful
                   </Badge>
                 </div>
-                <Link to="/shop/shoes-accessories">
-                  <Button className="w-full text-lg py-3 bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-600 hover:to-red-700">
-                    Shop Now
+                <div className="flex space-x-2">
+                  <Button
+                    onClick={() =>
+                      handleAddToCart({
+                        id: "rainbow-burst-scarf",
+                        name: "Rainbow Burst Scarf",
+                        price: 185,
+                        image:
+                          "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F1856dd4a29f54d25aab2a1f95437b145?format=webp&width=800",
+                        category: "Shoes & Accessories",
+                      })
+                    }
+                    className="flex-1 text-lg py-3 bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-600 hover:to-red-700"
+                  >
+                    Add to Cart
                   </Button>
-                </Link>
+                  <Link to="/shop/shoes-accessories">
+                    <Button variant="outline" className="px-6 py-3">
+                      View
+                    </Button>
+                  </Link>
+                </div>
               </CardContent>
             </Card>
 
@@ -657,11 +691,28 @@ export default function Index() {
                     Patterned
                   </Badge>
                 </div>
-                <Link to="/shop/clothing">
-                  <Button className="w-full text-lg py-3 bg-gradient-to-r from-teal-500 to-blue-600 hover:from-teal-600 hover:to-blue-700">
-                    Shop Now
+                <div className="flex space-x-2">
+                  <Button
+                    onClick={() =>
+                      handleAddToCart({
+                        id: "azure-pattern-top",
+                        name: "Azure Pattern Top",
+                        price: 245,
+                        image:
+                          "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F96d971342d9f489a899785b4254dba6c?format=webp&width=800",
+                        category: "Clothing",
+                      })
+                    }
+                    className="flex-1 text-lg py-3 bg-gradient-to-r from-teal-500 to-blue-600 hover:from-teal-600 hover:to-blue-700"
+                  >
+                    Add to Cart
                   </Button>
-                </Link>
+                  <Link to="/shop/clothing">
+                    <Button variant="outline" className="px-6 py-3">
+                      View
+                    </Button>
+                  </Link>
+                </div>
               </CardContent>
             </Card>
 
@@ -708,11 +759,28 @@ export default function Index() {
                     Comfort
                   </Badge>
                 </div>
-                <Link to="/shop/home-kitchen">
-                  <Button className="w-full text-lg py-3 bg-gradient-to-r from-red-500 to-rose-600 hover:from-red-600 hover:to-rose-700">
-                    Shop Now
+                <div className="flex space-x-2">
+                  <Button
+                    onClick={() =>
+                      handleAddToCart({
+                        id: "classic-plaid-robe",
+                        name: "Classic Plaid Robe",
+                        price: 165,
+                        image:
+                          "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F43bf2e35e44b458fb944c73fb35a5605?format=webp&width=800",
+                        category: "Home & Kitchen",
+                      })
+                    }
+                    className="flex-1 text-lg py-3 bg-gradient-to-r from-red-500 to-rose-600 hover:from-red-600 hover:to-rose-700"
+                  >
+                    Add to Cart
                   </Button>
-                </Link>
+                  <Link to="/shop/home-kitchen">
+                    <Button variant="outline" className="px-6 py-3">
+                      View
+                    </Button>
+                  </Link>
+                </div>
               </CardContent>
             </Card>
           </div>
