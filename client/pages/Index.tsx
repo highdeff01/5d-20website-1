@@ -1268,21 +1268,28 @@ export default function Index() {
                   Summer elegance with daisy embellishments
                 </p>
                 <span className="text-lg font-bold text-blue-600">$295</span>
-                <Button
-                  onClick={() =>
-                    handleAddToCart({
-                      id: "blue-daisy-dress",
-                      name: "Blue Daisy Dress",
-                      price: 295,
-                      image:
-                        "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fc15060186fc94e5586b70291e8647e98?format=webp&width=800",
-                      category: "Clothing",
-                    })
-                  }
-                  className="w-full mt-3 bg-blue-500 hover:bg-blue-600"
-                >
-                  Add to Cart
-                </Button>
+                <div className="flex space-x-2 mt-3">
+                  <Button
+                    onClick={() =>
+                      handleAddToCart({
+                        id: "blue-daisy-dress",
+                        name: "Blue Daisy Dress",
+                        price: 295,
+                        image:
+                          "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fc15060186fc94e5586b70291e8647e98?format=webp&width=800",
+                        category: "Clothing",
+                      })
+                    }
+                    className="flex-1 bg-blue-500 hover:bg-blue-600"
+                  >
+                    Add to Cart
+                  </Button>
+                  <Link to="/product/blue-daisy-dress">
+                    <Button variant="outline" size="sm">
+                      View
+                    </Button>
+                  </Link>
+                </div>
               </CardContent>
             </Card>
 
