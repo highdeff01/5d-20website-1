@@ -17,17 +17,6 @@ export default function Jewelry() {
   const products = [
     {
       id: 1,
-      name: "Blue Evil Eye Bracelet",
-      price: "$890",
-      image:
-        "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F98c9162090064a05a85343bf31be8930?format=webp&width=800",
-      description:
-        "Protective evil eye bracelet with premium blue stones and sterling silver setting.",
-      rating: 5,
-      isNew: true,
-    },
-    {
-      id: 2,
       name: "Gold Clover Necklace",
       price: "$1,200",
       image:
@@ -36,6 +25,17 @@ export default function Jewelry() {
         "18k gold four-leaf clover necklace symbolizing luck and prosperity.",
       rating: 5,
       isBestseller: true,
+    },
+    {
+      id: 2,
+      name: "Blue Evil Eye Bracelet",
+      price: "$890",
+      image:
+        "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F98c9162090064a05a85343bf31be8930?format=webp&width=800",
+      description:
+        "Protective evil eye bracelet with premium blue stones and sterling silver setting.",
+      rating: 5,
+      isNew: true,
     },
     {
       id: 3,
@@ -139,17 +139,48 @@ export default function Jewelry() {
                 >
                   COLLECTIONS
                 </Link>
+                <div className="relative group">
+                  <span className="hover:text-primary transition-colors cursor-pointer">
+                    SHOP
+                  </span>
+                  <div className="absolute top-full left-0 w-48 bg-white shadow-lg border border-gray-200 rounded-md py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                    <Link
+                      to="/shop/jewelry"
+                      className="block px-4 py-2 text-gray-700 hover:bg-gray-100"
+                    >
+                      Jewelry
+                    </Link>
+                    <Link
+                      to="/shop/home-kitchen"
+                      className="block px-4 py-2 text-gray-700 hover:bg-gray-100"
+                    >
+                      Home & Kitchen
+                    </Link>
+                    <Link
+                      to="/shop/clothing"
+                      className="block px-4 py-2 text-gray-700 hover:bg-gray-100"
+                    >
+                      Clothing
+                    </Link>
+                    <Link
+                      to="/shop/shoes-accessories"
+                      className="block px-4 py-2 text-gray-700 hover:bg-gray-100"
+                    >
+                      Shoes & Accessories
+                    </Link>
+                    <Link
+                      to="/shop/beauty"
+                      className="block px-4 py-2 text-gray-700 hover:bg-gray-100"
+                    >
+                      Beauty
+                    </Link>
+                  </div>
+                </div>
                 <a
                   href="#about"
                   className="hover:text-primary transition-colors"
                 >
                   ABOUT
-                </a>
-                <a
-                  href="#atelier"
-                  className="hover:text-primary transition-colors"
-                >
-                  ATELIER
                 </a>
                 <a
                   href="#contact"
@@ -191,16 +222,16 @@ export default function Jewelry() {
 
           <div className="text-center mb-12">
             <Badge className="mb-4 bg-purple-500 text-white text-lg px-6 py-2">
-              ✨ Fine Jewelry
+              ✨ Jewelry
             </Badge>
             <h1 className="text-5xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-purple-600 to-violet-600 bg-clip-text text-transparent">
-              Protective Luxury
+              Fine Jewelry Collection
             </h1>
             <p className="text-xl text-gray-700 max-w-3xl mx-auto">
-              Exquisite protective jewelry featuring evil eye designs and
-              spiritual motifs, combining ancient wisdom with elegant luxury
+              Exquisite jewelry featuring protective designs and spiritual
+              motifs, combining ancient wisdom with elegant luxury
               craftsmanship. Each piece is carefully designed to offer both
-              beauty and protection.
+              beauty and meaning.
             </p>
           </div>
 
@@ -330,39 +361,47 @@ export default function Jewelry() {
             </div>
             <div>
               <h4 className="text-lg font-semibold mb-6 text-pink-200">
-                Collections
+                Shop Categories
               </h4>
               <ul className="space-y-3">
-                <li>
-                  <Link
-                    to="/shop/handbags"
-                    className="opacity-75 hover:opacity-100 hover:text-pink-200 transition-all"
-                  >
-                    Textured Elegance
-                  </Link>
-                </li>
                 <li>
                   <Link
                     to="/shop/jewelry"
                     className="opacity-75 hover:opacity-100 hover:text-pink-200 transition-all"
                   >
-                    Fine Jewelry
+                    Jewelry
                   </Link>
                 </li>
                 <li>
                   <Link
-                    to="/shop/intimate"
+                    to="/shop/home-kitchen"
                     className="opacity-75 hover:opacity-100 hover:text-pink-200 transition-all"
                   >
-                    Silk & Lace
+                    Home & Kitchen
                   </Link>
                 </li>
                 <li>
                   <Link
-                    to="/shop/activewear"
+                    to="/shop/clothing"
                     className="opacity-75 hover:opacity-100 hover:text-pink-200 transition-all"
                   >
-                    Athletic Chic
+                    Clothing
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to="/shop/shoes-accessories"
+                    className="opacity-75 hover:opacity-100 hover:text-pink-200 transition-all"
+                  >
+                    Shoes & Accessories
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to="/shop/beauty"
+                    className="opacity-75 hover:opacity-100 hover:text-pink-200 transition-all"
+                  >
+                    Beauty
                   </Link>
                 </li>
               </ul>
