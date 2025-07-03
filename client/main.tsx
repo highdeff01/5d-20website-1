@@ -9,6 +9,10 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import Collections from "./pages/Collections";
 import NotFound from "./pages/NotFound";
+import Handbags from "./pages/shop/Handbags";
+import Jewelry from "./pages/shop/Jewelry";
+import Intimate from "./pages/shop/Intimate";
+import Activewear from "./pages/shop/Activewear";
 
 const queryClient = new QueryClient();
 
@@ -21,6 +25,10 @@ const App = () => (
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/collections" element={<Collections />} />
+          <Route path="/shop/handbags" element={<Handbags />} />
+          <Route path="/shop/jewelry" element={<Jewelry />} />
+          <Route path="/shop/intimate" element={<Intimate />} />
+          <Route path="/shop/activewear" element={<Activewear />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
