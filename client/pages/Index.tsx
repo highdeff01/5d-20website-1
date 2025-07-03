@@ -37,6 +37,8 @@ export default function Index() {
     category: string;
   }) => {
     addToCart(productData);
+    setAddedToCartItem(productData.name);
+    setTimeout(() => setAddedToCartItem(null), 3000);
   };
 
   return (
