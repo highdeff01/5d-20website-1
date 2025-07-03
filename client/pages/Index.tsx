@@ -1,6 +1,8 @@
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { useState } from "react";
 import {
   ArrowRight,
   Star,
@@ -18,6 +20,10 @@ import SocialMediaPopup from "@/components/SocialMediaPopup";
 import { useShoppingCart } from "@/hooks/useShoppingCart";
 
 export default function Index() {
+  const [searchQuery, setSearchQuery] = useState("");
+  const [showSearchInput, setShowSearchInput] = useState(false);
+  const [showSocialPopup, setShowSocialPopup] = useState(false);
+
   const { cartItems, addToCart, updateQuantity, removeItem, handleCheckout } =
     useShoppingCart();
 
