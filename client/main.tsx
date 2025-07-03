@@ -15,6 +15,7 @@ import Clothing from "./pages/shop/Clothing";
 import ShoesAccessories from "./pages/shop/ShoesAccessories";
 import Beauty from "./pages/shop/Beauty";
 import ProductUpload from "./pages/admin/ProductUpload";
+import SocialAccounts from "./pages/SocialAccounts";
 
 const queryClient = new QueryClient();
 
@@ -36,6 +37,7 @@ const App = () => (
           />
           <Route path="/shop/beauty" element={<Beauty />} />
           <Route path="/admin/products" element={<ProductUpload />} />
+          <Route path="/social-accounts" element={<SocialAccounts />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
