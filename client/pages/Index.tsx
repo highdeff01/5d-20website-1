@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import ShoppingCart from "@/components/ShoppingCart";
+import SocialMediaPopup from "@/components/SocialMediaPopup";
 import { useShoppingCart } from "@/hooks/useShoppingCart";
 
 export default function Index() {
