@@ -1095,12 +1095,12 @@ export default function Index() {
 
             {/* Shoes & Accessories */}
             <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-gradient-to-br from-amber-50 to-orange-100 relative">
-              <div className="p-6 h-80 flex flex-col justify-between relative overflow-hidden">
+              <div className="p-8 h-96 flex flex-col justify-between relative overflow-hidden">
                 <div className="absolute top-4 right-4 opacity-60">
                   <img
                     src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F9f9f5e0484a343fe810daef579fa8ac1?format=webp&width=800"
                     alt="Luxury handbag"
-                    className="w-16 h-16 object-contain rounded-lg"
+                    className="w-24 h-24 object-contain rounded-lg"
                     style={{
                       filter: "brightness(1.2) contrast(1.3) saturate(1.1)",
                       mixBlendMode: "multiply",
@@ -1109,26 +1109,25 @@ export default function Index() {
                   />
                 </div>
                 <div>
-                  <Badge className="mb-3 bg-amber-500 text-white border-none">
+                  <Badge className="mb-4 bg-amber-500 text-white border-none text-base px-4 py-2">
                     👠 Shoes & Accessories
                   </Badge>
-                  <h3 className="text-2xl font-bold mb-3 text-gray-800">
+                  <h3 className="text-3xl font-bold mb-4 text-gray-800">
                     Luxury Accessories
                   </h3>
-                  <p className="text-gray-600 text-sm leading-relaxed">
+                  <p className="text-gray-600 text-lg leading-relaxed">
                     Complete your look with premium shoes and sophisticated
                     accessories.
                   </p>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-lg font-bold text-amber-600">
+                  <span className="text-xl font-bold text-amber-600">
                     From $380
                   </span>
                   <Link to="/shop/shoes-accessories">
                     <Button
                       variant="outline"
-                      size="sm"
-                      className="group-hover:bg-amber-500 group-hover:text-white transition-colors border-amber-300"
+                      className="group-hover:bg-amber-500 group-hover:text-white transition-colors border-amber-300 text-lg px-6 py-3"
                     >
                       Shop
                     </Button>
@@ -1139,12 +1138,12 @@ export default function Index() {
 
             {/* Beauty */}
             <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-gradient-to-br from-teal-50 to-cyan-100 relative">
-              <div className="p-6 h-80 flex flex-col justify-between relative overflow-hidden">
+              <div className="p-8 h-96 flex flex-col justify-between relative overflow-hidden">
                 <div className="absolute top-4 right-4 opacity-60">
                   <img
                     src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F30c05568e663495381159e3834a93778?format=webp&width=800"
                     alt="Beauty products"
-                    className="w-16 h-16 object-contain rounded-lg"
+                    className="w-24 h-24 object-contain rounded-lg"
                     style={{
                       filter: "brightness(1.2) contrast(1.3) saturate(1.1)",
                       mixBlendMode: "multiply",
@@ -1153,10 +1152,10 @@ export default function Index() {
                   />
                 </div>
                 <div>
-                  <Badge className="mb-3 bg-teal-500 text-white border-none">
+                  <Badge className="mb-4 bg-teal-500 text-white border-none text-base px-4 py-2">
                     💄 Beauty
                   </Badge>
-                  <h3 className="text-2xl font-bold mb-3 text-gray-800">
+                  <h3 className="text-3xl font-bold mb-4 text-gray-800">
                     Beauty Collection
                   </h3>
                   <p className="text-gray-600 text-sm leading-relaxed">
