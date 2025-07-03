@@ -483,11 +483,28 @@ export default function Index() {
                     Premium
                   </Badge>
                 </div>
-                <Link to="/shop/clothing">
-                  <Button className="w-full text-lg py-3 bg-gradient-to-r from-gray-700 to-black hover:from-gray-800 hover:to-gray-900">
-                    Shop Now
+                <div className="flex space-x-2">
+                  <Button
+                    onClick={() =>
+                      handleAddToCart({
+                        id: "black-elegance-dress",
+                        name: "Black Elegance Dress",
+                        price: 285,
+                        image:
+                          "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F0822c9a99e90454e90fb2668b0c76933?format=webp&width=800",
+                        category: "Clothing",
+                      })
+                    }
+                    className="flex-1 text-lg py-3 bg-gradient-to-r from-gray-700 to-black hover:from-gray-800 hover:to-gray-900"
+                  >
+                    Add to Cart
                   </Button>
-                </Link>
+                  <Link to="/shop/clothing">
+                    <Button variant="outline" className="px-6 py-3">
+                      View
+                    </Button>
+                  </Link>
+                </div>
               </CardContent>
             </Card>
 
