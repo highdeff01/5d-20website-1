@@ -636,7 +636,7 @@ export default function Index() {
                 />
                 <div className="absolute top-4 left-4">
                   <Badge className="bg-rainbow bg-gradient-to-r from-red-500 via-yellow-500 to-purple-500 text-white">
-                    �� Rainbow
+                    🌈 Rainbow
                   </Badge>
                 </div>
                 <div className="absolute top-4 right-4 flex space-x-2">
@@ -1705,6 +1705,141 @@ export default function Index() {
           </div>
         </div>
       </footer>
+
+      {/* Mobile Menu Popup */}
+      {showMobileMenu && (
+        <div className="fixed inset-0 z-50 lg:hidden">
+          <div
+            className="fixed inset-0 bg-black/50 backdrop-blur-sm"
+            onClick={() => setShowMobileMenu(false)}
+          />
+          <div className="fixed top-0 right-0 h-full w-80 bg-white shadow-2xl transform transition-transform duration-300">
+            <div className="p-6">
+              <div className="flex items-center justify-between mb-8">
+                <h2 className="text-2xl font-bold bg-gradient-to-r from-pink-600 to-purple-600 bg-clip-text text-transparent">
+                  LILLY'S
+                </h2>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => setShowMobileMenu(false)}
+                >
+                  ✕
+                </Button>
+              </div>
+
+              <nav className="space-y-6">
+                <div>
+                  <Link
+                    to="/"
+                    className="block text-lg font-medium text-gray-800 hover:text-pink-600 transition-colors py-2"
+                    onClick={() => setShowMobileMenu(false)}
+                  >
+                    HOME
+                  </Link>
+                </div>
+
+                <div>
+                  <Link
+                    to="/collections"
+                    className="block text-lg font-medium text-gray-800 hover:text-pink-600 transition-colors py-2"
+                    onClick={() => setShowMobileMenu(false)}
+                  >
+                    COLLECTIONS
+                  </Link>
+
+                  <div className="ml-4 mt-2 space-y-2">
+                    <Link
+                      to="/shop/jewelry"
+                      className="block text-gray-600 hover:text-pink-600 transition-colors py-1"
+                      onClick={() => setShowMobileMenu(false)}
+                    >
+                      💎 Jewelry
+                    </Link>
+                    <Link
+                      to="/shop/home-kitchen"
+                      className="block text-gray-600 hover:text-pink-600 transition-colors py-1"
+                      onClick={() => setShowMobileMenu(false)}
+                    >
+                      🏠 Home & Kitchen
+                    </Link>
+                    <Link
+                      to="/shop/clothing"
+                      className="block text-gray-600 hover:text-pink-600 transition-colors py-1"
+                      onClick={() => setShowMobileMenu(false)}
+                    >
+                      👗 Clothing
+                    </Link>
+                    <Link
+                      to="/shop/shoes-accessories"
+                      className="block text-gray-600 hover:text-pink-600 transition-colors py-1"
+                      onClick={() => setShowMobileMenu(false)}
+                    >
+                      👠 Shoes & Accessories
+                    </Link>
+                    <Link
+                      to="/shop/beauty"
+                      className="block text-gray-600 hover:text-pink-600 transition-colors py-1"
+                      onClick={() => setShowMobileMenu(false)}
+                    >
+                      💄 Beauty
+                    </Link>
+                  </div>
+                </div>
+
+                <div>
+                  <a
+                    href="#about"
+                    className="block text-lg font-medium text-gray-800 hover:text-pink-600 transition-colors py-2"
+                    onClick={() => setShowMobileMenu(false)}
+                  >
+                    ABOUT US
+                  </a>
+                </div>
+
+                <div>
+                  <a
+                    href="#atelier"
+                    className="block text-lg font-medium text-gray-800 hover:text-pink-600 transition-colors py-2"
+                    onClick={() => setShowMobileMenu(false)}
+                  >
+                    ATELIER
+                  </a>
+                </div>
+
+                <div>
+                  <a
+                    href="#contact"
+                    className="block text-lg font-medium text-gray-800 hover:text-pink-600 transition-colors py-2"
+                    onClick={() => setShowMobileMenu(false)}
+                  >
+                    CONTACT
+                  </a>
+                </div>
+
+                <div className="pt-4 border-t border-gray-200">
+                  <Button
+                    className="w-full mb-4"
+                    onClick={() => setShowMobileMenu(false)}
+                  >
+                    Book Consultation
+                  </Button>
+                  <Button
+                    variant="outline"
+                    className="w-full"
+                    onClick={() => {
+                      setShowMobileMenu(false);
+                      setShowSocialPopup(true);
+                    }}
+                  >
+                    Follow Us
+                  </Button>
+                </div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Social Media Popup */}
       <SocialMediaPopup
