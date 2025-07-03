@@ -687,7 +687,7 @@ export default function Index() {
                   >
                     Add to Cart
                   </Button>
-                  <Link to="/shop/shoes-accessories">
+                  <Link to="/product/rainbow-burst-scarf">
                     <Button variant="outline" className="px-6 py-3">
                       View
                     </Button>
