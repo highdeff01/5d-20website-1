@@ -13,8 +13,23 @@ import {
   ShoppingBag,
 } from "lucide-react";
 import { Link } from "react-router-dom";
+import ShoppingCart from "@/components/ShoppingCart";
+import { useShoppingCart } from "@/hooks/useShoppingCart";
 
 export default function Index() {
+  const { cartItems, addToCart, updateQuantity, removeItem, handleCheckout } =
+    useShoppingCart();
+
+  const handleAddToCart = (productData: {
+    id: string;
+    name: string;
+    price: number;
+    image: string;
+    category: string;
+  }) => {
+    addToCart(productData);
+  };
+
   return (
     <div className="min-h-screen bg-background relative overflow-hidden">
       {/* Falling Flowers Animation */}
@@ -128,9 +143,12 @@ export default function Index() {
               <Button variant="ghost" size="sm">
                 <Search className="w-4 h-4" />
               </Button>
-              <Button variant="ghost" size="sm">
-                <ShoppingBag className="w-4 h-4" />
-              </Button>
+              <ShoppingCart
+                cartItems={cartItems}
+                onUpdateQuantity={updateQuantity}
+                onRemoveItem={removeItem}
+                onCheckout={handleCheckout}
+              />
               <Button variant="ghost" size="sm" className="lg:hidden">
                 <Menu className="w-4 h-4" />
               </Button>
