@@ -24,6 +24,7 @@ export default function Index() {
   const [showSearchInput, setShowSearchInput] = useState(false);
   const [showSocialPopup, setShowSocialPopup] = useState(false);
   const [showMobileMenu, setShowMobileMenu] = useState(false);
+  const [addedToCartItem, setAddedToCartItem] = useState<string | null>(null);
 
   const { cartItems, addToCart, updateQuantity, removeItem, handleCheckout } =
     useShoppingCart();
@@ -54,7 +55,7 @@ export default function Index() {
 
       {/* Realistic Flower Decorations at Top */}
       <div className="fixed top-0 left-0 right-0 z-[60] pointer-events-none">
-        <div className="relative h-40 overflow-hidden">
+        <div className="relative h-20 overflow-hidden">
           {/* Left side - Pink roses isolated */}
           <div className="absolute top-2 left-4 opacity-70">
             <img
@@ -113,7 +114,7 @@ export default function Index() {
       </div>
 
       {/* Navigation */}
-      <nav className="border-b border-border/20 bg-background/60 backdrop-blur supports-[backdrop-filter]:bg-background/30 fixed top-0 left-0 right-0 z-50">
+      <nav className="border-b border-border/10 bg-white/20 backdrop-blur-md supports-[backdrop-filter]:bg-white/15 fixed top-0 left-0 right-0 z-50">
         <div className="container mx-auto px-6 py-6">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-12">
@@ -192,7 +193,7 @@ export default function Index() {
               <Button
                 variant="ghost"
                 size="sm"
-                className="lg:hidden"
+                className="md:hidden"
                 onClick={() => setShowMobileMenu(true)}
               >
                 <Menu className="w-4 h-4" />
