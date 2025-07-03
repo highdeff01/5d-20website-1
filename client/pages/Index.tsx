@@ -1844,6 +1844,13 @@ export default function Index() {
         </div>
       )}
 
+      {/* Add to Cart Confirmation */}
+      {addedToCartItem && (
+        <div className="fixed top-24 right-4 z-50 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg animate-pulse">
+          ✅ "{addedToCartItem}" added to cart!
+        </div>
+      )}
+
       {/* Social Media Popup */}
       <SocialMediaPopup
         isOpen={showSocialPopup}
