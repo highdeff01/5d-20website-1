@@ -23,6 +23,7 @@ export default function Index() {
   const [searchQuery, setSearchQuery] = useState("");
   const [showSearchInput, setShowSearchInput] = useState(false);
   const [showSocialPopup, setShowSocialPopup] = useState(false);
+  const [showMobileMenu, setShowMobileMenu] = useState(false);
 
   const { cartItems, addToCart, updateQuantity, removeItem, handleCheckout } =
     useShoppingCart();
@@ -188,7 +189,12 @@ export default function Index() {
                 onRemoveItem={removeItem}
                 onCheckout={handleCheckout}
               />
-              <Button variant="ghost" size="sm" className="lg:hidden">
+              <Button
+                variant="ghost"
+                size="sm"
+                className="lg:hidden"
+                onClick={() => setShowMobileMenu(true)}
+              >
                 <Menu className="w-4 h-4" />
               </Button>
               <Button size="sm" className="hidden lg:inline-flex">
@@ -630,7 +636,7 @@ export default function Index() {
                 />
                 <div className="absolute top-4 left-4">
                   <Badge className="bg-rainbow bg-gradient-to-r from-red-500 via-yellow-500 to-purple-500 text-white">
-                    🌈 Rainbow
+                    �� Rainbow
                   </Badge>
                 </div>
                 <div className="absolute top-4 right-4 flex space-x-2">
