@@ -472,8 +472,8 @@ export default function Index() {
               <div className="p-8 h-96 flex flex-col justify-between relative overflow-hidden">
                 <div className="absolute top-4 right-4 opacity-60">
                   <img
-                    src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fad71e3b8a0b74bd7bdf9c6564286c0b8?format=webp&width=800"
-                    alt="Pink luxury lingerie"
+                    src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F58b088204c5941629cce86cf5b2878f9?format=webp&width=800"
+                    alt="White gold clover necklace"
                     className="w-20 h-20 object-contain rounded-lg"
                     style={{
                       filter: "brightness(1.2) contrast(1.3) saturate(1.1)",
@@ -484,8 +484,8 @@ export default function Index() {
                 </div>
                 <div className="absolute top-4 left-4 opacity-40">
                   <img
-                    src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F58b088204c5941629cce86cf5b2878f9?format=webp&width=800"
-                    alt="White gold clover necklace"
+                    src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F98c9162090064a05a85343bf31be8930?format=webp&width=800"
+                    alt="Blue evil eye protective bracelet"
                     className="w-16 h-16 object-contain rounded-lg"
                     style={{
                       filter: "brightness(1.2) contrast(1.3) saturate(1.1)",
@@ -529,8 +529,8 @@ export default function Index() {
               <div className="p-8 h-96 flex flex-col justify-between relative overflow-hidden">
                 <div className="absolute top-4 right-4 opacity-60">
                   <img
-                    src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F98c9162090064a05a85343bf31be8930?format=webp&width=800"
-                    alt="Blue evil eye protective bracelet"
+                    src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fad71e3b8a0b74bd7bdf9c6564286c0b8?format=webp&width=800"
+                    alt="Pink luxury lingerie"
                     className="w-20 h-20 object-contain rounded-lg"
                     style={{
                       filter: "brightness(1.2) contrast(1.3) saturate(1.1)",
