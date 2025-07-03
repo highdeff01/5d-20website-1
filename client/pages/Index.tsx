@@ -454,13 +454,15 @@ export default function Index() {
                   <span className="text-2xl font-bold text-pink-600">
                     From $1,850
                   </span>
-                  <Button
-                    variant="outline"
-                    className="group-hover:bg-pink-500 group-hover:text-white transition-colors border-pink-300"
-                  >
-                    View Collection
-                    <ArrowRight className="ml-2 w-4 h-4" />
-                  </Button>
+                  <Link to="/shop/handbags">
+                    <Button
+                      variant="outline"
+                      className="group-hover:bg-pink-500 group-hover:text-white transition-colors border-pink-300"
+                    >
+                      View Collection
+                      <ArrowRight className="ml-2 w-4 h-4" />
+                    </Button>
+                  </Link>
                 </div>
               </div>
             </Card>
@@ -554,13 +556,15 @@ export default function Index() {
                   <span className="text-2xl font-bold text-pink-600">
                     From $125
                   </span>
-                  <Button
-                    variant="outline"
-                    className="group-hover:bg-pink-500 group-hover:text-white transition-colors border-pink-300"
-                  >
-                    View Collection
-                    <ArrowRight className="ml-2 w-4 h-4" />
-                  </Button>
+                  <Link to="/shop/intimate">
+                    <Button
+                      variant="outline"
+                      className="group-hover:bg-pink-500 group-hover:text-white transition-colors border-pink-300"
+                    >
+                      View Collection
+                      <ArrowRight className="ml-2 w-4 h-4" />
+                    </Button>
+                  </Link>
                 </div>
               </div>
             </Card>
