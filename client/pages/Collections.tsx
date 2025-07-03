@@ -227,7 +227,7 @@ export default function Collections() {
                   <Badge variant="outline">Luxury</Badge>
                   <Badge variant="outline">Textured</Badge>
                 </div>
-                <Link to="/shop/handbags">
+                <Link to="/shop/shoes-accessories">
                   <Button className="w-full bg-gradient-to-r from-pink-500 to-rose-600 hover:from-pink-600 hover:to-rose-700">
                     Explore Collection
                   </Button>
@@ -329,7 +329,7 @@ export default function Collections() {
                   <Badge variant="outline">Silk</Badge>
                   <Badge variant="outline">Luxury</Badge>
                 </div>
-                <Link to="/shop/intimate">
+                <Link to="/shop/clothing">
                   <Button className="w-full bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700">
                     Explore Collection
                   </Button>
@@ -378,7 +378,7 @@ export default function Collections() {
                   <Badge variant="outline">Performance</Badge>
                   <Badge variant="outline">Artistic</Badge>
                 </div>
-                <Link to="/shop/activewear">
+                <Link to="/shop/clothing">
                   <Button className="w-full bg-gradient-to-r from-indigo-500 to-blue-600 hover:from-indigo-600 hover:to-blue-700">
                     Explore Collection
                   </Button>
