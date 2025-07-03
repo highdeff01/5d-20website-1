@@ -421,71 +421,14 @@ export default function Index() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
-            {/* Luxury Handbags */}
-            <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-gradient-to-br from-pink-50 to-rose-100 relative">
-              <div className="p-8 h-96 flex flex-col justify-between relative overflow-hidden">
-                <div className="absolute top-4 right-4 opacity-60">
-                  <img
-                    src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F9f9f5e0484a343fe810daef579fa8ac1?format=webp&width=800"
-                    alt="Burgundy textured handbag"
-                    className="w-20 h-20 object-contain rounded-lg"
-                    style={{
-                      filter: "brightness(1.2) contrast(1.3) saturate(1.1)",
-                      mixBlendMode: "multiply",
-                      backgroundColor: "transparent",
-                    }}
-                  />
-                </div>
-                <div>
-                  <Badge className="mb-4 bg-pink-500 text-white border-none">
-                    👜 Handbag Collection
-                  </Badge>
-                  <h3 className="text-3xl font-bold mb-4 text-gray-800">
-                    Textured Elegance
-                  </h3>
-                  <p className="text-gray-600 text-lg leading-relaxed">
-                    Sophisticated handbags featuring unique textures and premium
-                    materials, designed for the modern woman who values both
-                    style and functionality.
-                  </p>
-                </div>
-                <div className="flex items-center justify-between">
-                  <span className="text-2xl font-bold text-pink-600">
-                    From $1,850
-                  </span>
-                  <Link to="/shop/handbags">
-                    <Button
-                      variant="outline"
-                      className="group-hover:bg-pink-500 group-hover:text-white transition-colors border-pink-300"
-                    >
-                      View Collection
-                      <ArrowRight className="ml-2 w-4 h-4" />
-                    </Button>
-                  </Link>
-                </div>
-              </div>
-            </Card>
-
-            {/* Jewelry & Accessories */}
+          <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
+            {/* Jewelry */}
             <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-gradient-to-br from-purple-50 to-violet-100 relative">
-              <div className="p-8 h-96 flex flex-col justify-between relative overflow-hidden">
+              <div className="p-6 h-80 flex flex-col justify-between relative overflow-hidden">
                 <div className="absolute top-4 right-4 opacity-60">
                   <img
                     src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F58b088204c5941629cce86cf5b2878f9?format=webp&width=800"
-                    alt="White gold clover necklace"
-                    className="w-20 h-20 object-contain rounded-lg"
-                    style={{
-                      filter: "brightness(1.2) contrast(1.3) saturate(1.1)",
-                      mixBlendMode: "multiply",
-                      backgroundColor: "transparent",
-                    }}
-                  />
-                </div>
-                <div className="absolute top-4 left-4 opacity-40">
-                  <img
-                    src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F98c9162090064a05a85343bf31be8930?format=webp&width=800"
-                    alt="Blue evil eye protective bracelet"
+                    alt="Gold clover necklace"
                     className="w-16 h-16 object-contain rounded-lg"
                     style={{
                       filter: "brightness(1.2) contrast(1.3) saturate(1.1)",
@@ -495,43 +438,42 @@ export default function Index() {
                   />
                 </div>
                 <div>
-                  <Badge className="mb-4 bg-purple-500 text-white border-none">
-                    ✨ Fine Jewelry
+                  <Badge className="mb-3 bg-purple-500 text-white border-none">
+                    ✨ Jewelry
                   </Badge>
-                  <h3 className="text-3xl font-bold mb-4 text-gray-800">
-                    Protective Luxury
+                  <h3 className="text-2xl font-bold mb-3 text-gray-800">
+                    Fine Jewelry
                   </h3>
-                  <p className="text-gray-600 text-lg leading-relaxed">
-                    Exquisite protective jewelry featuring evil eye designs and
-                    clover motifs, combining spiritual significance with elegant
-                    luxury craftsmanship.
+                  <p className="text-gray-600 text-sm leading-relaxed">
+                    Exquisite jewelry featuring protective designs and spiritual
+                    motifs.
                   </p>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-2xl font-bold text-purple-600">
-                    From $890
+                  <span className="text-lg font-bold text-purple-600">
+                    From $650
                   </span>
                   <Link to="/shop/jewelry">
                     <Button
                       variant="outline"
+                      size="sm"
                       className="group-hover:bg-purple-500 group-hover:text-white transition-colors border-purple-300"
                     >
-                      View Collection
-                      <ArrowRight className="ml-2 w-4 h-4" />
+                      Shop
                     </Button>
                   </Link>
                 </div>
               </div>
             </Card>
 
-            {/* Intimate Luxury */}
-            <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-gradient-to-br from-pink-50 to-rose-100 relative">
-              <div className="p-8 h-96 flex flex-col justify-between relative overflow-hidden">
+            {/* Home & Kitchen */}
+            <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-gradient-to-br from-green-50 to-emerald-100 relative">
+              <div className="p-6 h-80 flex flex-col justify-between relative overflow-hidden">
                 <div className="absolute top-4 right-4 opacity-60">
                   <img
-                    src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fad71e3b8a0b74bd7bdf9c6564286c0b8?format=webp&width=800"
-                    alt="Pink luxury lingerie"
-                    className="w-20 h-20 object-contain rounded-lg"
+                    src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F9f9f5e0484a343fe810daef579fa8ac1?format=webp&width=800"
+                    alt="Home & Kitchen essentials"
+                    className="w-16 h-16 object-contain rounded-lg"
                     style={{
                       filter: "brightness(1.2) contrast(1.3) saturate(1.1)",
                       mixBlendMode: "multiply",
@@ -540,43 +482,86 @@ export default function Index() {
                   />
                 </div>
                 <div>
-                  <Badge className="mb-4 bg-pink-500 text-white border-none">
-                    💕 Intimate Collection
+                  <Badge className="mb-3 bg-green-500 text-white border-none">
+                    🏠 Home & Kitchen
                   </Badge>
-                  <h3 className="text-3xl font-bold mb-4 text-gray-800">
-                    Silk & Lace
+                  <h3 className="text-2xl font-bold mb-3 text-gray-800">
+                    Home Essentials
                   </h3>
-                  <p className="text-gray-600 text-lg leading-relaxed">
-                    Luxurious intimate apparel crafted from the finest silks and
-                    delicate laces, designed for comfort, elegance, and feminine
+                  <p className="text-gray-600 text-sm leading-relaxed">
+                    Elegant home and kitchen items that bring luxury to daily
+                    life.
+                  </p>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-lg font-bold text-green-600">
+                    From $145
+                  </span>
+                  <Link to="/shop/home-kitchen">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className="group-hover:bg-green-500 group-hover:text-white transition-colors border-green-300"
+                    >
+                      Shop
+                    </Button>
+                  </Link>
+                </div>
+              </div>
+            </Card>
+
+            {/* Clothing */}
+            <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-gradient-to-br from-rose-50 to-pink-100 relative">
+              <div className="p-6 h-80 flex flex-col justify-between relative overflow-hidden">
+                <div className="absolute top-4 right-4 opacity-60">
+                  <img
+                    src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fad71e3b8a0b74bd7bdf9c6564286c0b8?format=webp&width=800"
+                    alt="Luxury clothing"
+                    className="w-16 h-16 object-contain rounded-lg"
+                    style={{
+                      filter: "brightness(1.2) contrast(1.3) saturate(1.1)",
+                      mixBlendMode: "multiply",
+                      backgroundColor: "transparent",
+                    }}
+                  />
+                </div>
+                <div>
+                  <Badge className="mb-3 bg-rose-500 text-white border-none">
+                    👗 Clothing
+                  </Badge>
+                  <h3 className="text-2xl font-bold mb-3 text-gray-800">
+                    Fashion Collection
+                  </h3>
+                  <p className="text-gray-600 text-sm leading-relaxed">
+                    Luxurious clothing and intimate apparel for elegant
                     confidence.
                   </p>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-2xl font-bold text-pink-600">
+                  <span className="text-lg font-bold text-rose-600">
                     From $125
                   </span>
-                  <Link to="/shop/intimate">
+                  <Link to="/shop/clothing">
                     <Button
                       variant="outline"
-                      className="group-hover:bg-pink-500 group-hover:text-white transition-colors border-pink-300"
+                      size="sm"
+                      className="group-hover:bg-rose-500 group-hover:text-white transition-colors border-rose-300"
                     >
-                      View Collection
-                      <ArrowRight className="ml-2 w-4 h-4" />
+                      Shop
                     </Button>
                   </Link>
                 </div>
               </div>
             </Card>
 
-            {/* Designer Activewear */}
-            <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-gradient-to-br from-blue-50 to-indigo-100 relative">
-              <div className="p-8 h-96 flex flex-col justify-between relative overflow-hidden">
+            {/* Shoes & Accessories */}
+            <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-gradient-to-br from-amber-50 to-orange-100 relative">
+              <div className="p-6 h-80 flex flex-col justify-between relative overflow-hidden">
                 <div className="absolute top-4 right-4 opacity-60">
                   <img
-                    src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Ff3a40d7520804d348e817d35756fc207?format=webp&width=800"
-                    alt="Blue patterned designer leggings"
-                    className="w-20 h-20 object-contain rounded-lg"
+                    src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F9f9f5e0484a343fe810daef579fa8ac1?format=webp&width=800"
+                    alt="Luxury handbag"
+                    className="w-16 h-16 object-contain rounded-lg"
                     style={{
                       filter: "brightness(1.2) contrast(1.3) saturate(1.1)",
                       mixBlendMode: "multiply",
@@ -585,29 +570,71 @@ export default function Index() {
                   />
                 </div>
                 <div>
-                  <Badge className="mb-4 bg-indigo-500 text-white border-none">
-                    🏃‍♀️ Activewear
+                  <Badge className="mb-3 bg-amber-500 text-white border-none">
+                    👠 Shoes & Accessories
                   </Badge>
-                  <h3 className="text-3xl font-bold mb-4 text-gray-800">
-                    Athletic Chic
+                  <h3 className="text-2xl font-bold mb-3 text-gray-800">
+                    Luxury Accessories
                   </h3>
-                  <p className="text-gray-600 text-lg leading-relaxed">
-                    High-performance activewear with artistic patterns and
-                    premium fabrics, bridging the gap between fitness and
-                    fashion.
+                  <p className="text-gray-600 text-sm leading-relaxed">
+                    Complete your look with premium shoes and sophisticated
+                    accessories.
                   </p>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-2xl font-bold text-indigo-600">
-                    From $285
+                  <span className="text-lg font-bold text-amber-600">
+                    From $380
                   </span>
-                  <Link to="/shop/activewear">
+                  <Link to="/shop/shoes-accessories">
                     <Button
                       variant="outline"
-                      className="group-hover:bg-indigo-500 group-hover:text-white transition-colors border-indigo-300"
+                      size="sm"
+                      className="group-hover:bg-amber-500 group-hover:text-white transition-colors border-amber-300"
                     >
-                      View Collection
-                      <ArrowRight className="ml-2 w-4 h-4" />
+                      Shop
+                    </Button>
+                  </Link>
+                </div>
+              </div>
+            </Card>
+
+            {/* Beauty */}
+            <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-gradient-to-br from-teal-50 to-cyan-100 relative">
+              <div className="p-6 h-80 flex flex-col justify-between relative overflow-hidden">
+                <div className="absolute top-4 right-4 opacity-60">
+                  <img
+                    src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F30c05568e663495381159e3834a93778?format=webp&width=800"
+                    alt="Beauty products"
+                    className="w-16 h-16 object-contain rounded-lg"
+                    style={{
+                      filter: "brightness(1.2) contrast(1.3) saturate(1.1)",
+                      mixBlendMode: "multiply",
+                      backgroundColor: "transparent",
+                    }}
+                  />
+                </div>
+                <div>
+                  <Badge className="mb-3 bg-teal-500 text-white border-none">
+                    💄 Beauty
+                  </Badge>
+                  <h3 className="text-2xl font-bold mb-3 text-gray-800">
+                    Beauty Collection
+                  </h3>
+                  <p className="text-gray-600 text-sm leading-relaxed">
+                    Premium skincare, elegant fragrances, and makeup essentials.
+                  </p>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-lg font-bold text-teal-600">
+                    From $95
+                  </span>
+                  <Link to="/shop/beauty">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className="group-hover:bg-teal-500 group-hover:text-white transition-colors border-teal-300"
+                    >
+                      Shop
                     </Button>
                   </Link>
                 </div>
