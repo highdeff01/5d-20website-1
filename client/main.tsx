@@ -9,10 +9,12 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import Collections from "./pages/Collections";
 import NotFound from "./pages/NotFound";
-import Handbags from "./pages/shop/Handbags";
 import Jewelry from "./pages/shop/Jewelry";
-import Intimate from "./pages/shop/Intimate";
-import Activewear from "./pages/shop/Activewear";
+import HomeKitchen from "./pages/shop/HomeKitchen";
+import Clothing from "./pages/shop/Clothing";
+import ShoesAccessories from "./pages/shop/ShoesAccessories";
+import Beauty from "./pages/shop/Beauty";
+import ProductUpload from "./pages/admin/ProductUpload";
 
 const queryClient = new QueryClient();
 
@@ -25,10 +27,15 @@ const App = () => (
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/collections" element={<Collections />} />
-          <Route path="/shop/handbags" element={<Handbags />} />
           <Route path="/shop/jewelry" element={<Jewelry />} />
-          <Route path="/shop/intimate" element={<Intimate />} />
-          <Route path="/shop/activewear" element={<Activewear />} />
+          <Route path="/shop/home-kitchen" element={<HomeKitchen />} />
+          <Route path="/shop/clothing" element={<Clothing />} />
+          <Route
+            path="/shop/shoes-accessories"
+            element={<ShoesAccessories />}
+          />
+          <Route path="/shop/beauty" element={<Beauty />} />
+          <Route path="/admin/products" element={<ProductUpload />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
