@@ -1699,6 +1699,12 @@ export default function Index() {
           </div>
         </div>
       </footer>
+
+      {/* Social Media Popup */}
+      <SocialMediaPopup
+        isOpen={showSocialPopup}
+        onClose={() => setShowSocialPopup(false)}
+      />
     </div>
   );
 }
