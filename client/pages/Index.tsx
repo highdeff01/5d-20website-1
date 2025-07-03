@@ -963,15 +963,15 @@ export default function Index() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
+          <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
             {/* Jewelry */}
             <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-gradient-to-br from-purple-50 to-violet-100 relative">
-              <div className="p-6 h-80 flex flex-col justify-between relative overflow-hidden">
+              <div className="p-8 h-96 flex flex-col justify-between relative overflow-hidden">
                 <div className="absolute top-4 right-4 opacity-60">
                   <img
                     src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F58b088204c5941629cce86cf5b2878f9?format=webp&width=800"
                     alt="Gold clover necklace"
-                    className="w-16 h-16 object-contain rounded-lg"
+                    className="w-24 h-24 object-contain rounded-lg"
                     style={{
                       filter: "brightness(1.2) contrast(1.3) saturate(1.1)",
                       mixBlendMode: "multiply",
@@ -980,26 +980,25 @@ export default function Index() {
                   />
                 </div>
                 <div>
-                  <Badge className="mb-3 bg-purple-500 text-white border-none">
+                  <Badge className="mb-4 bg-purple-500 text-white border-none text-base px-4 py-2">
                     ✨ Jewelry
                   </Badge>
-                  <h3 className="text-2xl font-bold mb-3 text-gray-800">
+                  <h3 className="text-3xl font-bold mb-4 text-gray-800">
                     Fine Jewelry
                   </h3>
-                  <p className="text-gray-600 text-sm leading-relaxed">
+                  <p className="text-gray-600 text-lg leading-relaxed">
                     Exquisite jewelry featuring protective designs and spiritual
                     motifs.
                   </p>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-lg font-bold text-purple-600">
+                  <span className="text-xl font-bold text-purple-600">
                     From $650
                   </span>
                   <Link to="/shop/jewelry">
                     <Button
                       variant="outline"
-                      size="sm"
-                      className="group-hover:bg-purple-500 group-hover:text-white transition-colors border-purple-300"
+                      className="group-hover:bg-purple-500 group-hover:text-white transition-colors border-purple-300 text-lg px-6 py-3"
                     >
                       Shop
                     </Button>
