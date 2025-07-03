@@ -1009,12 +1009,12 @@ export default function Index() {
 
             {/* Home & Kitchen */}
             <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-gradient-to-br from-green-50 to-emerald-100 relative">
-              <div className="p-6 h-80 flex flex-col justify-between relative overflow-hidden">
+              <div className="p-8 h-96 flex flex-col justify-between relative overflow-hidden">
                 <div className="absolute top-4 right-4 opacity-60">
                   <img
                     src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F9f9f5e0484a343fe810daef579fa8ac1?format=webp&width=800"
                     alt="Home & Kitchen essentials"
-                    className="w-16 h-16 object-contain rounded-lg"
+                    className="w-24 h-24 object-contain rounded-lg"
                     style={{
                       filter: "brightness(1.2) contrast(1.3) saturate(1.1)",
                       mixBlendMode: "multiply",
@@ -1023,26 +1023,25 @@ export default function Index() {
                   />
                 </div>
                 <div>
-                  <Badge className="mb-3 bg-green-500 text-white border-none">
+                  <Badge className="mb-4 bg-green-500 text-white border-none text-base px-4 py-2">
                     🏠 Home & Kitchen
                   </Badge>
-                  <h3 className="text-2xl font-bold mb-3 text-gray-800">
+                  <h3 className="text-3xl font-bold mb-4 text-gray-800">
                     Home Essentials
                   </h3>
-                  <p className="text-gray-600 text-sm leading-relaxed">
+                  <p className="text-gray-600 text-lg leading-relaxed">
                     Elegant home and kitchen items that bring luxury to daily
                     life.
                   </p>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-lg font-bold text-green-600">
+                  <span className="text-xl font-bold text-green-600">
                     From $145
                   </span>
                   <Link to="/shop/home-kitchen">
                     <Button
                       variant="outline"
-                      size="sm"
-                      className="group-hover:bg-green-500 group-hover:text-white transition-colors border-green-300"
+                      className="group-hover:bg-green-500 group-hover:text-white transition-colors border-green-300 text-lg px-6 py-3"
                     >
                       Shop
                     </Button>
@@ -1051,42 +1050,41 @@ export default function Index() {
               </div>
             </Card>
 
-            {/* Clothing */}
-            <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-gradient-to-br from-rose-50 to-pink-100 relative">
-              <div className="p-6 h-80 flex flex-col justify-between relative overflow-hidden">
-                <div className="absolute top-4 right-4 opacity-60">
+            {/* Clothing - Made Darker for Intimate Collections */}
+            <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-gradient-to-br from-gray-800 to-slate-900 relative">
+              <div className="p-8 h-96 flex flex-col justify-between relative overflow-hidden">
+                <div className="absolute top-4 right-4 opacity-80">
                   <img
                     src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fad71e3b8a0b74bd7bdf9c6564286c0b8?format=webp&width=800"
-                    alt="Luxury clothing"
-                    className="w-16 h-16 object-contain rounded-lg"
+                    alt="Luxury intimate clothing"
+                    className="w-24 h-24 object-contain rounded-lg"
                     style={{
-                      filter: "brightness(1.2) contrast(1.3) saturate(1.1)",
+                      filter: "brightness(1.3) contrast(1.4) saturate(1.2)",
                       mixBlendMode: "multiply",
                       backgroundColor: "transparent",
                     }}
                   />
                 </div>
                 <div>
-                  <Badge className="mb-3 bg-rose-500 text-white border-none">
-                    👗 Clothing
+                  <Badge className="mb-4 bg-gray-900 text-white border-none text-base px-4 py-2">
+                    👗 Intimate Collection
                   </Badge>
-                  <h3 className="text-2xl font-bold mb-3 text-gray-800">
+                  <h3 className="text-3xl font-bold mb-4 text-white">
                     Fashion Collection
                   </h3>
-                  <p className="text-gray-600 text-sm leading-relaxed">
+                  <p className="text-gray-300 text-lg leading-relaxed">
                     Luxurious clothing and intimate apparel for elegant
                     confidence.
                   </p>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-lg font-bold text-rose-600">
+                  <span className="text-xl font-bold text-pink-400">
                     From $125
                   </span>
                   <Link to="/shop/clothing">
                     <Button
                       variant="outline"
-                      size="sm"
-                      className="group-hover:bg-rose-500 group-hover:text-white transition-colors border-rose-300"
+                      className="group-hover:bg-pink-500 group-hover:text-white transition-colors border-pink-400 text-white text-lg px-6 py-3"
                     >
                       Shop
                     </Button>
