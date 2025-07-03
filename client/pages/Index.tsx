@@ -823,7 +823,7 @@ export default function Index() {
                   >
                     Add to Cart
                   </Button>
-                  <Link to="/shop/home-kitchen">
+                  <Link to="/product/classic-plaid-robe">
                     <Button variant="outline" className="px-6 py-3">
                       View
                     </Button>
