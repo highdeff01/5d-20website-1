@@ -227,9 +227,11 @@ export default function Collections() {
                   <Badge variant="outline">Luxury</Badge>
                   <Badge variant="outline">Textured</Badge>
                 </div>
-                <Button className="w-full bg-gradient-to-r from-pink-500 to-rose-600 hover:from-pink-600 hover:to-rose-700">
-                  Explore Collection
-                </Button>
+                <Link to="/shop/handbags">
+                  <Button className="w-full bg-gradient-to-r from-pink-500 to-rose-600 hover:from-pink-600 hover:to-rose-700">
+                    Explore Collection
+                  </Button>
+                </Link>
               </CardContent>
             </Card>
 
@@ -277,9 +279,11 @@ export default function Collections() {
                   <Badge variant="outline">Protection</Badge>
                   <Badge variant="outline">Spiritual</Badge>
                 </div>
-                <Button className="w-full bg-gradient-to-r from-purple-500 to-violet-600 hover:from-purple-600 hover:to-violet-700">
-                  Explore Collection
-                </Button>
+                <Link to="/shop/jewelry">
+                  <Button className="w-full bg-gradient-to-r from-purple-500 to-violet-600 hover:from-purple-600 hover:to-violet-700">
+                    Explore Collection
+                  </Button>
+                </Link>
               </CardContent>
             </Card>
 
@@ -325,9 +329,11 @@ export default function Collections() {
                   <Badge variant="outline">Silk</Badge>
                   <Badge variant="outline">Luxury</Badge>
                 </div>
-                <Button className="w-full bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700">
-                  Explore Collection
-                </Button>
+                <Link to="/shop/intimate">
+                  <Button className="w-full bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700">
+                    Explore Collection
+                  </Button>
+                </Link>
               </CardContent>
             </Card>
 
@@ -372,9 +378,11 @@ export default function Collections() {
                   <Badge variant="outline">Performance</Badge>
                   <Badge variant="outline">Artistic</Badge>
                 </div>
-                <Button className="w-full bg-gradient-to-r from-indigo-500 to-blue-600 hover:from-indigo-600 hover:to-blue-700">
-                  Explore Collection
-                </Button>
+                <Link to="/shop/activewear">
+                  <Button className="w-full bg-gradient-to-r from-indigo-500 to-blue-600 hover:from-indigo-600 hover:to-blue-700">
+                    Explore Collection
+                  </Button>
+                </Link>
               </CardContent>
             </Card>
 
@@ -420,9 +428,11 @@ export default function Collections() {
                   <Badge variant="outline">Gemstones</Badge>
                   <Badge variant="outline">Gold</Badge>
                 </div>
-                <Button className="w-full bg-gradient-to-r from-teal-500 to-emerald-600 hover:from-teal-600 hover:to-emerald-700">
-                  Explore Collection
-                </Button>
+                <Link to="/shop/jewelry">
+                  <Button className="w-full bg-gradient-to-r from-teal-500 to-emerald-600 hover:from-teal-600 hover:to-emerald-700">
+                    Explore Collection
+                  </Button>
+                </Link>
               </CardContent>
             </Card>
 
@@ -468,9 +478,11 @@ export default function Collections() {
                   <Badge variant="outline">Clover</Badge>
                   <Badge variant="outline">Lucky</Badge>
                 </div>
-                <Button className="w-full bg-gradient-to-r from-amber-500 to-yellow-600 hover:from-amber-600 hover:to-yellow-700">
-                  Explore Collection
-                </Button>
+                <Link to="/shop/jewelry">
+                  <Button className="w-full bg-gradient-to-r from-amber-500 to-yellow-600 hover:from-amber-600 hover:to-yellow-700">
+                    Explore Collection
+                  </Button>
+                </Link>
               </CardContent>
             </Card>
           </div>
