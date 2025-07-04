@@ -13,6 +13,7 @@ import {
   Menu,
   Search,
   ShoppingBag,
+  Smartphone,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import ShoppingCart from "@/components/ShoppingCart";
@@ -23,7 +24,7 @@ export default function Index() {
   const [searchQuery, setSearchQuery] = useState("");
   const [showSearchInput, setShowSearchInput] = useState(false);
   const [showSocialPopup, setShowSocialPopup] = useState(false);
-  const [showMobileMenu, setShowMobileMenu] = useState(false);
+  const [showMobileApp, setShowMobileApp] = useState(false);
   const [addedToCartItem, setAddedToCartItem] = useState<string | null>(null);
 
   const { cartItems, addToCart, updateQuantity, removeItem, handleCheckout } =
@@ -211,10 +212,12 @@ export default function Index() {
               <Button
                 variant="ghost"
                 size="sm"
-                className="lg:hidden flex"
-                onClick={() => setShowMobileMenu(true)}
+                className="lg:hidden flex items-center space-x-1"
+                onClick={() => setShowMobileApp(true)}
+                title="Open Mobile App"
               >
-                <Menu className="w-4 h-4" />
+                <Smartphone className="w-4 h-4" />
+                <span className="text-xs hidden sm:inline">Mobile</span>
               </Button>
               <Button size="sm" className="hidden lg:inline-flex">
                 Book Consultation
