@@ -1,0 +1,389 @@
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import {
+  X,
+  Home,
+  Grid3X3,
+  ShoppingBag,
+  Search,
+  Heart,
+  User,
+  Star,
+  Plus,
+  ArrowRight,
+  Phone,
+  Mail,
+  MapPin,
+} from "lucide-react";
+import { useShoppingCart } from "@/hooks/useShoppingCart";
+
+interface MobileAppProps {
+  isOpen: boolean;
+  onClose: () => void;
+}
+
+export default function MobileApp({ isOpen, onClose }: MobileAppProps) {
+  const [currentPage, setCurrentPage] = useState("home");
+  const [searchQuery, setSearchQuery] = useState("");
+  const { cartItems, addToCart } = useShoppingCart();
+
+  const featuredProducts = [
+    {
+      id: "black-elegance-dress",
+      name: "Black Elegance Dress",
+      price: 295,
+      image:
+        "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F0822c9a99e90454e90fb2668b0c76933",
+      category: "Clothing",
+      rating: 4.8,
+    },
+    {
+      id: "ocean-dreams-dress",
+      name: "Ocean Dreams Dress",
+      price: 265,
+      image:
+        "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fa1c557bde8fe4b8bbd85882c9aaa8df3",
+      category: "Clothing",
+      rating: 4.6,
+    },
+    {
+      id: "rainbow-burst-scarf",
+      name: "Rainbow Burst Scarf",
+      price: 85,
+      image:
+        "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F1856dd4a29f54d25aab2a1f95437b145",
+      category: "Accessories",
+      rating: 4.9,
+    },
+    {
+      id: "blue-daisy-dress",
+      name: "Blue Daisy Dress",
+      price: 295,
+      image:
+        "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fc15060186fc94e5586b70291e8647e98",
+      category: "Clothing",
+      rating: 4.8,
+    },
+  ];
+
+  const categories = [
+    { id: "jewelry", name: "Jewelry", icon: "💎", link: "/shop/jewelry" },
+    { id: "clothing", name: "Clothing", icon: "👗", link: "/shop/clothing" },
+    {
+      id: "home",
+      name: "Home & Kitchen",
+      icon: "🏠",
+      link: "/shop/home-kitchen",
+    },
+    {
+      id: "shoes",
+      name: "Shoes & Accessories",
+      icon: "👠",
+      link: "/shop/shoes-accessories",
+    },
+    { id: "beauty", name: "Beauty", icon: "💄", link: "/shop/beauty" },
+  ];
+
+  const handleAddToCart = (product: any) => {
+    addToCart(product);
+  };
+
+  const renderStars = (rating: number) => {
+    return Array.from({ length: 5 }, (_, i) => (
+      <Star
+        key={i}
+        className={`w-3 h-3 ${i < Math.floor(rating) ? "fill-yellow-400 text-yellow-400" : "text-gray-300"}`}
+      />
+    ));
+  };
+
+  const HomePage = () => (
+    <div className="space-y-6">
+      {/* Welcome Banner */}
+      <div className="bg-gradient-to-r from-pink-500 to-purple-600 text-white p-6 rounded-lg">
+        <h2 className="text-2xl font-bold mb-2">Welcome to Lilly's</h2>
+        <p className="text-pink-100">
+          Discover luxury fashion at your fingertips
+        </p>
+      </div>
+
+      {/* Quick Actions */}
+      <div className="grid grid-cols-2 gap-4">
+        <Button
+          onClick={() => setCurrentPage("categories")}
+          className="h-16 bg-white border border-gray-200 text-gray-800 hover:bg-gray-50 flex-col"
+        >
+          <Grid3X3 className="w-6 h-6 mb-1" />
+          <span className="text-sm">Shop</span>
+        </Button>
+        <Button
+          onClick={() => setCurrentPage("search")}
+          className="h-16 bg-white border border-gray-200 text-gray-800 hover:bg-gray-50 flex-col"
+        >
+          <Search className="w-6 h-6 mb-1" />
+          <span className="text-sm">Search</span>
+        </Button>
+      </div>
+
+      {/* Featured Products */}
+      <div>
+        <h3 className="text-lg font-bold mb-4">Featured Products</h3>
+        <div className="space-y-4">
+          {featuredProducts.slice(0, 3).map((product) => (
+            <Card key={product.id} className="overflow-hidden">
+              <CardContent className="p-0">
+                <div className="flex">
+                  <img
+                    src={product.image}
+                    alt={product.name}
+                    className="w-24 h-24 object-cover"
+                  />
+                  <div className="p-4 flex-1">
+                    <h4 className="font-semibold text-sm mb-1">
+                      {product.name}
+                    </h4>
+                    <div className="flex mb-2">
+                      {renderStars(product.rating)}
+                    </div>
+                    <div className="flex justify-between items-center">
+                      <span className="font-bold text-pink-600">
+                        ${product.price}
+                      </span>
+                      <Button
+                        size="sm"
+                        onClick={() => handleAddToCart(product)}
+                        className="bg-pink-500 hover:bg-pink-600"
+                      >
+                        <Plus className="w-3 h-3 mr-1" />
+                        Add
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </div>
+
+      {/* Cart Summary */}
+      <Card className="bg-gray-50">
+        <CardContent className="p-4">
+          <div className="flex justify-between items-center">
+            <div>
+              <h4 className="font-semibold">Shopping Cart</h4>
+              <p className="text-sm text-gray-600">{cartItems.length} items</p>
+            </div>
+            <Button size="sm" variant="outline">
+              <ShoppingBag className="w-4 h-4 mr-2" />
+              View Cart
+            </Button>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+
+  const CategoriesPage = () => (
+    <div className="space-y-6">
+      <h2 className="text-xl font-bold">Shop Categories</h2>
+      <div className="grid grid-cols-1 gap-4">
+        {categories.map((category) => (
+          <Link
+            key={category.id}
+            to={category.link}
+            onClick={onClose}
+            className="block"
+          >
+            <Card className="hover:shadow-md transition-shadow">
+              <CardContent className="p-4">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-3">
+                    <span className="text-2xl">{category.icon}</span>
+                    <span className="font-semibold">{category.name}</span>
+                  </div>
+                  <ArrowRight className="w-5 h-5 text-gray-400" />
+                </div>
+              </CardContent>
+            </Card>
+          </Link>
+        ))}
+      </div>
+    </div>
+  );
+
+  const SearchPage = () => (
+    <div className="space-y-6">
+      <div>
+        <h2 className="text-xl font-bold mb-4">Search Products</h2>
+        <Input
+          type="text"
+          placeholder="What are you looking for?"
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+          className="mb-4"
+        />
+      </div>
+
+      {searchQuery && (
+        <div>
+          <h3 className="font-semibold mb-3">Search Results</h3>
+          <div className="space-y-3">
+            {featuredProducts
+              .filter((product) =>
+                product.name.toLowerCase().includes(searchQuery.toLowerCase()),
+              )
+              .map((product) => (
+                <Card key={product.id}>
+                  <CardContent className="p-3">
+                    <div className="flex space-x-3">
+                      <img
+                        src={product.image}
+                        alt={product.name}
+                        className="w-16 h-16 object-cover rounded"
+                      />
+                      <div className="flex-1">
+                        <h4 className="font-semibold text-sm">
+                          {product.name}
+                        </h4>
+                        <p className="text-xs text-gray-600 mb-2">
+                          {product.category}
+                        </p>
+                        <div className="flex justify-between items-center">
+                          <span className="font-bold text-pink-600">
+                            ${product.price}
+                          </span>
+                          <Button
+                            size="sm"
+                            onClick={() => handleAddToCart(product)}
+                          >
+                            Add to Cart
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+
+  const ContactPage = () => (
+    <div className="space-y-6">
+      <h2 className="text-xl font-bold">Contact Us</h2>
+
+      <Card>
+        <CardContent className="p-4 space-y-4">
+          <div className="flex items-center space-x-3">
+            <Phone className="w-5 h-5 text-pink-600" />
+            <div>
+              <p className="font-semibold">Phone</p>
+              <p className="text-sm text-gray-600">+1 (555) 123-ROSE</p>
+            </div>
+          </div>
+
+          <div className="flex items-center space-x-3">
+            <Mail className="w-5 h-5 text-pink-600" />
+            <div>
+              <p className="font-semibold">Email</p>
+              <p className="text-sm text-gray-600">bloom@lillysfashion.com</p>
+            </div>
+          </div>
+
+          <div className="flex items-center space-x-3">
+            <MapPin className="w-5 h-5 text-pink-600" />
+            <div>
+              <p className="font-semibold">Address</p>
+              <p className="text-sm text-gray-600">
+                123 Blossom Boulevard
+                <br />
+                New York, NY 10001
+              </p>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+
+      <Button className="w-full bg-pink-500 hover:bg-pink-600">Call Now</Button>
+    </div>
+  );
+
+  if (!isOpen) return null;
+
+  return (
+    <div className="fixed inset-0 z-50 bg-white">
+      {/* Mobile App Header */}
+      <div className="bg-gradient-to-r from-pink-500 to-purple-600 text-white p-4 flex items-center justify-between">
+        <h1 className="text-lg font-bold">LILLY'S Mobile</h1>
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={onClose}
+          className="text-white hover:bg-white/20"
+        >
+          <X className="w-5 h-5" />
+        </Button>
+      </div>
+
+      {/* Content Area */}
+      <div className="flex-1 overflow-y-auto p-4 pb-20">
+        {currentPage === "home" && <HomePage />}
+        {currentPage === "categories" && <CategoriesPage />}
+        {currentPage === "search" && <SearchPage />}
+        {currentPage === "contact" && <ContactPage />}
+      </div>
+
+      {/* Bottom Navigation */}
+      <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 px-4 py-2">
+        <div className="grid grid-cols-4 gap-1">
+          <Button
+            variant={currentPage === "home" ? "default" : "ghost"}
+            size="sm"
+            onClick={() => setCurrentPage("home")}
+            className="flex-col h-12"
+          >
+            <Home className="w-4 h-4 mb-1" />
+            <span className="text-xs">Home</span>
+          </Button>
+
+          <Button
+            variant={currentPage === "categories" ? "default" : "ghost"}
+            size="sm"
+            onClick={() => setCurrentPage("categories")}
+            className="flex-col h-12"
+          >
+            <Grid3X3 className="w-4 h-4 mb-1" />
+            <span className="text-xs">Shop</span>
+          </Button>
+
+          <Button
+            variant={currentPage === "search" ? "default" : "ghost"}
+            size="sm"
+            onClick={() => setCurrentPage("search")}
+            className="flex-col h-12"
+          >
+            <Search className="w-4 h-4 mb-1" />
+            <span className="text-xs">Search</span>
+          </Button>
+
+          <Button
+            variant={currentPage === "contact" ? "default" : "ghost"}
+            size="sm"
+            onClick={() => setCurrentPage("contact")}
+            className="flex-col h-12"
+          >
+            <Phone className="w-4 h-4 mb-1" />
+            <span className="text-xs">Contact</span>
+          </Button>
+        </div>
+      </div>
+    </div>
+  );
+}
