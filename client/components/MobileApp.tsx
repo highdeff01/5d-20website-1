@@ -361,30 +361,121 @@ export default function MobileApp({ isOpen, onClose }: MobileAppProps) {
         />
       </div>
 
+      {!searchQuery && (
+        <div>
+          <h3 className="font-semibold mb-3">All Products</h3>
+          <div className="space-y-3">
+            {allProducts.map((product) => (
+              <Card key={product.id}>
+                <CardContent className="p-3">
+                  <div className="flex space-x-3">
+                    <div className="relative">
+                      <img
+                        src={product.image}
+                        alt={product.name}
+                        className="w-16 h-16 object-cover rounded"
+                        style={{
+                          filter:
+                            "brightness(0.75) contrast(1.5) saturate(1.3)",
+                          backgroundColor: "rgba(0, 0, 0, 0.1)",
+                        }}
+                      />
+                      <Badge className="absolute -top-1 -right-1 text-xs px-1 py-0">
+                        {product.badge}
+                      </Badge>
+                    </div>
+                    <div className="flex-1">
+                      <h4 className="font-semibold text-sm">{product.name}</h4>
+                      <p className="text-xs text-gray-600 mb-1">
+                        {product.category}
+                      </p>
+                      <div className="flex mb-2">
+                        {renderStars(product.rating)}
+                      </div>
+                      <div className="flex justify-between items-center">
+                        <span className="font-bold text-pink-600">
+                          ${product.price}
+                        </span>
+                        <Button
+                          size="sm"
+                          onClick={() => handleAddToCart(product)}
+                          className="bg-pink-500 hover:bg-pink-600"
+                        >
+                          Add to Cart
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      )}
+
       {searchQuery && (
         <div>
-          <h3 className="font-semibold mb-3">Search Results</h3>
+          <h3 className="font-semibold mb-3">
+            Search Results ({" "}
+            {
+              allProducts.filter(
+                (product) =>
+                  product.name
+                    .toLowerCase()
+                    .includes(searchQuery.toLowerCase()) ||
+                  product.category
+                    .toLowerCase()
+                    .includes(searchQuery.toLowerCase()) ||
+                  product.badge
+                    .toLowerCase()
+                    .includes(searchQuery.toLowerCase()),
+              ).length
+            }{" "}
+            found)
+          </h3>
           <div className="space-y-3">
-            {featuredProducts
-              .filter((product) =>
-                product.name.toLowerCase().includes(searchQuery.toLowerCase()),
+            {allProducts
+              .filter(
+                (product) =>
+                  product.name
+                    .toLowerCase()
+                    .includes(searchQuery.toLowerCase()) ||
+                  product.category
+                    .toLowerCase()
+                    .includes(searchQuery.toLowerCase()) ||
+                  product.badge
+                    .toLowerCase()
+                    .includes(searchQuery.toLowerCase()),
               )
               .map((product) => (
                 <Card key={product.id}>
                   <CardContent className="p-3">
                     <div className="flex space-x-3">
-                      <img
-                        src={product.image}
-                        alt={product.name}
-                        className="w-16 h-16 object-cover rounded"
-                      />
+                      <div className="relative">
+                        <img
+                          src={product.image}
+                          alt={product.name}
+                          className="w-16 h-16 object-cover rounded"
+                          style={{
+                            filter:
+                              "brightness(0.75) contrast(1.5) saturate(1.3)",
+                            backgroundColor: "rgba(0, 0, 0, 0.1)",
+                          }}
+                        />
+                        <Badge className="absolute -top-1 -right-1 text-xs px-1 py-0">
+                          {product.badge}
+                        </Badge>
+                      </div>
                       <div className="flex-1">
                         <h4 className="font-semibold text-sm">
                           {product.name}
                         </h4>
-                        <p className="text-xs text-gray-600 mb-2">
+                        <p className="text-xs text-gray-600 mb-1">
                           {product.category}
                         </p>
+                        <div className="flex mb-2">
+                          {renderStars(product.rating)}
+                        </div>
                         <div className="flex justify-between items-center">
                           <span className="font-bold text-pink-600">
                             ${product.price}
@@ -392,6 +483,7 @@ export default function MobileApp({ isOpen, onClose }: MobileAppProps) {
                           <Button
                             size="sm"
                             onClick={() => handleAddToCart(product)}
+                            className="bg-pink-500 hover:bg-pink-600"
                           >
                             Add to Cart
                           </Button>
