@@ -539,19 +539,19 @@ export default function Index() {
                     $285
                   </span>
                 </div>
-                <p className="text-gray-600 text-base mb-4">
+                <p className="text-gray-600 text-sm md:text-base mb-3 md:mb-4 mobile-text">
                   Sophisticated black dress with premium fabric and elegant
                   silhouette
                 </p>
-                <div className="flex space-x-2 mb-4">
-                  <Badge variant="outline" className="text-sm">
+                <div className="flex flex-wrap gap-1 md:gap-2 mb-3 md:mb-4">
+                  <Badge variant="outline" className="text-xs md:text-sm">
                     Clothing
                   </Badge>
-                  <Badge variant="outline" className="text-sm">
+                  <Badge variant="outline" className="text-xs md:text-sm">
                     Premium
                   </Badge>
                 </div>
-                <div className="flex space-x-2">
+                <div className="flex flex-col sm:flex-row gap-2">
                   <Button
                     onClick={() =>
                       handleAddToCart({
@@ -1019,8 +1019,8 @@ export default function Index() {
       </section>
 
       {/* Featured Collections */}
-      <section className="py-24 bg-white">
-        <div className="container mx-auto px-6">
+      <section className="py-12 md:py-20 lg:py-24 bg-white">
+        <div className="container mx-auto px-4 md:px-6">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-pink-600 to-purple-600 bg-clip-text text-transparent">
               Signature Collections
