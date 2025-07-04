@@ -178,9 +178,9 @@ export default function MobileApp({ isOpen, onClose }: MobileAppProps) {
   };
 
   const HomePage = () => (
-    <div className="space-y-6">
+    <div className="space-y-6 pb-6">
       {/* Welcome Banner */}
-      <div className="bg-gradient-to-r from-pink-500 to-purple-600 text-white p-6 rounded-lg">
+      <div className="bg-gradient-to-r from-pink-500 to-purple-600 text-white p-6 rounded-lg shadow-lg">
         <h2 className="text-2xl font-bold mb-2">Welcome to Lilly's</h2>
         <p className="text-pink-100">
           Discover luxury fashion at your fingertips
@@ -191,26 +191,87 @@ export default function MobileApp({ isOpen, onClose }: MobileAppProps) {
       <div className="grid grid-cols-2 gap-4">
         <Button
           onClick={() => setCurrentPage("categories")}
-          className="h-16 bg-white border border-gray-200 text-gray-800 hover:bg-gray-50 flex-col"
+          className="h-16 bg-white border border-gray-200 text-gray-800 hover:bg-gray-50 flex-col shadow-md"
         >
           <Grid3X3 className="w-6 h-6 mb-1" />
-          <span className="text-sm">Shop</span>
+          <span className="text-sm">Shop All</span>
         </Button>
         <Button
           onClick={() => setCurrentPage("search")}
-          className="h-16 bg-white border border-gray-200 text-gray-800 hover:bg-gray-50 flex-col"
+          className="h-16 bg-white border border-gray-200 text-gray-800 hover:bg-gray-50 flex-col shadow-md"
         >
           <Search className="w-6 h-6 mb-1" />
           <span className="text-sm">Search</span>
         </Button>
       </div>
 
-      {/* Featured Products */}
+      {/* Featured Products - Desktop Style Cards */}
       <div>
         <h3 className="text-lg font-bold mb-4">Featured Products</h3>
-        <div className="space-y-4">
-          {allProducts.slice(0, 5).map((product) => (
-            <Card key={product.id} className="overflow-hidden">
+        <div className="grid grid-cols-2 gap-4">
+          {allProducts.slice(0, 6).map((product) => (
+            <Card
+              key={product.id}
+              className="overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300 bg-gradient-to-br from-gray-50 to-slate-100"
+            >
+              <CardContent className="p-0">
+                <div className="relative">
+                  <img
+                    src={product.image}
+                    alt={product.name}
+                    className="w-full h-36 object-cover hover:scale-105 transition-transform duration-500"
+                    style={{
+                      filter: "brightness(0.75) contrast(1.5) saturate(1.3)",
+                      backgroundColor: "rgba(0, 0, 0, 0.1)",
+                    }}
+                  />
+                  <Badge className="absolute top-2 left-2 text-xs bg-black text-white">
+                    ✨ {product.badge}
+                  </Badge>
+                  <Button
+                    size="sm"
+                    variant="secondary"
+                    className="absolute top-2 right-2 h-8 w-8 p-0"
+                  >
+                    <Heart className="w-4 h-4" />
+                  </Button>
+                </div>
+                <div className="p-3">
+                  <h4 className="font-bold text-sm mb-1 truncate">
+                    {product.name}
+                  </h4>
+                  <p className="text-xs text-gray-600 mb-2">
+                    {product.category}
+                  </p>
+                  <div className="flex mb-2">{renderStars(product.rating)}</div>
+                  <div className="flex justify-between items-center mb-2">
+                    <span className="font-bold text-pink-600 text-sm">
+                      ${product.price}
+                    </span>
+                  </div>
+                  <Button
+                    size="sm"
+                    onClick={() => handleAddToCart(product)}
+                    className="w-full bg-pink-500 hover:bg-pink-600 text-xs"
+                  >
+                    Add to Cart
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </div>
+
+      {/* New Arrivals Section */}
+      <div>
+        <h3 className="text-lg font-bold mb-4">New Arrivals</h3>
+        <div className="space-y-3">
+          {allProducts.slice(6, 9).map((product) => (
+            <Card
+              key={product.id}
+              className="overflow-hidden shadow-lg bg-white"
+            >
               <CardContent className="p-0">
                 <div className="flex">
                   <div className="relative">
@@ -223,14 +284,17 @@ export default function MobileApp({ isOpen, onClose }: MobileAppProps) {
                         backgroundColor: "rgba(0, 0, 0, 0.1)",
                       }}
                     />
-                    <Badge className="absolute top-1 left-1 text-xs bg-black text-white">
-                      {product.badge}
+                    <Badge className="absolute top-1 left-1 text-xs bg-green-600 text-white">
+                      NEW
                     </Badge>
                   </div>
                   <div className="p-4 flex-1">
-                    <h4 className="font-semibold text-sm mb-1">
-                      {product.name}
-                    </h4>
+                    <div className="flex justify-between items-start mb-1">
+                      <h4 className="font-semibold text-sm">{product.name}</h4>
+                      <Button size="sm" variant="ghost" className="p-1 h-6 w-6">
+                        <Heart className="w-3 h-3" />
+                      </Button>
+                    </div>
                     <p className="text-xs text-gray-600 mb-2">
                       {product.category}
                     </p>
@@ -238,13 +302,13 @@ export default function MobileApp({ isOpen, onClose }: MobileAppProps) {
                       {renderStars(product.rating)}
                     </div>
                     <div className="flex justify-between items-center">
-                      <span className="font-bold text-pink-600">
+                      <span className="font-bold text-pink-600 text-sm">
                         ${product.price}
                       </span>
                       <Button
                         size="sm"
                         onClick={() => handleAddToCart(product)}
-                        className="bg-pink-500 hover:bg-pink-600"
+                        className="bg-pink-500 hover:bg-pink-600 px-3 py-1 text-xs"
                       >
                         <Plus className="w-3 h-3 mr-1" />
                         Add
@@ -258,42 +322,62 @@ export default function MobileApp({ isOpen, onClose }: MobileAppProps) {
         </div>
       </div>
 
-      {/* Premium Showcase */}
+      {/* Premium Collection */}
       <div>
-        <h3 className="text-lg font-bold mb-4">Premium Showcase</h3>
-        <div className="grid grid-cols-2 gap-4">
-          {allProducts.slice(5, 9).map((product) => (
-            <Card key={product.id} className="overflow-hidden">
+        <h3 className="text-lg font-bold mb-4">Premium Collection</h3>
+        <div className="grid grid-cols-1 gap-4">
+          {allProducts.slice(9).map((product) => (
+            <Card
+              key={product.id}
+              className="overflow-hidden shadow-xl bg-gradient-to-r from-purple-50 to-pink-50"
+            >
               <CardContent className="p-0">
-                <div className="relative">
-                  <img
-                    src={product.image}
-                    alt={product.name}
-                    className="w-full h-32 object-cover"
-                    style={{
-                      filter: "brightness(0.75) contrast(1.5) saturate(1.3)",
-                      backgroundColor: "rgba(0, 0, 0, 0.1)",
-                    }}
-                  />
-                  <Badge className="absolute top-2 left-2 text-xs">
-                    {product.badge}
-                  </Badge>
-                </div>
-                <div className="p-3">
-                  <h4 className="font-semibold text-sm mb-1 truncate">
-                    {product.name}
-                  </h4>
-                  <div className="flex justify-between items-center">
-                    <span className="font-bold text-pink-600 text-sm">
-                      ${product.price}
-                    </span>
-                    <Button
-                      size="sm"
-                      onClick={() => handleAddToCart(product)}
-                      className="bg-pink-500 hover:bg-pink-600 px-2 py-1 text-xs"
-                    >
-                      Add
-                    </Button>
+                <div className="flex">
+                  <div className="relative">
+                    <img
+                      src={product.image}
+                      alt={product.name}
+                      className="w-28 h-28 object-cover"
+                      style={{
+                        filter: "brightness(0.75) contrast(1.5) saturate(1.3)",
+                        backgroundColor: "rgba(0, 0, 0, 0.1)",
+                      }}
+                    />
+                    <Badge className="absolute top-2 left-2 text-xs bg-purple-600 text-white">
+                      PREMIUM
+                    </Badge>
+                  </div>
+                  <div className="p-4 flex-1">
+                    <div className="flex justify-between items-start mb-2">
+                      <div>
+                        <h4 className="font-bold text-base mb-1">
+                          {product.name}
+                        </h4>
+                        <p className="text-sm text-gray-600 mb-2">
+                          {product.category}
+                        </p>
+                      </div>
+                      <Button size="sm" variant="ghost" className="p-1 h-8 w-8">
+                        <Heart className="w-4 h-4" />
+                      </Button>
+                    </div>
+                    <div className="flex mb-3">
+                      {renderStars(product.rating)}
+                      <span className="ml-2 text-xs text-gray-500">
+                        ({product.rating})
+                      </span>
+                    </div>
+                    <div className="flex justify-between items-center">
+                      <span className="font-bold text-purple-600 text-lg">
+                        ${product.price}
+                      </span>
+                      <Button
+                        onClick={() => handleAddToCart(product)}
+                        className="bg-purple-500 hover:bg-purple-600"
+                      >
+                        Add to Cart
+                      </Button>
+                    </div>
                   </div>
                 </div>
               </CardContent>
@@ -303,14 +387,17 @@ export default function MobileApp({ isOpen, onClose }: MobileAppProps) {
       </div>
 
       {/* Cart Summary */}
-      <Card className="bg-gray-50">
+      <Card className="bg-gradient-to-r from-pink-50 to-purple-50 border-pink-200">
         <CardContent className="p-4">
           <div className="flex justify-between items-center">
             <div>
-              <h4 className="font-semibold">Shopping Cart</h4>
+              <h4 className="font-semibold text-gray-800">Shopping Cart</h4>
               <p className="text-sm text-gray-600">{cartItems.length} items</p>
             </div>
-            <Button size="sm" variant="outline">
+            <Button
+              size="sm"
+              className="bg-pink-500 hover:bg-pink-600 text-white"
+            >
               <ShoppingBag className="w-4 h-4 mr-2" />
               View Cart
             </Button>
