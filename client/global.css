@@ -4,6 +4,38 @@
 
 @import "./draggable.css";
 
+/* Product Image Enhancements */
+.product-image {
+  filter: brightness(0.75) contrast(1.5) saturate(1.3);
+  background: rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.product-image:hover {
+  filter: brightness(0.85) contrast(1.6) saturate(1.4);
+}
+
+/* Mobile Optimizations */
+@media (max-width: 768px) {
+  .mobile-responsive {
+    padding: 0.5rem;
+  }
+
+  .mobile-card {
+    margin-bottom: 1rem;
+  }
+
+  .mobile-text {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+
+  .mobile-button {
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+  }
+}
+
 @layer base {
   /**
    * Tailwind CSS theme
