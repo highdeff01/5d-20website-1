@@ -701,9 +701,9 @@ export default function MobileApp({ isOpen, onClose }: MobileAppProps) {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 bg-white">
+    <div className="fixed inset-0 z-50 bg-white flex flex-col">
       {/* Mobile App Header */}
-      <div className="bg-gradient-to-r from-pink-500 to-purple-600 text-white p-4 flex items-center justify-between">
+      <div className="bg-gradient-to-r from-pink-500 to-purple-600 text-white p-4 flex items-center justify-between shadow-lg">
         <h1 className="text-lg font-bold">LILLY'S Mobile</h1>
         <Button
           variant="ghost"
@@ -716,7 +716,10 @@ export default function MobileApp({ isOpen, onClose }: MobileAppProps) {
       </div>
 
       {/* Content Area */}
-      <div className="flex-1 overflow-y-auto p-4 pb-20">
+      <div
+        className="flex-1 overflow-y-auto overflow-x-hidden p-4 pb-24"
+        style={{ height: "calc(100vh - 140px)" }}
+      >
         {currentPage === "home" && <HomePage />}
         {currentPage === "categories" && <CategoriesPage />}
         {currentPage === "products" && <ProductsPage />}
