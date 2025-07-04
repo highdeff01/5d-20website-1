@@ -510,11 +510,11 @@ export default function Index() {
                 <img
                   src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F0822c9a99e90454e90fb2668b0c76933?format=webp&width=800"
                   alt="Black Elegant Dress"
-                  className="w-full h-96 object-contain group-hover:scale-105 transition-transform duration-500 p-6"
+                  className="w-full h-64 md:h-80 lg:h-96 object-cover group-hover:scale-105 transition-transform duration-500 p-2 md:p-4 lg:p-6"
                   style={{
-                    filter: "brightness(1.2) contrast(1.3) saturate(1.1)",
-                    mixBlendMode: "multiply",
-                    backgroundColor: "transparent",
+                    filter: "brightness(0.75) contrast(1.5) saturate(1.3)",
+                    mixBlendMode: "normal",
+                    backgroundColor: "rgba(0, 0, 0, 0.1)",
                   }}
                 />
                 <div className="absolute top-4 left-4">
