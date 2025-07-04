@@ -31,34 +31,59 @@ export default function MobileApp({ isOpen, onClose }: MobileAppProps) {
   const [searchQuery, setSearchQuery] = useState("");
   const { cartItems, addToCart } = useShoppingCart();
 
-  const featuredProducts = [
+  const allProducts = [
+    // Featured Products Section
     {
       id: "black-elegance-dress",
       name: "Black Elegance Dress",
-      price: 295,
+      price: 285,
       image:
         "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F0822c9a99e90454e90fb2668b0c76933",
       category: "Clothing",
       rating: 4.8,
+      badge: "New Arrival",
     },
     {
       id: "ocean-dreams-dress",
       name: "Ocean Dreams Dress",
-      price: 265,
+      price: 320,
       image:
         "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fa1c557bde8fe4b8bbd85882c9aaa8df3",
       category: "Clothing",
       rating: 4.6,
+      badge: "Artistic",
     },
     {
       id: "rainbow-burst-scarf",
       name: "Rainbow Burst Scarf",
-      price: 85,
+      price: 185,
       image:
         "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F1856dd4a29f54d25aab2a1f95437b145",
-      category: "Accessories",
+      category: "Shoes & Accessories",
       rating: 4.9,
+      badge: "Colorful",
     },
+    {
+      id: "azure-pattern-top",
+      name: "Azure Pattern Top",
+      price: 245,
+      image:
+        "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F96d971342d9f489a899785b4254dba6c",
+      category: "Clothing",
+      rating: 4.7,
+      badge: "Patterned",
+    },
+    {
+      id: "classic-plaid-robe",
+      name: "Classic Plaid Robe",
+      price: 165,
+      image:
+        "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F43bf2e35e44b458fb944c73fb35a5605",
+      category: "Home & Kitchen",
+      rating: 4.5,
+      badge: "Comfort",
+    },
+    // Premium Showcase Section
     {
       id: "blue-daisy-dress",
       name: "Blue Daisy Dress",
@@ -67,6 +92,57 @@ export default function MobileApp({ isOpen, onClose }: MobileAppProps) {
         "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fc15060186fc94e5586b70291e8647e98",
       category: "Clothing",
       rating: 4.8,
+      badge: "Floral",
+    },
+    {
+      id: "silver-metallic-dress",
+      name: "Silver Metallic Dress",
+      price: 385,
+      image:
+        "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Ff8c285ee3c4c4d97ac1282d61ad30f7d",
+      category: "Clothing",
+      rating: 4.9,
+      badge: "Metallic",
+    },
+    {
+      id: "navy-floral-shorts",
+      name: "Navy Floral Shorts",
+      price: 145,
+      image:
+        "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F3369878a736a4948877a7c9df2752887",
+      category: "Clothing",
+      rating: 4.6,
+      badge: "Navy Floral",
+    },
+    {
+      id: "axe-ice-chill-deodorant",
+      name: "AXE Ice Chill Deodorant",
+      price: 12,
+      image:
+        "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fb48aaef84c5d4e5fa9960bc14ba3849e",
+      category: "Beauty",
+      rating: 4.4,
+      badge: "Men's Care",
+    },
+    {
+      id: "blue-geometric-tie",
+      name: "Blue Geometric Tie",
+      price: 75,
+      image:
+        "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fec6faad76e0a4127a1b1793b6e79281f",
+      category: "Shoes & Accessories",
+      rating: 4.7,
+      badge: "Professional",
+    },
+    {
+      id: "premium-hand-soap",
+      name: "Premium Hand Soap",
+      price: 8,
+      image:
+        "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fb63f0de2c2464a0d8288e436d1dcbc11",
+      category: "Beauty",
+      rating: 4.3,
+      badge: "Premium",
     },
   ];
 
