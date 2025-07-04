@@ -133,12 +133,12 @@ export default function Index() {
                 >
                   COLLECTIONS
                 </Link>
-                <a
-                  href="#about"
+                <Link
+                  to="/about"
                   className="hover:text-primary transition-colors"
                 >
                   ABOUT
-                </a>
+                </Link>
                 <a
                   href="#atelier"
                   className="hover:text-primary transition-colors"
@@ -1832,13 +1832,13 @@ export default function Index() {
                 </div>
 
                 <div>
-                  <a
-                    href="#about"
+                  <Link
+                    to="/about"
                     className="block text-lg font-medium text-gray-800 hover:text-pink-600 transition-colors py-2"
                     onClick={() => setShowMobileMenu(false)}
                   >
                     ABOUT US
-                  </a>
+                  </Link>
                 </div>
 
                 <div>
