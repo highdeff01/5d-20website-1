@@ -26,6 +26,7 @@ export default function Index() {
   const [showSearchInput, setShowSearchInput] = useState(false);
   const [showSocialPopup, setShowSocialPopup] = useState(false);
   const [showMobileApp, setShowMobileApp] = useState(false);
+  const [showMobileMenu, setShowMobileMenu] = useState(false);
   const [addedToCartItem, setAddedToCartItem] = useState<string | null>(null);
 
   const { cartItems, addToCart, updateQuantity, removeItem, handleCheckout } =
@@ -210,6 +211,15 @@ export default function Index() {
                 onRemoveItem={removeItem}
                 onCheckout={handleCheckout}
               />
+              <Button
+                variant="ghost"
+                size="sm"
+                className="lg:hidden flex"
+                onClick={() => setShowMobileMenu(true)}
+                title="Open Menu"
+              >
+                <Menu className="w-4 h-4" />
+              </Button>
               <Button
                 variant="ghost"
                 size="sm"
@@ -1420,7 +1430,7 @@ export default function Index() {
                 />
                 <div className="absolute top-3 left-3">
                   <Badge className="bg-cyan-500 text-white text-sm">
-                    ❄️ Fresh
+                    ❄��� Fresh
                   </Badge>
                 </div>
               </div>
