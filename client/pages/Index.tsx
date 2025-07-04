@@ -18,6 +18,7 @@ import {
 import { Link } from "react-router-dom";
 import ShoppingCart from "@/components/ShoppingCart";
 import SocialMediaPopup from "@/components/SocialMediaPopup";
+import MobileApp from "@/components/MobileApp";
 import { useShoppingCart } from "@/hooks/useShoppingCart";
 
 export default function Index() {
