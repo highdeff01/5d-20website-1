@@ -195,7 +195,7 @@ export default function Index() {
               <Button
                 variant="ghost"
                 size="sm"
-                className="md:hidden"
+                className="lg:hidden flex"
                 onClick={() => setShowMobileMenu(true)}
               >
                 <Menu className="w-4 h-4" />
