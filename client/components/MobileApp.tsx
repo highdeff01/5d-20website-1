@@ -499,6 +499,78 @@ export default function MobileApp({ isOpen, onClose }: MobileAppProps) {
     </div>
   );
 
+  const ProductsPage = () => (
+    <div className="space-y-6">
+      <h2 className="text-xl font-bold">All Products</h2>
+
+      {/* Product Categories Filter */}
+      <div className="flex space-x-2 overflow-x-auto pb-2">
+        {["All", ...categories.map((cat) => cat.name.split(" ")[0])].map(
+          (filter) => (
+            <Button
+              key={filter}
+              variant="outline"
+              size="sm"
+              className="whitespace-nowrap"
+            >
+              {filter}
+            </Button>
+          ),
+        )}
+      </div>
+
+      {/* All Products Grid */}
+      <div className="grid grid-cols-2 gap-4">
+        {allProducts.map((product) => (
+          <Card key={product.id} className="overflow-hidden">
+            <CardContent className="p-0">
+              <div className="relative">
+                <img
+                  src={product.image}
+                  alt={product.name}
+                  className="w-full h-32 object-cover"
+                  style={{
+                    filter: "brightness(0.75) contrast(1.5) saturate(1.3)",
+                    backgroundColor: "rgba(0, 0, 0, 0.1)",
+                  }}
+                />
+                <Badge className="absolute top-2 left-2 text-xs">
+                  {product.badge}
+                </Badge>
+                <Button
+                  size="sm"
+                  variant="secondary"
+                  className="absolute top-2 right-2 h-8 w-8 p-0"
+                >
+                  <Heart className="w-4 h-4" />
+                </Button>
+              </div>
+              <div className="p-3">
+                <h4 className="font-semibold text-sm mb-1 truncate">
+                  {product.name}
+                </h4>
+                <p className="text-xs text-gray-600 mb-2">{product.category}</p>
+                <div className="flex mb-2">{renderStars(product.rating)}</div>
+                <div className="flex justify-between items-center mb-2">
+                  <span className="font-bold text-pink-600 text-sm">
+                    ${product.price}
+                  </span>
+                </div>
+                <Button
+                  size="sm"
+                  onClick={() => handleAddToCart(product)}
+                  className="w-full bg-pink-500 hover:bg-pink-600 text-xs"
+                >
+                  Add to Cart
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+    </div>
+  );
+
   const ContactPage = () => (
     <div className="space-y-6">
       <h2 className="text-xl font-bold">Contact Us</h2>
@@ -560,13 +632,14 @@ export default function MobileApp({ isOpen, onClose }: MobileAppProps) {
       <div className="flex-1 overflow-y-auto p-4 pb-20">
         {currentPage === "home" && <HomePage />}
         {currentPage === "categories" && <CategoriesPage />}
+        {currentPage === "products" && <ProductsPage />}
         {currentPage === "search" && <SearchPage />}
         {currentPage === "contact" && <ContactPage />}
       </div>
 
       {/* Bottom Navigation */}
       <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 px-4 py-2">
-        <div className="grid grid-cols-4 gap-1">
+        <div className="grid grid-cols-5 gap-1">
           <Button
             variant={currentPage === "home" ? "default" : "ghost"}
             size="sm"
@@ -585,6 +658,16 @@ export default function MobileApp({ isOpen, onClose }: MobileAppProps) {
           >
             <Grid3X3 className="w-4 h-4 mb-1" />
             <span className="text-xs">Shop</span>
+          </Button>
+
+          <Button
+            variant={currentPage === "products" ? "default" : "ghost"}
+            size="sm"
+            onClick={() => setCurrentPage("products")}
+            className="flex-col h-12"
+          >
+            <ShoppingBag className="w-4 h-4 mb-1" />
+            <span className="text-xs">Products</span>
           </Button>
 
           <Button
