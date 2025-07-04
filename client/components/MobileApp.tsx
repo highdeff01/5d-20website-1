@@ -209,19 +209,31 @@ export default function MobileApp({ isOpen, onClose }: MobileAppProps) {
       <div>
         <h3 className="text-lg font-bold mb-4">Featured Products</h3>
         <div className="space-y-4">
-          {featuredProducts.slice(0, 3).map((product) => (
+          {allProducts.slice(0, 5).map((product) => (
             <Card key={product.id} className="overflow-hidden">
               <CardContent className="p-0">
                 <div className="flex">
-                  <img
-                    src={product.image}
-                    alt={product.name}
-                    className="w-24 h-24 object-cover"
-                  />
+                  <div className="relative">
+                    <img
+                      src={product.image}
+                      alt={product.name}
+                      className="w-24 h-24 object-cover"
+                      style={{
+                        filter: "brightness(0.75) contrast(1.5) saturate(1.3)",
+                        backgroundColor: "rgba(0, 0, 0, 0.1)",
+                      }}
+                    />
+                    <Badge className="absolute top-1 left-1 text-xs bg-black text-white">
+                      {product.badge}
+                    </Badge>
+                  </div>
                   <div className="p-4 flex-1">
                     <h4 className="font-semibold text-sm mb-1">
                       {product.name}
                     </h4>
+                    <p className="text-xs text-gray-600 mb-2">
+                      {product.category}
+                    </p>
                     <div className="flex mb-2">
                       {renderStars(product.rating)}
                     </div>
@@ -238,6 +250,50 @@ export default function MobileApp({ isOpen, onClose }: MobileAppProps) {
                         Add
                       </Button>
                     </div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </div>
+
+      {/* Premium Showcase */}
+      <div>
+        <h3 className="text-lg font-bold mb-4">Premium Showcase</h3>
+        <div className="grid grid-cols-2 gap-4">
+          {allProducts.slice(5, 9).map((product) => (
+            <Card key={product.id} className="overflow-hidden">
+              <CardContent className="p-0">
+                <div className="relative">
+                  <img
+                    src={product.image}
+                    alt={product.name}
+                    className="w-full h-32 object-cover"
+                    style={{
+                      filter: "brightness(0.75) contrast(1.5) saturate(1.3)",
+                      backgroundColor: "rgba(0, 0, 0, 0.1)",
+                    }}
+                  />
+                  <Badge className="absolute top-2 left-2 text-xs">
+                    {product.badge}
+                  </Badge>
+                </div>
+                <div className="p-3">
+                  <h4 className="font-semibold text-sm mb-1 truncate">
+                    {product.name}
+                  </h4>
+                  <div className="flex justify-between items-center">
+                    <span className="font-bold text-pink-600 text-sm">
+                      ${product.price}
+                    </span>
+                    <Button
+                      size="sm"
+                      onClick={() => handleAddToCart(product)}
+                      className="bg-pink-500 hover:bg-pink-600 px-2 py-1 text-xs"
+                    >
+                      Add
+                    </Button>
                   </div>
                 </div>
               </CardContent>
