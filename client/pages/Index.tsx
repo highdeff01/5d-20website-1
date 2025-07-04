@@ -530,10 +530,14 @@ export default function Index() {
                   </Button>
                 </div>
               </div>
-              <CardContent className="p-6">
-                <div className="flex justify-between items-start mb-3">
-                  <h3 className="text-xl font-bold">Black Elegance Dress</h3>
-                  <span className="text-xl font-bold text-gray-800">$285</span>
+              <CardContent className="p-3 md:p-4 lg:p-6">
+                <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start mb-3">
+                  <h3 className="text-lg md:text-xl font-bold mb-1 sm:mb-0">
+                    Black Elegance Dress
+                  </h3>
+                  <span className="text-lg md:text-xl font-bold text-gray-800">
+                    $285
+                  </span>
                 </div>
                 <p className="text-gray-600 text-base mb-4">
                   Sophisticated black dress with premium fabric and elegant
