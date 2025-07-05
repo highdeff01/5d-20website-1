@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
   Dialog,
   DialogContent,
@@ -71,7 +71,7 @@ export default function SocialMediaPopup({
   };
 
   // Check for discount whenever follows or likes change
-  useState(() => {
+  useEffect(() => {
     checkForDiscount();
   }, [followedAccounts, likedPosts]);
 
