@@ -57,7 +57,7 @@ export default function Index() {
         <div className="lily-fall lily-5">🌹</div>
         <div className="lily-fall lily-6">🌸</div>
         <div className="lily-fall lily-7">🌺</div>
-        <div className="lily-fall lily-8">🌻</div>
+        <div className="lily-fall lily-8">��</div>
       </div>
 
       {/* Realistic Flower Decorations at Top */}
@@ -206,9 +206,7 @@ export default function Index() {
                 Book Consultation
               </Button>
             </div>
-          </div>
-        </div>
-      </nav>
+
 
       {/* Featured Products Header */}
       <section className="py-12 mt-20">
