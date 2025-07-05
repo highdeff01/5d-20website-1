@@ -155,41 +155,9 @@ export default function Index() {
               </div>
             </div>
             <div className="flex items-center space-x-4">
-              <div className="relative">
-                {showSearchInput ? (
-                  <div className="flex items-center space-x-2">
-                    <Input
-                      type="text"
-                      placeholder="Search products..."
-                      value={searchQuery}
-                      onChange={(e) => setSearchQuery(e.target.value)}
-                      className="w-64"
-                      onBlur={() => {
-                        if (!searchQuery) setShowSearchInput(false);
-                      }}
-                      autoFocus
-                    />
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={() => {
-                        setShowSearchInput(false);
-                        setSearchQuery("");
-                      }}
-                    >
-                      ✕
-                    </Button>
-                  </div>
-                ) : (
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => setShowSearchInput(true)}
-                  >
-                    <Search className="w-4 h-4" />
-                  </Button>
-                )}
-              </div>
+              <Button variant="ghost" size="sm">
+                <Search className="w-4 h-4" />
+              </Button>
               <Button variant="ghost" size="sm" className="hidden md:flex">
                 <svg
                   className="w-4 h-4"
