@@ -22,7 +22,7 @@ import MobileApp from "@/components/MobileApp";
 import { useShoppingCart } from "@/hooks/useShoppingCart";
 
 export default function Index() {
-  // Updated mobile navigation - v2024
+  // Updated mobile navigation - v2024 - fixed
   const [searchQuery, setSearchQuery] = useState("");
   const [showSearchInput, setShowSearchInput] = useState(false);
   const [showSocialPopup, setShowSocialPopup] = useState(false);
