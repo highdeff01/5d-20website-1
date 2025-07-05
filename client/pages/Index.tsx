@@ -120,11 +120,11 @@ export default function Index() {
       </div>
 
       {/* Navigation */}
-      <nav className="border-b border-border/10 bg-white/20 backdrop-blur-md supports-[backdrop-filter]:bg-white/15 fixed top-0 left-0 right-0 z-50">
-        <div className="container mx-auto px-6 py-6">
+      <nav className="border-b border-border/10 bg-white/20 backdrop-blur-md fixed top-0 left-0 right-0 z-50">
+        <div className="container mx-auto px-4 sm:px-6 py-4 sm:py-6">
           <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-12">
-              <h1 className="text-3xl font-bold tracking-tight bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent">
+            <div className="flex items-center space-x-4 sm:space-x-12">
+              <h1 className="text-2xl sm:text-3xl font-bold tracking-tight bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent">
                 LILLY'S
               </h1>
               <div className="hidden lg:flex items-center space-x-8 text-sm font-medium">
@@ -154,25 +154,9 @@ export default function Index() {
                 </a>
               </div>
             </div>
-            <div className="flex items-center space-x-4">
-              <Button variant="ghost" size="sm">
+            <div className="flex items-center space-x-2 sm:space-x-4">
+              <Button variant="ghost" size="sm" className="p-2">
                 <Search className="w-4 h-4" />
-              </Button>
-              <Button variant="ghost" size="sm" className="hidden md:flex">
-                <svg
-                  className="w-4 h-4"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"
-                  />
-                </svg>
-                <span className="ml-1 hidden lg:inline">Filter</span>
               </Button>
               <ShoppingCart
                 cartItems={cartItems}
@@ -185,6 +169,7 @@ export default function Index() {
                 size="sm"
                 onClick={() => setShowMobileMenu(true)}
                 title="Open Menu"
+                className="p-2"
               >
                 <Menu className="w-4 h-4" />
               </Button>
@@ -193,9 +178,10 @@ export default function Index() {
                 size="sm"
                 onClick={() => setShowMobileApp(true)}
                 title="Open Mobile App"
+                className="p-2 flex items-center"
               >
                 <Smartphone className="w-4 h-4" />
-                <span className="text-xs ml-1">Mobile</span>
+                <span className="text-xs ml-1 hidden sm:inline">Mobile</span>
               </Button>
               <Button size="sm" className="hidden lg:inline-flex">
                 Book Consultation
