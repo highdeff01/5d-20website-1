@@ -215,7 +215,7 @@ export default function Index() {
               <Button
                 variant="ghost"
                 size="sm"
-                className="lg:hidden flex"
+                className="xl:hidden flex"
                 onClick={() => setShowMobileMenu(true)}
                 title="Open Menu"
               >
@@ -224,7 +224,7 @@ export default function Index() {
               <Button
                 variant="ghost"
                 size="sm"
-                className="lg:hidden flex items-center space-x-1"
+                className="xl:hidden flex items-center space-x-1"
                 onClick={() => setShowMobileApp(true)}
                 title="Open Mobile App"
               >
