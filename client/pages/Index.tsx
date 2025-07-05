@@ -142,13 +142,13 @@ export default function Index() {
                 </Link>
                 <a
                   href="#atelier"
-                  className="hover:text-primary transition-colors"
+                  className="hover:text-primary transition-all duration-150"
                 >
                   ATELIER
                 </a>
                 <a
                   href="#contact"
-                  className="hover:text-primary transition-colors"
+                  className="hover:text-primary transition-all duration-150"
                 >
                   CONTACT
                 </a>
