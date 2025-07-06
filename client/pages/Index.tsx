@@ -526,7 +526,7 @@ function Index() {
                   </Button>
                 </div>
               </div>
-              <CardContent className="p-3 md:p-4 lg:p-6">
+              <CardContent className="p-6 flex-1 flex flex-col justify-between">
                 <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start mb-3">
                   <h3 className="text-lg md:text-xl font-bold mb-1 sm:mb-0">
                     Black Elegance Dress
