@@ -29,7 +29,7 @@ export default function LearnMore() {
 
   const membershipBenefits = [
     {
-      icon: Collection,
+      icon: Folder,
       title: "Unlimited Collections",
       description:
         "Create and manage unlimited product collections to organize your inventory",
