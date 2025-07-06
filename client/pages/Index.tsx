@@ -2164,6 +2164,16 @@ function Index() {
                 </div>
 
                 <div>
+                  <Link
+                    to="/admin/products"
+                    className="block text-lg font-medium text-purple-600 hover:text-purple-700 transition-colors py-2"
+                    onClick={() => setShowMobileMenu(false)}
+                  >
+                    ⬆️ UPLOAD PRODUCTS
+                  </Link>
+                </div>
+
+                <div>
                   <a
                     href="#contact"
                     className="block text-lg font-medium text-gray-800 hover:text-pink-600 transition-colors py-2"
