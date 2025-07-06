@@ -271,8 +271,41 @@ function Index() {
         </div>
       )}
 
+      {/* Seller Promotion Banner */}
+      <section className="pt-32 pb-4">
+        <div className="container mx-auto px-4 sm:px-6">
+          <div className="bg-gradient-to-r from-green-600 via-emerald-600 to-green-700 rounded-2xl p-4 sm:p-6 text-center text-white shadow-2xl mb-8">
+            <div className="flex flex-col sm:flex-row items-center justify-between space-y-4 sm:space-y-0">
+              <div className="flex items-center space-x-3">
+                <span className="text-3xl">💼</span>
+                <div className="text-left">
+                  <h3 className="text-lg sm:text-xl font-bold">
+                    Ready to Start Selling?
+                  </h3>
+                  <p className="text-sm opacity-90">
+                    Join thousands of successful sellers
+                  </p>
+                </div>
+              </div>
+              <div className="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-3">
+                <Link to="/sell-products">
+                  <Button className="bg-white text-green-600 hover:bg-gray-100 font-semibold px-6 py-2 rounded-lg shadow-lg">
+                    Learn More
+                  </Button>
+                </Link>
+                <Link to="/admin/products">
+                  <Button className="bg-purple-600 text-white hover:bg-purple-700 font-semibold px-6 py-2 rounded-lg shadow-lg">
+                    Upload Now
+                  </Button>
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Hero Section */}
-      <section className="relative pt-32 pb-20 overflow-hidden">
+      <section className="relative pb-20 overflow-hidden">
         <div className="container mx-auto px-6 text-center relative z-20">
           <div className="max-w-4xl mx-auto">
             <Badge className="mb-6 bg-gradient-to-r from-purple-600 to-pink-600 text-white px-6 py-2 text-lg">
@@ -1979,7 +2012,7 @@ function Index() {
                     }}
                     className="w-full bg-green-600 hover:bg-green-700 text-white mb-4"
                   >
-                    🛒 Shopify Store
+                    ���� Shopify Store
                   </Button>
                   <Link
                     to="/admin/products"
