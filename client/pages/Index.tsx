@@ -774,7 +774,7 @@ function Index() {
                   </Button>
                 </div>
               </div>
-              <CardContent className="p-6">
+              <CardContent className="p-6 flex-1 flex flex-col justify-between">
                 <div className="flex justify-between items-start mb-3">
                   <h3 className="text-xl font-bold">Azure Pattern Top</h3>
                   <span className="text-xl font-bold text-teal-600">$245</span>
