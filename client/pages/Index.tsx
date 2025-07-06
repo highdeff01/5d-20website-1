@@ -1286,7 +1286,7 @@ function Index() {
                   <Badge className="mb-4 bg-purple-500 text-white border-none text-base px-4 py-2">
                     ✨ Jewelry
                   </Badge>
-                  <h3 className="text-3xl font-bold mb-4 text-gray-800">
+                  <h3 className="text-2xl xl:text-3xl font-bold mb-4 text-gray-800">
                     Fine Jewelry
                   </h3>
                   <p className="text-gray-600 text-lg leading-relaxed">
@@ -1329,7 +1329,7 @@ function Index() {
                   <Badge className="mb-4 bg-green-500 text-white border-none text-base px-4 py-2">
                     🏠 Home & Kitchen
                   </Badge>
-                  <h3 className="text-3xl font-bold mb-4 text-gray-800">
+                  <h3 className="text-2xl xl:text-3xl font-bold mb-4 text-gray-800">
                     Home Essentials
                   </h3>
                   <p className="text-gray-600 text-lg leading-relaxed">
@@ -1415,7 +1415,7 @@ function Index() {
                   <Badge className="mb-4 bg-amber-500 text-white border-none text-base px-4 py-2">
                     ���� Shoes & Accessories
                   </Badge>
-                  <h3 className="text-3xl font-bold mb-4 text-gray-800">
+                  <h3 className="text-2xl xl:text-3xl font-bold mb-4 text-gray-800">
                     Luxury Accessories
                   </h3>
                   <p className="text-gray-600 text-lg leading-relaxed">
