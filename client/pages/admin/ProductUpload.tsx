@@ -736,6 +736,280 @@ export default function ProductUpload() {
     return tags.slice(0, 8);
   };
 
+  // Advanced AI categorization system with learning capabilities
+  const knownItemsDatabase: {
+    [key: string]: {
+      category: string;
+      confidence: number;
+      userConfirmed?: boolean;
+    };
+  } = {
+    // Jewelry - High confidence items
+    "diamond ring": { category: "Jewelry", confidence: 0.95 },
+    "wedding ring": { category: "Jewelry", confidence: 0.95 },
+    "engagement ring": { category: "Jewelry", confidence: 0.95 },
+    "gold necklace": { category: "Jewelry", confidence: 0.95 },
+    "silver bracelet": { category: "Jewelry", confidence: 0.95 },
+    "pearl earrings": { category: "Jewelry", confidence: 0.95 },
+    "rolex watch": { category: "Jewelry", confidence: 0.95 },
+    "omega watch": { category: "Jewelry", confidence: 0.95 },
+    "cartier watch": { category: "Jewelry", confidence: 0.95 },
+    "tiffany necklace": { category: "Jewelry", confidence: 0.95 },
+
+    // Clothing - High confidence items
+    "wedding dress": { category: "Clothing", confidence: 0.95 },
+    "evening gown": { category: "Clothing", confidence: 0.95 },
+    "cocktail dress": { category: "Clothing", confidence: 0.95 },
+    "business suit": { category: "Clothing", confidence: 0.95 },
+    "denim jacket": { category: "Clothing", confidence: 0.95 },
+    "leather jacket": { category: "Clothing", confidence: 0.95 },
+    "silk blouse": { category: "Clothing", confidence: 0.95 },
+    "cashmere sweater": { category: "Clothing", confidence: 0.95 },
+    "yoga pants": { category: "Clothing", confidence: 0.95 },
+    "winter coat": { category: "Clothing", confidence: 0.95 },
+
+    // Beauty - High confidence items
+    "chanel perfume": { category: "Beauty", confidence: 0.95 },
+    "dior lipstick": { category: "Beauty", confidence: 0.95 },
+    "mac foundation": { category: "Beauty", confidence: 0.95 },
+    "la mer cream": { category: "Beauty", confidence: 0.95 },
+    "sk-ii serum": { category: "Beauty", confidence: 0.95 },
+    "tom ford perfume": { category: "Beauty", confidence: 0.95 },
+    "charlotte tilbury": { category: "Beauty", confidence: 0.95 },
+    "rare beauty": { category: "Beauty", confidence: 0.95 },
+
+    // Shoes & Accessories - High confidence items
+    "louis vuitton bag": { category: "Shoes & Accessories", confidence: 0.95 },
+    "gucci handbag": { category: "Shoes & Accessories", confidence: 0.95 },
+    "prada bag": { category: "Shoes & Accessories", confidence: 0.95 },
+    "hermes bag": { category: "Shoes & Accessories", confidence: 0.95 },
+    "christian louboutin": {
+      category: "Shoes & Accessories",
+      confidence: 0.95,
+    },
+    "jimmy choo": { category: "Shoes & Accessories", confidence: 0.95 },
+    "manolo blahnik": { category: "Shoes & Accessories", confidence: 0.95 },
+    "nike sneakers": { category: "Shoes & Accessories", confidence: 0.95 },
+    "adidas shoes": { category: "Shoes & Accessories", confidence: 0.95 },
+    "ray ban sunglasses": { category: "Shoes & Accessories", confidence: 0.95 },
+
+    // Home & Kitchen - High confidence items
+    "le creuset": { category: "Home & Kitchen", confidence: 0.95 },
+    "kitchenaid mixer": { category: "Home & Kitchen", confidence: 0.95 },
+    "dyson vacuum": { category: "Home & Kitchen", confidence: 0.95 },
+    "nespresso machine": { category: "Home & Kitchen", confidence: 0.95 },
+    "williams sonoma": { category: "Home & Kitchen", confidence: 0.95 },
+    "pottery barn": { category: "Home & Kitchen", confidence: 0.95 },
+
+    // Electronics - High confidence items
+    iphone: { category: "Electronics", confidence: 0.95 },
+    ipad: { category: "Electronics", confidence: 0.95 },
+    macbook: { category: "Electronics", confidence: 0.95 },
+    "apple watch": { category: "Jewelry", confidence: 0.95 }, // Smart watches are jewelry
+    "samsung galaxy": { category: "Electronics", confidence: 0.95 },
+    airpods: { category: "Electronics", confidence: 0.95 },
+    "beats headphones": { category: "Electronics", confidence: 0.95 },
+    "nintendo switch": { category: "Electronics", confidence: 0.95 },
+  };
+
+  // Learning system state
+  const [userCorrections, setUserCorrections] = useState<{
+    [key: string]: string;
+  }>({});
+  const [aiSuggestions, setAiSuggestions] = useState<{
+    [key: string]: { category: string; confidence: number; reason: string };
+  }>({});
+
+  const intelligentCategorization = (
+    productName: string,
+    brand?: string,
+    imageData?: { category: string; confidence: number },
+  ) => {
+    const name = productName.toLowerCase();
+    let category = "";
+    let confidence = 0;
+    let reason = "";
+
+    // 1. Check user corrections first (highest priority)
+    if (userCorrections[name]) {
+      return {
+        category: userCorrections[name],
+        confidence: 1.0,
+        reason: "User confirmed categorization",
+      };
+    }
+
+    // 2. Check known items database
+    const knownItem = Object.keys(knownItemsDatabase).find(
+      (item) => name.includes(item) || item.includes(name.split(" ")[0]),
+    );
+    if (knownItem) {
+      const known = knownItemsDatabase[knownItem];
+      return {
+        category: known.category,
+        confidence: known.confidence,
+        reason: `Matched known item: "${knownItem}"`,
+      };
+    }
+
+    // 3. Brand-based categorization
+    if (brand) {
+      const brandLower = brand.toLowerCase();
+      const brandCategories: { [key: string]: string } = {
+        chanel: "Beauty",
+        dior: "Beauty",
+        mac: "Beauty",
+        sephora: "Beauty",
+        nike: "Shoes & Accessories",
+        adidas: "Shoes & Accessories",
+        puma: "Shoes & Accessories",
+        "louis vuitton": "Shoes & Accessories",
+        gucci: "Shoes & Accessories",
+        prada: "Shoes & Accessories",
+        rolex: "Jewelry",
+        omega: "Jewelry",
+        cartier: "Jewelry",
+        tiffany: "Jewelry",
+        apple: "Electronics",
+        samsung: "Electronics",
+        sony: "Electronics",
+        zara: "Clothing",
+        "h&m": "Clothing",
+        uniqlo: "Clothing",
+        nike: "Clothing",
+      };
+
+      const brandCategory = brandCategories[brandLower];
+      if (brandCategory) {
+        return {
+          category: brandCategory,
+          confidence: 0.85,
+          reason: `Brand "${brand}" suggests ${brandCategory}`,
+        };
+      }
+    }
+
+    // 4. Advanced pattern matching
+    const patterns = [
+      {
+        pattern:
+          /(dress|gown|skirt|blouse|shirt|pants|jeans|jacket|coat|sweater|hoodie)/,
+        category: "Clothing",
+        confidence: 0.8,
+      },
+      {
+        pattern: /(ring|necklace|earring|bracelet|watch|pendant|chain)/,
+        category: "Jewelry",
+        confidence: 0.8,
+      },
+      {
+        pattern:
+          /(lipstick|foundation|perfume|serum|cream|lotion|mascara|eyeshadow)/,
+        category: "Beauty",
+        confidence: 0.8,
+      },
+      {
+        pattern:
+          /(bag|purse|handbag|wallet|shoes|sneakers|boots|sandals|belt|sunglasses)/,
+        category: "Shoes & Accessories",
+        confidence: 0.8,
+      },
+      {
+        pattern: /(phone|tablet|laptop|headphones|speaker|camera|computer)/,
+        category: "Electronics",
+        confidence: 0.8,
+      },
+      {
+        pattern: /(kitchen|home|furniture|decor|candle|vase|pillow|lighting)/,
+        category: "Home & Kitchen",
+        confidence: 0.8,
+      },
+    ];
+
+    for (const {
+      pattern,
+      category: patternCategory,
+      confidence: patternConfidence,
+    } of patterns) {
+      if (pattern.test(name)) {
+        category = patternCategory;
+        confidence = patternConfidence;
+        reason = `Pattern matching: detected ${patternCategory} keywords`;
+        break;
+      }
+    }
+
+    // 5. Use image data if available and no strong match
+    if (imageData && confidence < 0.7) {
+      return {
+        category: imageData.category,
+        confidence: imageData.confidence * 0.6,
+        reason: `Image recognition suggests ${imageData.category}`,
+      };
+    }
+
+    // 6. Cross-reference with existing products
+    const similarProducts = products.filter(
+      (p) => calculateSimilarity(p.name.toLowerCase(), name) > 0.6,
+    );
+
+    if (similarProducts.length > 0) {
+      const categoryCount: { [key: string]: number } = {};
+      similarProducts.forEach((p) => {
+        categoryCount[p.category] = (categoryCount[p.category] || 0) + 1;
+      });
+
+      const mostCommon = Object.keys(categoryCount).reduce((a, b) =>
+        categoryCount[a] > categoryCount[b] ? a : b,
+      );
+
+      if (confidence < 0.7) {
+        return {
+          category: mostCommon,
+          confidence: 0.7,
+          reason: `Similar products suggest ${mostCommon}`,
+        };
+      }
+    }
+
+    return {
+      category: category || "Clothing",
+      confidence: confidence || 0.3,
+      reason: reason || "Default fallback categorization",
+    };
+  };
+
+  const learnFromUserEdit = (
+    originalName: string,
+    newCategory: string,
+    originalCategory: string,
+  ) => {
+    if (newCategory !== originalCategory) {
+      setUserCorrections((prev) => ({
+        ...prev,
+        [originalName.toLowerCase()]: newCategory,
+      }));
+
+      // Update AI suggestions for similar items
+      const similarNames = Object.keys(knownItemsDatabase).filter(
+        (item) => calculateSimilarity(item, originalName.toLowerCase()) > 0.7,
+      );
+
+      const newSuggestions: {
+        [key: string]: { category: string; confidence: number; reason: string };
+      } = {};
+      similarNames.forEach((name) => {
+        newSuggestions[name] = {
+          category: newCategory,
+          confidence: 0.8,
+          reason: `Learned from user edit of "${originalName}"`,
+        };
+      });
+
+      setAiSuggestions((prev) => ({ ...prev, ...newSuggestions }));
+    }
+  };
+
   const detectDuplicates = (newProducts: any[], existingProducts: any[]) => {
     const duplicates = [];
     const allProducts = [...existingProducts, ...products];
