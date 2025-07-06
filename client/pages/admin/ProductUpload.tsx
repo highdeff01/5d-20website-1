@@ -736,6 +736,162 @@ export default function ProductUpload() {
     return tags.slice(0, 8);
   };
 
+  const detectDuplicates = (newProducts: any[], existingProducts: any[]) => {
+    const duplicates = [];
+    const allProducts = [...existingProducts, ...products];
+
+    for (const newProduct of newProducts) {
+      const similarProducts = allProducts.filter((existing) => {
+        // Check name similarity (Levenshtein distance)
+        const nameSimilarity = calculateSimilarity(
+          newProduct.name.toLowerCase(),
+          existing.name.toLowerCase(),
+        );
+
+        // Check if same category and similar price
+        const categoryMatch = newProduct.category === existing.category;
+        const priceMatch =
+          Math.abs(parseFloat(newProduct.price) - parseFloat(existing.price)) <
+          5;
+
+        // Check brand similarity
+        const brandMatch =
+          newProduct.brand &&
+          existing.brand &&
+          newProduct.brand.toLowerCase() === existing.brand.toLowerCase();
+
+        return (
+          nameSimilarity > 0.8 || (categoryMatch && priceMatch && brandMatch)
+        );
+      });
+
+      if (similarProducts.length > 0) {
+        duplicates.push({
+          newProduct,
+          similarProducts,
+          confidence: Math.max(
+            ...similarProducts.map((p) =>
+              calculateSimilarity(
+                newProduct.name.toLowerCase(),
+                p.name.toLowerCase(),
+              ),
+            ),
+          ),
+        });
+      }
+    }
+
+    return duplicates;
+  };
+
+  const calculateSimilarity = (str1: string, str2: string): number => {
+    const longer = str1.length > str2.length ? str1 : str2;
+    const shorter = str1.length > str2.length ? str2 : str1;
+
+    if (longer.length === 0) return 1.0;
+
+    const distance = levenshteinDistance(longer, shorter);
+    return (longer.length - distance) / longer.length;
+  };
+
+  const levenshteinDistance = (str1: string, str2: string): number => {
+    const matrix = [];
+
+    for (let i = 0; i <= str2.length; i++) {
+      matrix[i] = [i];
+    }
+
+    for (let j = 0; j <= str1.length; j++) {
+      matrix[0][j] = j;
+    }
+
+    for (let i = 1; i <= str2.length; i++) {
+      for (let j = 1; j <= str1.length; j++) {
+        if (str2.charAt(i - 1) === str1.charAt(j - 1)) {
+          matrix[i][j] = matrix[i - 1][j - 1];
+        } else {
+          matrix[i][j] = Math.min(
+            matrix[i - 1][j - 1] + 1,
+            matrix[i][j - 1] + 1,
+            matrix[i - 1][j] + 1,
+          );
+        }
+      }
+    }
+
+    return matrix[str2.length][str1.length];
+  };
+
+  const handleMultipleFileUpload = async (files: FileList) => {
+    if (!files || files.length === 0) return;
+
+    try {
+      setSelectedFiles(Array.from(files));
+      setIsBulkProcessing(true);
+      setBulkUploadProgress(0);
+
+      const data = [];
+      const imageFiles = Array.from(files).filter((file) =>
+        file.type.startsWith("image/"),
+      );
+
+      for (let i = 0; i < Math.min(imageFiles.length, 1000); i++) {
+        const file = imageFiles[i];
+        setBulkUploadProgress((i / imageFiles.length) * 50);
+
+        const fileName = file.name;
+        const pathData = extractDataFromPath("", fileName);
+        const imageData = await recognizeImageContent(file);
+
+        const finalCategory = pathData.category || imageData.category;
+
+        const product = {
+          name:
+            pathData.productName ||
+            fileName.replace(/\.[^/.]+$/, "").replace(/[_-]/g, " "),
+          price: pathData.price || getDefaultPrice(finalCategory),
+          category: finalCategory,
+          description: generateSmartDescription(
+            pathData.productName || fileName,
+            finalCategory,
+            pathData.brand,
+            pathData.color,
+          ),
+          brand: pathData.brand,
+          color: pathData.color,
+          size: pathData.size,
+          condition: pathData.condition,
+          images: [URL.createObjectURL(file)],
+          tags: generateSmartTags(
+            pathData.productName || fileName,
+            finalCategory,
+            pathData.brand,
+          ),
+          file: file,
+          confidence: imageData.confidence,
+        };
+
+        data.push(product);
+      }
+
+      // Check for duplicates
+      const duplicates = detectDuplicates(data, products);
+      if (duplicates.length > 0) {
+        setDuplicateProducts(duplicates);
+        setShowDuplicates(true);
+      }
+
+      setBulkData(data);
+      setBulkUploadProgress(100);
+      setIsBulkProcessing(false);
+    } catch (error) {
+      alert(error instanceof Error ? error.message : "Failed to process files");
+      setSelectedFiles([]);
+      setBulkData([]);
+      setIsBulkProcessing(false);
+    }
+  };
+
   const parseBulkFile = async (file: File) => {
     return new Promise<any[]>((resolve, reject) => {
       const reader = new FileReader();
