@@ -762,6 +762,8 @@ export default function ProductUpload() {
         ),
         file: file,
         confidence: imageData.confidence,
+        aiSuggestion:
+          intelligentResult.confidence > 0.6 ? intelligentResult : undefined,
       };
 
       products.push(product);
