@@ -655,7 +655,7 @@ export default function Collections() {
             <h2 className="text-4xl font-bold mb-6 bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
               Featured Products
             </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+            <p className="text-xl text-purple-600 max-w-3xl mx-auto">
               Discover our most loved products across all collections
             </p>
           </div>
