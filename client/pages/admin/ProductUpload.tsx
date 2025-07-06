@@ -110,6 +110,11 @@ export default function ProductUpload() {
   const [selectionMode, setSelectionMode] = useState<
     "single" | "multiple" | "folder"
   >("folder");
+  const [multiProductMode, setMultiProductMode] = useState(false);
+  const [currentProductIndex, setCurrentProductIndex] = useState(0);
+  const [multiProductData, setMultiProductData] = useState<any[]>([]);
+  const [showPreview, setShowPreview] = useState(false);
+  const [readyToUpload, setReadyToUpload] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const bulkFileInputRef = useRef<HTMLInputElement>(null);
   const folderInputRef = useRef<HTMLInputElement>(null);
