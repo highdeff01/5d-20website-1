@@ -305,6 +305,75 @@ export default function ProductUpload() {
     return tags.slice(0, 6);
   };
 
+  const extractDataFromPath = (filePath: string) => {
+    // Extract category from folder path
+    const pathParts = filePath.split("/").filter(Boolean);
+    let category = "";
+    let price = "";
+    let condition = "new";
+
+    // Map folder names to categories
+    const categoryMappings: { [key: string]: string } = {
+      jewelry: "Jewelry",
+      jewellery: "Jewelry",
+      rings: "Jewelry",
+      necklaces: "Jewelry",
+      earrings: "Jewelry",
+      clothing: "Clothing",
+      clothes: "Clothing",
+      dresses: "Clothing",
+      shirts: "Clothing",
+      pants: "Clothing",
+      beauty: "Beauty",
+      cosmetics: "Beauty",
+      makeup: "Beauty",
+      skincare: "Beauty",
+      accessories: "Shoes & Accessories",
+      shoes: "Shoes & Accessories",
+      bags: "Shoes & Accessories",
+      handbags: "Shoes & Accessories",
+      home: "Home & Kitchen",
+      kitchen: "Home & Kitchen",
+      decor: "Home & Kitchen",
+      electronics: "Electronics",
+      tech: "Electronics",
+      gadgets: "Electronics",
+    };
+
+    // Look for category in path
+    for (const part of pathParts) {
+      const lowerPart = part.toLowerCase();
+      if (categoryMappings[lowerPart]) {
+        category = categoryMappings[lowerPart];
+        break;
+      }
+    }
+
+    // Extract price from filename or folder name (e.g., $29.99, 29-99, price_29_99)
+    const priceRegex = /(?:\$|price[_-]?)(\d+)(?:[._-](\d{2}))?/i;
+    for (const part of pathParts) {
+      const priceMatch = part.match(priceRegex);
+      if (priceMatch) {
+        const dollars = priceMatch[1];
+        const cents = priceMatch[2] || "00";
+        price = `${dollars}.${cents}`;
+        break;
+      }
+    }
+
+    // Extract condition from path
+    const conditionKeywords = ["new", "used", "like-new", "refurbished"];
+    for (const part of pathParts) {
+      const lowerPart = part.toLowerCase();
+      if (conditionKeywords.includes(lowerPart)) {
+        condition = lowerPart;
+        break;
+      }
+    }
+
+    return { category, price, condition };
+  };
+
   const parseBulkFile = async (file: File) => {
     return new Promise<any[]>((resolve, reject) => {
       const reader = new FileReader();
@@ -312,53 +381,174 @@ export default function ProductUpload() {
         try {
           const content = e.target?.result as string;
           const lines = content.split("\n");
-          const headers = lines[0]
-            .split(",")
-            .map((h) => h.trim().toLowerCase());
 
-          const requiredHeaders = ["name", "price", "category", "description"];
-          const missingHeaders = requiredHeaders.filter(
-            (h) => !headers.includes(h),
+          // Handle both header and headerless CSV files
+          let startLine = 0;
+          let headers: string[] = [];
+
+          if (lines[0] && lines[0].toLowerCase().includes("name")) {
+            // Has headers
+            headers = lines[0].split(",").map((h) => h.trim().toLowerCase());
+            startLine = 1;
+          } else {
+            // No headers, assume standard order
+            headers = [
+              "name",
+              "price",
+              "category",
+              "description",
+              "brand",
+              "color",
+              "material",
+              "size",
+              "condition",
+              "tags",
+              "images",
+              "path",
+            ];
+          }
+
+          const requiredHeaders = ["name"];
+          const hasRequiredHeaders = requiredHeaders.every((h) =>
+            headers.some((header) => header.includes(h)),
           );
 
-          if (missingHeaders.length > 0) {
+          if (!hasRequiredHeaders && startLine === 1) {
+            reject(new Error("CSV must have at least a 'name' column"));
+            return;
+          }
+
+          const data = [];
+          for (let i = startLine; i < lines.length && i <= 1000; i++) {
+            const line = lines[i].trim();
+            if (!line) continue;
+
+            // Smart CSV parsing that handles quoted values with commas
+            const values = [];
+            let current = "";
+            let inQuotes = false;
+
+            for (let j = 0; j < line.length; j++) {
+              const char = line[j];
+              if (char === '"') {
+                inQuotes = !inQuotes;
+              } else if (char === "," && !inQuotes) {
+                values.push(current.trim().replace(/^"|"$/g, ""));
+                current = "";
+              } else {
+                current += char;
+              }
+            }
+            values.push(current.trim().replace(/^"|"$/g, ""));
+
+            const product: any = {};
+
+            // Map values to headers
+            headers.forEach((header, index) => {
+              product[header] = values[index] || "";
+            });
+
+            // Extract additional data from file path if available
+            if (product.path || product.filepath || product.file_path) {
+              const pathData = extractDataFromPath(
+                product.path || product.filepath || product.file_path,
+              );
+              if (!product.category && pathData.category)
+                product.category = pathData.category;
+              if (!product.price && pathData.price)
+                product.price = pathData.price;
+              if (!product.condition && pathData.condition !== "new")
+                product.condition = pathData.condition;
+            }
+
+            // Smart defaults and data enhancement
+            if (!product.price && product.name) {
+              // Try to extract price from product name
+              const priceMatch = product.name.match(/\$?(\d+)(?:\.(\d{2}))?/);
+              if (priceMatch) {
+                const dollars = priceMatch[1];
+                const cents = priceMatch[2] || "00";
+                product.price = `${dollars}.${cents}`;
+              } else {
+                // Set default price based on category
+                const defaultPrices: { [key: string]: string } = {
+                  Jewelry: "49.99",
+                  Clothing: "29.99",
+                  Beauty: "19.99",
+                  "Shoes & Accessories": "39.99",
+                  "Home & Kitchen": "24.99",
+                  Electronics: "99.99",
+                };
+                product.price = defaultPrices[product.category] || "29.99";
+              }
+            }
+
+            // Auto-generate description if missing
+            if (!product.description && product.name) {
+              product.description = `Premium ${product.category?.toLowerCase() || "product"} - ${product.name}. ${product.brand ? `From ${product.brand}. ` : ""}${product.material ? `Made with ${product.material}. ` : ""}Perfect for those who appreciate quality and style.`;
+            }
+
+            // Auto-categorize based on name if no category
+            if (!product.category && product.name) {
+              const name = product.name.toLowerCase();
+              if (
+                name.includes("ring") ||
+                name.includes("necklace") ||
+                name.includes("earring") ||
+                name.includes("jewelry")
+              ) {
+                product.category = "Jewelry";
+              } else if (
+                name.includes("dress") ||
+                name.includes("shirt") ||
+                name.includes("pants") ||
+                name.includes("jacket")
+              ) {
+                product.category = "Clothing";
+              } else if (
+                name.includes("lipstick") ||
+                name.includes("foundation") ||
+                name.includes("perfume") ||
+                name.includes("skincare")
+              ) {
+                product.category = "Beauty";
+              } else if (
+                name.includes("bag") ||
+                name.includes("shoe") ||
+                name.includes("watch") ||
+                name.includes("sunglasses")
+              ) {
+                product.category = "Shoes & Accessories";
+              } else if (
+                name.includes("kitchen") ||
+                name.includes("home") ||
+                name.includes("decor") ||
+                name.includes("furniture")
+              ) {
+                product.category = "Home & Kitchen";
+              } else {
+                product.category = "Clothing"; // Default fallback
+              }
+            }
+
+            // Validate essential fields
+            if (product.name && (product.price || product.category)) {
+              data.push(product);
+            }
+          }
+
+          if (data.length === 0) {
             reject(
               new Error(
-                `Missing required headers: ${missingHeaders.join(", ")}`,
+                "No valid products found in CSV. Please check the format.",
               ),
             );
             return;
           }
 
-          const data = [];
-          for (let i = 1; i < lines.length && i <= 1000; i++) {
-            // Limit to 1000 products
-            const line = lines[i].trim();
-            if (!line) continue;
-
-            const values = line
-              .split(",")
-              .map((v) => v.trim().replace(/^"|"$/g, ""));
-            const product: any = {};
-
-            headers.forEach((header, index) => {
-              product[header] = values[index] || "";
-            });
-
-            // Validate required fields
-            if (
-              product.name &&
-              product.price &&
-              product.category &&
-              product.description
-            ) {
-              data.push(product);
-            }
-          }
-
           resolve(data);
         } catch (error) {
-          reject(new Error("Invalid CSV format"));
+          reject(new Error("Invalid CSV format. Please check your file."));
         }
       };
       reader.onerror = () => reject(new Error("Failed to read file"));
