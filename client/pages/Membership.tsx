@@ -1312,6 +1312,139 @@ export default function Membership() {
         </div>
       </section>
 
+      {/* Messaging Modal */}
+      {showMessaging && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center">
+          <div
+            className="fixed inset-0 bg-black/50 backdrop-blur-sm"
+            onClick={() => setShowMessaging(false)}
+          />
+          <Card className="relative w-full max-w-lg mx-4 shadow-2xl border-0 max-h-[80vh] overflow-y-auto">
+            <CardHeader className="bg-gradient-to-r from-blue-600 to-cyan-600 text-white rounded-t-lg">
+              <div className="flex items-center justify-between">
+                <CardTitle className="text-xl font-bold">
+                  {selectedCustomer
+                    ? `Message ${selectedCustomer.name}`
+                    : "Send Offers to Customers"}
+                </CardTitle>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => setShowMessaging(false)}
+                  className="text-white hover:bg-white/20"
+                >
+                  <X className="w-5 h-5" />
+                </Button>
+              </div>
+              {selectedCustomer && (
+                <p className="text-blue-100 text-sm">
+                  {selectedCustomer.email} • {selectedCustomer.totalPurchases}{" "}
+                  purchases
+                </p>
+              )}
+            </CardHeader>
+            <CardContent className="p-6 space-y-4">
+              {selectedCustomer && (
+                <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-4">
+                  <h4 className="font-semibold text-blue-800 mb-2">
+                    Customer Interests
+                  </h4>
+                  <div className="flex flex-wrap gap-2 mb-3">
+                    {selectedCustomer.favoriteCategories.map((category) => (
+                      <Badge
+                        key={category}
+                        variant="outline"
+                        className="text-xs"
+                      >
+                        {category}
+                      </Badge>
+                    ))}
+                  </div>
+                  <p className="text-sm text-blue-700">
+                    Recently viewed:{" "}
+                    {selectedCustomer.viewedItems.slice(0, 2).join(", ")}
+                  </p>
+                </div>
+              )}
+
+              <div className="space-y-4">
+                <div>
+                  <Label htmlFor="messageSubject">Subject</Label>
+                  <Input
+                    id="messageSubject"
+                    placeholder={
+                      selectedCustomer
+                        ? "Personal message..."
+                        : "Special offer subject..."
+                    }
+                    className="border-blue-200 focus:border-blue-400"
+                  />
+                </div>
+
+                <div>
+                  <Label htmlFor="messageContent">Message</Label>
+                  <Textarea
+                    id="messageContent"
+                    placeholder={
+                      selectedCustomer
+                        ? `Hi ${selectedCustomer.name}, I wanted to reach out because...`
+                        : "Describe your offer or promotion..."
+                    }
+                    className="border-blue-200 focus:border-blue-400 min-h-[120px]"
+                    rows={5}
+                  />
+                </div>
+
+                {!selectedCustomer && (
+                  <div>
+                    <Label htmlFor="targetCustomers">Target Customers</Label>
+                    <Select>
+                      <SelectTrigger className="border-blue-200 focus:border-blue-400">
+                        <SelectValue placeholder="Select customer group" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="all">All Customers</SelectItem>
+                        <SelectItem value="frequent">
+                          Frequent Buyers
+                        </SelectItem>
+                        <SelectItem value="jewelry">Jewelry Lovers</SelectItem>
+                        <SelectItem value="clothing">
+                          Clothing Enthusiasts
+                        </SelectItem>
+                        <SelectItem value="inactive">
+                          Inactive Customers
+                        </SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                )}
+
+                <div className="grid grid-cols-2 gap-3">
+                  <Button
+                    onClick={() => setShowMessaging(false)}
+                    variant="outline"
+                    className="border-blue-300 text-blue-600 hover:bg-blue-50"
+                  >
+                    Cancel
+                  </Button>
+                  <Button
+                    onClick={() =>
+                      sendMessage(
+                        document.getElementById("messageContent")?.value || "",
+                      )
+                    }
+                    className="bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white"
+                  >
+                    <Send className="w-4 h-4 mr-2" />
+                    Send Message
+                  </Button>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      )}
+
       {/* Mobile Menu */}
       {showMobileMenu && (
         <div className="fixed inset-0 z-50 lg:hidden">
