@@ -2211,49 +2211,271 @@ export default function ProductUpload() {
                             </div>
                           </div>
 
-                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
-                            <div>
-                              <Label
-                                htmlFor="price"
-                                className="text-base sm:text-lg font-semibold"
-                              >
-                                Price *
-                              </Label>
-                              <div className="relative mt-2">
-                                <DollarSign className="absolute left-3 sm:left-4 top-1/2 transform -translate-y-1/2 w-4 h-4 sm:w-5 sm:h-5 text-gray-400" />
-                                <Input
-                                  id="price"
-                                  value={formData.price}
-                                  onChange={(e) =>
-                                    handleInputChange("price", e.target.value)
-                                  }
-                                  placeholder="0.00"
-                                  className="pl-10 sm:pl-12 text-sm sm:text-lg p-3 sm:p-4"
-                                  required
-                                />
+                          {/* Enhanced Pricing Section */}
+                          <div className="bg-gradient-to-br from-green-50 to-emerald-50 rounded-xl p-4 sm:p-6 border border-green-200">
+                            <h4 className="text-lg font-bold text-green-800 mb-4 flex items-center">
+                              <DollarSign className="w-5 h-5 mr-2" />
+                              Pricing & Discounts
+                            </h4>
+
+                            <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
+                              {/* Current Price */}
+                              <div>
+                                <Label
+                                  htmlFor="price"
+                                  className="text-base font-semibold text-green-800"
+                                >
+                                  Sale Price *
+                                  <span className="text-sm font-normal text-gray-600 ml-1">
+                                    (Final price)
+                                  </span>
+                                </Label>
+                                <div className="relative mt-2">
+                                  <DollarSign className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-green-600" />
+                                  <Input
+                                    id="price"
+                                    value={formData.price}
+                                    onChange={(e) => {
+                                      const newPrice = e.target.value;
+                                      handleInputChange("price", newPrice);
+
+                                      // Auto-calculate discount percentage if original price exists
+                                      if (formData.originalPrice && newPrice) {
+                                        const original = parseFloat(
+                                          formData.originalPrice,
+                                        );
+                                        const current = parseFloat(newPrice);
+                                        if (
+                                          original > 0 &&
+                                          current > 0 &&
+                                          original > current
+                                        ) {
+                                          const discount = (
+                                            ((original - current) / original) *
+                                            100
+                                          ).toFixed(0);
+                                          handleInputChange(
+                                            "discountPercentage",
+                                            discount,
+                                          );
+                                        }
+                                      }
+                                    }}
+                                    placeholder="29.99"
+                                    className="pl-10 text-sm sm:text-lg p-3 border-green-300 focus:border-green-500"
+                                    required
+                                  />
+                                </div>
+                              </div>
+
+                              {/* Original Price */}
+                              <div>
+                                <Label
+                                  htmlFor="originalPrice"
+                                  className="text-base font-semibold text-gray-700"
+                                >
+                                  Original Price
+                                  <span className="text-sm font-normal text-gray-600 ml-1">
+                                    (Before discount)
+                                  </span>
+                                </Label>
+                                <div className="relative mt-2">
+                                  <DollarSign className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
+                                  <Input
+                                    id="originalPrice"
+                                    value={formData.originalPrice}
+                                    onChange={(e) => {
+                                      const originalPrice = e.target.value;
+                                      handleInputChange(
+                                        "originalPrice",
+                                        originalPrice,
+                                      );
+
+                                      // Auto-calculate sale price if discount percentage exists
+                                      if (
+                                        formData.discountPercentage &&
+                                        originalPrice
+                                      ) {
+                                        const original =
+                                          parseFloat(originalPrice);
+                                        const discountPercent = parseFloat(
+                                          formData.discountPercentage,
+                                        );
+                                        if (
+                                          original > 0 &&
+                                          discountPercent > 0
+                                        ) {
+                                          const salePrice = (
+                                            original *
+                                            (1 - discountPercent / 100)
+                                          ).toFixed(2);
+                                          handleInputChange("price", salePrice);
+                                        }
+                                      }
+                                    }}
+                                    placeholder="39.99"
+                                    className="pl-10 text-sm sm:text-lg p-3"
+                                  />
+                                </div>
+                              </div>
+
+                              {/* Discount Percentage */}
+                              <div>
+                                <Label
+                                  htmlFor="discountPercentage"
+                                  className="text-base font-semibold text-red-700"
+                                >
+                                  Discount %
+                                  <span className="text-sm font-normal text-gray-600 ml-1">
+                                    (Auto-calculated)
+                                  </span>
+                                </Label>
+                                <div className="relative mt-2">
+                                  <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-red-600 font-bold">
+                                    %
+                                  </span>
+                                  <Input
+                                    id="discountPercentage"
+                                    value={formData.discountPercentage}
+                                    onChange={(e) => {
+                                      const discountPercent = e.target.value;
+                                      handleInputChange(
+                                        "discountPercentage",
+                                        discountPercent,
+                                      );
+
+                                      // Auto-calculate sale price if original price exists
+                                      if (
+                                        formData.originalPrice &&
+                                        discountPercent
+                                      ) {
+                                        const original = parseFloat(
+                                          formData.originalPrice,
+                                        );
+                                        const discount =
+                                          parseFloat(discountPercent);
+                                        if (
+                                          original > 0 &&
+                                          discount > 0 &&
+                                          discount <= 100
+                                        ) {
+                                          const salePrice = (
+                                            original *
+                                            (1 - discount / 100)
+                                          ).toFixed(2);
+                                          handleInputChange("price", salePrice);
+                                        }
+                                      }
+                                    }}
+                                    placeholder="25"
+                                    className="pl-8 text-sm sm:text-lg p-3 border-red-300 focus:border-red-500"
+                                    type="number"
+                                    min="0"
+                                    max="100"
+                                  />
+                                </div>
                               </div>
                             </div>
-                            <div>
-                              <Label
-                                htmlFor="originalPrice"
-                                className="text-base sm:text-lg font-semibold"
-                              >
-                                Original Price (if on sale)
-                              </Label>
-                              <div className="relative mt-2">
-                                <DollarSign className="absolute left-3 sm:left-4 top-1/2 transform -translate-y-1/2 w-4 h-4 sm:w-5 sm:h-5 text-gray-400" />
-                                <Input
-                                  id="originalPrice"
-                                  value={formData.originalPrice}
-                                  onChange={(e) =>
-                                    handleInputChange(
-                                      "originalPrice",
-                                      e.target.value,
-                                    )
-                                  }
-                                  placeholder="0.00"
-                                  className="pl-10 sm:pl-12 text-sm sm:text-lg p-3 sm:p-4"
-                                />
+
+                            {/* Pricing Preview */}
+                            {(formData.price || formData.originalPrice) && (
+                              <div className="mt-4 p-3 bg-white rounded-lg border border-green-300">
+                                <h5 className="font-semibold text-green-800 mb-2">
+                                  💰 Pricing Preview:
+                                </h5>
+                                <div className="flex items-center justify-between">
+                                  <div className="flex items-center space-x-3">
+                                    {formData.originalPrice &&
+                                      formData.price &&
+                                      parseFloat(formData.originalPrice) >
+                                        parseFloat(formData.price) && (
+                                        <span className="text-gray-500 line-through text-lg">
+                                          ${formData.originalPrice}
+                                        </span>
+                                      )}
+                                    <span className="text-2xl font-bold text-green-600">
+                                      ${formData.price || "0.00"}
+                                    </span>
+                                    {formData.discountPercentage &&
+                                      parseFloat(formData.discountPercentage) >
+                                        0 && (
+                                        <Badge className="bg-red-500 text-white">
+                                          {formData.discountPercentage}% OFF
+                                        </Badge>
+                                      )}
+                                  </div>
+                                  {formData.originalPrice &&
+                                    formData.price &&
+                                    parseFloat(formData.originalPrice) >
+                                      parseFloat(formData.price) && (
+                                      <div className="text-right">
+                                        <div className="text-green-600 font-semibold">
+                                          You save: $
+                                          {(
+                                            parseFloat(formData.originalPrice) -
+                                            parseFloat(formData.price)
+                                          ).toFixed(2)}
+                                        </div>
+                                      </div>
+                                    )}
+                                </div>
+                              </div>
+                            )}
+
+                            {/* Quick Discount Buttons */}
+                            <div className="mt-4">
+                              <p className="text-sm text-gray-600 mb-2">
+                                💡 Quick discounts:
+                              </p>
+                              <div className="flex flex-wrap gap-2">
+                                {["10", "20", "25", "30", "50"].map(
+                                  (discount) => (
+                                    <Button
+                                      key={discount}
+                                      type="button"
+                                      variant="outline"
+                                      size="sm"
+                                      onClick={() => {
+                                        handleInputChange(
+                                          "discountPercentage",
+                                          discount,
+                                        );
+                                        if (formData.originalPrice) {
+                                          const original = parseFloat(
+                                            formData.originalPrice,
+                                          );
+                                          const discountPercent =
+                                            parseFloat(discount);
+                                          if (original > 0) {
+                                            const salePrice = (
+                                              original *
+                                              (1 - discountPercent / 100)
+                                            ).toFixed(2);
+                                            handleInputChange(
+                                              "price",
+                                              salePrice,
+                                            );
+                                          }
+                                        }
+                                      }}
+                                      className="text-xs border-red-300 text-red-600 hover:bg-red-50"
+                                    >
+                                      {discount}% OFF
+                                    </Button>
+                                  ),
+                                )}
+                                <Button
+                                  type="button"
+                                  variant="outline"
+                                  size="sm"
+                                  onClick={() => {
+                                    handleInputChange("discountPercentage", "");
+                                    handleInputChange("originalPrice", "");
+                                  }}
+                                  className="text-xs"
+                                >
+                                  Clear
+                                </Button>
                               </div>
                             </div>
                           </div>
