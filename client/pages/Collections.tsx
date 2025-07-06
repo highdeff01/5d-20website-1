@@ -341,6 +341,12 @@ export default function Collections() {
                 >
                   Contact
                 </Link>
+                <Link
+                  to="/mobile-app"
+                  className="text-purple-600 hover:text-purple-700 font-medium transition-colors flex items-center"
+                >
+                  📱 Mobile App
+                </Link>
               </div>
             </div>
 
@@ -872,6 +878,13 @@ export default function Collections() {
                   onClick={() => setShowMobileMenu(false)}
                 >
                   Contact
+                </Link>
+                <Link
+                  to="/mobile-app"
+                  className="block text-lg font-medium text-purple-600 hover:text-purple-700 transition-colors"
+                  onClick={() => setShowMobileMenu(false)}
+                >
+                  📱 Mobile App
                 </Link>
                 <div className="border-t pt-6">
                   <h3 className="font-semibold text-gray-700 mb-4">Shop</h3>
