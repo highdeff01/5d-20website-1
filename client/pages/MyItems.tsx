@@ -138,6 +138,41 @@ export default function MyItems() {
     },
   ];
 
+  // Mock user collections data (only for members)
+  const userCollections: UserCollection[] = isUserMember
+    ? [
+        {
+          id: "1",
+          name: "Vintage Jewelry Collection",
+          description: "Curated vintage and antique jewelry pieces",
+          coverImage:
+            "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F1f6c37f90fc2472898c26d3667a06f9a?format=webp&width=800",
+          productCount: 5,
+          dateCreated: "2024-01-10",
+          isPublic: true,
+        },
+        {
+          id: "2",
+          name: "Designer Accessories",
+          description: "Premium designer bags, scarves, and accessories",
+          coverImage:
+            "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F0f43091f365e460b91e2b579d5eaf844?format=webp&width=800",
+          productCount: 3,
+          dateCreated: "2024-01-15",
+          isPublic: false,
+        },
+      ]
+    : [];
+
+  const createCollection = () => {
+    if (newCollection.name.trim()) {
+      // Mock creation - in real app would call API
+      alert(`Collection "${newCollection.name}" created successfully!`);
+      setNewCollection({ name: "", description: "", isPublic: true });
+      setShowCreateCollection(false);
+    }
+  };
+
   const filteredProducts = userProducts.filter((product) => {
     const matchesSearch = product.name
       .toLowerCase()
