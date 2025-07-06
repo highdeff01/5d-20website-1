@@ -27,6 +27,8 @@ import Terms from "./pages/Terms";
 import Privacy from "./pages/Privacy";
 import MyItems from "./pages/MyItems";
 import LearnMore from "./pages/LearnMore";
+import Notifications from "./pages/Notifications";
+import SendOffers from "./pages/SendOffers";
 
 const queryClient = new QueryClient();
 
