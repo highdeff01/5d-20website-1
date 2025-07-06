@@ -2784,9 +2784,198 @@ export default function ProductUpload() {
                       )}
                     </div>
                   ) : (
-                    <form className="space-y-4 sm:space-y-6">
-                      {/* Step 1: Product Details */}
-                      {currentStep === 1 && (
+                    <div>
+                      {/* Multi-Product Navigation */}
+                      {multiProductMode && (
+                        <div className="mb-6 p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                          <div className="flex items-center justify-between mb-4">
+                            <h3 className="text-lg font-semibold text-blue-800">
+                              Multi-Product Upload ({multiProductData.length} items)
+                            </h3>
+                            <div className="flex items-center space-x-2">
+                              <Button
+                                type="button"
+                                size="sm"
+                                onClick={startUploadProcess}
+                                className="bg-gradient-to-r from-green-600 to-emerald-600 text-white"
+                              >
+                                <Eye className="w-4 h-4 mr-2" />
+                                Preview All
+                              </Button>
+                              <Button
+                                type="button"
+                                size="sm"
+                                onClick={() => setMultiProductMode(false)}
+                                variant="outline"
+                              >
+                                Switch to Single Mode
+                              </Button>
+                            </div>
+                          </div>
+
+                          {/* Product Navigation */}
+                          <div className="flex flex-wrap gap-2 mb-4">
+                            {multiProductData.map((product, index) => (
+                              <Button
+                                key={index}
+                                type="button"
+                                size="sm"
+                                variant={currentProductIndex === index ? "default" : "outline"}
+                                onClick={() => navigateToProduct(index)}
+                                className="min-w-0"
+                              >
+                                <Package className="w-4 h-4 mr-2" />
+                                Product {index + 1}
+                              </Button>
+                            ))}
+                          </div>
+
+                          {/* Current Product Preview */}
+                          {multiProductData[currentProductIndex] && (
+                            <div className="bg-white border border-blue-200 rounded-lg p-4">
+                              <div className="flex items-center space-x-4">
+                                {multiProductData[currentProductIndex].images[0] && (
+                                  <img
+                                    src={multiProductData[currentProductIndex].images[0]}
+                                    alt="Product preview"
+                                    className="w-16 h-16 object-cover rounded-lg"
+                                  />
+                                )}
+                                <div>
+                                  <h4 className="font-semibold text-gray-800">
+                                    {multiProductData[currentProductIndex].name || `Product ${currentProductIndex + 1}`}
+                                  </h4>
+                                  <p className="text-sm text-gray-600">
+                                    Category: {multiProductData[currentProductIndex].category || "Auto-detected"}
+                                  </p>
+                                  <p className="text-sm text-gray-600">
+                                    Editing: Product {currentProductIndex + 1} of {multiProductData.length}
+                                  </p>
+                                </div>
+                              </div>
+                            </div>
+                          )}
+                        </div>
+                      )}
+
+                      {/* Start Upload Button */}
+                      {(formData.images.length > 0 || multiProductMode) && !showPreview && (
+                        <div className="mb-6 text-center">
+                          <Button
+                            type="button"
+                            onClick={startUploadProcess}
+                            className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white px-8 py-3 text-lg font-semibold"
+                          >
+                            <Upload className="w-5 h-5 mr-2" />
+                            {multiProductMode ? `Start Upload Process (${multiProductData.length} items)` : "Start Upload Process"}
+                          </Button>
+                        </div>
+                      )}
+
+                      {/* Preview Modal */}
+                      {showPreview && (
+                        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm">
+                          <div className="bg-white rounded-2xl p-8 max-w-4xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+                            <div className="flex items-center justify-between mb-6">
+                              <h2 className="text-2xl font-bold text-gray-800">
+                                Preview {multiProductMode ? `${multiProductData.length} Products` : "Product"}
+                              </h2>
+                              <Button
+                                type="button"
+                                variant="ghost"
+                                onClick={() => setShowPreview(false)}
+                              >
+                                <X className="w-6 h-6" />
+                              </Button>
+                            </div>
+
+                            {/* Preview Content */}
+                            <div className="space-y-6">
+                              {multiProductMode ? (
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                  {multiProductData.map((product, index) => (
+                                    <div key={index} className="border border-gray-200 rounded-lg p-4 bg-gray-50">
+                                      <div className="flex items-center space-x-4 mb-4">
+                                        {product.images[0] && (
+                                          <img
+                                            src={product.images[0]}
+                                            alt={product.name}
+                                            className="w-20 h-20 object-cover rounded-lg"
+                                          />
+                                        )}
+                                        <div>
+                                          <h3 className="font-semibold text-gray-800">{product.name}</h3>
+                                          <p className="text-sm text-gray-600">Category: {product.category}</p>
+                                          <p className="text-sm text-green-600 font-medium">
+                                            {product.price ? `$${product.price}` : "Price TBD"}
+                                          </p>
+                                        </div>
+                                      </div>
+                                      <p className="text-sm text-gray-600 line-clamp-2">
+                                        {product.description || "No description provided"}
+                                      </p>
+                                    </div>
+                                  ))}
+                                </div>
+                              ) : (
+                                <div className="border border-gray-200 rounded-lg p-6 bg-gray-50">
+                                  <div className="flex items-center space-x-6 mb-4">
+                                    {formData.images[0] && (
+                                      <img
+                                        src={formData.images[0]}
+                                        alt={formData.name}
+                                        className="w-32 h-32 object-cover rounded-lg"
+                                      />
+                                    )}
+                                    <div>
+                                      <h3 className="text-xl font-semibold text-gray-800">{formData.name}</h3>
+                                      <p className="text-gray-600">Category: {formData.category}</p>
+                                      <p className="text-lg text-green-600 font-medium">
+                                        {formData.price ? `$${formData.price}` : "Price TBD"}
+                                      </p>
+                                    </div>
+                                  </div>
+                                  <p className="text-gray-600">{formData.description || "No description provided"}</p>
+                                </div>
+                              )}
+                            </div>
+
+                            {/* Upload Actions */}
+                            <div className="flex space-x-4 mt-8">
+                              <Button
+                                type="button"
+                                variant="outline"
+                                onClick={() => setShowPreview(false)}
+                                className="flex-1"
+                              >
+                                Back to Edit
+                              </Button>
+                              <Button
+                                type="button"
+                                onClick={proceedWithUpload}
+                                disabled={isSubmitting}
+                                className="flex-1 bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white"
+                              >
+                                {isSubmitting ? (
+                                  <>
+                                    <Upload className="w-4 h-4 mr-2 animate-spin" />
+                                    Uploading...
+                                  </>
+                                ) : (
+                                  <>
+                                    <CheckCircle className="w-4 h-4 mr-2" />
+                                    Confirm & Upload
+                                  </>
+                                )}
+                              </Button>
+                            </div>
+                          </div>
+                        </div>
+                      )}
+
+                      <form className="space-y-4 sm:space-y-6">
+                        {/* Step 1: Product Details */}
+                        {currentStep === 1 && (
                         <div className="space-y-4 sm:space-y-6">
                           <div className="flex items-center justify-between mb-4">
                             <Label className="text-base sm:text-lg font-semibold">
