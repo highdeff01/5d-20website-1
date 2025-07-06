@@ -37,7 +37,7 @@ export default function Contact() {
 
   // Scroll to top on page load
   useEffect(() => {
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   }, []);
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -639,7 +639,7 @@ export default function Contact() {
                     );
                   }}
                 >
-                  🛒 Shopify Store
+                  �� Shopify Store
                 </Button>
                 <div className="flex items-center justify-center pt-4">
                   <span className="text-gray-600">
