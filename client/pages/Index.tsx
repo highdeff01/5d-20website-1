@@ -242,12 +242,16 @@ function Index() {
                 style={{
                   backgroundColor: "#16a34a !important",
                   color: "white !important",
-                  padding: "8px 16px",
-                  borderRadius: "6px",
-                  fontSize: "12px",
-                  fontWeight: "bold",
-                  cursor: "pointer",
-                  boxShadow: "0 4px 6px -1px rgba(0, 0, 0, 0.1)",
+                  padding: "8px 16px !important",
+                  borderRadius: "6px !important",
+                  fontSize: "12px !important",
+                  fontWeight: "bold !important",
+                  cursor: "pointer !important",
+                  boxShadow: "0 4px 6px -1px rgba(0, 0, 0, 0.1) !important",
+                  display: "flex !important",
+                  alignItems: "center !important",
+                  minWidth: "80px !important",
+                  zIndex: "1000 !important",
                 }}
               >
                 🛒 SHOPIFY
