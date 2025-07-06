@@ -1785,68 +1785,6 @@ function Index() {
                 </div>
               </CardContent>
             </Card>
-
-            {/* Hand Soap - Beauty */}
-            <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-gradient-to-br from-pink-50 to-purple-100 relative cursor-move">
-              <div className="relative overflow-hidden">
-                <img
-                  src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fb63f0de2c2464a0d8288e436d1dcbc11?format=webp&width=800"
-                  alt="Premium Hand Soap"
-                  className="w-full h-80 object-contain group-hover:scale-105 transition-transform duration-500 p-4"
-                  style={{
-                    filter: "brightness(1.2) contrast(1.3) saturate(1.1)",
-                    mixBlendMode: "multiply",
-                    backgroundColor: "transparent",
-                  }}
-                />
-                <div className="absolute top-3 left-3">
-                  <Badge className="bg-pink-500 text-white text-sm">
-                    🧼 Care
-                  </Badge>
-                </div>
-              </div>
-              <CardContent className="p-4">
-                <h3 className="text-lg font-bold mb-2">Premium Hand Soap</h3>
-                <p className="text-gray-600 text-sm mb-3">
-                  Gentle cleansing with moisturizing formula
-                </p>
-                <span className="text-lg font-bold text-pink-600">$8</span>
-                <div className="flex space-x-2 mt-3">
-                  <Button
-                    onClick={() =>
-                      handleAddToCart({
-                        id: "premium-hand-soap",
-                        name: "Premium Hand Soap",
-                        price: 8,
-                        image:
-                          "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fb63f0de2c2464a0d8288e436d1dcbc11?format=webp&width=800",
-                        category: "Beauty",
-                      })
-                    }
-                    className="flex-1 bg-pink-500 hover:bg-pink-600"
-                  >
-                    Add to Cart
-                  </Button>
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={() =>
-                      handleProductView({
-                        id: "premium-hand-soap",
-                        name: "Premium Hand Soap",
-                        price: 8,
-                        image:
-                          "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fb63f0de2c2464a0d8288e436d1dcbc11?format=webp&width=800",
-                        category: "Beauty",
-                        badge: "Care",
-                      })
-                    }
-                  >
-                    Quick View
-                  </Button>
-                </div>
-              </CardContent>
-            </Card>
           </div>
         </div>
       </section>
