@@ -2157,6 +2157,32 @@ function Index() {
           </div>
 
           <div className="border-t border-gray-800 mt-12 pt-8 text-center">
+            <div className="flex flex-col sm:flex-row items-center justify-center space-y-2 sm:space-y-0 sm:space-x-6 mb-4">
+              <Link
+                to="/terms"
+                className="text-gray-400 hover:text-purple-400 transition-colors text-sm"
+              >
+                Terms of Service
+              </Link>
+              <Link
+                to="/privacy"
+                className="text-gray-400 hover:text-purple-400 transition-colors text-sm"
+              >
+                Privacy Policy
+              </Link>
+              <Link
+                to="/contact"
+                className="text-gray-400 hover:text-purple-400 transition-colors text-sm"
+              >
+                Support
+              </Link>
+              <Link
+                to="/membership"
+                className="text-gray-400 hover:text-purple-400 transition-colors text-sm"
+              >
+                Membership
+              </Link>
+            </div>
             <p className="text-gray-400">
               &copy; 2024 Lilly's Fashion Couture. All rights reserved. |
               <span className="text-purple-400 ml-1">
