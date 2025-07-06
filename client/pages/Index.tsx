@@ -1321,11 +1321,23 @@ export default function Index() {
                   >
                     Add to Cart
                   </Button>
-                  <Link to="/product/blue-daisy-dress">
-                    <Button variant="outline" size="sm">
-                      View
-                    </Button>
-                  </Link>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() =>
+                      handleProductView({
+                        id: "blue-daisy-dress",
+                        name: "Blue Daisy Dress",
+                        price: 295,
+                        image:
+                          "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fc15060186fc94e5586b70291e8647e98?format=webp&width=800",
+                        category: "Clothing",
+                        badge: "New Addition",
+                      })
+                    }
+                  >
+                    Quick View
+                  </Button>
                 </div>
               </CardContent>
             </Card>
