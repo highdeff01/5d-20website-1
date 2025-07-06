@@ -20,7 +20,6 @@ import {
   Menu,
   X,
   Upload,
-  Collection,
   Folder,
   Crown,
   Info,
