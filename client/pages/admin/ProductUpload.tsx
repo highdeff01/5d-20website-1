@@ -1984,6 +1984,55 @@ export default function ProductUpload() {
     setCurrentStep((prev) => Math.max(prev - 1, 1));
   };
 
+  // Mock offer data
+  const mockOffers = [
+    {
+      id: "1",
+      buyerName: "Sarah Johnson",
+      buyerType: "member",
+      offerAmount: 450,
+      originalPrice: 599,
+      productName: "Vintage Diamond Ring",
+      message: "Beautiful piece! Would you consider this offer?",
+      timestamp: "2 hours ago",
+      status: "pending",
+    },
+    {
+      id: "2",
+      buyerName: "Mike Chen",
+      buyerType: "regular",
+      offerAmount: 85,
+      originalPrice: 100,
+      productName: "Designer Scarf",
+      message: "I love this scarf, this is my best offer.",
+      timestamp: "5 hours ago",
+      status: "pending",
+    },
+  ];
+
+  const handleOfferAction = (
+    offerId: string,
+    action: "accept" | "decline" | "counter",
+  ) => {
+    const offer = mockOffers.find((o) => o.id === offerId);
+    if (offer && action === "accept") {
+      const commission = offer.offerAmount * 0.1;
+      const sellerEarnings = offer.offerAmount * 0.9;
+      setUserBalance((prev) => prev + sellerEarnings);
+      alert(
+        `Offer accepted! You'll receive $${sellerEarnings.toFixed(2)} (90% of $${offer.offerAmount})`,
+      );
+    }
+  };
+
+  const handleSendOffers = () => {
+    setShowOffers(true);
+  };
+
+  const handleViewUserProfiles = () => {
+    setShowUserProfiles(true);
+  };
+
   const handleSubmit = async (status: "draft" | "published") => {
     setIsSubmitting(true);
 
