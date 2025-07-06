@@ -854,7 +854,7 @@ function Index() {
                   </Button>
                 </div>
               </div>
-              <CardContent className="p-6">
+              <CardContent className="p-6 flex-1 flex flex-col justify-between">
                 <div className="flex justify-between items-start mb-3">
                   <h3 className="text-xl font-bold">Classic Plaid Robe</h3>
                   <span className="text-xl font-bold text-red-600">$165</span>
@@ -1739,7 +1739,7 @@ function Index() {
                 />
                 <div className="absolute top-3 left-3">
                   <Badge className="bg-blue-600 text-white text-sm">
-                    👔 Formal
+                    ��� Formal
                   </Badge>
                 </div>
               </div>
