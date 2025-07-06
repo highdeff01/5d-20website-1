@@ -1756,31 +1756,82 @@ export default function ProductUpload() {
 
                           {bulkData.length > 0 && (
                             <div className="space-y-4">
-                              <div className="bg-gray-50 rounded-lg p-3 sm:p-4 max-h-60 overflow-auto">
+                              <div className="bg-gray-50 rounded-lg p-3 sm:p-4 max-h-80 overflow-auto">
                                 <h5 className="font-semibold mb-2 text-sm sm:text-base">
                                   Preview (first 5 products):
                                 </h5>
-                                <div className="space-y-2">
+                                <div className="space-y-3">
                                   {bulkData.slice(0, 5).map((item, index) => (
                                     <div
                                       key={index}
-                                      className="text-xs sm:text-sm bg-white p-2 rounded border"
+                                      className="text-xs sm:text-sm bg-white p-3 rounded border"
                                     >
-                                      <span className="font-medium">
-                                        {item.name}
-                                      </span>{" "}
-                                      -
-                                      <span className="text-green-600 ml-1">
-                                        ${item.price}
-                                      </span>{" "}
-                                      -
-                                      <span className="text-purple-600 ml-1">
-                                        {item.category}
-                                      </span>
+                                      <div className="flex items-start space-x-3">
+                                        {item.images && item.images[0] && (
+                                          <img
+                                            src={item.images[0]}
+                                            alt={item.name}
+                                            className="w-12 h-12 object-cover rounded"
+                                          />
+                                        )}
+                                        <div className="flex-1 min-w-0">
+                                          <div className="flex items-center space-x-2 mb-1">
+                                            <span className="font-medium truncate">
+                                              {item.name}
+                                            </span>
+                                            {item.confidence &&
+                                              uploadType !== "csv" && (
+                                                <Badge
+                                                  variant="outline"
+                                                  className={`text-xs ${
+                                                    item.confidence > 0.7
+                                                      ? "text-green-600 border-green-600"
+                                                      : item.confidence > 0.4
+                                                        ? "text-yellow-600 border-yellow-600"
+                                                        : "text-gray-600 border-gray-600"
+                                                  }`}
+                                                >
+                                                  {item.confidence > 0.7
+                                                    ? "🎯"
+                                                    : item.confidence > 0.4
+                                                      ? "⚡"
+                                                      : "🤖"}{" "}
+                                                  AI
+                                                </Badge>
+                                              )}
+                                          </div>
+                                          <div className="flex flex-wrap items-center gap-2 text-xs">
+                                            <span className="text-green-600 font-medium">
+                                              ${item.price}
+                                            </span>
+                                            <span className="text-purple-600">
+                                              {item.category}
+                                            </span>
+                                            {item.brand && (
+                                              <span className="text-blue-600">
+                                                {item.brand}
+                                              </span>
+                                            )}
+                                            {item.color && (
+                                              <span className="text-orange-600">
+                                                {item.color}
+                                              </span>
+                                            )}
+                                            {item.condition !== "new" && (
+                                              <Badge
+                                                variant="outline"
+                                                className="text-xs"
+                                              >
+                                                {item.condition}
+                                              </Badge>
+                                            )}
+                                          </div>
+                                        </div>
+                                      </div>
                                     </div>
                                   ))}
                                   {bulkData.length > 5 && (
-                                    <div className="text-xs sm:text-sm text-gray-500">
+                                    <div className="text-xs sm:text-sm text-gray-500 text-center p-2 bg-white rounded border-dashed border">
                                       ...and {bulkData.length - 5} more products
                                     </div>
                                   )}
