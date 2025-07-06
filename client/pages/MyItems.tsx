@@ -236,19 +236,69 @@ export default function MyItems() {
               <div className="hidden lg:flex items-center space-x-8">
                 <Link
                   to="/collections"
-                  className="text-purple-600 hover:text-purple-700 font-medium transition-colors"
+                  className="text-gray-700 hover:text-purple-600 font-medium transition-colors"
                 >
                   Collections
                 </Link>
-                <span className="text-purple-600 font-semibold border-b-2 border-purple-600 pb-1">
-                  📦 My Items
-                </span>
+                <div className="relative group">
+                  <button className="text-gray-700 hover:text-purple-600 font-medium transition-colors flex items-center space-x-1">
+                    <span>Shop</span>
+                    <ChevronDown className="w-4 h-4" />
+                  </button>
+                  <div className="absolute top-full left-0 mt-2 w-56 bg-white rounded-xl shadow-xl border border-gray-100 py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                    <Link
+                      to="/shop/jewelry"
+                      className="block px-4 py-3 text-gray-700 hover:bg-purple-50 hover:text-purple-600 transition-colors"
+                    >
+                      💍 Jewelry
+                    </Link>
+                    <Link
+                      to="/shop/clothing"
+                      className="block px-4 py-3 text-gray-700 hover:bg-purple-50 hover:text-purple-600 transition-colors"
+                    >
+                      👗 Clothing
+                    </Link>
+                    <Link
+                      to="/shop/beauty"
+                      className="block px-4 py-3 text-gray-700 hover:bg-purple-50 hover:text-purple-600 transition-colors"
+                    >
+                      💄 Beauty
+                    </Link>
+                    <Link
+                      to="/shop/shoes-accessories"
+                      className="block px-4 py-3 text-gray-700 hover:bg-purple-50 hover:text-purple-600 transition-colors"
+                    >
+                      👜 Accessories
+                    </Link>
+                  </div>
+                </div>
+                <Link
+                  to="/about"
+                  className="text-gray-700 hover:text-purple-600 font-medium transition-colors"
+                >
+                  About
+                </Link>
+                <Link
+                  to="/contact"
+                  className="text-gray-700 hover:text-purple-600 font-medium transition-colors"
+                >
+                  Contact
+                </Link>
+                <Link
+                  to="/mobile-app"
+                  className="text-purple-600 hover:text-purple-700 font-medium transition-colors flex items-center"
+                >
+                  📱 Mobile App
+                </Link>
                 <Link
                   to="/membership"
                   className="text-purple-600 hover:text-purple-700 font-medium transition-colors"
                 >
                   👑 Membership
                 </Link>
+                <span className="text-purple-600 font-semibold border-b-2 border-purple-600 pb-1">
+                  📦 My Items
+                </span>
               </div>
             </div>
 
