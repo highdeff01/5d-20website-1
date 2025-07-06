@@ -221,7 +221,8 @@ function Index() {
                 onClick={() => setShowMobileApp(true)}
                 title="Open Mobile App"
               >
-                <span className="text-xs hidden sm:inline">Mobile</span>
+                <Smartphone className="w-4 h-4" />
+                <span className="text-xs ml-1 hidden sm:inline">Mobile</span>
               </Button>
             </div>
           </div>
