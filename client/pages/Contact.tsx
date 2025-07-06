@@ -67,7 +67,7 @@ export default function Contact() {
       </div>
 
       {/* Navigation */}
-      <nav className="relative z-50 bg-white/80 backdrop-blur-md border-b border-pink-200/30">
+      <nav className="relative z-50 bg-pink-50/80 backdrop-blur-md border-b border-pink-200/30">
         <div className="container mx-auto px-6 py-4">
           <Link
             to="/"
@@ -101,7 +101,7 @@ export default function Contact() {
         </section>
 
         {/* Contact Information Cards */}
-        <section className="py-16 bg-white/60 backdrop-blur-sm">
+        <section className="py-16 bg-pink-50/60 backdrop-blur-sm">
           <div className="container mx-auto px-6">
             <div className="grid md:grid-cols-3 gap-8 mb-16">
               <Card className="text-center border-0 shadow-xl hover:shadow-2xl transition-all duration-300 bg-gradient-to-br from-pink-50 to-purple-50">
@@ -301,7 +301,7 @@ export default function Contact() {
         </section>
 
         {/* Business Hours & Social Media */}
-        <section className="py-16 bg-white/60 backdrop-blur-sm">
+        <section className="py-16 bg-pink-50/60 backdrop-blur-sm">
           <div className="container mx-auto px-6">
             <div className="grid md:grid-cols-2 gap-12">
               <Card className="border-0 shadow-xl">
