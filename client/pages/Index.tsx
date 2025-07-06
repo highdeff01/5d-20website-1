@@ -325,12 +325,11 @@ function Index() {
               connoisseur.
             </p>
             <div className="flex flex-col sm:flex-row gap-6 justify-center">
-              <Button
-                onClick={() => (window.location.href = "/collections")}
-                className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white px-8 py-4 rounded-xl text-lg font-semibold shadow-xl hover:shadow-2xl transition-all"
-              >
-                Explore Collections <ArrowRight className="ml-2 w-5 h-5" />
-              </Button>
+              <Link to="/collections">
+                <Button className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white px-8 py-4 rounded-xl text-lg font-semibold shadow-xl hover:shadow-2xl transition-all">
+                  Explore Collections <ArrowRight className="ml-2 w-5 h-5" />
+                </Button>
+              </Link>
               <Button
                 variant="outline"
                 onClick={() => setShowMobileApp(true)}
