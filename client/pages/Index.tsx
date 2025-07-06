@@ -1195,7 +1195,7 @@ export default function Index() {
                 </div>
                 <div>
                   <Badge className="mb-4 bg-amber-500 text-white border-none text-base px-4 py-2">
-                    👠 Shoes & Accessories
+                    ���� Shoes & Accessories
                   </Badge>
                   <h3 className="text-3xl font-bold mb-4 text-gray-800">
                     Luxury Accessories
@@ -1555,21 +1555,40 @@ export default function Index() {
                   Professional geometric pattern tie
                 </p>
                 <span className="text-lg font-bold text-blue-600">$65</span>
-                <Button
-                  onClick={() =>
-                    handleAddToCart({
-                      id: "blue-geometric-tie",
-                      name: "Blue Geometric Tie",
-                      price: 65,
-                      image:
-                        "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fec6faad76e0a4127a1b1793b6e79281f?format=webp&width=800",
-                      category: "Shoes & Accessories",
-                    })
-                  }
-                  className="w-full mt-3 bg-blue-600 hover:bg-blue-700"
-                >
-                  Add to Cart
-                </Button>
+                <div className="flex space-x-2 mt-3">
+                  <Button
+                    onClick={() =>
+                      handleAddToCart({
+                        id: "blue-geometric-tie",
+                        name: "Blue Geometric Tie",
+                        price: 65,
+                        image:
+                          "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fec6faad76e0a4127a1b1793b6e79281f?format=webp&width=800",
+                        category: "Shoes & Accessories",
+                      })
+                    }
+                    className="flex-1 bg-blue-600 hover:bg-blue-700"
+                  >
+                    Add to Cart
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() =>
+                      handleProductView({
+                        id: "blue-geometric-tie",
+                        name: "Blue Geometric Tie",
+                        price: 65,
+                        image:
+                          "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fec6faad76e0a4127a1b1793b6e79281f?format=webp&width=800",
+                        category: "Shoes & Accessories",
+                        badge: "Formal",
+                      })
+                    }
+                  >
+                    Quick View
+                  </Button>
+                </div>
               </CardContent>
             </Card>
 
@@ -1598,21 +1617,40 @@ export default function Index() {
                   Gentle cleansing with moisturizing formula
                 </p>
                 <span className="text-lg font-bold text-pink-600">$8</span>
-                <Button
-                  onClick={() =>
-                    handleAddToCart({
-                      id: "premium-hand-soap",
-                      name: "Premium Hand Soap",
-                      price: 8,
-                      image:
-                        "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fb63f0de2c2464a0d8288e436d1dcbc11?format=webp&width=800",
-                      category: "Beauty",
-                    })
-                  }
-                  className="w-full mt-3 bg-pink-500 hover:bg-pink-600"
-                >
-                  Add to Cart
-                </Button>
+                <div className="flex space-x-2 mt-3">
+                  <Button
+                    onClick={() =>
+                      handleAddToCart({
+                        id: "premium-hand-soap",
+                        name: "Premium Hand Soap",
+                        price: 8,
+                        image:
+                          "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fb63f0de2c2464a0d8288e436d1dcbc11?format=webp&width=800",
+                        category: "Beauty",
+                      })
+                    }
+                    className="flex-1 bg-pink-500 hover:bg-pink-600"
+                  >
+                    Add to Cart
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() =>
+                      handleProductView({
+                        id: "premium-hand-soap",
+                        name: "Premium Hand Soap",
+                        price: 8,
+                        image:
+                          "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fb63f0de2c2464a0d8288e436d1dcbc11?format=webp&width=800",
+                        category: "Beauty",
+                        badge: "Care",
+                      })
+                    }
+                  >
+                    Quick View
+                  </Button>
+                </div>
               </CardContent>
             </Card>
           </div>
