@@ -1754,6 +1754,235 @@ function Index() {
         </div>
       </section>
 
+      {/* Collection Showcase Cards */}
+      <section className="py-16 bg-gradient-to-br from-purple-50 via-pink-50 to-purple-100">
+        <div className="container mx-auto px-6">
+          <div className="text-center mb-12">
+            <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-purple-800 to-pink-800 bg-clip-text text-transparent">
+              Explore Our Collections
+            </h2>
+            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+              Discover curated collections tailored to your unique style
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {/* Jewelry Collection */}
+            <Link to="/shop/jewelry" className="group">
+              <Card className="overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 group-hover:scale-105">
+                <div className="relative">
+                  <img
+                    src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?ixlib=rb-4.0.3&w=500&h=300&fit=crop"
+                    alt="Jewelry Collection"
+                    className="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                  <div className="absolute bottom-4 left-4 text-white">
+                    <h3 className="text-2xl font-bold mb-2">💍 Jewelry</h3>
+                    <p className="text-sm opacity-90">
+                      Exquisite precious pieces
+                    </p>
+                  </div>
+                  <div className="absolute top-4 right-4">
+                    <Badge className="bg-purple-600 text-white">Premium</Badge>
+                  </div>
+                </div>
+                <CardContent className="p-6">
+                  <p className="text-gray-600 mb-4">
+                    Discover our stunning collection of handcrafted jewelry,
+                    from elegant necklaces to sparkling rings.
+                  </p>
+                  <div className="flex items-center justify-between">
+                    <span className="text-purple-600 font-semibold">
+                      View Collection
+                    </span>
+                    <ArrowRight className="w-5 h-5 text-purple-600 group-hover:translate-x-1 transition-transform" />
+                  </div>
+                </CardContent>
+              </Card>
+            </Link>
+
+            {/* Clothing Collection */}
+            <Link to="/shop/clothing" className="group">
+              <Card className="overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 group-hover:scale-105">
+                <div className="relative">
+                  <img
+                    src="https://images.unsplash.com/photo-1445205170230-053b83016050?ixlib=rb-4.0.3&w=500&h=300&fit=crop"
+                    alt="Clothing Collection"
+                    className="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                  <div className="absolute bottom-4 left-4 text-white">
+                    <h3 className="text-2xl font-bold mb-2">👗 Clothing</h3>
+                    <p className="text-sm opacity-90">
+                      Fashion-forward designs
+                    </p>
+                  </div>
+                  <div className="absolute top-4 right-4">
+                    <Badge className="bg-pink-600 text-white">Trending</Badge>
+                  </div>
+                </div>
+                <CardContent className="p-6">
+                  <p className="text-gray-600 mb-4">
+                    Explore contemporary fashion pieces that blend comfort with
+                    cutting-edge style and elegance.
+                  </p>
+                  <div className="flex items-center justify-between">
+                    <span className="text-pink-600 font-semibold">
+                      View Collection
+                    </span>
+                    <ArrowRight className="w-5 h-5 text-pink-600 group-hover:translate-x-1 transition-transform" />
+                  </div>
+                </CardContent>
+              </Card>
+            </Link>
+
+            {/* Beauty Collection */}
+            <Link to="/shop/beauty" className="group">
+              <Card className="overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 group-hover:scale-105">
+                <div className="relative">
+                  <img
+                    src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?ixlib=rb-4.0.3&w=500&h=300&fit=crop"
+                    alt="Beauty Collection"
+                    className="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                  <div className="absolute bottom-4 left-4 text-white">
+                    <h3 className="text-2xl font-bold mb-2">💄 Beauty</h3>
+                    <p className="text-sm opacity-90">Luxury cosmetics</p>
+                  </div>
+                  <div className="absolute top-4 right-4">
+                    <Badge className="bg-red-600 text-white">New</Badge>
+                  </div>
+                </div>
+                <CardContent className="p-6">
+                  <p className="text-gray-600 mb-4">
+                    Premium beauty products and cosmetics to enhance your
+                    natural radiance and confidence.
+                  </p>
+                  <div className="flex items-center justify-between">
+                    <span className="text-red-600 font-semibold">
+                      View Collection
+                    </span>
+                    <ArrowRight className="w-5 h-5 text-red-600 group-hover:translate-x-1 transition-transform" />
+                  </div>
+                </CardContent>
+              </Card>
+            </Link>
+
+            {/* Accessories Collection */}
+            <Link to="/shop/shoes-accessories" className="group">
+              <Card className="overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 group-hover:scale-105">
+                <div className="relative">
+                  <img
+                    src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?ixlib=rb-4.0.3&w=500&h=300&fit=crop"
+                    alt="Accessories Collection"
+                    className="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                  <div className="absolute bottom-4 left-4 text-white">
+                    <h3 className="text-2xl font-bold mb-2">👜 Accessories</h3>
+                    <p className="text-sm opacity-90">Style essentials</p>
+                  </div>
+                  <div className="absolute top-4 right-4">
+                    <Badge className="bg-orange-600 text-white">Hot</Badge>
+                  </div>
+                </div>
+                <CardContent className="p-6">
+                  <p className="text-gray-600 mb-4">
+                    Complete your look with our curated selection of bags,
+                    shoes, and fashion accessories.
+                  </p>
+                  <div className="flex items-center justify-between">
+                    <span className="text-orange-600 font-semibold">
+                      View Collection
+                    </span>
+                    <ArrowRight className="w-5 h-5 text-orange-600 group-hover:translate-x-1 transition-transform" />
+                  </div>
+                </CardContent>
+              </Card>
+            </Link>
+
+            {/* Home & Kitchen Collection */}
+            <Link to="/shop/home-kitchen" className="group">
+              <Card className="overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 group-hover:scale-105">
+                <div className="relative">
+                  <img
+                    src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&w=500&h=300&fit=crop"
+                    alt="Home & Kitchen Collection"
+                    className="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                  <div className="absolute bottom-4 left-4 text-white">
+                    <h3 className="text-2xl font-bold mb-2">
+                      🏠 Home & Kitchen
+                    </h3>
+                    <p className="text-sm opacity-90">Lifestyle essentials</p>
+                  </div>
+                  <div className="absolute top-4 right-4">
+                    <Badge className="bg-green-600 text-white">Eco</Badge>
+                  </div>
+                </div>
+                <CardContent className="p-6">
+                  <p className="text-gray-600 mb-4">
+                    Transform your living space with our premium home decor and
+                    kitchen essentials.
+                  </p>
+                  <div className="flex items-center justify-between">
+                    <span className="text-green-600 font-semibold">
+                      View Collection
+                    </span>
+                    <ArrowRight className="w-5 h-5 text-green-600 group-hover:translate-x-1 transition-transform" />
+                  </div>
+                </CardContent>
+              </Card>
+            </Link>
+
+            {/* Start Selling Card */}
+            <Link to="/sell-products" className="group">
+              <Card className="overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 group-hover:scale-105 bg-gradient-to-br from-green-100 to-emerald-100">
+                <div className="relative">
+                  <div className="w-full h-64 bg-gradient-to-br from-green-500 to-emerald-600 flex items-center justify-center">
+                    <div className="text-center text-white">
+                      <div className="text-6xl mb-4">💼</div>
+                      <h3 className="text-2xl font-bold">Start Selling</h3>
+                      <p className="text-sm opacity-90">Join our marketplace</p>
+                    </div>
+                  </div>
+                  <div className="absolute top-4 right-4">
+                    <Badge className="bg-yellow-600 text-white">Featured</Badge>
+                  </div>
+                </div>
+                <CardContent className="p-6">
+                  <p className="text-gray-600 mb-4">
+                    Ready to turn your passion into profit? Join thousands of
+                    successful sellers on our platform.
+                  </p>
+                  <div className="flex items-center justify-between">
+                    <span className="text-green-600 font-semibold">
+                      Get Started
+                    </span>
+                    <ArrowRight className="w-5 h-5 text-green-600 group-hover:translate-x-1 transition-transform" />
+                  </div>
+                </CardContent>
+              </Card>
+            </Link>
+          </div>
+
+          <div className="text-center mt-12">
+            <Link to="/collections">
+              <Button
+                size="lg"
+                className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white px-8 py-4 rounded-xl text-lg font-semibold shadow-xl"
+              >
+                View All Collections
+                <ArrowRight className="ml-2 w-5 h-5" />
+              </Button>
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* Footer */}
       <footer className="py-16 bg-gray-900 text-white">
         <div className="container mx-auto px-6">
