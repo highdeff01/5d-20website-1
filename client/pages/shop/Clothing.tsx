@@ -215,12 +215,12 @@ export default function Clothing() {
                     </Link>
                   </div>
                 </div>
-                <a
-                  href="#about"
+                <Link
+                  to="/about"
                   className="hover:text-primary transition-colors"
                 >
                   ABOUT
-                </a>
+                </Link>
                 <a
                   href="#contact"
                   className="hover:text-primary transition-colors"

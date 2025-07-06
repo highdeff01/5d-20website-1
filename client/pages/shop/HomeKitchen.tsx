@@ -120,7 +120,7 @@ export default function HomeKitchen() {
     <div className="min-h-screen bg-background relative overflow-hidden">
       {/* Falling Flowers Animation */}
       <div className="fixed inset-0 pointer-events-none z-10">
-        <div className="lily-fall lily-1">🌹</div>
+        <div className="lily-fall lily-1">��</div>
         <div className="lily-fall lily-2">🌺</div>
         <div className="lily-fall lily-3">🌻</div>
         <div className="lily-fall lily-4">🌷</div>
@@ -214,12 +214,12 @@ export default function HomeKitchen() {
                     </Link>
                   </div>
                 </div>
-                <a
-                  href="#about"
+                <Link
+                  to="/about"
                   className="hover:text-primary transition-colors"
                 >
                   ABOUT
-                </a>
+                </Link>
                 <a
                   href="#contact"
                   className="hover:text-primary transition-colors"
