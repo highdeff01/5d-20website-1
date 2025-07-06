@@ -387,7 +387,7 @@ export default function MyItems() {
                   onClick={() => setActiveTab("collections")}
                   className="rounded-md"
                 >
-                  <Collection className="w-4 h-4 mr-2" />
+                  <Folder className="w-4 h-4 mr-2" />
                   Collections
                   <Badge className="ml-2 bg-purple-600 text-white">
                     <Crown className="w-3 h-3 mr-1" />
