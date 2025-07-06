@@ -496,7 +496,7 @@ export default function Index() {
       </section>
 
       {/* Featured Products from Each Category */}
-      <section className="py-20 bg-white">
+      <section className="py-20 bg-pink-50/30">
         <div className="container mx-auto px-6">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-pink-600 to-purple-600 bg-clip-text text-transparent">
@@ -1254,7 +1254,7 @@ export default function Index() {
       </section>
 
       {/* Featured Collections */}
-      <section className="py-12 md:py-20 lg:py-24 bg-white">
+      <section className="py-12 md:py-20 lg:py-24 bg-pink-50/30">
         <div className="container mx-auto px-4 md:px-6">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-pink-600 to-purple-600 bg-clip-text text-transparent">
@@ -1284,7 +1284,7 @@ export default function Index() {
                 </div>
                 <div>
                   <Badge className="mb-4 bg-purple-500 text-white border-none text-base px-4 py-2">
-                    ✨ Jewelry
+                    �� Jewelry
                   </Badge>
                   <h3 className="text-3xl font-bold mb-4 text-gray-800">
                     Fine Jewelry
