@@ -3132,7 +3132,7 @@ export default function ProductUpload() {
                               </Label>
                               <Textarea
                                 id="description"
-                                value={formData.description}
+                                value={getCurrentProductData().description}
                                 onChange={(e) =>
                                   handleInputChange(
                                     "description",
