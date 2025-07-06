@@ -982,14 +982,144 @@ export default function Membership() {
                 </div>
               )}
 
+              {/* Suppliers Tab */}
               {activeTab === "suppliers" && (
-                <div className="text-center py-12">
-                  <h2 className="text-2xl font-bold text-gray-800 mb-4">
-                    Supplier Management
-                  </h2>
-                  <p className="text-gray-600">
-                    Supplier features will be displayed here.
-                  </p>
+                <div className="space-y-6">
+                  <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center space-y-4 sm:space-y-0">
+                    <h2 className="text-2xl font-bold text-gray-800">
+                      Supplier Network
+                    </h2>
+                    <div className="flex space-x-3">
+                      <Select
+                        value={filterCategory}
+                        onValueChange={setFilterCategory}
+                      >
+                        <SelectTrigger className="w-48">
+                          <SelectValue placeholder="Filter by category" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="all">All Categories</SelectItem>
+                          <SelectItem value="jewelry">Jewelry</SelectItem>
+                          <SelectItem value="clothing">Clothing</SelectItem>
+                          <SelectItem value="accessories">
+                            Accessories
+                          </SelectItem>
+                        </SelectContent>
+                      </Select>
+                      <Button className="bg-green-600 hover:bg-green-700 text-white">
+                        <Plus className="w-4 h-4 mr-2" />
+                        Add Supplier
+                      </Button>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    {suppliers.map((supplier) => (
+                      <Card
+                        key={supplier.id}
+                        className="shadow-lg border-0 bg-white/90 backdrop-blur-sm"
+                      >
+                        <CardHeader>
+                          <div className="flex items-center justify-between">
+                            <div>
+                              <CardTitle className="text-xl">
+                                {supplier.name}
+                              </CardTitle>
+                              <div className="flex items-center space-x-2 mt-1">
+                                <Badge variant="outline">
+                                  {supplier.category}
+                                </Badge>
+                                <Badge
+                                  className={`${getStatusColor(supplier.status)} text-white`}
+                                >
+                                  {supplier.status}
+                                </Badge>
+                              </div>
+                            </div>
+                            <div className="flex items-center space-x-1">
+                              <Star className="w-4 h-4 text-yellow-400 fill-current" />
+                              <span className="font-semibold">
+                                {supplier.rating}
+                              </span>
+                            </div>
+                          </div>
+                        </CardHeader>
+                        <CardContent>
+                          <div className="grid grid-cols-3 gap-3 mb-4">
+                            <div className="text-center p-3 bg-blue-50 rounded-lg">
+                              <div className="text-lg font-bold text-blue-600">
+                                {supplier.products.outgoing}
+                              </div>
+                              <div className="text-xs text-gray-600">
+                                Outgoing
+                              </div>
+                            </div>
+                            <div className="text-center p-3 bg-yellow-50 rounded-lg">
+                              <div className="text-lg font-bold text-yellow-600">
+                                {supplier.products.pending}
+                              </div>
+                              <div className="text-xs text-gray-600">
+                                Pending
+                              </div>
+                            </div>
+                            <div className="text-center p-3 bg-purple-50 rounded-lg">
+                              <div className="text-lg font-bold text-purple-600">
+                                {supplier.products.alternate}
+                              </div>
+                              <div className="text-xs text-gray-600">
+                                Alternate
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-2 mb-4">
+                            <div className="flex justify-between text-sm">
+                              <span className="text-gray-600">
+                                Last Contact:
+                              </span>
+                              <span className="font-medium">
+                                {new Date(
+                                  supplier.lastContact,
+                                ).toLocaleDateString()}
+                              </span>
+                            </div>
+                            <div className="flex justify-between text-sm">
+                              <span className="text-gray-600">
+                                Total Products:
+                              </span>
+                              <span className="font-medium">
+                                {supplier.products.outgoing +
+                                  supplier.products.pending +
+                                  supplier.products.alternate}
+                              </span>
+                            </div>
+                          </div>
+
+                          <div className="flex space-x-2">
+                            <Button
+                              size="sm"
+                              variant="outline"
+                              className="flex-1"
+                            >
+                              <MessageSquare className="w-4 h-4 mr-2" />
+                              Contact
+                            </Button>
+                            <Button
+                              size="sm"
+                              variant="outline"
+                              className="flex-1"
+                            >
+                              <Package className="w-4 h-4 mr-2" />
+                              Products
+                            </Button>
+                            <Button size="sm" variant="outline">
+                              <Eye className="w-4 h-4" />
+                            </Button>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    ))}
+                  </div>
                 </div>
               )}
 
