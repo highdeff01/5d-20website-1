@@ -1880,6 +1880,16 @@ export default function Index() {
         isOpen={showSocialPopup}
         onClose={() => setShowSocialPopup(false)}
       />
+
+      {/* Product Popout */}
+      <ProductPopout
+        product={selectedProduct}
+        isOpen={showProductPopout}
+        onClose={() => {
+          setShowProductPopout(false);
+          setSelectedProduct(null);
+        }}
+      />
     </div>
   );
 }
