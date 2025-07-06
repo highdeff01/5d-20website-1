@@ -5,7 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   ArrowLeft,
   Crown,
-  Collection,
+  Folder,
   Star,
   Users,
   TrendingUp,
