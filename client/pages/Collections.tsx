@@ -17,6 +17,7 @@ import {
   List,
   ChevronDown,
   X,
+  Smartphone,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import ShoppingCart from "@/components/ShoppingCart";
@@ -46,6 +47,7 @@ export default function Collections() {
       category: "clothing",
       featured: true,
       gradient: "from-purple-500 to-pink-500",
+      link: "/shop/clothing",
     },
     {
       id: "diamond-dreams",
@@ -56,6 +58,7 @@ export default function Collections() {
       category: "jewelry",
       featured: true,
       gradient: "from-blue-500 to-purple-500",
+      link: "/shop/jewelry",
     },
     {
       id: "beauty-essentials",
@@ -66,6 +69,7 @@ export default function Collections() {
       category: "beauty",
       featured: false,
       gradient: "from-pink-500 to-red-500",
+      link: "/shop/beauty",
     },
     {
       id: "luxury-accessories",
@@ -76,16 +80,18 @@ export default function Collections() {
       category: "accessories",
       featured: true,
       gradient: "from-amber-500 to-orange-500",
+      link: "/shop/shoes-accessories",
     },
     {
-      id: "seasonal-edit",
-      name: "Seasonal Edit",
-      description: "Curated pieces for the current season",
-      image: "🌸",
-      items: 52,
-      category: "seasonal",
+      id: "home-essentials",
+      name: "Home Essentials",
+      description: "Comfort and style for your living space",
+      image: "🏠",
+      items: 42,
+      category: "home",
       featured: true,
       gradient: "from-emerald-500 to-teal-500",
+      link: "/shop/home-kitchen",
     },
     {
       id: "bridal-collection",
@@ -96,6 +102,82 @@ export default function Collections() {
       category: "bridal",
       featured: false,
       gradient: "from-rose-500 to-pink-500",
+      link: "/shop/clothing",
+    },
+  ];
+
+  const featuredProducts = [
+    {
+      id: "black-elegance-dress",
+      name: "Black Elegance Dress",
+      price: 285,
+      image:
+        "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F0822c9a99e90454e90fb2668b0c76933?format=webp&width=800",
+      category: "Clothing",
+      badge: "Premium",
+      description: "Sophisticated black dress with premium fabric",
+      rating: 4.8,
+      reviews: 124,
+    },
+    {
+      id: "ocean-dreams-dress",
+      name: "Ocean Dreams Dress",
+      price: 320,
+      image:
+        "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fa1c557bde8fe4b8bbd85882c9aaa8df3?format=webp&width=800",
+      category: "Clothing",
+      badge: "Artistic",
+      description: "Stunning blue dress with artistic patterns",
+      rating: 4.9,
+      reviews: 89,
+    },
+    {
+      id: "rainbow-burst-scarf",
+      name: "Rainbow Burst Scarf",
+      price: 185,
+      image:
+        "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F1856dd4a29f54d25aab2a1f95437b145?format=webp&width=800",
+      category: "Shoes & Accessories",
+      badge: "Colorful",
+      description: "Vibrant rainbow tie-dye scarf",
+      rating: 4.7,
+      reviews: 156,
+    },
+    {
+      id: "azure-pattern-top",
+      name: "Azure Pattern Top",
+      price: 245,
+      image:
+        "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F96d971342d9f489a899785b4254dba6c?format=webp&width=800",
+      category: "Clothing",
+      badge: "Pattern",
+      description: "Elegant azure top with unique patterns",
+      rating: 4.6,
+      reviews: 78,
+    },
+    {
+      id: "ice-chill-deodorant",
+      name: "Ice Chill Deodorant",
+      price: 12,
+      image:
+        "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fb48aaef84c5d4e5fa9960bc14ba3849e?format=webp&width=800",
+      category: "Beauty",
+      badge: "Fresh",
+      description: "48hr non-stop freshness with cooling effect",
+      rating: 4.5,
+      reviews: 203,
+    },
+    {
+      id: "blue-geometric-tie",
+      name: "Blue Geometric Tie",
+      price: 65,
+      image:
+        "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fec6faad76e0a4127a1b1793b6e79281f?format=webp&width=800",
+      category: "Shoes & Accessories",
+      badge: "Formal",
+      description: "Professional geometric pattern tie",
+      rating: 4.4,
+      reviews: 92,
     },
   ];
 
@@ -330,9 +412,12 @@ export default function Collections() {
                       </Badge>
                     </div>
                     <div className="absolute bottom-6 right-6">
-                      <Button className="bg-white/90 text-gray-800 hover:bg-white shadow-lg">
-                        View Collection <ArrowRight className="ml-2 w-4 h-4" />
-                      </Button>
+                      <Link to={collection.link}>
+                        <Button className="bg-white/90 text-gray-800 hover:bg-white shadow-lg">
+                          View Collection{" "}
+                          <ArrowRight className="ml-2 w-4 h-4" />
+                        </Button>
+                      </Link>
                     </div>
                   </div>
                   <CardContent className="p-8">
@@ -457,12 +542,14 @@ export default function Collections() {
                           <Button variant="ghost" size="sm">
                             <Heart className="w-4 h-4" />
                           </Button>
-                          <Button
-                            size="sm"
-                            className="bg-purple-600 hover:bg-purple-700"
-                          >
-                            View Collection
-                          </Button>
+                          <Link to={collection.link}>
+                            <Button
+                              size="sm"
+                              className="bg-purple-600 hover:bg-purple-700"
+                            >
+                              View Collection
+                            </Button>
+                          </Link>
                         </div>
                       </div>
                     </div>
@@ -487,30 +574,177 @@ export default function Collections() {
         </div>
       </section>
 
+      {/* Featured Products Section */}
+      <section className="py-20 bg-white/50 backdrop-blur-sm">
+        <div className="container mx-auto px-6">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold mb-6 bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
+              Featured Products
+            </h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              Discover our most loved products across all collections
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {featuredProducts.map((product) => (
+              <Card
+                key={product.id}
+                className="group overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-500 border-0 cursor-pointer"
+              >
+                <div className="relative h-64 overflow-hidden">
+                  <img
+                    src={product.image}
+                    alt={product.name}
+                    className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500 p-4"
+                  />
+                  <div className="absolute top-4 left-4">
+                    <Badge className="bg-purple-500 text-white">
+                      {product.badge}
+                    </Badge>
+                  </div>
+                  <div className="absolute top-4 right-4">
+                    <Button variant="ghost" size="sm" className="bg-white/80">
+                      <Heart className="w-4 h-4" />
+                    </Button>
+                  </div>
+                  <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-all duration-300" />
+                </div>
+                <CardContent className="p-6">
+                  <div className="flex justify-between items-start mb-2">
+                    <h3 className="text-xl font-bold text-gray-800">
+                      {product.name}
+                    </h3>
+                    <span className="text-xl font-bold text-purple-600">
+                      ${product.price}
+                    </span>
+                  </div>
+                  <p className="text-gray-600 mb-4">{product.description}</p>
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="flex items-center space-x-1">
+                      {[...Array(5)].map((_, i) => (
+                        <Star
+                          key={i}
+                          className={`w-4 h-4 ${
+                            i < Math.floor(product.rating)
+                              ? "text-yellow-400 fill-current"
+                              : "text-gray-300"
+                          }`}
+                        />
+                      ))}
+                      <span className="text-sm text-gray-500 ml-2">
+                        ({product.reviews})
+                      </span>
+                    </div>
+                    <Badge variant="outline">{product.category}</Badge>
+                  </div>
+                  <div className="flex space-x-2">
+                    <Button
+                      onClick={() => addToCart(product)}
+                      className="flex-1 bg-purple-600 hover:bg-purple-700"
+                    >
+                      Add to Cart
+                    </Button>
+                    <Button variant="outline" size="sm">
+                      <Eye className="w-4 h-4" />
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Mobile App Promotion */}
+      <section className="py-20 bg-gradient-to-r from-purple-900 to-pink-900 text-white">
+        <div className="container mx-auto px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div>
+              <h2 className="text-4xl font-bold mb-6">Get Our Mobile App</h2>
+              <p className="text-xl mb-8 opacity-90">
+                Shop on the go with our mobile app. Get exclusive offers, early
+                access to sales, and seamless shopping experience.
+              </p>
+              <div className="space-y-4">
+                <div className="flex items-center space-x-4">
+                  <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center">
+                    <Smartphone className="w-6 h-6" />
+                  </div>
+                  <div>
+                    <h3 className="font-semibold">Easy Mobile Shopping</h3>
+                    <p className="opacity-80">
+                      Browse and buy with just a few taps
+                    </p>
+                  </div>
+                </div>
+                <div className="flex items-center space-x-4">
+                  <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center">
+                    <Star className="w-6 h-6" />
+                  </div>
+                  <div>
+                    <h3 className="font-semibold">Exclusive App Offers</h3>
+                    <p className="opacity-80">
+                      Get special discounts only for app users
+                    </p>
+                  </div>
+                </div>
+                <div className="flex items-center space-x-4">
+                  <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center">
+                    <ShoppingBag className="w-6 h-6" />
+                  </div>
+                  <div>
+                    <h3 className="font-semibold">Quick Checkout</h3>
+                    <p className="opacity-80">
+                      Save payment methods for faster purchases
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div className="flex space-x-4 mt-8">
+                <Button className="bg-black hover:bg-gray-800 px-6 py-3">
+                  📱 Download for iOS
+                </Button>
+                <Button className="bg-green-600 hover:bg-green-700 px-6 py-3">
+                  🤖 Download for Android
+                </Button>
+              </div>
+            </div>
+            <div className="text-center">
+              <div className="inline-block p-8 bg-white/10 rounded-3xl backdrop-blur-sm">
+                <div className="text-8xl mb-4">📱</div>
+                <h3 className="text-2xl font-bold mb-4">Lilly's Mobile</h3>
+                <p className="opacity-90">Available on all devices</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Call to Action */}
-      <section className="py-20 bg-gradient-to-r from-purple-900 to-pink-900">
-        <div className="container mx-auto px-6 text-center text-white">
-          <h2 className="text-4xl font-bold mb-6">
+      <section className="py-20 bg-gradient-to-br from-slate-100 to-purple-100">
+        <div className="container mx-auto px-6 text-center">
+          <h2 className="text-4xl font-bold mb-6 text-gray-800">
             Can't Find What You're Looking For?
           </h2>
-          <p className="text-xl mb-8 max-w-2xl mx-auto opacity-90">
+          <p className="text-xl mb-8 max-w-2xl mx-auto text-gray-600">
             Explore our individual shop categories or contact us for
             personalized recommendations.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button
-              onClick={() => (window.location.href = "/shop/jewelry")}
-              className="bg-white text-purple-900 hover:bg-gray-100 px-8 py-3 rounded-lg font-semibold"
-            >
-              Browse All Products
-            </Button>
-            <Button
-              onClick={() => (window.location.href = "/contact")}
-              variant="outline"
-              className="border-white text-white hover:bg-white hover:text-purple-900 px-8 py-3 rounded-lg font-semibold"
-            >
-              Contact Us
-            </Button>
+            <Link to="/shop/jewelry">
+              <Button className="bg-purple-600 hover:bg-purple-700 text-white px-8 py-3 rounded-lg font-semibold">
+                Browse All Products
+              </Button>
+            </Link>
+            <Link to="/contact">
+              <Button
+                variant="outline"
+                className="border-purple-600 text-purple-600 hover:bg-purple-600 hover:text-white px-8 py-3 rounded-lg font-semibold"
+              >
+                Contact Us
+              </Button>
+            </Link>
           </div>
         </div>
       </section>
