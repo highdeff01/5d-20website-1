@@ -2021,6 +2021,13 @@ function Index() {
                   variant="ghost"
                   size="sm"
                   className="text-gray-400 hover:text-white"
+                  onClick={() =>
+                    window.open(
+                      "https://facebook.com/lillysfashioncouture",
+                      "_blank",
+                    )
+                  }
+                  title="Follow us on Facebook"
                 >
                   📘
                 </Button>
@@ -2028,6 +2035,13 @@ function Index() {
                   variant="ghost"
                   size="sm"
                   className="text-gray-400 hover:text-white"
+                  onClick={() =>
+                    window.open(
+                      "https://instagram.com/lillysfashioncouture",
+                      "_blank",
+                    )
+                  }
+                  title="Follow us on Instagram"
                 >
                   📷
                 </Button>
@@ -2035,6 +2049,10 @@ function Index() {
                   variant="ghost"
                   size="sm"
                   className="text-gray-400 hover:text-white"
+                  onClick={() =>
+                    window.open("https://twitter.com/lillysfashion", "_blank")
+                  }
+                  title="Follow us on Twitter"
                 >
                   🐦
                 </Button>
