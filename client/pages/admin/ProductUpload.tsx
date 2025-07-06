@@ -4588,6 +4588,221 @@ export default function ProductUpload() {
         </div>
       )}
 
+      {/* Offers Management Modal */}
+      {showOffers && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center">
+          <div
+            className="fixed inset-0 bg-black/50 backdrop-blur-sm"
+            onClick={() => setShowOffers(false)}
+          />
+          <div className="relative bg-white rounded-2xl p-6 m-4 max-w-4xl max-h-[80vh] overflow-auto shadow-2xl">
+            <div className="flex items-center justify-between mb-6">
+              <h3 className="text-2xl font-bold text-purple-600">
+                Manage Offers
+              </h3>
+              <Button variant="ghost" onClick={() => setShowOffers(false)}>
+                <X className="w-5 h-5" />
+              </Button>
+            </div>
+
+            <div className="mb-6 p-4 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border border-green-200">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h4 className="font-semibold text-green-800">Your Balance</h4>
+                  <p className="text-2xl font-bold text-green-700">
+                    ${userBalance.toFixed(2)}
+                  </p>
+                </div>
+                <Button className="bg-green-600 hover:bg-green-700 text-white">
+                  Withdraw Funds
+                </Button>
+              </div>
+            </div>
+
+            <div className="space-y-4">
+              {mockOffers.map((offer) => (
+                <div
+                  key={offer.id}
+                  className="border border-gray-200 rounded-lg p-4"
+                >
+                  <div className="flex items-start justify-between">
+                    <div className="flex-1">
+                      <div className="flex items-center space-x-3 mb-2">
+                        <h4 className="font-semibold">{offer.buyerName}</h4>
+                        <Badge
+                          variant={
+                            offer.buyerType === "member"
+                              ? "default"
+                              : "secondary"
+                          }
+                        >
+                          {offer.buyerType === "member"
+                            ? "💎 Member"
+                            : "👤 Regular"}
+                        </Badge>
+                        <span className="text-sm text-gray-500">
+                          {offer.timestamp}
+                        </span>
+                      </div>
+                      <p className="text-sm text-gray-600 mb-2">
+                        {offer.productName}
+                      </p>
+                      <p className="text-sm text-gray-700 mb-3">
+                        "{offer.message}"
+                      </p>
+                      <div className="flex items-center space-x-4">
+                        <span className="text-lg font-bold text-green-600">
+                          ${offer.offerAmount}
+                        </span>
+                        <span className="text-sm text-gray-500">
+                          (was ${offer.originalPrice})
+                        </span>
+                        <span className="text-sm text-purple-600">
+                          You get: ${(offer.offerAmount * 0.9).toFixed(2)}
+                        </span>
+                      </div>
+                    </div>
+                    <div className="flex space-x-2">
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        onClick={() => handleOfferAction(offer.id, "decline")}
+                      >
+                        Decline
+                      </Button>
+                      <Button
+                        size="sm"
+                        className="bg-green-600 hover:bg-green-700"
+                        onClick={() => handleOfferAction(offer.id, "accept")}
+                      >
+                        Accept
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* User Profiles Modal */}
+      {showUserProfiles && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center">
+          <div
+            className="fixed inset-0 bg-black/50 backdrop-blur-sm"
+            onClick={() => setShowUserProfiles(false)}
+          />
+          <div className="relative bg-white rounded-2xl p-6 m-4 max-w-4xl max-h-[80vh] overflow-auto shadow-2xl">
+            <div className="flex items-center justify-between mb-6">
+              <h3 className="text-2xl font-bold text-purple-600">
+                User Profiles
+              </h3>
+              <Button
+                variant="ghost"
+                onClick={() => setShowUserProfiles(false)}
+              >
+                <X className="w-5 h-5" />
+              </Button>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {[
+                {
+                  name: "Sarah Johnson",
+                  type: "member",
+                  items: 23,
+                  rating: 4.9,
+                  joined: "Jan 2023",
+                  specialties: ["Jewelry", "Vintage"],
+                  avatar: "SJ",
+                },
+                {
+                  name: "Mike Chen",
+                  type: "regular",
+                  items: 8,
+                  rating: 4.7,
+                  joined: "Mar 2024",
+                  specialties: ["Electronics", "Accessories"],
+                  avatar: "MC",
+                },
+                {
+                  name: "Emma Davis",
+                  type: "member",
+                  items: 45,
+                  rating: 5.0,
+                  joined: "Aug 2022",
+                  specialties: ["Fashion", "Beauty"],
+                  avatar: "ED",
+                },
+              ].map((user, index) => (
+                <div
+                  key={index}
+                  className="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow"
+                >
+                  <div className="flex items-center space-x-3 mb-3">
+                    <div className="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center font-semibold text-purple-600">
+                      {user.avatar}
+                    </div>
+                    <div>
+                      <h4 className="font-semibold">{user.name}</h4>
+                      <div className="flex items-center space-x-2">
+                        <Badge
+                          variant={
+                            user.type === "member" ? "default" : "secondary"
+                          }
+                        >
+                          {user.type === "member" ? "💎 Member" : "👤 Regular"}
+                        </Badge>
+                        <span className="text-sm text-gray-500">
+                          Joined {user.joined}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-2 text-sm">
+                    <div className="flex justify-between">
+                      <span>Items Listed:</span>
+                      <span className="font-medium">{user.items}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span>Rating:</span>
+                      <div className="flex items-center">
+                        <Star className="w-4 h-4 text-yellow-400 fill-current" />
+                        <span className="font-medium ml-1">{user.rating}</span>
+                      </div>
+                    </div>
+                    <div>
+                      <span>Specialties:</span>
+                      <div className="flex flex-wrap gap-1 mt-1">
+                        {user.specialties.map((specialty, i) => (
+                          <Badge key={i} variant="outline" className="text-xs">
+                            {specialty}
+                          </Badge>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex space-x-2 mt-4">
+                    <Button size="sm" variant="outline" className="flex-1">
+                      View Items
+                    </Button>
+                    <Button
+                      size="sm"
+                      className="flex-1 bg-purple-600 hover:bg-purple-700"
+                    >
+                      Message
+                    </Button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Duplicate Detection Dialog */}
       {showDuplicates && duplicateProducts.length > 0 && (
         <div className="fixed inset-0 z-50 flex items-center justify-center">
