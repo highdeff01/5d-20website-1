@@ -385,7 +385,7 @@ export default function Collections() {
       {/* Featured Collections */}
       <section className="pb-12">
         <div className="container mx-auto px-6">
-          <h2 className="text-3xl font-bold mb-8 text-gray-800">
+          <h2 className="text-3xl font-bold mb-8 bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
             Featured Collections
           </h2>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16">
@@ -421,10 +421,10 @@ export default function Collections() {
                     </div>
                   </div>
                   <CardContent className="p-8">
-                    <h3 className="text-2xl font-bold mb-3 text-gray-800">
+                    <h3 className="text-2xl font-bold mb-3 bg-gradient-to-r from-purple-700 to-pink-700 bg-clip-text text-transparent">
                       {collection.name}
                     </h3>
-                    <p className="text-gray-600 mb-4 text-lg leading-relaxed">
+                    <p className="text-purple-600 mb-4 text-lg leading-relaxed">
                       {collection.description}
                     </p>
                     <div className="flex items-center justify-between">
@@ -450,7 +450,7 @@ export default function Collections() {
       {/* All Collections */}
       <section className="pb-20">
         <div className="container mx-auto px-6">
-          <h2 className="text-3xl font-bold mb-8 text-gray-800">
+          <h2 className="text-3xl font-bold mb-8 bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
             All Collections
           </h2>
 
@@ -484,10 +484,10 @@ export default function Collections() {
                     </div>
                   </div>
                   <CardContent className="p-6">
-                    <h3 className="text-xl font-bold mb-2 text-gray-800">
+                    <h3 className="text-xl font-bold mb-2 bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
                       {collection.name}
                     </h3>
-                    <p className="text-gray-600 mb-4">
+                    <p className="text-purple-600 mb-4">
                       {collection.description}
                     </p>
                     <div className="flex items-center justify-between">
@@ -523,10 +523,10 @@ export default function Collections() {
                     <div className="flex-1">
                       <div className="flex items-start justify-between">
                         <div>
-                          <h3 className="text-xl font-bold mb-2 text-gray-800">
+                          <h3 className="text-xl font-bold mb-2 bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
                             {collection.name}
                           </h3>
-                          <p className="text-gray-600 mb-3">
+                          <p className="text-purple-600 mb-3">
                             {collection.description}
                           </p>
                           <div className="flex items-center space-x-4">
@@ -564,10 +564,10 @@ export default function Collections() {
           {filteredCollections.length === 0 && (
             <div className="text-center py-20">
               <div className="text-6xl mb-6">🔍</div>
-              <h3 className="text-2xl font-bold mb-4 text-gray-800">
+              <h3 className="text-2xl font-bold mb-4 bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
                 No collections found
               </h3>
-              <p className="text-gray-600 max-w-md mx-auto">
+              <p className="text-purple-600 max-w-md mx-auto">
                 Try adjusting your search terms or filters to find what you're
                 looking for.
               </p>
@@ -726,10 +726,10 @@ export default function Collections() {
       {/* Call to Action */}
       <section className="py-20 bg-gradient-to-br from-slate-100 to-purple-100">
         <div className="container mx-auto px-6 text-center">
-          <h2 className="text-4xl font-bold mb-6 text-gray-800">
+          <h2 className="text-4xl font-bold mb-6 bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
             Can't Find What You're Looking For?
           </h2>
-          <p className="text-xl mb-8 max-w-2xl mx-auto text-gray-600">
+          <p className="text-xl mb-8 max-w-2xl mx-auto text-purple-600">
             Explore our individual shop categories or contact us for
             personalized recommendations.
           </p>
