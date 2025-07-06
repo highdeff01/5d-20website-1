@@ -20,6 +20,10 @@ import {
   Menu,
   X,
   Upload,
+  Collection,
+  Folder,
+  Crown,
+  Info,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import ShoppingCart from "@/components/ShoppingCart";
