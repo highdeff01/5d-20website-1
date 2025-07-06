@@ -351,32 +351,114 @@ function Index() {
         </div>
       </section>
 
-      {/* Featured Products Header */}
-      <section className="py-12 mt-20">
+      {/* SIMPLIFIED WORKING CONTENT - v2024.1208.6 */}
+      <section className="py-20 bg-gradient-to-br from-pink-50 via-purple-50 to-pink-100">
         <div className="container mx-auto px-6">
-          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-8 items-center">
-            <div className="flex justify-center">
-              <img
-                src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F9f9f5e0484a343fe810daef579fa8ac1?format=webp&width=800"
-                alt="Luxury burgundy handbag"
-                className="w-32 h-32 object-contain hover:scale-110 transition-transform duration-300 drop-shadow-lg"
-                style={{
-                  filter: "brightness(1.2) contrast(1.3) saturate(1.1)",
-                  mixBlendMode: "multiply",
-                  backgroundColor: "transparent",
-                }}
-              />
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-pink-600 to-purple-600 bg-clip-text text-transparent">
+              ✨ LILLY'S FASHION COLLECTION
+            </h2>
+            <p className="text-xl text-gray-700 max-w-3xl mx-auto">
+              Discover our handpicked selection of premium fashion, jewelry, and lifestyle products
+            </p>
+          </div>
+
+          {/* SIMPLIFIED PRODUCT GRID */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {/* Jewelry Card */}
+            <div className="bg-white rounded-lg shadow-lg p-6 text-center hover:shadow-xl transition-shadow">
+              <div className="w-16 h-16 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full mx-auto mb-4 flex items-center justify-center">
+                <span className="text-2xl">💍</span>
+              </div>
+              <h3 className="text-xl font-bold mb-2">Jewelry</h3>
+              <p className="text-gray-600 mb-4">Elegant pieces for every occasion</p>
+              <button
+                onClick={() => window.location.href = '/shop/jewelry'}
+                className="bg-purple-500 text-white px-4 py-2 rounded-md hover:bg-purple-600 transition-colors"
+              >
+                Shop Now
+              </button>
             </div>
-            <div className="flex justify-center">
-              <img
-                src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Ffe494094e5ff4c1ea3d8611630637ce7?format=webp&width=800"
-                alt="Pink evil eye protective bracelet"
-                className="w-32 h-32 object-contain hover:scale-110 transition-transform duration-300 drop-shadow-lg"
-                style={{
-                  filter: "brightness(1.2) contrast(1.3) saturate(1.1)",
-                  mixBlendMode: "multiply",
-                  backgroundColor: "transparent",
-                }}
+
+            {/* Clothing Card */}
+            <div className="bg-white rounded-lg shadow-lg p-6 text-center hover:shadow-xl transition-shadow">
+              <div className="w-16 h-16 bg-gradient-to-r from-pink-500 to-purple-500 rounded-full mx-auto mb-4 flex items-center justify-center">
+                <span className="text-2xl">👗</span>
+              </div>
+              <h3 className="text-xl font-bold mb-2">Clothing</h3>
+              <p className="text-gray-600 mb-4">Stylish apparel and fashion</p>
+              <button
+                onClick={() => window.location.href = '/shop/clothing'}
+                className="bg-pink-500 text-white px-4 py-2 rounded-md hover:bg-pink-600 transition-colors"
+              >
+                Shop Now
+              </button>
+            </div>
+
+            {/* Beauty Card */}
+            <div className="bg-white rounded-lg shadow-lg p-6 text-center hover:shadow-xl transition-shadow">
+              <div className="w-16 h-16 bg-gradient-to-r from-teal-500 to-green-500 rounded-full mx-auto mb-4 flex items-center justify-center">
+                <span className="text-2xl">💄</span>
+              </div>
+              <h3 className="text-xl font-bold mb-2">Beauty</h3>
+              <p className="text-gray-600 mb-4">Premium cosmetics and skincare</p>
+              <button
+                onClick={() => window.location.href = '/shop/beauty'}
+                className="bg-teal-500 text-white px-4 py-2 rounded-md hover:bg-teal-600 transition-colors"
+              >
+                Shop Now
+              </button>
+            </div>
+
+            {/* Accessories Card */}
+            <div className="bg-white rounded-lg shadow-lg p-6 text-center hover:shadow-xl transition-shadow">
+              <div className="w-16 h-16 bg-gradient-to-r from-amber-500 to-orange-500 rounded-full mx-auto mb-4 flex items-center justify-center">
+                <span className="text-2xl">👜</span>
+              </div>
+              <h3 className="text-xl font-bold mb-2">Accessories</h3>
+              <p className="text-gray-600 mb-4">Bags, shoes, and accessories</p>
+              <button
+                onClick={() => window.location.href = '/shop/shoes-accessories'}
+                className="bg-amber-500 text-white px-4 py-2 rounded-md hover:bg-amber-600 transition-colors"
+              >
+                Shop Now
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* HERO SECTION */}
+      <section className="py-32 bg-gradient-to-br from-purple-50 via-pink-50 to-purple-100">
+        <div className="container mx-auto px-6 text-center">
+          <h1 className="text-6xl md:text-8xl font-bold mb-8 bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
+            LILLY'S
+          </h1>
+          <h2 className="text-3xl md:text-4xl font-light mb-6 text-gray-700">
+            HAUTE COUTURE COLLECTION 2024
+          </h2>
+          <p className="text-xl text-gray-600 max-w-2xl mx-auto mb-8">
+            Experience luxury fashion with our carefully curated collection of premium items
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <button
+              onClick={() => window.location.href = '/collections'}
+              className="bg-gradient-to-r from-purple-600 to-pink-600 text-white px-8 py-4 rounded-lg text-lg font-semibold hover:shadow-lg transition-all"
+            >
+              View Collections
+            </button>
+            <button
+              onClick={() => window.open('https://lillys-fashion-couture.myshopify.com', '_blank')}
+              className="bg-green-600 text-white px-8 py-4 rounded-lg text-lg font-semibold hover:bg-green-700 transition-colors"
+            >
+              🛒 Shop on Shopify
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* FEATURED PRODUCTS SIMPLIFIED */}
+      <section className="py-20 bg-white">
               />
             </div>
             <div className="flex justify-center">
