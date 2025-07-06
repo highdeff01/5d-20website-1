@@ -2139,16 +2139,6 @@ function Index() {
                 </div>
 
                 <div>
-                  <a
-                    href="#atelier"
-                    className="block text-lg font-medium text-gray-800 hover:text-pink-600 transition-colors py-2"
-                    onClick={() => setShowMobileMenu(false)}
-                  >
-                    ATELIER
-                  </a>
-                </div>
-
-                <div>
                   <button
                     onClick={() => {
                       setShowMobileMenu(false);
