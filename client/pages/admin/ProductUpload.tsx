@@ -1643,16 +1643,38 @@ export default function ProductUpload() {
         const currentProduct = multiProductData[currentProductIndex];
         if (currentProduct) {
           const updatedDescription = generateDescription(
-            field === "name" ? value as string : currentProduct.name,
-            field === "category" ? value as string : currentProduct.category,
-            field === "brand" ? value as string : currentProduct.brand,
+            field === "name" ? (value as string) : currentProduct.name,
+            field === "category" ? (value as string) : currentProduct.category,
+            field === "brand" ? (value as string) : currentProduct.brand,
             currentProduct.material,
-          updated.color,
-        );
+            currentProduct.color,
+          );
+          updateCurrentProduct("description", updatedDescription);
+        }
       }
+    } else {
+      setFormData((prev) => {
+        const updated = { ...prev, [field]: value };
 
-      return updated;
-    });
+        // Auto-generate description if enabled
+        if (
+          autoDescription &&
+          (field === "name" || field === "category" || field === "brand") &&
+          updated.name &&
+          updated.category
+        ) {
+          updated.description = generateDescription(
+            updated.name,
+            updated.category,
+            updated.brand,
+            updated.material,
+            updated.color,
+          );
+        }
+
+        return updated;
+      });
+    }
   };
 
   // Enhanced file upload with validation and multi-product support
