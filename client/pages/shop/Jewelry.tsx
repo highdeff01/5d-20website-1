@@ -12,8 +12,46 @@ import {
   Star,
 } from "lucide-react";
 import { Link } from "react-router-dom";
+import { useState } from "react";
+import ProductPopout from "@/components/ProductPopout";
+import { useShoppingCart } from "@/hooks/useShoppingCart";
 
 export default function Jewelry() {
+  const [selectedProduct, setSelectedProduct] = useState<any>(null);
+  const [showProductPopout, setShowProductPopout] = useState(false);
+  const { addToCart } = useShoppingCart();
+
+  const handleProductView = (product: any) => {
+    const productData = {
+      ...product,
+      price: parseFloat(product.price.replace("$", "").replace(",", "")),
+      description: product.description,
+      features: [
+        "Authentic premium materials",
+        "Expert craftsmanship",
+        "Protective spiritual symbolism",
+        "Hypoallergenic metals",
+        "Lifetime warranty",
+      ],
+      inStock: true,
+      originalPrice:
+        parseFloat(product.price.replace("$", "").replace(",", "")) + 200,
+      category: "Jewelry",
+    };
+    setSelectedProduct(productData);
+    setShowProductPopout(true);
+  };
+
+  const handleAddToCart = (product: any) => {
+    addToCart({
+      id: product.id.toString(),
+      name: product.name,
+      price: parseFloat(product.price.replace("$", "").replace(",", "")),
+      image: product.image,
+      category: "Jewelry",
+    });
+  };
+
   const products = [
     {
       id: 1,
@@ -332,10 +370,18 @@ export default function Jewelry() {
                     <Badge variant="outline">Handcrafted</Badge>
                   </div>
                   <div className="flex space-x-2">
-                    <Button className="flex-1 bg-gradient-to-r from-purple-500 to-violet-600 hover:from-purple-600 hover:to-violet-700">
+                    <Button
+                      className="flex-1 bg-gradient-to-r from-purple-500 to-violet-600 hover:from-purple-600 hover:to-violet-700"
+                      onClick={() => handleAddToCart(product)}
+                    >
                       Add to Cart
                     </Button>
-                    <Button variant="outline" size="sm" className="px-3">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className="px-3"
+                      onClick={() => handleProductView(product)}
+                    >
                       Quick View
                     </Button>
                   </div>
@@ -345,6 +391,13 @@ export default function Jewelry() {
           </div>
         </div>
       </section>
+
+      {/* Product Popout */}
+      <ProductPopout
+        product={selectedProduct}
+        isOpen={showProductPopout}
+        onClose={() => setShowProductPopout(false)}
+      />
 
       {/* Footer */}
       <footer className="bg-gradient-to-br from-purple-900 to-pink-900 text-white">
