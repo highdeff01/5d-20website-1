@@ -26,6 +26,7 @@ import {
   Menu,
   Eye,
   Clock,
+  ChevronDown,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import ShoppingCart from "@/components/ShoppingCart";
@@ -310,7 +311,7 @@ export default function Notifications() {
                       to="/shop/beauty"
                       className="block px-4 py-3 text-gray-700 hover:bg-purple-50 hover:text-purple-600 transition-colors"
                     >
-                      ��� Beauty
+                      💄 Beauty
                     </Link>
                     <Link
                       to="/shop/shoes-accessories"
