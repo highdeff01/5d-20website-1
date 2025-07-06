@@ -1401,13 +1401,13 @@ function Index() {
               </div>
             </Card>
 
-            {/* Home & Kitchen */}
+            {/* Home Essentials */}
             <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-gradient-to-br from-green-50 to-emerald-100 relative">
               <div className="p-8 h-[420px] flex flex-col justify-between relative overflow-hidden">
                 <div className="absolute top-4 right-4 opacity-60">
                   <img
-                    src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F0f43091f365e460b91e2b579d5eaf844?format=webp&width=800"
-                    alt="Copper patterned handbag"
+                    src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F6639bce4556d4db1907e6e9d231c17d6?format=webp&width=800"
+                    alt="Softsoap hand soap"
                     className="w-24 h-24 object-contain rounded-lg"
                     style={{
                       filter: "brightness(1.2) contrast(1.3) saturate(1.1)",
@@ -1418,14 +1418,14 @@ function Index() {
                 </div>
                 <div>
                   <Badge className="mb-4 bg-green-500 text-white border-none text-base px-4 py-2">
-                    🏠 Home & Kitchen
+                    🧴 Home Essentials
                   </Badge>
                   <h3 className="text-2xl xl:text-3xl font-bold mb-4 text-gray-800">
-                    Home Essentials
+                    Daily Essentials
                   </h3>
                   <p className="text-gray-600 text-lg leading-relaxed">
-                    Elegant home and kitchen items that bring luxury to daily
-                    life.
+                    Premium home care products and essentials for everyday
+                    comfort and cleanliness.
                   </p>
                 </div>
                 <div className="flex items-center justify-between">
