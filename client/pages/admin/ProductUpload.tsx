@@ -1632,21 +1632,21 @@ export default function ProductUpload() {
     field: string,
     value: string | boolean | string[],
   ) => {
-    setFormData((prev) => {
-      const updated = { ...prev, [field]: value };
+    if (multiProductMode) {
+      updateCurrentProduct(field, value);
 
-      // Auto-generate description if enabled
+      // Auto-generate description if enabled for multi-product mode
       if (
         autoDescription &&
-        (field === "name" || field === "category" || field === "brand") &&
-        updated.name &&
-        updated.category
+        (field === "name" || field === "category" || field === "brand")
       ) {
-        updated.description = generateDescription(
-          updated.name,
-          updated.category,
-          updated.brand,
-          updated.material,
+        const currentProduct = multiProductData[currentProductIndex];
+        if (currentProduct) {
+          const updatedDescription = generateDescription(
+            field === "name" ? value as string : currentProduct.name,
+            field === "category" ? value as string : currentProduct.category,
+            field === "brand" ? value as string : currentProduct.brand,
+            currentProduct.material,
           updated.color,
         );
       }
