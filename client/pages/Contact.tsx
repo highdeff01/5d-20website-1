@@ -1,379 +1,544 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { useState } from "react";
 import {
   ArrowLeft,
-  Phone,
   Mail,
+  Phone,
   MapPin,
   Clock,
   Send,
   MessageCircle,
-  Heart,
-  Star,
-  Instagram,
-  Facebook,
-  Youtube,
-  CheckCircle,
+  Users,
+  HeadphonesIcon,
+  Menu,
+  ChevronDown,
 } from "lucide-react";
+import { Link } from "react-router-dom";
+import ShoppingCart from "@/components/ShoppingCart";
+import { useShoppingCart } from "@/hooks/useShoppingCart";
 
 export default function Contact() {
+  const [showMobileMenu, setShowMobileMenu] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
-    phone: "",
     subject: "",
     message: "",
+    inquiryType: "general",
   });
-  const [isSubmitted, setIsSubmitted] = useState(false);
 
-  const handleInputChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
-  ) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
-  };
+  const { cartItems, updateQuantity, removeItem, handleCheckout } =
+    useShoppingCart();
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // Here you would typically send the form data to your backend
-    console.log("Form submitted:", formData);
-    setIsSubmitted(true);
-    setTimeout(() => {
-      setIsSubmitted(false);
-      setFormData({
-        name: "",
-        email: "",
-        phone: "",
-        subject: "",
-        message: "",
-      });
-    }, 3000);
+    // Handle form submission here
+    alert("Thank you for your message! We'll get back to you soon.");
+    setFormData({
+      name: "",
+      email: "",
+      subject: "",
+      message: "",
+      inquiryType: "general",
+    });
   };
 
+  const handleInputChange = (field: string, value: string) => {
+    setFormData((prev) => ({ ...prev, [field]: value }));
+  };
+
+  const contactMethods = [
+    {
+      icon: Mail,
+      title: "Email Us",
+      description: "Send us an email anytime",
+      contact: "hello@lillys.com",
+      action: "mailto:hello@lillys.com",
+    },
+    {
+      icon: Phone,
+      title: "Call Us",
+      description: "Mon-Fri from 8am to 5pm",
+      contact: "(555) 123-4567",
+      action: "tel:+15551234567",
+    },
+    {
+      icon: MessageCircle,
+      title: "Live Chat",
+      description: "Chat with our support team",
+      contact: "Start Chat",
+      action: "#",
+    },
+    {
+      icon: MapPin,
+      title: "Visit Us",
+      description: "Come see us in person",
+      contact: "123 Fashion Ave, NY 10001",
+      action: "#",
+    },
+  ];
+
+  const departments = [
+    {
+      name: "Customer Service",
+      description: "General inquiries and order support",
+      email: "support@lillys.com",
+      hours: "24/7",
+    },
+    {
+      name: "Sales Team",
+      description: "Product recommendations and bulk orders",
+      email: "sales@lillys.com",
+      hours: "Mon-Fri 9am-6pm",
+    },
+    {
+      name: "Returns & Exchanges",
+      description: "Return policies and exchange requests",
+      email: "returns@lillys.com",
+      hours: "Mon-Fri 9am-5pm",
+    },
+    {
+      name: "Partnership",
+      description: "Business partnerships and collaborations",
+      email: "partners@lillys.com",
+      hours: "Mon-Fri 10am-4pm",
+    },
+  ];
+
+  const faqs = [
+    {
+      question: "What are your shipping times?",
+      answer:
+        "Standard shipping takes 3-5 business days. Express shipping is available for 1-2 business days.",
+    },
+    {
+      question: "What is your return policy?",
+      answer:
+        "We offer 30-day returns on all items in original condition. Return shipping is free for exchanges.",
+    },
+    {
+      question: "Do you ship internationally?",
+      answer:
+        "Yes, we ship to over 50 countries worldwide. International shipping times vary by location.",
+    },
+    {
+      question: "How can I track my order?",
+      answer:
+        "You'll receive a tracking number via email once your order ships. You can also track orders in your account.",
+    },
+  ];
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-pink-50 via-purple-50 to-pink-100">
-      {/* Floating Flowers Background */}
-      <div className="fixed inset-0 pointer-events-none z-10">
-        <div className="lily-fall lily-1">🌹</div>
-        <div className="lily-fall lily-2">🌺</div>
-        <div className="lily-fall lily-3">🌻</div>
-        <div className="lily-fall lily-4">🌷</div>
-      </div>
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-pink-50 to-purple-100 relative overflow-hidden">
+      {/* Background Image Overlay */}
+      <div
+        className="fixed inset-0 opacity-3 z-0"
+        style={{
+          backgroundImage:
+            "url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3')",
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          backgroundRepeat: "no-repeat",
+        }}
+      />
 
       {/* Navigation */}
-      <nav className="relative z-50 bg-pink-50/80 backdrop-blur-md border-b border-pink-200/30">
+      <nav className="border-b border-white/20 bg-white/80 backdrop-blur-xl fixed top-0 left-0 right-0 z-50 shadow-lg">
         <div className="container mx-auto px-6 py-4">
-          <Link
-            to="/"
-            className="flex items-center space-x-2 text-gray-600 hover:text-pink-600 transition-colors"
-          >
-            <ArrowLeft className="w-5 h-5" />
-            <span className="font-medium">Back to Home</span>
-          </Link>
+          <div className="flex items-center justify-between">
+            <div className="flex items-center space-x-12">
+              <Link to="/" className="flex items-center space-x-3">
+                <div className="w-10 h-10 bg-gradient-to-br from-purple-600 to-pink-600 rounded-xl flex items-center justify-center">
+                  <span className="text-white font-bold text-lg">L</span>
+                </div>
+                <h1 className="text-2xl font-bold bg-gradient-to-r from-purple-800 to-pink-800 bg-clip-text text-transparent">
+                  LILLY'S
+                </h1>
+              </Link>
+
+              <div className="hidden lg:flex items-center space-x-8">
+                <Link
+                  to="/collections"
+                  className="text-gray-700 hover:text-purple-600 font-medium transition-colors"
+                >
+                  Collections
+                </Link>
+                <div className="relative group">
+                  <button className="text-gray-700 hover:text-purple-600 font-medium transition-colors flex items-center space-x-1">
+                    <span>Shop</span>
+                    <ChevronDown className="w-4 h-4" />
+                  </button>
+                  <div className="absolute top-full left-0 mt-2 w-56 bg-white rounded-xl shadow-xl border border-gray-100 py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                    <Link
+                      to="/shop/jewelry"
+                      className="block px-4 py-3 text-gray-700 hover:bg-purple-50 hover:text-purple-600 transition-colors"
+                    >
+                      💍 Jewelry
+                    </Link>
+                    <Link
+                      to="/shop/clothing"
+                      className="block px-4 py-3 text-gray-700 hover:bg-purple-50 hover:text-purple-600 transition-colors"
+                    >
+                      👗 Clothing
+                    </Link>
+                    <Link
+                      to="/shop/beauty"
+                      className="block px-4 py-3 text-gray-700 hover:bg-purple-50 hover:text-purple-600 transition-colors"
+                    >
+                      💄 Beauty
+                    </Link>
+                    <Link
+                      to="/shop/shoes-accessories"
+                      className="block px-4 py-3 text-gray-700 hover:bg-purple-50 hover:text-purple-600 transition-colors"
+                    >
+                      👜 Accessories
+                    </Link>
+                  </div>
+                </div>
+                <Link
+                  to="/about"
+                  className="text-gray-700 hover:text-purple-600 font-medium transition-colors"
+                >
+                  About
+                </Link>
+                <Link
+                  to="/contact"
+                  className="text-purple-600 font-semibold border-b-2 border-purple-600 pb-1"
+                >
+                  Contact
+                </Link>
+              </div>
+            </div>
+
+            <div className="flex items-center space-x-4">
+              <Button
+                onClick={() =>
+                  window.open(
+                    "https://lillys-fashion-couture.myshopify.com",
+                    "_blank",
+                  )
+                }
+                className="bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white px-4 py-2 rounded-lg font-semibold shadow-lg"
+              >
+                🛒 Shopify
+              </Button>
+
+              <ShoppingCart
+                cartItems={cartItems}
+                onUpdateQuantity={updateQuantity}
+                onRemoveItem={removeItem}
+                onCheckout={handleCheckout}
+              />
+
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => setShowMobileMenu(true)}
+                className="lg:hidden"
+              >
+                <Menu className="w-5 h-5" />
+              </Button>
+            </div>
+          </div>
         </div>
       </nav>
 
-      <div className="relative z-20">
-        {/* Hero Section */}
-        <section className="py-20 text-center">
-          <div className="container mx-auto px-6">
-            <div className="max-w-4xl mx-auto">
-              <h1 className="text-5xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-pink-600 to-purple-600 bg-clip-text text-transparent">
-                Get in Touch
-              </h1>
-              <p className="text-xl text-gray-700 leading-relaxed mb-8">
-                We'd love to hear from you! Whether you have a question about
-                our products, need styling advice, or want to share feedback,
-                we're here to help.
-              </p>
-              <Badge className="bg-gradient-to-r from-pink-500 to-purple-600 text-white text-lg px-6 py-2">
-                <Heart className="w-4 h-4 mr-2" />
-                Customer Care Available 24/7
-              </Badge>
-            </div>
+      {/* Hero Section */}
+      <section className="pt-32 pb-16 relative">
+        <div className="container mx-auto px-6">
+          <div className="flex items-center mb-8">
+            <Link to="/">
+              <Button variant="ghost" className="mr-4">
+                <ArrowLeft className="mr-2 w-4 h-4" />
+                Back to Home
+              </Button>
+            </Link>
           </div>
-        </section>
 
-        {/* Contact Information Cards */}
-        <section className="py-16 bg-pink-50/60 backdrop-blur-sm">
-          <div className="container mx-auto px-6">
-            <div className="grid md:grid-cols-3 gap-8 mb-16">
-              <Card className="text-center border-0 shadow-xl hover:shadow-2xl transition-all duration-300 bg-gradient-to-br from-pink-50 to-purple-50">
-                <CardContent className="p-8">
-                  <div className="w-16 h-16 bg-gradient-to-r from-pink-500 to-purple-600 rounded-full flex items-center justify-center mx-auto mb-6">
-                    <Phone className="w-8 h-8 text-white" />
-                  </div>
-                  <h3 className="text-xl font-bold mb-4 text-gray-800">
-                    Call Us
-                  </h3>
-                  <p className="text-gray-600 mb-4">
-                    Speak directly with our fashion experts
-                  </p>
-                  <p className="font-semibold text-pink-600 text-lg">
-                    +1 (555) 123-ROSE
-                  </p>
-                  <Button className="mt-4 bg-pink-500 hover:bg-pink-600">
-                    <Phone className="w-4 h-4 mr-2" />
-                    Call Now
-                  </Button>
-                </CardContent>
-              </Card>
-
-              <Card className="text-center border-0 shadow-xl hover:shadow-2xl transition-all duration-300 bg-gradient-to-br from-purple-50 to-pink-50">
-                <CardContent className="p-8">
-                  <div className="w-16 h-16 bg-gradient-to-r from-purple-500 to-pink-600 rounded-full flex items-center justify-center mx-auto mb-6">
-                    <Mail className="w-8 h-8 text-white" />
-                  </div>
-                  <h3 className="text-xl font-bold mb-4 text-gray-800">
-                    Email Us
-                  </h3>
-                  <p className="text-gray-600 mb-4">
-                    Get a response within 2 hours
-                  </p>
-                  <p className="font-semibold text-purple-600 text-lg">
-                    bloom@lillysfashion.com
-                  </p>
-                  <Button
-                    variant="outline"
-                    className="mt-4 border-purple-300 text-purple-600 hover:bg-purple-50"
-                  >
-                    <Mail className="w-4 h-4 mr-2" />
-                    Send Email
-                  </Button>
-                </CardContent>
-              </Card>
-
-              <Card className="text-center border-0 shadow-xl hover:shadow-2xl transition-all duration-300 bg-gradient-to-br from-blue-50 to-cyan-50">
-                <CardContent className="p-8">
-                  <div className="w-16 h-16 bg-gradient-to-r from-blue-500 to-cyan-600 rounded-full flex items-center justify-center mx-auto mb-6">
-                    <MapPin className="w-8 h-8 text-white" />
-                  </div>
-                  <h3 className="text-xl font-bold mb-4 text-gray-800">
-                    Visit Store
-                  </h3>
-                  <p className="text-gray-600 mb-4">
-                    Experience our collections in person
-                  </p>
-                  <p className="font-semibold text-blue-600 text-lg">
-                    123 Blossom Boulevard
-                  </p>
-                  <p className="text-gray-600">New York, NY 10001</p>
-                  <Button
-                    variant="outline"
-                    className="mt-4 border-blue-300 text-blue-600 hover:bg-blue-50"
-                  >
-                    <MapPin className="w-4 h-4 mr-2" />
-                    Get Directions
-                  </Button>
-                </CardContent>
-              </Card>
-            </div>
+          <div className="text-center max-w-4xl mx-auto">
+            <Badge className="mb-6 bg-gradient-to-r from-purple-600 to-pink-600 text-white px-6 py-2 text-lg">
+              💬 Get in Touch
+            </Badge>
+            <h1 className="text-5xl md:text-7xl font-bold mb-8 bg-gradient-to-r from-purple-800 to-pink-800 bg-clip-text text-transparent">
+              Contact Us
+            </h1>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+              We're here to help! Whether you have questions about our products,
+              need assistance with an order, or want to share feedback, our team
+              is ready to assist you.
+            </p>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* Contact Form Section */}
-        <section className="py-20">
-          <div className="container mx-auto px-6">
-            <div className="max-w-4xl mx-auto">
-              <div className="text-center mb-12">
-                <h2 className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-pink-600 to-purple-600 bg-clip-text text-transparent">
-                  Send Us a Message
-                </h2>
-                <p className="text-xl text-gray-700">
-                  Fill out the form below and we'll get back to you as soon as
-                  possible!
+      {/* Contact Methods */}
+      <section className="py-16 bg-white/50 backdrop-blur-sm">
+        <div className="container mx-auto px-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {contactMethods.map((method, index) => (
+              <Card
+                key={index}
+                className="text-center p-6 hover:shadow-xl transition-all duration-300 border-0 cursor-pointer group"
+                onClick={() =>
+                  method.action.startsWith("#")
+                    ? null
+                    : window.open(method.action)
+                }
+              >
+                <div className="w-16 h-16 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full mx-auto mb-4 flex items-center justify-center group-hover:scale-110 transition-transform">
+                  <method.icon className="w-8 h-8 text-white" />
+                </div>
+                <h3 className="text-lg font-bold mb-2 text-gray-800">
+                  {method.title}
+                </h3>
+                <p className="text-gray-600 text-sm mb-3">
+                  {method.description}
                 </p>
-              </div>
+                <p className="text-purple-600 font-semibold">
+                  {method.contact}
+                </p>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
 
-              <Card className="border-0 shadow-2xl bg-white/80 backdrop-blur-sm">
-                <CardContent className="p-8 md:p-12">
-                  {isSubmitted ? (
-                    <div className="text-center py-12">
-                      <CheckCircle className="w-16 h-16 text-green-500 mx-auto mb-6" />
-                      <h3 className="text-2xl font-bold text-green-600 mb-4">
-                        Message Sent Successfully!
-                      </h3>
-                      <p className="text-gray-600 text-lg">
-                        Thank you for reaching out! We'll get back to you within
-                        24 hours.
-                      </p>
-                    </div>
-                  ) : (
-                    <form onSubmit={handleSubmit} className="space-y-6">
-                      <div className="grid md:grid-cols-2 gap-6">
-                        <div>
-                          <label className="block text-sm font-semibold text-gray-700 mb-2">
-                            Full Name *
-                          </label>
-                          <Input
-                            type="text"
-                            name="name"
-                            value={formData.name}
-                            onChange={handleInputChange}
-                            required
-                            placeholder="Your full name"
-                            className="w-full p-4 border-2 border-pink-200 focus:border-pink-500 rounded-lg"
-                          />
-                        </div>
-                        <div>
-                          <label className="block text-sm font-semibold text-gray-700 mb-2">
-                            Email Address *
-                          </label>
-                          <Input
-                            type="email"
-                            name="email"
-                            value={formData.email}
-                            onChange={handleInputChange}
-                            required
-                            placeholder="your.email@example.com"
-                            className="w-full p-4 border-2 border-pink-200 focus:border-pink-500 rounded-lg"
-                          />
-                        </div>
-                      </div>
-
-                      <div className="grid md:grid-cols-2 gap-6">
-                        <div>
-                          <label className="block text-sm font-semibold text-gray-700 mb-2">
-                            Phone Number
-                          </label>
-                          <Input
-                            type="tel"
-                            name="phone"
-                            value={formData.phone}
-                            onChange={handleInputChange}
-                            placeholder="+1 (555) 123-4567"
-                            className="w-full p-4 border-2 border-pink-200 focus:border-pink-500 rounded-lg"
-                          />
-                        </div>
-                        <div>
-                          <label className="block text-sm font-semibold text-gray-700 mb-2">
-                            Subject *
-                          </label>
-                          <Input
-                            type="text"
-                            name="subject"
-                            value={formData.subject}
-                            onChange={handleInputChange}
-                            required
-                            placeholder="What's this about?"
-                            className="w-full p-4 border-2 border-pink-200 focus:border-pink-500 rounded-lg"
-                          />
-                        </div>
-                      </div>
-
+      {/* Main Content */}
+      <section className="py-20">
+        <div className="container mx-auto px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
+            {/* Contact Form */}
+            <div>
+              <h2 className="text-3xl font-bold mb-8 text-gray-800">
+                Send us a Message
+              </h2>
+              <Card className="shadow-xl border-0 bg-white/80 backdrop-blur-sm">
+                <CardContent className="p-8">
+                  <form onSubmit={handleSubmit} className="space-y-6">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       <div>
-                        <label className="block text-sm font-semibold text-gray-700 mb-2">
-                          Message *
+                        <label className="block text-sm font-medium text-gray-700 mb-2">
+                          Full Name *
                         </label>
-                        <textarea
-                          name="message"
-                          value={formData.message}
-                          onChange={handleInputChange}
+                        <Input
+                          value={formData.name}
+                          onChange={(e) =>
+                            handleInputChange("name", e.target.value)
+                          }
+                          placeholder="Your full name"
                           required
-                          rows={6}
-                          placeholder="Tell us how we can help you..."
-                          className="w-full p-4 border-2 border-pink-200 focus:border-pink-500 rounded-lg resize-none"
+                          className="rounded-lg border-2 border-gray-200 focus:border-purple-500"
                         />
                       </div>
-
-                      <div className="text-center">
-                        <Button
-                          type="submit"
-                          size="lg"
-                          className="bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white px-12 py-4 text-lg"
-                        >
-                          <Send className="w-5 h-5 mr-2" />
-                          Send Message
-                        </Button>
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-2">
+                          Email Address *
+                        </label>
+                        <Input
+                          type="email"
+                          value={formData.email}
+                          onChange={(e) =>
+                            handleInputChange("email", e.target.value)
+                          }
+                          placeholder="your@email.com"
+                          required
+                          className="rounded-lg border-2 border-gray-200 focus:border-purple-500"
+                        />
                       </div>
-                    </form>
-                  )}
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                        Inquiry Type
+                      </label>
+                      <select
+                        value={formData.inquiryType}
+                        onChange={(e) =>
+                          handleInputChange("inquiryType", e.target.value)
+                        }
+                        className="w-full p-3 rounded-lg border-2 border-gray-200 focus:border-purple-500 bg-white"
+                      >
+                        <option value="general">General Inquiry</option>
+                        <option value="order">Order Support</option>
+                        <option value="returns">Returns & Exchanges</option>
+                        <option value="partnership">
+                          Business Partnership
+                        </option>
+                        <option value="feedback">Feedback</option>
+                      </select>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                        Subject *
+                      </label>
+                      <Input
+                        value={formData.subject}
+                        onChange={(e) =>
+                          handleInputChange("subject", e.target.value)
+                        }
+                        placeholder="Brief description of your inquiry"
+                        required
+                        className="rounded-lg border-2 border-gray-200 focus:border-purple-500"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                        Message *
+                      </label>
+                      <Textarea
+                        value={formData.message}
+                        onChange={(e) =>
+                          handleInputChange("message", e.target.value)
+                        }
+                        placeholder="Please provide details about your inquiry..."
+                        rows={6}
+                        required
+                        className="rounded-lg border-2 border-gray-200 focus:border-purple-500"
+                      />
+                    </div>
+
+                    <Button
+                      type="submit"
+                      className="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white py-3 rounded-lg font-semibold"
+                    >
+                      <Send className="mr-2 w-4 h-4" />
+                      Send Message
+                    </Button>
+                  </form>
                 </CardContent>
               </Card>
             </div>
-          </div>
-        </section>
 
-        {/* Business Hours & Social Media */}
-        <section className="py-16 bg-pink-50/60 backdrop-blur-sm">
-          <div className="container mx-auto px-6">
-            <div className="grid md:grid-cols-2 gap-12">
-              <Card className="border-0 shadow-xl">
-                <CardContent className="p-8">
-                  <div className="flex items-center mb-6">
-                    <Clock className="w-8 h-8 text-pink-600 mr-4" />
-                    <h3 className="text-2xl font-bold text-gray-800">
-                      Business Hours
+            {/* Contact Information */}
+            <div>
+              <h2 className="text-3xl font-bold mb-8 text-gray-800">
+                Contact Information
+              </h2>
+
+              {/* Office Hours */}
+              <Card className="mb-8 shadow-lg border-0 bg-white/80 backdrop-blur-sm">
+                <CardContent className="p-6">
+                  <div className="flex items-center mb-4">
+                    <Clock className="w-6 h-6 text-purple-600 mr-3" />
+                    <h3 className="text-xl font-bold text-gray-800">
+                      Office Hours
                     </h3>
                   </div>
-                  <div className="space-y-4">
-                    <div className="flex justify-between">
-                      <span className="font-medium">Monday - Friday</span>
-                      <span className="text-gray-600">9:00 AM - 8:00 PM</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="font-medium">Saturday</span>
-                      <span className="text-gray-600">10:00 AM - 6:00 PM</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="font-medium">Sunday</span>
-                      <span className="text-gray-600">12:00 PM - 5:00 PM</span>
-                    </div>
-                    <div className="mt-6 p-4 bg-pink-50 rounded-lg">
-                      <p className="text-pink-700 font-medium">
-                        <Star className="w-4 h-4 inline mr-2" />
-                        Extended hours during holiday seasons!
-                      </p>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-
-              <Card className="border-0 shadow-xl">
-                <CardContent className="p-8">
-                  <div className="flex items-center mb-6">
-                    <MessageCircle className="w-8 h-8 text-purple-600 mr-4" />
-                    <h3 className="text-2xl font-bold text-gray-800">
-                      Follow Us
-                    </h3>
-                  </div>
-                  <p className="text-gray-600 mb-6">
-                    Stay connected for the latest collections, styling tips, and
-                    exclusive offers!
-                  </p>
-                  <div className="flex space-x-4">
-                    <Button className="bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600">
-                      <Instagram className="w-5 h-5 mr-2" />
-                      Instagram
-                    </Button>
-                    <Button className="bg-blue-600 hover:bg-blue-700">
-                      <Facebook className="w-5 h-5 mr-2" />
-                      Facebook
-                    </Button>
-                    <Button className="bg-red-500 hover:bg-red-600">
-                      <Youtube className="w-5 h-5 mr-2" />
-                      YouTube
-                    </Button>
-                  </div>
-                  <div className="mt-6 p-4 bg-purple-50 rounded-lg">
-                    <p className="text-purple-700 font-medium">
-                      <Heart className="w-4 h-4 inline mr-2" />
-                      Follow us for styling inspiration and get 10% off your
-                      first order!
+                  <div className="space-y-2 text-gray-600">
+                    <p>
+                      <strong>Monday - Friday:</strong> 9:00 AM - 6:00 PM EST
+                    </p>
+                    <p>
+                      <strong>Saturday:</strong> 10:00 AM - 4:00 PM EST
+                    </p>
+                    <p>
+                      <strong>Sunday:</strong> Closed
+                    </p>
+                    <p className="text-sm mt-4 text-purple-600">
+                      *Customer support available 24/7 via email
                     </p>
                   </div>
                 </CardContent>
               </Card>
+
+              {/* Departments */}
+              <Card className="mb-8 shadow-lg border-0 bg-white/80 backdrop-blur-sm">
+                <CardContent className="p-6">
+                  <div className="flex items-center mb-6">
+                    <Users className="w-6 h-6 text-purple-600 mr-3" />
+                    <h3 className="text-xl font-bold text-gray-800">
+                      Departments
+                    </h3>
+                  </div>
+                  <div className="space-y-4">
+                    {departments.map((dept, index) => (
+                      <div
+                        key={index}
+                        className="border-b border-gray-200 pb-4"
+                      >
+                        <h4 className="font-semibold text-gray-800 mb-1">
+                          {dept.name}
+                        </h4>
+                        <p className="text-gray-600 text-sm mb-2">
+                          {dept.description}
+                        </p>
+                        <div className="flex justify-between items-center text-sm">
+                          <a
+                            href={`mailto:${dept.email}`}
+                            className="text-purple-600 hover:underline"
+                          >
+                            {dept.email}
+                          </a>
+                          <span className="text-gray-500">{dept.hours}</span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* FAQ */}
+              <Card className="shadow-lg border-0 bg-white/80 backdrop-blur-sm">
+                <CardContent className="p-6">
+                  <div className="flex items-center mb-6">
+                    <HeadphonesIcon className="w-6 h-6 text-purple-600 mr-3" />
+                    <h3 className="text-xl font-bold text-gray-800">
+                      Quick Answers
+                    </h3>
+                  </div>
+                  <div className="space-y-4">
+                    {faqs.map((faq, index) => (
+                      <div
+                        key={index}
+                        className="border-b border-gray-200 pb-4"
+                      >
+                        <h4 className="font-semibold text-gray-800 mb-2">
+                          {faq.question}
+                        </h4>
+                        <p className="text-gray-600 text-sm">{faq.answer}</p>
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
             </div>
           </div>
-        </section>
-      </div>
+        </div>
+      </section>
+
+      {/* Call to Action */}
+      <section className="py-20 bg-gradient-to-r from-purple-900 to-pink-900 text-white">
+        <div className="container mx-auto px-6 text-center">
+          <h2 className="text-4xl font-bold mb-6">Need Immediate Help?</h2>
+          <p className="text-xl mb-8 opacity-90 max-w-2xl mx-auto">
+            Our customer support team is standing by to assist you with any
+            questions or concerns.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-6 justify-center">
+            <Button
+              onClick={() => window.open("tel:+15551234567")}
+              className="bg-white text-purple-900 hover:bg-gray-100 px-8 py-3 rounded-lg font-semibold"
+            >
+              <Phone className="mr-2 w-4 h-4" />
+              Call Now
+            </Button>
+            <Button
+              onClick={() => window.open("mailto:hello@lillys.com")}
+              variant="outline"
+              className="border-white text-white hover:bg-white hover:text-purple-900 px-8 py-3 rounded-lg font-semibold"
+            >
+              <Mail className="mr-2 w-4 h-4" />
+              Email Us
+            </Button>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
