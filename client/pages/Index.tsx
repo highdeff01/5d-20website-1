@@ -1290,10 +1290,7 @@ function Index() {
                     From $650
                   </span>
                   <Link to="/shop/jewelry">
-                    <Button
-                      variant="outline"
-                      className="group-hover:bg-purple-500 group-hover:text-white transition-colors border-purple-300 text-lg px-6 py-3"
-                    >
+                    <Button className="bg-purple-500 text-white hover:bg-white hover:text-purple-500 transition-colors border border-purple-300 text-lg px-6 py-3">
                       Shop
                     </Button>
                   </Link>
@@ -1333,10 +1330,7 @@ function Index() {
                     From $145
                   </span>
                   <Link to="/shop/home-kitchen">
-                    <Button
-                      variant="outline"
-                      className="group-hover:bg-green-500 group-hover:text-white transition-colors border-green-300 text-lg px-6 py-3"
-                    >
+                    <Button className="bg-green-500 text-white hover:bg-white hover:text-green-500 transition-colors border border-green-300 text-lg px-6 py-3">
                       Shop
                     </Button>
                   </Link>
@@ -1376,10 +1370,7 @@ function Index() {
                     From $125
                   </span>
                   <Link to="/shop/clothing">
-                    <Button
-                      variant="outline"
-                      className="group-hover:bg-pink-500 group-hover:text-white transition-colors border-pink-400 text-white text-lg px-6 py-3"
-                    >
+                    <Button className="bg-pink-500 text-white hover:bg-white hover:text-pink-500 transition-colors border border-pink-400 text-lg px-6 py-3">
                       Shop
                     </Button>
                   </Link>
@@ -1419,10 +1410,7 @@ function Index() {
                     From $380
                   </span>
                   <Link to="/shop/shoes-accessories">
-                    <Button
-                      variant="outline"
-                      className="group-hover:bg-amber-500 group-hover:text-white transition-colors border-amber-300 text-lg px-6 py-3"
-                    >
+                    <Button className="bg-amber-500 text-white hover:bg-white hover:text-amber-500 transition-colors border border-amber-300 text-lg px-6 py-3">
                       Shop
                     </Button>
                   </Link>
@@ -1461,10 +1449,7 @@ function Index() {
                     From $95
                   </span>
                   <Link to="/shop/beauty">
-                    <Button
-                      variant="outline"
-                      className="group-hover:bg-teal-500 group-hover:text-white transition-colors border-teal-300 text-lg px-6 py-3"
-                    >
+                    <Button className="bg-teal-500 text-white hover:bg-white hover:text-teal-500 transition-colors border border-teal-300 text-lg px-6 py-3">
                       Shop
                     </Button>
                   </Link>
