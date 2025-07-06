@@ -196,7 +196,7 @@ export default function ProductUpload() {
     {
       id: "custom",
       name: "Custom Section",
-      icon: "🎨",
+      icon: "����",
       description: "Create your own section",
     },
   ];
@@ -767,13 +767,51 @@ export default function ProductUpload() {
             <div className="mb-8 p-6 bg-green-50 border border-green-200 rounded-xl text-center">
               <CheckCircle className="w-12 h-12 text-green-600 mx-auto mb-4" />
               <h3 className="text-2xl font-bold text-green-700 mb-2">
-                Product Created Successfully!
+                {uploadMode === "bulk"
+                  ? "Products Uploaded Successfully!"
+                  : "Product Created Successfully!"}
               </h3>
               <p className="text-green-600">
-                Your product has been added and is ready for review.
+                {uploadMode === "bulk"
+                  ? `${bulkData.length} products have been processed and are ready for review.`
+                  : "Your product has been added and is ready for review."}
               </p>
             </div>
           )}
+
+          {/* Upload Mode Toggle */}
+          <div className="mb-8 flex justify-center">
+            <div className="bg-white/90 backdrop-blur-sm rounded-2xl p-2 shadow-lg border">
+              <div className="flex items-center space-x-2">
+                <Button
+                  variant={uploadMode === "single" ? "default" : "ghost"}
+                  size="lg"
+                  onClick={() => setUploadMode("single")}
+                  className={`px-6 py-3 font-semibold ${
+                    uploadMode === "single"
+                      ? "bg-gradient-to-r from-purple-600 to-pink-600 text-white"
+                      : "text-purple-600 hover:bg-purple-50"
+                  }`}
+                >
+                  <Package className="w-5 h-5 mr-2" />
+                  Single Product
+                </Button>
+                <Button
+                  variant={uploadMode === "bulk" ? "default" : "ghost"}
+                  size="lg"
+                  onClick={() => setUploadMode("bulk")}
+                  className={`px-6 py-3 font-semibold ${
+                    uploadMode === "bulk"
+                      ? "bg-gradient-to-r from-purple-600 to-pink-600 text-white"
+                      : "text-purple-600 hover:bg-purple-50"
+                  }`}
+                >
+                  <Upload className="w-5 h-5 mr-2" />
+                  Bulk Upload (CSV)
+                </Button>
+              </div>
+            </div>
+          </div>
 
           {/* Progress Steps */}
           <div className="mb-12">
