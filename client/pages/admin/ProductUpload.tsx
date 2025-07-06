@@ -146,6 +146,9 @@ export default function ProductUpload() {
     placement: "regular" as const,
     customSection: "",
     template: "modern",
+    shippingOption: "self-ship" as "self-ship" | "platform-storage",
+    allowOffers: true,
+    minimumOfferPercentage: 15,
   });
 
   const categories = [
