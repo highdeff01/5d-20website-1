@@ -43,13 +43,13 @@
    * A different format will require also updating the theme in tailwind.config.ts.
   */
   :root {
-    --background: 0 0% 100%;
+    --background: 340 60% 98%;
     --foreground: 20 14% 8%;
 
-    --card: 0 0% 100%;
+    --card: 340 40% 97%;
     --card-foreground: 20 14% 8%;
 
-    --popover: 0 0% 100%;
+    --popover: 340 40% 97%;
     --popover-foreground: 20 14% 8%;
 
     --primary: 320 65% 45%;
