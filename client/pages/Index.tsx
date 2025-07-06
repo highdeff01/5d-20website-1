@@ -913,6 +913,40 @@ export default function Index() {
                   Flowing designs inspired by ocean waves
                 </p>
                 <span className="text-lg font-bold text-primary">$320</span>
+                <div className="flex space-x-2 mt-3">
+                  <Button
+                    onClick={() =>
+                      handleAddToCart({
+                        id: "ocean-dreams-collection",
+                        name: "Ocean Dreams Collection",
+                        price: 320,
+                        image:
+                          "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fa1c557bde8fe4b8bbd85882c9aaa8df3?format=webp&width=800",
+                        category: "Clothing",
+                      })
+                    }
+                    className="flex-1 bg-blue-500 hover:bg-blue-600"
+                  >
+                    Add to Cart
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() =>
+                      handleProductView({
+                        id: "ocean-dreams-collection",
+                        name: "Ocean Dreams Collection",
+                        price: 320,
+                        image:
+                          "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fa1c557bde8fe4b8bbd85882c9aaa8df3?format=webp&width=800",
+                        category: "Clothing",
+                        badge: "Just Added",
+                      })
+                    }
+                  >
+                    Quick View
+                  </Button>
+                </div>
               </CardContent>
             </Card>
 
