@@ -369,10 +369,18 @@ export default function HomeKitchen() {
                     <Badge variant="outline">Functional</Badge>
                   </div>
                   <div className="flex space-x-2">
-                    <Button className="flex-1 bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700">
+                    <Button
+                      className="flex-1 bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700"
+                      onClick={() => handleAddToCart(product)}
+                    >
                       Add to Cart
                     </Button>
-                    <Button variant="outline" size="sm" className="px-3">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className="px-3"
+                      onClick={() => handleProductView(product)}
+                    >
                       Quick View
                     </Button>
                   </div>
@@ -382,6 +390,13 @@ export default function HomeKitchen() {
           </div>
         </div>
       </section>
+
+      {/* Product Popout */}
+      <ProductPopout
+        product={selectedProduct}
+        isOpen={showProductPopout}
+        onClose={() => setShowProductPopout(false)}
+      />
 
       {/* Footer - Same as Jewelry page */}
       <footer className="bg-gradient-to-br from-purple-900 to-pink-900 text-white">
