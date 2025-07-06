@@ -55,6 +55,7 @@ import {
 import { Link } from "react-router-dom";
 import ShoppingCart from "@/components/ShoppingCart";
 import { useShoppingCart } from "@/hooks/useShoppingCart";
+import SignupModal from "@/components/SignupModal";
 
 interface Member {
   id: string;
