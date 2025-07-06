@@ -25,7 +25,8 @@ import ProductFilter from "@/components/ProductFilter";
 import { useShoppingCart } from "@/hooks/useShoppingCart";
 
 function Index() {
-  // Updated mobile navigation - v2024 - fixed
+  // Updated mobile navigation - v2024.1208.2 - FORCE DEPLOYMENT
+  const DEPLOYMENT_ID = "DEPLOY_2024_12_08_FORCE_CACHE_BUST_V2";
   const [searchQuery, setSearchQuery] = useState("");
   const [showSearchInput, setShowSearchInput] = useState(false);
   const [showSocialPopup, setShowSocialPopup] = useState(false);
