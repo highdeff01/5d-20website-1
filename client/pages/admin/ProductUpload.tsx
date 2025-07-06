@@ -1777,10 +1777,157 @@ export default function ProductUpload() {
   }, []);
 
   const removeImage = (index: number) => {
-    setFormData((prev) => ({
-      ...prev,
-      images: prev.images.filter((_, i) => i !== index),
-    }));
+    if (multiProductMode) {
+      const updatedData = [...multiProductData];
+      updatedData[currentProductIndex].images = updatedData[
+        currentProductIndex
+      ].images.filter((_, i) => i !== index);
+      setMultiProductData(updatedData);
+    } else {
+      setFormData((prev) => ({
+        ...prev,
+        images: prev.images.filter((_, i) => i !== index),
+      }));
+    }
+  };
+
+  const navigateToProduct = (index: number) => {
+    if (multiProductMode && index >= 0 && index < multiProductData.length) {
+      setCurrentProductIndex(index);
+    }
+  };
+
+  const updateCurrentProduct = (field: string, value: any) => {
+    if (multiProductMode) {
+      const updatedData = [...multiProductData];
+      updatedData[currentProductIndex] = {
+        ...updatedData[currentProductIndex],
+        [field]: value,
+      };
+      setMultiProductData(updatedData);
+    } else {
+      setFormData((prev) => ({ ...prev, [field]: value }));
+    }
+  };
+
+  const getCurrentProductData = () => {
+    if (multiProductMode && multiProductData[currentProductIndex]) {
+      return multiProductData[currentProductIndex];
+    }
+    return formData;
+  };
+
+  const startUploadProcess = () => {
+    setShowPreview(true);
+  };
+
+  const proceedWithUpload = async () => {
+    setIsSubmitting(true);
+    setReadyToUpload(true);
+
+    try {
+      if (multiProductMode) {
+        // Upload all products in multi-product mode
+        for (let i = 0; i < multiProductData.length; i++) {
+          const product = multiProductData[i];
+          // Simulate upload process
+          await new Promise((resolve) => setTimeout(resolve, 1000));
+
+          const newProduct: Product = {
+            id: `product-${Date.now()}-${i}`,
+            name: product.name,
+            price: product.price,
+            originalPrice: product.originalPrice,
+            description: product.description,
+            category: product.category,
+            images: product.images,
+            tags: product.tags
+              .split(",")
+              .map((tag: string) => tag.trim())
+              .filter(Boolean),
+            rating: 0,
+            condition: product.condition,
+            brand: product.brand,
+            size: product.size,
+            color: product.color,
+            material: product.material,
+            placement: product.placement,
+            customSection: product.customSection,
+            template: product.template,
+            dateAdded: new Date().toISOString(),
+            status: "published",
+            seller: "Current User",
+            views: 0,
+            likes: 0,
+          };
+
+          setProducts((prev) => [...prev, newProduct]);
+        }
+      } else {
+        // Single product upload
+        const newProduct: Product = {
+          id: `product-${Date.now()}`,
+          name: formData.name,
+          price: formData.price,
+          originalPrice: formData.originalPrice,
+          description: formData.description,
+          category: formData.category,
+          images: formData.images,
+          tags: formData.tags
+            .split(",")
+            .map((tag) => tag.trim())
+            .filter(Boolean),
+          rating: 0,
+          condition: formData.condition,
+          brand: formData.brand,
+          size: formData.size,
+          color: formData.color,
+          material: formData.material,
+          placement: formData.placement,
+          customSection: formData.customSection,
+          template: formData.template,
+          dateAdded: new Date().toISOString(),
+          status: "published",
+          seller: "Current User",
+          views: 0,
+          likes: 0,
+        };
+
+        setProducts((prev) => [...prev, newProduct]);
+      }
+
+      setSubmitSuccess(true);
+
+      // Reset form
+      setFormData({
+        name: "",
+        price: "",
+        originalPrice: "",
+        discountPercentage: "",
+        description: "",
+        category: "",
+        images: [],
+        tags: "",
+        brand: "",
+        size: "",
+        color: "",
+        material: "",
+        condition: "new",
+        placement: "regular",
+        customSection: "",
+        template: "modern",
+      });
+      setMultiProductData([]);
+      setMultiProductMode(false);
+      setCurrentProductIndex(0);
+      setShowPreview(false);
+    } catch (error) {
+      console.error("Upload failed:", error);
+      alert("Upload failed. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+      setReadyToUpload(false);
+    }
   };
 
   const validateStep = (step: number) => {
