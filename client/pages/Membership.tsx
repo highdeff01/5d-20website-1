@@ -324,11 +324,11 @@ export default function Membership() {
   };
 
   const handleSendOffers = () => {
-    setShowMessaging(true);
+    window.location.href = "/send-offers";
   };
 
   const handleNotifications = () => {
-    alert("Notifications: You have 3 new messages and 2 pending orders!");
+    window.location.href = "/notifications";
   };
 
   const handleMessageCustomer = (customer: Customer) => {
