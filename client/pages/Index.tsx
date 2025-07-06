@@ -168,9 +168,6 @@ export default function Index() {
                 <Smartphone className="w-4 h-4" />
                 <span className="text-xs ml-1 hidden sm:inline">Mobile</span>
               </Button>
-              <Button size="sm" className="hidden lg:inline-flex">
-                Book Consultation
-              </Button>
             </div>
           </div>
         </div>
