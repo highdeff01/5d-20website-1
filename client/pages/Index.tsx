@@ -2259,6 +2259,13 @@ function Index() {
                   Contact
                 </Link>
                 <Link
+                  to="/membership"
+                  className="block text-lg font-medium text-purple-600 hover:text-purple-700 transition-colors"
+                  onClick={() => setShowMobileMenu(false)}
+                >
+                  👑 Membership
+                </Link>
+                <Link
                   to="/mobile-app"
                   className="block text-lg font-medium text-purple-600 hover:text-purple-700 transition-colors"
                   onClick={() => setShowMobileMenu(false)}
