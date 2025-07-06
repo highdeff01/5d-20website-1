@@ -834,15 +834,151 @@ export default function Membership() {
                 </div>
               )}
 
-              {/* Other tabs content would go here... */}
+              {/* Customers Tab */}
               {activeTab === "customers" && (
-                <div className="text-center py-12">
-                  <h2 className="text-2xl font-bold text-gray-800 mb-4">
-                    Customer Management
-                  </h2>
-                  <p className="text-gray-600">
-                    Customer features will be displayed here.
-                  </p>
+                <div className="space-y-6">
+                  <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center space-y-4 sm:space-y-0">
+                    <h2 className="text-2xl font-bold text-gray-800">
+                      Customer Management
+                    </h2>
+                    <div className="flex space-x-3">
+                      <div className="relative">
+                        <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
+                        <Input
+                          placeholder="Search customers..."
+                          value={searchQuery}
+                          onChange={(e) => setSearchQuery(e.target.value)}
+                          className="pl-10 w-64"
+                        />
+                      </div>
+                      <Button className="bg-purple-600 hover:bg-purple-700 text-white">
+                        <Plus className="w-4 h-4 mr-2" />
+                        Add Customer
+                      </Button>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
+                    {filteredCustomers.map((customer) => (
+                      <Card
+                        key={customer.id}
+                        className="shadow-lg border-0 bg-white/90 backdrop-blur-sm"
+                      >
+                        <CardHeader className="pb-3">
+                          <div className="flex items-center justify-between">
+                            <div className="flex items-center space-x-3">
+                              <div className="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center text-white font-bold">
+                                {customer.name
+                                  .split(" ")
+                                  .map((n) => n[0])
+                                  .join("")}
+                              </div>
+                              <div>
+                                <CardTitle className="text-lg">
+                                  {customer.name}
+                                </CardTitle>
+                                <p className="text-sm text-gray-600">
+                                  {customer.email}
+                                </p>
+                              </div>
+                            </div>
+                            <Button
+                              size="sm"
+                              onClick={() => handleMessageCustomer(customer)}
+                              className="bg-blue-600 hover:bg-blue-700 text-white"
+                            >
+                              <MessageSquare className="w-4 h-4" />
+                            </Button>
+                          </div>
+                        </CardHeader>
+                        <CardContent>
+                          <div className="grid grid-cols-2 gap-4 mb-4">
+                            <div className="text-center p-3 bg-green-50 rounded-lg">
+                              <div className="text-2xl font-bold text-green-600">
+                                {customer.totalPurchases}
+                              </div>
+                              <div className="text-sm text-gray-600">
+                                Purchases
+                              </div>
+                            </div>
+                            <div className="text-center p-3 bg-purple-50 rounded-lg">
+                              <div className="text-sm font-bold text-purple-600">
+                                {new Date(
+                                  customer.lastPurchase,
+                                ).toLocaleDateString()}
+                              </div>
+                              <div className="text-sm text-gray-600">
+                                Last Purchase
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-3">
+                            <div>
+                              <Label className="text-sm font-medium text-gray-700">
+                                Favorite Categories
+                              </Label>
+                              <div className="flex flex-wrap gap-1 mt-1">
+                                {customer.favoriteCategories.map(
+                                  (category, index) => (
+                                    <Badge
+                                      key={index}
+                                      variant="outline"
+                                      className="text-xs"
+                                    >
+                                      {category}
+                                    </Badge>
+                                  ),
+                                )}
+                              </div>
+                            </div>
+
+                            <div>
+                              <Label className="text-sm font-medium text-gray-700">
+                                Recent Views
+                              </Label>
+                              <div className="text-sm text-gray-600 mt-1">
+                                {customer.viewedItems.slice(0, 2).join(", ")}
+                                {customer.viewedItems.length > 2 &&
+                                  ` +${customer.viewedItems.length - 2} more`}
+                              </div>
+                            </div>
+
+                            <div className="flex space-x-2">
+                              <Button
+                                size="sm"
+                                variant="outline"
+                                className="flex-1"
+                              >
+                                <Eye className="w-4 h-4 mr-2" />
+                                View Profile
+                              </Button>
+                              <Button
+                                size="sm"
+                                variant="outline"
+                                className="flex-1"
+                              >
+                                <Send className="w-4 h-4 mr-2" />
+                                Send Offer
+                              </Button>
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    ))}
+                  </div>
+
+                  {filteredCustomers.length === 0 && (
+                    <div className="text-center py-12">
+                      <Users className="w-16 h-16 text-gray-400 mx-auto mb-4" />
+                      <h3 className="text-xl font-semibold text-gray-600 mb-2">
+                        No customers found
+                      </h3>
+                      <p className="text-gray-500">
+                        Try adjusting your search criteria
+                      </p>
+                    </div>
+                  )}
                 </div>
               )}
 
