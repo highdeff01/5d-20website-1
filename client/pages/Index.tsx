@@ -1601,7 +1601,7 @@ function Index() {
             </Card>
 
             {/* Navy Floral Shorts - Clothing */}
-            <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-gradient-to-br from-navy-50 to-blue-100 relative cursor-move">
+            <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-gradient-to-br from-blue-50 to-blue-100 relative cursor-move">
               <div className="relative overflow-hidden">
                 <img
                   src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F3369878a736a4948877a7c9df2752887?format=webp&width=800"
@@ -1614,7 +1614,7 @@ function Index() {
                   }}
                 />
                 <div className="absolute top-3 left-3">
-                  <Badge className="bg-navy-600 text-white text-sm">
+                  <Badge className="bg-blue-700 text-white text-sm">
                     🌸 Navy Floral
                   </Badge>
                 </div>
@@ -1624,7 +1624,7 @@ function Index() {
                 <p className="text-gray-600 text-sm mb-3">
                   Comfortable shorts with delicate floral print
                 </p>
-                <span className="text-lg font-bold text-navy-600">$145</span>
+                <span className="text-lg font-bold text-blue-700">$145</span>
                 <div className="flex space-x-2 mt-3">
                   <Button
                     onClick={() =>
