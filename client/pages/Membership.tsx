@@ -1123,14 +1123,150 @@ export default function Membership() {
                 </div>
               )}
 
+              {/* Social Tab */}
               {activeTab === "social" && (
-                <div className="text-center py-12">
-                  <h2 className="text-2xl font-bold text-gray-800 mb-4">
-                    Social Media Hub
-                  </h2>
-                  <p className="text-gray-600">
-                    Social media analytics will be displayed here.
-                  </p>
+                <div className="space-y-6">
+                  <div className="flex justify-between items-center">
+                    <h2 className="text-2xl font-bold text-gray-800">
+                      Social Media Hub
+                    </h2>
+                    <Button className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white">
+                      <Share2 className="w-4 h-4 mr-2" />
+                      Share Products
+                    </Button>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
+                    {socialPlatforms.map((platform, index) => (
+                      <Card
+                        key={index}
+                        className="shadow-lg border-0 bg-white/90 backdrop-blur-sm text-center"
+                      >
+                        <CardContent className="p-6">
+                          <platform.icon
+                            className={`w-12 h-12 mx-auto mb-4 ${platform.color}`}
+                          />
+                          <h3 className="font-semibold text-lg mb-2">
+                            {platform.name}
+                          </h3>
+                          <div className="text-2xl font-bold text-gray-800 mb-1">
+                            {platform.followers}
+                          </div>
+                          <div className="text-sm text-gray-600 mb-4">
+                            Followers
+                          </div>
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            className="w-full"
+                          >
+                            <Share2 className="w-4 h-4 mr-2" />
+                            Post
+                          </Button>
+                        </CardContent>
+                      </Card>
+                    ))}
+                  </div>
+
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <Card className="shadow-lg border-0 bg-white/90 backdrop-blur-sm">
+                      <CardHeader>
+                        <CardTitle className="flex items-center">
+                          <TrendingUp className="w-5 h-5 mr-2 text-green-600" />
+                          Engagement Analytics
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="space-y-4">
+                          <div className="flex justify-between items-center">
+                            <span className="text-gray-600">Total Reach</span>
+                            <span className="font-bold text-green-600">
+                              45.2K
+                            </span>
+                          </div>
+                          <div className="flex justify-between items-center">
+                            <span className="text-gray-600">
+                              Engagement Rate
+                            </span>
+                            <span className="font-bold text-blue-600">
+                              8.4%
+                            </span>
+                          </div>
+                          <div className="flex justify-between items-center">
+                            <span className="text-gray-600">
+                              Product Clicks
+                            </span>
+                            <span className="font-bold text-purple-600">
+                              1.2K
+                            </span>
+                          </div>
+                          <div className="flex justify-between items-center">
+                            <span className="text-gray-600">
+                              Sales from Social
+                            </span>
+                            <span className="font-bold text-orange-600">
+                              $3,245
+                            </span>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="shadow-lg border-0 bg-white/90 backdrop-blur-sm">
+                      <CardHeader>
+                        <CardTitle className="flex items-center">
+                          <Calendar className="w-5 h-5 mr-2 text-purple-600" />
+                          Scheduled Posts
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="space-y-3">
+                          {[
+                            {
+                              platform: "Instagram",
+                              time: "2:00 PM",
+                              content: "New jewelry collection reveal",
+                            },
+                            {
+                              platform: "Facebook",
+                              time: "4:30 PM",
+                              content: "Customer testimonial post",
+                            },
+                            {
+                              platform: "Twitter",
+                              time: "6:00 PM",
+                              content: "Flash sale announcement",
+                            },
+                          ].map((post, index) => (
+                            <div
+                              key={index}
+                              className="flex items-center justify-between p-3 bg-gray-50 rounded-lg"
+                            >
+                              <div>
+                                <div className="font-medium">
+                                  {post.platform}
+                                </div>
+                                <div className="text-sm text-gray-600">
+                                  {post.content}
+                                </div>
+                              </div>
+                              <div className="text-sm font-medium text-purple-600">
+                                {post.time}
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          className="w-full mt-4"
+                        >
+                          <Plus className="w-4 h-4 mr-2" />
+                          Schedule Post
+                        </Button>
+                      </CardContent>
+                    </Card>
+                  </div>
                 </div>
               )}
 
