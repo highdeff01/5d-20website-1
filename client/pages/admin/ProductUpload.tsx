@@ -34,6 +34,16 @@ import {
   Store,
   Zap,
   Shield,
+  Wand2,
+  Layout,
+  Filter,
+  Save,
+  Globe,
+  Edit3,
+  Copy,
+  Trash2,
+  Settings,
+  Smartphone,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import ShoppingCart from "@/components/ShoppingCart";
@@ -53,7 +63,23 @@ interface Product {
   brand?: string;
   size?: string;
   color?: string;
+  material?: string;
+  placement: "featured" | "new-arrival" | "regular" | "premium" | "custom";
+  customSection?: string;
+  template: "modern" | "classic" | "minimal" | "luxury" | "custom";
   dateAdded: string;
+  status: "draft" | "published" | "pending";
+  seller: string;
+  views: number;
+  likes: number;
+}
+
+interface ProductTemplate {
+  id: string;
+  name: string;
+  description: string;
+  preview: string;
+  style: object;
 }
 
 export default function ProductUpload() {
@@ -63,6 +89,12 @@ export default function ProductUpload() {
   const [dragOver, setDragOver] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
+  const [selectedTemplate, setSelectedTemplate] = useState("modern");
+  const [autoDescription, setAutoDescription] = useState(true);
+  const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
+  const [filterStatus, setFilterStatus] = useState("all");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [editingProduct, setEditingProduct] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const { cartItems, updateQuantity, removeItem, handleCheckout } =
@@ -84,44 +116,224 @@ export default function ProductUpload() {
     brand: "",
     size: "",
     color: "",
+    material: "",
     condition: "new" as const,
+    placement: "regular" as const,
+    customSection: "",
+    template: "modern",
   });
 
   const categories = [
-    { name: "Jewelry", icon: "💍", suggested: "$25-500" },
-    { name: "Clothing", icon: "👗", suggested: "$20-300" },
-    { name: "Beauty", icon: "💄", suggested: "$10-150" },
-    { name: "Shoes & Accessories", icon: "👜", suggested: "$30-400" },
-    { name: "Home & Kitchen", icon: "🏠", suggested: "$15-200" },
-    { name: "Electronics", icon: "📱", suggested: "$50-800" },
+    {
+      name: "Jewelry",
+      icon: "💍",
+      suggested: "$25-500",
+      color: "from-purple-500 to-blue-500",
+    },
+    {
+      name: "Clothing",
+      icon: "👗",
+      suggested: "$20-300",
+      color: "from-pink-500 to-purple-500",
+    },
+    {
+      name: "Beauty",
+      icon: "💄",
+      suggested: "$10-150",
+      color: "from-red-500 to-pink-500",
+    },
+    {
+      name: "Shoes & Accessories",
+      icon: "👜",
+      suggested: "$30-400",
+      color: "from-amber-500 to-orange-500",
+    },
+    {
+      name: "Home & Kitchen",
+      icon: "🏠",
+      suggested: "$15-200",
+      color: "from-green-500 to-teal-500",
+    },
+    {
+      name: "Electronics",
+      icon: "📱",
+      suggested: "$50-800",
+      color: "from-blue-500 to-indigo-500",
+    },
+  ];
+
+  const placements = [
+    {
+      id: "featured",
+      name: "Featured Products",
+      icon: "⭐",
+      description: "High visibility on homepage",
+    },
+    {
+      id: "new-arrival",
+      name: "New Arrivals",
+      icon: "✨",
+      description: "Latest products section",
+    },
+    {
+      id: "premium",
+      name: "Premium Showcase",
+      icon: "👑",
+      description: "Premium products section",
+    },
+    {
+      id: "regular",
+      name: "Regular Catalog",
+      icon: "📦",
+      description: "Standard product listing",
+    },
+    {
+      id: "custom",
+      name: "Custom Section",
+      icon: "🎨",
+      description: "Create your own section",
+    },
+  ];
+
+  const templates: ProductTemplate[] = [
+    {
+      id: "modern",
+      name: "Modern Card",
+      description: "Clean, contemporary design with hover effects",
+      preview: "🏠",
+      style: { gradient: "from-purple-500 to-pink-500", rounded: "xl" },
+    },
+    {
+      id: "classic",
+      name: "Classic Card",
+      description: "Traditional layout with elegant styling",
+      preview: "🎭",
+      style: { gradient: "from-blue-500 to-purple-500", rounded: "lg" },
+    },
+    {
+      id: "minimal",
+      name: "Minimal Card",
+      description: "Simple, clean design focus on product",
+      preview: "⚪",
+      style: { gradient: "from-gray-400 to-gray-600", rounded: "sm" },
+    },
+    {
+      id: "luxury",
+      name: "Luxury Card",
+      description: "Premium styling with golden accents",
+      preview: "💎",
+      style: { gradient: "from-yellow-400 to-orange-500", rounded: "2xl" },
+    },
   ];
 
   const steps = [
     { number: 1, title: "Product Details", icon: Package },
-    { number: 2, title: "Images & Pricing", icon: Camera },
-    { number: 3, title: "Review & Publish", icon: CheckCircle },
+    { number: 2, title: "Images & Design", icon: Camera },
+    { number: 3, title: "Placement & Publish", icon: Globe },
   ];
 
-  // Auto-suggestions
-  const getSmartSuggestions = (name: string, category: string) => {
-    const suggestions = [];
-    if (name.toLowerCase().includes("vintage")) suggestions.push("vintage");
-    if (name.toLowerCase().includes("new")) suggestions.push("new");
-    if (name.toLowerCase().includes("designer")) suggestions.push("designer");
-    if (name.toLowerCase().includes("luxury")) suggestions.push("luxury");
-    if (category === "Jewelry") suggestions.push("handmade", "elegant", "gift");
-    if (category === "Clothing")
-      suggestions.push("comfortable", "stylish", "trendy");
-    if (category === "Beauty")
-      suggestions.push("organic", "premium", "skincare");
-    return suggestions.slice(0, 5);
+  // AI-powered description generator
+  const generateDescription = (
+    name: string,
+    category: string,
+    brand?: string,
+    material?: string,
+    color?: string,
+  ) => {
+    const templates = {
+      Jewelry: [
+        `Exquisite ${name.toLowerCase()} featuring premium craftsmanship and timeless elegance.`,
+        `Stunning ${name.toLowerCase()} that combines luxury with sophisticated design.`,
+        `Beautiful ${name.toLowerCase()} perfect for special occasions or everyday elegance.`,
+      ],
+      Clothing: [
+        `Stylish ${name.toLowerCase()} crafted with attention to detail and comfort.`,
+        `Fashion-forward ${name.toLowerCase()} that combines style with versatility.`,
+        `Comfortable and chic ${name.toLowerCase()} perfect for any wardrobe.`,
+      ],
+      Beauty: [
+        `Premium ${name.toLowerCase()} designed to enhance your natural beauty.`,
+        `High-quality ${name.toLowerCase()} with carefully selected ingredients.`,
+        `Luxurious ${name.toLowerCase()} for your daily beauty routine.`,
+      ],
+      "Shoes & Accessories": [
+        `Elegant ${name.toLowerCase()} that adds the perfect finishing touch.`,
+        `Versatile ${name.toLowerCase()} that complements any outfit.`,
+        `Statement ${name.toLowerCase()} designed for the fashion-conscious.`,
+      ],
+      "Home & Kitchen": [
+        `Functional and beautiful ${name.toLowerCase()} for your home.`,
+        `Premium ${name.toLowerCase()} that combines style with practicality.`,
+        `Modern ${name.toLowerCase()} designed to enhance your living space.`,
+      ],
+    };
+
+    let description =
+      templates[category as keyof typeof templates]?.[
+        Math.floor(Math.random() * 3)
+      ] || `High-quality ${name.toLowerCase()} with excellent craftsmanship.`;
+
+    if (brand)
+      description = description.replace(
+        name.toLowerCase(),
+        `${brand} ${name.toLowerCase()}`,
+      );
+    if (material)
+      description += ` Made with premium ${material.toLowerCase()}.`;
+    if (color) description += ` Available in stunning ${color.toLowerCase()}.`;
+
+    description += " Perfect for those who appreciate quality and style.";
+
+    return description;
+  };
+
+  // Smart tag suggestions
+  const getSuggestedTags = (name: string, category: string, brand?: string) => {
+    const commonTags = ["premium", "quality", "stylish", "elegant"];
+    const categoryTags = {
+      Jewelry: ["handcrafted", "luxury", "timeless", "precious"],
+      Clothing: ["comfortable", "trendy", "versatile", "fashion"],
+      Beauty: ["organic", "natural", "skincare", "premium"],
+      "Shoes & Accessories": ["statement", "versatile", "designer", "classic"],
+      "Home & Kitchen": ["modern", "functional", "decorative", "practical"],
+    };
+
+    let tags = [...commonTags];
+    if (categoryTags[category as keyof typeof categoryTags]) {
+      tags.push(...categoryTags[category as keyof typeof categoryTags]);
+    }
+    if (brand) tags.push(brand.toLowerCase());
+    if (name.toLowerCase().includes("vintage")) tags.push("vintage");
+    if (name.toLowerCase().includes("new")) tags.push("new", "latest");
+
+    return tags.slice(0, 6);
   };
 
   const handleInputChange = (
     field: string,
     value: string | boolean | string[],
   ) => {
-    setFormData((prev) => ({ ...prev, [field]: value }));
+    setFormData((prev) => {
+      const updated = { ...prev, [field]: value };
+
+      // Auto-generate description if enabled
+      if (
+        autoDescription &&
+        (field === "name" || field === "category" || field === "brand") &&
+        updated.name &&
+        updated.category
+      ) {
+        updated.description = generateDescription(
+          updated.name,
+          updated.category,
+          updated.brand,
+          updated.material,
+          updated.color,
+        );
+      }
+
+      return updated;
+    });
   };
 
   // Enhanced file upload with validation
@@ -130,9 +342,9 @@ export default function ProductUpload() {
 
     Array.from(files).forEach((file) => {
       if (file.type.startsWith("image/")) {
-        if (file.size > 5 * 1024 * 1024) {
-          // 5MB limit
-          alert("File size should be less than 5MB");
+        if (file.size > 10 * 1024 * 1024) {
+          // 10MB limit
+          alert("File size should be less than 10MB");
           return;
         }
 
@@ -141,7 +353,7 @@ export default function ProductUpload() {
           const imageUrl = e.target?.result as string;
           setFormData((prev) => ({
             ...prev,
-            images: [...prev.images.slice(0, 4), imageUrl], // Max 5 images
+            images: [...prev.images.slice(0, 9), imageUrl], // Max 10 images
           }));
         };
         reader.readAsDataURL(file);
@@ -182,7 +394,10 @@ export default function ProductUpload() {
       case 2:
         return formData.images.length > 0 && formData.price;
       case 3:
-        return true;
+        return (
+          formData.placement &&
+          (formData.placement !== "custom" || formData.customSection)
+        );
       default:
         return false;
     }
@@ -194,8 +409,7 @@ export default function ProductUpload() {
     }
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleSubmit = async (status: "draft" | "published") => {
     setIsSubmitting(true);
 
     // Simulate API call
@@ -210,15 +424,25 @@ export default function ProductUpload() {
       category: formData.category,
       images: formData.images,
       tags: formData.tags
-        .split(",")
-        .map((tag) => tag.trim())
-        .filter(Boolean),
+        ? formData.tags
+            .split(",")
+            .map((tag) => tag.trim())
+            .filter(Boolean)
+        : getSuggestedTags(formData.name, formData.category, formData.brand),
       rating: 5,
       condition: formData.condition,
       brand: formData.brand,
       size: formData.size,
       color: formData.color,
+      material: formData.material,
+      placement: formData.placement as any,
+      customSection: formData.customSection,
+      template: formData.template,
       dateAdded: new Date().toISOString(),
+      status,
+      seller: "Current User", // In real app, get from auth
+      views: 0,
+      likes: 0,
     };
 
     setProducts((prev) => [newProduct, ...prev]);
@@ -238,17 +462,57 @@ export default function ProductUpload() {
         brand: "",
         size: "",
         color: "",
+        material: "",
         condition: "new",
+        placement: "regular",
+        customSection: "",
+        template: "modern",
       });
       setCurrentStep(1);
       setSubmitSuccess(false);
     }, 3000);
   };
 
-  const suggestedTags = getSmartSuggestions(formData.name, formData.category);
-  const selectedCategory = categories.find(
-    (cat) => cat.name === formData.category,
-  );
+  const duplicateProduct = (product: Product) => {
+    const duplicated = {
+      ...product,
+      id: Date.now().toString(),
+      name: `${product.name} (Copy)`,
+      status: "draft" as const,
+      dateAdded: new Date().toISOString(),
+    };
+    setProducts((prev) => [duplicated, ...prev]);
+  };
+
+  const deleteProduct = (id: string) => {
+    setProducts((prev) => prev.filter((product) => product.id !== id));
+  };
+
+  const toggleProductStatus = (id: string) => {
+    setProducts((prev) =>
+      prev.map((product) =>
+        product.id === id
+          ? {
+              ...product,
+              status: product.status === "published" ? "draft" : "published",
+            }
+          : product,
+      ),
+    );
+  };
+
+  // Filter products
+  const filteredProducts = products.filter((product) => {
+    const matchesSearch =
+      product.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      product.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      product.tags.some((tag) =>
+        tag.toLowerCase().includes(searchQuery.toLowerCase()),
+      );
+    const matchesStatus =
+      filterStatus === "all" || product.status === filterStatus;
+    return matchesSearch && matchesStatus;
+  });
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-pink-50 to-purple-100 relative overflow-hidden">
@@ -298,6 +562,20 @@ export default function ProductUpload() {
             </div>
 
             <div className="flex items-center space-x-4">
+              <Link to="/mobile-app">
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="hover:bg-purple-100 flex items-center space-x-2"
+                  title="Mobile App"
+                >
+                  <Smartphone className="w-5 h-5 text-purple-600" />
+                  <span className="hidden sm:inline text-purple-600 font-medium">
+                    App
+                  </span>
+                </Button>
+              </Link>
+
               <Button
                 onClick={() =>
                   window.open(
@@ -347,10 +625,10 @@ export default function ProductUpload() {
             <div className="mb-8 p-6 bg-green-50 border border-green-200 rounded-xl text-center">
               <CheckCircle className="w-12 h-12 text-green-600 mx-auto mb-4" />
               <h3 className="text-2xl font-bold text-green-700 mb-2">
-                Product Listed Successfully!
+                Product Created Successfully!
               </h3>
               <p className="text-green-600">
-                Your product is now live and ready for customers to discover.
+                Your product has been added and is ready for review.
               </p>
             </div>
           )}
@@ -399,15 +677,30 @@ export default function ProductUpload() {
                   <CardTitle className="text-3xl text-center bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent flex items-center justify-center gap-3">
                     <Sparkles className="w-8 h-8 text-purple-600" />
                     {currentStep === 1 && "Product Details"}
-                    {currentStep === 2 && "Images & Pricing"}
-                    {currentStep === 3 && "Review & Publish"}
+                    {currentStep === 2 && "Images & Design"}
+                    {currentStep === 3 && "Placement & Publish"}
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <form onSubmit={handleSubmit} className="space-y-6">
+                  <form className="space-y-6">
                     {/* Step 1: Product Details */}
                     {currentStep === 1 && (
                       <div className="space-y-6">
+                        <div className="flex items-center justify-between mb-4">
+                          <Label className="text-lg font-semibold">
+                            Auto-Generate Description
+                          </Label>
+                          <Button
+                            type="button"
+                            variant={autoDescription ? "default" : "outline"}
+                            size="sm"
+                            onClick={() => setAutoDescription(!autoDescription)}
+                          >
+                            <Wand2 className="w-4 h-4 mr-2" />
+                            {autoDescription ? "ON" : "OFF"}
+                          </Button>
+                        </div>
+
                         <div>
                           <Label
                             htmlFor="name"
@@ -438,7 +731,7 @@ export default function ProductUpload() {
                             {categories.map((category) => (
                               <div
                                 key={category.name}
-                                className={`p-4 border-2 rounded-lg cursor-pointer transition-all text-center ${
+                                className={`p-4 border-2 rounded-lg cursor-pointer transition-all text-center relative overflow-hidden ${
                                   formData.category === category.name
                                     ? "border-purple-500 bg-purple-50"
                                     : "border-gray-200 hover:border-purple-300"
@@ -447,14 +740,19 @@ export default function ProductUpload() {
                                   handleInputChange("category", category.name)
                                 }
                               >
-                                <div className="text-3xl mb-2">
-                                  {category.icon}
-                                </div>
-                                <div className="font-medium">
-                                  {category.name}
-                                </div>
-                                <div className="text-sm text-gray-500">
-                                  {category.suggested}
+                                <div
+                                  className={`absolute inset-0 bg-gradient-to-br ${category.color} opacity-10`}
+                                ></div>
+                                <div className="relative">
+                                  <div className="text-3xl mb-2">
+                                    {category.icon}
+                                  </div>
+                                  <div className="font-medium">
+                                    {category.name}
+                                  </div>
+                                  <div className="text-sm text-gray-500">
+                                    {category.suggested}
+                                  </div>
                                 </div>
                               </div>
                             ))}
@@ -466,7 +764,12 @@ export default function ProductUpload() {
                             htmlFor="description"
                             className="text-lg font-semibold"
                           >
-                            Description *
+                            Description *{" "}
+                            {autoDescription && (
+                              <Badge variant="outline" className="ml-2">
+                                AI Generated
+                              </Badge>
+                            )}
                           </Label>
                           <Textarea
                             id="description"
@@ -479,9 +782,32 @@ export default function ProductUpload() {
                             className="mt-2 text-lg"
                             required
                           />
+                          {autoDescription &&
+                            formData.name &&
+                            formData.category && (
+                              <Button
+                                type="button"
+                                variant="outline"
+                                size="sm"
+                                className="mt-2"
+                                onClick={() => {
+                                  const newDesc = generateDescription(
+                                    formData.name,
+                                    formData.category,
+                                    formData.brand,
+                                    formData.material,
+                                    formData.color,
+                                  );
+                                  handleInputChange("description", newDesc);
+                                }}
+                              >
+                                <Wand2 className="w-4 h-4 mr-2" />
+                                Regenerate Description
+                              </Button>
+                            )}
                         </div>
 
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                           <div>
                             <Label
                               htmlFor="brand"
@@ -496,6 +822,60 @@ export default function ProductUpload() {
                                 handleInputChange("brand", e.target.value)
                               }
                               placeholder="Brand name"
+                              className="mt-2"
+                            />
+                          </div>
+                          <div>
+                            <Label
+                              htmlFor="color"
+                              className="text-lg font-semibold"
+                            >
+                              Color
+                            </Label>
+                            <Input
+                              id="color"
+                              value={formData.color}
+                              onChange={(e) =>
+                                handleInputChange("color", e.target.value)
+                              }
+                              placeholder="Primary color"
+                              className="mt-2"
+                            />
+                          </div>
+                          <div>
+                            <Label
+                              htmlFor="material"
+                              className="text-lg font-semibold"
+                            >
+                              Material
+                            </Label>
+                            <Input
+                              id="material"
+                              value={formData.material}
+                              onChange={(e) =>
+                                handleInputChange("material", e.target.value)
+                              }
+                              placeholder="Material/Fabric"
+                              className="mt-2"
+                            />
+                          </div>
+                        </div>
+
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                          <div>
+                            <Label
+                              htmlFor="size"
+                              className="text-lg font-semibold"
+                            >
+                              Size
+                            </Label>
+                            <Input
+                              id="size"
+                              value={formData.size}
+                              onChange={(e) =>
+                                handleInputChange("size", e.target.value)
+                              }
+                              placeholder="Size/Dimensions"
                               className="mt-2"
                             />
                           </div>
@@ -533,12 +913,12 @@ export default function ProductUpload() {
                       </div>
                     )}
 
-                    {/* Step 2: Images & Pricing */}
+                    {/* Step 2: Images & Design */}
                     {currentStep === 2 && (
                       <div className="space-y-6">
                         <div>
                           <Label className="text-lg font-semibold mb-3 block">
-                            Product Images * (Max 5)
+                            Product Images * (Max 10)
                           </Label>
                           <div
                             className={`border-2 border-dashed rounded-xl p-8 text-center transition-all ${
@@ -575,7 +955,7 @@ export default function ProductUpload() {
                               onChange={(e) => handleFileUpload(e.target.files)}
                             />
                             <p className="text-sm text-gray-400 mt-2">
-                              Supports: JPG, PNG, WebP (Max 5MB each)
+                              Supports: JPG, PNG, WebP (Max 10MB each)
                             </p>
                           </div>
 
@@ -608,18 +988,44 @@ export default function ProductUpload() {
                           )}
                         </div>
 
+                        <div>
+                          <Label className="text-lg font-semibold mb-3 block">
+                            Card Template
+                          </Label>
+                          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                            {templates.map((template) => (
+                              <div
+                                key={template.id}
+                                className={`p-4 border-2 rounded-lg cursor-pointer transition-all text-center ${
+                                  formData.template === template.id
+                                    ? "border-purple-500 bg-purple-50"
+                                    : "border-gray-200 hover:border-purple-300"
+                                }`}
+                                onClick={() =>
+                                  handleInputChange("template", template.id)
+                                }
+                              >
+                                <div className="text-4xl mb-2">
+                                  {template.preview}
+                                </div>
+                                <div className="font-medium text-sm">
+                                  {template.name}
+                                </div>
+                                <div className="text-xs text-gray-500 mt-1">
+                                  {template.description}
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                           <div>
                             <Label
                               htmlFor="price"
                               className="text-lg font-semibold"
                             >
-                              Price *{" "}
-                              {selectedCategory && (
-                                <span className="text-sm text-gray-500 font-normal">
-                                  (Suggested: {selectedCategory.suggested})
-                                </span>
-                              )}
+                              Price *
                             </Label>
                             <div className="relative mt-2">
                               <DollarSign className="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400" />
@@ -680,27 +1086,36 @@ export default function ProductUpload() {
                               rows={3}
                             />
                           </div>
-                          {suggestedTags.length > 0 && (
+                          {formData.name && formData.category && (
                             <div className="mt-2">
                               <p className="text-sm text-gray-600 mb-2">
                                 Suggested tags:
                               </p>
                               <div className="flex flex-wrap gap-2">
-                                {suggestedTags.map((tag) => (
+                                {getSuggestedTags(
+                                  formData.name,
+                                  formData.category,
+                                  formData.brand,
+                                ).map((tag) => (
                                   <Badge
                                     key={tag}
                                     variant="outline"
                                     className="cursor-pointer hover:bg-purple-50"
-                                    onClick={() =>
-                                      handleInputChange(
-                                        "tags",
-                                        formData.tags
-                                          ? `${formData.tags}, ${tag}`
-                                          : tag,
-                                      )
-                                    }
+                                    onClick={() => {
+                                      const currentTags = formData.tags
+                                        ? formData.tags
+                                            .split(",")
+                                            .map((t) => t.trim())
+                                        : [];
+                                      if (!currentTags.includes(tag)) {
+                                        handleInputChange(
+                                          "tags",
+                                          [...currentTags, tag].join(", "),
+                                        );
+                                      }
+                                    }}
                                   >
-                                    {tag}
+                                    + {tag}
                                   </Badge>
                                 ))}
                               </div>
@@ -710,80 +1125,105 @@ export default function ProductUpload() {
                       </div>
                     )}
 
-                    {/* Step 3: Review */}
+                    {/* Step 3: Placement & Publish */}
                     {currentStep === 3 && (
                       <div className="space-y-6">
-                        <div className="text-center mb-8">
-                          <h3 className="text-2xl font-bold text-purple-600 mb-4">
-                            Ready to Go Live!
-                          </h3>
-                          <p className="text-gray-600">
-                            Review your product details before publishing
-                          </p>
+                        <div>
+                          <Label className="text-lg font-semibold mb-4 block">
+                            Where should this product appear?
+                          </Label>
+                          <div className="space-y-3">
+                            {placements.map((placement) => (
+                              <div
+                                key={placement.id}
+                                className={`p-4 border-2 rounded-lg cursor-pointer transition-all ${
+                                  formData.placement === placement.id
+                                    ? "border-purple-500 bg-purple-50"
+                                    : "border-gray-200 hover:border-purple-300"
+                                }`}
+                                onClick={() =>
+                                  handleInputChange("placement", placement.id)
+                                }
+                              >
+                                <div className="flex items-center space-x-4">
+                                  <div className="text-2xl">
+                                    {placement.icon}
+                                  </div>
+                                  <div>
+                                    <div className="font-semibold">
+                                      {placement.name}
+                                    </div>
+                                    <div className="text-sm text-gray-600">
+                                      {placement.description}
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+
+                          {formData.placement === "custom" && (
+                            <div className="mt-4">
+                              <Label
+                                htmlFor="customSection"
+                                className="text-lg font-semibold"
+                              >
+                                Custom Section Name
+                              </Label>
+                              <Input
+                                id="customSection"
+                                value={formData.customSection}
+                                onChange={(e) =>
+                                  handleInputChange(
+                                    "customSection",
+                                    e.target.value,
+                                  )
+                                }
+                                placeholder="e.g., Limited Edition, Holiday Collection"
+                                className="mt-2"
+                              />
+                            </div>
+                          )}
                         </div>
 
-                        <Card className="border-2 border-purple-200 bg-purple-50/50">
-                          <CardContent className="p-6">
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                              <div>
-                                <h4 className="font-semibold text-purple-800 mb-2">
-                                  Product Name
-                                </h4>
-                                <p className="text-purple-600">
-                                  {formData.name}
-                                </p>
-                              </div>
-                              <div>
-                                <h4 className="font-semibold text-purple-800 mb-2">
-                                  Category
-                                </h4>
-                                <p className="text-purple-600">
-                                  {formData.category}
-                                </p>
-                              </div>
-                              <div>
-                                <h4 className="font-semibold text-purple-800 mb-2">
-                                  Price
-                                </h4>
-                                <p className="text-purple-600">
-                                  ${formData.price}
-                                  {formData.originalPrice && (
-                                    <span className="text-gray-500 line-through ml-2">
-                                      ${formData.originalPrice}
-                                    </span>
-                                  )}
-                                </p>
-                              </div>
-                              <div>
-                                <h4 className="font-semibold text-purple-800 mb-2">
-                                  Images
-                                </h4>
-                                <p className="text-purple-600">
-                                  {formData.images.length} uploaded
-                                </p>
-                              </div>
+                        <div className="bg-blue-50 border border-blue-200 rounded-lg p-6">
+                          <h4 className="font-semibold text-blue-800 mb-3">
+                            Publishing Options
+                          </h4>
+                          <div className="space-y-3">
+                            <div className="flex items-center space-x-3">
+                              <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+                              <span className="text-blue-700">
+                                Product will be automatically added to the
+                                selected category page
+                              </span>
                             </div>
-                            <div className="mt-4">
-                              <h4 className="font-semibold text-purple-800 mb-2">
-                                Description
-                              </h4>
-                              <p className="text-purple-600">
-                                {formData.description}
-                              </p>
+                            <div className="flex items-center space-x-3">
+                              <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+                              <span className="text-blue-700">
+                                Featured products appear on the homepage
+                              </span>
                             </div>
-                          </CardContent>
-                        </Card>
+                            <div className="flex items-center space-x-3">
+                              <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+                              <span className="text-blue-700">
+                                You can create your own seller page with custom
+                                products
+                              </span>
+                            </div>
+                          </div>
+                        </div>
 
                         <div className="bg-green-50 border border-green-200 rounded-lg p-4">
                           <div className="flex items-center space-x-3">
                             <Shield className="w-6 h-6 text-green-600" />
                             <div>
                               <h4 className="font-semibold text-green-800">
-                                Protected Sale
+                                Quality Guarantee
                               </h4>
                               <p className="text-green-600 text-sm">
-                                Your payment is protected by our seller
-                                guarantee
+                                All products are reviewed before going live to
+                                maintain quality standards
                               </p>
                             </div>
                           </div>
@@ -814,23 +1254,45 @@ export default function ProductUpload() {
                           Next Step
                         </Button>
                       ) : (
-                        <Button
-                          type="submit"
-                          disabled={isSubmitting}
-                          className="ml-auto bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white px-8 py-3"
-                        >
-                          {isSubmitting ? (
-                            <>
-                              <div className="animate-spin w-5 h-5 border-2 border-white border-t-transparent rounded-full mr-2" />
-                              Publishing...
-                            </>
-                          ) : (
-                            <>
-                              <Zap className="mr-2 w-5 h-5" />
-                              Publish Product
-                            </>
-                          )}
-                        </Button>
+                        <div className="ml-auto flex space-x-4">
+                          <Button
+                            type="button"
+                            variant="outline"
+                            onClick={() => handleSubmit("draft")}
+                            disabled={isSubmitting}
+                            className="px-8 py-3"
+                          >
+                            {isSubmitting ? (
+                              <>
+                                <div className="animate-spin w-5 h-5 border-2 border-gray-600 border-t-transparent rounded-full mr-2" />
+                                Saving...
+                              </>
+                            ) : (
+                              <>
+                                <Save className="mr-2 w-5 h-5" />
+                                Save as Draft
+                              </>
+                            )}
+                          </Button>
+                          <Button
+                            type="button"
+                            onClick={() => handleSubmit("published")}
+                            disabled={isSubmitting}
+                            className="bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white px-8 py-3"
+                          >
+                            {isSubmitting ? (
+                              <>
+                                <div className="animate-spin w-5 h-5 border-2 border-white border-t-transparent rounded-full mr-2" />
+                                Publishing...
+                              </>
+                            ) : (
+                              <>
+                                <Globe className="mr-2 w-5 h-5" />
+                                Publish Product
+                              </>
+                            )}
+                          </Button>
+                        </div>
                       )}
                     </div>
                   </form>
@@ -916,6 +1378,15 @@ export default function ProductUpload() {
                         {formData.condition !== "new" && (
                           <Badge variant="outline">{formData.condition}</Badge>
                         )}
+                        {formData.placement && (
+                          <Badge className="bg-green-100 text-green-600">
+                            {
+                              placements.find(
+                                (p) => p.id === formData.placement,
+                              )?.name
+                            }
+                          </Badge>
+                        )}
                         {formData.tags
                           .split(",")
                           .slice(0, 2)
@@ -954,44 +1425,280 @@ export default function ProductUpload() {
             </div>
           </div>
 
-          {/* Recent Products */}
-          {products.length > 0 && (
-            <div className="mt-16">
-              <h2 className="text-3xl font-bold mb-8 bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
-                Your Recent Products
+          {/* Products Management */}
+          <div className="mt-16">
+            <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
+              <h2 className="text-3xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
+                Your Products ({filteredProducts.length})
               </h2>
+
+              <div className="flex flex-col sm:flex-row gap-4 w-full md:w-auto">
+                <div className="relative">
+                  <Filter className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
+                  <Input
+                    placeholder="Search products..."
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    className="pl-10 w-full sm:w-64"
+                  />
+                </div>
+                <Select value={filterStatus} onValueChange={setFilterStatus}>
+                  <SelectTrigger className="w-full sm:w-48">
+                    <SelectValue placeholder="Filter by status" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">All Status</SelectItem>
+                    <SelectItem value="published">Published</SelectItem>
+                    <SelectItem value="draft">Draft</SelectItem>
+                    <SelectItem value="pending">Pending Review</SelectItem>
+                  </SelectContent>
+                </Select>
+                <div className="flex bg-gray-100 rounded-lg p-1">
+                  <Button
+                    variant={viewMode === "grid" ? "default" : "ghost"}
+                    size="sm"
+                    onClick={() => setViewMode("grid")}
+                    className="px-3 py-2"
+                  >
+                    <Layout className="w-4 h-4" />
+                  </Button>
+                  <Button
+                    variant={viewMode === "list" ? "default" : "ghost"}
+                    size="sm"
+                    onClick={() => setViewMode("list")}
+                    className="px-3 py-2"
+                  >
+                    <Filter className="w-4 h-4" />
+                  </Button>
+                </div>
+              </div>
+            </div>
+
+            {viewMode === "grid" ? (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-                {products.slice(0, 8).map((product) => (
+                {filteredProducts.map((product) => (
                   <Card
                     key={product.id}
-                    className="shadow-lg hover:shadow-xl transition-shadow border-0 bg-white/80"
+                    className="shadow-lg hover:shadow-xl transition-all duration-300 group border-0 bg-white/80"
                   >
-                    <div className="relative">
+                    <div className="relative overflow-hidden rounded-t-lg">
                       <img
                         src={product.images[0]}
                         alt={product.name}
-                        className="w-full h-48 object-cover rounded-t-lg"
+                        className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
                       />
-                      <Badge className="absolute top-2 left-2 bg-green-500 text-white">
-                        Live
-                      </Badge>
+                      <div className="absolute top-2 left-2 flex space-x-1">
+                        <Badge
+                          className={`text-xs ${product.status === "published" ? "bg-green-500" : product.status === "draft" ? "bg-gray-500" : "bg-orange-500"}`}
+                        >
+                          {product.status}
+                        </Badge>
+                        {product.placement !== "regular" && (
+                          <Badge className="bg-purple-500 text-xs">
+                            {
+                              placements.find((p) => p.id === product.placement)
+                                ?.icon
+                            }
+                          </Badge>
+                        )}
+                      </div>
+                      <div className="absolute top-2 right-2 flex space-x-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <Button
+                          size="sm"
+                          variant="secondary"
+                          className="h-8 w-8 p-0 bg-white/80"
+                          onClick={() => setEditingProduct(product.id)}
+                        >
+                          <Edit3 className="w-4 h-4" />
+                        </Button>
+                        <Button
+                          size="sm"
+                          variant="secondary"
+                          className="h-8 w-8 p-0 bg-white/80"
+                          onClick={() => duplicateProduct(product)}
+                        >
+                          <Copy className="w-4 h-4" />
+                        </Button>
+                        <Button
+                          size="sm"
+                          variant="destructive"
+                          className="h-8 w-8 p-0"
+                          onClick={() => deleteProduct(product.id)}
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </Button>
+                      </div>
+                      {product.images.length > 1 && (
+                        <Badge className="absolute bottom-2 left-2 bg-black/70 text-white text-xs">
+                          +{product.images.length - 1} photos
+                        </Badge>
+                      )}
                     </div>
                     <CardContent className="p-4">
-                      <h4 className="font-semibold text-lg mb-2">
-                        {product.name}
-                      </h4>
-                      <div className="flex justify-between items-center">
-                        <span className="text-xl font-bold text-purple-600">
-                          ${product.price}
+                      <div className="flex justify-between items-start mb-2">
+                        <h4 className="font-semibold text-lg">
+                          {product.name}
+                        </h4>
+                        <div className="text-right">
+                          <span className="font-bold text-purple-600 text-lg">
+                            ${product.price}
+                          </span>
+                          {product.originalPrice && (
+                            <div className="text-sm text-gray-500 line-through">
+                              ${product.originalPrice}
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                      <p className="text-gray-600 text-sm mb-3 line-clamp-2">
+                        {product.description}
+                      </p>
+                      <div className="flex flex-wrap gap-1 mb-2">
+                        <Badge variant="outline" className="text-xs">
+                          {product.category}
+                        </Badge>
+                        {product.condition !== "new" && (
+                          <Badge variant="outline" className="text-xs">
+                            {product.condition}
+                          </Badge>
+                        )}
+                        {product.tags.slice(0, 2).map((tag) => (
+                          <Badge
+                            key={tag}
+                            variant="outline"
+                            className="text-xs"
+                          >
+                            {tag}
+                          </Badge>
+                        ))}
+                      </div>
+                      <div className="flex items-center justify-between text-xs text-gray-500 mb-3">
+                        <span>
+                          Added{" "}
+                          {new Date(product.dateAdded).toLocaleDateString()}
                         </span>
-                        <Badge variant="outline">{product.category}</Badge>
+                        <div className="flex items-center space-x-2">
+                          <span>{product.views} views</span>
+                          <span>{product.likes} likes</span>
+                        </div>
+                      </div>
+                      <div className="flex space-x-2">
+                        <Button
+                          size="sm"
+                          onClick={() => toggleProductStatus(product.id)}
+                          className={`flex-1 ${product.status === "published" ? "bg-orange-500 hover:bg-orange-600" : "bg-green-500 hover:bg-green-600"}`}
+                        >
+                          {product.status === "published"
+                            ? "Unpublish"
+                            : "Publish"}
+                        </Button>
+                        <Button variant="outline" size="sm">
+                          <Eye className="w-4 h-4" />
+                        </Button>
                       </div>
                     </CardContent>
                   </Card>
                 ))}
               </div>
-            </div>
-          )}
+            ) : (
+              <div className="space-y-4">
+                {filteredProducts.map((product) => (
+                  <Card
+                    key={product.id}
+                    className="shadow-lg border-0 bg-white/80"
+                  >
+                    <CardContent className="p-6">
+                      <div className="flex items-center space-x-6">
+                        <img
+                          src={product.images[0]}
+                          alt={product.name}
+                          className="w-24 h-24 object-cover rounded-lg"
+                        />
+                        <div className="flex-1">
+                          <div className="flex items-start justify-between">
+                            <div>
+                              <h3 className="text-xl font-bold mb-2">
+                                {product.name}
+                              </h3>
+                              <p className="text-gray-600 mb-2">
+                                {product.description.substring(0, 100)}...
+                              </p>
+                              <div className="flex items-center space-x-4">
+                                <span className="font-bold text-purple-600 text-lg">
+                                  ${product.price}
+                                </span>
+                                <Badge
+                                  className={`text-xs ${product.status === "published" ? "bg-green-500" : product.status === "draft" ? "bg-gray-500" : "bg-orange-500"}`}
+                                >
+                                  {product.status}
+                                </Badge>
+                                <Badge variant="outline" className="text-xs">
+                                  {product.category}
+                                </Badge>
+                              </div>
+                            </div>
+                            <div className="flex space-x-2">
+                              <Button
+                                variant="outline"
+                                size="sm"
+                                onClick={() => setEditingProduct(product.id)}
+                              >
+                                <Edit3 className="w-4 h-4" />
+                              </Button>
+                              <Button
+                                variant="outline"
+                                size="sm"
+                                onClick={() => duplicateProduct(product)}
+                              >
+                                <Copy className="w-4 h-4" />
+                              </Button>
+                              <Button
+                                size="sm"
+                                onClick={() => toggleProductStatus(product.id)}
+                                className={
+                                  product.status === "published"
+                                    ? "bg-orange-500 hover:bg-orange-600"
+                                    : "bg-green-500 hover:bg-green-600"
+                                }
+                              >
+                                {product.status === "published"
+                                  ? "Unpublish"
+                                  : "Publish"}
+                              </Button>
+                              <Button
+                                variant="destructive"
+                                size="sm"
+                                onClick={() => deleteProduct(product.id)}
+                              >
+                                <Trash2 className="w-4 h-4" />
+                              </Button>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+            )}
+
+            {filteredProducts.length === 0 && (
+              <div className="text-center text-gray-500 py-12">
+                <Upload className="w-16 h-16 mx-auto mb-4 opacity-50" />
+                {products.length === 0 ? (
+                  <>
+                    <p className="text-lg">No products added yet</p>
+                    <p>Start by adding your first product above</p>
+                  </>
+                ) : (
+                  <>
+                    <p className="text-lg">No products found</p>
+                    <p>Try adjusting your search or filter criteria</p>
+                  </>
+                )}
+              </div>
+            )}
+          </div>
         </div>
       </section>
 
