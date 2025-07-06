@@ -148,6 +148,7 @@ function Index() {
             <div className="flex items-center space-x-4 sm:space-x-12">
               <h1 className="text-2xl sm:text-3xl font-bold tracking-tight bg-gradient-to-r from-purple-800 to-purple-900 bg-clip-text text-transparent">
                 LILLY'S
+                {/* v2024.1208 - Latest deployment with all updates */}
               </h1>
               <div className="hidden lg:flex items-center space-x-8 text-sm font-medium">
                 <Link to="/collections" className="hover:text-primary">
@@ -1450,7 +1451,7 @@ function Index() {
                 </div>
                 <div>
                   <Badge className="mb-4 bg-amber-500 text-white border-none text-base px-4 py-2">
-                    ���� Shoes & Accessories
+                    ������ Shoes & Accessories
                   </Badge>
                   <h3 className="text-2xl xl:text-3xl font-bold mb-4 text-gray-800">
                     Luxury Accessories
