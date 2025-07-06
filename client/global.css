@@ -15,6 +15,64 @@
   filter: brightness(0.85) contrast(1.6) saturate(1.4);
 }
 
+/* Falling Flowers Animation */
+.lily-fall {
+  position: absolute;
+  font-size: 1.5rem;
+  animation: fall linear infinite;
+  opacity: 0.7;
+}
+
+@keyframes fall {
+  from {
+    transform: translateY(-100vh) rotate(0deg);
+  }
+  to {
+    transform: translateY(100vh) rotate(360deg);
+  }
+}
+
+.lily-1 {
+  left: 10%;
+  animation-duration: 8s;
+  animation-delay: 0s;
+}
+.lily-2 {
+  left: 20%;
+  animation-duration: 10s;
+  animation-delay: 2s;
+}
+.lily-3 {
+  left: 30%;
+  animation-duration: 7s;
+  animation-delay: 4s;
+}
+.lily-4 {
+  left: 40%;
+  animation-duration: 9s;
+  animation-delay: 1s;
+}
+.lily-5 {
+  left: 60%;
+  animation-duration: 11s;
+  animation-delay: 3s;
+}
+.lily-6 {
+  left: 70%;
+  animation-duration: 6s;
+  animation-delay: 5s;
+}
+.lily-7 {
+  left: 80%;
+  animation-duration: 8s;
+  animation-delay: 0.5s;
+}
+.lily-8 {
+  left: 90%;
+  animation-duration: 12s;
+  animation-delay: 2.5s;
+}
+
 /* Mobile Optimizations */
 @media (max-width: 768px) {
   .mobile-responsive {
@@ -33,6 +91,10 @@
   .mobile-button {
     padding: 0.5rem 1rem;
     font-size: 0.875rem;
+  }
+
+  .lily-fall {
+    font-size: 1rem;
   }
 }
 
