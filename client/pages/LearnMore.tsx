@@ -204,7 +204,7 @@ export default function LearnMore() {
           <div className="text-center mb-16">
             <div className="flex items-center justify-center mb-6">
               <Crown className="w-16 h-16 text-purple-600 mr-4" />
-              <Collection className="w-16 h-16 text-pink-600" />
+              <Folder className="w-16 h-16 text-pink-600" />
             </div>
             <h1 className="text-4xl sm:text-6xl font-bold text-gray-800 mb-6">
               Unlock Your Selling Potential
