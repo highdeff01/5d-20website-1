@@ -1610,7 +1610,8 @@ export default function ProductUpload() {
                         </div>
                       )}
                     </div>
-                  </form>
+                  )}
+                </form>
                 </CardContent>
               </Card>
             </div>
