@@ -19,6 +19,7 @@ import { Link } from "react-router-dom";
 import ShoppingCart from "@/components/ShoppingCart";
 import SocialMediaPopup from "@/components/SocialMediaPopup";
 import MobileApp from "@/components/MobileApp";
+import ProductPopout from "@/components/ProductPopout";
 import { useShoppingCart } from "@/hooks/useShoppingCart";
 
 export default function Index() {
@@ -29,6 +30,8 @@ export default function Index() {
   const [showMobileApp, setShowMobileApp] = useState(false);
   const [showMobileMenu, setShowMobileMenu] = useState(false);
   const [addedToCartItem, setAddedToCartItem] = useState<string | null>(null);
+  const [selectedProduct, setSelectedProduct] = useState<any>(null);
+  const [showProductPopout, setShowProductPopout] = useState(false);
 
   const { cartItems, addToCart, updateQuantity, removeItem, handleCheckout } =
     useShoppingCart();
