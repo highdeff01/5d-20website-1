@@ -139,9 +139,25 @@ export default function Index() {
                 </Link>
               </div>
             </div>
-            <div className="flex items-center space-x-2 sm:space-x-4">
-              <Button variant="ghost" size="sm" className="p-2">
+            <div className="flex items-center space-x-4">
+              <Button variant="ghost" size="sm">
                 <Search className="w-4 h-4" />
+              </Button>
+              <Button variant="ghost" size="sm" className="hidden md:flex">
+                <svg
+                  className="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"
+                  />
+                </svg>
+                <span className="ml-1 hidden lg:inline">Filter</span>
               </Button>
               <ShoppingCart
                 cartItems={cartItems}
@@ -154,7 +170,6 @@ export default function Index() {
                 size="sm"
                 onClick={() => setShowMobileMenu(true)}
                 title="Open Menu"
-                className="p-2"
               >
                 <Menu className="w-4 h-4" />
               </Button>
@@ -163,7 +178,6 @@ export default function Index() {
                 size="sm"
                 onClick={() => setShowMobileApp(true)}
                 title="Open Mobile App"
-                className="p-2 flex items-center"
               >
                 <Smartphone className="w-4 h-4" />
                 <span className="text-xs ml-1 hidden sm:inline">Mobile</span>
