@@ -417,7 +417,7 @@ export default function Signup() {
 
                     <div className="space-y-4">
                       <h4 className="font-semibold flex items-center">
-                        <Bank className="w-4 h-4 mr-2" />
+                        <Landmark className="w-4 h-4 mr-2" />
                         Banking Information (for withdrawals)
                       </h4>
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
