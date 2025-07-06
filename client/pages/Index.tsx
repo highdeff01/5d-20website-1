@@ -976,6 +976,40 @@ export default function Index() {
                   Vibrant colors that celebrate life
                 </p>
                 <span className="text-lg font-bold text-primary">$185</span>
+                <div className="flex space-x-2 mt-3">
+                  <Button
+                    onClick={() =>
+                      handleAddToCart({
+                        id: "rainbow-burst-collection",
+                        name: "Rainbow Burst Collection",
+                        price: 185,
+                        image:
+                          "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F1856dd4a29f54d25aab2a1f95437b145?format=webp&width=800",
+                        category: "Clothing",
+                      })
+                    }
+                    className="flex-1 bg-orange-500 hover:bg-orange-600"
+                  >
+                    Add to Cart
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() =>
+                      handleProductView({
+                        id: "rainbow-burst-collection",
+                        name: "Rainbow Burst Collection",
+                        price: 185,
+                        image:
+                          "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F1856dd4a29f54d25aab2a1f95437b145?format=webp&width=800",
+                        category: "Clothing",
+                        badge: "Just Added",
+                      })
+                    }
+                  >
+                    Quick View
+                  </Button>
+                </div>
               </CardContent>
             </Card>
 
@@ -1956,7 +1990,7 @@ export default function Index() {
                       className="block text-gray-600 hover:text-pink-600 transition-colors py-1"
                       onClick={() => setShowMobileMenu(false)}
                     >
-                      👗 Clothing
+                      �� Clothing
                     </Link>
                     <Link
                       to="/shop/shoes-accessories"
