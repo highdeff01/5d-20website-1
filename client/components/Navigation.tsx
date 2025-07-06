@@ -38,18 +38,12 @@ export default function Navigation({
               >
                 ABOUT
               </Link>
-              <a
-                href="#atelier"
-                className="hover:text-primary transition-colors"
-              >
-                ATELIER
-              </a>
-              <a
-                href="#contact"
+              <Link
+                to="/contact"
                 className="hover:text-primary transition-colors"
               >
                 CONTACT
-              </a>
+              </Link>
             </div>
           </div>
           <div className="flex items-center space-x-4">
