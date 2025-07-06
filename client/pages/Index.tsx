@@ -218,10 +218,8 @@ function Index() {
                 )}
               </Button>
 
-              {/* SHOPIFY BUTTON - MAJOR UPDATE */}
-              <Button
-                variant="default"
-                size="sm"
+              {/* SHOPIFY BUTTON - FORCED RENDER v2024.1208.3 */}
+              <div
                 onClick={() =>
                   window.open(
                     "https://lillys-fashion-couture.myshopify.com",
@@ -229,11 +227,21 @@ function Index() {
                   )
                 }
                 title="Visit Shopify Store"
-                className="bg-green-600 hover:bg-green-700 text-white font-semibold px-3 py-2 shadow-md"
-                data-feature="shopify-v2024"
+                className="bg-green-600 hover:bg-green-700 text-white font-semibold px-4 py-2 rounded-md shadow-lg cursor-pointer transition-all duration-200 flex items-center"
+                data-force-render="shopify-v2024.1208.3"
+                style={{
+                  backgroundColor: "#16a34a",
+                  color: "white",
+                  padding: "8px 16px",
+                  borderRadius: "6px",
+                  fontSize: "12px",
+                  fontWeight: "bold",
+                  cursor: "pointer",
+                  boxShadow: "0 4px 6px -1px rgba(0, 0, 0, 0.1)",
+                }}
               >
-                <span className="text-xs font-bold">🛒 Shopify</span>
-              </Button>
+                🛒 SHOPIFY
+              </div>
 
               {/* Shopping Cart */}
               <ShoppingCart
