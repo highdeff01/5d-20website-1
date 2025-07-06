@@ -23,7 +23,7 @@ import ProductPopout from "@/components/ProductPopout";
 import ProductFilter from "@/components/ProductFilter";
 import { useShoppingCart } from "@/hooks/useShoppingCart";
 
-export default function Index() {
+function Index() {
   // Updated mobile navigation - v2024 - fixed
   const [searchQuery, setSearchQuery] = useState("");
   const [showSearchInput, setShowSearchInput] = useState(false);
