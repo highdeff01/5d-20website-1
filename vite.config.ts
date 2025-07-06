@@ -11,6 +11,14 @@ export default defineConfig(({ mode }) => ({
   },
   build: {
     outDir: "dist/spa",
+    rollupOptions: {
+      output: {
+        // Better cache busting with timestamps
+        entryFileNames: "assets/[name]-[hash]-[version].js",
+        chunkFileNames: "assets/[name]-[hash]-[version].js",
+        assetFileNames: "assets/[name]-[hash]-[version].[ext]",
+      },
+    },
   },
   plugins: [react(), expressPlugin()],
   resolve: {
