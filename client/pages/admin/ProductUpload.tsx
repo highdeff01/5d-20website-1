@@ -1655,24 +1655,107 @@ export default function ProductUpload() {
     });
   };
 
-  // Enhanced file upload with validation
-  const handleFileUpload = useCallback((files: FileList | null) => {
-    if (!files) return;
+  // Enhanced file upload with validation and multi-product support
+  const handleFileUpload = useCallback(
+    (files: FileList | null) => {
+      if (!files) return;
 
-    Array.from(files).forEach((file) => {
-      if (file.type.startsWith("image/") && file.size <= 10 * 1024 * 1024) {
+      const fileArray = Array.from(files);
+      const validFiles = fileArray.filter(
+        (file) =>
+          file.type.startsWith("image/") && file.size <= 10 * 1024 * 1024,
+      );
+
+      // Check if this should trigger multi-product mode (2-10 files)
+      if (validFiles.length >= 2 && validFiles.length <= 10) {
+        setMultiProductMode(true);
+        const productPromises = validFiles.map((file, index) => {
+          return new Promise((resolve) => {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+              const imageUrl = e.target?.result as string;
+              const extractedData = extractDataFromPath(file.name);
+
+              resolve({
+                id: `product-${Date.now()}-${index}`,
+                name: extractedData.name || `Product ${index + 1}`,
+                images: [imageUrl],
+                category: categorizeWithAI(
+                  extractedData.name || file.name,
+                  imageUrl,
+                  extractedData.brand,
+                ),
+                brand: extractedData.brand,
+                condition: extractedData.condition,
+                price: extractedData.price || "",
+                originalPrice: "",
+                discountPercentage: "",
+                description: autoDescription
+                  ? generateDescription(
+                      extractedData.name || file.name,
+                      extractedData.brand,
+                    )
+                  : "",
+                tags: "",
+                size: extractedData.size,
+                color: extractedData.color,
+                material: "",
+                placement: "regular" as const,
+                customSection: "",
+                template: "modern",
+              });
+            };
+            reader.readAsDataURL(file);
+          });
+        });
+
+        Promise.all(productPromises).then((products) => {
+          setMultiProductData(products);
+          setCurrentProductIndex(0);
+        });
+      } else if (validFiles.length === 1) {
+        // Single product mode
+        setMultiProductMode(false);
+        const file = validFiles[0];
         const reader = new FileReader();
         reader.onload = (e) => {
           const imageUrl = e.target?.result as string;
+          const extractedData = extractDataFromPath(file.name);
+
           setFormData((prev) => ({
             ...prev,
-            images: [...prev.images, imageUrl].slice(0, 10),
+            images: [imageUrl],
+            name: extractedData.name || prev.name,
+            category:
+              prev.category ||
+              categorizeWithAI(
+                extractedData.name || file.name,
+                imageUrl,
+                extractedData.brand,
+              ),
+            brand: extractedData.brand || prev.brand,
+            condition: extractedData.condition || prev.condition,
+            price: extractedData.price || prev.price,
+            size: extractedData.size || prev.size,
+            color: extractedData.color || prev.color,
+            description:
+              autoDescription && !prev.description
+                ? generateDescription(
+                    extractedData.name || file.name,
+                    extractedData.brand,
+                  )
+                : prev.description,
           }));
         };
         reader.readAsDataURL(file);
+      } else if (validFiles.length > 10) {
+        alert(
+          "Maximum 10 products can be uploaded at once. Please select 1-10 images.",
+        );
       }
-    });
-  }, []);
+    },
+    [autoDescription],
+  );
 
   const handleDrop = useCallback(
     (e: React.DragEvent) => {
