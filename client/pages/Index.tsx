@@ -2146,11 +2146,21 @@ function Index() {
                 </li>
                 <li className="flex items-center space-x-3">
                   <Phone className="w-5 h-5 text-purple-400" />
-                  <span className="text-gray-400">(555) 123-4567</span>
+                  <a
+                    href="tel:+15551234567"
+                    className="text-gray-400 hover:text-purple-400 transition-colors"
+                  >
+                    (555) 123-4567
+                  </a>
                 </li>
                 <li className="flex items-center space-x-3">
                   <Mail className="w-5 h-5 text-purple-400" />
-                  <span className="text-gray-400">hello@lillys.com</span>
+                  <a
+                    href="mailto:hello@lillys.com"
+                    className="text-gray-400 hover:text-purple-400 transition-colors"
+                  >
+                    hello@lillys.com
+                  </a>
                 </li>
               </ul>
             </div>
