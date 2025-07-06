@@ -2790,7 +2790,8 @@ export default function ProductUpload() {
                         <div className="mb-6 p-4 bg-blue-50 border border-blue-200 rounded-lg">
                           <div className="flex items-center justify-between mb-4">
                             <h3 className="text-lg font-semibold text-blue-800">
-                              Multi-Product Upload ({multiProductData.length} items)
+                              Multi-Product Upload ({multiProductData.length}{" "}
+                              items)
                             </h3>
                             <div className="flex items-center space-x-2">
                               <Button
@@ -2820,7 +2821,11 @@ export default function ProductUpload() {
                                 key={index}
                                 type="button"
                                 size="sm"
-                                variant={currentProductIndex === index ? "default" : "outline"}
+                                variant={
+                                  currentProductIndex === index
+                                    ? "default"
+                                    : "outline"
+                                }
                                 onClick={() => navigateToProduct(index)}
                                 className="min-w-0"
                               >
@@ -2834,22 +2839,31 @@ export default function ProductUpload() {
                           {multiProductData[currentProductIndex] && (
                             <div className="bg-white border border-blue-200 rounded-lg p-4">
                               <div className="flex items-center space-x-4">
-                                {multiProductData[currentProductIndex].images[0] && (
+                                {multiProductData[currentProductIndex]
+                                  .images[0] && (
                                   <img
-                                    src={multiProductData[currentProductIndex].images[0]}
+                                    src={
+                                      multiProductData[currentProductIndex]
+                                        .images[0]
+                                    }
                                     alt="Product preview"
                                     className="w-16 h-16 object-cover rounded-lg"
                                   />
                                 )}
                                 <div>
                                   <h4 className="font-semibold text-gray-800">
-                                    {multiProductData[currentProductIndex].name || `Product ${currentProductIndex + 1}`}
+                                    {multiProductData[currentProductIndex]
+                                      .name ||
+                                      `Product ${currentProductIndex + 1}`}
                                   </h4>
                                   <p className="text-sm text-gray-600">
-                                    Category: {multiProductData[currentProductIndex].category || "Auto-detected"}
+                                    Category:{" "}
+                                    {multiProductData[currentProductIndex]
+                                      .category || "Auto-detected"}
                                   </p>
                                   <p className="text-sm text-gray-600">
-                                    Editing: Product {currentProductIndex + 1} of {multiProductData.length}
+                                    Editing: Product {currentProductIndex + 1}{" "}
+                                    of {multiProductData.length}
                                   </p>
                                 </div>
                               </div>
@@ -2859,18 +2873,21 @@ export default function ProductUpload() {
                       )}
 
                       {/* Start Upload Button */}
-                      {(formData.images.length > 0 || multiProductMode) && !showPreview && (
-                        <div className="mb-6 text-center">
-                          <Button
-                            type="button"
-                            onClick={startUploadProcess}
-                            className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white px-8 py-3 text-lg font-semibold"
-                          >
-                            <Upload className="w-5 h-5 mr-2" />
-                            {multiProductMode ? `Start Upload Process (${multiProductData.length} items)` : "Start Upload Process"}
-                          </Button>
-                        </div>
-                      )}
+                      {(formData.images.length > 0 || multiProductMode) &&
+                        !showPreview && (
+                          <div className="mb-6 text-center">
+                            <Button
+                              type="button"
+                              onClick={startUploadProcess}
+                              className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white px-8 py-3 text-lg font-semibold"
+                            >
+                              <Upload className="w-5 h-5 mr-2" />
+                              {multiProductMode
+                                ? `Start Upload Process (${multiProductData.length} items)`
+                                : "Start Upload Process"}
+                            </Button>
+                          </div>
+                        )}
 
                       {/* Preview Modal */}
                       {showPreview && (
@@ -2878,7 +2895,10 @@ export default function ProductUpload() {
                           <div className="bg-white rounded-2xl p-8 max-w-4xl w-full mx-4 max-h-[90vh] overflow-y-auto">
                             <div className="flex items-center justify-between mb-6">
                               <h2 className="text-2xl font-bold text-gray-800">
-                                Preview {multiProductMode ? `${multiProductData.length} Products` : "Product"}
+                                Preview{" "}
+                                {multiProductMode
+                                  ? `${multiProductData.length} Products`
+                                  : "Product"}
                               </h2>
                               <Button
                                 type="button"
@@ -2894,7 +2914,10 @@ export default function ProductUpload() {
                               {multiProductMode ? (
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                   {multiProductData.map((product, index) => (
-                                    <div key={index} className="border border-gray-200 rounded-lg p-4 bg-gray-50">
+                                    <div
+                                      key={index}
+                                      className="border border-gray-200 rounded-lg p-4 bg-gray-50"
+                                    >
                                       <div className="flex items-center space-x-4 mb-4">
                                         {product.images[0] && (
                                           <img
@@ -2904,15 +2927,22 @@ export default function ProductUpload() {
                                           />
                                         )}
                                         <div>
-                                          <h3 className="font-semibold text-gray-800">{product.name}</h3>
-                                          <p className="text-sm text-gray-600">Category: {product.category}</p>
+                                          <h3 className="font-semibold text-gray-800">
+                                            {product.name}
+                                          </h3>
+                                          <p className="text-sm text-gray-600">
+                                            Category: {product.category}
+                                          </p>
                                           <p className="text-sm text-green-600 font-medium">
-                                            {product.price ? `$${product.price}` : "Price TBD"}
+                                            {product.price
+                                              ? `$${product.price}`
+                                              : "Price TBD"}
                                           </p>
                                         </div>
                                       </div>
                                       <p className="text-sm text-gray-600 line-clamp-2">
-                                        {product.description || "No description provided"}
+                                        {product.description ||
+                                          "No description provided"}
                                       </p>
                                     </div>
                                   ))}
@@ -2928,14 +2958,23 @@ export default function ProductUpload() {
                                       />
                                     )}
                                     <div>
-                                      <h3 className="text-xl font-semibold text-gray-800">{formData.name}</h3>
-                                      <p className="text-gray-600">Category: {formData.category}</p>
+                                      <h3 className="text-xl font-semibold text-gray-800">
+                                        {formData.name}
+                                      </h3>
+                                      <p className="text-gray-600">
+                                        Category: {formData.category}
+                                      </p>
                                       <p className="text-lg text-green-600 font-medium">
-                                        {formData.price ? `$${formData.price}` : "Price TBD"}
+                                        {formData.price
+                                          ? `$${formData.price}`
+                                          : "Price TBD"}
                                       </p>
                                     </div>
                                   </div>
-                                  <p className="text-gray-600">{formData.description || "No description provided"}</p>
+                                  <p className="text-gray-600">
+                                    {formData.description ||
+                                      "No description provided"}
+                                  </p>
                                 </div>
                               )}
                             </div>
@@ -2976,580 +3015,455 @@ export default function ProductUpload() {
                       <form className="space-y-4 sm:space-y-6">
                         {/* Step 1: Product Details */}
                         {currentStep === 1 && (
-                        <div className="space-y-4 sm:space-y-6">
-                          <div className="flex items-center justify-between mb-4">
-                            <Label className="text-base sm:text-lg font-semibold">
-                              Auto-Generate Description
-                            </Label>
-                            <Button
-                              type="button"
-                              variant={autoDescription ? "default" : "outline"}
-                              size="sm"
-                              onClick={() =>
-                                setAutoDescription(!autoDescription)
-                              }
-                            >
-                              <Wand2 className="w-4 h-4 mr-2" />
-                              {autoDescription ? "ON" : "OFF"}
-                            </Button>
-                          </div>
-
-                          <div>
-                            <Label
-                              htmlFor="name"
-                              className="text-base sm:text-lg font-semibold"
-                            >
-                              Product Name *
-                            </Label>
-                            <Input
-                              id="name"
-                              value={formData.name}
-                              onChange={(e) =>
-                                handleInputChange("name", e.target.value)
-                              }
-                              placeholder="e.g., Vintage Diamond Ring"
-                              className="mt-2 text-sm sm:text-lg p-3 sm:p-4"
-                              required
-                            />
-                          </div>
-
-                          <div>
-                            <Label
-                              htmlFor="category"
-                              className="text-base sm:text-lg font-semibold"
-                            >
-                              Category *
-                            </Label>
-                            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 mt-2">
-                              {categories.map((category) => (
-                                <div
-                                  key={category.name}
-                                  className={`p-3 sm:p-4 border-2 rounded-lg cursor-pointer transition-all text-center relative overflow-hidden ${
-                                    formData.category === category.name
-                                      ? "border-purple-500 bg-purple-50"
-                                      : "border-gray-200 hover:border-purple-300"
-                                  }`}
-                                  onClick={() =>
-                                    handleInputChange("category", category.name)
-                                  }
-                                >
-                                  <div
-                                    className={`absolute inset-0 bg-gradient-to-br ${category.color} opacity-10`}
-                                  ></div>
-                                  <div className="relative">
-                                    <div className="text-2xl sm:text-3xl mb-1 sm:mb-2">
-                                      {category.icon}
-                                    </div>
-                                    <div className="font-medium text-xs sm:text-sm">
-                                      {category.name}
-                                    </div>
-                                    <div className="text-xs text-gray-500">
-                                      {category.suggested}
-                                    </div>
-                                  </div>
-                                </div>
-                              ))}
-                            </div>
-                          </div>
-
-                          <div>
-                            <Label
-                              htmlFor="description"
-                              className="text-base sm:text-lg font-semibold"
-                            >
-                              Description *{" "}
-                              {autoDescription && (
-                                <Badge variant="outline" className="ml-2">
-                                  AI Generated
-                                </Badge>
-                              )}
-                            </Label>
-                            <Textarea
-                              id="description"
-                              value={formData.description}
-                              onChange={(e) =>
-                                handleInputChange("description", e.target.value)
-                              }
-                              placeholder="Describe your product in detail..."
-                              rows={4}
-                              className="mt-2 text-sm sm:text-lg"
-                              required
-                            />
-                            {autoDescription &&
-                              formData.name &&
-                              formData.category && (
-                                <Button
-                                  type="button"
-                                  variant="outline"
-                                  size="sm"
-                                  className="mt-2"
-                                  onClick={() => {
-                                    const newDesc = generateDescription(
-                                      formData.name,
-                                      formData.category,
-                                      formData.brand,
-                                      formData.material,
-                                      formData.color,
-                                    );
-                                    handleInputChange("description", newDesc);
-                                  }}
-                                >
-                                  <Wand2 className="w-4 h-4 mr-2" />
-                                  Regenerate Description
-                                </Button>
-                              )}
-                          </div>
-
-                          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
-                            <div>
-                              <Label
-                                htmlFor="brand"
-                                className="text-base sm:text-lg font-semibold"
-                              >
-                                Brand
+                          <div className="space-y-4 sm:space-y-6">
+                            <div className="flex items-center justify-between mb-4">
+                              <Label className="text-base sm:text-lg font-semibold">
+                                Auto-Generate Description
                               </Label>
-                              <Input
-                                id="brand"
-                                value={formData.brand}
-                                onChange={(e) =>
-                                  handleInputChange("brand", e.target.value)
-                                }
-                                placeholder="Brand name"
-                                className="mt-2"
-                              />
-                            </div>
-                            <div>
-                              <Label
-                                htmlFor="color"
-                                className="text-base sm:text-lg font-semibold"
-                              >
-                                Color
-                              </Label>
-                              <Input
-                                id="color"
-                                value={formData.color}
-                                onChange={(e) =>
-                                  handleInputChange("color", e.target.value)
-                                }
-                                placeholder="Primary color"
-                                className="mt-2"
-                              />
-                            </div>
-                            <div>
-                              <Label
-                                htmlFor="material"
-                                className="text-base sm:text-lg font-semibold"
-                              >
-                                Material
-                              </Label>
-                              <Input
-                                id="material"
-                                value={formData.material}
-                                onChange={(e) =>
-                                  handleInputChange("material", e.target.value)
-                                }
-                                placeholder="Material/Fabric"
-                                className="mt-2"
-                              />
-                            </div>
-                          </div>
-
-                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
-                            <div>
-                              <Label
-                                htmlFor="size"
-                                className="text-base sm:text-lg font-semibold"
-                              >
-                                Size
-                              </Label>
-                              <Input
-                                id="size"
-                                value={formData.size}
-                                onChange={(e) =>
-                                  handleInputChange("size", e.target.value)
-                                }
-                                placeholder="Size/Dimensions"
-                                className="mt-2"
-                              />
-                            </div>
-                            <div>
-                              <Label
-                                htmlFor="condition"
-                                className="text-base sm:text-lg font-semibold"
-                              >
-                                Condition
-                              </Label>
-                              <Select
-                                value={formData.condition}
-                                onValueChange={(value) =>
-                                  handleInputChange("condition", value as any)
-                                }
-                              >
-                                <SelectTrigger className="mt-2">
-                                  <SelectValue />
-                                </SelectTrigger>
-                                <SelectContent>
-                                  <SelectItem value="new">Brand New</SelectItem>
-                                  <SelectItem value="like-new">
-                                    Like New
-                                  </SelectItem>
-                                  <SelectItem value="used">
-                                    Gently Used
-                                  </SelectItem>
-                                  <SelectItem value="refurbished">
-                                    Refurbished
-                                  </SelectItem>
-                                </SelectContent>
-                              </Select>
-                            </div>
-                          </div>
-                        </div>
-                      )}
-
-                      {/* Step 2: Images & Design */}
-                      {currentStep === 2 && (
-                        <div className="space-y-4 sm:space-y-6">
-                          <div>
-                            <Label className="text-base sm:text-lg font-semibold mb-3 block">
-                              Product Images * (Max 10)
-                            </Label>
-                            <div
-                              className={`border-2 border-dashed rounded-xl p-4 sm:p-8 text-center transition-all ${
-                                dragOver
-                                  ? "border-purple-500 bg-purple-50"
-                                  : "border-gray-300 hover:border-purple-400"
-                              }`}
-                              onDrop={handleDrop}
-                              onDragOver={handleDragOver}
-                              onDragLeave={handleDragLeave}
-                            >
-                              <Camera className="w-12 h-12 sm:w-16 sm:h-16 mx-auto mb-4 text-gray-400" />
-                              <p className="text-lg sm:text-xl font-medium mb-2">
-                                Drop your images here
-                              </p>
-                              <p className="text-gray-500 mb-4 text-sm sm:text-base">
-                                or click to browse
-                              </p>
                               <Button
                                 type="button"
-                                variant="outline"
-                                onClick={() => fileInputRef.current?.click()}
-                                className="px-4 sm:px-8 py-2 sm:py-3"
-                              >
-                                <Upload className="w-4 h-4 sm:w-5 sm:h-5 mr-2" />
-                                Choose Images
-                              </Button>
-                              <input
-                                ref={fileInputRef}
-                                type="file"
-                                multiple
-                                accept="image/*"
-                                className="hidden"
-                                onChange={(e) =>
-                                  handleFileUpload(e.target.files)
+                                variant={
+                                  autoDescription ? "default" : "outline"
                                 }
-                              />
-                              <p className="text-xs sm:text-sm text-gray-400 mt-2">
-                                Supports: JPG, PNG, WebP (Max 10MB each)
-                              </p>
+                                size="sm"
+                                onClick={() =>
+                                  setAutoDescription(!autoDescription)
+                                }
+                              >
+                                <Wand2 className="w-4 h-4 mr-2" />
+                                {autoDescription ? "ON" : "OFF"}
+                              </Button>
                             </div>
 
-                            {formData.images.length > 0 && (
-                              <div className="mt-4 sm:mt-6 grid grid-cols-3 sm:grid-cols-5 gap-2 sm:gap-4">
-                                {formData.images.map((image, index) => (
-                                  <div key={index} className="relative group">
-                                    <img
-                                      src={image}
-                                      alt={`Product ${index + 1}`}
-                                      className="w-full h-20 sm:h-32 object-cover rounded-lg border-2 border-gray-200"
-                                    />
-                                    <Button
-                                      type="button"
-                                      variant="destructive"
-                                      size="sm"
-                                      className="absolute top-1 right-1 h-6 w-6 sm:h-8 sm:w-8 p-0 opacity-0 group-hover:opacity-100 transition-opacity"
-                                      onClick={() => removeImage(index)}
-                                    >
-                                      <X className="w-3 h-3 sm:w-4 sm:h-4" />
-                                    </Button>
-                                    {index === 0 && (
-                                      <Badge className="absolute bottom-1 left-1 bg-purple-600 text-white text-xs">
-                                        Main
-                                      </Badge>
-                                    )}
+                            <div>
+                              <Label
+                                htmlFor="name"
+                                className="text-base sm:text-lg font-semibold"
+                              >
+                                Product Name *
+                              </Label>
+                              <Input
+                                id="name"
+                                value={formData.name}
+                                onChange={(e) =>
+                                  handleInputChange("name", e.target.value)
+                                }
+                                placeholder="e.g., Vintage Diamond Ring"
+                                className="mt-2 text-sm sm:text-lg p-3 sm:p-4"
+                                required
+                              />
+                            </div>
+
+                            <div>
+                              <Label
+                                htmlFor="category"
+                                className="text-base sm:text-lg font-semibold"
+                              >
+                                Category *
+                              </Label>
+                              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 mt-2">
+                                {categories.map((category) => (
+                                  <div
+                                    key={category.name}
+                                    className={`p-3 sm:p-4 border-2 rounded-lg cursor-pointer transition-all text-center relative overflow-hidden ${
+                                      formData.category === category.name
+                                        ? "border-purple-500 bg-purple-50"
+                                        : "border-gray-200 hover:border-purple-300"
+                                    }`}
+                                    onClick={() =>
+                                      handleInputChange(
+                                        "category",
+                                        category.name,
+                                      )
+                                    }
+                                  >
+                                    <div
+                                      className={`absolute inset-0 bg-gradient-to-br ${category.color} opacity-10`}
+                                    ></div>
+                                    <div className="relative">
+                                      <div className="text-2xl sm:text-3xl mb-1 sm:mb-2">
+                                        {category.icon}
+                                      </div>
+                                      <div className="font-medium text-xs sm:text-sm">
+                                        {category.name}
+                                      </div>
+                                      <div className="text-xs text-gray-500">
+                                        {category.suggested}
+                                      </div>
+                                    </div>
                                   </div>
                                 ))}
                               </div>
-                            )}
-                          </div>
+                            </div>
 
-                          <div>
-                            <Label className="text-base sm:text-lg font-semibold mb-3 block">
-                              Card Template
-                            </Label>
-                            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
-                              {templates.map((template) => (
-                                <div
-                                  key={template.id}
-                                  className={`p-3 sm:p-4 border-2 rounded-lg cursor-pointer transition-all text-center ${
-                                    formData.template === template.id
-                                      ? "border-purple-500 bg-purple-50"
-                                      : "border-gray-200 hover:border-purple-300"
-                                  }`}
-                                  onClick={() =>
-                                    handleInputChange("template", template.id)
+                            <div>
+                              <Label
+                                htmlFor="description"
+                                className="text-base sm:text-lg font-semibold"
+                              >
+                                Description *{" "}
+                                {autoDescription && (
+                                  <Badge variant="outline" className="ml-2">
+                                    AI Generated
+                                  </Badge>
+                                )}
+                              </Label>
+                              <Textarea
+                                id="description"
+                                value={formData.description}
+                                onChange={(e) =>
+                                  handleInputChange(
+                                    "description",
+                                    e.target.value,
+                                  )
+                                }
+                                placeholder="Describe your product in detail..."
+                                rows={4}
+                                className="mt-2 text-sm sm:text-lg"
+                                required
+                              />
+                              {autoDescription &&
+                                formData.name &&
+                                formData.category && (
+                                  <Button
+                                    type="button"
+                                    variant="outline"
+                                    size="sm"
+                                    className="mt-2"
+                                    onClick={() => {
+                                      const newDesc = generateDescription(
+                                        formData.name,
+                                        formData.category,
+                                        formData.brand,
+                                        formData.material,
+                                        formData.color,
+                                      );
+                                      handleInputChange("description", newDesc);
+                                    }}
+                                  >
+                                    <Wand2 className="w-4 h-4 mr-2" />
+                                    Regenerate Description
+                                  </Button>
+                                )}
+                            </div>
+
+                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
+                              <div>
+                                <Label
+                                  htmlFor="brand"
+                                  className="text-base sm:text-lg font-semibold"
+                                >
+                                  Brand
+                                </Label>
+                                <Input
+                                  id="brand"
+                                  value={formData.brand}
+                                  onChange={(e) =>
+                                    handleInputChange("brand", e.target.value)
+                                  }
+                                  placeholder="Brand name"
+                                  className="mt-2"
+                                />
+                              </div>
+                              <div>
+                                <Label
+                                  htmlFor="color"
+                                  className="text-base sm:text-lg font-semibold"
+                                >
+                                  Color
+                                </Label>
+                                <Input
+                                  id="color"
+                                  value={formData.color}
+                                  onChange={(e) =>
+                                    handleInputChange("color", e.target.value)
+                                  }
+                                  placeholder="Primary color"
+                                  className="mt-2"
+                                />
+                              </div>
+                              <div>
+                                <Label
+                                  htmlFor="material"
+                                  className="text-base sm:text-lg font-semibold"
+                                >
+                                  Material
+                                </Label>
+                                <Input
+                                  id="material"
+                                  value={formData.material}
+                                  onChange={(e) =>
+                                    handleInputChange(
+                                      "material",
+                                      e.target.value,
+                                    )
+                                  }
+                                  placeholder="Material/Fabric"
+                                  className="mt-2"
+                                />
+                              </div>
+                            </div>
+
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+                              <div>
+                                <Label
+                                  htmlFor="size"
+                                  className="text-base sm:text-lg font-semibold"
+                                >
+                                  Size
+                                </Label>
+                                <Input
+                                  id="size"
+                                  value={formData.size}
+                                  onChange={(e) =>
+                                    handleInputChange("size", e.target.value)
+                                  }
+                                  placeholder="Size/Dimensions"
+                                  className="mt-2"
+                                />
+                              </div>
+                              <div>
+                                <Label
+                                  htmlFor="condition"
+                                  className="text-base sm:text-lg font-semibold"
+                                >
+                                  Condition
+                                </Label>
+                                <Select
+                                  value={formData.condition}
+                                  onValueChange={(value) =>
+                                    handleInputChange("condition", value as any)
                                   }
                                 >
-                                  <div className="text-2xl sm:text-4xl mb-2">
-                                    {template.preview}
-                                  </div>
-                                  <div className="font-medium text-xs sm:text-sm">
-                                    {template.name}
-                                  </div>
-                                  <div className="text-xs text-gray-500 mt-1">
-                                    {template.description}
-                                  </div>
-                                </div>
-                              ))}
+                                  <SelectTrigger className="mt-2">
+                                    <SelectValue />
+                                  </SelectTrigger>
+                                  <SelectContent>
+                                    <SelectItem value="new">
+                                      Brand New
+                                    </SelectItem>
+                                    <SelectItem value="like-new">
+                                      Like New
+                                    </SelectItem>
+                                    <SelectItem value="used">
+                                      Gently Used
+                                    </SelectItem>
+                                    <SelectItem value="refurbished">
+                                      Refurbished
+                                    </SelectItem>
+                                  </SelectContent>
+                                </Select>
+                              </div>
                             </div>
                           </div>
+                        )}
 
-                          {/* Enhanced Pricing Section */}
-                          <div className="bg-gradient-to-br from-green-50 to-emerald-50 rounded-xl p-4 sm:p-6 border border-green-200">
-                            <h4 className="text-lg font-bold text-green-800 mb-4 flex items-center">
-                              <DollarSign className="w-5 h-5 mr-2" />
-                              Pricing & Discounts
-                            </h4>
-
-                            <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
-                              {/* Current Price */}
-                              <div>
-                                <Label
-                                  htmlFor="price"
-                                  className="text-base font-semibold text-green-800"
+                        {/* Step 2: Images & Design */}
+                        {currentStep === 2 && (
+                          <div className="space-y-4 sm:space-y-6">
+                            <div>
+                              <Label className="text-base sm:text-lg font-semibold mb-3 block">
+                                Product Images * (Max 10)
+                              </Label>
+                              <div
+                                className={`border-2 border-dashed rounded-xl p-4 sm:p-8 text-center transition-all ${
+                                  dragOver
+                                    ? "border-purple-500 bg-purple-50"
+                                    : "border-gray-300 hover:border-purple-400"
+                                }`}
+                                onDrop={handleDrop}
+                                onDragOver={handleDragOver}
+                                onDragLeave={handleDragLeave}
+                              >
+                                <Camera className="w-12 h-12 sm:w-16 sm:h-16 mx-auto mb-4 text-gray-400" />
+                                <p className="text-lg sm:text-xl font-medium mb-2">
+                                  Drop your images here
+                                </p>
+                                <p className="text-gray-500 mb-4 text-sm sm:text-base">
+                                  or click to browse
+                                </p>
+                                <Button
+                                  type="button"
+                                  variant="outline"
+                                  onClick={() => fileInputRef.current?.click()}
+                                  className="px-4 sm:px-8 py-2 sm:py-3"
                                 >
-                                  Sale Price *
-                                  <span className="text-sm font-normal text-gray-600 ml-1">
-                                    (Final price)
-                                  </span>
-                                </Label>
-                                <div className="relative mt-2">
-                                  <DollarSign className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-green-600" />
-                                  <Input
-                                    id="price"
-                                    value={formData.price}
-                                    onChange={(e) => {
-                                      const newPrice = e.target.value;
-                                      handleInputChange("price", newPrice);
-
-                                      // Auto-calculate discount percentage if original price exists
-                                      if (formData.originalPrice && newPrice) {
-                                        const original = parseFloat(
-                                          formData.originalPrice,
-                                        );
-                                        const current = parseFloat(newPrice);
-                                        if (
-                                          original > 0 &&
-                                          current > 0 &&
-                                          original > current
-                                        ) {
-                                          const discount = (
-                                            ((original - current) / original) *
-                                            100
-                                          ).toFixed(0);
-                                          handleInputChange(
-                                            "discountPercentage",
-                                            discount,
-                                          );
-                                        }
-                                      }
-                                    }}
-                                    placeholder="29.99"
-                                    className="pl-10 text-sm sm:text-lg p-3 border-green-300 focus:border-green-500"
-                                    required
-                                  />
-                                </div>
+                                  <Upload className="w-4 h-4 sm:w-5 sm:h-5 mr-2" />
+                                  Choose Images
+                                </Button>
+                                <input
+                                  ref={fileInputRef}
+                                  type="file"
+                                  multiple
+                                  accept="image/*"
+                                  className="hidden"
+                                  onChange={(e) =>
+                                    handleFileUpload(e.target.files)
+                                  }
+                                />
+                                <p className="text-xs sm:text-sm text-gray-400 mt-2">
+                                  Supports: JPG, PNG, WebP (Max 10MB each)
+                                </p>
                               </div>
 
-                              {/* Original Price */}
-                              <div>
-                                <Label
-                                  htmlFor="originalPrice"
-                                  className="text-base font-semibold text-gray-700"
-                                >
-                                  Original Price
-                                  <span className="text-sm font-normal text-gray-600 ml-1">
-                                    (Before discount)
-                                  </span>
-                                </Label>
-                                <div className="relative mt-2">
-                                  <DollarSign className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
-                                  <Input
-                                    id="originalPrice"
-                                    value={formData.originalPrice}
-                                    onChange={(e) => {
-                                      const originalPrice = e.target.value;
-                                      handleInputChange(
-                                        "originalPrice",
-                                        originalPrice,
-                                      );
-
-                                      // Auto-calculate sale price if discount percentage exists
-                                      if (
-                                        formData.discountPercentage &&
-                                        originalPrice
-                                      ) {
-                                        const original =
-                                          parseFloat(originalPrice);
-                                        const discountPercent = parseFloat(
-                                          formData.discountPercentage,
-                                        );
-                                        if (
-                                          original > 0 &&
-                                          discountPercent > 0
-                                        ) {
-                                          const salePrice = (
-                                            original *
-                                            (1 - discountPercent / 100)
-                                          ).toFixed(2);
-                                          handleInputChange("price", salePrice);
-                                        }
-                                      }
-                                    }}
-                                    placeholder="39.99"
-                                    className="pl-10 text-sm sm:text-lg p-3"
-                                  />
+                              {formData.images.length > 0 && (
+                                <div className="mt-4 sm:mt-6 grid grid-cols-3 sm:grid-cols-5 gap-2 sm:gap-4">
+                                  {formData.images.map((image, index) => (
+                                    <div key={index} className="relative group">
+                                      <img
+                                        src={image}
+                                        alt={`Product ${index + 1}`}
+                                        className="w-full h-20 sm:h-32 object-cover rounded-lg border-2 border-gray-200"
+                                      />
+                                      <Button
+                                        type="button"
+                                        variant="destructive"
+                                        size="sm"
+                                        className="absolute top-1 right-1 h-6 w-6 sm:h-8 sm:w-8 p-0 opacity-0 group-hover:opacity-100 transition-opacity"
+                                        onClick={() => removeImage(index)}
+                                      >
+                                        <X className="w-3 h-3 sm:w-4 sm:h-4" />
+                                      </Button>
+                                      {index === 0 && (
+                                        <Badge className="absolute bottom-1 left-1 bg-purple-600 text-white text-xs">
+                                          Main
+                                        </Badge>
+                                      )}
+                                    </div>
+                                  ))}
                                 </div>
-                              </div>
+                              )}
+                            </div>
 
-                              {/* Discount Percentage */}
-                              <div>
-                                <Label
-                                  htmlFor="discountPercentage"
-                                  className="text-base font-semibold text-red-700"
-                                >
-                                  Discount %
-                                  <span className="text-sm font-normal text-gray-600 ml-1">
-                                    (Auto-calculated)
-                                  </span>
-                                </Label>
-                                <div className="relative mt-2">
-                                  <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-red-600 font-bold">
-                                    %
-                                  </span>
-                                  <Input
-                                    id="discountPercentage"
-                                    value={formData.discountPercentage}
-                                    onChange={(e) => {
-                                      const discountPercent = e.target.value;
-                                      handleInputChange(
-                                        "discountPercentage",
-                                        discountPercent,
-                                      );
-
-                                      // Auto-calculate sale price if original price exists
-                                      if (
-                                        formData.originalPrice &&
-                                        discountPercent
-                                      ) {
-                                        const original = parseFloat(
-                                          formData.originalPrice,
-                                        );
-                                        const discount =
-                                          parseFloat(discountPercent);
-                                        if (
-                                          original > 0 &&
-                                          discount > 0 &&
-                                          discount <= 100
-                                        ) {
-                                          const salePrice = (
-                                            original *
-                                            (1 - discount / 100)
-                                          ).toFixed(2);
-                                          handleInputChange("price", salePrice);
-                                        }
-                                      }
-                                    }}
-                                    placeholder="25"
-                                    className="pl-8 text-sm sm:text-lg p-3 border-red-300 focus:border-red-500"
-                                    type="number"
-                                    min="0"
-                                    max="100"
-                                  />
-                                </div>
+                            <div>
+                              <Label className="text-base sm:text-lg font-semibold mb-3 block">
+                                Card Template
+                              </Label>
+                              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+                                {templates.map((template) => (
+                                  <div
+                                    key={template.id}
+                                    className={`p-3 sm:p-4 border-2 rounded-lg cursor-pointer transition-all text-center ${
+                                      formData.template === template.id
+                                        ? "border-purple-500 bg-purple-50"
+                                        : "border-gray-200 hover:border-purple-300"
+                                    }`}
+                                    onClick={() =>
+                                      handleInputChange("template", template.id)
+                                    }
+                                  >
+                                    <div className="text-2xl sm:text-4xl mb-2">
+                                      {template.preview}
+                                    </div>
+                                    <div className="font-medium text-xs sm:text-sm">
+                                      {template.name}
+                                    </div>
+                                    <div className="text-xs text-gray-500 mt-1">
+                                      {template.description}
+                                    </div>
+                                  </div>
+                                ))}
                               </div>
                             </div>
 
-                            {/* Pricing Preview */}
-                            {(formData.price || formData.originalPrice) && (
-                              <div className="mt-4 p-3 bg-white rounded-lg border border-green-300">
-                                <h5 className="font-semibold text-green-800 mb-2">
-                                  💰 Pricing Preview:
-                                </h5>
-                                <div className="flex items-center justify-between">
-                                  <div className="flex items-center space-x-3">
-                                    {formData.originalPrice &&
-                                      formData.price &&
-                                      parseFloat(formData.originalPrice) >
-                                        parseFloat(formData.price) && (
-                                        <span className="text-gray-500 line-through text-lg">
-                                          ${formData.originalPrice}
-                                        </span>
-                                      )}
-                                    <span className="text-2xl font-bold text-green-600">
-                                      ${formData.price || "0.00"}
-                                    </span>
-                                    {formData.discountPercentage &&
-                                      parseFloat(formData.discountPercentage) >
-                                        0 && (
-                                        <Badge className="bg-red-500 text-white">
-                                          {formData.discountPercentage}% OFF
-                                        </Badge>
-                                      )}
-                                  </div>
-                                  {formData.originalPrice &&
-                                    formData.price &&
-                                    parseFloat(formData.originalPrice) >
-                                      parseFloat(formData.price) && (
-                                      <div className="text-right">
-                                        <div className="text-green-600 font-semibold">
-                                          You save: $
-                                          {(
-                                            parseFloat(formData.originalPrice) -
-                                            parseFloat(formData.price)
-                                          ).toFixed(2)}
-                                        </div>
-                                      </div>
-                                    )}
-                                </div>
-                              </div>
-                            )}
+                            {/* Enhanced Pricing Section */}
+                            <div className="bg-gradient-to-br from-green-50 to-emerald-50 rounded-xl p-4 sm:p-6 border border-green-200">
+                              <h4 className="text-lg font-bold text-green-800 mb-4 flex items-center">
+                                <DollarSign className="w-5 h-5 mr-2" />
+                                Pricing & Discounts
+                              </h4>
 
-                            {/* Quick Discount Buttons */}
-                            <div className="mt-4">
-                              <p className="text-sm text-gray-600 mb-2">
-                                💡 Quick discounts:
-                              </p>
-                              <div className="flex flex-wrap gap-2">
-                                {["10", "20", "25", "30", "50"].map(
-                                  (discount) => (
-                                    <Button
-                                      key={discount}
-                                      type="button"
-                                      variant="outline"
-                                      size="sm"
-                                      onClick={() => {
-                                        handleInputChange(
-                                          "discountPercentage",
-                                          discount,
-                                        );
-                                        if (formData.originalPrice) {
+                              <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
+                                {/* Current Price */}
+                                <div>
+                                  <Label
+                                    htmlFor="price"
+                                    className="text-base font-semibold text-green-800"
+                                  >
+                                    Sale Price *
+                                    <span className="text-sm font-normal text-gray-600 ml-1">
+                                      (Final price)
+                                    </span>
+                                  </Label>
+                                  <div className="relative mt-2">
+                                    <DollarSign className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-green-600" />
+                                    <Input
+                                      id="price"
+                                      value={formData.price}
+                                      onChange={(e) => {
+                                        const newPrice = e.target.value;
+                                        handleInputChange("price", newPrice);
+
+                                        // Auto-calculate discount percentage if original price exists
+                                        if (
+                                          formData.originalPrice &&
+                                          newPrice
+                                        ) {
                                           const original = parseFloat(
                                             formData.originalPrice,
                                           );
-                                          const discountPercent =
-                                            parseFloat(discount);
-                                          if (original > 0) {
+                                          const current = parseFloat(newPrice);
+                                          if (
+                                            original > 0 &&
+                                            current > 0 &&
+                                            original > current
+                                          ) {
+                                            const discount = (
+                                              ((original - current) /
+                                                original) *
+                                              100
+                                            ).toFixed(0);
+                                            handleInputChange(
+                                              "discountPercentage",
+                                              discount,
+                                            );
+                                          }
+                                        }
+                                      }}
+                                      placeholder="29.99"
+                                      className="pl-10 text-sm sm:text-lg p-3 border-green-300 focus:border-green-500"
+                                      required
+                                    />
+                                  </div>
+                                </div>
+
+                                {/* Original Price */}
+                                <div>
+                                  <Label
+                                    htmlFor="originalPrice"
+                                    className="text-base font-semibold text-gray-700"
+                                  >
+                                    Original Price
+                                    <span className="text-sm font-normal text-gray-600 ml-1">
+                                      (Before discount)
+                                    </span>
+                                  </Label>
+                                  <div className="relative mt-2">
+                                    <DollarSign className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
+                                    <Input
+                                      id="originalPrice"
+                                      value={formData.originalPrice}
+                                      onChange={(e) => {
+                                        const originalPrice = e.target.value;
+                                        handleInputChange(
+                                          "originalPrice",
+                                          originalPrice,
+                                        );
+
+                                        // Auto-calculate sale price if discount percentage exists
+                                        if (
+                                          formData.discountPercentage &&
+                                          originalPrice
+                                        ) {
+                                          const original =
+                                            parseFloat(originalPrice);
+                                          const discountPercent = parseFloat(
+                                            formData.discountPercentage,
+                                          );
+                                          if (
+                                            original > 0 &&
+                                            discountPercent > 0
+                                          ) {
                                             const salePrice = (
                                               original *
                                               (1 - discountPercent / 100)
@@ -3561,255 +3475,414 @@ export default function ProductUpload() {
                                           }
                                         }
                                       }}
-                                      className="text-xs border-red-300 text-red-600 hover:bg-red-50"
-                                    >
-                                      {discount}% OFF
-                                    </Button>
-                                  ),
-                                )}
+                                      placeholder="39.99"
+                                      className="pl-10 text-sm sm:text-lg p-3"
+                                    />
+                                  </div>
+                                </div>
+
+                                {/* Discount Percentage */}
+                                <div>
+                                  <Label
+                                    htmlFor="discountPercentage"
+                                    className="text-base font-semibold text-red-700"
+                                  >
+                                    Discount %
+                                    <span className="text-sm font-normal text-gray-600 ml-1">
+                                      (Auto-calculated)
+                                    </span>
+                                  </Label>
+                                  <div className="relative mt-2">
+                                    <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-red-600 font-bold">
+                                      %
+                                    </span>
+                                    <Input
+                                      id="discountPercentage"
+                                      value={formData.discountPercentage}
+                                      onChange={(e) => {
+                                        const discountPercent = e.target.value;
+                                        handleInputChange(
+                                          "discountPercentage",
+                                          discountPercent,
+                                        );
+
+                                        // Auto-calculate sale price if original price exists
+                                        if (
+                                          formData.originalPrice &&
+                                          discountPercent
+                                        ) {
+                                          const original = parseFloat(
+                                            formData.originalPrice,
+                                          );
+                                          const discount =
+                                            parseFloat(discountPercent);
+                                          if (
+                                            original > 0 &&
+                                            discount > 0 &&
+                                            discount <= 100
+                                          ) {
+                                            const salePrice = (
+                                              original *
+                                              (1 - discount / 100)
+                                            ).toFixed(2);
+                                            handleInputChange(
+                                              "price",
+                                              salePrice,
+                                            );
+                                          }
+                                        }
+                                      }}
+                                      placeholder="25"
+                                      className="pl-8 text-sm sm:text-lg p-3 border-red-300 focus:border-red-500"
+                                      type="number"
+                                      min="0"
+                                      max="100"
+                                    />
+                                  </div>
+                                </div>
+                              </div>
+
+                              {/* Pricing Preview */}
+                              {(formData.price || formData.originalPrice) && (
+                                <div className="mt-4 p-3 bg-white rounded-lg border border-green-300">
+                                  <h5 className="font-semibold text-green-800 mb-2">
+                                    💰 Pricing Preview:
+                                  </h5>
+                                  <div className="flex items-center justify-between">
+                                    <div className="flex items-center space-x-3">
+                                      {formData.originalPrice &&
+                                        formData.price &&
+                                        parseFloat(formData.originalPrice) >
+                                          parseFloat(formData.price) && (
+                                          <span className="text-gray-500 line-through text-lg">
+                                            ${formData.originalPrice}
+                                          </span>
+                                        )}
+                                      <span className="text-2xl font-bold text-green-600">
+                                        ${formData.price || "0.00"}
+                                      </span>
+                                      {formData.discountPercentage &&
+                                        parseFloat(
+                                          formData.discountPercentage,
+                                        ) > 0 && (
+                                          <Badge className="bg-red-500 text-white">
+                                            {formData.discountPercentage}% OFF
+                                          </Badge>
+                                        )}
+                                    </div>
+                                    {formData.originalPrice &&
+                                      formData.price &&
+                                      parseFloat(formData.originalPrice) >
+                                        parseFloat(formData.price) && (
+                                        <div className="text-right">
+                                          <div className="text-green-600 font-semibold">
+                                            You save: $
+                                            {(
+                                              parseFloat(
+                                                formData.originalPrice,
+                                              ) - parseFloat(formData.price)
+                                            ).toFixed(2)}
+                                          </div>
+                                        </div>
+                                      )}
+                                  </div>
+                                </div>
+                              )}
+
+                              {/* Quick Discount Buttons */}
+                              <div className="mt-4">
+                                <p className="text-sm text-gray-600 mb-2">
+                                  💡 Quick discounts:
+                                </p>
+                                <div className="flex flex-wrap gap-2">
+                                  {["10", "20", "25", "30", "50"].map(
+                                    (discount) => (
+                                      <Button
+                                        key={discount}
+                                        type="button"
+                                        variant="outline"
+                                        size="sm"
+                                        onClick={() => {
+                                          handleInputChange(
+                                            "discountPercentage",
+                                            discount,
+                                          );
+                                          if (formData.originalPrice) {
+                                            const original = parseFloat(
+                                              formData.originalPrice,
+                                            );
+                                            const discountPercent =
+                                              parseFloat(discount);
+                                            if (original > 0) {
+                                              const salePrice = (
+                                                original *
+                                                (1 - discountPercent / 100)
+                                              ).toFixed(2);
+                                              handleInputChange(
+                                                "price",
+                                                salePrice,
+                                              );
+                                            }
+                                          }
+                                        }}
+                                        className="text-xs border-red-300 text-red-600 hover:bg-red-50"
+                                      >
+                                        {discount}% OFF
+                                      </Button>
+                                    ),
+                                  )}
+                                  <Button
+                                    type="button"
+                                    variant="outline"
+                                    size="sm"
+                                    onClick={() => {
+                                      handleInputChange(
+                                        "discountPercentage",
+                                        "",
+                                      );
+                                      handleInputChange("originalPrice", "");
+                                    }}
+                                    className="text-xs"
+                                  >
+                                    Clear
+                                  </Button>
+                                </div>
+                              </div>
+                            </div>
+
+                            <div>
+                              <Label
+                                htmlFor="tags"
+                                className="text-base sm:text-lg font-semibold"
+                              >
+                                Tags (comma separated)
+                              </Label>
+                              <div className="relative mt-2">
+                                <Tag className="absolute left-3 sm:left-4 top-3 sm:top-4 w-4 h-4 sm:w-5 sm:h-5 text-gray-400" />
+                                <Textarea
+                                  id="tags"
+                                  value={formData.tags}
+                                  onChange={(e) =>
+                                    handleInputChange("tags", e.target.value)
+                                  }
+                                  placeholder="luxury, handmade, vintage, gift..."
+                                  className="pl-10 sm:pl-12 text-sm sm:text-lg"
+                                  rows={3}
+                                />
+                              </div>
+                              {formData.name && formData.category && (
+                                <div className="mt-2">
+                                  <p className="text-xs sm:text-sm text-gray-600 mb-2">
+                                    Suggested tags:
+                                  </p>
+                                  <div className="flex flex-wrap gap-1 sm:gap-2">
+                                    {getSuggestedTags(
+                                      formData.name,
+                                      formData.category,
+                                      formData.brand,
+                                    ).map((tag) => (
+                                      <Badge
+                                        key={tag}
+                                        variant="outline"
+                                        className="cursor-pointer hover:bg-purple-50 text-xs"
+                                        onClick={() => {
+                                          const currentTags = formData.tags
+                                            ? formData.tags
+                                                .split(",")
+                                                .map((t) => t.trim())
+                                            : [];
+                                          if (!currentTags.includes(tag)) {
+                                            handleInputChange(
+                                              "tags",
+                                              [...currentTags, tag].join(", "),
+                                            );
+                                          }
+                                        }}
+                                      >
+                                        + {tag}
+                                      </Badge>
+                                    ))}
+                                  </div>
+                                </div>
+                              )}
+                            </div>
+                          </div>
+                        )}
+
+                        {/* Step 3: Placement & Publish */}
+                        {currentStep === 3 && (
+                          <div className="space-y-4 sm:space-y-6">
+                            <div>
+                              <Label className="text-base sm:text-lg font-semibold mb-4 block">
+                                Where should this product appear?
+                              </Label>
+                              <div className="space-y-2 sm:space-y-3">
+                                {placements.map((placement) => (
+                                  <div
+                                    key={placement.id}
+                                    className={`p-3 sm:p-4 border-2 rounded-lg cursor-pointer transition-all ${
+                                      formData.placement === placement.id
+                                        ? "border-purple-500 bg-purple-50"
+                                        : "border-gray-200 hover:border-purple-300"
+                                    }`}
+                                    onClick={() =>
+                                      handleInputChange(
+                                        "placement",
+                                        placement.id,
+                                      )
+                                    }
+                                  >
+                                    <div className="flex items-center space-x-3 sm:space-x-4">
+                                      <div className="text-xl sm:text-2xl">
+                                        {placement.icon}
+                                      </div>
+                                      <div>
+                                        <div className="font-semibold text-sm sm:text-base">
+                                          {placement.name}
+                                        </div>
+                                        <div className="text-xs sm:text-sm text-gray-600">
+                                          {placement.description}
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                ))}
+                              </div>
+
+                              {formData.placement === "custom" && (
+                                <div className="mt-4">
+                                  <Label
+                                    htmlFor="customSection"
+                                    className="text-base sm:text-lg font-semibold"
+                                  >
+                                    Custom Section Name
+                                  </Label>
+                                  <Input
+                                    id="customSection"
+                                    value={formData.customSection}
+                                    onChange={(e) =>
+                                      handleInputChange(
+                                        "customSection",
+                                        e.target.value,
+                                      )
+                                    }
+                                    placeholder="e.g., Limited Edition, Holiday Collection"
+                                    className="mt-2"
+                                  />
+                                </div>
+                              )}
+                            </div>
+
+                            <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 sm:p-6">
+                              <h4 className="font-semibold text-blue-800 mb-3 text-sm sm:text-base">
+                                Publishing Options
+                              </h4>
+                              <div className="space-y-2 sm:space-y-3">
+                                <div className="flex items-center space-x-3">
+                                  <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+                                  <span className="text-blue-700 text-xs sm:text-sm">
+                                    Product will be automatically added to the
+                                    selected category page
+                                  </span>
+                                </div>
+                                <div className="flex items-center space-x-3">
+                                  <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+                                  <span className="text-blue-700 text-xs sm:text-sm">
+                                    Featured products appear on the homepage
+                                  </span>
+                                </div>
+                                <div className="flex items-center space-x-3">
+                                  <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+                                  <span className="text-blue-700 text-xs sm:text-sm">
+                                    Products can be edited anytime from your
+                                    dashboard
+                                  </span>
+                                </div>
+                              </div>
+                            </div>
+
+                            {/* Form Navigation */}
+                            <div className="flex flex-col sm:flex-row justify-between space-y-3 sm:space-y-0 sm:space-x-4 pt-4 sm:pt-6">
+                              <Button
+                                type="button"
+                                variant="outline"
+                                onClick={() =>
+                                  setCurrentStep((prev) => prev - 1)
+                                }
+                                className="w-full sm:w-auto"
+                              >
+                                <ArrowLeft className="mr-2 w-4 h-4" />
+                                Previous Step
+                              </Button>
+                              <div className="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-3">
                                 <Button
                                   type="button"
                                   variant="outline"
-                                  size="sm"
-                                  onClick={() => {
-                                    handleInputChange("discountPercentage", "");
-                                    handleInputChange("originalPrice", "");
-                                  }}
-                                  className="text-xs"
+                                  onClick={() => handleSubmit("draft")}
+                                  disabled={isSubmitting}
+                                  className="px-4 sm:px-8 py-2 sm:py-3"
                                 >
-                                  Clear
+                                  {isSubmitting ? (
+                                    <>
+                                      <div className="animate-spin w-4 h-4 sm:w-5 sm:h-5 border-2 border-gray-600 border-t-transparent rounded-full mr-2" />
+                                      Saving...
+                                    </>
+                                  ) : (
+                                    <>
+                                      <Save className="mr-2 w-4 h-4 sm:w-5 sm:h-5" />
+                                      Save as Draft
+                                    </>
+                                  )}
+                                </Button>
+                                <Button
+                                  type="button"
+                                  onClick={() => handleSubmit("published")}
+                                  disabled={isSubmitting}
+                                  className="bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white px-4 sm:px-8 py-2 sm:py-3"
+                                >
+                                  {isSubmitting ? (
+                                    <>
+                                      <div className="animate-spin w-4 h-4 sm:w-5 sm:h-5 border-2 border-white border-t-transparent rounded-full mr-2" />
+                                      Publishing...
+                                    </>
+                                  ) : (
+                                    <>
+                                      <Globe className="mr-2 w-4 h-4 sm:w-5 sm:h-5" />
+                                      Publish Product
+                                    </>
+                                  )}
                                 </Button>
                               </div>
                             </div>
                           </div>
+                        )}
 
-                          <div>
-                            <Label
-                              htmlFor="tags"
-                              className="text-base sm:text-lg font-semibold"
-                            >
-                              Tags (comma separated)
-                            </Label>
-                            <div className="relative mt-2">
-                              <Tag className="absolute left-3 sm:left-4 top-3 sm:top-4 w-4 h-4 sm:w-5 sm:h-5 text-gray-400" />
-                              <Textarea
-                                id="tags"
-                                value={formData.tags}
-                                onChange={(e) =>
-                                  handleInputChange("tags", e.target.value)
-                                }
-                                placeholder="luxury, handmade, vintage, gift..."
-                                className="pl-10 sm:pl-12 text-sm sm:text-lg"
-                                rows={3}
-                              />
-                            </div>
-                            {formData.name && formData.category && (
-                              <div className="mt-2">
-                                <p className="text-xs sm:text-sm text-gray-600 mb-2">
-                                  Suggested tags:
-                                </p>
-                                <div className="flex flex-wrap gap-1 sm:gap-2">
-                                  {getSuggestedTags(
-                                    formData.name,
-                                    formData.category,
-                                    formData.brand,
-                                  ).map((tag) => (
-                                    <Badge
-                                      key={tag}
-                                      variant="outline"
-                                      className="cursor-pointer hover:bg-purple-50 text-xs"
-                                      onClick={() => {
-                                        const currentTags = formData.tags
-                                          ? formData.tags
-                                              .split(",")
-                                              .map((t) => t.trim())
-                                          : [];
-                                        if (!currentTags.includes(tag)) {
-                                          handleInputChange(
-                                            "tags",
-                                            [...currentTags, tag].join(", "),
-                                          );
-                                        }
-                                      }}
-                                    >
-                                      + {tag}
-                                    </Badge>
-                                  ))}
-                                </div>
-                              </div>
-                            )}
-                          </div>
-                        </div>
-                      )}
-
-                      {/* Step 3: Placement & Publish */}
-                      {currentStep === 3 && (
-                        <div className="space-y-4 sm:space-y-6">
-                          <div>
-                            <Label className="text-base sm:text-lg font-semibold mb-4 block">
-                              Where should this product appear?
-                            </Label>
-                            <div className="space-y-2 sm:space-y-3">
-                              {placements.map((placement) => (
-                                <div
-                                  key={placement.id}
-                                  className={`p-3 sm:p-4 border-2 rounded-lg cursor-pointer transition-all ${
-                                    formData.placement === placement.id
-                                      ? "border-purple-500 bg-purple-50"
-                                      : "border-gray-200 hover:border-purple-300"
-                                  }`}
-                                  onClick={() =>
-                                    handleInputChange("placement", placement.id)
-                                  }
-                                >
-                                  <div className="flex items-center space-x-3 sm:space-x-4">
-                                    <div className="text-xl sm:text-2xl">
-                                      {placement.icon}
-                                    </div>
-                                    <div>
-                                      <div className="font-semibold text-sm sm:text-base">
-                                        {placement.name}
-                                      </div>
-                                      <div className="text-xs sm:text-sm text-gray-600">
-                                        {placement.description}
-                                      </div>
-                                    </div>
-                                  </div>
-                                </div>
-                              ))}
-                            </div>
-
-                            {formData.placement === "custom" && (
-                              <div className="mt-4">
-                                <Label
-                                  htmlFor="customSection"
-                                  className="text-base sm:text-lg font-semibold"
-                                >
-                                  Custom Section Name
-                                </Label>
-                                <Input
-                                  id="customSection"
-                                  value={formData.customSection}
-                                  onChange={(e) =>
-                                    handleInputChange(
-                                      "customSection",
-                                      e.target.value,
-                                    )
-                                  }
-                                  placeholder="e.g., Limited Edition, Holiday Collection"
-                                  className="mt-2"
-                                />
-                              </div>
-                            )}
-                          </div>
-
-                          <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 sm:p-6">
-                            <h4 className="font-semibold text-blue-800 mb-3 text-sm sm:text-base">
-                              Publishing Options
-                            </h4>
-                            <div className="space-y-2 sm:space-y-3">
-                              <div className="flex items-center space-x-3">
-                                <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
-                                <span className="text-blue-700 text-xs sm:text-sm">
-                                  Product will be automatically added to the
-                                  selected category page
-                                </span>
-                              </div>
-                              <div className="flex items-center space-x-3">
-                                <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
-                                <span className="text-blue-700 text-xs sm:text-sm">
-                                  Featured products appear on the homepage
-                                </span>
-                              </div>
-                              <div className="flex items-center space-x-3">
-                                <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
-                                <span className="text-blue-700 text-xs sm:text-sm">
-                                  Products can be edited anytime from your
-                                  dashboard
-                                </span>
-                              </div>
-                            </div>
-                          </div>
-
-                          {/* Form Navigation */}
-                          <div className="flex flex-col sm:flex-row justify-between space-y-3 sm:space-y-0 sm:space-x-4 pt-4 sm:pt-6">
+                        {/* Step Navigation for Steps 1 & 2 */}
+                        {currentStep < 3 && (
+                          <div className="flex flex-col sm:flex-row justify-between space-y-3 sm:space-y-0 pt-4 sm:pt-6">
                             <Button
                               type="button"
                               variant="outline"
                               onClick={() => setCurrentStep((prev) => prev - 1)}
+                              disabled={currentStep === 1}
                               className="w-full sm:w-auto"
                             >
                               <ArrowLeft className="mr-2 w-4 h-4" />
                               Previous Step
                             </Button>
-                            <div className="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-3">
-                              <Button
-                                type="button"
-                                variant="outline"
-                                onClick={() => handleSubmit("draft")}
-                                disabled={isSubmitting}
-                                className="px-4 sm:px-8 py-2 sm:py-3"
-                              >
-                                {isSubmitting ? (
-                                  <>
-                                    <div className="animate-spin w-4 h-4 sm:w-5 sm:h-5 border-2 border-gray-600 border-t-transparent rounded-full mr-2" />
-                                    Saving...
-                                  </>
-                                ) : (
-                                  <>
-                                    <Save className="mr-2 w-4 h-4 sm:w-5 sm:h-5" />
-                                    Save as Draft
-                                  </>
-                                )}
-                              </Button>
-                              <Button
-                                type="button"
-                                onClick={() => handleSubmit("published")}
-                                disabled={isSubmitting}
-                                className="bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white px-4 sm:px-8 py-2 sm:py-3"
-                              >
-                                {isSubmitting ? (
-                                  <>
-                                    <div className="animate-spin w-4 h-4 sm:w-5 sm:h-5 border-2 border-white border-t-transparent rounded-full mr-2" />
-                                    Publishing...
-                                  </>
-                                ) : (
-                                  <>
-                                    <Globe className="mr-2 w-4 h-4 sm:w-5 sm:h-5" />
-                                    Publish Product
-                                  </>
-                                )}
-                              </Button>
-                            </div>
+                            <Button
+                              type="button"
+                              onClick={handleNext}
+                              disabled={!validateStep(currentStep)}
+                              className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white w-full sm:w-auto"
+                            >
+                              Next Step
+                              <ArrowLeft className="ml-2 w-4 h-4 rotate-180" />
+                            </Button>
                           </div>
-                        </div>
-                      )}
-
-                      {/* Step Navigation for Steps 1 & 2 */}
-                      {currentStep < 3 && (
-                        <div className="flex flex-col sm:flex-row justify-between space-y-3 sm:space-y-0 pt-4 sm:pt-6">
-                          <Button
-                            type="button"
-                            variant="outline"
-                            onClick={() => setCurrentStep((prev) => prev - 1)}
-                            disabled={currentStep === 1}
-                            className="w-full sm:w-auto"
-                          >
-                            <ArrowLeft className="mr-2 w-4 h-4" />
-                            Previous Step
-                          </Button>
-                          <Button
-                            type="button"
-                            onClick={handleNext}
-                            disabled={!validateStep(currentStep)}
-                            className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white w-full sm:w-auto"
-                          >
-                            Next Step
-                            <ArrowLeft className="ml-2 w-4 h-4 rotate-180" />
-                          </Button>
-                        </div>
-                      )}
-                    </form>
+                        )}
+                      </form>
+                    </div>
                   )}
                 </CardContent>
               </Card>
