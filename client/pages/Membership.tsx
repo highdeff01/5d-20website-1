@@ -1299,7 +1299,7 @@ export default function Membership() {
                           <tr>
                             <td className="py-3">API Access</td>
                             <td className="text-center py-3">❌</td>
-                            <td className="text-center py-3">❌</td>
+                            <td className="text-center py-3">���</td>
                             <td className="text-center py-3">✅</td>
                           </tr>
                         </tbody>
@@ -1453,66 +1453,147 @@ export default function Membership() {
             className="fixed inset-0 bg-black/50 backdrop-blur-sm"
             onClick={() => setShowMobileMenu(false)}
           />
-          <div className="fixed right-0 top-0 h-full w-80 bg-white shadow-2xl">
-            <div className="p-6">
+          <div className="fixed inset-y-0 right-0 max-w-sm w-full bg-white shadow-2xl overflow-y-auto">
+            <div className="p-6 min-h-full">
               <div className="flex items-center justify-between mb-8">
-                <h2 className="text-2xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
-                  Menu
-                </h2>
+                <h2 className="text-xl font-bold">Menu</h2>
                 <Button
                   variant="ghost"
                   size="sm"
                   onClick={() => setShowMobileMenu(false)}
                 >
-                  <X className="w-5 h-5" />
+                  <X className="w-6 h-6" />
                 </Button>
               </div>
-              <div className="space-y-6">
+              <nav className="space-y-6">
                 <Link
                   to="/"
-                  className="block text-lg font-medium text-purple-600 hover:text-purple-700 transition-colors"
+                  className="block text-lg font-medium text-gray-800 hover:text-purple-600 transition-colors"
                   onClick={() => setShowMobileMenu(false)}
                 >
                   Home
                 </Link>
                 <Link
                   to="/collections"
-                  className="block text-lg font-medium text-purple-600 hover:text-purple-700 transition-colors"
+                  className="block text-lg font-medium text-gray-800 hover:text-purple-600 transition-colors"
                   onClick={() => setShowMobileMenu(false)}
                 >
                   Collections
                 </Link>
                 <Link
-                  to="/sell-products"
+                  to="/about"
+                  className="block text-lg font-medium text-gray-800 hover:text-purple-600 transition-colors"
+                  onClick={() => setShowMobileMenu(false)}
+                >
+                  About
+                </Link>
+                <Link
+                  to="/contact"
+                  className="block text-lg font-medium text-gray-800 hover:text-purple-600 transition-colors"
+                  onClick={() => setShowMobileMenu(false)}
+                >
+                  Contact
+                </Link>
+                <span className="block text-lg font-medium text-purple-600 hover:text-purple-700 transition-colors border-b-2 border-purple-600 pb-1">
+                  👑 Membership (Active)
+                </span>
+                <Link
+                  to="/mobile-app"
                   className="block text-lg font-medium text-purple-600 hover:text-purple-700 transition-colors"
                   onClick={() => setShowMobileMenu(false)}
                 >
-                  Sell Products
+                  📱 Mobile App
                 </Link>
-                <span className="block text-lg font-medium text-purple-600 font-semibold border-b-2 border-purple-600 pb-1">
-                  👑 Membership
-                </span>
-                <div className="pt-4">
-                  <ShoppingCart
-                    cartItems={cartItems}
-                    onUpdateQuantity={updateQuantity}
-                    onRemoveItem={removeItem}
-                    onCheckout={handleCheckout}
-                  />
-                </div>
                 <Button
-                  className="w-full bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white mt-6"
                   onClick={() => {
                     setShowMobileMenu(false);
-                    window.open(
-                      "https://lillys-fashion-couture.myshopify.com",
-                      "_blank",
-                    );
+                    setShowSignupModal(true);
                   }}
+                  variant="outline"
+                  className="w-full border-purple-300 text-purple-600 hover:bg-purple-50 text-lg font-medium"
                 >
-                  🛒 Shopify Store
+                  ✨ Sign Up & Start Earning
                 </Button>
-              </div>
+                <div className="space-y-3 py-4 border border-purple-200 rounded-xl bg-gradient-to-br from-purple-50 to-pink-50">
+                  <h3 className="font-bold text-purple-800 text-center mb-3">
+                    🚀 Quick Actions
+                  </h3>
+                  <Link
+                    to="/sell-products"
+                    className="block text-lg font-medium bg-gradient-to-r from-green-600 to-emerald-600 text-white px-4 py-4 rounded-xl text-center shadow-lg mx-2"
+                    onClick={() => setShowMobileMenu(false)}
+                  >
+                    💼 Start Selling
+                  </Link>
+                  <Link
+                    to="/admin/products"
+                    className="block text-lg font-medium bg-gradient-to-r from-purple-600 to-pink-600 text-white px-4 py-4 rounded-xl text-center shadow-lg mx-2"
+                    onClick={() => setShowMobileMenu(false)}
+                  >
+                    📦 Upload Products
+                  </Link>
+                </div>
+                <div className="border-t pt-6">
+                  <h3 className="font-semibold text-gray-800 mb-4">
+                    Shop Categories
+                  </h3>
+                  <div className="space-y-3">
+                    <Link
+                      to="/shop/jewelry"
+                      className="block text-gray-600 hover:text-purple-600 transition-colors"
+                      onClick={() => setShowMobileMenu(false)}
+                    >
+                      💍 Jewelry
+                    </Link>
+                    <Link
+                      to="/shop/clothing"
+                      className="block text-gray-600 hover:text-purple-600 transition-colors"
+                      onClick={() => setShowMobileMenu(false)}
+                    >
+                      👗 Clothing
+                    </Link>
+                    <Link
+                      to="/shop/beauty"
+                      className="block text-gray-600 hover:text-purple-600 transition-colors"
+                      onClick={() => setShowMobileMenu(false)}
+                    >
+                      💄 Beauty
+                    </Link>
+                    <Link
+                      to="/shop/shoes-accessories"
+                      className="block text-gray-600 hover:text-purple-600 transition-colors"
+                      onClick={() => setShowMobileMenu(false)}
+                    >
+                      👜 Accessories
+                    </Link>
+                  </div>
+                </div>
+                <div className="border-t pt-6">
+                  <Button
+                    onClick={() => {
+                      setShowMobileMenu(false);
+                      window.open(
+                        "https://lillys-fashion-couture.myshopify.com",
+                        "_blank",
+                      );
+                    }}
+                    className="w-full bg-green-600 hover:bg-green-700 text-white mb-4"
+                  >
+                    🛒 Shopify Store
+                  </Button>
+                  <Link
+                    to="/admin/products"
+                    onClick={() => setShowMobileMenu(false)}
+                  >
+                    <Button
+                      variant="outline"
+                      className="w-full border-purple-300 text-purple-600 hover:bg-purple-50"
+                    >
+                      ⬆️ Upload Products
+                    </Button>
+                  </Link>
+                </div>
+              </nav>
             </div>
           </div>
         </div>
