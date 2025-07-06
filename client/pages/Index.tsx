@@ -2371,6 +2371,12 @@ function Index() {
         <SocialMediaPopup onClose={() => setShowSocialPopup(false)} />
       )}
       {showMobileApp && <MobileApp onClose={() => setShowMobileApp(false)} />}
+      {showSignupModal && (
+        <SignupModal
+          isOpen={showSignupModal}
+          onClose={() => setShowSignupModal(false)}
+        />
+      )}
       {showProductPopout && selectedProduct && (
         <ProductPopout
           product={selectedProduct}
