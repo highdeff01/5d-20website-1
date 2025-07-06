@@ -102,24 +102,18 @@ export default function Collections() {
                 <Link to="/collections" className="text-primary font-semibold">
                   COLLECTIONS
                 </Link>
-                <a
-                  href="#about"
+                <Link
+                  to="/about"
                   className="hover:text-primary transition-colors"
                 >
                   ABOUT
-                </a>
-                <a
-                  href="#atelier"
-                  className="hover:text-primary transition-colors"
-                >
-                  ATELIER
-                </a>
-                <a
-                  href="#contact"
+                </Link>
+                <Link
+                  to="/contact"
                   className="hover:text-primary transition-colors"
                 >
                   CONTACT
-                </a>
+                </Link>
               </div>
             </div>
             <div className="flex items-center space-x-4">
