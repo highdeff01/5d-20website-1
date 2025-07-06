@@ -1369,21 +1369,40 @@ export default function Index() {
                   Stunning metallic finish for special occasions
                 </p>
                 <span className="text-lg font-bold text-gray-700">$385</span>
-                <Button
-                  onClick={() =>
-                    handleAddToCart({
-                      id: "silver-metallic-dress",
-                      name: "Silver Metallic Dress",
-                      price: 385,
-                      image:
-                        "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Ff8c285ee3c4c4d97ac1282d61ad30f7d?format=webp&width=800",
-                      category: "Clothing",
-                    })
-                  }
-                  className="w-full mt-3 bg-gray-700 hover:bg-gray-800"
-                >
-                  Add to Cart
-                </Button>
+                <div className="flex space-x-2 mt-3">
+                  <Button
+                    onClick={() =>
+                      handleAddToCart({
+                        id: "silver-metallic-dress",
+                        name: "Silver Metallic Dress",
+                        price: 385,
+                        image:
+                          "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Ff8c285ee3c4c4d97ac1282d61ad30f7d?format=webp&width=800",
+                        category: "Clothing",
+                      })
+                    }
+                    className="flex-1 bg-gray-700 hover:bg-gray-800"
+                  >
+                    Add to Cart
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() =>
+                      handleProductView({
+                        id: "silver-metallic-dress",
+                        name: "Silver Metallic Dress",
+                        price: 385,
+                        image:
+                          "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Ff8c285ee3c4c4d97ac1282d61ad30f7d?format=webp&width=800",
+                        category: "Clothing",
+                        badge: "Metallic",
+                      })
+                    }
+                  >
+                    Quick View
+                  </Button>
+                </div>
               </CardContent>
             </Card>
 
