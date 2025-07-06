@@ -1716,7 +1716,7 @@ export default function ProductUpload() {
                       )}
 
                       {/* File Preview */}
-                      {bulkFile && (
+                      {(bulkFile || bulkFiles) && bulkData.length > 0 && (
                         <div className="bg-white rounded-xl p-4 sm:p-6 border border-gray-200">
                           <div className="flex items-center justify-between mb-4">
                             <div className="flex items-center space-x-3">
@@ -1725,10 +1725,19 @@ export default function ProductUpload() {
                               </div>
                               <div>
                                 <h4 className="font-semibold text-gray-800 text-sm sm:text-base">
-                                  {bulkFile.name}
+                                  {uploadType === "csv"
+                                    ? bulkFile?.name
+                                    : uploadType === "folder"
+                                      ? `${bulkFiles?.length} files in folder`
+                                      : `${bulkFiles?.length} images selected`}
                                 </h4>
                                 <p className="text-xs sm:text-sm text-gray-600">
                                   {bulkData.length} products found
+                                  {uploadType !== "csv" && (
+                                    <span className="ml-2 text-green-600">
+                                      (AI Processed ✨)
+                                    </span>
+                                  )}
                                 </p>
                               </div>
                             </div>
@@ -1737,6 +1746,7 @@ export default function ProductUpload() {
                               size="sm"
                               onClick={() => {
                                 setBulkFile(null);
+                                setBulkFiles(null);
                                 setBulkData([]);
                               }}
                             >
