@@ -1,0 +1,559 @@
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent } from "@/components/ui/card";
+import { useState, useEffect } from "react";
+import {
+  ArrowLeft,
+  Download,
+  Star,
+  Smartphone,
+  ShoppingBag,
+  Heart,
+  Bell,
+  Zap,
+  Shield,
+  Users,
+  Award,
+  Menu,
+  ChevronDown,
+  X,
+  Play,
+  CheckCircle,
+  Camera,
+  CreditCard,
+} from "lucide-react";
+import { Link } from "react-router-dom";
+import ShoppingCart from "@/components/ShoppingCart";
+import { useShoppingCart } from "@/hooks/useShoppingCart";
+
+export default function MobileApp() {
+  const [showMobileMenu, setShowMobileMenu] = useState(false);
+  const [activeFeature, setActiveFeature] = useState(0);
+
+  const { cartItems, updateQuantity, removeItem, handleCheckout } =
+    useShoppingCart();
+
+  // Scroll to top on page load
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, []);
+
+  const features = [
+    {
+      icon: ShoppingBag,
+      title: "One-Tap Shopping",
+      description: "Browse and buy with lightning-fast checkout",
+      color: "from-purple-500 to-pink-500",
+    },
+    {
+      icon: Bell,
+      title: "Instant Notifications",
+      description: "Get alerts for new arrivals and exclusive deals",
+      color: "from-blue-500 to-purple-500",
+    },
+    {
+      icon: Heart,
+      title: "Wishlist Sync",
+      description: "Save favorites across all your devices",
+      color: "from-pink-500 to-red-500",
+    },
+    {
+      icon: Camera,
+      title: "AR Try-On",
+      description: "See how products look before you buy",
+      color: "from-emerald-500 to-teal-500",
+    },
+    {
+      icon: CreditCard,
+      title: "Secure Payments",
+      description: "Multiple payment options with top security",
+      color: "from-amber-500 to-orange-500",
+    },
+    {
+      icon: Zap,
+      title: "Lightning Fast",
+      description: "Optimized for speed and performance",
+      color: "from-indigo-500 to-blue-500",
+    },
+  ];
+
+  const testimonials = [
+    {
+      name: "Sarah Chen",
+      avatar: "👩‍💼",
+      rating: 5,
+      text: "The app is so much faster than the website! Love the one-tap checkout.",
+    },
+    {
+      name: "Mike Rodriguez",
+      avatar: "👨‍💻",
+      rating: 5,
+      text: "Push notifications keep me updated on sales. Saved $200 last month!",
+    },
+    {
+      name: "Emily Johnson",
+      avatar: "👩‍🎨",
+      rating: 5,
+      text: "AR try-on feature is amazing! No more wrong size purchases.",
+    },
+  ];
+
+  const stats = [
+    { number: "500K+", label: "App Downloads", icon: "📱" },
+    { number: "4.9", label: "App Store Rating", icon: "⭐" },
+    { number: "99%", label: "User Satisfaction", icon: "💯" },
+    { number: "50%", label: "Faster Checkout", icon: "⚡" },
+  ];
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-pink-50 to-purple-100 relative overflow-hidden">
+      {/* Background Image Overlay */}
+      <div
+        className="fixed inset-0 opacity-3 z-0"
+        style={{
+          backgroundImage:
+            "url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3')",
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          backgroundRepeat: "no-repeat",
+        }}
+      />
+
+      {/* Navigation */}
+      <nav className="border-b border-white/20 bg-white/80 backdrop-blur-xl fixed top-0 left-0 right-0 z-50 shadow-lg">
+        <div className="container mx-auto px-6 py-4">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center space-x-12">
+              <Link to="/" className="flex items-center space-x-3">
+                <div className="w-10 h-10 bg-gradient-to-br from-purple-600 to-pink-600 rounded-xl flex items-center justify-center">
+                  <span className="text-white font-bold text-lg">L</span>
+                </div>
+                <h1 className="text-2xl font-bold bg-gradient-to-r from-purple-800 to-pink-800 bg-clip-text text-transparent">
+                  LILLY'S
+                </h1>
+              </Link>
+
+              <div className="hidden lg:flex items-center space-x-8">
+                <Link
+                  to="/collections"
+                  className="text-purple-600 hover:text-purple-700 font-medium transition-colors"
+                >
+                  Collections
+                </Link>
+                <div className="relative group">
+                  <button className="text-purple-600 hover:text-purple-700 font-medium transition-colors flex items-center space-x-1">
+                    <span>Shop</span>
+                    <ChevronDown className="w-4 h-4" />
+                  </button>
+                  <div className="absolute top-full left-0 mt-2 w-56 bg-white rounded-xl shadow-xl border border-gray-100 py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                    <Link
+                      to="/shop/jewelry"
+                      className="block px-4 py-3 text-purple-600 hover:bg-purple-50 hover:text-purple-700 transition-colors"
+                    >
+                      💍 Jewelry
+                    </Link>
+                    <Link
+                      to="/shop/clothing"
+                      className="block px-4 py-3 text-purple-600 hover:bg-purple-50 hover:text-purple-700 transition-colors"
+                    >
+                      👗 Clothing
+                    </Link>
+                    <Link
+                      to="/shop/beauty"
+                      className="block px-4 py-3 text-purple-600 hover:bg-purple-50 hover:text-purple-700 transition-colors"
+                    >
+                      💄 Beauty
+                    </Link>
+                    <Link
+                      to="/shop/shoes-accessories"
+                      className="block px-4 py-3 text-purple-600 hover:bg-purple-50 hover:text-purple-700 transition-colors"
+                    >
+                      👜 Accessories
+                    </Link>
+                  </div>
+                </div>
+                <Link
+                  to="/about"
+                  className="text-purple-600 hover:text-purple-700 font-medium transition-colors"
+                >
+                  About
+                </Link>
+                <Link
+                  to="/contact"
+                  className="text-purple-600 hover:text-purple-700 font-medium transition-colors"
+                >
+                  Contact
+                </Link>
+                <Link
+                  to="/mobile-app"
+                  className="text-purple-600 font-semibold border-b-2 border-purple-600 pb-1"
+                >
+                  📱 Mobile App
+                </Link>
+              </div>
+            </div>
+
+            <div className="flex items-center space-x-4">
+              <Button
+                onClick={() =>
+                  window.open(
+                    "https://lillys-fashion-couture.myshopify.com",
+                    "_blank",
+                  )
+                }
+                className="bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white px-4 py-2 rounded-lg font-semibold shadow-lg"
+              >
+                🛒 Shopify
+              </Button>
+
+              <ShoppingCart
+                cartItems={cartItems}
+                onUpdateQuantity={updateQuantity}
+                onRemoveItem={removeItem}
+                onCheckout={handleCheckout}
+              />
+
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => setShowMobileMenu(true)}
+                className="lg:hidden"
+              >
+                <Menu className="w-5 h-5" />
+              </Button>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      {/* Hero Section */}
+      <section className="pt-32 pb-16 relative">
+        <div className="container mx-auto px-6">
+          <div className="flex items-center mb-8">
+            <Link to="/">
+              <Button variant="ghost" className="mr-4">
+                <ArrowLeft className="mr-2 w-4 h-4" />
+                Back to Home
+              </Button>
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div>
+              <Badge className="mb-6 bg-gradient-to-r from-purple-600 to-pink-600 text-white px-6 py-2 text-lg">
+                📱 Download Now
+              </Badge>
+              <h1 className="text-5xl md:text-6xl font-bold mb-8 bg-gradient-to-r from-purple-800 to-pink-800 bg-clip-text text-transparent">
+                Lilly's Mobile App
+              </h1>
+              <p className="text-xl text-purple-600 mb-8 leading-relaxed">
+                Experience luxury shopping like never before. Our mobile app
+                offers exclusive features, faster checkout, and early access to
+                sales.
+              </p>
+
+              <div className="flex flex-col sm:flex-row gap-4 mb-8">
+                <Button className="bg-black hover:bg-gray-800 text-white px-8 py-4 rounded-xl font-semibold text-lg shadow-xl">
+                  <Download className="mr-3 w-5 h-5" />
+                  Download for iOS
+                </Button>
+                <Button className="bg-green-600 hover:bg-green-700 text-white px-8 py-4 rounded-xl font-semibold text-lg shadow-xl">
+                  <Play className="mr-3 w-5 h-5" />
+                  Get on Android
+                </Button>
+              </div>
+
+              <div className="grid grid-cols-2 gap-6">
+                {stats.slice(0, 2).map((stat, index) => (
+                  <div
+                    key={index}
+                    className="text-center p-4 bg-white/50 rounded-xl backdrop-blur-sm"
+                  >
+                    <div className="text-3xl mb-2">{stat.icon}</div>
+                    <div className="text-2xl font-bold text-purple-600">
+                      {stat.number}
+                    </div>
+                    <div className="text-purple-500 font-medium">
+                      {stat.label}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="relative">
+              <div className="relative mx-auto w-80 h-[600px] bg-gradient-to-br from-purple-600 to-pink-600 rounded-[3rem] p-4 shadow-2xl">
+                <div className="w-full h-full bg-white rounded-[2.5rem] overflow-hidden relative">
+                  {/* Mock Phone Screen */}
+                  <div className="h-16 bg-gradient-to-r from-purple-600 to-pink-600 flex items-center justify-center">
+                    <span className="text-white font-bold text-lg">
+                      LILLY'S
+                    </span>
+                  </div>
+                  <div className="p-6 space-y-4">
+                    <div className="grid grid-cols-2 gap-4">
+                      <div className="h-32 bg-gradient-to-br from-purple-100 to-pink-100 rounded-xl flex items-center justify-center text-4xl">
+                        👗
+                      </div>
+                      <div className="h-32 bg-gradient-to-br from-blue-100 to-purple-100 rounded-xl flex items-center justify-center text-4xl">
+                        💍
+                      </div>
+                    </div>
+                    <div className="space-y-3">
+                      <div className="h-20 bg-gradient-to-r from-pink-100 to-red-100 rounded-lg p-4 flex items-center space-x-3">
+                        <div className="w-12 h-12 bg-pink-200 rounded-lg"></div>
+                        <div className="flex-1">
+                          <div className="h-3 bg-pink-300 rounded w-3/4 mb-2"></div>
+                          <div className="h-3 bg-pink-200 rounded w-1/2"></div>
+                        </div>
+                      </div>
+                      <div className="h-20 bg-gradient-to-r from-purple-100 to-blue-100 rounded-lg p-4 flex items-center space-x-3">
+                        <div className="w-12 h-12 bg-purple-200 rounded-lg"></div>
+                        <div className="flex-1">
+                          <div className="h-3 bg-purple-300 rounded w-3/4 mb-2"></div>
+                          <div className="h-3 bg-purple-200 rounded w-1/2"></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                {/* Floating elements */}
+                <div className="absolute -top-4 -right-4 w-16 h-16 bg-yellow-400 rounded-full flex items-center justify-center text-2xl animate-bounce">
+                  ⭐
+                </div>
+                <div className="absolute -bottom-4 -left-4 w-16 h-16 bg-green-400 rounded-full flex items-center justify-center text-2xl animate-pulse">
+                  🎁
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Features Section */}
+      <section className="py-20 bg-white/50 backdrop-blur-sm">
+        <div className="container mx-auto px-6">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold mb-6 bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
+              Why Choose Our App?
+            </h2>
+            <p className="text-xl text-purple-600 max-w-3xl mx-auto">
+              Packed with features designed to make your shopping experience
+              seamless and enjoyable
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {features.map((feature, index) => (
+              <Card
+                key={index}
+                className={`p-8 text-center hover:shadow-xl transition-all duration-500 border-0 cursor-pointer transform hover:-translate-y-2 bg-gradient-to-br ${feature.color} text-white`}
+                onClick={() => setActiveFeature(index)}
+              >
+                <div className="w-16 h-16 bg-white/20 rounded-full mx-auto mb-6 flex items-center justify-center">
+                  <feature.icon className="w-8 h-8" />
+                </div>
+                <h3 className="text-xl font-bold mb-4">{feature.title}</h3>
+                <p className="opacity-90">{feature.description}</p>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Stats Section */}
+      <section className="py-16">
+        <div className="container mx-auto px-6">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
+            {stats.map((stat, index) => (
+              <div
+                key={index}
+                className="text-center p-6 bg-white/70 rounded-2xl backdrop-blur-sm shadow-lg"
+              >
+                <div className="text-5xl mb-4">{stat.icon}</div>
+                <div className="text-3xl font-bold mb-2 bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
+                  {stat.number}
+                </div>
+                <div className="text-purple-600 font-medium">{stat.label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonials Section */}
+      <section className="py-20 bg-gradient-to-br from-purple-100 to-pink-100">
+        <div className="container mx-auto px-6">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold mb-6 bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
+              What Users Say
+            </h2>
+            <p className="text-xl text-purple-600">
+              Join thousands of happy customers
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {testimonials.map((testimonial, index) => (
+              <Card
+                key={index}
+                className="p-8 text-center shadow-xl border-0 bg-white/80 backdrop-blur-sm"
+              >
+                <div className="text-4xl mb-4">{testimonial.avatar}</div>
+                <div className="flex justify-center mb-4">
+                  {[...Array(testimonial.rating)].map((_, i) => (
+                    <Star
+                      key={i}
+                      className="w-5 h-5 text-yellow-400 fill-current"
+                    />
+                  ))}
+                </div>
+                <p className="text-purple-600 mb-4 italic">
+                  "{testimonial.text}"
+                </p>
+                <h4 className="font-semibold text-purple-800">
+                  {testimonial.name}
+                </h4>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Download CTA */}
+      <section className="py-20 bg-gradient-to-r from-purple-900 to-pink-900 text-white">
+        <div className="container mx-auto px-6 text-center">
+          <h2 className="text-4xl font-bold mb-6">Ready to Download?</h2>
+          <p className="text-xl mb-8 opacity-90 max-w-2xl mx-auto">
+            Join over 500,000 users who have already discovered the future of
+            luxury shopping
+          </p>
+          <div className="flex flex-col sm:flex-row gap-6 justify-center">
+            <Button className="bg-black hover:bg-gray-800 px-8 py-4 rounded-xl font-semibold text-lg">
+              <Download className="mr-3 w-5 h-5" />
+              App Store
+            </Button>
+            <Button className="bg-green-600 hover:bg-green-700 px-8 py-4 rounded-xl font-semibold text-lg">
+              <Play className="mr-3 w-5 h-5" />
+              Google Play
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* Mobile Menu */}
+      {showMobileMenu && (
+        <div className="fixed inset-0 z-50 lg:hidden">
+          <div
+            className="fixed inset-0 bg-black/50 backdrop-blur-sm"
+            onClick={() => setShowMobileMenu(false)}
+          />
+          <div className="fixed right-0 top-0 h-full w-80 bg-white shadow-2xl">
+            <div className="p-6">
+              <div className="flex items-center justify-between mb-8">
+                <h2 className="text-2xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
+                  Menu
+                </h2>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => setShowMobileMenu(false)}
+                >
+                  <X className="w-5 h-5" />
+                </Button>
+              </div>
+              <div className="space-y-6">
+                <Link
+                  to="/"
+                  className="block text-lg font-medium text-purple-600 hover:text-purple-700 transition-colors"
+                  onClick={() => setShowMobileMenu(false)}
+                >
+                  Home
+                </Link>
+                <Link
+                  to="/collections"
+                  className="block text-lg font-medium text-purple-600 hover:text-purple-700 transition-colors"
+                  onClick={() => setShowMobileMenu(false)}
+                >
+                  Collections
+                </Link>
+                <Link
+                  to="/about"
+                  className="block text-lg font-medium text-purple-600 hover:text-purple-700 transition-colors"
+                  onClick={() => setShowMobileMenu(false)}
+                >
+                  About
+                </Link>
+                <Link
+                  to="/contact"
+                  className="block text-lg font-medium text-purple-600 hover:text-purple-700 transition-colors"
+                  onClick={() => setShowMobileMenu(false)}
+                >
+                  Contact
+                </Link>
+                <Link
+                  to="/mobile-app"
+                  className="block text-lg font-medium text-purple-600 font-semibold border-b-2 border-purple-600 pb-1"
+                  onClick={() => setShowMobileMenu(false)}
+                >
+                  📱 Mobile App
+                </Link>
+                <div className="border-t pt-6">
+                  <h3 className="font-semibold text-purple-700 mb-4">Shop</h3>
+                  <div className="space-y-3 ml-4">
+                    <Link
+                      to="/shop/jewelry"
+                      className="block text-purple-600 hover:text-purple-700 transition-colors"
+                      onClick={() => setShowMobileMenu(false)}
+                    >
+                      💍 Jewelry
+                    </Link>
+                    <Link
+                      to="/shop/clothing"
+                      className="block text-purple-600 hover:text-purple-700 transition-colors"
+                      onClick={() => setShowMobileMenu(false)}
+                    >
+                      👗 Clothing
+                    </Link>
+                    <Link
+                      to="/shop/beauty"
+                      className="block text-purple-600 hover:text-purple-700 transition-colors"
+                      onClick={() => setShowMobileMenu(false)}
+                    >
+                      💄 Beauty
+                    </Link>
+                    <Link
+                      to="/shop/shoes-accessories"
+                      className="block text-purple-600 hover:text-purple-700 transition-colors"
+                      onClick={() => setShowMobileMenu(false)}
+                    >
+                      👜 Accessories
+                    </Link>
+                  </div>
+                </div>
+                <Button
+                  className="w-full bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white mt-6"
+                  onClick={() => {
+                    setShowMobileMenu(false);
+                    window.open(
+                      "https://lillys-fashion-couture.myshopify.com",
+                      "_blank",
+                    );
+                  }}
+                >
+                  🛒 Shopify Store
+                </Button>
+                <div className="flex items-center justify-center pt-4">
+                  <span className="text-purple-600">
+                    Cart (
+                    {cartItems.reduce((sum, item) => sum + item.quantity, 0)})
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
