@@ -228,7 +228,7 @@ function Index() {
                 )}
               </Button>
 
-              {/* SHOPIFY BUTTON - FORCED RENDER v2024.1208.3 */}
+              {/* SHOPIFY BUTTON - FORCED RENDER v2024.1208.4 */}
               <div
                 onClick={() =>
                   window.open(
@@ -238,10 +238,10 @@ function Index() {
                 }
                 title="Visit Shopify Store"
                 className="bg-green-600 hover:bg-green-700 text-white font-semibold px-4 py-2 rounded-md shadow-lg cursor-pointer transition-all duration-200 flex items-center"
-                data-force-render="shopify-v2024.1208.3"
+                data-force-render="shopify-v2024.1208.4"
                 style={{
-                  backgroundColor: "#16a34a",
-                  color: "white",
+                  backgroundColor: "#16a34a !important",
+                  color: "white !important",
                   padding: "8px 16px",
                   borderRadius: "6px",
                   fontSize: "12px",
