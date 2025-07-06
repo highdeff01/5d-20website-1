@@ -25,8 +25,8 @@ import ProductFilter from "@/components/ProductFilter";
 import { useShoppingCart } from "@/hooks/useShoppingCart";
 
 function Index() {
-  // Updated mobile navigation - v2024.1208.2 - FORCE DEPLOYMENT
-  const DEPLOYMENT_ID = "DEPLOY_2024_12_08_FORCE_CACHE_BUST_V2";
+  // SIMPLIFIED VERSION FOR DEBUGGING - v2024.1208.5
+  const DEPLOYMENT_ID = "DEPLOY_2024_12_08_FORCE_CACHE_BUST_V3";
   const [searchQuery, setSearchQuery] = useState("");
   const [showSearchInput, setShowSearchInput] = useState(false);
   const [showSocialPopup, setShowSocialPopup] = useState(false);
@@ -43,8 +43,23 @@ function Index() {
     inStockOnly: false,
   });
 
-  const { cartItems, addToCart, updateQuantity, removeItem, handleCheckout } =
-    useShoppingCart();
+  // Try-catch for potential hook error
+  let cartItems = [];
+  let addToCart = () => {};
+  let updateQuantity = () => {};
+  let removeItem = () => {};
+  let handleCheckout = () => {};
+
+  try {
+    const shoppingCart = useShoppingCart();
+    cartItems = shoppingCart.cartItems;
+    addToCart = shoppingCart.addToCart;
+    updateQuantity = shoppingCart.updateQuantity;
+    removeItem = shoppingCart.removeItem;
+    handleCheckout = shoppingCart.handleCheckout;
+  } catch (error) {
+    console.error("Shopping cart hook error:", error);
+  }
 
   const handleAddToCart = (productData: {
     id: string;
