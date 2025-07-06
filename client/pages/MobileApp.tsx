@@ -253,14 +253,59 @@ export default function MobileApp() {
               </p>
 
               <div className="flex flex-col sm:flex-row gap-4 mb-8">
-                <Button className="bg-black hover:bg-gray-800 text-white px-8 py-4 rounded-xl font-semibold text-lg shadow-xl">
+                <Button
+                  className="bg-black hover:bg-gray-800 text-white px-8 py-4 rounded-xl font-semibold text-lg shadow-xl"
+                  onClick={() =>
+                    window.open(
+                      "https://apps.apple.com/app/lillys-fashion",
+                      "_blank",
+                    )
+                  }
+                >
                   <Download className="mr-3 w-5 h-5" />
                   Download for iOS
                 </Button>
-                <Button className="bg-green-600 hover:bg-green-700 text-white px-8 py-4 rounded-xl font-semibold text-lg shadow-xl">
+                <Button
+                  className="bg-green-600 hover:bg-green-700 text-white px-8 py-4 rounded-xl font-semibold text-lg shadow-xl"
+                  onClick={() =>
+                    window.open(
+                      "https://play.google.com/store/apps/details?id=com.lillys.fashion",
+                      "_blank",
+                    )
+                  }
+                >
                   <Play className="mr-3 w-5 h-5" />
                   Get on Android
                 </Button>
+              </div>
+
+              <div className="bg-white/70 backdrop-blur-sm rounded-xl p-6 mb-8">
+                <div className="flex items-center justify-center space-x-8">
+                  <div className="text-center">
+                    <div className="w-24 h-24 bg-black mx-auto mb-3 rounded-lg flex items-center justify-center">
+                      <div className="w-20 h-20 bg-white rounded flex items-center justify-center">
+                        <span className="text-black text-xs font-bold">
+                          QR iOS
+                        </span>
+                      </div>
+                    </div>
+                    <p className="text-sm text-purple-600 font-medium">
+                      Scan for iOS
+                    </p>
+                  </div>
+                  <div className="text-center">
+                    <div className="w-24 h-24 bg-green-600 mx-auto mb-3 rounded-lg flex items-center justify-center">
+                      <div className="w-20 h-20 bg-white rounded flex items-center justify-center">
+                        <span className="text-green-600 text-xs font-bold">
+                          QR Android
+                        </span>
+                      </div>
+                    </div>
+                    <p className="text-sm text-purple-600 font-medium">
+                      Scan for Android
+                    </p>
+                  </div>
+                </div>
               </div>
 
               <div className="grid grid-cols-2 gap-6">
@@ -355,8 +400,63 @@ export default function MobileApp() {
                 </div>
                 <h3 className="text-xl font-bold mb-4">{feature.title}</h3>
                 <p className="opacity-90">{feature.description}</p>
+                {activeFeature === index && (
+                  <div className="mt-4 p-4 bg-white/20 rounded-lg">
+                    <CheckCircle className="w-6 h-6 mx-auto mb-2" />
+                    <p className="text-sm opacity-90">Available Now!</p>
+                  </div>
+                )}
               </Card>
             ))}
+          </div>
+
+          {/* Mobile-Specific Features */}
+          <div className="mt-16 bg-white/80 backdrop-blur-sm rounded-2xl p-8">
+            <h3 className="text-3xl font-bold text-center mb-8 bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
+              Mobile-Only Features
+            </h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+              <div className="text-center p-6">
+                <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-purple-500 rounded-full mx-auto mb-4 flex items-center justify-center">
+                  <Bell className="w-8 h-8 text-white" />
+                </div>
+                <h4 className="font-bold text-purple-600 mb-2">
+                  Push Notifications
+                </h4>
+                <p className="text-purple-500 text-sm">
+                  Get instant alerts for sales, new arrivals, and order updates
+                </p>
+              </div>
+              <div className="text-center p-6">
+                <div className="w-16 h-16 bg-gradient-to-br from-pink-500 to-red-500 rounded-full mx-auto mb-4 flex items-center justify-center">
+                  <Camera className="w-8 h-8 text-white" />
+                </div>
+                <h4 className="font-bold text-purple-600 mb-2">Photo Search</h4>
+                <p className="text-purple-500 text-sm">
+                  Take a photo to find similar products instantly
+                </p>
+              </div>
+              <div className="text-center p-6">
+                <div className="w-16 h-16 bg-gradient-to-br from-green-500 to-teal-500 rounded-full mx-auto mb-4 flex items-center justify-center">
+                  <CreditCard className="w-8 h-8 text-white" />
+                </div>
+                <h4 className="font-bold text-purple-600 mb-2">
+                  Mobile Payments
+                </h4>
+                <p className="text-purple-500 text-sm">
+                  Apple Pay, Google Pay, and biometric authentication
+                </p>
+              </div>
+              <div className="text-center p-6">
+                <div className="w-16 h-16 bg-gradient-to-br from-orange-500 to-yellow-500 rounded-full mx-auto mb-4 flex items-center justify-center">
+                  <Zap className="w-8 h-8 text-white" />
+                </div>
+                <h4 className="font-bold text-purple-600 mb-2">Offline Mode</h4>
+                <p className="text-purple-500 text-sm">
+                  Browse saved products even without internet
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
