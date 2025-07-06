@@ -2231,6 +2231,13 @@ export default function ProductUpload() {
                 👥 <span className="hidden sm:inline">Users</span>
               </Button>
 
+              <div className="hidden lg:flex items-center bg-green-50 border border-green-200 rounded-lg px-3 py-2">
+                <DollarSign className="w-4 h-4 text-green-600 mr-1" />
+                <span className="text-sm font-semibold text-green-700">
+                  ${userBalance.toFixed(2)}
+                </span>
+              </div>
+
               <div className="hidden sm:block">
                 <ShoppingCart
                   cartItems={cartItems}
