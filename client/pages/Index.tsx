@@ -140,18 +140,10 @@ export default function Index() {
                 >
                   ABOUT
                 </Link>
-                <a
-                  href="#atelier"
-                  className="hover:text-primary"
-                  style={{ transition: "color 150ms ease" }}
-                >
+                <a href="#atelier" className="hover:text-primary">
                   ATELIER
                 </a>
-                <a
-                  href="#contact"
-                  className="hover:text-primary"
-                  style={{ transition: "color 150ms ease" }}
-                >
+                <a href="#contact" className="hover:text-primary">
                   CONTACT
                 </a>
               </div>
