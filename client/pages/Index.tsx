@@ -26,6 +26,7 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import ShoppingCart from "@/components/ShoppingCart";
+import SignupModal from "@/components/SignupModal";
 import SocialMediaPopup from "@/components/SocialMediaPopup";
 import MobileApp from "@/components/MobileApp";
 import ProductPopout from "@/components/ProductPopout";
@@ -2201,7 +2202,7 @@ function Index() {
           title="Start Selling"
         >
           <span className="text-2xl group-hover:scale-110 transition-transform">
-            ����
+            💼
           </span>
         </Link>
 
