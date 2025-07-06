@@ -28,6 +28,9 @@ export default function Collections() {
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [showMobileMenu, setShowMobileMenu] = useState(false);
 
+  const { cartItems, addToCart, updateQuantity, removeItem, handleCheckout } =
+    useShoppingCart();
+
   // Scroll to top on page load
   useEffect(() => {
     window.scrollTo(0, 0);
