@@ -304,7 +304,7 @@ function Index() {
               </div>
               <div className="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-3">
                 <Link
-                  to="/sell-products"
+                  to="/learn-more"
                   className="bg-white text-green-600 hover:bg-gray-100 font-semibold px-6 py-2 rounded-lg shadow-lg transition-colors duration-200 text-center inline-block"
                 >
                   Learn More
