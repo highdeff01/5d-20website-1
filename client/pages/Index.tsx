@@ -149,7 +149,14 @@ function Index() {
             <div className="flex items-center space-x-4 sm:space-x-12">
               <h1 className="text-2xl sm:text-3xl font-bold tracking-tight bg-gradient-to-r from-purple-800 to-purple-900 bg-clip-text text-transparent">
                 LILLY'S
-                {/* v2024.1208.2 - FORCED CACHE BUST */}
+                {/* v2024.1208.3 - DEPLOYMENT TEST */}
+                <span
+                  className="text-xs text-green-600 ml-2"
+                  data-deployment="v2024.1208.3"
+                  style={{ fontSize: "8px", color: "#16a34a" }}
+                >
+                  ✓
+                </span>
               </h1>
               <div className="hidden lg:flex items-center space-x-8 text-sm font-medium">
                 <button
