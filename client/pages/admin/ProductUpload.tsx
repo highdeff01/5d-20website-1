@@ -311,55 +311,131 @@ export default function ProductUpload() {
     return tags.slice(0, 6);
   };
 
-  const extractDataFromPath = (filePath: string) => {
-    // Extract category from folder path
+  const categoryMappings: { [key: string]: string } = {
+    // Jewelry keywords
+    jewelry: "Jewelry",
+    jewellery: "Jewelry",
+    rings: "Jewelry",
+    ring: "Jewelry",
+    necklaces: "Jewelry",
+    necklace: "Jewelry",
+    earrings: "Jewelry",
+    earring: "Jewelry",
+    bracelet: "Jewelry",
+    bracelets: "Jewelry",
+    watch: "Jewelry",
+    watches: "Jewelry",
+    pendant: "Jewelry",
+    pendants: "Jewelry",
+    chain: "Jewelry",
+    chains: "Jewelry",
+
+    // Clothing keywords
+    clothing: "Clothing",
+    clothes: "Clothing",
+    apparel: "Clothing",
+    dresses: "Clothing",
+    dress: "Clothing",
+    shirts: "Clothing",
+    shirt: "Clothing",
+    pants: "Clothing",
+    jeans: "Clothing",
+    skirts: "Clothing",
+    skirt: "Clothing",
+    tops: "Clothing",
+    top: "Clothing",
+    blouse: "Clothing",
+    blouses: "Clothing",
+    jacket: "Clothing",
+    jackets: "Clothing",
+    coat: "Clothing",
+    coats: "Clothing",
+    sweater: "Clothing",
+    sweaters: "Clothing",
+    hoodie: "Clothing",
+    hoodies: "Clothing",
+
+    // Beauty keywords
+    beauty: "Beauty",
+    cosmetics: "Beauty",
+    makeup: "Beauty",
+    skincare: "Beauty",
+    lipstick: "Beauty",
+    foundation: "Beauty",
+    perfume: "Beauty",
+    fragrance: "Beauty",
+    serum: "Beauty",
+    cream: "Beauty",
+    lotion: "Beauty",
+    cleanser: "Beauty",
+
+    // Accessories keywords
+    accessories: "Shoes & Accessories",
+    shoes: "Shoes & Accessories",
+    shoe: "Shoes & Accessories",
+    bags: "Shoes & Accessories",
+    bag: "Shoes & Accessories",
+    handbags: "Shoes & Accessories",
+    purse: "Shoes & Accessories",
+    purses: "Shoes & Accessories",
+    wallet: "Shoes & Accessories",
+    belt: "Shoes & Accessories",
+    belts: "Shoes & Accessories",
+    scarf: "Shoes & Accessories",
+    hat: "Shoes & Accessories",
+    hats: "Shoes & Accessories",
+    sunglasses: "Shoes & Accessories",
+
+    // Home & Kitchen keywords
+    home: "Home & Kitchen",
+    kitchen: "Home & Kitchen",
+    decor: "Home & Kitchen",
+    furniture: "Home & Kitchen",
+    lighting: "Home & Kitchen",
+    candle: "Home & Kitchen",
+    vase: "Home & Kitchen",
+    pillow: "Home & Kitchen",
+    cushion: "Home & Kitchen",
+
+    // Electronics keywords
+    electronics: "Electronics",
+    tech: "Electronics",
+    gadgets: "Electronics",
+    phone: "Electronics",
+    tablet: "Electronics",
+    laptop: "Electronics",
+    headphones: "Electronics",
+    speaker: "Electronics",
+    camera: "Electronics",
+  };
+
+  const extractDataFromPath = (filePath: string, fileName: string) => {
     const pathParts = filePath.split("/").filter(Boolean);
+    const fileNameParts = fileName.split(/[._-]/).filter(Boolean);
+    const allParts = [...pathParts, ...fileNameParts];
+
     let category = "";
     let price = "";
     let condition = "new";
+    let brand = "";
+    let color = "";
+    let size = "";
+    let productName = "";
 
-    // Map folder names to categories
-    const categoryMappings: { [key: string]: string } = {
-      jewelry: "Jewelry",
-      jewellery: "Jewelry",
-      rings: "Jewelry",
-      necklaces: "Jewelry",
-      earrings: "Jewelry",
-      clothing: "Clothing",
-      clothes: "Clothing",
-      dresses: "Clothing",
-      shirts: "Clothing",
-      pants: "Clothing",
-      beauty: "Beauty",
-      cosmetics: "Beauty",
-      makeup: "Beauty",
-      skincare: "Beauty",
-      accessories: "Shoes & Accessories",
-      shoes: "Shoes & Accessories",
-      bags: "Shoes & Accessories",
-      handbags: "Shoes & Accessories",
-      home: "Home & Kitchen",
-      kitchen: "Home & Kitchen",
-      decor: "Home & Kitchen",
-      electronics: "Electronics",
-      tech: "Electronics",
-      gadgets: "Electronics",
-    };
-
-    // Look for category in path
-    for (const part of pathParts) {
+    // Extract category from path and filename
+    for (const part of allParts) {
       const lowerPart = part.toLowerCase();
-      if (categoryMappings[lowerPart]) {
+      if (categoryMappings[lowerPart] && !category) {
         category = categoryMappings[lowerPart];
         break;
       }
     }
 
-    // Extract price from filename or folder name (e.g., $29.99, 29-99, price_29_99)
+    // Extract price (various formats: $29.99, 29-99, price_29_99, 29.99, etc.)
     const priceRegex = /(?:\$|price[_-]?)(\d+)(?:[._-](\d{2}))?/i;
-    for (const part of pathParts) {
+    for (const part of allParts) {
       const priceMatch = part.match(priceRegex);
-      if (priceMatch) {
+      if (priceMatch && !price) {
         const dollars = priceMatch[1];
         const cents = priceMatch[2] || "00";
         price = `${dollars}.${cents}`;
@@ -367,17 +443,289 @@ export default function ProductUpload() {
       }
     }
 
-    // Extract condition from path
-    const conditionKeywords = ["new", "used", "like-new", "refurbished"];
-    for (const part of pathParts) {
+    // Extract condition
+    const conditionKeywords = [
+      "new",
+      "used",
+      "like-new",
+      "refurbished",
+      "vintage",
+      "pre-owned",
+    ];
+    for (const part of allParts) {
       const lowerPart = part.toLowerCase();
       if (conditionKeywords.includes(lowerPart)) {
-        condition = lowerPart;
+        condition = lowerPart === "pre-owned" ? "used" : lowerPart;
         break;
       }
     }
 
-    return { category, price, condition };
+    // Extract brand (common brand patterns)
+    const brandKeywords = [
+      "nike",
+      "adidas",
+      "apple",
+      "samsung",
+      "gucci",
+      "prada",
+      "chanel",
+      "dior",
+      "versace",
+      "zara",
+      "h&m",
+      "uniqlo",
+    ];
+    for (const part of allParts) {
+      const lowerPart = part.toLowerCase();
+      if (brandKeywords.includes(lowerPart)) {
+        brand = part;
+        break;
+      }
+    }
+
+    // Extract color
+    const colorKeywords = [
+      "red",
+      "blue",
+      "green",
+      "yellow",
+      "black",
+      "white",
+      "pink",
+      "purple",
+      "orange",
+      "brown",
+      "gray",
+      "grey",
+      "silver",
+      "gold",
+      "navy",
+      "beige",
+      "cream",
+    ];
+    for (const part of allParts) {
+      const lowerPart = part.toLowerCase();
+      if (colorKeywords.includes(lowerPart)) {
+        color = part;
+        break;
+      }
+    }
+
+    // Extract size
+    const sizeRegex = /^(xs|s|m|l|xl|xxl|\d+|\d+[.,]\d+)$/i;
+    for (const part of allParts) {
+      if (sizeRegex.test(part.toLowerCase()) && !size) {
+        size = part.toUpperCase();
+        break;
+      }
+    }
+
+    // Generate product name from filename
+    productName = fileName
+      .replace(/\.[^/.]+$/, "") // Remove extension
+      .replace(/[_-]/g, " ") // Replace underscores and dashes with spaces
+      .replace(/\b\w/g, (l) => l.toUpperCase()) // Capitalize first letter of each word
+      .replace(/\s+/g, " ") // Remove extra spaces
+      .trim();
+
+    return { category, price, condition, brand, color, size, productName };
+  };
+
+  const recognizeImageContent = async (
+    file: File,
+  ): Promise<{ category: string; confidence: number }> => {
+    return new Promise((resolve) => {
+      const img = new Image();
+      const canvas = document.createElement("canvas");
+      const ctx = canvas.getContext("2d");
+
+      img.onload = () => {
+        canvas.width = img.width;
+        canvas.height = img.height;
+        ctx?.drawImage(img, 0, 0);
+
+        // Basic image analysis based on dominant colors and aspect ratio
+        const imageData = ctx?.getImageData(0, 0, canvas.width, canvas.height);
+        if (!imageData) {
+          resolve({ category: "Clothing", confidence: 0.1 });
+          return;
+        }
+
+        const data = imageData.data;
+        let totalR = 0,
+          totalG = 0,
+          totalB = 0;
+        const pixelCount = data.length / 4;
+
+        for (let i = 0; i < data.length; i += 4) {
+          totalR += data[i];
+          totalG += data[i + 1];
+          totalB += data[i + 2];
+        }
+
+        const avgR = totalR / pixelCount;
+        const avgG = totalG / pixelCount;
+        const avgB = totalB / pixelCount;
+        const aspectRatio = img.width / img.height;
+
+        // Simple heuristics for category detection
+        let category = "Clothing";
+        let confidence = 0.3;
+
+        // Jewelry tends to have metallic colors and square/portrait aspect ratios
+        if (
+          (avgR > 180 && avgG > 180 && avgB > 150) || // Metallic/gold colors
+          (avgR < 50 && avgG < 50 && avgB < 50 && aspectRatio < 1.5)
+        ) {
+          // Dark metallic
+          category = "Jewelry";
+          confidence = 0.6;
+        }
+        // Beauty products often have bright colors and portrait orientation
+        else if ((avgR > 150 || avgB > 150) && aspectRatio < 1.2) {
+          category = "Beauty";
+          confidence = 0.5;
+        }
+        // Home items tend to have neutral colors and landscape orientation
+        else if (avgR > 100 && avgG > 100 && avgB > 100 && aspectRatio > 1.3) {
+          category = "Home & Kitchen";
+          confidence = 0.4;
+        }
+        // Shoes/accessories often have leather browns or specific patterns
+        else if ((avgR > 100 && avgG < 80 && avgB < 80) || aspectRatio > 1.5) {
+          category = "Shoes & Accessories";
+          confidence = 0.4;
+        }
+
+        resolve({ category, confidence });
+      };
+
+      img.onerror = () => {
+        resolve({ category: "Clothing", confidence: 0.1 });
+      };
+
+      img.src = URL.createObjectURL(file);
+    });
+  };
+
+  const processFolderUpload = async (files: FileList) => {
+    const products = [];
+    const imageFiles = Array.from(files).filter(
+      (file) => file.type.startsWith("image/") && file.size <= 10 * 1024 * 1024,
+    );
+
+    for (let i = 0; i < Math.min(imageFiles.length, 1000); i++) {
+      const file = imageFiles[i];
+      const filePath = file.webkitRelativePath || file.name;
+      const fileName = file.name;
+
+      // Extract data from path and filename
+      const pathData = extractDataFromPath(filePath, fileName);
+
+      // Get image recognition data
+      const imageData = await recognizeImageContent(file);
+
+      // Use path category if confident, otherwise use image recognition
+      const finalCategory = pathData.category || imageData.category;
+
+      const product = {
+        name:
+          pathData.productName ||
+          fileName.replace(/\.[^/.]+$/, "").replace(/[_-]/g, " "),
+        price: pathData.price || getDefaultPrice(finalCategory),
+        category: finalCategory,
+        description: generateSmartDescription(
+          pathData.productName || fileName,
+          finalCategory,
+          pathData.brand,
+          pathData.color,
+        ),
+        brand: pathData.brand,
+        color: pathData.color,
+        size: pathData.size,
+        condition: pathData.condition,
+        images: [URL.createObjectURL(file)],
+        tags: generateSmartTags(
+          pathData.productName || fileName,
+          finalCategory,
+          pathData.brand,
+        ),
+        file: file,
+        confidence: imageData.confidence,
+      };
+
+      products.push(product);
+    }
+
+    return products;
+  };
+
+  const getDefaultPrice = (category: string): string => {
+    const defaultPrices: { [key: string]: string } = {
+      Jewelry: "79.99",
+      Clothing: "39.99",
+      Beauty: "24.99",
+      "Shoes & Accessories": "49.99",
+      "Home & Kitchen": "34.99",
+      Electronics: "129.99",
+    };
+    return defaultPrices[category] || "29.99";
+  };
+
+  const generateSmartDescription = (
+    name: string,
+    category: string,
+    brand?: string,
+    color?: string,
+  ): string => {
+    const categoryDescriptions: { [key: string]: string } = {
+      Jewelry: "exquisite craftsmanship and timeless elegance",
+      Clothing: "premium quality and contemporary style",
+      Beauty: "premium ingredients and luxurious formulation",
+      "Shoes & Accessories": "exceptional quality and versatile design",
+      "Home & Kitchen": "functional beauty and modern aesthetics",
+      Electronics: "cutting-edge technology and reliable performance",
+    };
+
+    let description = `Discover this exceptional ${name.toLowerCase()}`;
+    if (brand) description += ` from ${brand}`;
+    if (color) description += ` in ${color.toLowerCase()}`;
+    description += `. This ${category.toLowerCase()} features ${categoryDescriptions[category] || "outstanding quality and design"}`;
+    description +=
+      ". Perfect for those who appreciate premium products and distinctive style.";
+
+    return description;
+  };
+
+  const generateSmartTags = (
+    name: string,
+    category: string,
+    brand?: string,
+  ): string[] => {
+    const baseTags = ["premium", "quality", "stylish"];
+    const categoryTags: { [key: string]: string[] } = {
+      Jewelry: ["luxury", "elegant", "timeless", "precious"],
+      Clothing: ["fashion", "trendy", "comfortable", "versatile"],
+      Beauty: ["skincare", "cosmetics", "beauty", "luxury"],
+      "Shoes & Accessories": ["accessories", "style", "fashion", "designer"],
+      "Home & Kitchen": ["home", "decor", "functional", "modern"],
+      Electronics: ["tech", "gadget", "innovation", "digital"],
+    };
+
+    let tags = [...baseTags];
+    if (categoryTags[category]) {
+      tags.push(...categoryTags[category]);
+    }
+    if (brand) tags.push(brand.toLowerCase());
+
+    const nameWords = name.toLowerCase().split(/\s+/);
+    nameWords.forEach((word) => {
+      if (word.length > 3 && !tags.includes(word)) {
+        tags.push(word);
+      }
+    });
+
+    return tags.slice(0, 8);
   };
 
   const parseBulkFile = async (file: File) => {
