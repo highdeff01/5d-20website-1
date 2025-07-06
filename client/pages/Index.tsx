@@ -1578,7 +1578,7 @@ export default function Index() {
               className="text-lg px-8 py-6 bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 shadow-lg"
             >
               <Heart className="mr-3 w-5 h-5" />
-              Book Consultation
+              Contact Us
             </Button>
             <Button
               size="lg"
