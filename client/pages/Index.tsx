@@ -501,12 +501,12 @@ function Index() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 md:gap-8 lg:gap-10">
             {/* Black Elegant Dress - Clothing */}
-            <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-gradient-to-br from-gray-50 to-slate-100 relative cursor-move">
+            <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-gradient-to-br from-gray-50 to-slate-100 relative cursor-move h-[600px] flex flex-col">
               <div className="relative overflow-hidden">
                 <img
                   src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F0822c9a99e90454e90fb2668b0c76933?format=webp&width=800"
                   alt="Black Elegant Dress"
-                  className="w-full h-64 md:h-80 lg:h-96 object-cover group-hover:scale-105 transition-transform duration-500 p-2 md:p-4 lg:p-6"
+                  className="w-full h-80 object-cover group-hover:scale-105 transition-transform duration-500 p-4"
                   style={{
                     filter: "brightness(0.75) contrast(1.5) saturate(1.3)",
                     mixBlendMode: "normal",
