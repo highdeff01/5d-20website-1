@@ -370,11 +370,19 @@ export default function ShoesAccessories() {
                     <Badge variant="outline">Designer</Badge>
                   </div>
                   <div className="flex space-x-2">
-                    <Button className="flex-1 bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700">
+                    <Button
+                      className="flex-1 bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700"
+                      onClick={() => handleAddToCart(product)}
+                    >
                       Add to Cart
                     </Button>
-                    <Button variant="outline" size="sm" className="px-3">
-                      Size Guide
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className="px-3"
+                      onClick={() => handleProductView(product)}
+                    >
+                      Quick View
                     </Button>
                   </div>
                 </CardContent>
@@ -383,6 +391,13 @@ export default function ShoesAccessories() {
           </div>
         </div>
       </section>
+
+      {/* Product Popout */}
+      <ProductPopout
+        product={selectedProduct}
+        isOpen={showProductPopout}
+        onClose={() => setShowProductPopout(false)}
+      />
 
       {/* Footer */}
       <footer className="bg-gradient-to-br from-purple-900 to-pink-900 text-white">
