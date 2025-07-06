@@ -935,7 +935,7 @@ export default function Index() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
             {/* Repeat the same products with "New" badges and different styling */}
-            <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-white relative cursor-move">
+            <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-pink-50/50 relative cursor-move">
               <div className="relative overflow-hidden">
                 <img
                   src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fa1c557bde8fe4b8bbd85882c9aaa8df3?format=webp&width=800"
@@ -998,7 +998,7 @@ export default function Index() {
               </CardContent>
             </Card>
 
-            <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-white relative cursor-move">
+            <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-pink-50/50 relative cursor-move">
               <div className="relative overflow-hidden">
                 <img
                   src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F1856dd4a29f54d25aab2a1f95437b145?format=webp&width=800"
@@ -1061,7 +1061,7 @@ export default function Index() {
               </CardContent>
             </Card>
 
-            <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-white relative cursor-move">
+            <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-pink-50/50 relative cursor-move">
               <div className="relative overflow-hidden">
                 <img
                   src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F96d971342d9f489a899785b4254dba6c?format=webp&width=800"
@@ -1124,7 +1124,7 @@ export default function Index() {
               </CardContent>
             </Card>
 
-            <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-white relative cursor-move">
+            <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-pink-50/50 relative cursor-move">
               <div className="relative overflow-hidden">
                 <img
                   src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F43bf2e35e44b458fb944c73fb35a5605?format=webp&width=800"
@@ -1187,7 +1187,7 @@ export default function Index() {
               </CardContent>
             </Card>
 
-            <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-white relative cursor-move">
+            <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-pink-50/50 relative cursor-move">
               <div className="relative overflow-hidden">
                 <img
                   src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F0822c9a99e90454e90fb2668b0c76933?format=webp&width=800"
@@ -1284,7 +1284,7 @@ export default function Index() {
                 </div>
                 <div>
                   <Badge className="mb-4 bg-purple-500 text-white border-none text-base px-4 py-2">
-                    �� Jewelry
+                    ✨ Jewelry
                   </Badge>
                   <h3 className="text-3xl font-bold mb-4 text-gray-800">
                     Fine Jewelry
