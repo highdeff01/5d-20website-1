@@ -494,12 +494,14 @@ export default function Collections() {
                       <span className="font-semibold text-purple-600">
                         {collection.items} items
                       </span>
-                      <Button
-                        size="sm"
-                        className="bg-purple-600 hover:bg-purple-700"
-                      >
-                        View <ArrowRight className="ml-1 w-3 h-3" />
-                      </Button>
+                      <Link to={collection.link}>
+                        <Button
+                          size="sm"
+                          className="bg-purple-600 hover:bg-purple-700"
+                        >
+                          View <ArrowRight className="ml-1 w-3 h-3" />
+                        </Button>
+                      </Link>
                     </div>
                   </CardContent>
                 </Card>
