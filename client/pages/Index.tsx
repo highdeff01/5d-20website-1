@@ -152,27 +152,27 @@ function Index() {
                 {/* v2024.1208.2 - FORCED CACHE BUST */}
               </h1>
               <div className="hidden lg:flex items-center space-x-8 text-sm font-medium">
-                <Link
-                  to="/collections"
-                  className="hover:text-primary transition-colors duration-200"
-                  data-update="v2024.1208.2"
+                <button
+                  onClick={() => (window.location.href = "/collections")}
+                  className="hover:text-primary transition-colors duration-200 bg-transparent border-none cursor-pointer"
+                  data-update="v2024.1208.3"
                 >
                   COLLECTIONS
-                </Link>
-                <Link
-                  to="/about"
-                  className="hover:text-primary transition-colors duration-200"
-                  data-update="v2024.1208.2"
+                </button>
+                <button
+                  onClick={() => (window.location.href = "/about")}
+                  className="hover:text-primary transition-colors duration-200 bg-transparent border-none cursor-pointer"
+                  data-update="v2024.1208.3"
                 >
                   ABOUT
-                </Link>
-                <Link
-                  to="/contact"
-                  className="hover:text-primary transition-colors duration-200"
-                  data-update="v2024.1208.2"
+                </button>
+                <button
+                  onClick={() => (window.location.href = "/contact")}
+                  className="hover:text-primary transition-colors duration-200 bg-transparent border-none cursor-pointer"
+                  data-update="v2024.1208.3"
                 >
                   CONTACT
-                </Link>
+                </button>
               </div>
             </div>
             <div className="flex items-center space-x-3">
