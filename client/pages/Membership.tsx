@@ -943,6 +943,14 @@ export default function Membership() {
 
                           <div className="flex space-x-2 pt-4">
                             <Button
+                              onClick={() => handleMessageCustomer(customer)}
+                              size="sm"
+                              className="bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white"
+                            >
+                              <Bell className="w-4 h-4 mr-2" />
+                              Message
+                            </Button>
+                            <Button
                               size="sm"
                               className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white"
                             >
