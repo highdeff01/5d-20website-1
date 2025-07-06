@@ -173,7 +173,12 @@ export default function Index() {
               <Button variant="ghost" size="sm">
                 <Search className="w-4 h-4" />
               </Button>
-              <Button variant="ghost" size="sm" className="hidden md:flex">
+              <Button
+                variant="ghost"
+                size="sm"
+                className="hidden md:flex relative"
+                onClick={() => setShowFilter(true)}
+              >
                 <svg
                   className="w-4 h-4"
                   fill="none"
@@ -188,6 +193,13 @@ export default function Index() {
                   />
                 </svg>
                 <span className="ml-1 hidden lg:inline">Filter</span>
+                {(filters.categories.length > 0 ||
+                  filters.priceRange.min > 0 ||
+                  filters.priceRange.max < 1000 ||
+                  filters.sortBy !== "featured" ||
+                  filters.inStockOnly) && (
+                  <span className="absolute -top-1 -right-1 bg-pink-500 text-white rounded-full w-3 h-3 text-xs flex items-center justify-center"></span>
+                )}
               </Button>
               <ShoppingCart
                 cartItems={cartItems}
