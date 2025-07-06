@@ -2,7 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
   ArrowRight,
   Star,
@@ -20,6 +20,9 @@ import {
   MapPin,
   Phone,
   Mail,
+  Plus,
+  Eye,
+  CreditCard,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import ShoppingCart from "@/components/ShoppingCart";
@@ -30,8 +33,8 @@ import ProductFilter from "@/components/ProductFilter";
 import { useShoppingCart } from "@/hooks/useShoppingCart";
 
 function Index() {
-  // COMPLETELY NEW MODERN SITE - v2024.1209
-  const DEPLOYMENT_ID = "MODERN_COMPLETE_SITE_v2024.1209";
+  // COMPLETE SITE WITH ALL PRODUCTS - v2024.1209.2
+  const DEPLOYMENT_ID = "COMPLETE_PRODUCTS_SITE_v2024.1209.2";
   const [searchQuery, setSearchQuery] = useState("");
   const [showSearchInput, setShowSearchInput] = useState(false);
   const [showSocialPopup, setShowSocialPopup] = useState(false);
@@ -40,9 +43,15 @@ function Index() {
   const [selectedProduct, setSelectedProduct] = useState<any>(null);
   const [showProductPopout, setShowProductPopout] = useState(false);
   const [showFilter, setShowFilter] = useState(false);
+  const [showPaymentModal, setShowPaymentModal] = useState(false);
 
   const { cartItems, addToCart, updateQuantity, removeItem, handleCheckout } =
     useShoppingCart();
+
+  // Scroll to top on page load
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
 
   const handleAddToCart = (productData: any) => {
     addToCart(productData);
@@ -51,6 +60,11 @@ function Index() {
   const handleProductView = (product: any) => {
     setSelectedProduct(product);
     setShowProductPopout(true);
+  };
+
+  const handleBuyNow = (product: any) => {
+    addToCart(product);
+    setShowPaymentModal(true);
   };
 
   return (
@@ -260,358 +274,490 @@ function Index() {
         </div>
       </section>
 
-      {/* Categories Grid */}
+      {/* Featured Products Section */}
       <section className="py-20 bg-white/50 backdrop-blur-sm">
         <div className="container mx-auto px-6">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
-              Shop by Category
+              Featured Products
             </h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Curated collections for every style and occasion
+              Handpicked items from our premium collection
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {/* Jewelry */}
-            <Card className="group cursor-pointer hover:shadow-2xl transition-all duration-500 overflow-hidden border-0 bg-gradient-to-br from-purple-50 to-pink-50">
-              <div className="relative p-8 text-center">
-                <div className="w-20 h-20 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full mx-auto mb-6 flex items-center justify-center text-3xl group-hover:scale-110 transition-transform">
-                  💍
-                </div>
-                <h3 className="text-2xl font-bold mb-4 text-gray-800">
-                  Jewelry
-                </h3>
-                <p className="text-gray-600 mb-6">
-                  Exquisite pieces that tell your story
-                </p>
-                <div className="space-y-2 text-sm text-gray-500 mb-6">
-                  <p>• Diamond Collections</p>
-                  <p>• Custom Designs</p>
-                  <p>• Vintage Pieces</p>
-                </div>
-                <Button
-                  onClick={() => (window.location.href = "/shop/jewelry")}
-                  className="w-full bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white rounded-lg"
-                >
-                  Explore Jewelry
-                </Button>
-              </div>
-            </Card>
-
-            {/* Clothing */}
-            <Card className="group cursor-pointer hover:shadow-2xl transition-all duration-500 overflow-hidden border-0 bg-gradient-to-br from-pink-50 to-purple-50">
-              <div className="relative p-8 text-center">
-                <div className="w-20 h-20 bg-gradient-to-br from-pink-500 to-purple-500 rounded-full mx-auto mb-6 flex items-center justify-center text-3xl group-hover:scale-110 transition-transform">
-                  👗
-                </div>
-                <h3 className="text-2xl font-bold mb-4 text-gray-800">
-                  Clothing
-                </h3>
-                <p className="text-gray-600 mb-6">
-                  Fashion that defines elegance
-                </p>
-                <div className="space-y-2 text-sm text-gray-500 mb-6">
-                  <p>• Designer Dresses</p>
-                  <p>• Casual Wear</p>
-                  <p>• Evening Gowns</p>
-                </div>
-                <Button
-                  onClick={() => (window.location.href = "/shop/clothing")}
-                  className="w-full bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600 text-white rounded-lg"
-                >
-                  Shop Clothing
-                </Button>
-              </div>
-            </Card>
-
-            {/* Beauty */}
-            <Card className="group cursor-pointer hover:shadow-2xl transition-all duration-500 overflow-hidden border-0 bg-gradient-to-br from-teal-50 to-emerald-50">
-              <div className="relative p-8 text-center">
-                <div className="w-20 h-20 bg-gradient-to-br from-teal-500 to-emerald-500 rounded-full mx-auto mb-6 flex items-center justify-center text-3xl group-hover:scale-110 transition-transform">
-                  💄
-                </div>
-                <h3 className="text-2xl font-bold mb-4 text-gray-800">
-                  Beauty
-                </h3>
-                <p className="text-gray-600 mb-6">
-                  Enhance your natural radiance
-                </p>
-                <div className="space-y-2 text-sm text-gray-500 mb-6">
-                  <p>• Skincare Essentials</p>
-                  <p>• Makeup Collections</p>
-                  <p>• Luxury Fragrances</p>
-                </div>
-                <Button
-                  onClick={() => (window.location.href = "/shop/beauty")}
-                  className="w-full bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-600 hover:to-emerald-600 text-white rounded-lg"
-                >
-                  Discover Beauty
-                </Button>
-              </div>
-            </Card>
-
-            {/* Accessories */}
-            <Card className="group cursor-pointer hover:shadow-2xl transition-all duration-500 overflow-hidden border-0 bg-gradient-to-br from-amber-50 to-orange-50">
-              <div className="relative p-8 text-center">
-                <div className="w-20 h-20 bg-gradient-to-br from-amber-500 to-orange-500 rounded-full mx-auto mb-6 flex items-center justify-center text-3xl group-hover:scale-110 transition-transform">
-                  👜
-                </div>
-                <h3 className="text-2xl font-bold mb-4 text-gray-800">
-                  Accessories
-                </h3>
-                <p className="text-gray-600 mb-6">Complete your perfect look</p>
-                <div className="space-y-2 text-sm text-gray-500 mb-6">
-                  <p>• Designer Handbags</p>
-                  <p>• Premium Shoes</p>
-                  <p>• Statement Pieces</p>
-                </div>
-                <Button
-                  onClick={() =>
-                    (window.location.href = "/shop/shoes-accessories")
-                  }
-                  className="w-full bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white rounded-lg"
-                >
-                  Shop Accessories
-                </Button>
-              </div>
-            </Card>
-          </div>
-        </div>
-      </section>
-
-      {/* Featured Products */}
-      <section className="py-20 bg-gradient-to-br from-gray-50 to-purple-50">
-        <div className="container mx-auto px-6">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
-              Featured Collection
-            </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Handpicked items from our most exclusive collections
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {/* Product 1 */}
-            <Card className="group overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-500 border-0">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
+            {/* Black Elegance Dress */}
+            <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-gradient-to-br from-gray-50 to-slate-100 relative cursor-move h-[600px] flex flex-col">
               <div className="relative overflow-hidden">
-                <div className="w-full h-80 bg-gradient-to-br from-purple-100 via-pink-100 to-purple-200 flex items-center justify-center">
-                  <span className="text-8xl">💍</span>
-                </div>
+                <img
+                  src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F0822c9a99e90454e90fb2668b0c76933?format=webp&width=800"
+                  alt="Black Elegant Dress"
+                  className="w-full h-80 object-cover group-hover:scale-105 transition-transform duration-500 p-4"
+                />
                 <div className="absolute top-4 left-4">
-                  <Badge className="bg-purple-600 text-white">New</Badge>
+                  <Badge className="bg-black text-white">✨ New Arrival</Badge>
                 </div>
-                <div className="absolute top-4 right-4">
+                <div className="absolute top-4 right-4 flex space-x-2">
                   <Button
-                    variant="ghost"
                     size="sm"
-                    className="bg-white/80 hover:bg-white"
+                    variant="secondary"
+                    className="h-10 w-10 p-0"
                   >
-                    <Heart className="w-4 h-4" />
-                  </Button>
-                </div>
-                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-all duration-300 flex items-center justify-center opacity-0 group-hover:opacity-100">
-                  <Button
-                    onClick={() =>
-                      handleProductView({
-                        id: "diamond-ring",
-                        name: "Diamond Eternity Ring",
-                        price: 1299,
-                        image: "",
-                        category: "Jewelry",
-                      })
-                    }
-                    className="bg-white text-gray-800 hover:bg-gray-100"
-                  >
-                    Quick View
+                    <Heart className="w-5 h-5" />
                   </Button>
                 </div>
               </div>
-              <CardContent className="p-6">
-                <div className="flex justify-between items-start mb-3">
-                  <h3 className="text-xl font-bold text-gray-800">
-                    Diamond Eternity Ring
-                  </h3>
-                  <div className="text-right">
-                    <p className="text-2xl font-bold text-purple-600">$1,299</p>
-                    <p className="text-sm text-gray-500 line-through">$1,599</p>
+              <CardContent className="p-6 flex-1 flex flex-col justify-between">
+                <div>
+                  <div className="flex justify-between items-start mb-3">
+                    <h3 className="text-xl font-bold">Black Elegance Dress</h3>
+                    <span className="text-xl font-bold text-gray-800">
+                      $285
+                    </span>
+                  </div>
+                  <p className="text-gray-600 text-base mb-4">
+                    Sophisticated black dress with premium fabric and elegant
+                    silhouette
+                  </p>
+                  <div className="flex space-x-2 mb-4">
+                    <Badge variant="outline" className="text-sm">
+                      Clothing
+                    </Badge>
+                    <Badge variant="outline" className="text-sm">
+                      Premium
+                    </Badge>
                   </div>
                 </div>
-                <p className="text-gray-600 mb-4">
-                  18k gold with premium diamonds, handcrafted to perfection.
-                </p>
-                <div className="flex items-center mb-4">
-                  {[...Array(5)].map((_, i) => (
-                    <Star
-                      key={i}
-                      className="w-4 h-4 fill-yellow-400 text-yellow-400"
-                    />
-                  ))}
-                  <span className="ml-2 text-sm text-gray-500">
-                    (127 reviews)
-                  </span>
-                </div>
-                <Button
-                  onClick={() =>
-                    handleAddToCart({
-                      id: "diamond-ring",
-                      name: "Diamond Eternity Ring",
-                      price: 1299,
-                      image: "",
-                      category: "Jewelry",
-                    })
-                  }
-                  className="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white"
-                >
-                  Add to Cart
-                </Button>
-              </CardContent>
-            </Card>
-
-            {/* Product 2 */}
-            <Card className="group overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-500 border-0">
-              <div className="relative overflow-hidden">
-                <div className="w-full h-80 bg-gradient-to-br from-pink-100 via-purple-100 to-pink-200 flex items-center justify-center">
-                  <span className="text-8xl">👗</span>
-                </div>
-                <div className="absolute top-4 left-4">
-                  <Badge className="bg-pink-600 text-white">Bestseller</Badge>
-                </div>
-                <div className="absolute top-4 right-4">
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    className="bg-white/80 hover:bg-white"
-                  >
-                    <Heart className="w-4 h-4" />
-                  </Button>
-                </div>
-                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-all duration-300 flex items-center justify-center opacity-0 group-hover:opacity-100">
+                <div className="flex space-x-2">
                   <Button
                     onClick={() =>
-                      handleProductView({
-                        id: "evening-dress",
-                        name: "Silk Evening Gown",
-                        price: 899,
-                        image: "",
+                      handleAddToCart({
+                        id: "black-elegance-dress",
+                        name: "Black Elegance Dress",
+                        price: 285,
+                        image:
+                          "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F0822c9a99e90454e90fb2668b0c76933?format=webp&width=800",
                         category: "Clothing",
                       })
                     }
-                    className="bg-white text-gray-800 hover:bg-gray-100"
+                    className="flex-1 text-lg py-3 bg-gradient-to-r from-gray-700 to-black hover:from-gray-800 hover:to-gray-900"
+                  >
+                    Add to Cart
+                  </Button>
+                  <Button
+                    variant="outline"
+                    className="px-6 py-3"
+                    onClick={() =>
+                      handleProductView({
+                        id: "black-elegance-dress",
+                        name: "Black Elegance Dress",
+                        price: 285,
+                        image:
+                          "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F0822c9a99e90454e90fb2668b0c76933?format=webp&width=800",
+                        category: "Clothing",
+                        badge: "New Arrival",
+                      })
+                    }
                   >
                     Quick View
                   </Button>
                 </div>
-              </div>
-              <CardContent className="p-6">
-                <div className="flex justify-between items-start mb-3">
-                  <h3 className="text-xl font-bold text-gray-800">
-                    Silk Evening Gown
-                  </h3>
-                  <p className="text-2xl font-bold text-pink-600">$899</p>
-                </div>
-                <p className="text-gray-600 mb-4">
-                  Luxurious silk gown perfect for special occasions and events.
-                </p>
-                <div className="flex items-center mb-4">
-                  {[...Array(5)].map((_, i) => (
-                    <Star
-                      key={i}
-                      className="w-4 h-4 fill-yellow-400 text-yellow-400"
-                    />
-                  ))}
-                  <span className="ml-2 text-sm text-gray-500">
-                    (89 reviews)
-                  </span>
-                </div>
                 <Button
                   onClick={() =>
-                    handleAddToCart({
-                      id: "evening-dress",
-                      name: "Silk Evening Gown",
-                      price: 899,
-                      image: "",
+                    handleBuyNow({
+                      id: "black-elegance-dress",
+                      name: "Black Elegance Dress",
+                      price: 285,
+                      image:
+                        "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F0822c9a99e90454e90fb2668b0c76933?format=webp&width=800",
                       category: "Clothing",
                     })
                   }
-                  className="w-full bg-gradient-to-r from-pink-600 to-purple-600 hover:from-pink-700 hover:to-purple-700 text-white"
+                  className="w-full mt-2 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700"
                 >
-                  Add to Cart
+                  <CreditCard className="mr-2 w-4 h-4" />
+                  Buy Now
                 </Button>
               </CardContent>
             </Card>
 
-            {/* Product 3 */}
-            <Card className="group overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-500 border-0">
+            {/* Ocean Dreams Dress */}
+            <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-gradient-to-br from-blue-50 to-cyan-100 relative cursor-move h-[600px] flex flex-col">
               <div className="relative overflow-hidden">
-                <div className="w-full h-80 bg-gradient-to-br from-teal-100 via-emerald-100 to-teal-200 flex items-center justify-center">
-                  <span className="text-8xl">💄</span>
-                </div>
+                <img
+                  src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fa1c557bde8fe4b8bbd85882c9aaa8df3?format=webp&width=800"
+                  alt="Ocean Dreams Dress"
+                  className="w-full h-80 object-contain group-hover:scale-105 transition-transform duration-500 p-6"
+                />
                 <div className="absolute top-4 left-4">
-                  <Badge className="bg-teal-600 text-white">Limited</Badge>
+                  <Badge className="bg-blue-500 text-white">🎨 Artistic</Badge>
                 </div>
-                <div className="absolute top-4 right-4">
+                <div className="absolute top-4 right-4 flex space-x-2">
                   <Button
-                    variant="ghost"
                     size="sm"
-                    className="bg-white/80 hover:bg-white"
+                    variant="secondary"
+                    className="h-10 w-10 p-0"
                   >
-                    <Heart className="w-4 h-4" />
+                    <Heart className="w-5 h-5" />
                   </Button>
                 </div>
-                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-all duration-300 flex items-center justify-center opacity-0 group-hover:opacity-100">
+              </div>
+              <CardContent className="p-6 flex-1 flex flex-col justify-between">
+                <div>
+                  <div className="flex justify-between items-start mb-3">
+                    <h3 className="text-xl font-bold">Ocean Dreams Dress</h3>
+                    <span className="text-xl font-bold text-blue-600">
+                      $320
+                    </span>
+                  </div>
+                  <p className="text-gray-600 text-base mb-4">
+                    Stunning blue tie-dye pattern with flowing design and
+                    comfortable fit
+                  </p>
+                  <div className="flex space-x-2 mb-4">
+                    <Badge variant="outline" className="text-sm">
+                      Clothing
+                    </Badge>
+                    <Badge variant="outline" className="text-sm">
+                      Artistic
+                    </Badge>
+                  </div>
+                </div>
+                <div className="flex space-x-2">
                   <Button
                     onClick={() =>
-                      handleProductView({
-                        id: "luxury-set",
-                        name: "Luxury Beauty Set",
-                        price: 299,
-                        image: "",
-                        category: "Beauty",
+                      handleAddToCart({
+                        id: "ocean-dreams-dress",
+                        name: "Ocean Dreams Dress",
+                        price: 320,
+                        image:
+                          "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fa1c557bde8fe4b8bbd85882c9aaa8df3?format=webp&width=800",
+                        category: "Clothing",
                       })
                     }
-                    className="bg-white text-gray-800 hover:bg-gray-100"
+                    className="flex-1 text-lg py-3 bg-gradient-to-r from-blue-500 to-cyan-600 hover:from-blue-600 hover:to-cyan-700"
+                  >
+                    Add to Cart
+                  </Button>
+                  <Button
+                    variant="outline"
+                    className="px-6 py-3"
+                    onClick={() =>
+                      handleProductView({
+                        id: "ocean-dreams-dress",
+                        name: "Ocean Dreams Dress",
+                        price: 320,
+                        image:
+                          "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fa1c557bde8fe4b8bbd85882c9aaa8df3?format=webp&width=800",
+                        category: "Clothing",
+                        badge: "Artistic",
+                      })
+                    }
                   >
                     Quick View
                   </Button>
                 </div>
-              </div>
-              <CardContent className="p-6">
-                <div className="flex justify-between items-start mb-3">
-                  <h3 className="text-xl font-bold text-gray-800">
-                    Luxury Beauty Set
-                  </h3>
-                  <p className="text-2xl font-bold text-teal-600">$299</p>
+                <Button
+                  onClick={() =>
+                    handleBuyNow({
+                      id: "ocean-dreams-dress",
+                      name: "Ocean Dreams Dress",
+                      price: 320,
+                      image:
+                        "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fa1c557bde8fe4b8bbd85882c9aaa8df3?format=webp&width=800",
+                      category: "Clothing",
+                    })
+                  }
+                  className="w-full mt-2 bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700"
+                >
+                  <CreditCard className="mr-2 w-4 h-4" />
+                  Buy Now
+                </Button>
+              </CardContent>
+            </Card>
+
+            {/* Rainbow Burst Scarf */}
+            <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-gradient-to-br from-yellow-50 to-orange-100 relative cursor-move h-[600px] flex flex-col">
+              <div className="relative overflow-hidden">
+                <img
+                  src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F1856dd4a29f54d25aab2a1f95437b145?format=webp&width=800"
+                  alt="Rainbow Burst Scarf"
+                  className="w-full h-80 object-contain group-hover:scale-105 transition-transform duration-500 p-6"
+                />
+                <div className="absolute top-4 left-4">
+                  <Badge className="bg-gradient-to-r from-red-500 via-yellow-500 to-purple-500 text-white">
+                    🌈 Rainbow
+                  </Badge>
                 </div>
-                <p className="text-gray-600 mb-4">
-                  Complete skincare and makeup collection with premium
-                  ingredients.
-                </p>
-                <div className="flex items-center mb-4">
-                  {[...Array(5)].map((_, i) => (
-                    <Star
-                      key={i}
-                      className="w-4 h-4 fill-yellow-400 text-yellow-400"
-                    />
-                  ))}
-                  <span className="ml-2 text-sm text-gray-500">
-                    (234 reviews)
-                  </span>
+                <div className="absolute top-4 right-4 flex space-x-2">
+                  <Button
+                    size="sm"
+                    variant="secondary"
+                    className="h-10 w-10 p-0"
+                  >
+                    <Heart className="w-5 h-5" />
+                  </Button>
+                </div>
+              </div>
+              <CardContent className="p-6 flex-1 flex flex-col justify-between">
+                <div>
+                  <div className="flex justify-between items-start mb-3">
+                    <h3 className="text-xl font-bold">Rainbow Burst Scarf</h3>
+                    <span className="text-xl font-bold text-orange-600">
+                      $185
+                    </span>
+                  </div>
+                  <p className="text-gray-600 text-base mb-4">
+                    Vibrant rainbow tie-dye scarf with soft fabric and stunning
+                    color blend
+                  </p>
+                  <div className="flex space-x-2 mb-4">
+                    <Badge variant="outline" className="text-sm">
+                      Accessories
+                    </Badge>
+                    <Badge variant="outline" className="text-sm">
+                      Colorful
+                    </Badge>
+                  </div>
+                </div>
+                <div className="flex space-x-2">
+                  <Button
+                    onClick={() =>
+                      handleAddToCart({
+                        id: "rainbow-burst-scarf",
+                        name: "Rainbow Burst Scarf",
+                        price: 185,
+                        image:
+                          "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F1856dd4a29f54d25aab2a1f95437b145?format=webp&width=800",
+                        category: "Shoes & Accessories",
+                      })
+                    }
+                    className="flex-1 text-lg py-3 bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-600 hover:to-red-700"
+                  >
+                    Add to Cart
+                  </Button>
+                  <Button
+                    variant="outline"
+                    className="px-6 py-3"
+                    onClick={() =>
+                      handleProductView({
+                        id: "rainbow-burst-scarf",
+                        name: "Rainbow Burst Scarf",
+                        price: 185,
+                        image:
+                          "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F1856dd4a29f54d25aab2a1f95437b145?format=webp&width=800",
+                        category: "Shoes & Accessories",
+                        badge: "Rainbow",
+                      })
+                    }
+                  >
+                    Quick View
+                  </Button>
                 </div>
                 <Button
                   onClick={() =>
-                    handleAddToCart({
-                      id: "luxury-set",
-                      name: "Luxury Beauty Set",
-                      price: 299,
-                      image: "",
-                      category: "Beauty",
+                    handleBuyNow({
+                      id: "rainbow-burst-scarf",
+                      name: "Rainbow Burst Scarf",
+                      price: 185,
+                      image:
+                        "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F1856dd4a29f54d25aab2a1f95437b145?format=webp&width=800",
+                      category: "Shoes & Accessories",
                     })
                   }
-                  className="w-full bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-700 hover:to-emerald-700 text-white"
+                  className="w-full mt-2 bg-gradient-to-r from-orange-600 to-red-600 hover:from-orange-700 hover:to-red-700"
                 >
-                  Add to Cart
+                  <CreditCard className="mr-2 w-4 h-4" />
+                  Buy Now
+                </Button>
+              </CardContent>
+            </Card>
+
+            {/* Azure Pattern Top */}
+            <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-gradient-to-br from-teal-50 to-blue-100 relative cursor-move h-[600px] flex flex-col">
+              <div className="relative overflow-hidden">
+                <img
+                  src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F96d971342d9f489a899785b4254dba6c?format=webp&width=800"
+                  alt="Azure Pattern Top"
+                  className="w-full h-80 object-contain group-hover:scale-105 transition-transform duration-500 p-6"
+                />
+                <div className="absolute top-4 left-4">
+                  <Badge className="bg-teal-500 text-white">🌊 Pattern</Badge>
+                </div>
+                <div className="absolute top-4 right-4 flex space-x-2">
+                  <Button
+                    size="sm"
+                    variant="secondary"
+                    className="h-10 w-10 p-0"
+                  >
+                    <Heart className="w-5 h-5" />
+                  </Button>
+                </div>
+              </div>
+              <CardContent className="p-6 flex-1 flex flex-col justify-between">
+                <div>
+                  <div className="flex justify-between items-start mb-3">
+                    <h3 className="text-xl font-bold">Azure Pattern Top</h3>
+                    <span className="text-xl font-bold text-teal-600">
+                      $245
+                    </span>
+                  </div>
+                  <p className="text-gray-600 text-base mb-4">
+                    Intricate blue pattern design with comfortable fit and
+                    elegant style
+                  </p>
+                  <div className="flex space-x-2 mb-4">
+                    <Badge variant="outline" className="text-sm">
+                      Clothing
+                    </Badge>
+                    <Badge variant="outline" className="text-sm">
+                      Patterned
+                    </Badge>
+                  </div>
+                </div>
+                <div className="flex space-x-2">
+                  <Button
+                    onClick={() =>
+                      handleAddToCart({
+                        id: "azure-pattern-top",
+                        name: "Azure Pattern Top",
+                        price: 245,
+                        image:
+                          "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F96d971342d9f489a899785b4254dba6c?format=webp&width=800",
+                        category: "Clothing",
+                      })
+                    }
+                    className="flex-1 text-lg py-3 bg-gradient-to-r from-teal-500 to-blue-600 hover:from-teal-600 hover:to-blue-700"
+                  >
+                    Add to Cart
+                  </Button>
+                  <Button
+                    variant="outline"
+                    className="px-6 py-3"
+                    onClick={() =>
+                      handleProductView({
+                        id: "azure-pattern-top",
+                        name: "Azure Pattern Top",
+                        price: 245,
+                        image:
+                          "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F96d971342d9f489a899785b4254dba6c?format=webp&width=800",
+                        category: "Clothing",
+                        badge: "Pattern",
+                      })
+                    }
+                  >
+                    Quick View
+                  </Button>
+                </div>
+                <Button
+                  onClick={() =>
+                    handleBuyNow({
+                      id: "azure-pattern-top",
+                      name: "Azure Pattern Top",
+                      price: 245,
+                      image:
+                        "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F96d971342d9f489a899785b4254dba6c?format=webp&width=800",
+                      category: "Clothing",
+                    })
+                  }
+                  className="w-full mt-2 bg-gradient-to-r from-teal-600 to-blue-600 hover:from-teal-700 hover:to-blue-700"
+                >
+                  <CreditCard className="mr-2 w-4 h-4" />
+                  Buy Now
+                </Button>
+              </CardContent>
+            </Card>
+
+            {/* Classic Plaid Robe */}
+            <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-gradient-to-br from-red-50 to-rose-100 relative cursor-move h-[600px] flex flex-col">
+              <div className="relative overflow-hidden">
+                <img
+                  src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F43bf2e35e44b458fb944c73fb35a5605?format=webp&width=800"
+                  alt="Classic Plaid Robe"
+                  className="w-full h-80 object-contain group-hover:scale-105 transition-transform duration-500 p-6"
+                />
+                <div className="absolute top-4 left-4">
+                  <Badge className="bg-red-500 text-white">🏠 Comfort</Badge>
+                </div>
+                <div className="absolute top-4 right-4 flex space-x-2">
+                  <Button
+                    size="sm"
+                    variant="secondary"
+                    className="h-10 w-10 p-0"
+                  >
+                    <Heart className="w-5 h-5" />
+                  </Button>
+                </div>
+              </div>
+              <CardContent className="p-6 flex-1 flex flex-col justify-between">
+                <div>
+                  <div className="flex justify-between items-start mb-3">
+                    <h3 className="text-xl font-bold">Classic Plaid Robe</h3>
+                    <span className="text-xl font-bold text-red-600">$165</span>
+                  </div>
+                  <p className="text-gray-600 text-base mb-4">
+                    Cozy red plaid robe perfect for relaxing at home with
+                    premium comfort
+                  </p>
+                  <div className="flex space-x-2 mb-4">
+                    <Badge variant="outline" className="text-sm">
+                      Home & Kitchen
+                    </Badge>
+                    <Badge variant="outline" className="text-sm">
+                      Comfort
+                    </Badge>
+                  </div>
+                </div>
+                <div className="flex space-x-2">
+                  <Button
+                    onClick={() =>
+                      handleAddToCart({
+                        id: "classic-plaid-robe",
+                        name: "Classic Plaid Robe",
+                        price: 165,
+                        image:
+                          "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F43bf2e35e44b458fb944c73fb35a5605?format=webp&width=800",
+                        category: "Home & Kitchen",
+                      })
+                    }
+                    className="flex-1 text-lg py-3 bg-gradient-to-r from-red-500 to-rose-600 hover:from-red-600 hover:to-rose-700"
+                  >
+                    Add to Cart
+                  </Button>
+                  <Button
+                    variant="outline"
+                    className="px-6 py-3"
+                    onClick={() =>
+                      handleProductView({
+                        id: "classic-plaid-robe",
+                        name: "Classic Plaid Robe",
+                        price: 165,
+                        image:
+                          "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F43bf2e35e44b458fb944c73fb35a5605?format=webp&width=800",
+                        category: "Home & Kitchen",
+                        badge: "Comfort",
+                      })
+                    }
+                  >
+                    Quick View
+                  </Button>
+                </div>
+                <Button
+                  onClick={() =>
+                    handleBuyNow({
+                      id: "classic-plaid-robe",
+                      name: "Classic Plaid Robe",
+                      price: 165,
+                      image:
+                        "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F43bf2e35e44b458fb944c73fb35a5605?format=webp&width=800",
+                      category: "Home & Kitchen",
+                    })
+                  }
+                  className="w-full mt-2 bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-700 hover:to-rose-700"
+                >
+                  <CreditCard className="mr-2 w-4 h-4" />
+                  Buy Now
                 </Button>
               </CardContent>
             </Card>
@@ -619,96 +765,834 @@ function Index() {
         </div>
       </section>
 
-      {/* Brand Story */}
-      <section className="py-20 bg-gradient-to-r from-purple-900 to-pink-900 text-white">
+      {/* New Arrivals Section */}
+      <section className="py-20 bg-gradient-to-br from-pink-50 via-purple-50 to-pink-100">
         <div className="container mx-auto px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            <div>
-              <Badge className="mb-6 bg-white/20 text-white border-white/30">
-                Our Story
-              </Badge>
-              <h2 className="text-4xl md:text-5xl font-bold mb-8">
-                Crafting Beauty Since 2020
-              </h2>
-              <p className="text-xl mb-8 text-purple-100 leading-relaxed">
-                From humble beginnings to becoming a beacon of luxury and
-                elegance, Lilly's has been dedicated to bringing you the finest
-                in fashion, jewelry, and lifestyle products.
-              </p>
-              <div className="space-y-6">
-                <div className="flex items-center space-x-4">
-                  <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center">
-                    <Award className="w-6 h-6" />
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-lg">Premium Quality</h4>
-                    <p className="text-purple-200">
-                      Every item is carefully selected and quality tested
-                    </p>
-                  </div>
-                </div>
-                <div className="flex items-center space-x-4">
-                  <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center">
-                    <Users className="w-6 h-6" />
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-lg">Customer Focused</h4>
-                    <p className="text-purple-200">
-                      Your satisfaction is our top priority
-                    </p>
-                  </div>
-                </div>
-                <div className="flex items-center space-x-4">
-                  <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center">
-                    <Sparkles className="w-6 h-6" />
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-lg">
-                      Innovative Designs
-                    </h4>
-                    <p className="text-purple-200">
-                      Unique pieces that set trends
-                    </p>
-                  </div>
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
+              New Arrivals
+            </h2>
+            <p className="text-xl text-gray-700 max-w-3xl mx-auto">
+              Fresh arrivals from our latest collections, featuring innovative
+              designs and seasonal favorites
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 lg:gap-8">
+            {/* Ocean Dreams Collection */}
+            <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-pink-50/50 relative cursor-move">
+              <div className="relative overflow-hidden">
+                <img
+                  src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fa1c557bde8fe4b8bbd85882c9aaa8df3?format=webp&width=800"
+                  alt="Ocean Dreams Collection"
+                  className="w-full h-80 object-contain group-hover:scale-105 transition-transform duration-500 p-4"
+                />
+                <div className="absolute top-3 left-3">
+                  <Badge className="bg-green-500 text-white text-sm">
+                    ✨ Just Added
+                  </Badge>
                 </div>
               </div>
-            </div>
-            <div className="relative">
-              <div className="aspect-square bg-gradient-to-br from-purple-600 to-pink-600 rounded-3xl p-8 shadow-2xl">
-                <div className="h-full bg-white/10 rounded-2xl backdrop-blur-sm flex items-center justify-center">
-                  <div className="text-center">
-                    <div className="text-6xl mb-4">✨</div>
-                    <h3 className="text-2xl font-bold mb-4">10,000+</h3>
-                    <p className="text-purple-200">Happy Customers</p>
-                  </div>
+              <CardContent className="p-4">
+                <h3 className="text-lg font-bold mb-2">
+                  Ocean Dreams Collection
+                </h3>
+                <p className="text-gray-600 text-sm mb-3">
+                  Flowing designs inspired by ocean waves
+                </p>
+                <span className="text-lg font-bold text-primary">$320</span>
+                <div className="flex space-x-2 mt-3">
+                  <Button
+                    onClick={() =>
+                      handleAddToCart({
+                        id: "ocean-dreams-collection",
+                        name: "Ocean Dreams Collection",
+                        price: 320,
+                        image:
+                          "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fa1c557bde8fe4b8bbd85882c9aaa8df3?format=webp&width=800",
+                        category: "Clothing",
+                      })
+                    }
+                    className="flex-1 bg-blue-500 hover:bg-blue-600"
+                  >
+                    Add to Cart
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() =>
+                      handleProductView({
+                        id: "ocean-dreams-collection",
+                        name: "Ocean Dreams Collection",
+                        price: 320,
+                        image:
+                          "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fa1c557bde8fe4b8bbd85882c9aaa8df3?format=webp&width=800",
+                        category: "Clothing",
+                        badge: "Just Added",
+                      })
+                    }
+                  >
+                    Quick View
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Rainbow Burst Collection */}
+            <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-pink-50/50 relative cursor-move">
+              <div className="relative overflow-hidden">
+                <img
+                  src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F1856dd4a29f54d25aab2a1f95437b145?format=webp&width=800"
+                  alt="Rainbow Burst Collection"
+                  className="w-full h-80 object-contain group-hover:scale-105 transition-transform duration-500 p-4"
+                />
+                <div className="absolute top-3 left-3">
+                  <Badge className="bg-green-500 text-white text-sm">
+                    ✨ Just Added
+                  </Badge>
                 </div>
               </div>
-            </div>
+              <CardContent className="p-4">
+                <h3 className="text-lg font-bold mb-2">
+                  Rainbow Burst Collection
+                </h3>
+                <p className="text-gray-600 text-sm mb-3">
+                  Vibrant colors that celebrate life
+                </p>
+                <span className="text-lg font-bold text-primary">$185</span>
+                <div className="flex space-x-2 mt-3">
+                  <Button
+                    onClick={() =>
+                      handleAddToCart({
+                        id: "rainbow-burst-collection",
+                        name: "Rainbow Burst Collection",
+                        price: 185,
+                        image:
+                          "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F1856dd4a29f54d25aab2a1f95437b145?format=webp&width=800",
+                        category: "Clothing",
+                      })
+                    }
+                    className="flex-1 bg-orange-500 hover:bg-orange-600"
+                  >
+                    Add to Cart
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() =>
+                      handleProductView({
+                        id: "rainbow-burst-collection",
+                        name: "Rainbow Burst Collection",
+                        price: 185,
+                        image:
+                          "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F1856dd4a29f54d25aab2a1f95437b145?format=webp&width=800",
+                        category: "Clothing",
+                        badge: "Just Added",
+                      })
+                    }
+                  >
+                    Quick View
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Azure Pattern Collection */}
+            <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-pink-50/50 relative cursor-move">
+              <div className="relative overflow-hidden">
+                <img
+                  src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F96d971342d9f489a899785b4254dba6c?format=webp&width=800"
+                  alt="Azure Pattern Collection"
+                  className="w-full h-80 object-contain group-hover:scale-105 transition-transform duration-500 p-4"
+                />
+                <div className="absolute top-3 left-3">
+                  <Badge className="bg-green-500 text-white text-sm">
+                    ✨ Just Added
+                  </Badge>
+                </div>
+              </div>
+              <CardContent className="p-4">
+                <h3 className="text-lg font-bold mb-2">
+                  Azure Pattern Collection
+                </h3>
+                <p className="text-gray-600 text-sm mb-3">
+                  Intricate patterns with modern appeal
+                </p>
+                <span className="text-lg font-bold text-primary">$245</span>
+                <div className="flex space-x-2 mt-3">
+                  <Button
+                    onClick={() =>
+                      handleAddToCart({
+                        id: "azure-pattern-collection",
+                        name: "Azure Pattern Collection",
+                        price: 245,
+                        image:
+                          "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F96d971342d9f489a899785b4254dba6c?format=webp&width=800",
+                        category: "Clothing",
+                      })
+                    }
+                    className="flex-1 bg-blue-500 hover:bg-blue-600"
+                  >
+                    Add to Cart
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() =>
+                      handleProductView({
+                        id: "azure-pattern-collection",
+                        name: "Azure Pattern Collection",
+                        price: 245,
+                        image:
+                          "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F96d971342d9f489a899785b4254dba6c?format=webp&width=800",
+                        category: "Clothing",
+                        badge: "Just Added",
+                      })
+                    }
+                  >
+                    Quick View
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Classic Comfort Collection */}
+            <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-pink-50/50 relative cursor-move">
+              <div className="relative overflow-hidden">
+                <img
+                  src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F43bf2e35e44b458fb944c73fb35a5605?format=webp&width=800"
+                  alt="Classic Comfort Collection"
+                  className="w-full h-80 object-contain group-hover:scale-105 transition-transform duration-500 p-4"
+                />
+                <div className="absolute top-3 left-3">
+                  <Badge className="bg-green-500 text-white text-sm">
+                    ✨ Just Added
+                  </Badge>
+                </div>
+              </div>
+              <CardContent className="p-4">
+                <h3 className="text-lg font-bold mb-2">
+                  Classic Comfort Collection
+                </h3>
+                <p className="text-gray-600 text-sm mb-3">
+                  Timeless comfort for everyday wear
+                </p>
+                <span className="text-lg font-bold text-primary">$165</span>
+                <div className="flex space-x-2 mt-3">
+                  <Button
+                    onClick={() =>
+                      handleAddToCart({
+                        id: "classic-comfort-collection",
+                        name: "Classic Comfort Collection",
+                        price: 165,
+                        image:
+                          "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F43bf2e35e44b458fb944c73fb35a5605?format=webp&width=800",
+                        category: "Home & Kitchen",
+                      })
+                    }
+                    className="flex-1 bg-red-500 hover:bg-red-600"
+                  >
+                    Add to Cart
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() =>
+                      handleProductView({
+                        id: "classic-comfort-collection",
+                        name: "Classic Comfort Collection",
+                        price: 165,
+                        image:
+                          "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F43bf2e35e44b458fb944c73fb35a5605?format=webp&width=800",
+                        category: "Home & Kitchen",
+                        badge: "Just Added",
+                      })
+                    }
+                  >
+                    Quick View
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Black Elegance Collection */}
+            <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-pink-50/50 relative cursor-move">
+              <div className="relative overflow-hidden">
+                <img
+                  src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F0822c9a99e90454e90fb2668b0c76933?format=webp&width=800"
+                  alt="Black Elegance Collection"
+                  className="w-full h-80 object-cover group-hover:scale-105 transition-transform duration-500 p-4"
+                />
+                <div className="absolute top-3 left-3">
+                  <Badge className="bg-green-500 text-white text-sm">
+                    ✨ Just Added
+                  </Badge>
+                </div>
+              </div>
+              <CardContent className="p-4">
+                <h3 className="text-lg font-bold mb-2">
+                  Black Elegance Collection
+                </h3>
+                <p className="text-gray-600 text-sm mb-3">
+                  Sophisticated and timeless elegance
+                </p>
+                <span className="text-lg font-bold text-primary">$285</span>
+                <div className="flex space-x-2 mt-3">
+                  <Button
+                    onClick={() =>
+                      handleAddToCart({
+                        id: "black-elegance-collection",
+                        name: "Black Elegance Collection",
+                        price: 285,
+                        image:
+                          "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F0822c9a99e90454e90fb2668b0c76933?format=webp&width=800",
+                        category: "Clothing",
+                      })
+                    }
+                    className="flex-1 bg-gray-700 hover:bg-gray-800"
+                  >
+                    Add to Cart
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() =>
+                      handleProductView({
+                        id: "black-elegance-collection",
+                        name: "Black Elegance Collection",
+                        price: 285,
+                        image:
+                          "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F0822c9a99e90454e90fb2668b0c76933?format=webp&width=800",
+                        category: "Clothing",
+                        badge: "Just Added",
+                      })
+                    }
+                  >
+                    Quick View
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Premium Showcase Section */}
+      <section className="py-24 bg-gradient-to-br from-slate-100 via-gray-100 to-slate-200">
+        <div className="container mx-auto px-6">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-slate-800 to-gray-600 bg-clip-text text-transparent">
+              Premium Showcase
+            </h2>
+            <p className="text-xl text-gray-700 max-w-3xl mx-auto">
+              Discover our most exclusive pieces featuring the latest designs
+              and premium materials from top collections
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
+            {/* Blue Daisy Dress */}
+            <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-gradient-to-br from-blue-50 to-indigo-100 relative cursor-move">
+              <div className="relative overflow-hidden">
+                <img
+                  src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fc15060186fc94e5586b70291e8647e98?format=webp&width=800"
+                  alt="Blue Daisy Summer Dress"
+                  className="w-full h-80 object-contain group-hover:scale-105 transition-transform duration-500 p-4"
+                />
+                <div className="absolute top-3 left-3">
+                  <Badge className="bg-blue-500 text-white text-sm">
+                    🌼 Floral
+                  </Badge>
+                </div>
+              </div>
+              <CardContent className="p-4">
+                <h3 className="text-lg font-bold mb-2">Blue Daisy Dress</h3>
+                <p className="text-gray-600 text-sm mb-3">
+                  Summer elegance with daisy embellishments
+                </p>
+                <span className="text-lg font-bold text-blue-600">$295</span>
+                <div className="flex space-x-2 mt-3">
+                  <Button
+                    onClick={() =>
+                      handleAddToCart({
+                        id: "blue-daisy-dress",
+                        name: "Blue Daisy Dress",
+                        price: 295,
+                        image:
+                          "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fc15060186fc94e5586b70291e8647e98?format=webp&width=800",
+                        category: "Clothing",
+                      })
+                    }
+                    className="flex-1 bg-blue-500 hover:bg-blue-600"
+                  >
+                    Add to Cart
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() =>
+                      handleProductView({
+                        id: "blue-daisy-dress",
+                        name: "Blue Daisy Dress",
+                        price: 295,
+                        image:
+                          "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fc15060186fc94e5586b70291e8647e98?format=webp&width=800",
+                        category: "Clothing",
+                        badge: "New Addition",
+                      })
+                    }
+                  >
+                    Quick View
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Silver Metallic Dress */}
+            <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-gradient-to-br from-gray-50 to-slate-100 relative cursor-move">
+              <div className="relative overflow-hidden">
+                <img
+                  src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Ff8c285ee3c4c4d97ac1282d61ad30f7d?format=webp&width=800"
+                  alt="Silver Metallic Dress"
+                  className="w-full h-80 object-contain group-hover:scale-105 transition-transform duration-500 p-4"
+                />
+                <div className="absolute top-3 left-3">
+                  <Badge className="bg-gray-700 text-white text-sm">
+                    ✨ Metallic
+                  </Badge>
+                </div>
+              </div>
+              <CardContent className="p-4">
+                <h3 className="text-lg font-bold mb-2">
+                  Silver Metallic Dress
+                </h3>
+                <p className="text-gray-600 text-sm mb-3">
+                  Stunning metallic finish for special occasions
+                </p>
+                <span className="text-lg font-bold text-gray-700">$385</span>
+                <div className="flex space-x-2 mt-3">
+                  <Button
+                    onClick={() =>
+                      handleAddToCart({
+                        id: "silver-metallic-dress",
+                        name: "Silver Metallic Dress",
+                        price: 385,
+                        image:
+                          "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Ff8c285ee3c4c4d97ac1282d61ad30f7d?format=webp&width=800",
+                        category: "Clothing",
+                      })
+                    }
+                    className="flex-1 bg-gray-700 hover:bg-gray-800"
+                  >
+                    Add to Cart
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() =>
+                      handleProductView({
+                        id: "silver-metallic-dress",
+                        name: "Silver Metallic Dress",
+                        price: 385,
+                        image:
+                          "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Ff8c285ee3c4c4d97ac1282d61ad30f7d?format=webp&width=800",
+                        category: "Clothing",
+                        badge: "Metallic",
+                      })
+                    }
+                  >
+                    Quick View
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Navy Floral Shorts */}
+            <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-gradient-to-br from-blue-50 to-blue-100 relative cursor-move">
+              <div className="relative overflow-hidden">
+                <img
+                  src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F3369878a736a4948877a7c9df2752887?format=webp&width=800"
+                  alt="Navy Floral Shorts"
+                  className="w-full h-80 object-contain group-hover:scale-105 transition-transform duration-500 p-4"
+                />
+                <div className="absolute top-3 left-3">
+                  <Badge className="bg-blue-700 text-white text-sm">
+                    🌸 Navy Floral
+                  </Badge>
+                </div>
+              </div>
+              <CardContent className="p-4">
+                <h3 className="text-lg font-bold mb-2">Navy Floral Shorts</h3>
+                <p className="text-gray-600 text-sm mb-3">
+                  Comfortable shorts with delicate floral print
+                </p>
+                <span className="text-lg font-bold text-blue-700">$145</span>
+                <div className="flex space-x-2 mt-3">
+                  <Button
+                    onClick={() =>
+                      handleAddToCart({
+                        id: "navy-floral-shorts",
+                        name: "Navy Floral Shorts",
+                        price: 145,
+                        image:
+                          "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F3369878a736a4948877a7c9df2752887?format=webp&width=800",
+                        category: "Clothing",
+                      })
+                    }
+                    className="flex-1 bg-blue-600 hover:bg-blue-700"
+                  >
+                    Add to Cart
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() =>
+                      handleProductView({
+                        id: "navy-floral-shorts",
+                        name: "Navy Floral Shorts",
+                        price: 145,
+                        image:
+                          "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F3369878a736a4948877a7c9df2752887?format=webp&width=800",
+                        category: "Clothing",
+                        badge: "Navy Floral",
+                      })
+                    }
+                  >
+                    Quick View
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Ice Chill Deodorant */}
+            <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-gradient-to-br from-cyan-50 to-blue-100 relative cursor-move">
+              <div className="relative overflow-hidden">
+                <img
+                  src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fb48aaef84c5d4e5fa9960bc14ba3849e?format=webp&width=800"
+                  alt="AXE Ice Chill Deodorant"
+                  className="w-full h-80 object-contain group-hover:scale-105 transition-transform duration-500 p-4"
+                />
+                <div className="absolute top-3 left-3">
+                  <Badge className="bg-cyan-500 text-white text-sm">
+                    ❄️ Fresh
+                  </Badge>
+                </div>
+              </div>
+              <CardContent className="p-4">
+                <h3 className="text-lg font-bold mb-2">Ice Chill Deodorant</h3>
+                <p className="text-gray-600 text-sm mb-3">
+                  48hr non-stop freshness with cooling effect
+                </p>
+                <span className="text-lg font-bold text-cyan-600">$12</span>
+                <div className="flex space-x-2 mt-3">
+                  <Button
+                    onClick={() =>
+                      handleAddToCart({
+                        id: "ice-chill-deodorant",
+                        name: "Ice Chill Deodorant",
+                        price: 12,
+                        image:
+                          "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fb48aaef84c5d4e5fa9960bc14ba3849e?format=webp&width=800",
+                        category: "Beauty",
+                      })
+                    }
+                    className="flex-1 bg-cyan-500 hover:bg-cyan-600"
+                  >
+                    Add to Cart
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() =>
+                      handleProductView({
+                        id: "ice-chill-deodorant",
+                        name: "Ice Chill Deodorant",
+                        price: 12,
+                        image:
+                          "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fb48aaef84c5d4e5fa9960bc14ba3849e?format=webp&width=800",
+                        category: "Beauty",
+                        badge: "Fresh",
+                      })
+                    }
+                  >
+                    Quick View
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Blue Geometric Tie */}
+            <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-gradient-to-br from-blue-50 to-indigo-100 relative cursor-move">
+              <div className="relative overflow-hidden">
+                <img
+                  src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fec6faad76e0a4127a1b1793b6e79281f?format=webp&width=800"
+                  alt="Blue Geometric Tie"
+                  className="w-full h-80 object-contain group-hover:scale-105 transition-transform duration-500 p-4"
+                />
+                <div className="absolute top-3 left-3">
+                  <Badge className="bg-blue-600 text-white text-sm">
+                    👔 Formal
+                  </Badge>
+                </div>
+              </div>
+              <CardContent className="p-4">
+                <h3 className="text-lg font-bold mb-2">Blue Geometric Tie</h3>
+                <p className="text-gray-600 text-sm mb-3">
+                  Professional geometric pattern tie
+                </p>
+                <span className="text-lg font-bold text-blue-600">$65</span>
+                <div className="flex space-x-2 mt-3">
+                  <Button
+                    onClick={() =>
+                      handleAddToCart({
+                        id: "blue-geometric-tie",
+                        name: "Blue Geometric Tie",
+                        price: 65,
+                        image:
+                          "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fec6faad76e0a4127a1b1793b6e79281f?format=webp&width=800",
+                        category: "Shoes & Accessories",
+                      })
+                    }
+                    className="flex-1 bg-blue-600 hover:bg-blue-700"
+                  >
+                    Add to Cart
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() =>
+                      handleProductView({
+                        id: "blue-geometric-tie",
+                        name: "Blue Geometric Tie",
+                        price: 65,
+                        image:
+                          "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fec6faad76e0a4127a1b1793b6e79281f?format=webp&width=800",
+                        category: "Shoes & Accessories",
+                        badge: "Formal",
+                      })
+                    }
+                  >
+                    Quick View
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Signature Collections */}
+      <section className="py-24 bg-gradient-to-br from-purple-50 via-pink-50 to-purple-100">
+        <div className="container mx-auto px-6">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
+              Signature Collections
+            </h2>
+            <p className="text-xl text-gray-700 max-w-3xl mx-auto">
+              Explore our curated collections that define style and elegance
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 xl:gap-10">
+            {/* Jewelry Collection */}
+            <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-gradient-to-br from-purple-50 to-indigo-100 relative h-[420px]">
+              <div className="p-8 h-full flex flex-col justify-between relative overflow-hidden">
+                <div className="absolute top-4 right-4 opacity-60">
+                  <img
+                    src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F1f6c37f90fc2472898c26d3667a06f9a?format=webp&width=800"
+                    alt="Rose gold leaf ring"
+                    className="w-24 h-24 object-contain rounded-lg"
+                  />
+                </div>
+                <div>
+                  <Badge className="mb-4 bg-purple-500 text-white border-none text-base px-4 py-2">
+                    💍 Jewelry
+                  </Badge>
+                  <h3 className="text-2xl xl:text-3xl font-bold mb-4 text-gray-800">
+                    Timeless Elegance
+                  </h3>
+                  <p className="text-gray-600 text-lg leading-relaxed">
+                    Exquisite jewelry pieces that capture the essence of luxury
+                    and sophistication.
+                  </p>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-lg font-semibold text-purple-600">
+                    From $49
+                  </span>
+                  <Link to="/shop/jewelry">
+                    <Button className="bg-purple-500 text-white hover:bg-white hover:text-purple-500 transition-colors border border-purple-300 text-lg px-6 py-3">
+                      Shop Now
+                    </Button>
+                  </Link>
+                </div>
+              </div>
+            </Card>
+
+            {/* Home Essentials Collection */}
+            <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-gradient-to-br from-green-50 to-emerald-100 relative h-[420px]">
+              <div className="p-8 h-full flex flex-col justify-between relative overflow-hidden">
+                <div className="absolute top-4 right-4 opacity-60">
+                  <img
+                    src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F0f43091f365e460b91e2b579d5eaf844?format=webp&width=800"
+                    alt="Copper patterned handbag"
+                    className="w-24 h-24 object-contain rounded-lg"
+                  />
+                </div>
+                <div>
+                  <Badge className="mb-4 bg-green-500 text-white border-none text-base px-4 py-2">
+                    🧴 Home Essentials
+                  </Badge>
+                  <h3 className="text-2xl xl:text-3xl font-bold mb-4 text-gray-800">
+                    Daily Essentials
+                  </h3>
+                  <p className="text-gray-600 text-lg leading-relaxed">
+                    Premium home care products and essentials for everyday
+                    comfort and cleanliness.
+                  </p>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-lg font-semibold text-green-600">
+                    From $15
+                  </span>
+                  <Link to="/shop/home-kitchen">
+                    <Button className="bg-green-500 text-white hover:bg-white hover:text-green-500 transition-colors border border-green-300 text-lg px-6 py-3">
+                      Shop Now
+                    </Button>
+                  </Link>
+                </div>
+              </div>
+            </Card>
+
+            {/* Clothing Collection */}
+            <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-gradient-to-br from-pink-50 to-rose-100 relative h-[420px]">
+              <div className="p-8 h-full flex flex-col justify-between relative overflow-hidden">
+                <div className="absolute top-4 right-4 opacity-60">
+                  <img
+                    src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F0822c9a99e90454e90fb2668b0c76933?format=webp&width=800"
+                    alt="Black elegance dress"
+                    className="w-24 h-24 object-cover rounded-lg"
+                  />
+                </div>
+                <div>
+                  <Badge className="mb-4 bg-pink-500 text-white border-none text-base px-4 py-2">
+                    👗 Clothing
+                  </Badge>
+                  <h3 className="text-2xl xl:text-3xl font-bold mb-4 text-gray-800">
+                    Fashion Forward
+                  </h3>
+                  <p className="text-gray-600 text-lg leading-relaxed">
+                    Contemporary clothing that blends comfort with cutting-edge
+                    style.
+                  </p>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-lg font-semibold text-pink-600">
+                    From $89
+                  </span>
+                  <Link to="/shop/clothing">
+                    <Button className="bg-pink-500 text-white hover:bg-white hover:text-pink-500 transition-colors border border-pink-300 text-lg px-6 py-3">
+                      Shop Now
+                    </Button>
+                  </Link>
+                </div>
+              </div>
+            </Card>
+
+            {/* Shoes & Accessories Collection */}
+            <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-gradient-to-br from-amber-50 to-orange-100 relative h-[420px]">
+              <div className="p-8 h-full flex flex-col justify-between relative overflow-hidden">
+                <div className="absolute top-4 right-4 opacity-60">
+                  <img
+                    src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F1a0cb14df57a4bb2931b570136ea5010?format=webp&width=800"
+                    alt="Red luxury handbag"
+                    className="w-24 h-24 object-contain rounded-lg"
+                  />
+                </div>
+                <div>
+                  <Badge className="mb-4 bg-amber-500 text-white border-none text-base px-4 py-2">
+                    👜 Accessories
+                  </Badge>
+                  <h3 className="text-2xl xl:text-3xl font-bold mb-4 text-gray-800">
+                    Perfect Finish
+                  </h3>
+                  <p className="text-gray-600 text-lg leading-relaxed">
+                    Complete your look with our curated selection of shoes and
+                    accessories.
+                  </p>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-lg font-semibold text-amber-600">
+                    From $35
+                  </span>
+                  <Link to="/shop/shoes-accessories">
+                    <Button className="bg-amber-500 text-white hover:bg-white hover:text-amber-500 transition-colors border border-amber-300 text-lg px-6 py-3">
+                      Shop Now
+                    </Button>
+                  </Link>
+                </div>
+              </div>
+            </Card>
+
+            {/* Beauty Collection */}
+            <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-gradient-to-br from-teal-50 to-cyan-100 relative h-[420px]">
+              <div className="p-8 h-full flex flex-col justify-between relative overflow-hidden">
+                <div className="absolute top-4 right-4 opacity-60">
+                  <img
+                    src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fb48aaef84c5d4e5fa9960bc14ba3849e?format=webp&width=800"
+                    alt="Ice chill deodorant"
+                    className="w-24 h-24 object-contain rounded-lg"
+                  />
+                </div>
+                <div>
+                  <Badge className="mb-4 bg-teal-500 text-white border-none text-base px-4 py-2">
+                    💄 Beauty
+                  </Badge>
+                  <h3 className="text-2xl xl:text-3xl font-bold mb-4 text-gray-800">
+                    Beauty Essentials
+                  </h3>
+                  <p className="text-gray-600 text-lg leading-relaxed">
+                    Premium beauty products to enhance your natural radiance and
+                    confidence.
+                  </p>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-lg font-semibold text-teal-600">
+                    From $12
+                  </span>
+                  <Link to="/shop/beauty">
+                    <Button className="bg-teal-500 text-white hover:bg-white hover:text-teal-500 transition-colors border border-teal-300 text-lg px-6 py-3">
+                      Shop Now
+                    </Button>
+                  </Link>
+                </div>
+              </div>
+            </Card>
           </div>
         </div>
       </section>
 
       {/* Call to Action */}
-      <section className="py-20 bg-white">
+      <section className="py-20 bg-gradient-to-r from-purple-900 to-pink-900 text-white">
         <div className="container mx-auto px-6 text-center">
-          <h2 className="text-4xl md:text-5xl font-bold mb-8 bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
+          <h2 className="text-4xl md:text-5xl font-bold mb-8">
             Ready to Start Shopping?
           </h2>
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto mb-12">
+          <p className="text-xl mb-8 max-w-2xl mx-auto">
             Join thousands of satisfied customers and discover your perfect
             style today.
           </p>
           <div className="flex flex-col sm:flex-row gap-6 justify-center">
             <Button
               onClick={() => (window.location.href = "/collections")}
-              className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white px-8 py-4 rounded-xl text-lg font-semibold shadow-xl"
+              className="bg-white text-purple-900 hover:bg-gray-100 px-8 py-4 rounded-xl text-lg font-semibold shadow-xl"
             >
               Browse All Collections
             </Button>
             <Button
               onClick={() => (window.location.href = "/admin/products")}
               variant="outline"
-              className="border-2 border-purple-300 hover:bg-purple-50 px-8 py-4 rounded-xl text-lg font-semibold"
+              className="border-white text-white hover:bg-white hover:text-purple-900 px-8 py-4 rounded-xl text-lg font-semibold"
             >
               Sell Your Products
             </Button>
@@ -866,6 +1750,58 @@ function Index() {
         </div>
       </footer>
 
+      {/* Payment Modal */}
+      {showPaymentModal && (
+        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-60 flex items-center justify-center">
+          <div className="bg-white rounded-2xl p-8 max-w-md w-full mx-4 shadow-2xl">
+            <div className="flex items-center justify-between mb-6">
+              <h3 className="text-2xl font-bold text-gray-800">
+                Payment Options
+              </h3>
+              <Button
+                variant="ghost"
+                onClick={() => setShowPaymentModal(false)}
+              >
+                <X className="w-6 h-6" />
+              </Button>
+            </div>
+            <div className="space-y-4">
+              <Button
+                onClick={() => {
+                  handleCheckout("paypal");
+                  setShowPaymentModal(false);
+                }}
+                className="w-full bg-blue-600 hover:bg-blue-700 text-white py-3"
+              >
+                <CreditCard className="mr-2 w-5 h-5" />
+                Pay with PayPal
+              </Button>
+              <Button
+                onClick={() => {
+                  handleCheckout("cashapp");
+                  setShowPaymentModal(false);
+                }}
+                className="w-full bg-green-600 hover:bg-green-700 text-white py-3"
+              >
+                <Smartphone className="mr-2 w-5 h-5" />
+                Pay with Cash App
+              </Button>
+              <Button
+                onClick={() =>
+                  window.open(
+                    "https://lillys-fashion-couture.myshopify.com",
+                    "_blank",
+                  )
+                }
+                className="w-full bg-gray-700 hover:bg-gray-800 text-white py-3"
+              >
+                🛒 Continue on Shopify
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Mobile Menu */}
       {showMobileMenu && (
         <div className="fixed inset-0 z-50 lg:hidden">
@@ -889,18 +1825,21 @@ function Index() {
                 <Link
                   to="/collections"
                   className="block text-lg font-medium text-gray-800 hover:text-purple-600 transition-colors"
+                  onClick={() => setShowMobileMenu(false)}
                 >
                   Collections
                 </Link>
                 <Link
                   to="/about"
                   className="block text-lg font-medium text-gray-800 hover:text-purple-600 transition-colors"
+                  onClick={() => setShowMobileMenu(false)}
                 >
                   About
                 </Link>
                 <Link
                   to="/contact"
                   className="block text-lg font-medium text-gray-800 hover:text-purple-600 transition-colors"
+                  onClick={() => setShowMobileMenu(false)}
                 >
                   Contact
                 </Link>
@@ -912,28 +1851,57 @@ function Index() {
                     <Link
                       to="/shop/jewelry"
                       className="block text-gray-600 hover:text-purple-600 transition-colors"
+                      onClick={() => setShowMobileMenu(false)}
                     >
                       💍 Jewelry
                     </Link>
                     <Link
                       to="/shop/clothing"
                       className="block text-gray-600 hover:text-purple-600 transition-colors"
+                      onClick={() => setShowMobileMenu(false)}
                     >
                       👗 Clothing
                     </Link>
                     <Link
                       to="/shop/beauty"
                       className="block text-gray-600 hover:text-purple-600 transition-colors"
+                      onClick={() => setShowMobileMenu(false)}
                     >
                       💄 Beauty
                     </Link>
                     <Link
                       to="/shop/shoes-accessories"
                       className="block text-gray-600 hover:text-purple-600 transition-colors"
+                      onClick={() => setShowMobileMenu(false)}
                     >
                       👜 Accessories
                     </Link>
                   </div>
+                </div>
+                <div className="border-t pt-6">
+                  <Button
+                    onClick={() => {
+                      setShowMobileMenu(false);
+                      window.open(
+                        "https://lillys-fashion-couture.myshopify.com",
+                        "_blank",
+                      );
+                    }}
+                    className="w-full bg-green-600 hover:bg-green-700 text-white mb-4"
+                  >
+                    🛒 Shopify Store
+                  </Button>
+                  <Link
+                    to="/admin/products"
+                    onClick={() => setShowMobileMenu(false)}
+                  >
+                    <Button
+                      variant="outline"
+                      className="w-full border-purple-300 text-purple-600 hover:bg-purple-50"
+                    >
+                      ⬆️ Upload Products
+                    </Button>
+                  </Link>
                 </div>
               </nav>
             </div>
