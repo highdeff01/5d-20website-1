@@ -42,6 +42,7 @@ function Index() {
   const [showMobileApp, setShowMobileApp] = useState(false);
   const [showMobileMenu, setShowMobileMenu] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState<any>(null);
+  const [showSignupModal, setShowSignupModal] = useState(false);
   const [showProductPopout, setShowProductPopout] = useState(false);
   const [showFilter, setShowFilter] = useState(false);
   const [showPaymentModal, setShowPaymentModal] = useState(false);
