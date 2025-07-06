@@ -1910,6 +1910,18 @@ export default function Index() {
           setSelectedProduct(null);
         }}
       />
+
+      {/* Product Filter */}
+      <ProductFilter
+        isOpen={showFilter}
+        onClose={() => setShowFilter(false)}
+        currentFilters={filters}
+        onApplyFilters={(newFilters) => {
+          setFilters(newFilters);
+          // Here you would normally filter the products based on the criteria
+          console.log("Applied filters:", newFilters);
+        }}
+      />
     </div>
   );
 }
