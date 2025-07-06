@@ -1405,9 +1405,9 @@ function Index() {
                     alt="Luxury handbag"
                     className="w-24 h-24 object-contain rounded-lg"
                     style={{
-                      filter: "brightness(1.2) contrast(1.3) saturate(1.1)",
-                      mixBlendMode: "multiply",
-                      backgroundColor: "transparent",
+                      filter: "brightness(0.7) contrast(1.5) saturate(1.1)",
+                      mixBlendMode: "normal",
+                      backgroundColor: "rgba(245, 158, 11, 0.1)",
                     }}
                   />
                 </div>
