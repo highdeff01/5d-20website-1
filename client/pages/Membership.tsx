@@ -125,6 +125,40 @@ export default function Membership() {
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   }, []);
 
+  // Real-time data refresh
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setRefreshData((prev) => prev + 1);
+    }, 30000); // Refresh every 30 seconds
+
+    return () => clearInterval(interval);
+  }, []);
+
+  // Functions for quick actions
+  const handleViewAnalytics = () => {
+    setActiveTab("sales");
+  };
+
+  const handleSendOffers = () => {
+    setShowMessaging(true);
+  };
+
+  const handleNotifications = () => {
+    alert("Notifications: You have 3 new messages and 2 pending orders!");
+  };
+
+  const handleMessageCustomer = (customer: Customer) => {
+    setSelectedCustomer(customer);
+    setShowMessaging(true);
+  };
+
+  const sendMessage = (message: string) => {
+    console.log(`Sending message to ${selectedCustomer?.name}: ${message}`);
+    // In real app, this would call an API
+    alert(`Message sent to ${selectedCustomer?.name}: "${message}"`);
+    setShowMessaging(false);
+  };
+
   // Mock data
   const memberData: Member = {
     id: "1",
@@ -1236,7 +1270,7 @@ export default function Membership() {
                           </tr>
                           <tr>
                             <td className="py-3">API Access</td>
-                            <td className="text-center py-3">❌</td>
+                            <td className="text-center py-3">��</td>
                             <td className="text-center py-3">❌</td>
                             <td className="text-center py-3">✅</td>
                           </tr>
