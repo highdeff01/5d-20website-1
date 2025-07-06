@@ -158,7 +158,10 @@ function Index() {
                   ✓
                 </span>
               </h1>
-              <div className="hidden lg:flex items-center space-x-8 text-sm font-medium">
+              <div
+                className="flex items-center space-x-8 text-sm font-medium"
+                style={{ display: "flex !important" }}
+              >
                 <button
                   onClick={() => (window.location.href = "/collections")}
                   className="hover:text-primary transition-colors duration-200 bg-transparent border-none cursor-pointer"
