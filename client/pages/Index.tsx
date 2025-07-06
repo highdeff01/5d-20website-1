@@ -114,16 +114,7 @@ function Index() {
           </div>
 
           {/* Right side - Orange flowers isolated */}
-          <div className="absolute top-2 right-4 opacity-70">
-            <img
-              src="https://images.pexels.com/photos/65589/flower-orange-bright-garden-flower-65589.jpeg"
-              alt="Orange flowers isolated"
-              className="w-28 h-20 object-contain animate-pulse drop-shadow-lg flower-decoration"
-              style={{
-                animationDelay: "2s",
-              }}
-            />
-          </div>
+          <div className="absolute top-2 right-4 opacity-70"></div>
 
           {/* Additional smaller decorative flowers */}
           <div className="absolute top-6 left-1/4 opacity-50">
