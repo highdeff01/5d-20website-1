@@ -161,7 +161,12 @@ function Index() {
               </div>
             </div>
             <div className="flex items-center space-x-4">
-              <Button variant="ghost" size="sm">
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => setShowSearchInput(!showSearchInput)}
+                title="Search Products"
+              >
                 <Search className="w-4 h-4" />
               </Button>
               <Button
@@ -192,6 +197,20 @@ function Index() {
                   <span className="absolute -top-1 -right-1 bg-pink-500 text-white rounded-full w-3 h-3 text-xs flex items-center justify-center"></span>
                 )}
               </Button>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() =>
+                  window.open(
+                    "https://lillys-fashion-couture.myshopify.com",
+                    "_blank",
+                  )
+                }
+                title="Visit Shopify Store"
+                className="bg-green-600 hover:bg-green-700 text-white"
+              >
+                <span className="text-xs">Shopify</span>
+              </Button>
               <ShoppingCart
                 cartItems={cartItems}
                 onUpdateQuantity={updateQuantity}
@@ -203,6 +222,7 @@ function Index() {
                 size="sm"
                 onClick={() => setShowMobileMenu(true)}
                 title="Open Menu"
+                className="lg:hidden"
               >
                 <Menu className="w-4 h-4" />
               </Button>
