@@ -121,6 +121,7 @@ export default function ProductUpload() {
     name: "",
     price: "",
     originalPrice: "",
+    discountPercentage: "",
     description: "",
     category: "",
     images: [] as string[],
