@@ -2199,7 +2199,7 @@ export default function ProductUpload() {
                             </h4>
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm text-left">
                               <div className="flex items-start space-x-2">
-                                <span className="text-blue-600">👁️</span>
+                                <span className="text-blue-600">👁��</span>
                                 <span>Image recognition for categories</span>
                               </div>
                               <div className="flex items-start space-x-2">
@@ -2242,6 +2242,108 @@ export default function ProductUpload() {
                               📸 Supports: JPG, PNG, WebP • Max 10MB per image •
                               Up to 1000 images
                             </p>
+                          </div>
+                        </div>
+                      )}
+
+                      {/* Selected Files Display */}
+                      {(selectedFiles.length > 0 ||
+                        (bulkFiles && bulkFiles.length > 0)) && (
+                        <div className="bg-white/90 rounded-xl p-4 sm:p-6 border border-blue-200 shadow-lg">
+                          <h4 className="font-semibold text-blue-800 mb-3 flex items-center justify-between">
+                            <span>
+                              📂 Selected Files (
+                              {selectedFiles.length > 0
+                                ? selectedFiles.length
+                                : bulkFiles?.length || 0}
+                              )
+                            </span>
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              onClick={() => {
+                                setSelectedFiles([]);
+                                setBulkFiles(null);
+                              }}
+                              className="text-red-600 hover:text-red-700"
+                            >
+                              <X className="w-4 h-4 mr-1" />
+                              Clear All
+                            </Button>
+                          </h4>
+
+                          <div className="max-h-64 overflow-auto">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                              {(selectedFiles.length > 0
+                                ? selectedFiles
+                                : bulkFiles
+                                  ? Array.from(bulkFiles)
+                                  : []
+                              )
+                                .slice(0, 20)
+                                .map((file, index) => (
+                                  <div
+                                    key={index}
+                                    className="flex items-center space-x-3 p-3 bg-blue-50 rounded-lg border border-blue-200 hover:bg-blue-100 transition-colors"
+                                  >
+                                    <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+                                      <span className="text-blue-600 text-lg">
+                                        📷
+                                      </span>
+                                    </div>
+                                    <div className="flex-1 min-w-0">
+                                      <div
+                                        className="font-medium text-sm truncate"
+                                        title={file.name}
+                                      >
+                                        {file.name}
+                                      </div>
+                                      <div className="text-xs text-gray-500 flex items-center space-x-2">
+                                        <span>
+                                          {(file.size / 1024 / 1024).toFixed(1)}
+                                          MB
+                                        </span>
+                                        <span>•</span>
+                                        <span>
+                                          {file.type
+                                            .split("/")[1]
+                                            ?.toUpperCase() || "IMG"}
+                                        </span>
+                                      </div>
+                                    </div>
+                                    <div className="text-green-600">
+                                      <CheckCircle className="w-4 h-4" />
+                                    </div>
+                                  </div>
+                                ))}
+                            </div>
+
+                            {(selectedFiles.length > 0
+                              ? selectedFiles.length
+                              : bulkFiles?.length || 0) > 20 && (
+                              <div className="text-center mt-4 p-3 bg-gray-50 rounded-lg border border-gray-200">
+                                <span className="text-gray-600">
+                                  ... and{" "}
+                                  {(selectedFiles.length > 0
+                                    ? selectedFiles.length
+                                    : bulkFiles?.length || 0) - 20}{" "}
+                                  more files
+                                </span>
+                              </div>
+                            )}
+                          </div>
+
+                          <div className="mt-4 p-3 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg border border-blue-200">
+                            <div className="flex items-center justify-between text-sm">
+                              <div className="text-blue-700">
+                                🤖 <strong>AI Processing:</strong> Smart
+                                categorization, duplicate detection, and
+                                dimension extraction enabled
+                              </div>
+                              <Badge className="bg-blue-600 text-white">
+                                Ready for Processing
+                              </Badge>
+                            </div>
                           </div>
                         </div>
                       )}
