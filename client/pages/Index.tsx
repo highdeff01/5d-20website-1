@@ -1596,7 +1596,7 @@ function Index() {
               Browse All Collections
             </Button>
             <Button
-              onClick={() => (window.location.href = "/admin/products")}
+              onClick={() => (window.location.href = "/sell-products")}
               variant="outline"
               className="border-white text-white hover:bg-white hover:text-purple-900 px-8 py-4 rounded-xl text-lg font-semibold"
             >
@@ -1677,7 +1677,7 @@ function Index() {
                 </li>
                 <li>
                   <Link
-                    to="/admin/products"
+                    to="/sell-products"
                     className="text-gray-400 hover:text-white transition-colors"
                   >
                     Sell Products
