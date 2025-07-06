@@ -55,7 +55,7 @@ export default function Collections() {
       id: "diamond-dreams",
       name: "Diamond Dreams",
       description: "Luxurious diamond jewelry collections",
-      image: "💍",
+      image: "���",
       realImage:
         "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fec6faad76e0a4127a1b1793b6e79281f?format=webp&width=400",
       items: 45,
@@ -827,21 +827,50 @@ export default function Collections() {
                   </div>
                 </div>
               </div>
-              <div className="flex space-x-4 mt-8">
-                <Button className="bg-black hover:bg-gray-800 px-6 py-3">
+              <div className="flex flex-col sm:flex-row gap-4 mt-8">
+                <Button
+                  className="bg-black hover:bg-gray-800 px-6 py-3"
+                  onClick={() =>
+                    window.open(
+                      "https://apps.apple.com/app/lillys-fashion",
+                      "_blank",
+                    )
+                  }
+                >
                   📱 Download for iOS
                 </Button>
-                <Button className="bg-green-600 hover:bg-green-700 px-6 py-3">
+                <Button
+                  className="bg-green-600 hover:bg-green-700 px-6 py-3"
+                  onClick={() =>
+                    window.open(
+                      "https://play.google.com/store/apps/details?id=com.lillys.fashion",
+                      "_blank",
+                    )
+                  }
+                >
                   🤖 Download for Android
                 </Button>
+                <Link to="/mobile-app">
+                  <Button
+                    variant="outline"
+                    className="border-white text-white hover:bg-white hover:text-purple-900 px-6 py-3"
+                  >
+                    📱 Try Live Demo
+                  </Button>
+                </Link>
               </div>
             </div>
             <div className="text-center">
-              <div className="inline-block p-8 bg-white/10 rounded-3xl backdrop-blur-sm">
-                <div className="text-8xl mb-4">📱</div>
-                <h3 className="text-2xl font-bold mb-4">Lilly's Mobile</h3>
-                <p className="opacity-90">Available on all devices</p>
-              </div>
+              <Link to="/mobile-app">
+                <div className="inline-block p-8 bg-white/10 rounded-3xl backdrop-blur-sm cursor-pointer hover:bg-white/20 transition-all duration-300">
+                  <div className="text-8xl mb-4">📱</div>
+                  <h3 className="text-2xl font-bold mb-4">Lilly's Mobile</h3>
+                  <p className="opacity-90">Available on all devices</p>
+                  <Button className="mt-4 bg-white text-purple-900 hover:bg-gray-100">
+                    Try Demo
+                  </Button>
+                </div>
+              </Link>
             </div>
           </div>
         </div>
