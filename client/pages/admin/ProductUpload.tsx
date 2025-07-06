@@ -1491,89 +1491,229 @@ export default function ProductUpload() {
                 <CardContent className="p-4 sm:p-6">
                   {uploadMode === "bulk" ? (
                     <div className="space-y-6">
-                      {/* Bulk Upload Interface */}
-                      <div className="text-center p-4 sm:p-6 bg-gradient-to-br from-purple-50 to-pink-50 rounded-xl border border-purple-200">
-                        <Upload className="w-12 h-12 sm:w-16 sm:h-16 mx-auto mb-4 text-purple-600" />
-                        <h3 className="text-lg sm:text-xl font-bold text-purple-800 mb-2">
-                          Upload up to 1000 products at once
-                        </h3>
-                        <p className="text-purple-600 mb-4 text-sm sm:text-base">
-                          Use our CSV template to upload multiple products
-                          quickly
-                        </p>
-
-                        <div className="flex flex-col sm:flex-row gap-3 justify-center mb-6">
+                      {/* Upload Type Selection */}
+                      <div className="mb-6">
+                        <div className="flex flex-col sm:flex-row justify-center gap-2 mb-4">
                           <Button
-                            variant="outline"
-                            onClick={() => {
-                              const csvContent =
-                                'name,price,originalprice,category,description,brand,color,material,size,condition,tags,images,path\n"Elegant Diamond Ring","299.99","399.99","Jewelry","Stunning diamond ring with elegant design","LuxuryBrand","Silver","18K Gold","7","new","luxury|handcrafted|diamond|elegant","https://example.com/ring1.jpg|https://example.com/ring2.jpg","jewelry/rings/luxury/diamond_ring_$299.99.jpg"\n"Summer Dress","49.99","69.99","Clothing","Beautiful floral summer dress","FashionCo","Floral","Cotton","M","new","summer|floral|comfortable|trendy","https://example.com/dress1.jpg","clothing/dresses/summer/floral_dress_$49.99.jpg"\n"Lipstick Set","24.99","","Beauty","Premium matte lipstick collection","BeautyBrand","Red","Organic","","new","matte|organic|collection","https://example.com/lipstick1.jpg","beauty/cosmetics/lipstick/red_matte_$24.99.jpg"';
-                              const blob = new Blob([csvContent], {
-                                type: "text/csv",
-                              });
-                              const url = URL.createObjectURL(blob);
-                              const a = document.createElement("a");
-                              a.href = url;
-                              a.download = "lilly_product_upload_template.csv";
-                              a.click();
-                              URL.revokeObjectURL(url);
-                            }}
-                            className="border-purple-300 text-purple-600 hover:bg-purple-50 text-sm"
+                            variant={
+                              uploadType === "csv" ? "default" : "outline"
+                            }
+                            onClick={() => setUploadType("csv")}
+                            className={`px-4 py-2 ${uploadType === "csv" ? "bg-purple-600 text-white" : "text-purple-600"}`}
                           >
-                            <Package className="w-4 h-4 mr-2" />
-                            <span className="hidden sm:inline">
-                              Download CSV Template
-                            </span>
-                            <span className="sm:hidden">Template</span>
+                            📄 CSV File
                           </Button>
                           <Button
-                            onClick={() => bulkFileInputRef.current?.click()}
-                            className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-sm"
+                            variant={
+                              uploadType === "folder" ? "default" : "outline"
+                            }
+                            onClick={() => setUploadType("folder")}
+                            className={`px-4 py-2 ${uploadType === "folder" ? "bg-purple-600 text-white" : "text-purple-600"}`}
                           >
-                            <Upload className="w-4 h-4 mr-2" />
-                            <span className="hidden sm:inline">
-                              Choose CSV File
-                            </span>
-                            <span className="sm:hidden">Upload</span>
+                            📁 Folder Upload
                           </Button>
-                        </div>
-
-                        <input
-                          ref={bulkFileInputRef}
-                          type="file"
-                          accept=".csv"
-                          className="hidden"
-                          onChange={(e) => {
-                            const file = e.target.files?.[0];
-                            if (file) handleBulkFileUpload(file);
-                          }}
-                        />
-
-                        <div className="text-xs sm:text-sm text-gray-600 bg-white/70 rounded-lg p-3 sm:p-4">
-                          <p className="font-semibold mb-2">
-                            Required CSV columns:
-                          </p>
-                          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
-                            <span className="bg-purple-100 text-purple-700 px-2 py-1 rounded">
-                              name*
-                            </span>
-                            <span className="bg-purple-100 text-purple-700 px-2 py-1 rounded">
-                              price*
-                            </span>
-                            <span className="bg-purple-100 text-purple-700 px-2 py-1 rounded">
-                              category*
-                            </span>
-                            <span className="bg-purple-100 text-purple-700 px-2 py-1 rounded">
-                              description*
-                            </span>
-                          </div>
-                          <p className="mt-2 text-xs">
-                            Optional: originalprice, brand, color, material,
-                            size, condition, tags (separated by |), images (URLs
-                            separated by |)
-                          </p>
+                          <Button
+                            variant={
+                              uploadType === "images" ? "default" : "outline"
+                            }
+                            onClick={() => setUploadType("images")}
+                            className={`px-4 py-2 ${uploadType === "images" ? "bg-purple-600 text-white" : "text-purple-600"}`}
+                          >
+                            🖼️ Images Only
+                          </Button>
                         </div>
                       </div>
+
+                      {/* CSV Upload */}
+                      {uploadType === "csv" && (
+                        <div className="text-center p-4 sm:p-6 bg-gradient-to-br from-purple-50 to-pink-50 rounded-xl border border-purple-200">
+                          <Upload className="w-12 h-12 sm:w-16 sm:h-16 mx-auto mb-4 text-purple-600" />
+                          <h3 className="text-lg sm:text-xl font-bold text-purple-800 mb-2">
+                            CSV File Upload
+                          </h3>
+                          <p className="text-purple-600 mb-4 text-sm sm:text-base">
+                            Upload a CSV file with product data (up to 1000
+                            products)
+                          </p>
+
+                          <div className="flex flex-col sm:flex-row gap-3 justify-center mb-6">
+                            <Button
+                              variant="outline"
+                              onClick={() => {
+                                const csvContent =
+                                  'name,price,originalprice,category,description,brand,color,material,size,condition,tags,images,path\n"Elegant Diamond Ring","299.99","399.99","Jewelry","Stunning diamond ring with elegant design","LuxuryBrand","Silver","18K Gold","7","new","luxury|handcrafted|diamond|elegant","https://example.com/ring1.jpg|https://example.com/ring2.jpg","jewelry/rings/luxury/diamond_ring_$299.99.jpg"\n"Summer Dress","49.99","69.99","Clothing","Beautiful floral summer dress","FashionCo","Floral","Cotton","M","new","summer|floral|comfortable|trendy","https://example.com/dress1.jpg","clothing/dresses/summer/floral_dress_$49.99.jpg"\n"Lipstick Set","24.99","","Beauty","Premium matte lipstick collection","BeautyBrand","Red","Organic","","new","matte|organic|collection","https://example.com/lipstick1.jpg","beauty/cosmetics/lipstick/red_matte_$24.99.jpg"';
+                                const blob = new Blob([csvContent], {
+                                  type: "text/csv",
+                                });
+                                const url = URL.createObjectURL(blob);
+                                const a = document.createElement("a");
+                                a.href = url;
+                                a.download =
+                                  "lilly_product_upload_template.csv";
+                                a.click();
+                                URL.revokeObjectURL(url);
+                              }}
+                              className="border-purple-300 text-purple-600 hover:bg-purple-50 text-sm"
+                            >
+                              <Package className="w-4 h-4 mr-2" />
+                              Download Template
+                            </Button>
+                            <Button
+                              onClick={() => bulkFileInputRef.current?.click()}
+                              className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-sm"
+                            >
+                              <Upload className="w-4 h-4 mr-2" />
+                              Choose CSV File
+                            </Button>
+                          </div>
+
+                          <input
+                            ref={bulkFileInputRef}
+                            type="file"
+                            accept=".csv"
+                            className="hidden"
+                            onChange={(e) => {
+                              const file = e.target.files?.[0];
+                              if (file) handleBulkFileUpload(file);
+                            }}
+                          />
+                        </div>
+                      )}
+
+                      {/* Folder Upload */}
+                      {uploadType === "folder" && (
+                        <div className="text-center p-4 sm:p-6 bg-gradient-to-br from-green-50 to-emerald-50 rounded-xl border border-green-200">
+                          <div className="text-5xl mb-4">📁</div>
+                          <h3 className="text-lg sm:text-xl font-bold text-green-800 mb-2">
+                            Smart Folder Upload
+                          </h3>
+                          <p className="text-green-600 mb-4 text-sm sm:text-base">
+                            Upload entire folders with automatic categorization
+                          </p>
+
+                          <div className="bg-white/70 rounded-lg p-4 mb-6">
+                            <h4 className="font-semibold mb-3 text-green-800">
+                              📂 How it works:
+                            </h4>
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm text-left">
+                              <div className="flex items-start space-x-2">
+                                <span className="text-green-600">🏷️</span>
+                                <span>
+                                  Folder names detect categories automatically
+                                </span>
+                              </div>
+                              <div className="flex items-start space-x-2">
+                                <span className="text-green-600">💰</span>
+                                <span>
+                                  Filenames extract prices and details
+                                </span>
+                              </div>
+                              <div className="flex items-start space-x-2">
+                                <span className="text-green-600">🎨</span>
+                                <span>
+                                  Image recognition identifies products
+                                </span>
+                              </div>
+                              <div className="flex items-start space-x-2">
+                                <span className="text-green-600">🔍</span>
+                                <span>Smart sorting for mixed items</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <Button
+                            onClick={() => folderInputRef.current?.click()}
+                            className="bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white px-6 py-3 rounded-lg text-sm sm:text-base"
+                          >
+                            <div className="text-2xl mr-2">📁</div>
+                            Select Folder
+                          </Button>
+
+                          <input
+                            ref={folderInputRef}
+                            type="file"
+                            webkitdirectory=""
+                            multiple
+                            className="hidden"
+                            onChange={(e) => {
+                              const files = e.target.files;
+                              if (files) handleFolderUpload(files);
+                            }}
+                          />
+
+                          <div className="mt-4 text-xs text-gray-600">
+                            <p>
+                              💡 Tip: Organize your images in folders like
+                              "jewelry/rings" or "clothing/dresses" for best
+                              results
+                            </p>
+                          </div>
+                        </div>
+                      )}
+
+                      {/* Images Only Upload */}
+                      {uploadType === "images" && (
+                        <div className="text-center p-4 sm:p-6 bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl border border-blue-200">
+                          <div className="text-5xl mb-4">🖼️</div>
+                          <h3 className="text-lg sm:text-xl font-bold text-blue-800 mb-2">
+                            AI-Powered Image Upload
+                          </h3>
+                          <p className="text-blue-600 mb-4 text-sm sm:text-base">
+                            Upload product images and let AI do the rest
+                          </p>
+
+                          <div className="bg-white/70 rounded-lg p-4 mb-6">
+                            <h4 className="font-semibold mb-3 text-blue-800">
+                              🤖 AI Features:
+                            </h4>
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm text-left">
+                              <div className="flex items-start space-x-2">
+                                <span className="text-blue-600">👁️</span>
+                                <span>Image recognition for categories</span>
+                              </div>
+                              <div className="flex items-start space-x-2">
+                                <span className="text-blue-600">🏷️</span>
+                                <span>Smart pricing based on category</span>
+                              </div>
+                              <div className="flex items-start space-x-2">
+                                <span className="text-blue-600">📝</span>
+                                <span>Auto-generated descriptions</span>
+                              </div>
+                              <div className="flex items-start space-x-2">
+                                <span className="text-blue-600">🔤</span>
+                                <span>Extract details from filenames</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <Button
+                            onClick={() => imageInputRef.current?.click()}
+                            className="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white px-6 py-3 rounded-lg text-sm sm:text-base"
+                          >
+                            <div className="text-2xl mr-2">🖼️</div>
+                            Select Images
+                          </Button>
+
+                          <input
+                            ref={imageInputRef}
+                            type="file"
+                            multiple
+                            accept="image/*"
+                            className="hidden"
+                            onChange={(e) => {
+                              const files = e.target.files;
+                              if (files) handleImageUpload(files);
+                            }}
+                          />
+
+                          <div className="mt-4 text-xs text-gray-600">
+                            <p>
+                              📸 Supports: JPG, PNG, WebP • Max 10MB per image •
+                              Up to 1000 images
+                            </p>
+                          </div>
+                        </div>
+                      )}
 
                       {/* File Preview */}
                       {bulkFile && (
@@ -2743,7 +2883,7 @@ export default function ProductUpload() {
                     );
                   }}
                 >
-                  ��� Shopify Store
+                  🛒 Shopify Store
                 </Button>
               </div>
             </div>
