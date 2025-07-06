@@ -552,11 +552,23 @@ export default function Index() {
                   >
                     Add to Cart
                   </Button>
-                  <Link to="/product/black-elegance-dress">
-                    <Button variant="outline" className="px-6 py-3">
-                      View
-                    </Button>
-                  </Link>
+                  <Button
+                    variant="outline"
+                    className="px-6 py-3"
+                    onClick={() =>
+                      handleProductView({
+                        id: "black-elegance-dress",
+                        name: "Black Elegance Dress",
+                        price: 285,
+                        image:
+                          "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F0822c9a99e90454e90fb2668b0c76933?format=webp&width=800",
+                        category: "Clothing",
+                        badge: "New Arrival",
+                      })
+                    }
+                  >
+                    Quick View
+                  </Button>
                 </div>
               </CardContent>
             </Card>
