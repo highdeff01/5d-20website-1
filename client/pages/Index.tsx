@@ -1431,21 +1431,40 @@ export default function Index() {
                   Comfortable shorts with delicate floral print
                 </p>
                 <span className="text-lg font-bold text-navy-600">$145</span>
-                <Button
-                  onClick={() =>
-                    handleAddToCart({
-                      id: "navy-floral-shorts",
-                      name: "Navy Floral Shorts",
-                      price: 145,
-                      image:
-                        "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F3369878a736a4948877a7c9df2752887?format=webp&width=800",
-                      category: "Clothing",
-                    })
-                  }
-                  className="w-full mt-3 bg-blue-600 hover:bg-blue-700"
-                >
-                  Add to Cart
-                </Button>
+                <div className="flex space-x-2 mt-3">
+                  <Button
+                    onClick={() =>
+                      handleAddToCart({
+                        id: "navy-floral-shorts",
+                        name: "Navy Floral Shorts",
+                        price: 145,
+                        image:
+                          "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F3369878a736a4948877a7c9df2752887?format=webp&width=800",
+                        category: "Clothing",
+                      })
+                    }
+                    className="flex-1 bg-blue-600 hover:bg-blue-700"
+                  >
+                    Add to Cart
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() =>
+                      handleProductView({
+                        id: "navy-floral-shorts",
+                        name: "Navy Floral Shorts",
+                        price: 145,
+                        image:
+                          "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F3369878a736a4948877a7c9df2752887?format=webp&width=800",
+                        category: "Clothing",
+                        badge: "Navy Floral",
+                      })
+                    }
+                  >
+                    Quick View
+                  </Button>
+                </div>
               </CardContent>
             </Card>
 
@@ -1485,9 +1504,26 @@ export default function Index() {
                       category: "Beauty",
                     })
                   }
-                  className="w-full mt-3 bg-cyan-500 hover:bg-cyan-600"
+                  className="flex-1 bg-cyan-500 hover:bg-cyan-600"
                 >
                   Add to Cart
+                </Button>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() =>
+                    handleProductView({
+                      id: "ice-chill-deodorant",
+                      name: "Ice Chill Deodorant",
+                      price: 12,
+                      image:
+                        "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fb48aaef84c5d4e5fa9960bc14ba3849e?format=webp&width=800",
+                      category: "Beauty",
+                      badge: "Fresh",
+                    })
+                  }
+                >
+                  Quick View
                 </Button>
               </CardContent>
             </Card>
