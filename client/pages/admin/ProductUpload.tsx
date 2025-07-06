@@ -315,6 +315,142 @@ export default function ProductUpload() {
     return tags.slice(0, 6);
   };
 
+  const parseBulkFile = async (file: File) => {
+    return new Promise<any[]>((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const content = e.target?.result as string;
+          const lines = content.split("\n");
+          const headers = lines[0]
+            .split(",")
+            .map((h) => h.trim().toLowerCase());
+
+          const requiredHeaders = ["name", "price", "category", "description"];
+          const missingHeaders = requiredHeaders.filter(
+            (h) => !headers.includes(h),
+          );
+
+          if (missingHeaders.length > 0) {
+            reject(
+              new Error(
+                `Missing required headers: ${missingHeaders.join(", ")}`,
+              ),
+            );
+            return;
+          }
+
+          const data = [];
+          for (let i = 1; i < lines.length && i <= 1000; i++) {
+            // Limit to 1000 products
+            const line = lines[i].trim();
+            if (!line) continue;
+
+            const values = line
+              .split(",")
+              .map((v) => v.trim().replace(/^"|"$/g, ""));
+            const product: any = {};
+
+            headers.forEach((header, index) => {
+              product[header] = values[index] || "";
+            });
+
+            // Validate required fields
+            if (
+              product.name &&
+              product.price &&
+              product.category &&
+              product.description
+            ) {
+              data.push(product);
+            }
+          }
+
+          resolve(data);
+        } catch (error) {
+          reject(new Error("Invalid CSV format"));
+        }
+      };
+      reader.onerror = () => reject(new Error("Failed to read file"));
+      reader.readAsText(file);
+    });
+  };
+
+  const processBulkUpload = async () => {
+    if (!bulkData.length) return;
+
+    setIsBulkProcessing(true);
+    setBulkUploadProgress(0);
+
+    const newProducts: Product[] = [];
+
+    for (let i = 0; i < bulkData.length; i++) {
+      const item = bulkData[i];
+
+      // Simulate processing delay
+      await new Promise((resolve) => setTimeout(resolve, 50));
+
+      const newProduct: Product = {
+        id: `bulk-${Date.now()}-${i}`,
+        name: item.name,
+        price: item.price,
+        originalPrice: item.originalprice || item.original_price || "",
+        description: item.description,
+        category: item.category,
+        images: item.images
+          ? item.images.split("|").filter(Boolean)
+          : [
+              `https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&w=400&h=400&fit=crop`,
+            ],
+        tags: item.tags
+          ? item.tags.split("|").map((tag: string) => tag.trim())
+          : getSuggestedTags(item.name, item.category, item.brand),
+        rating: 5,
+        condition: (item.condition as any) || "new",
+        brand: item.brand || "",
+        size: item.size || "",
+        color: item.color || "",
+        material: item.material || "",
+        placement: (item.placement as any) || "regular",
+        customSection: item.customsection || item.custom_section || "",
+        template: item.template || "modern",
+        dateAdded: new Date().toISOString(),
+        status: "draft",
+        seller: "Current User",
+        views: 0,
+        likes: 0,
+      };
+
+      newProducts.push(newProduct);
+      setBulkUploadProgress(((i + 1) / bulkData.length) * 100);
+    }
+
+    setProducts((prev) => [...newProducts, ...prev]);
+    setSubmitSuccess(true);
+    setIsBulkProcessing(false);
+    setBulkData([]);
+    setBulkFile(null);
+
+    setTimeout(() => {
+      setSubmitSuccess(false);
+      setUploadMode("single");
+    }, 3000);
+  };
+
+  const handleBulkFileUpload = async (file: File) => {
+    if (!file) return;
+
+    try {
+      setBulkFile(file);
+      const data = await parseBulkFile(file);
+      setBulkData(data);
+    } catch (error) {
+      alert(error instanceof Error ? error.message : "Failed to parse file");
+      setBulkFile(null);
+      setBulkData([]);
+    }
+  };
+
   const handleInputChange = (
     field: string,
     value: string | boolean | string[],
