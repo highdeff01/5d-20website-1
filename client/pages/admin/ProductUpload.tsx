@@ -196,7 +196,7 @@ export default function ProductUpload() {
     {
       id: "custom",
       name: "Custom Section",
-      icon: "����",
+      icon: "🎨",
       description: "Create your own section",
     },
   ];
@@ -813,41 +813,43 @@ export default function ProductUpload() {
             </div>
           </div>
 
-          {/* Progress Steps */}
-          <div className="mb-12">
-            <div className="flex justify-center items-center space-x-8">
-              {steps.map((step) => (
-                <div
-                  key={step.number}
-                  className={`flex items-center space-x-3 ${
-                    currentStep >= step.number
-                      ? "text-purple-600"
-                      : "text-gray-400"
-                  }`}
-                >
+          {/* Progress Steps - Only for Single Product Mode */}
+          {uploadMode === "single" && (
+            <div className="mb-12">
+              <div className="flex justify-center items-center space-x-4 sm:space-x-8 overflow-x-auto pb-4">
+                {steps.map((step) => (
                   <div
-                    className={`w-12 h-12 rounded-full flex items-center justify-center ${
+                    key={step.number}
+                    className={`flex items-center space-x-2 sm:space-x-3 min-w-fit ${
                       currentStep >= step.number
-                        ? "bg-gradient-to-br from-purple-600 to-pink-600 text-white"
-                        : "bg-gray-200 text-gray-600"
+                        ? "text-purple-600"
+                        : "text-gray-400"
                     }`}
                   >
-                    {currentStep > step.number ? (
-                      <CheckCircle className="w-6 h-6" />
-                    ) : (
-                      <step.icon className="w-6 h-6" />
-                    )}
-                  </div>
-                  <div className="hidden sm:block">
-                    <div className="text-sm font-medium">
-                      Step {step.number}
+                    <div
+                      className={`w-10 h-10 sm:w-12 sm:h-12 rounded-full flex items-center justify-center ${
+                        currentStep >= step.number
+                          ? "bg-gradient-to-br from-purple-600 to-pink-600 text-white"
+                          : "bg-gray-200 text-gray-600"
+                      }`}
+                    >
+                      {currentStep > step.number ? (
+                        <CheckCircle className="w-5 h-5 sm:w-6 sm:h-6" />
+                      ) : (
+                        <step.icon className="w-5 h-5 sm:w-6 sm:h-6" />
+                      )}
                     </div>
-                    <div className="text-lg font-bold">{step.title}</div>
+                    <div className="hidden sm:block">
+                      <div className="text-sm font-medium">
+                        Step {step.number}
+                      </div>
+                      <div className="text-lg font-bold">{step.title}</div>
+                    </div>
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
-          </div>
+          )}
 
           <div className="grid grid-cols-1 xl:grid-cols-3 gap-8">
             {/* Main Form */}
