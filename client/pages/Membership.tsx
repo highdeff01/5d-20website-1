@@ -139,39 +139,6 @@ export default function Membership() {
     return () => clearInterval(interval);
   }, []);
 
-  // Functions for quick actions
-  const handleViewAnalytics = () => {
-    setActiveTab("sales");
-  };
-
-  const handleSendOffers = () => {
-    setShowMessaging(true);
-  };
-
-  const handleNotifications = () => {
-    alert("Notifications: You have 3 new messages and 2 pending orders!");
-  };
-
-  const handleMessageCustomer = (customer: Customer) => {
-    setSelectedCustomer(customer);
-    setShowMessaging(true);
-  };
-
-  const sendMessage = (message: string) => {
-    console.log(`Sending message to ${selectedCustomer?.name}: ${message}`);
-    alert(`Message sent to ${selectedCustomer?.name}: "${message}"`);
-    setShowMessaging(false);
-  };
-
-  const handleSellItemsClick = () => {
-    if (!isSignedIn) {
-      setShowSignupModal(true);
-    } else {
-      // Redirect to user's items view
-      window.location.href = "/my-items";
-    }
-  };
-
   // Sales data - declare first since it's used in other calculations
   const salesData: SalesData[] = [
     {
@@ -350,6 +317,38 @@ export default function Membership() {
       popular: false,
     },
   ];
+
+  // Functions for quick actions
+  const handleViewAnalytics = () => {
+    setActiveTab("sales");
+  };
+
+  const handleSendOffers = () => {
+    setShowMessaging(true);
+  };
+
+  const handleNotifications = () => {
+    alert("Notifications: You have 3 new messages and 2 pending orders!");
+  };
+
+  const handleMessageCustomer = (customer: Customer) => {
+    setSelectedCustomer(customer);
+    setShowMessaging(true);
+  };
+
+  const sendMessage = (message: string) => {
+    console.log(`Sending message to ${selectedCustomer?.name}: ${message}`);
+    alert(`Message sent to ${selectedCustomer?.name}: "${message}"`);
+    setShowMessaging(false);
+  };
+
+  const handleSellItemsClick = () => {
+    if (!isSignedIn) {
+      setShowSignupModal(true);
+    } else {
+      window.location.href = "/my-items";
+    }
+  };
 
   const getStatusColor = (status: string) => {
     switch (status) {
@@ -835,531 +834,54 @@ export default function Membership() {
                 </div>
               )}
 
-              {/* Customers Tab */}
+              {/* Other tabs content would go here... */}
               {activeTab === "customers" && (
-                <div className="space-y-6">
-                  <div className="flex justify-between items-center">
-                    <h2 className="text-2xl font-bold text-gray-800">
-                      Customer Base
-                    </h2>
-                    <div className="relative">
-                      <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
-                      <Input
-                        placeholder="Search customers..."
-                        value={searchQuery}
-                        onChange={(e) => setSearchQuery(e.target.value)}
-                        className="pl-10 w-64"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                    {filteredCustomers.map((customer) => (
-                      <Card
-                        key={customer.id}
-                        className="shadow-xl bg-white/90 backdrop-blur-sm border-0"
-                      >
-                        <CardHeader>
-                          <CardTitle className="flex items-center justify-between">
-                            <div>
-                              <div className="text-lg font-bold">
-                                {customer.name}
-                              </div>
-                              <div className="text-sm text-gray-600">
-                                {customer.email}
-                              </div>
-                            </div>
-                            <Badge className="bg-blue-100 text-blue-600">
-                              {customer.totalPurchases} purchases
-                            </Badge>
-                          </CardTitle>
-                        </CardHeader>
-                        <CardContent>
-                          <div className="space-y-4">
-                            <div>
-                              <div className="text-sm font-medium text-gray-700 mb-2">
-                                Favorite Categories
-                              </div>
-                              <div className="flex flex-wrap gap-2">
-                                {customer.favoriteCategories.map((category) => (
-                                  <Badge
-                                    key={category}
-                                    variant="outline"
-                                    className="text-xs"
-                                  >
-                                    {category}
-                                  </Badge>
-                                ))}
-                              </div>
-                            </div>
-
-                            <div>
-                              <div className="text-sm font-medium text-gray-700 mb-2">
-                                Recently Viewed
-                              </div>
-                              <div className="text-sm text-gray-600">
-                                {customer.viewedItems.slice(0, 3).join(", ")}
-                              </div>
-                            </div>
-
-                            <div>
-                              <div className="text-sm font-medium text-gray-700 mb-2">
-                                Purchase History
-                              </div>
-                              <div className="text-sm text-gray-600">
-                                {customer.purchasedItems.slice(0, 3).join(", ")}
-                              </div>
-                            </div>
-
-                            <div className="flex space-x-2 pt-4">
-                              <Button
-                                onClick={() => handleMessageCustomer(customer)}
-                                size="sm"
-                                className="bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white"
-                              >
-                                <MessageSquare className="w-4 h-4 mr-2" />
-                                Message
-                              </Button>
-                              <Button
-                                size="sm"
-                                className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white"
-                              >
-                                <Gift className="w-4 h-4 mr-2" />
-                                Send Offer
-                              </Button>
-                              <Button size="sm" variant="outline">
-                                <Eye className="w-4 h-4 mr-2" />
-                                View Profile
-                              </Button>
-                            </div>
-                          </div>
-                        </CardContent>
-                      </Card>
-                    ))}
-                  </div>
+                <div className="text-center py-12">
+                  <h2 className="text-2xl font-bold text-gray-800 mb-4">
+                    Customer Management
+                  </h2>
+                  <p className="text-gray-600">
+                    Customer features will be displayed here.
+                  </p>
                 </div>
               )}
 
-              {/* Suppliers Tab */}
               {activeTab === "suppliers" && (
-                <div className="space-y-6">
-                  <h2 className="text-2xl font-bold text-gray-800">
+                <div className="text-center py-12">
+                  <h2 className="text-2xl font-bold text-gray-800 mb-4">
                     Supplier Management
                   </h2>
-
-                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                    {suppliers.map((supplier) => (
-                      <Card
-                        key={supplier.id}
-                        className="shadow-xl bg-white/90 backdrop-blur-sm border-0"
-                      >
-                        <CardHeader>
-                          <CardTitle className="flex items-center justify-between">
-                            <div>
-                              <div className="text-lg font-bold">
-                                {supplier.name}
-                              </div>
-                              <div className="text-sm text-gray-600">
-                                {supplier.category}
-                              </div>
-                            </div>
-                            <Badge
-                              className={`${getStatusColor(supplier.status)} text-white`}
-                            >
-                              {supplier.status}
-                            </Badge>
-                          </CardTitle>
-                        </CardHeader>
-                        <CardContent>
-                          <div className="space-y-4">
-                            <div className="flex items-center space-x-2">
-                              <Star className="w-4 h-4 text-yellow-500 fill-current" />
-                              <span className="font-medium">
-                                {supplier.rating}
-                              </span>
-                              <span className="text-sm text-gray-600">
-                                rating
-                              </span>
-                            </div>
-
-                            <div className="grid grid-cols-3 gap-4 text-center">
-                              <div className="bg-green-50 p-3 rounded-lg">
-                                <div className="text-lg font-bold text-green-600">
-                                  {supplier.products.outgoing}
-                                </div>
-                                <div className="text-xs text-green-700">
-                                  Outgoing
-                                </div>
-                              </div>
-                              <div className="bg-yellow-50 p-3 rounded-lg">
-                                <div className="text-lg font-bold text-yellow-600">
-                                  {supplier.products.pending}
-                                </div>
-                                <div className="text-xs text-yellow-700">
-                                  Pending
-                                </div>
-                              </div>
-                              <div className="bg-blue-50 p-3 rounded-lg">
-                                <div className="text-lg font-bold text-blue-600">
-                                  {supplier.products.alternate}
-                                </div>
-                                <div className="text-xs text-blue-700">
-                                  Alternate
-                                </div>
-                              </div>
-                            </div>
-
-                            <div className="text-sm text-gray-600">
-                              Last contact:{" "}
-                              {new Date(
-                                supplier.lastContact,
-                              ).toLocaleDateString()}
-                            </div>
-                          </div>
-                        </CardContent>
-                      </Card>
-                    ))}
-                  </div>
+                  <p className="text-gray-600">
+                    Supplier features will be displayed here.
+                  </p>
                 </div>
               )}
 
-              {/* Social Tab */}
               {activeTab === "social" && (
-                <div className="space-y-6">
-                  <h2 className="text-2xl font-bold text-gray-800">
+                <div className="text-center py-12">
+                  <h2 className="text-2xl font-bold text-gray-800 mb-4">
                     Social Media Hub
                   </h2>
-
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    {socialPlatforms.map((platform) => {
-                      const Icon = platform.icon;
-                      return (
-                        <Card
-                          key={platform.name}
-                          className="shadow-xl bg-white/90 backdrop-blur-sm border-0 hover:shadow-2xl transition-shadow"
-                        >
-                          <CardContent className="p-6">
-                            <div className="flex items-center space-x-4">
-                              <div className={`p-3 rounded-full bg-gray-100`}>
-                                <Icon className={`w-6 h-6 ${platform.color}`} />
-                              </div>
-                              <div>
-                                <div className="font-bold text-gray-800">
-                                  {platform.name}
-                                </div>
-                                <div className="text-sm text-gray-600">
-                                  {platform.followers} followers
-                                </div>
-                              </div>
-                            </div>
-                            <div className="mt-4 space-y-2">
-                              <Button
-                                size="sm"
-                                className="w-full"
-                                variant="outline"
-                              >
-                                <Share2 className="w-4 h-4 mr-2" />
-                                Share Product
-                              </Button>
-                            </div>
-                          </CardContent>
-                        </Card>
-                      );
-                    })}
-                  </div>
-
-                  <Card className="shadow-xl bg-white/90 backdrop-blur-sm border-0">
-                    <CardHeader>
-                      <CardTitle>Social Media Analytics</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-                        <div>
-                          <div className="text-2xl font-bold text-blue-600">
-                            24.5K
-                          </div>
-                          <div className="text-sm text-gray-600">
-                            Total Reach
-                          </div>
-                        </div>
-                        <div>
-                          <div className="text-2xl font-bold text-red-600">
-                            1.8K
-                          </div>
-                          <div className="text-sm text-gray-600">Likes</div>
-                        </div>
-                        <div>
-                          <div className="text-2xl font-bold text-green-600">
-                            524
-                          </div>
-                          <div className="text-sm text-gray-600">Shares</div>
-                        </div>
-                        <div>
-                          <div className="text-2xl font-bold text-purple-600">
-                            +12%
-                          </div>
-                          <div className="text-sm text-gray-600">Growth</div>
-                        </div>
-                      </div>
-                    </CardContent>
-                  </Card>
+                  <p className="text-gray-600">
+                    Social media analytics will be displayed here.
+                  </p>
                 </div>
               )}
 
-              {/* Plans Tab */}
               {activeTab === "plans" && (
-                <div className="space-y-8">
-                  <div className="text-center">
-                    <h2 className="text-3xl font-bold text-gray-800 mb-4">
-                      Membership Plans
-                    </h2>
-                    <p className="text-gray-600">
-                      Choose the perfect plan for your business needs
-                    </p>
-                  </div>
-
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    {membershipTiers.map((tier) => (
-                      <Card
-                        key={tier.name}
-                        className={`shadow-xl bg-white/90 backdrop-blur-sm border-0 relative ${tier.popular ? "ring-2 ring-purple-500" : ""}`}
-                      >
-                        {tier.popular && (
-                          <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
-                            <Badge className="bg-gradient-to-r from-purple-500 to-pink-500 text-white px-4 py-1">
-                              Most Popular
-                            </Badge>
-                          </div>
-                        )}
-                        <CardHeader className="text-center">
-                          <CardTitle className="text-2xl font-bold">
-                            {tier.name}
-                          </CardTitle>
-                          <div
-                            className={`text-3xl font-bold bg-gradient-to-r ${tier.color} bg-clip-text text-transparent`}
-                          >
-                            {tier.price}
-                          </div>
-                        </CardHeader>
-                        <CardContent>
-                          <div className="space-y-4">
-                            {tier.features.map((feature, index) => (
-                              <div
-                                key={index}
-                                className="flex items-center space-x-3"
-                              >
-                                <Check className="w-5 h-5 text-green-600" />
-                                <span className="text-gray-700">{feature}</span>
-                              </div>
-                            ))}
-
-                            <Button
-                              className={`w-full mt-6 ${
-                                tier.name.toLowerCase() === memberData.tier
-                                  ? "bg-gray-300 text-gray-500 cursor-not-allowed"
-                                  : `bg-gradient-to-r ${tier.color} hover:opacity-90`
-                              } text-white`}
-                              disabled={
-                                tier.name.toLowerCase() === memberData.tier
-                              }
-                            >
-                              {tier.name.toLowerCase() === memberData.tier
-                                ? "Current Plan"
-                                : "Upgrade Now"}
-                            </Button>
-                          </div>
-                        </CardContent>
-                      </Card>
-                    ))}
-                  </div>
-
-                  <Card className="shadow-xl bg-white/90 backdrop-blur-sm border-0">
-                    <CardHeader>
-                      <CardTitle className="flex items-center">
-                        <Info className="w-5 h-5 mr-2 text-blue-600" />
-                        Plan Comparison
-                      </CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      <div className="overflow-x-auto">
-                        <table className="w-full text-sm">
-                          <thead>
-                            <tr className="border-b">
-                              <th className="text-left py-3">Feature</th>
-                              <th className="text-center py-3">Basic</th>
-                              <th className="text-center py-3">Premium</th>
-                              <th className="text-center py-3">Enterprise</th>
-                            </tr>
-                          </thead>
-                          <tbody>
-                            <tr className="border-b">
-                              <td className="py-3">Product Uploads</td>
-                              <td className="text-center py-3">10</td>
-                              <td className="text-center py-3">100</td>
-                              <td className="text-center py-3">Unlimited</td>
-                            </tr>
-                            <tr className="border-b">
-                              <td className="py-3">Analytics</td>
-                              <td className="text-center py-3">Basic</td>
-                              <td className="text-center py-3">Advanced</td>
-                              <td className="text-center py-3">Full Suite</td>
-                            </tr>
-                            <tr className="border-b">
-                              <td className="py-3">Support</td>
-                              <td className="text-center py-3">Community</td>
-                              <td className="text-center py-3">Priority</td>
-                              <td className="text-center py-3">Dedicated</td>
-                            </tr>
-                            <tr>
-                              <td className="py-3">API Access</td>
-                              <td className="text-center py-3">❌</td>
-                              <td className="text-center py-3">❌</td>
-                              <td className="text-center py-3">✅</td>
-                            </tr>
-                          </tbody>
-                        </table>
-                      </div>
-                    </CardContent>
-                  </Card>
+                <div className="text-center py-12">
+                  <h2 className="text-2xl font-bold text-gray-800 mb-4">
+                    Membership Plans
+                  </h2>
+                  <p className="text-gray-600">
+                    Plan comparison and upgrade options will be displayed here.
+                  </p>
                 </div>
               )}
             </div>
           </div>
         </div>
       </section>
-
-      {/* Messaging Modal */}
-      {showMessaging && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center">
-          <div
-            className="fixed inset-0 bg-black/50 backdrop-blur-sm"
-            onClick={() => setShowMessaging(false)}
-          />
-          <Card className="relative w-full max-w-lg mx-4 shadow-2xl border-0 max-h-[80vh] overflow-y-auto">
-            <CardHeader className="bg-gradient-to-r from-blue-600 to-cyan-600 text-white rounded-t-lg">
-              <div className="flex items-center justify-between">
-                <CardTitle className="text-xl font-bold">
-                  {selectedCustomer
-                    ? `Message ${selectedCustomer.name}`
-                    : "Send Offers to Customers"}
-                </CardTitle>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => setShowMessaging(false)}
-                  className="text-white hover:bg-white/20"
-                >
-                  <X className="w-5 h-5" />
-                </Button>
-              </div>
-              {selectedCustomer && (
-                <p className="text-blue-100 text-sm">
-                  {selectedCustomer.email} • {selectedCustomer.totalPurchases}{" "}
-                  purchases
-                </p>
-              )}
-            </CardHeader>
-            <CardContent className="p-6 space-y-4">
-              {selectedCustomer && (
-                <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-4">
-                  <h4 className="font-semibold text-blue-800 mb-2">
-                    Customer Interests
-                  </h4>
-                  <div className="flex flex-wrap gap-2 mb-3">
-                    {selectedCustomer.favoriteCategories.map((category) => (
-                      <Badge
-                        key={category}
-                        variant="outline"
-                        className="text-xs"
-                      >
-                        {category}
-                      </Badge>
-                    ))}
-                  </div>
-                  <p className="text-sm text-blue-700">
-                    Recently viewed:{" "}
-                    {selectedCustomer.viewedItems.slice(0, 2).join(", ")}
-                  </p>
-                </div>
-              )}
-
-              <div className="space-y-4">
-                <div>
-                  <Label htmlFor="messageSubject">Subject</Label>
-                  <Input
-                    id="messageSubject"
-                    placeholder={
-                      selectedCustomer
-                        ? "Personal message..."
-                        : "Special offer subject..."
-                    }
-                    className="border-blue-200 focus:border-blue-400"
-                  />
-                </div>
-
-                <div>
-                  <Label htmlFor="messageContent">Message</Label>
-                  <Textarea
-                    id="messageContent"
-                    placeholder={
-                      selectedCustomer
-                        ? `Hi ${selectedCustomer.name}, I wanted to reach out because...`
-                        : "Describe your offer or promotion..."
-                    }
-                    className="border-blue-200 focus:border-blue-400 min-h-[120px]"
-                    rows={5}
-                  />
-                </div>
-
-                {!selectedCustomer && (
-                  <div>
-                    <Label htmlFor="targetCustomers">Target Customers</Label>
-                    <Select>
-                      <SelectTrigger className="border-blue-200 focus:border-blue-400">
-                        <SelectValue placeholder="Select customer group" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="all">All Customers</SelectItem>
-                        <SelectItem value="frequent">
-                          Frequent Buyers
-                        </SelectItem>
-                        <SelectItem value="jewelry">Jewelry Lovers</SelectItem>
-                        <SelectItem value="clothing">
-                          Clothing Enthusiasts
-                        </SelectItem>
-                        <SelectItem value="inactive">
-                          Inactive Customers
-                        </SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </div>
-                )}
-
-                <div className="grid grid-cols-2 gap-3">
-                  <Button
-                    onClick={() => setShowMessaging(false)}
-                    variant="outline"
-                    className="border-blue-300 text-blue-600 hover:bg-blue-50"
-                  >
-                    Cancel
-                  </Button>
-                  <Button
-                    onClick={() =>
-                      sendMessage(
-                        document.getElementById("messageContent")?.value || "",
-                      )
-                    }
-                    className="bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white"
-                  >
-                    <Send className="w-4 h-4 mr-2" />
-                    Send Message
-                  </Button>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-      )}
 
       {/* Mobile Menu */}
       {showMobileMenu && (
