@@ -532,9 +532,9 @@ export default function Membership() {
       </nav>
 
       {/* Main Content */}
-      <section className="pt-24 sm:pt-32 pb-16">
+      <section className="pt-20 sm:pt-24 lg:pt-32 pb-16">
         <div className="container mx-auto px-4 sm:px-6">
-          <div className="flex items-center mb-6 sm:mb-8">
+          <div className="flex items-center mb-4 sm:mb-6 lg:mb-8">
             <Link to="/">
               <Button variant="ghost" className="mr-4">
                 <ArrowLeft className="mr-2 w-4 h-4" />
