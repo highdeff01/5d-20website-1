@@ -217,6 +217,12 @@ export default function Contact() {
                 >
                   Contact
                 </Link>
+                <Link
+                  to="/mobile-app"
+                  className="text-gray-700 hover:text-purple-600 font-medium transition-colors flex items-center"
+                >
+                  📱 Mobile App
+                </Link>
               </div>
             </div>
 
@@ -596,6 +602,13 @@ export default function Contact() {
                 >
                   Contact
                 </Link>
+                <Link
+                  to="/mobile-app"
+                  className="block text-lg font-medium text-gray-800 hover:text-purple-600 transition-colors"
+                  onClick={() => setShowMobileMenu(false)}
+                >
+                  📱 Mobile App
+                </Link>
                 <div className="border-t pt-6">
                   <h3 className="font-semibold text-gray-700 mb-4">Shop</h3>
                   <div className="space-y-3 ml-4">
@@ -639,7 +652,7 @@ export default function Contact() {
                     );
                   }}
                 >
-                  �� Shopify Store
+                  🛒 Shopify Store
                 </Button>
                 <div className="flex items-center justify-center pt-4">
                   <span className="text-gray-600">
