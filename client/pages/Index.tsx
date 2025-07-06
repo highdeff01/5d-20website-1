@@ -514,7 +514,7 @@ function Index() {
                   </p>
                   <div className="flex space-x-2 mb-4">
                     <Badge variant="outline" className="text-sm">
-                      Accessories
+                      Shoes & Accessories
                     </Badge>
                     <Badge variant="outline" className="text-sm">
                       Colorful
