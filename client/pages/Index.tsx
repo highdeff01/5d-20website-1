@@ -1266,7 +1266,7 @@ function Index() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
+          <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 xl:gap-8">
             {/* Jewelry */}
             <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-gradient-to-br from-purple-50 to-violet-100 relative">
               <div className="p-8 h-96 flex flex-col justify-between relative overflow-hidden">
@@ -1276,9 +1276,9 @@ function Index() {
                     alt="Gold clover necklace"
                     className="w-24 h-24 object-contain rounded-lg"
                     style={{
-                      filter: "brightness(0.7) contrast(1.5) saturate(1.2)",
-                      mixBlendMode: "multiply",
-                      backgroundColor: "transparent",
+                      filter: "brightness(0.6) contrast(1.6) saturate(1.1)",
+                      mixBlendMode: "normal",
+                      backgroundColor: "rgba(128, 90, 213, 0.1)",
                     }}
                   />
                 </div>
@@ -1362,9 +1362,9 @@ function Index() {
                     alt="Luxury intimate clothing"
                     className="w-24 h-24 object-contain rounded-lg"
                     style={{
-                      filter: "brightness(1.3) contrast(1.4) saturate(1.2)",
-                      mixBlendMode: "multiply",
-                      backgroundColor: "transparent",
+                      filter: "brightness(0.7) contrast(1.5) saturate(1.1)",
+                      mixBlendMode: "normal",
+                      backgroundColor: "rgba(55, 65, 81, 0.1)",
                     }}
                   />
                 </div>
@@ -1372,7 +1372,7 @@ function Index() {
                   <Badge className="mb-4 bg-gray-900 text-white border-none text-base px-4 py-2">
                     👗 Intimate Collection
                   </Badge>
-                  <h3 className="text-3xl font-bold mb-4 text-white">
+                  <h3 className="text-2xl xl:text-3xl font-bold mb-4 text-white">
                     Fashion Collection
                   </h3>
                   <p className="text-gray-300 text-lg leading-relaxed">
@@ -1458,8 +1458,8 @@ function Index() {
                   <Badge className="mb-4 bg-teal-500 text-white border-none text-base px-4 py-2">
                     💄 Beauty
                   </Badge>
-                  <h3 className="text-3xl font-bold mb-4 text-gray-800">
-                    Beauty Collection Beauty Collection
+                  <h3 className="text-2xl xl:text-3xl font-bold mb-4 text-gray-800">
+                    Beauty Collection
                   </h3>
                   <p className="text-gray-600 text-lg leading-relaxed">
                     Premium skincare, elegant fragrances, and makeup essentials.
