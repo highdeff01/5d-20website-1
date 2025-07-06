@@ -23,6 +23,9 @@ import { useShoppingCart } from "@/hooks/useShoppingCart";
 export default function AboutUs() {
   const [showMobileMenu, setShowMobileMenu] = useState(false);
 
+  const { cartItems, updateQuantity, removeItem, handleCheckout } =
+    useShoppingCart();
+
   // Scroll to top on page load
   useEffect(() => {
     window.scrollTo(0, 0);

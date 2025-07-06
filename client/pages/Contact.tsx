@@ -32,6 +32,9 @@ export default function Contact() {
     inquiryType: "general",
   });
 
+  const { cartItems, updateQuantity, removeItem, handleCheckout } =
+    useShoppingCart();
+
   // Scroll to top on page load
   useEffect(() => {
     window.scrollTo(0, 0);
