@@ -12,8 +12,46 @@ import {
   Star,
 } from "lucide-react";
 import { Link } from "react-router-dom";
+import { useState } from "react";
+import ProductPopout from "@/components/ProductPopout";
+import { useShoppingCart } from "@/hooks/useShoppingCart";
 
 export default function HomeKitchen() {
+  const [selectedProduct, setSelectedProduct] = useState<any>(null);
+  const [showProductPopout, setShowProductPopout] = useState(false);
+  const { addToCart } = useShoppingCart();
+
+  const handleProductView = (product: any) => {
+    const productData = {
+      ...product,
+      price: parseFloat(product.price.replace("$", "").replace(",", "")),
+      description: product.description,
+      features: [
+        "Premium quality materials",
+        "Dishwasher safe",
+        "Ergonomic design",
+        "Long-lasting durability",
+        "Easy to clean",
+      ],
+      inStock: true,
+      originalPrice:
+        parseFloat(product.price.replace("$", "").replace(",", "")) + 100,
+      category: "Home & Kitchen",
+    };
+    setSelectedProduct(productData);
+    setShowProductPopout(true);
+  };
+
+  const handleAddToCart = (product: any) => {
+    addToCart({
+      id: product.id.toString(),
+      name: product.name,
+      price: parseFloat(product.price.replace("$", "").replace(",", "")),
+      image: product.image,
+      category: "Home & Kitchen",
+    });
+  };
+
   const products = [
     {
       id: 1,
