@@ -174,6 +174,12 @@ function Index() {
                   📱 Mobile App
                 </Link>
                 <Link
+                  to="/membership"
+                  className="text-purple-600 hover:text-purple-700 font-medium transition-colors flex items-center"
+                >
+                  👑 Membership
+                </Link>
+                <Link
                   to="/sell-products"
                   className="bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white px-4 py-2 rounded-lg font-semibold transition-colors flex items-center"
                 >
