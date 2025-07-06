@@ -159,16 +159,25 @@ export default function Membership() {
     setShowMessaging(false);
   };
 
-  // Mock data
+  // Dynamic data that updates with sales
+  const getCurrentMonthSales = () => {
+    const currentMonth = new Date().getMonth();
+    return salesData
+      .filter((sale) => new Date(sale.date).getMonth() === currentMonth)
+      .reduce((sum, sale) => sum + sale.amount, 0);
+  };
+
   const memberData: Member = {
     id: "1",
     name: "Sarah Johnson",
     email: "sarah@example.com",
     tier: "premium",
     joinDate: "2024-01-15",
-    totalSales: 15420.5,
-    totalProducts: 87,
-    followers: 1250,
+    totalSales:
+      salesData.reduce((sum, sale) => sum + sale.amount, 0) +
+      refreshData * 127.5, // Simulates new sales
+    totalProducts: 87 + Math.floor(refreshData / 2), // Simulates new products
+    followers: 1250 + refreshData * 3, // Simulates growing followers
     rating: 4.8,
     avatar:
       "https://images.unsplash.com/photo-1494790108755-2616b612b647?ixlib=rb-4.0.3&w=150&h=150&fit=crop&crop=face",
