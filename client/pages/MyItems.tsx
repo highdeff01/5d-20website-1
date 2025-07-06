@@ -1,0 +1,583 @@
+import { useState, useEffect } from "react";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import {
+  ArrowLeft,
+  Plus,
+  Eye,
+  Edit,
+  Trash2,
+  Star,
+  DollarSign,
+  Package,
+  TrendingUp,
+  Search,
+  Filter,
+  Grid,
+  List,
+  Menu,
+  X,
+  Upload,
+} from "lucide-react";
+import { Link } from "react-router-dom";
+import ShoppingCart from "@/components/ShoppingCart";
+import { useShoppingCart } from "@/hooks/useShoppingCart";
+
+interface UserProduct {
+  id: string;
+  name: string;
+  price: number;
+  originalPrice?: number;
+  images: string[];
+  category: string;
+  status: "active" | "draft" | "sold" | "pending";
+  views: number;
+  likes: number;
+  dateAdded: string;
+  lastUpdated: string;
+}
+
+export default function MyItems() {
+  const [showMobileMenu, setShowMobileMenu] = useState(false);
+  const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [filterStatus, setFilterStatus] = useState("all");
+
+  const { cartItems, updateQuantity, removeItem, handleCheckout } =
+    useShoppingCart();
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, []);
+
+  // Mock user products data
+  const userProducts: UserProduct[] = [
+    {
+      id: "1",
+      name: "Vintage Diamond Ring",
+      price: 599.99,
+      originalPrice: 799.99,
+      images: [
+        "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F1f6c37f90fc2472898c26d3667a06f9a?format=webp&width=800",
+      ],
+      category: "Jewelry",
+      status: "active",
+      views: 156,
+      likes: 23,
+      dateAdded: "2024-01-15",
+      lastUpdated: "2024-01-20",
+    },
+    {
+      id: "2",
+      name: "Designer Silk Scarf",
+      price: 89.99,
+      images: [
+        "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F1856dd4a29f54d25aab2a1f95437b145?format=webp&width=800",
+      ],
+      category: "Accessories",
+      status: "active",
+      views: 89,
+      likes: 12,
+      dateAdded: "2024-01-18",
+      lastUpdated: "2024-01-19",
+    },
+    {
+      id: "3",
+      name: "Luxury Handbag",
+      price: 249.99,
+      images: [
+        "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F0f43091f365e460b91e2b579d5eaf844?format=webp&width=800",
+      ],
+      category: "Accessories",
+      status: "draft",
+      views: 45,
+      likes: 8,
+      dateAdded: "2024-01-20",
+      lastUpdated: "2024-01-20",
+    },
+    {
+      id: "4",
+      name: "Black Evening Dress",
+      price: 159.99,
+      images: [
+        "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F0822c9a99e90454e90fb2668b0c76933?format=webp&width=800",
+      ],
+      category: "Clothing",
+      status: "sold",
+      views: 203,
+      likes: 34,
+      dateAdded: "2024-01-10",
+      lastUpdated: "2024-01-22",
+    },
+  ];
+
+  const filteredProducts = userProducts.filter((product) => {
+    const matchesSearch = product.name
+      .toLowerCase()
+      .includes(searchQuery.toLowerCase());
+    const matchesStatus =
+      filterStatus === "all" || product.status === filterStatus;
+    return matchesSearch && matchesStatus;
+  });
+
+  const getStatusColor = (status: string) => {
+    switch (status) {
+      case "active":
+        return "bg-green-500";
+      case "draft":
+        return "bg-yellow-500";
+      case "sold":
+        return "bg-blue-500";
+      case "pending":
+        return "bg-orange-500";
+      default:
+        return "bg-gray-500";
+    }
+  };
+
+  const getStatusText = (status: string) => {
+    switch (status) {
+      case "active":
+        return "Active";
+      case "draft":
+        return "Draft";
+      case "sold":
+        return "Sold";
+      case "pending":
+        return "Pending";
+      default:
+        return "Unknown";
+    }
+  };
+
+  const totalEarnings = userProducts
+    .filter((product) => product.status === "sold")
+    .reduce((sum, product) => sum + product.price * 0.9, 0); // 90% after commission
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-pink-50 to-purple-100 relative overflow-hidden">
+      {/* Navigation */}
+      <nav className="border-b border-white/20 bg-white/80 backdrop-blur-xl fixed top-0 left-0 right-0 z-50 shadow-lg">
+        <div className="container mx-auto px-4 sm:px-6 py-4">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center space-x-4 sm:space-x-12">
+              <Link to="/" className="flex items-center space-x-3">
+                <div className="w-8 h-8 sm:w-10 sm:h-10 bg-gradient-to-br from-purple-600 to-pink-600 rounded-xl flex items-center justify-center">
+                  <span className="text-white font-bold text-sm sm:text-lg">
+                    L
+                  </span>
+                </div>
+                <h1 className="text-lg sm:text-2xl font-bold bg-gradient-to-r from-purple-800 to-pink-800 bg-clip-text text-transparent">
+                  LILLY'S
+                </h1>
+              </Link>
+
+              <div className="hidden lg:flex items-center space-x-8">
+                <Link
+                  to="/collections"
+                  className="text-purple-600 hover:text-purple-700 font-medium transition-colors"
+                >
+                  Collections
+                </Link>
+                <span className="text-purple-600 font-semibold border-b-2 border-purple-600 pb-1">
+                  📦 My Items
+                </span>
+                <Link
+                  to="/membership"
+                  className="text-purple-600 hover:text-purple-700 font-medium transition-colors"
+                >
+                  👑 Membership
+                </Link>
+              </div>
+            </div>
+
+            <div className="flex items-center space-x-2 sm:space-x-4">
+              <div className="hidden sm:block">
+                <ShoppingCart
+                  cartItems={cartItems}
+                  onUpdateQuantity={updateQuantity}
+                  onRemoveItem={removeItem}
+                  onCheckout={handleCheckout}
+                />
+              </div>
+
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => setShowMobileMenu(true)}
+                className="lg:hidden"
+              >
+                <Menu className="w-5 h-5" />
+              </Button>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      {/* Main Content */}
+      <section className="pt-24 sm:pt-32 pb-16">
+        <div className="container mx-auto px-4 sm:px-6">
+          <div className="flex items-center mb-6 sm:mb-8">
+            <Link to="/">
+              <Button variant="ghost" className="mr-4">
+                <ArrowLeft className="mr-2 w-4 h-4" />
+                <span className="hidden sm:inline">Back to Home</span>
+                <span className="sm:hidden">Back</span>
+              </Button>
+            </Link>
+          </div>
+
+          {/* Header */}
+          <div className="mb-8">
+            <h1 className="text-3xl sm:text-4xl font-bold text-gray-800 mb-4">
+              My Items
+            </h1>
+            <p className="text-gray-600 mb-6">
+              Manage your products and track your sales
+            </p>
+
+            {/* Stats Cards */}
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+              <Card className="shadow-xl bg-white/90 backdrop-blur-sm border-0">
+                <CardContent className="p-6">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="text-sm font-medium text-gray-600">
+                        Total Items
+                      </p>
+                      <p className="text-3xl font-bold text-purple-600">
+                        {userProducts.length}
+                      </p>
+                    </div>
+                    <Package className="w-8 h-8 text-purple-600" />
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="shadow-xl bg-white/90 backdrop-blur-sm border-0">
+                <CardContent className="p-6">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="text-sm font-medium text-gray-600">
+                        Active Listings
+                      </p>
+                      <p className="text-3xl font-bold text-green-600">
+                        {
+                          userProducts.filter((p) => p.status === "active")
+                            .length
+                        }
+                      </p>
+                    </div>
+                    <TrendingUp className="w-8 h-8 text-green-600" />
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="shadow-xl bg-white/90 backdrop-blur-sm border-0">
+                <CardContent className="p-6">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="text-sm font-medium text-gray-600">
+                        Items Sold
+                      </p>
+                      <p className="text-3xl font-bold text-blue-600">
+                        {userProducts.filter((p) => p.status === "sold").length}
+                      </p>
+                    </div>
+                    <Star className="w-8 h-8 text-blue-600" />
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="shadow-xl bg-white/90 backdrop-blur-sm border-0">
+                <CardContent className="p-6">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="text-sm font-medium text-gray-600">
+                        Total Earnings
+                      </p>
+                      <p className="text-3xl font-bold text-green-600">
+                        ${totalEarnings.toFixed(2)}
+                      </p>
+                    </div>
+                    <DollarSign className="w-8 h-8 text-green-600" />
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+
+          {/* Controls */}
+          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center space-y-4 sm:space-y-0 mb-8">
+            <div className="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+              <div className="relative">
+                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
+                <Input
+                  placeholder="Search your items..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="pl-10 w-full sm:w-64"
+                />
+              </div>
+              <select
+                value={filterStatus}
+                onChange={(e) => setFilterStatus(e.target.value)}
+                className="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500"
+              >
+                <option value="all">All Status</option>
+                <option value="active">Active</option>
+                <option value="draft">Draft</option>
+                <option value="sold">Sold</option>
+                <option value="pending">Pending</option>
+              </select>
+            </div>
+
+            <div className="flex space-x-4">
+              <div className="flex rounded-lg border border-gray-300 overflow-hidden">
+                <Button
+                  variant={viewMode === "grid" ? "default" : "ghost"}
+                  size="sm"
+                  onClick={() => setViewMode("grid")}
+                  className="rounded-none"
+                >
+                  <Grid className="w-4 h-4" />
+                </Button>
+                <Button
+                  variant={viewMode === "list" ? "default" : "ghost"}
+                  size="sm"
+                  onClick={() => setViewMode("list")}
+                  className="rounded-none"
+                >
+                  <List className="w-4 h-4" />
+                </Button>
+              </div>
+
+              <Link to="/admin/products">
+                <Button className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white">
+                  <Plus className="w-4 h-4 mr-2" />
+                  Add Item
+                </Button>
+              </Link>
+            </div>
+          </div>
+
+          {/* Products Grid/List */}
+          {filteredProducts.length === 0 ? (
+            <div className="text-center py-12">
+              <Package className="w-16 h-16 text-gray-400 mx-auto mb-4" />
+              <h3 className="text-xl font-semibold text-gray-600 mb-2">
+                No items found
+              </h3>
+              <p className="text-gray-500 mb-6">
+                {searchQuery || filterStatus !== "all"
+                  ? "Try adjusting your search or filter criteria"
+                  : "Start by adding your first product"}
+              </p>
+              <Link to="/admin/products">
+                <Button className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white">
+                  <Upload className="w-4 h-4 mr-2" />
+                  Upload Your First Item
+                </Button>
+              </Link>
+            </div>
+          ) : (
+            <div
+              className={
+                viewMode === "grid"
+                  ? "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
+                  : "space-y-4"
+              }
+            >
+              {filteredProducts.map((product) => (
+                <Card
+                  key={product.id}
+                  className="shadow-xl bg-white/90 backdrop-blur-sm border-0 hover:shadow-2xl transition-all duration-300"
+                >
+                  {viewMode === "grid" ? (
+                    <div>
+                      <div className="relative">
+                        <img
+                          src={product.images[0]}
+                          alt={product.name}
+                          className="w-full h-48 object-cover rounded-t-lg"
+                        />
+                        <div className="absolute top-2 right-2">
+                          <Badge
+                            className={`${getStatusColor(product.status)} text-white`}
+                          >
+                            {getStatusText(product.status)}
+                          </Badge>
+                        </div>
+                      </div>
+                      <CardContent className="p-4">
+                        <h3 className="font-semibold text-gray-800 mb-2 line-clamp-2">
+                          {product.name}
+                        </h3>
+                        <div className="flex items-center justify-between mb-3">
+                          <div>
+                            <span className="text-lg font-bold text-green-600">
+                              ${product.price}
+                            </span>
+                            {product.originalPrice && (
+                              <span className="text-sm text-gray-500 line-through ml-2">
+                                ${product.originalPrice}
+                              </span>
+                            )}
+                          </div>
+                          <Badge variant="outline" className="text-xs">
+                            {product.category}
+                          </Badge>
+                        </div>
+                        <div className="flex items-center justify-between text-sm text-gray-600 mb-4">
+                          <div className="flex items-center space-x-3">
+                            <span className="flex items-center">
+                              <Eye className="w-4 h-4 mr-1" />
+                              {product.views}
+                            </span>
+                            <span className="flex items-center">
+                              <Star className="w-4 h-4 mr-1" />
+                              {product.likes}
+                            </span>
+                          </div>
+                          <span>
+                            {new Date(product.dateAdded).toLocaleDateString()}
+                          </span>
+                        </div>
+                        <div className="flex space-x-2">
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            className="flex-1"
+                          >
+                            <Eye className="w-4 h-4 mr-2" />
+                            View
+                          </Button>
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            className="flex-1"
+                          >
+                            <Edit className="w-4 h-4 mr-2" />
+                            Edit
+                          </Button>
+                          <Button size="sm" variant="outline">
+                            <Trash2 className="w-4 h-4" />
+                          </Button>
+                        </div>
+                      </CardContent>
+                    </div>
+                  ) : (
+                    <CardContent className="p-4">
+                      <div className="flex items-center space-x-4">
+                        <img
+                          src={product.images[0]}
+                          alt={product.name}
+                          className="w-16 h-16 object-cover rounded-lg"
+                        />
+                        <div className="flex-1">
+                          <div className="flex items-center justify-between mb-2">
+                            <h3 className="font-semibold text-gray-800">
+                              {product.name}
+                            </h3>
+                            <Badge
+                              className={`${getStatusColor(product.status)} text-white`}
+                            >
+                              {getStatusText(product.status)}
+                            </Badge>
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <div>
+                              <span className="text-lg font-bold text-green-600">
+                                ${product.price}
+                              </span>
+                              <span className="text-sm text-gray-500 ml-4">
+                                {product.category}
+                              </span>
+                            </div>
+                            <div className="flex items-center space-x-4 text-sm text-gray-600">
+                              <span className="flex items-center">
+                                <Eye className="w-4 h-4 mr-1" />
+                                {product.views}
+                              </span>
+                              <span className="flex items-center">
+                                <Star className="w-4 h-4 mr-1" />
+                                {product.likes}
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="flex space-x-2">
+                          <Button size="sm" variant="outline">
+                            <Eye className="w-4 h-4" />
+                          </Button>
+                          <Button size="sm" variant="outline">
+                            <Edit className="w-4 h-4" />
+                          </Button>
+                          <Button size="sm" variant="outline">
+                            <Trash2 className="w-4 h-4" />
+                          </Button>
+                        </div>
+                      </div>
+                    </CardContent>
+                  )}
+                </Card>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* Mobile Menu */}
+      {showMobileMenu && (
+        <div className="fixed inset-0 z-50 lg:hidden">
+          <div
+            className="fixed inset-0 bg-black/50 backdrop-blur-sm"
+            onClick={() => setShowMobileMenu(false)}
+          />
+          <div className="fixed inset-y-0 right-0 max-w-sm w-full bg-white shadow-2xl overflow-y-auto">
+            <div className="p-6 min-h-full">
+              <div className="flex items-center justify-between mb-8">
+                <h2 className="text-xl font-bold">Menu</h2>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => setShowMobileMenu(false)}
+                >
+                  <X className="w-6 h-6" />
+                </Button>
+              </div>
+              <nav className="space-y-6">
+                <Link
+                  to="/"
+                  className="block text-lg font-medium text-gray-800 hover:text-purple-600 transition-colors"
+                  onClick={() => setShowMobileMenu(false)}
+                >
+                  Home
+                </Link>
+                <Link
+                  to="/collections"
+                  className="block text-lg font-medium text-gray-800 hover:text-purple-600 transition-colors"
+                  onClick={() => setShowMobileMenu(false)}
+                >
+                  Collections
+                </Link>
+                <span className="block text-lg font-medium text-purple-600 border-b-2 border-purple-600 pb-1">
+                  📦 My Items (Active)
+                </span>
+                <Link
+                  to="/membership"
+                  className="block text-lg font-medium text-gray-800 hover:text-purple-600 transition-colors"
+                  onClick={() => setShowMobileMenu(false)}
+                >
+                  👑 Membership
+                </Link>
+              </nav>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
