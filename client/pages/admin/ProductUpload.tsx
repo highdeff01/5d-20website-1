@@ -1971,6 +1971,10 @@ export default function ProductUpload() {
     }
   };
 
+  const handlePrevious = () => {
+    setCurrentStep((prev) => Math.max(prev - 1, 1));
+  };
+
   const handleSubmit = async (status: "draft" | "published") => {
     setIsSubmitting(true);
 
