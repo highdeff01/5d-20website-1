@@ -650,6 +650,7 @@ export default function Membership() {
                           </Button>
                         </Link>
                         <Button
+                          onClick={handleViewAnalytics}
                           variant="outline"
                           className="w-full border-blue-300 text-blue-600 hover:bg-blue-50"
                         >
@@ -657,6 +658,7 @@ export default function Membership() {
                           View Analytics
                         </Button>
                         <Button
+                          onClick={handleSendOffers}
                           variant="outline"
                           className="w-full border-green-300 text-green-600 hover:bg-green-50"
                         >
@@ -664,6 +666,7 @@ export default function Membership() {
                           Send Offers
                         </Button>
                         <Button
+                          onClick={handleNotifications}
                           variant="outline"
                           className="w-full border-orange-300 text-orange-600 hover:bg-orange-50"
                         >
@@ -1270,7 +1273,7 @@ export default function Membership() {
                           </tr>
                           <tr>
                             <td className="py-3">API Access</td>
-                            <td className="text-center py-3">��</td>
+                            <td className="text-center py-3">❌</td>
                             <td className="text-center py-3">❌</td>
                             <td className="text-center py-3">✅</td>
                           </tr>
