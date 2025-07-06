@@ -2215,6 +2215,22 @@ export default function ProductUpload() {
                 🛒 <span className="hidden sm:inline">Shopify</span>
               </Button>
 
+              <Button
+                onClick={handleSendOffers}
+                className="bg-gradient-to-r from-yellow-600 to-amber-600 hover:from-yellow-700 hover:to-amber-700 text-white px-2 sm:px-4 py-2 rounded-lg font-semibold shadow-lg text-sm"
+                title="Manage Offers & Balance"
+              >
+                💰 <span className="hidden sm:inline">Offers</span>
+              </Button>
+
+              <Button
+                onClick={handleViewUserProfiles}
+                className="bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white px-2 sm:px-4 py-2 rounded-lg font-semibold shadow-lg text-sm"
+                title="View User Profiles"
+              >
+                👥 <span className="hidden sm:inline">Users</span>
+              </Button>
+
               <div className="hidden sm:block">
                 <ShoppingCart
                   cartItems={cartItems}
