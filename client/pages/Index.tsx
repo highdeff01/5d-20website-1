@@ -288,15 +288,17 @@ function Index() {
                 </div>
               </div>
               <div className="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-3">
-                <Link to="/sell-products">
-                  <Button className="bg-white text-green-600 hover:bg-gray-100 font-semibold px-6 py-2 rounded-lg shadow-lg">
-                    Learn More
-                  </Button>
+                <Link
+                  to="/sell-products"
+                  className="bg-white text-green-600 hover:bg-gray-100 font-semibold px-6 py-2 rounded-lg shadow-lg transition-colors duration-200 text-center inline-block"
+                >
+                  Learn More
                 </Link>
-                <Link to="/admin/products">
-                  <Button className="bg-purple-600 text-white hover:bg-purple-700 font-semibold px-6 py-2 rounded-lg shadow-lg">
-                    Upload Now
-                  </Button>
+                <Link
+                  to="/admin/products"
+                  className="bg-purple-600 text-white hover:bg-purple-700 font-semibold px-6 py-2 rounded-lg shadow-lg transition-colors duration-200 text-center inline-block"
+                >
+                  Upload Now
                 </Link>
               </div>
             </div>
