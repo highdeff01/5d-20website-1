@@ -51,6 +51,7 @@ const App = () => (
           <Route path="/mobile-app" element={<MobileApp />} />
           <Route path="/sell-products" element={<SellProducts />} />
           <Route path="/membership" element={<Membership />} />
+          <Route path="/signup" element={<Signup />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
