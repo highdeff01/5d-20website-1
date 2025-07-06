@@ -693,7 +693,7 @@ export default function Collections() {
                       ${product.price}
                     </span>
                   </div>
-                  <p className="text-gray-600 mb-4">{product.description}</p>
+                  <p className="text-purple-600 mb-4">{product.description}</p>
                   <div className="flex items-center justify-between mb-4">
                     <div className="flex items-center space-x-1">
                       {[...Array(5)].map((_, i) => (
@@ -706,7 +706,7 @@ export default function Collections() {
                           }`}
                         />
                       ))}
-                      <span className="text-sm text-gray-500 ml-2">
+                      <span className="text-sm text-purple-500 ml-2">
                         ({product.reviews})
                       </span>
                     </div>
