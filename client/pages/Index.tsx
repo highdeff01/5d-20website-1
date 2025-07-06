@@ -2149,6 +2149,21 @@ function Index() {
                 </div>
 
                 <div>
+                  <button
+                    onClick={() => {
+                      setShowMobileMenu(false);
+                      window.open(
+                        "https://lillys-fashion-couture.myshopify.com",
+                        "_blank",
+                      );
+                    }}
+                    className="block text-lg font-medium text-green-600 hover:text-green-700 transition-colors py-2 w-full text-left"
+                  >
+                    🛒 SHOPIFY STORE
+                  </button>
+                </div>
+
+                <div>
                   <a
                     href="#contact"
                     className="block text-lg font-medium text-gray-800 hover:text-pink-600 transition-colors py-2"
