@@ -2281,6 +2281,16 @@ function Index() {
                 >
                   📱 Mobile App
                 </Link>
+                <Button
+                  onClick={() => {
+                    setShowMobileMenu(false);
+                    setShowSignupModal(true);
+                  }}
+                  variant="outline"
+                  className="w-full border-purple-300 text-purple-600 hover:bg-purple-50 text-lg font-medium"
+                >
+                  ✨ Sign Up & Start Earning
+                </Button>
                 <div className="space-y-3 py-4 border border-purple-200 rounded-xl bg-gradient-to-br from-purple-50 to-pink-50">
                   <h3 className="font-bold text-purple-800 text-center mb-3">
                     🚀 Start Your Business
