@@ -1,346 +1,473 @@
-import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
+import { useState } from "react";
 import {
   ArrowLeft,
-  Heart,
-  Star,
-  Sparkles,
-  Award,
-  Shield,
   Users,
+  Award,
+  Heart,
+  Sparkles,
   Target,
-  Gem,
-  Shirt,
-  Home,
-  Palette,
-  Crown,
-  Leaf,
+  Globe,
+  Star,
+  ChevronRight,
+  Menu,
+  ChevronDown,
 } from "lucide-react";
+import { Link } from "react-router-dom";
+import ShoppingCart from "@/components/ShoppingCart";
+import { useShoppingCart } from "@/hooks/useShoppingCart";
 
 export default function AboutUs() {
-  const productCategories = [
+  const [showMobileMenu, setShowMobileMenu] = useState(false);
+
+  const { cartItems, updateQuantity, removeItem, handleCheckout } =
+    useShoppingCart();
+
+  const stats = [
+    { number: "10,000+", label: "Happy Customers", icon: "👥" },
+    { number: "5,000+", label: "Products Sold", icon: "📦" },
+    { number: "50+", label: "Countries Served", icon: "🌍" },
+    { number: "4.9", label: "Average Rating", icon: "⭐" },
+  ];
+
+  const team = [
     {
-      icon: Shirt,
-      title: "Fashion & Clothing",
-      items: [
-        "High-quality dresses",
-        "Male & female clothing",
-        "Underwear",
-        "Ties",
-      ],
-      color: "from-pink-500 to-purple-600",
+      name: "Lilly Chen",
+      role: "Founder & Creative Director",
+      image: "👩‍💼",
+      bio: "Visionary leader with 15+ years in luxury fashion",
     },
     {
-      icon: Gem,
-      title: "Jewelry & Accessories",
-      items: ["Premium jewelry", "Tote bags", "Combs", "Fashion accessories"],
-      color: "from-purple-500 to-indigo-600",
+      name: "Marcus Rodriguez",
+      role: "Head of Design",
+      image: "👨‍🎨",
+      bio: "Award-winning designer specializing in contemporary elegance",
     },
     {
-      icon: Palette,
-      title: "Beauty & Cosmetics",
-      items: ["Eyelashes", "Makeup puffs", "Body cream", "Cologne"],
-      color: "from-pink-500 to-rose-600",
+      name: "Sarah Kim",
+      role: "Customer Experience Director",
+      image: "👩‍💻",
+      bio: "Dedicated to creating exceptional customer journeys",
     },
     {
-      icon: Home,
-      title: "Personal Care",
-      items: ["Premium soaps", "Deodorants", "Body care", "Lip masks"],
-      color: "from-blue-500 to-cyan-600",
+      name: "David Thompson",
+      role: "Quality Assurance Manager",
+      image: "👨‍🔬",
+      bio: "Ensuring every product meets our premium standards",
     },
   ];
 
   const values = [
     {
-      icon: Crown,
-      title: "Affordable Elegance",
+      icon: "✨",
+      title: "Quality First",
       description:
-        "High-end quality at prices that won't break the bank. Luxury should be accessible to everyone.",
+        "Every product is carefully selected and quality-tested to meet our premium standards.",
     },
     {
-      icon: Shield,
-      title: "Premium Quality",
+      icon: "💎",
+      title: "Authentic Luxury",
       description:
-        "Long-lasting materials with mate finishes, real latex and cotton. Quality you can see and feel.",
+        "We source only genuine, high-quality items from trusted suppliers and designers.",
     },
     {
-      icon: Heart,
-      title: "Confidence Boost",
+      icon: "🤝",
+      title: "Customer Centric",
       description:
-        "Our products are designed to elevate your confidence and help you shine in every situation.",
+        "Your satisfaction is our priority. We're here to help you find your perfect style.",
     },
     {
-      icon: Leaf,
-      title: "Natural Materials",
+      icon: "🌱",
+      title: "Sustainable Practices",
       description:
-        "We use real, natural-looking materials that stand the test of time and look authentic.",
+        "Committed to ethical sourcing and environmentally responsible business practices.",
     },
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-pink-50 via-purple-50 to-pink-100">
-      {/* Floating Flowers Background */}
-      <div className="fixed inset-0 pointer-events-none z-10">
-        <div className="lily-fall lily-1">🌹</div>
-        <div className="lily-fall lily-2">🌺</div>
-        <div className="lily-fall lily-3">🌻</div>
-        <div className="lily-fall lily-4">🌷</div>
-      </div>
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-pink-50 to-purple-100 relative overflow-hidden">
+      {/* Background Image Overlay */}
+      <div
+        className="fixed inset-0 opacity-3 z-0"
+        style={{
+          backgroundImage:
+            "url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3')",
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          backgroundRepeat: "no-repeat",
+        }}
+      />
 
       {/* Navigation */}
-      <nav className="relative z-50 bg-pink-50/80 backdrop-blur-md border-b border-pink-200/30">
+      <nav className="border-b border-white/20 bg-white/80 backdrop-blur-xl fixed top-0 left-0 right-0 z-50 shadow-lg">
         <div className="container mx-auto px-6 py-4">
-          <Link
-            to="/"
-            className="flex items-center space-x-2 text-gray-600 hover:text-pink-600 transition-colors"
-          >
-            <ArrowLeft className="w-5 h-5" />
-            <span className="font-medium">Back to Home</span>
-          </Link>
+          <div className="flex items-center justify-between">
+            <div className="flex items-center space-x-12">
+              <Link to="/" className="flex items-center space-x-3">
+                <div className="w-10 h-10 bg-gradient-to-br from-purple-600 to-pink-600 rounded-xl flex items-center justify-center">
+                  <span className="text-white font-bold text-lg">L</span>
+                </div>
+                <h1 className="text-2xl font-bold bg-gradient-to-r from-purple-800 to-pink-800 bg-clip-text text-transparent">
+                  LILLY'S
+                </h1>
+              </Link>
+
+              <div className="hidden lg:flex items-center space-x-8">
+                <Link
+                  to="/collections"
+                  className="text-gray-700 hover:text-purple-600 font-medium transition-colors"
+                >
+                  Collections
+                </Link>
+                <div className="relative group">
+                  <button className="text-gray-700 hover:text-purple-600 font-medium transition-colors flex items-center space-x-1">
+                    <span>Shop</span>
+                    <ChevronDown className="w-4 h-4" />
+                  </button>
+                  <div className="absolute top-full left-0 mt-2 w-56 bg-white rounded-xl shadow-xl border border-gray-100 py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                    <Link
+                      to="/shop/jewelry"
+                      className="block px-4 py-3 text-gray-700 hover:bg-purple-50 hover:text-purple-600 transition-colors"
+                    >
+                      💍 Jewelry
+                    </Link>
+                    <Link
+                      to="/shop/clothing"
+                      className="block px-4 py-3 text-gray-700 hover:bg-purple-50 hover:text-purple-600 transition-colors"
+                    >
+                      👗 Clothing
+                    </Link>
+                    <Link
+                      to="/shop/beauty"
+                      className="block px-4 py-3 text-gray-700 hover:bg-purple-50 hover:text-purple-600 transition-colors"
+                    >
+                      💄 Beauty
+                    </Link>
+                    <Link
+                      to="/shop/shoes-accessories"
+                      className="block px-4 py-3 text-gray-700 hover:bg-purple-50 hover:text-purple-600 transition-colors"
+                    >
+                      👜 Accessories
+                    </Link>
+                  </div>
+                </div>
+                <Link
+                  to="/about"
+                  className="text-purple-600 font-semibold border-b-2 border-purple-600 pb-1"
+                >
+                  About
+                </Link>
+                <Link
+                  to="/contact"
+                  className="text-gray-700 hover:text-purple-600 font-medium transition-colors"
+                >
+                  Contact
+                </Link>
+              </div>
+            </div>
+
+            <div className="flex items-center space-x-4">
+              <Button
+                onClick={() =>
+                  window.open(
+                    "https://lillys-fashion-couture.myshopify.com",
+                    "_blank",
+                  )
+                }
+                className="bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white px-4 py-2 rounded-lg font-semibold shadow-lg"
+              >
+                🛒 Shopify
+              </Button>
+
+              <ShoppingCart
+                cartItems={cartItems}
+                onUpdateQuantity={updateQuantity}
+                onRemoveItem={removeItem}
+                onCheckout={handleCheckout}
+              />
+
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => setShowMobileMenu(true)}
+                className="lg:hidden"
+              >
+                <Menu className="w-5 h-5" />
+              </Button>
+            </div>
+          </div>
         </div>
       </nav>
 
-      <div className="relative z-20">
-        {/* Hero Section */}
-        <section className="py-20 text-center">
-          <div className="container mx-auto px-6">
-            <div className="max-w-4xl mx-auto">
-              <h1 className="text-5xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-pink-600 to-purple-600 bg-clip-text text-transparent">
-                About Lilly's Fashion Couture
-              </h1>
-              <div className="text-2xl md:text-3xl font-semibold mb-8 text-gray-800">
-                Affordable Elegance for Every Lifestyle,
-                <br />
-                <span className="bg-gradient-to-r from-pink-600 to-purple-600 bg-clip-text text-transparent">
-                  Shine with Confidence!
-                </span>
-              </div>
-              <p className="text-xl text-gray-700 leading-relaxed">
-                Lilly's represents the peacefulness of enjoying life without
-                worrying about the depressing aspects of life. We offer quality
-                items that remove the stress of everyday experiences by boosting
-                your confidence and appearance to escalate above the current
-                situation and into a new life of prosperity, wealth, and peace
-                of mind. Similar to your favorite blanket!
-              </p>
-            </div>
+      {/* Hero Section */}
+      <section className="pt-32 pb-16 relative">
+        <div className="container mx-auto px-6">
+          <div className="flex items-center mb-8">
+            <Link to="/">
+              <Button variant="ghost" className="mr-4">
+                <ArrowLeft className="mr-2 w-4 h-4" />
+                Back to Home
+              </Button>
+            </Link>
           </div>
-        </section>
 
-        {/* Mission Statement */}
-        <section className="py-16 bg-pink-50/60 backdrop-blur-sm">
-          <div className="container mx-auto px-6">
-            <div className="max-w-6xl mx-auto">
-              <div className="grid md:grid-cols-2 gap-12 items-center">
-                <div>
-                  <h2 className="text-3xl md:text-4xl font-bold mb-6 text-gray-800">
-                    Our Mission
-                  </h2>
-                  <div className="space-y-4 text-lg text-gray-700">
-                    <p>
-                      We sell high-quality fashion clothes and jewelry at
-                      affordable prices, plus we have cosmetics under our own
-                      brand that targets mainly suburban lifestyle.
-                    </p>
-                    <p>
-                      Our clothes are high quality - they are long-lasting and
-                      made from top materials. You can clearly see the mate
-                      finishes and polishes. The latex and cotton are real and
-                      natural looking.
-                    </p>
-                    <p>
-                      Most of our items you can find in high-end stores only.
-                      However, we sell for really affordable prices and still
-                      maintain the quality image in our brands.
+          <div className="text-center max-w-4xl mx-auto">
+            <Badge className="mb-6 bg-gradient-to-r from-purple-600 to-pink-600 text-white px-6 py-2 text-lg">
+              ✨ Our Story
+            </Badge>
+            <h1 className="text-5xl md:text-7xl font-bold mb-8 bg-gradient-to-r from-purple-800 to-pink-800 bg-clip-text text-transparent">
+              About Lilly's
+            </h1>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+              Founded with a passion for bringing luxury and elegance to
+              everyday life, Lilly's has become a trusted destination for
+              discerning customers worldwide.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Stats Section */}
+      <section className="py-16 bg-white/50 backdrop-blur-sm">
+        <div className="container mx-auto px-6">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
+            {stats.map((stat, index) => (
+              <div key={index} className="text-center">
+                <div className="text-4xl mb-4">{stat.icon}</div>
+                <div className="text-3xl font-bold mb-2 bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
+                  {stat.number}
+                </div>
+                <div className="text-gray-600 font-medium">{stat.label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Story Section */}
+      <section className="py-20">
+        <div className="container mx-auto px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div>
+              <h2 className="text-4xl font-bold mb-8 text-gray-800">
+                Our Journey
+              </h2>
+              <div className="space-y-6 text-lg text-gray-600 leading-relaxed">
+                <p>
+                  What started as a small boutique in 2020 has grown into a
+                  globally recognized brand, known for our commitment to quality
+                  and customer satisfaction.
+                </p>
+                <p>
+                  Our founder, Lilly Chen, had a vision to create a shopping
+                  experience that combines luxury with accessibility, bringing
+                  the finest products from around the world to our customers.
+                </p>
+                <p>
+                  Today, we continue to uphold these values while embracing
+                  innovation and expanding our reach to serve customers in over
+                  50 countries worldwide.
+                </p>
+              </div>
+              <div className="mt-8">
+                <Button className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white px-8 py-3 rounded-lg">
+                  Learn More <ChevronRight className="ml-2 w-4 h-4" />
+                </Button>
+              </div>
+            </div>
+            <div className="relative">
+              <div className="aspect-square bg-gradient-to-br from-purple-500 to-pink-500 rounded-3xl p-8 shadow-2xl">
+                <div className="h-full bg-white/10 rounded-2xl backdrop-blur-sm flex items-center justify-center">
+                  <div className="text-center text-white">
+                    <div className="text-8xl mb-6">✨</div>
+                    <h3 className="text-2xl font-bold mb-4">Since 2020</h3>
+                    <p className="text-purple-200">
+                      Crafting excellence in luxury fashion
                     </p>
                   </div>
                 </div>
-                <div className="relative">
-                  <Card className="bg-gradient-to-br from-pink-500 to-purple-600 text-white p-8 shadow-2xl">
-                    <CardContent className="p-0">
-                      <div className="flex items-center mb-6">
-                        <Target className="w-12 h-12 mr-4" />
-                        <h3 className="text-2xl font-bold">Our Goal</h3>
-                      </div>
-                      <p className="text-lg leading-relaxed">
-                        We want to expand our business online and make sales
-                        while producing recurring customers. We want our
-                        customers to be satisfied to the fullest and push out
-                        our brand by being vibrant and radiant in our apparel.
-                      </p>
-                    </CardContent>
-                  </Card>
-                </div>
               </div>
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* Product Categories */}
-        <section className="py-20">
-          <div className="container mx-auto px-6">
-            <div className="text-center mb-16">
-              <h2 className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-pink-600 to-purple-600 bg-clip-text text-transparent">
-                Over 100+ Premium Products
-              </h2>
-              <p className="text-xl text-gray-700 max-w-3xl mx-auto">
-                From fashion and jewelry to cosmetics and personal care, we
-                offer everything you need to look and feel your best.
-              </p>
-            </div>
-
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-              {productCategories.map((category, index) => {
-                const IconComponent = category.icon;
-                return (
-                  <Card
-                    key={index}
-                    className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-white"
-                  >
-                    <CardContent className="p-6">
-                      <div
-                        className={`w-16 h-16 rounded-full bg-gradient-to-r ${category.color} flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300`}
-                      >
-                        <IconComponent className="w-8 h-8 text-white" />
-                      </div>
-                      <h3 className="text-xl font-bold mb-4 text-gray-800">
-                        {category.title}
-                      </h3>
-                      <ul className="space-y-2">
-                        {category.items.map((item, itemIndex) => (
-                          <li
-                            key={itemIndex}
-                            className="flex items-center text-gray-600"
-                          >
-                            <span className="w-2 h-2 bg-pink-400 rounded-full mr-3"></span>
-                            {item}
-                          </li>
-                        ))}
-                      </ul>
-                    </CardContent>
-                  </Card>
-                );
-              })}
-            </div>
+      {/* Values Section */}
+      <section className="py-20 bg-white/50 backdrop-blur-sm">
+        <div className="container mx-auto px-6">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold mb-6 bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
+              Our Values
+            </h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              The principles that guide everything we do
+            </p>
           </div>
-        </section>
 
-        {/* Values Section */}
-        <section className="py-20 bg-pink-50/60 backdrop-blur-sm">
-          <div className="container mx-auto px-6">
-            <div className="text-center mb-16">
-              <h2 className="text-4xl md:text-5xl font-bold mb-6 text-gray-800">
-                What We Stand For
-              </h2>
-              <p className="text-xl text-gray-700 max-w-3xl mx-auto">
-                Our core values guide everything we do, from product selection
-                to customer service.
-              </p>
-            </div>
-
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-              {values.map((value, index) => {
-                const IconComponent = value.icon;
-                return (
-                  <Card
-                    key={index}
-                    className="text-center border-0 shadow-lg hover:shadow-xl transition-all duration-300 bg-white/80"
-                  >
-                    <CardContent className="p-8">
-                      <div className="w-16 h-16 bg-gradient-to-r from-pink-500 to-purple-600 rounded-full flex items-center justify-center mx-auto mb-6">
-                        <IconComponent className="w-8 h-8 text-white" />
-                      </div>
-                      <h3 className="text-xl font-bold mb-4 text-gray-800">
-                        {value.title}
-                      </h3>
-                      <p className="text-gray-600 leading-relaxed">
-                        {value.description}
-                      </p>
-                    </CardContent>
-                  </Card>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-
-        {/* Quality Promise */}
-        <section className="py-20">
-          <div className="container mx-auto px-6">
-            <div className="max-w-4xl mx-auto text-center">
-              <Card className="bg-gradient-to-br from-pink-500 to-purple-600 text-white p-12 shadow-2xl">
-                <CardContent className="p-0">
-                  <Award className="w-16 h-16 mx-auto mb-6" />
-                  <h2 className="text-3xl md:text-4xl font-bold mb-6">
-                    Our Quality Promise
-                  </h2>
-                  <div className="text-lg leading-relaxed space-y-4">
-                    <p>
-                      Every item in our collection meets the highest standards
-                      of quality and craftsmanship. We believe that luxury
-                      shouldn't be reserved for the few.
-                    </p>
-                    <p>
-                      Our products feature real materials, authentic finishes,
-                      and attention to detail that you'll typically find only in
-                      high-end boutiques - but at prices that make sense for
-                      your lifestyle.
-                    </p>
-                  </div>
-                  <div className="mt-8 flex flex-wrap justify-center gap-4">
-                    <Badge className="bg-white/20 text-white text-lg px-4 py-2">
-                      Premium Materials
-                    </Badge>
-                    <Badge className="bg-white/20 text-white text-lg px-4 py-2">
-                      Affordable Prices
-                    </Badge>
-                    <Badge className="bg-white/20 text-white text-lg px-4 py-2">
-                      Long-lasting Quality
-                    </Badge>
-                  </div>
-                </CardContent>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {values.map((value, index) => (
+              <Card
+                key={index}
+                className="text-center p-8 shadow-lg hover:shadow-xl transition-all duration-300 border-0 bg-white/80 backdrop-blur-sm"
+              >
+                <div className="text-5xl mb-6">{value.icon}</div>
+                <h3 className="text-xl font-bold mb-4 text-gray-800">
+                  {value.title}
+                </h3>
+                <p className="text-gray-600 leading-relaxed">
+                  {value.description}
+                </p>
               </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Team Section */}
+      <section className="py-20">
+        <div className="container mx-auto px-6">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold mb-6 bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
+              Meet Our Team
+            </h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              The passionate individuals behind the Lilly's experience
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {team.map((member, index) => (
+              <Card
+                key={index}
+                className="text-center overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 border-0"
+              >
+                <div className="p-8">
+                  <div className="text-6xl mb-6">{member.image}</div>
+                  <h3 className="text-xl font-bold mb-2 text-gray-800">
+                    {member.name}
+                  </h3>
+                  <p className="text-purple-600 font-semibold mb-4">
+                    {member.role}
+                  </p>
+                  <p className="text-gray-600 text-sm leading-relaxed">
+                    {member.bio}
+                  </p>
+                </div>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Mission Section */}
+      <section className="py-20 bg-gradient-to-r from-purple-900 to-pink-900 text-white">
+        <div className="container mx-auto px-6 text-center">
+          <div className="max-w-4xl mx-auto">
+            <h2 className="text-4xl font-bold mb-8">Our Mission</h2>
+            <p className="text-2xl mb-8 leading-relaxed opacity-90">
+              "To democratize luxury by making premium fashion and lifestyle
+              products accessible to everyone, while maintaining the highest
+              standards of quality and customer service."
+            </p>
+            <div className="flex flex-col sm:flex-row gap-6 justify-center">
+              <Button
+                onClick={() => (window.location.href = "/collections")}
+                className="bg-white text-purple-900 hover:bg-gray-100 px-8 py-3 rounded-lg font-semibold"
+              >
+                Explore Collections
+              </Button>
+              <Button
+                onClick={() => (window.location.href = "/contact")}
+                variant="outline"
+                className="border-white text-white hover:bg-white hover:text-purple-900 px-8 py-3 rounded-lg font-semibold"
+              >
+                Get in Touch
+              </Button>
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* Call to Action */}
-        <section className="py-20 text-center">
-          <div className="container mx-auto px-6">
-            <div className="max-w-3xl mx-auto">
-              <h2 className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-pink-600 to-purple-600 bg-clip-text text-transparent">
-                Ready to Transform Your Style?
-              </h2>
-              <p className="text-xl text-gray-700 mb-8">
-                Join thousands of satisfied customers who have discovered the
-                perfect blend of quality, style, and affordability.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Link to="/collections">
-                  <Button
-                    size="lg"
-                    className="bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white px-8 py-4 text-lg"
-                  >
-                    <Sparkles className="w-5 h-5 mr-2" />
-                    Shop Our Collections
-                  </Button>
-                </Link>
-                <Link to="/#contact">
-                  <Button
-                    variant="outline"
-                    size="lg"
-                    className="border-pink-300 text-pink-600 hover:bg-pink-50 px-8 py-4 text-lg"
-                  >
-                    Contact Us
-                  </Button>
-                </Link>
+      {/* Timeline Section */}
+      <section className="py-20 bg-white/50 backdrop-blur-sm">
+        <div className="container mx-auto px-6">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold mb-6 bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
+              Our Journey
+            </h2>
+          </div>
+
+          <div className="max-w-4xl mx-auto">
+            <div className="space-y-12">
+              <div className="flex items-center space-x-8">
+                <div className="w-16 h-16 bg-gradient-to-r from-purple-600 to-pink-600 rounded-full flex items-center justify-center text-white font-bold text-lg flex-shrink-0">
+                  2020
+                </div>
+                <div>
+                  <h3 className="text-xl font-bold mb-2">Founded</h3>
+                  <p className="text-gray-600">
+                    Lilly's was born from a passion for luxury fashion and a
+                    vision to make it accessible.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-center space-x-8">
+                <div className="w-16 h-16 bg-gradient-to-r from-purple-600 to-pink-600 rounded-full flex items-center justify-center text-white font-bold text-lg flex-shrink-0">
+                  2021
+                </div>
+                <div>
+                  <h3 className="text-xl font-bold mb-2">First 1,000 Orders</h3>
+                  <p className="text-gray-600">
+                    Reached our first milestone with customers from 10
+                    countries.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-center space-x-8">
+                <div className="w-16 h-16 bg-gradient-to-r from-purple-600 to-pink-600 rounded-full flex items-center justify-center text-white font-bold text-lg flex-shrink-0">
+                  2022
+                </div>
+                <div>
+                  <h3 className="text-xl font-bold mb-2">Global Expansion</h3>
+                  <p className="text-gray-600">
+                    Expanded to serve customers in over 30 countries worldwide.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-center space-x-8">
+                <div className="w-16 h-16 bg-gradient-to-r from-purple-600 to-pink-600 rounded-full flex items-center justify-center text-white font-bold text-lg flex-shrink-0">
+                  2023
+                </div>
+                <div>
+                  <h3 className="text-xl font-bold mb-2">Award Recognition</h3>
+                  <p className="text-gray-600">
+                    Received multiple awards for customer service excellence and
+                    product quality.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-center space-x-8">
+                <div className="w-16 h-16 bg-gradient-to-r from-purple-600 to-pink-600 rounded-full flex items-center justify-center text-white font-bold text-lg flex-shrink-0">
+                  2024
+                </div>
+                <div>
+                  <h3 className="text-xl font-bold mb-2">Innovation Hub</h3>
+                  <p className="text-gray-600">
+                    Launched our innovation platform, enabling customers to sell
+                    their own products.
+                  </p>
+                </div>
               </div>
             </div>
           </div>
-        </section>
-      </div>
+        </div>
+      </section>
     </div>
   );
 }
