@@ -97,11 +97,17 @@ export default function ProductUpload() {
   const [editingProduct, setEditingProduct] = useState<string | null>(null);
   const [uploadMode, setUploadMode] = useState<"single" | "bulk">("single");
   const [bulkFile, setBulkFile] = useState<File | null>(null);
+  const [bulkFiles, setBulkFiles] = useState<FileList | null>(null);
   const [bulkData, setBulkData] = useState<any[]>([]);
   const [bulkUploadProgress, setBulkUploadProgress] = useState(0);
   const [isBulkProcessing, setIsBulkProcessing] = useState(false);
+  const [uploadType, setUploadType] = useState<"csv" | "folder" | "images">(
+    "csv",
+  );
   const fileInputRef = useRef<HTMLInputElement>(null);
   const bulkFileInputRef = useRef<HTMLInputElement>(null);
+  const folderInputRef = useRef<HTMLInputElement>(null);
+  const imageInputRef = useRef<HTMLInputElement>(null);
 
   const { cartItems, updateQuantity, removeItem, handleCheckout } =
     useShoppingCart();
