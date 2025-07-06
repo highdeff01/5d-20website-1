@@ -93,6 +93,15 @@ function Index() {
         <div className="lily-fall lily-8">🌻</div>
       </div>
 
+      {/* Floating Mobile App Button */}
+      <div className="fixed bottom-6 right-6 z-50 pointer-events-auto lg:hidden">
+        <Link to="/mobile-app">
+          <Button className="w-14 h-14 rounded-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center">
+            <Smartphone className="w-6 h-6" />
+          </Button>
+        </Link>
+      </div>
+
       {/* Modern Navigation */}
       <nav className="border-b border-white/20 bg-white/80 backdrop-blur-xl fixed top-0 left-0 right-0 z-50 shadow-lg">
         <div className="container mx-auto px-6 py-4">
