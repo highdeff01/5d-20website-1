@@ -1862,6 +1862,13 @@ function Index() {
                 >
                   📱 Mobile App
                 </Link>
+                <Link
+                  to="/sell-products"
+                  className="block text-lg font-medium bg-gradient-to-r from-green-600 to-emerald-600 text-white px-4 py-3 rounded-lg text-center"
+                  onClick={() => setShowMobileMenu(false)}
+                >
+                  💼 Sell Products
+                </Link>
                 <div className="border-t pt-6">
                   <h3 className="font-semibold text-gray-800 mb-4">
                     Shop Categories
