@@ -1260,7 +1260,7 @@ function Index() {
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 xl:gap-10">
             {/* Jewelry */}
             <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-gradient-to-br from-purple-50 to-violet-100 relative">
-              <div className="p-8 h-96 flex flex-col justify-between relative overflow-hidden">
+              <div className="p-8 h-[420px] flex flex-col justify-between relative overflow-hidden">
                 <div className="absolute top-4 right-4 opacity-60">
                   <img
                     src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F1f6c37f90fc2472898c26d3667a06f9a?format=webp&width=800"
@@ -1300,7 +1300,7 @@ function Index() {
 
             {/* Home & Kitchen */}
             <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-gradient-to-br from-green-50 to-emerald-100 relative">
-              <div className="p-8 h-96 flex flex-col justify-between relative overflow-hidden">
+              <div className="p-8 h-[420px] flex flex-col justify-between relative overflow-hidden">
                 <div className="absolute top-4 right-4 opacity-60">
                   <img
                     src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F0f43091f365e460b91e2b579d5eaf844?format=webp&width=800"
@@ -1340,7 +1340,7 @@ function Index() {
 
             {/* Clothing - Made Darker for Intimate Collections */}
             <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-gradient-to-br from-gray-800 to-slate-900 relative">
-              <div className="p-8 h-96 flex flex-col justify-between relative overflow-hidden">
+              <div className="p-8 h-[420px] flex flex-col justify-between relative overflow-hidden">
                 <div className="absolute top-4 right-4 opacity-80">
                   <img
                     src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fad71e3b8a0b74bd7bdf9c6564286c0b8?format=webp&width=800"
@@ -1380,7 +1380,7 @@ function Index() {
 
             {/* Shoes & Accessories */}
             <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-gradient-to-br from-amber-50 to-orange-100 relative">
-              <div className="p-8 h-96 flex flex-col justify-between relative overflow-hidden">
+              <div className="p-8 h-[420px] flex flex-col justify-between relative overflow-hidden">
                 <div className="absolute top-4 right-4 opacity-60">
                   <img
                     src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F1a0cb14df57a4bb2931b570136ea5010?format=webp&width=800"
@@ -1420,7 +1420,7 @@ function Index() {
 
             {/* Beauty */}
             <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-gradient-to-br from-teal-50 to-cyan-100 relative">
-              <div className="p-8 h-96 flex flex-col justify-between relative overflow-hidden">
+              <div className="p-8 h-[420px] flex flex-col justify-between relative overflow-hidden">
                 <div className="absolute top-4 right-4 opacity-60">
                   <img
                     src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F30c05568e663495381159e3834a93778?format=webp&width=800"
