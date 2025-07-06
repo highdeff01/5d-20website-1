@@ -455,15 +455,28 @@ export default function MobileApp() {
                 </div>
               </div>
 
-              {/* Interactive Demo Button */}
-              <div className="mt-6 text-center">
-                <Button
-                  className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white px-6 py-3 rounded-lg shadow-lg"
-                  onClick={() => window.open("/", "_blank")}
-                >
-                  <Play className="mr-2 w-4 h-4" />
-                  Try Live Demo
-                </Button>
+              {/* Interactive Demo Buttons */}
+              <div className="mt-6 text-center space-y-4">
+                <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                  <Button
+                    className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white px-6 py-3 rounded-lg shadow-lg"
+                    onClick={() => window.open("/", "_blank")}
+                  >
+                    <Play className="mr-2 w-4 h-4" />
+                    Try Live Demo
+                  </Button>
+                  <Button
+                    variant="outline"
+                    className="border-purple-600 text-purple-600 hover:bg-purple-50 px-6 py-3 rounded-lg"
+                    onClick={() => window.open("/collections", "_blank")}
+                  >
+                    <Smartphone className="mr-2 w-4 h-4" />
+                    Mobile View
+                  </Button>
+                </div>
+                <p className="text-sm text-purple-600">
+                  Experience the full mobile-optimized shopping experience
+                </p>
               </div>
             </div>
           </div>
