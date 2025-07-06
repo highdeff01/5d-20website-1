@@ -329,46 +329,140 @@ export default function MobileApp() {
             <div className="relative">
               <div className="relative mx-auto w-80 h-[600px] bg-gradient-to-br from-purple-600 to-pink-600 rounded-[3rem] p-4 shadow-2xl">
                 <div className="w-full h-full bg-white rounded-[2.5rem] overflow-hidden relative">
-                  {/* Mock Phone Screen */}
-                  <div className="h-16 bg-gradient-to-r from-purple-600 to-pink-600 flex items-center justify-center">
-                    <span className="text-white font-bold text-lg">
-                      LILLY'S
-                    </span>
-                  </div>
-                  <div className="p-6 space-y-4">
-                    <div className="grid grid-cols-2 gap-4">
-                      <div className="h-32 bg-gradient-to-br from-purple-100 to-pink-100 rounded-xl flex items-center justify-center text-4xl">
-                        👗
+                  {/* Mobile App Header */}
+                  <div className="h-16 bg-gradient-to-r from-purple-600 to-pink-600 flex items-center justify-between px-4">
+                    <div className="flex items-center space-x-2">
+                      <div className="w-8 h-8 bg-white rounded-lg flex items-center justify-center">
+                        <span className="text-purple-600 font-bold text-sm">
+                          L
+                        </span>
                       </div>
-                      <div className="h-32 bg-gradient-to-br from-blue-100 to-purple-100 rounded-xl flex items-center justify-center text-4xl">
-                        💍
-                      </div>
+                      <span className="text-white font-bold text-lg">
+                        LILLY'S
+                      </span>
                     </div>
-                    <div className="space-y-3">
-                      <div className="h-20 bg-gradient-to-r from-pink-100 to-red-100 rounded-lg p-4 flex items-center space-x-3">
-                        <div className="w-12 h-12 bg-pink-200 rounded-lg"></div>
-                        <div className="flex-1">
-                          <div className="h-3 bg-pink-300 rounded w-3/4 mb-2"></div>
-                          <div className="h-3 bg-pink-200 rounded w-1/2"></div>
-                        </div>
+                    <div className="flex items-center space-x-3">
+                      <div className="w-6 h-6 bg-white/20 rounded-full flex items-center justify-center">
+                        <Search className="w-4 h-4 text-white" />
                       </div>
-                      <div className="h-20 bg-gradient-to-r from-purple-100 to-blue-100 rounded-lg p-4 flex items-center space-x-3">
-                        <div className="w-12 h-12 bg-purple-200 rounded-lg"></div>
-                        <div className="flex-1">
-                          <div className="h-3 bg-purple-300 rounded w-3/4 mb-2"></div>
-                          <div className="h-3 bg-purple-200 rounded w-1/2"></div>
-                        </div>
+                      <div className="w-6 h-6 bg-white/20 rounded-full flex items-center justify-center">
+                        <ShoppingBag className="w-4 h-4 text-white" />
                       </div>
                     </div>
                   </div>
+
+                  {/* Mobile App Content */}
+                  <div className="p-4 space-y-4 overflow-hidden">
+                    {/* Category Cards */}
+                    <div className="grid grid-cols-2 gap-3">
+                      <div className="h-28 bg-gradient-to-br from-purple-100 to-pink-100 rounded-xl flex flex-col items-center justify-center shadow-sm">
+                        <span className="text-3xl mb-1">👗</span>
+                        <span className="text-xs font-medium text-purple-600">
+                          Clothing
+                        </span>
+                      </div>
+                      <div className="h-28 bg-gradient-to-br from-blue-100 to-purple-100 rounded-xl flex flex-col items-center justify-center shadow-sm">
+                        <span className="text-3xl mb-1">💍</span>
+                        <span className="text-xs font-medium text-purple-600">
+                          Jewelry
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Product Cards */}
+                    <div className="space-y-2">
+                      <div className="h-16 bg-gradient-to-r from-pink-50 to-red-50 rounded-lg p-3 flex items-center space-x-3 shadow-sm">
+                        <div className="w-10 h-10 bg-pink-200 rounded-lg flex items-center justify-center">
+                          <span className="text-pink-600 text-xs">👗</span>
+                        </div>
+                        <div className="flex-1">
+                          <div className="h-2 bg-pink-300 rounded w-2/3 mb-1"></div>
+                          <div className="h-2 bg-pink-200 rounded w-1/3"></div>
+                        </div>
+                        <div className="text-pink-600 text-xs font-bold">
+                          $45
+                        </div>
+                      </div>
+                      <div className="h-16 bg-gradient-to-r from-purple-50 to-blue-50 rounded-lg p-3 flex items-center space-x-3 shadow-sm">
+                        <div className="w-10 h-10 bg-purple-200 rounded-lg flex items-center justify-center">
+                          <span className="text-purple-600 text-xs">💍</span>
+                        </div>
+                        <div className="flex-1">
+                          <div className="h-2 bg-purple-300 rounded w-3/4 mb-1"></div>
+                          <div className="h-2 bg-purple-200 rounded w-1/2"></div>
+                        </div>
+                        <div className="text-purple-600 text-xs font-bold">
+                          $125
+                        </div>
+                      </div>
+                      <div className="h-16 bg-gradient-to-r from-green-50 to-teal-50 rounded-lg p-3 flex items-center space-x-3 shadow-sm">
+                        <div className="w-10 h-10 bg-green-200 rounded-lg flex items-center justify-center">
+                          <span className="text-green-600 text-xs">💄</span>
+                        </div>
+                        <div className="flex-1">
+                          <div className="h-2 bg-green-300 rounded w-1/2 mb-1"></div>
+                          <div className="h-2 bg-green-200 rounded w-2/3"></div>
+                        </div>
+                        <div className="text-green-600 text-xs font-bold">
+                          $28
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Bottom Navigation */}
+                  <div className="absolute bottom-0 left-0 right-0 bg-white border-t border-gray-100 px-4 py-3">
+                    <div className="flex justify-around">
+                      <div className="flex flex-col items-center">
+                        <div className="w-6 h-6 bg-purple-100 rounded flex items-center justify-center mb-1">
+                          <span className="text-purple-600 text-xs">🏠</span>
+                        </div>
+                        <span className="text-xs text-purple-600 font-medium">
+                          Home
+                        </span>
+                      </div>
+                      <div className="flex flex-col items-center">
+                        <div className="w-6 h-6 bg-gray-100 rounded flex items-center justify-center mb-1">
+                          <span className="text-gray-400 text-xs">🔍</span>
+                        </div>
+                        <span className="text-xs text-gray-400">Search</span>
+                      </div>
+                      <div className="flex flex-col items-center">
+                        <div className="w-6 h-6 bg-gray-100 rounded flex items-center justify-center mb-1">
+                          <span className="text-gray-400 text-xs">❤️</span>
+                        </div>
+                        <span className="text-xs text-gray-400">Saved</span>
+                      </div>
+                      <div className="flex flex-col items-center">
+                        <div className="w-6 h-6 bg-gray-100 rounded flex items-center justify-center mb-1">
+                          <span className="text-gray-400 text-xs">👤</span>
+                        </div>
+                        <span className="text-xs text-gray-400">Profile</span>
+                      </div>
+                    </div>
+                  </div>
                 </div>
-                {/* Floating elements */}
-                <div className="absolute -top-4 -right-4 w-16 h-16 bg-yellow-400 rounded-full flex items-center justify-center text-2xl animate-bounce">
-                  ⭐
+
+                {/* Floating notification */}
+                <div className="absolute -top-2 -right-2 w-12 h-12 bg-red-500 rounded-full flex items-center justify-center text-white text-xs font-bold shadow-lg animate-pulse">
+                  🔔
                 </div>
-                <div className="absolute -bottom-4 -left-4 w-16 h-16 bg-green-400 rounded-full flex items-center justify-center text-2xl animate-pulse">
-                  🎁
+
+                {/* Floating features */}
+                <div className="absolute -bottom-2 -left-2 w-12 h-12 bg-green-500 rounded-full flex items-center justify-center text-white text-xs font-bold shadow-lg animate-bounce">
+                  💳
                 </div>
+              </div>
+
+              {/* Interactive Demo Button */}
+              <div className="mt-6 text-center">
+                <Button
+                  className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white px-6 py-3 rounded-lg shadow-lg"
+                  onClick={() => window.open("/", "_blank")}
+                >
+                  <Play className="mr-2 w-4 h-4" />
+                  Try Live Demo
+                </Button>
               </div>
             </div>
           </div>
