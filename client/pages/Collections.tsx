@@ -43,7 +43,8 @@ export default function Collections() {
       name: "Haute Couture",
       description: "Exclusive designer pieces crafted with precision",
       image: "👗",
-      realImage: "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F0822c9a99e90454e90fb2668b0c76933?format=webp&width=400",
+      realImage:
+        "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F0822c9a99e90454e90fb2668b0c76933?format=webp&width=400",
       items: 28,
       category: "clothing",
       featured: true,
@@ -55,7 +56,8 @@ export default function Collections() {
       name: "Diamond Dreams",
       description: "Luxurious diamond jewelry collections",
       image: "💍",
-      realImage: "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fec6faad76e0a4127a1b1793b6e79281f?format=webp&width=400",
+      realImage:
+        "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fec6faad76e0a4127a1b1793b6e79281f?format=webp&width=400",
       items: 45,
       category: "jewelry",
       featured: true,
@@ -67,7 +69,8 @@ export default function Collections() {
       name: "Beauty Essentials",
       description: "Premium skincare and makeup collections",
       image: "💄",
-      realImage: "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fb48aaef84c5d4e5fa9960bc14ba3849e?format=webp&width=400",
+      realImage:
+        "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fb48aaef84c5d4e5fa9960bc14ba3849e?format=webp&width=400",
       items: 67,
       category: "beauty",
       featured: false,
@@ -79,7 +82,8 @@ export default function Collections() {
       name: "Luxury Accessories",
       description: "Statement pieces and everyday elegance",
       image: "👜",
-      realImage: "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F1856dd4a29f54d25aab2a1f95437b145?format=webp&width=400",
+      realImage:
+        "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F1856dd4a29f54d25aab2a1f95437b145?format=webp&width=400",
       items: 39,
       category: "accessories",
       featured: true,
@@ -91,7 +95,8 @@ export default function Collections() {
       name: "Home Essentials",
       description: "Comfort and style for your living space",
       image: "🏠",
-      realImage: "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F43bf2e35e44b458fb944c73fb35a5605?format=webp&width=400",
+      realImage:
+        "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F43bf2e35e44b458fb944c73fb35a5605?format=webp&width=400",
       items: 42,
       category: "home",
       featured: true,
@@ -103,7 +108,8 @@ export default function Collections() {
       name: "Bridal Collection",
       description: "Perfect pieces for your special day",
       image: "💒",
-      realImage: "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fc15060186fc94e5586b70291e8647e98?format=webp&width=400",
+      realImage:
+        "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fc15060186fc94e5586b70291e8647e98?format=webp&width=400",
       items: 31,
       category: "bridal",
       featured: false,
@@ -365,7 +371,9 @@ export default function Collections() {
                   title="Mobile App"
                 >
                   <Smartphone className="w-5 h-5 text-purple-600" />
-                  <span className="hidden sm:inline text-purple-600 font-medium">App</span>
+                  <span className="hidden sm:inline text-purple-600 font-medium">
+                    App
+                  </span>
                 </Button>
               </Link>
 
@@ -562,7 +570,9 @@ export default function Collections() {
                           alt={collection.name}
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                         />
-                        <div className={`absolute inset-0 bg-gradient-to-br ${collection.gradient} opacity-50 group-hover:opacity-30 transition-opacity duration-300`} />
+                        <div
+                          className={`absolute inset-0 bg-gradient-to-br ${collection.gradient} opacity-50 group-hover:opacity-30 transition-opacity duration-300`}
+                        />
                         <div className="absolute inset-0 flex items-center justify-center">
                           <span className="text-4xl opacity-90 drop-shadow-lg">
                             {collection.image}
@@ -611,7 +621,6 @@ export default function Collections() {
                   </Card>
                 </Link>
               ))}
-            </div>
             </div>
           ) : (
             <div className="space-y-6">
