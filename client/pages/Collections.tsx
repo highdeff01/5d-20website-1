@@ -179,6 +179,78 @@ export default function Collections() {
       rating: 4.4,
       reviews: 92,
     },
+    {
+      id: "silver-metallic-dress",
+      name: "Silver Metallic Dress",
+      price: 385,
+      image:
+        "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Ff8c285ee3c4c4d97ac1282d61ad30f7d?format=webp&width=800",
+      category: "Clothing",
+      badge: "Metallic",
+      description: "Glamorous silver dress for special occasions",
+      rating: 4.7,
+      reviews: 67,
+    },
+    {
+      id: "navy-floral-shorts",
+      name: "Navy Floral Shorts",
+      price: 145,
+      image:
+        "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F3369878a736a4948877a7c9df2752887?format=webp&width=800",
+      category: "Clothing",
+      badge: "Navy Floral",
+      description: "Casual navy shorts with floral pattern",
+      rating: 4.3,
+      reviews: 98,
+    },
+    {
+      id: "classic-plaid-robe",
+      name: "Classic Plaid Robe",
+      price: 165,
+      image:
+        "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F43bf2e35e44b458fb944c73fb35a5605?format=webp&width=800",
+      category: "Home & Kitchen",
+      badge: "Comfort",
+      description: "Cozy red plaid robe perfect for relaxing",
+      rating: 4.6,
+      reviews: 143,
+    },
+    {
+      id: "blue-daisy-dress",
+      name: "Blue Daisy Dress",
+      price: 295,
+      image:
+        "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fc15060186fc94e5586b70291e8647e98?format=webp&width=800",
+      category: "Clothing",
+      badge: "New Addition",
+      description: "Beautiful blue dress with daisy patterns",
+      rating: 4.8,
+      reviews: 76,
+    },
+    {
+      id: "luxury-face-cream",
+      name: "Luxury Face Cream",
+      price: 89,
+      image:
+        "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fb48aaef84c5d4e5fa9960bc14ba3849e?format=webp&width=800",
+      category: "Beauty",
+      badge: "Skincare",
+      description: "Premium anti-aging face cream",
+      rating: 4.9,
+      reviews: 234,
+    },
+    {
+      id: "designer-handbag",
+      name: "Designer Handbag",
+      price: 450,
+      image:
+        "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F1856dd4a29f54d25aab2a1f95437b145?format=webp&width=800",
+      category: "Shoes & Accessories",
+      badge: "Luxury",
+      description: "Handcrafted designer leather handbag",
+      rating: 4.6,
+      reviews: 52,
+    },
   ];
 
   const filteredCollections = collections.filter((collection) => {
