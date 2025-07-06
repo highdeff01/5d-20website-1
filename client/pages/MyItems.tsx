@@ -59,6 +59,16 @@ export default function MyItems() {
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
   const [searchQuery, setSearchQuery] = useState("");
   const [filterStatus, setFilterStatus] = useState("all");
+  const [activeTab, setActiveTab] = useState<"products" | "collections">(
+    "products",
+  );
+  const [showCreateCollection, setShowCreateCollection] = useState(false);
+  const [isUserMember, setIsUserMember] = useState(true); // Mock user as member
+  const [newCollection, setNewCollection] = useState({
+    name: "",
+    description: "",
+    isPublic: true,
+  });
 
   const { cartItems, updateQuantity, removeItem, handleCheckout } =
     useShoppingCart();
