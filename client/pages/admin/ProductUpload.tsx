@@ -3066,7 +3066,7 @@ export default function ProductUpload() {
                               </Label>
                               <Input
                                 id="name"
-                                value={formData.name}
+                                value={getCurrentProductData().name}
                                 onChange={(e) =>
                                   handleInputChange("name", e.target.value)
                                 }
