@@ -585,12 +585,12 @@ function Index() {
             </Card>
 
             {/* Blue Tie-Dye Dress - Clothing */}
-            <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-gradient-to-br from-blue-50 to-cyan-100 relative cursor-move">
+            <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-gradient-to-br from-blue-50 to-cyan-100 relative cursor-move h-[600px] flex flex-col">
               <div className="relative overflow-hidden">
                 <img
                   src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fa1c557bde8fe4b8bbd85882c9aaa8df3?format=webp&width=800"
                   alt="Blue Tie-Dye Dress"
-                  className="w-full h-96 object-contain group-hover:scale-105 transition-transform duration-500 p-6"
+                  className="w-full h-80 object-contain group-hover:scale-105 transition-transform duration-500 p-6"
                   style={{
                     filter: "brightness(1.2) contrast(1.3) saturate(1.1)",
                     mixBlendMode: "multiply",
