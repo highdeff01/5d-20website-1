@@ -90,7 +90,7 @@ export default function AboutUs() {
       </div>
 
       {/* Navigation */}
-      <nav className="relative z-50 bg-white/80 backdrop-blur-md border-b border-pink-200/30">
+      <nav className="relative z-50 bg-pink-50/80 backdrop-blur-md border-b border-pink-200/30">
         <div className="container mx-auto px-6 py-4">
           <Link
             to="/"
@@ -130,7 +130,7 @@ export default function AboutUs() {
         </section>
 
         {/* Mission Statement */}
-        <section className="py-16 bg-white/60 backdrop-blur-sm">
+        <section className="py-16 bg-pink-50/60 backdrop-blur-sm">
           <div className="container mx-auto px-6">
             <div className="max-w-6xl mx-auto">
               <div className="grid md:grid-cols-2 gap-12 items-center">
@@ -228,7 +228,7 @@ export default function AboutUs() {
         </section>
 
         {/* Values Section */}
-        <section className="py-20 bg-white/60 backdrop-blur-sm">
+        <section className="py-20 bg-pink-50/60 backdrop-blur-sm">
           <div className="container mx-auto px-6">
             <div className="text-center mb-16">
               <h2 className="text-4xl md:text-5xl font-bold mb-6 text-gray-800">
