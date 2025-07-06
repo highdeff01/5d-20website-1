@@ -1017,6 +1017,49 @@ export default function Collections() {
           </div>
         </div>
       )}
+
+      {/* Floating Action Buttons */}
+      <div className="fixed bottom-6 right-6 z-40 flex flex-col space-y-3">
+        {/* Sell Products Button */}
+        <Link to="/sell-products">
+          <Button
+            size="lg"
+            className="bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white shadow-2xl rounded-full h-14 w-14 sm:h-16 sm:w-16 flex items-center justify-center group hover:scale-110 transition-all duration-300"
+            title="Start Selling"
+          >
+            <span className="text-2xl group-hover:scale-110 transition-transform">
+              💼
+            </span>
+          </Button>
+        </Link>
+
+        {/* Quick Upload Button */}
+        <Link to="/admin/products">
+          <Button
+            size="lg"
+            className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white shadow-2xl rounded-full h-12 w-12 sm:h-14 sm:w-14 flex items-center justify-center group hover:scale-110 transition-all duration-300"
+            title="Upload Products"
+          >
+            <span className="text-xl group-hover:scale-110 transition-transform">
+              📦
+            </span>
+          </Button>
+        </Link>
+
+        {/* Mobile App Button - Only visible on mobile */}
+        <Link
+          to="/mobile-app"
+          className="lg:hidden"
+          title="Download Mobile App"
+        >
+          <Button
+            size="lg"
+            className="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white shadow-2xl rounded-full h-12 w-12 flex items-center justify-center group hover:scale-110 transition-all duration-300"
+          >
+            <Smartphone className="w-5 h-5 group-hover:scale-110 transition-transform" />
+          </Button>
+        </Link>
+      </div>
     </div>
   );
 }
