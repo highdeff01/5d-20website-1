@@ -1520,10 +1520,19 @@ export default function ProductUpload() {
 
     try {
       setBulkFiles(files);
+      setSelectedFiles([]); // Clear any previous single file selection
       setIsBulkProcessing(true);
       setBulkUploadProgress(0);
 
       const data = await processFolderUpload(files);
+
+      // Check for duplicates with enhanced detection
+      const duplicates = detectDuplicates(data, products);
+      if (duplicates.length > 0) {
+        setDuplicateProducts(duplicates);
+        setShowDuplicates(true);
+      }
+
       setBulkData(data);
       setIsBulkProcessing(false);
       setBulkUploadProgress(100);
