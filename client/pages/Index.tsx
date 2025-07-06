@@ -896,11 +896,23 @@ export default function Index() {
                   >
                     Add to Cart
                   </Button>
-                  <Link to="/product/classic-plaid-robe">
-                    <Button variant="outline" className="px-6 py-3">
-                      View
-                    </Button>
-                  </Link>
+                  <Button
+                    variant="outline"
+                    className="px-6 py-3"
+                    onClick={() =>
+                      handleProductView({
+                        id: "classic-plaid-robe",
+                        name: "Classic Plaid Robe",
+                        price: 165,
+                        image:
+                          "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F43bf2e35e44b458fb944c73fb35a5605?format=webp&width=800",
+                        category: "Home & Kitchen",
+                        badge: "Comfort",
+                      })
+                    }
+                  >
+                    Quick View
+                  </Button>
                 </div>
               </CardContent>
             </Card>
