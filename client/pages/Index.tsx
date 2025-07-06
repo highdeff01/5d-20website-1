@@ -1165,6 +1165,40 @@ export default function Index() {
                   Sophisticated black pieces for any occasion
                 </p>
                 <span className="text-lg font-bold text-primary">$285</span>
+                <div className="flex space-x-2 mt-3">
+                  <Button
+                    onClick={() =>
+                      handleAddToCart({
+                        id: "black-elegance-collection-new",
+                        name: "Black Elegance Collection",
+                        price: 285,
+                        image:
+                          "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F0822c9a99e90454e90fb2668b0c76933?format=webp&width=800",
+                        category: "Clothing",
+                      })
+                    }
+                    className="flex-1 bg-gray-700 hover:bg-gray-800"
+                  >
+                    Add to Cart
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() =>
+                      handleProductView({
+                        id: "black-elegance-collection-new",
+                        name: "Black Elegance Collection",
+                        price: 285,
+                        image:
+                          "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F0822c9a99e90454e90fb2668b0c76933?format=webp&width=800",
+                        category: "Clothing",
+                        badge: "Just Added",
+                      })
+                    }
+                  >
+                    Quick View
+                  </Button>
+                </div>
               </CardContent>
             </Card>
           </div>
