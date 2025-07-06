@@ -1066,14 +1066,14 @@ export default function ProductUpload() {
                             variant="outline"
                             onClick={() => {
                               const csvContent =
-                                'name,price,originalprice,category,description,brand,color,material,size,condition,tags,images\n"Sample Product","29.99","39.99","Clothing","A beautiful sample product","Brand Name","Blue","Cotton","M","new","trendy|fashion|comfortable","https://example.com/image1.jpg|https://example.com/image2.jpg"';
+                                'name,price,originalprice,category,description,brand,color,material,size,condition,tags,images,path\n"Elegant Diamond Ring","299.99","399.99","Jewelry","Stunning diamond ring with elegant design","LuxuryBrand","Silver","18K Gold","7","new","luxury|handcrafted|diamond|elegant","https://example.com/ring1.jpg|https://example.com/ring2.jpg","jewelry/rings/luxury/diamond_ring_$299.99.jpg"\n"Summer Dress","49.99","69.99","Clothing","Beautiful floral summer dress","FashionCo","Floral","Cotton","M","new","summer|floral|comfortable|trendy","https://example.com/dress1.jpg","clothing/dresses/summer/floral_dress_$49.99.jpg"\n"Lipstick Set","24.99","","Beauty","Premium matte lipstick collection","BeautyBrand","Red","Organic","","new","matte|organic|collection","https://example.com/lipstick1.jpg","beauty/cosmetics/lipstick/red_matte_$24.99.jpg"';
                               const blob = new Blob([csvContent], {
                                 type: "text/csv",
                               });
                               const url = URL.createObjectURL(blob);
                               const a = document.createElement("a");
                               a.href = url;
-                              a.download = "product_upload_template.csv";
+                              a.download = "lilly_product_upload_template.csv";
                               a.click();
                               URL.revokeObjectURL(url);
                             }}
