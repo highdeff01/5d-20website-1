@@ -1798,12 +1798,6 @@ export default function Index() {
 
                 <div className="pt-4 border-t border-gray-200">
                   <Button
-                    className="w-full mb-4"
-                    onClick={() => setShowMobileMenu(false)}
-                  >
-                    Book Consultation
-                  </Button>
-                  <Button
                     variant="outline"
                     className="w-full"
                     onClick={() => {
