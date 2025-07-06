@@ -1102,6 +1102,40 @@ export default function Index() {
                   Timeless plaid for cozy moments
                 </p>
                 <span className="text-lg font-bold text-primary">$165</span>
+                <div className="flex space-x-2 mt-3">
+                  <Button
+                    onClick={() =>
+                      handleAddToCart({
+                        id: "classic-comfort-collection",
+                        name: "Classic Comfort Collection",
+                        price: 165,
+                        image:
+                          "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F43bf2e35e44b458fb944c73fb35a5605?format=webp&width=800",
+                        category: "Clothing",
+                      })
+                    }
+                    className="flex-1 bg-red-500 hover:bg-red-600"
+                  >
+                    Add to Cart
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() =>
+                      handleProductView({
+                        id: "classic-comfort-collection",
+                        name: "Classic Comfort Collection",
+                        price: 165,
+                        image:
+                          "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F43bf2e35e44b458fb944c73fb35a5605?format=webp&width=800",
+                        category: "Clothing",
+                        badge: "Just Added",
+                      })
+                    }
+                  >
+                    Quick View
+                  </Button>
+                </div>
               </CardContent>
             </Card>
 
