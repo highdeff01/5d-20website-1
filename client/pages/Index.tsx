@@ -150,7 +150,7 @@ export default function Index() {
       </div>
 
       {/* Navigation */}
-      <nav className="border-b border-border/10 bg-white/20 backdrop-blur-md fixed top-0 left-0 right-0 z-50">
+      <nav className="border-b border-border/10 bg-pink-50/40 backdrop-blur-md fixed top-0 left-0 right-0 z-50">
         <div className="container mx-auto px-4 sm:px-6 py-4 sm:py-6">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-4 sm:space-x-12">
@@ -315,7 +315,7 @@ export default function Index() {
           <div className="max-w-4xl mx-auto">
             <Badge
               variant="outline"
-              className="mb-8 text-sm font-medium border-primary/30 bg-white/80 backdrop-blur"
+              className="mb-8 text-sm font-medium border-primary/30 bg-pink-50/80 backdrop-blur"
             >
               <Sparkles className="w-4 h-4 mr-2 text-primary" />
               HAUTE COUTURE COLLECTION 2024
@@ -346,7 +346,7 @@ export default function Index() {
               <Button
                 size="lg"
                 variant="outline"
-                className="text-lg px-8 py-6 border-2 border-primary/30 hover:bg-primary/10 bg-white/80 backdrop-blur"
+                className="text-lg px-8 py-6 border-2 border-primary/30 hover:bg-primary/10 bg-pink-50/80 backdrop-blur"
               >
                 Book Private Fitting
               </Button>
