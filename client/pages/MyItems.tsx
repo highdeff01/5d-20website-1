@@ -23,6 +23,7 @@ import {
   Folder,
   Crown,
   Info,
+  ChevronDown,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import ShoppingCart from "@/components/ShoppingCart";
