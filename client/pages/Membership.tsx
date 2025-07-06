@@ -1598,6 +1598,14 @@ export default function Membership() {
           </div>
         </div>
       )}
+
+      {/* Signup Modal */}
+      {showSignupModal && (
+        <SignupModal
+          isOpen={showSignupModal}
+          onClose={() => setShowSignupModal(false)}
+        />
+      )}
     </div>
   );
 }
