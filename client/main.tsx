@@ -21,7 +21,7 @@ import AboutUs from "./pages/AboutUs";
 import Contact from "./pages/Contact";
 import MobileApp from "./pages/MobileApp";
 import SellProducts from "./pages/SellProducts";
-import Membership from "./pages/MembershipWorking";
+import Membership from "./pages/Membership";
 import Signup from "./pages/Signup";
 import Terms from "./pages/Terms";
 import Privacy from "./pages/Privacy";
