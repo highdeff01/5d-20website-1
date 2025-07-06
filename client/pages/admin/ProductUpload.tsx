@@ -430,14 +430,13 @@ export default function ProductUpload() {
     let size = "";
     let productName = "";
 
-    // Extract category from path and filename
-    for (const part of allParts) {
-      const lowerPart = part.toLowerCase();
-      if (categoryMappings[lowerPart] && !category) {
-        category = categoryMappings[lowerPart];
-        break;
-      }
-    }
+    // Generate product name from filename first
+    productName = fileName
+      .replace(/\.[^/.]+$/, "") // Remove extension
+      .replace(/[_-]/g, " ") // Replace underscores and dashes with spaces
+      .replace(/\b\w/g, (l) => l.toUpperCase()) // Capitalize first letter of each word
+      .replace(/\s+/g, " ") // Remove extra spaces
+      .trim();
 
     // Extract price (various formats: $29.99, 29-99, price_29_99, 29.99, etc.)
     const priceRegex = /(?:\$|price[_-]?)(\d+)(?:[._-](\d{2}))?/i;
@@ -451,6 +450,73 @@ export default function ProductUpload() {
       }
     }
 
+    // Extract brand (expanded brand patterns)
+    const brandKeywords = [
+      "nike",
+      "adidas",
+      "puma",
+      "reebok",
+      "converse",
+      "vans",
+      "apple",
+      "samsung",
+      "sony",
+      "lg",
+      "microsoft",
+      "google",
+      "gucci",
+      "prada",
+      "chanel",
+      "dior",
+      "versace",
+      "armani",
+      "dolce",
+      "gabbana",
+      "louis",
+      "vuitton",
+      "hermes",
+      "burberry",
+      "fendi",
+      "saint",
+      "laurent",
+      "zara",
+      "h&m",
+      "uniqlo",
+      "gap",
+      "levi",
+      "calvin",
+      "klein",
+      "tommy",
+      "hilfiger",
+      "rolex",
+      "omega",
+      "cartier",
+      "tiffany",
+      "pandora",
+      "swarovski",
+      "mac",
+      "clinique",
+      "estee",
+      "lauder",
+      "lancome",
+      "maybelline",
+      "revlon",
+      "kitchenaid",
+      "cuisinart",
+      "breville",
+      "ninja",
+      "vitamix",
+      "nespresso",
+    ];
+
+    for (const part of allParts) {
+      const lowerPart = part.toLowerCase();
+      if (brandKeywords.some((keyword) => lowerPart.includes(keyword))) {
+        brand = part;
+        break;
+      }
+    }
+
     // Extract condition
     const conditionKeywords = [
       "new",
@@ -459,39 +525,25 @@ export default function ProductUpload() {
       "refurbished",
       "vintage",
       "pre-owned",
+      "mint",
+      "excellent",
+      "good",
+      "fair",
     ];
     for (const part of allParts) {
       const lowerPart = part.toLowerCase();
       if (conditionKeywords.includes(lowerPart)) {
-        condition = lowerPart === "pre-owned" ? "used" : lowerPart;
+        condition =
+          lowerPart === "pre-owned"
+            ? "used"
+            : lowerPart === "mint" || lowerPart === "excellent"
+              ? "like-new"
+              : lowerPart;
         break;
       }
     }
 
-    // Extract brand (common brand patterns)
-    const brandKeywords = [
-      "nike",
-      "adidas",
-      "apple",
-      "samsung",
-      "gucci",
-      "prada",
-      "chanel",
-      "dior",
-      "versace",
-      "zara",
-      "h&m",
-      "uniqlo",
-    ];
-    for (const part of allParts) {
-      const lowerPart = part.toLowerCase();
-      if (brandKeywords.includes(lowerPart)) {
-        brand = part;
-        break;
-      }
-    }
-
-    // Extract color
+    // Extract color (expanded color palette)
     const colorKeywords = [
       "red",
       "blue",
@@ -510,6 +562,25 @@ export default function ProductUpload() {
       "navy",
       "beige",
       "cream",
+      "tan",
+      "khaki",
+      "maroon",
+      "burgundy",
+      "coral",
+      "mint",
+      "teal",
+      "turquoise",
+      "lavender",
+      "rose",
+      "champagne",
+      "copper",
+      "bronze",
+      "platinum",
+      "pearl",
+      "ivory",
+      "charcoal",
+      "slate",
+      "olive",
     ];
     for (const part of allParts) {
       const lowerPart = part.toLowerCase();
@@ -519,24 +590,45 @@ export default function ProductUpload() {
       }
     }
 
-    // Extract size
-    const sizeRegex = /^(xs|s|m|l|xl|xxl|\d+|\d+[.,]\d+)$/i;
+    // Extract size (expanded size detection)
+    const sizeRegex =
+      /^(xxs|xs|s|m|l|xl|xxl|xxxl|\d+|\d+[.,]\d+|size[_-]?\d+|us[_-]?\d+|eu[_-]?\d+|uk[_-]?\d+)$/i;
     for (const part of allParts) {
       if (sizeRegex.test(part.toLowerCase()) && !size) {
-        size = part.toUpperCase();
+        size = part
+          .toUpperCase()
+          .replace(/SIZE[_-]?/i, "")
+          .replace(/[_-]/g, " ");
         break;
       }
     }
 
-    // Generate product name from filename
-    productName = fileName
-      .replace(/\.[^/.]+$/, "") // Remove extension
-      .replace(/[_-]/g, " ") // Replace underscores and dashes with spaces
-      .replace(/\b\w/g, (l) => l.toUpperCase()) // Capitalize first letter of each word
-      .replace(/\s+/g, " ") // Remove extra spaces
-      .trim();
+    // Use intelligent categorization instead of simple mapping
+    const intelligentResult = intelligentCategorization(productName, brand);
+    if (intelligentResult.confidence > 0.6) {
+      category = intelligentResult.category;
+    } else {
+      // Fallback to path-based categorization
+      for (const part of allParts) {
+        const lowerPart = part.toLowerCase();
+        if (categoryMappings[lowerPart] && !category) {
+          category = categoryMappings[lowerPart];
+          break;
+        }
+      }
+    }
 
-    return { category, price, condition, brand, color, size, productName };
+    return {
+      category,
+      price,
+      condition,
+      brand,
+      color,
+      size,
+      productName,
+      aiSuggestion:
+        intelligentResult.confidence > 0.6 ? intelligentResult : undefined,
+    };
   };
 
   const recognizeImageContent = async (
