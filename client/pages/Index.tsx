@@ -1694,9 +1694,9 @@ function Index() {
                   alt="AXE Ice Chill Deodorant"
                   className="w-full h-80 object-contain group-hover:scale-105 transition-transform duration-500 p-4"
                   style={{
-                    filter: "brightness(1.2) contrast(1.3) saturate(1.1)",
-                    mixBlendMode: "multiply",
-                    backgroundColor: "transparent",
+                    filter: "brightness(0.7) contrast(1.5) saturate(1.1)",
+                    mixBlendMode: "normal",
+                    backgroundColor: "rgba(6, 182, 212, 0.1)",
                   }}
                 />
                 <div className="absolute top-3 left-3">
