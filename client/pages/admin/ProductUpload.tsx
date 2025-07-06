@@ -985,6 +985,93 @@ export default function ProductUpload() {
     }
   };
 
+  const handleFolderUpload = async (files: FileList) => {
+    if (!files || files.length === 0) return;
+
+    try {
+      setBulkFiles(files);
+      setIsBulkProcessing(true);
+      setBulkUploadProgress(0);
+
+      const data = await processFolderUpload(files);
+      setBulkData(data);
+      setIsBulkProcessing(false);
+      setBulkUploadProgress(100);
+    } catch (error) {
+      alert(
+        error instanceof Error ? error.message : "Failed to process folder",
+      );
+      setBulkFiles(null);
+      setBulkData([]);
+      setIsBulkProcessing(false);
+    }
+  };
+
+  const handleImageUpload = async (files: FileList) => {
+    if (!files || files.length === 0) return;
+
+    try {
+      setBulkFiles(files);
+      setIsBulkProcessing(true);
+      setBulkUploadProgress(0);
+
+      const imageFiles = Array.from(files).filter((file) =>
+        file.type.startsWith("image/"),
+      );
+      const data = [];
+
+      for (let i = 0; i < Math.min(imageFiles.length, 1000); i++) {
+        const file = imageFiles[i];
+        setBulkUploadProgress((i / imageFiles.length) * 50); // First 50% for analysis
+
+        const fileName = file.name;
+        const pathData = extractDataFromPath("", fileName);
+        const imageData = await recognizeImageContent(file);
+
+        const finalCategory = pathData.category || imageData.category;
+
+        const product = {
+          name:
+            pathData.productName ||
+            fileName.replace(/\.[^/.]+$/, "").replace(/[_-]/g, " "),
+          price: pathData.price || getDefaultPrice(finalCategory),
+          category: finalCategory,
+          description: generateSmartDescription(
+            pathData.productName || fileName,
+            finalCategory,
+            pathData.brand,
+            pathData.color,
+          ),
+          brand: pathData.brand,
+          color: pathData.color,
+          size: pathData.size,
+          condition: pathData.condition,
+          images: [URL.createObjectURL(file)],
+          tags: generateSmartTags(
+            pathData.productName || fileName,
+            finalCategory,
+            pathData.brand,
+          ),
+          file: file,
+          confidence: imageData.confidence,
+        };
+
+        data.push(product);
+      }
+
+      setBulkData(data);
+      setBulkUploadProgress(100);
+      setIsBulkProcessing(false);
+    } catch (error) {
+      alert(
+        error instanceof Error ? error.message : "Failed to process images",
+      );
+      setBulkFiles(null);
+      setBulkData([]);
+      setIsBulkProcessing(false);
+    }
+  };
+
   const handleInputChange = (
     field: string,
     value: string | boolean | string[],
@@ -2656,7 +2743,7 @@ export default function ProductUpload() {
                     );
                   }}
                 >
-                  🛒 Shopify Store
+                  ��� Shopify Store
                 </Button>
               </div>
             </div>
