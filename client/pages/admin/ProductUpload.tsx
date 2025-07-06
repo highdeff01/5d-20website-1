@@ -204,38 +204,38 @@ export default function ProductUpload() {
   const templates: ProductTemplate[] = [
     {
       id: "modern",
-      name: "Modern Card",
-      description: "Clean, contemporary design with hover effects",
-      preview: "🏠",
-      style: { gradient: "from-purple-500 to-pink-500", rounded: "xl" },
+      name: "Modern",
+      description: "Clean & contemporary",
+      preview: "🎨",
+      style: {},
     },
     {
       id: "classic",
-      name: "Classic Card",
-      description: "Traditional layout with elegant styling",
-      preview: "🎭",
-      style: { gradient: "from-blue-500 to-purple-500", rounded: "lg" },
+      name: "Classic",
+      description: "Traditional & elegant",
+      preview: "🏛️",
+      style: {},
     },
     {
       id: "minimal",
-      name: "Minimal Card",
-      description: "Simple, clean design focus on product",
+      name: "Minimal",
+      description: "Simple & clean",
       preview: "⚪",
-      style: { gradient: "from-gray-400 to-gray-600", rounded: "sm" },
+      style: {},
     },
     {
       id: "luxury",
-      name: "Luxury Card",
-      description: "Premium styling with golden accents",
-      preview: "💎",
-      style: { gradient: "from-yellow-400 to-orange-500", rounded: "2xl" },
+      name: "Luxury",
+      description: "Premium & sophisticated",
+      preview: "✨",
+      style: {},
     },
   ];
 
   const steps = [
-    { number: 1, title: "Product Details", icon: Package },
-    { number: 2, title: "Images & Design", icon: Camera },
-    { number: 3, title: "Placement & Publish", icon: Globe },
+    { number: 1, title: "Details", icon: Package },
+    { number: 2, title: "Design", icon: Camera },
+    { number: 3, title: "Publish", icon: Globe },
   ];
 
   // AI-powered description generator
@@ -246,47 +246,37 @@ export default function ProductUpload() {
     material?: string,
     color?: string,
   ) => {
-    const templates = {
-      Jewelry: [
-        `Exquisite ${name.toLowerCase()} featuring premium craftsmanship and timeless elegance.`,
-        `Stunning ${name.toLowerCase()} that combines luxury with sophisticated design.`,
-        `Beautiful ${name.toLowerCase()} perfect for special occasions or everyday elegance.`,
-      ],
-      Clothing: [
-        `Stylish ${name.toLowerCase()} crafted with attention to detail and comfort.`,
-        `Fashion-forward ${name.toLowerCase()} that combines style with versatility.`,
-        `Comfortable and chic ${name.toLowerCase()} perfect for any wardrobe.`,
-      ],
-      Beauty: [
-        `Premium ${name.toLowerCase()} designed to enhance your natural beauty.`,
-        `High-quality ${name.toLowerCase()} with carefully selected ingredients.`,
-        `Luxurious ${name.toLowerCase()} for your daily beauty routine.`,
-      ],
-      "Shoes & Accessories": [
-        `Elegant ${name.toLowerCase()} that adds the perfect finishing touch.`,
-        `Versatile ${name.toLowerCase()} that complements any outfit.`,
-        `Statement ${name.toLowerCase()} designed for the fashion-conscious.`,
-      ],
-      "Home & Kitchen": [
-        `Functional and beautiful ${name.toLowerCase()} for your home.`,
-        `Premium ${name.toLowerCase()} that combines style with practicality.`,
-        `Modern ${name.toLowerCase()} designed to enhance your living space.`,
-      ],
-    };
+    let description = `Discover this exceptional ${name.toLowerCase()}`;
 
-    let description =
-      templates[category as keyof typeof templates]?.[
-        Math.floor(Math.random() * 3)
-      ] || `High-quality ${name.toLowerCase()} with excellent craftsmanship.`;
-
-    if (brand)
-      description = description.replace(
-        name.toLowerCase(),
-        `${brand} ${name.toLowerCase()}`,
-      );
+    if (brand) description += ` from ${brand}`;
+    if (color) description += ` in ${color.toLowerCase()}`;
     if (material)
-      description += ` Made with premium ${material.toLowerCase()}.`;
-    if (color) description += ` Available in stunning ${color.toLowerCase()}.`;
+      description += `, crafted from premium ${material.toLowerCase()}`;
+
+    description += `. This ${category.toLowerCase()} combines style and functionality`;
+
+    switch (category) {
+      case "Jewelry":
+        description +=
+          ", featuring exquisite craftsmanship and timeless design";
+        break;
+      case "Clothing":
+        description += ", offering comfort and contemporary fashion";
+        break;
+      case "Beauty":
+        description +=
+          ", formulated with high-quality ingredients for optimal results";
+        break;
+      case "Shoes & Accessories":
+        description += ", designed to complement your personal style";
+        break;
+      case "Home & Kitchen":
+        description += ", bringing both beauty and practicality to your space";
+        break;
+      case "Electronics":
+        description += ", incorporating the latest technology and innovation";
+        break;
+    }
 
     description += " Perfect for those who appreciate quality and style.";
 
@@ -483,19 +473,13 @@ export default function ProductUpload() {
     if (!files) return;
 
     Array.from(files).forEach((file) => {
-      if (file.type.startsWith("image/")) {
-        if (file.size > 10 * 1024 * 1024) {
-          // 10MB limit
-          alert("File size should be less than 10MB");
-          return;
-        }
-
+      if (file.type.startsWith("image/") && file.size <= 10 * 1024 * 1024) {
         const reader = new FileReader();
         reader.onload = (e) => {
           const imageUrl = e.target?.result as string;
           setFormData((prev) => ({
             ...prev,
-            images: [...prev.images.slice(0, 9), imageUrl], // Max 10 images
+            images: [...prev.images, imageUrl].slice(0, 10),
           }));
         };
         reader.readAsDataURL(file);
@@ -534,12 +518,9 @@ export default function ProductUpload() {
       case 1:
         return formData.name && formData.category && formData.description;
       case 2:
-        return formData.images.length > 0 && formData.price;
+        return formData.price && formData.images.length > 0;
       case 3:
-        return (
-          formData.placement &&
-          (formData.placement !== "custom" || formData.customSection)
-        );
+        return formData.placement;
       default:
         return false;
     }
@@ -672,14 +653,16 @@ export default function ProductUpload() {
 
       {/* Navigation */}
       <nav className="border-b border-white/20 bg-white/80 backdrop-blur-xl fixed top-0 left-0 right-0 z-50 shadow-lg">
-        <div className="container mx-auto px-6 py-4">
+        <div className="container mx-auto px-4 sm:px-6 py-4">
           <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-12">
+            <div className="flex items-center space-x-4 sm:space-x-12">
               <Link to="/" className="flex items-center space-x-3">
-                <div className="w-10 h-10 bg-gradient-to-br from-purple-600 to-pink-600 rounded-xl flex items-center justify-center">
-                  <span className="text-white font-bold text-lg">L</span>
+                <div className="w-8 h-8 sm:w-10 sm:h-10 bg-gradient-to-br from-purple-600 to-pink-600 rounded-xl flex items-center justify-center">
+                  <span className="text-white font-bold text-sm sm:text-lg">
+                    L
+                  </span>
                 </div>
-                <h1 className="text-2xl font-bold bg-gradient-to-r from-purple-800 to-pink-800 bg-clip-text text-transparent">
+                <h1 className="text-lg sm:text-2xl font-bold bg-gradient-to-r from-purple-800 to-pink-800 bg-clip-text text-transparent">
                   LILLY'S
                 </h1>
               </Link>
@@ -703,15 +686,15 @@ export default function ProductUpload() {
               </div>
             </div>
 
-            <div className="flex items-center space-x-4">
+            <div className="flex items-center space-x-2 sm:space-x-4">
               <Link to="/mobile-app">
                 <Button
                   variant="ghost"
                   size="sm"
-                  className="hover:bg-purple-100 flex items-center space-x-2"
+                  className="hover:bg-purple-100 flex items-center space-x-1 sm:space-x-2"
                   title="Mobile App"
                 >
-                  <Smartphone className="w-5 h-5 text-purple-600" />
+                  <Smartphone className="w-4 h-4 sm:w-5 sm:h-5 text-purple-600" />
                   <span className="hidden sm:inline text-purple-600 font-medium">
                     App
                   </span>
@@ -725,17 +708,19 @@ export default function ProductUpload() {
                     "_blank",
                   )
                 }
-                className="bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white px-4 py-2 rounded-lg font-semibold shadow-lg"
+                className="bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white px-2 sm:px-4 py-2 rounded-lg font-semibold shadow-lg text-sm"
               >
-                🛒 Shopify
+                🛒 <span className="hidden sm:inline">Shopify</span>
               </Button>
 
-              <ShoppingCart
-                cartItems={cartItems}
-                onUpdateQuantity={updateQuantity}
-                onRemoveItem={removeItem}
-                onCheckout={handleCheckout}
-              />
+              <div className="hidden sm:block">
+                <ShoppingCart
+                  cartItems={cartItems}
+                  onUpdateQuantity={updateQuantity}
+                  onRemoveItem={removeItem}
+                  onCheckout={handleCheckout}
+                />
+              </div>
 
               <Button
                 variant="ghost"
@@ -751,27 +736,28 @@ export default function ProductUpload() {
       </nav>
 
       {/* Main Content */}
-      <section className="pt-32 pb-16">
-        <div className="container mx-auto px-6">
-          <div className="flex items-center mb-8">
+      <section className="pt-24 sm:pt-32 pb-16">
+        <div className="container mx-auto px-4 sm:px-6">
+          <div className="flex items-center mb-6 sm:mb-8">
             <Link to="/sell-products">
               <Button variant="ghost" className="mr-4">
                 <ArrowLeft className="mr-2 w-4 h-4" />
-                Back to Seller Hub
+                <span className="hidden sm:inline">Back to Seller Hub</span>
+                <span className="sm:hidden">Back</span>
               </Button>
             </Link>
           </div>
 
           {/* Success Message */}
           {submitSuccess && (
-            <div className="mb-8 p-6 bg-green-50 border border-green-200 rounded-xl text-center">
-              <CheckCircle className="w-12 h-12 text-green-600 mx-auto mb-4" />
-              <h3 className="text-2xl font-bold text-green-700 mb-2">
+            <div className="mb-6 sm:mb-8 p-4 sm:p-6 bg-green-50 border border-green-200 rounded-xl text-center">
+              <CheckCircle className="w-8 h-8 sm:w-12 sm:h-12 text-green-600 mx-auto mb-4" />
+              <h3 className="text-lg sm:text-2xl font-bold text-green-700 mb-2">
                 {uploadMode === "bulk"
                   ? "Products Uploaded Successfully!"
                   : "Product Created Successfully!"}
               </h3>
-              <p className="text-green-600">
+              <p className="text-green-600 text-sm sm:text-base">
                 {uploadMode === "bulk"
                   ? `${bulkData.length} products have been processed and are ready for review.`
                   : "Your product has been added and is ready for review."}
@@ -780,34 +766,36 @@ export default function ProductUpload() {
           )}
 
           {/* Upload Mode Toggle */}
-          <div className="mb-8 flex justify-center">
+          <div className="mb-6 sm:mb-8 flex justify-center">
             <div className="bg-white/90 backdrop-blur-sm rounded-2xl p-2 shadow-lg border">
               <div className="flex items-center space-x-2">
                 <Button
                   variant={uploadMode === "single" ? "default" : "ghost"}
-                  size="lg"
+                  size={window.innerWidth < 640 ? "sm" : "lg"}
                   onClick={() => setUploadMode("single")}
-                  className={`px-6 py-3 font-semibold ${
+                  className={`px-3 sm:px-6 py-2 sm:py-3 font-semibold text-sm sm:text-base ${
                     uploadMode === "single"
                       ? "bg-gradient-to-r from-purple-600 to-pink-600 text-white"
                       : "text-purple-600 hover:bg-purple-50"
                   }`}
                 >
-                  <Package className="w-5 h-5 mr-2" />
-                  Single Product
+                  <Package className="w-4 h-4 sm:w-5 sm:h-5 mr-1 sm:mr-2" />
+                  <span className="hidden sm:inline">Single Product</span>
+                  <span className="sm:hidden">Single</span>
                 </Button>
                 <Button
                   variant={uploadMode === "bulk" ? "default" : "ghost"}
-                  size="lg"
+                  size={window.innerWidth < 640 ? "sm" : "lg"}
                   onClick={() => setUploadMode("bulk")}
-                  className={`px-6 py-3 font-semibold ${
+                  className={`px-3 sm:px-6 py-2 sm:py-3 font-semibold text-sm sm:text-base ${
                     uploadMode === "bulk"
                       ? "bg-gradient-to-r from-purple-600 to-pink-600 text-white"
                       : "text-purple-600 hover:bg-purple-50"
                   }`}
                 >
-                  <Upload className="w-5 h-5 mr-2" />
-                  Bulk Upload (CSV)
+                  <Upload className="w-4 h-4 sm:w-5 sm:h-5 mr-1 sm:mr-2" />
+                  <span className="hidden sm:inline">Bulk Upload (CSV)</span>
+                  <span className="sm:hidden">Bulk</span>
                 </Button>
               </div>
             </div>
@@ -815,8 +803,8 @@ export default function ProductUpload() {
 
           {/* Progress Steps - Only for Single Product Mode */}
           {uploadMode === "single" && (
-            <div className="mb-12">
-              <div className="flex justify-center items-center space-x-4 sm:space-x-8 overflow-x-auto pb-4">
+            <div className="mb-8 sm:mb-12">
+              <div className="flex justify-center items-center space-x-2 sm:space-x-8 overflow-x-auto pb-4">
                 {steps.map((step) => (
                   <div
                     key={step.number}
@@ -827,16 +815,16 @@ export default function ProductUpload() {
                     }`}
                   >
                     <div
-                      className={`w-10 h-10 sm:w-12 sm:h-12 rounded-full flex items-center justify-center ${
+                      className={`w-8 h-8 sm:w-12 sm:h-12 rounded-full flex items-center justify-center ${
                         currentStep >= step.number
                           ? "bg-gradient-to-br from-purple-600 to-pink-600 text-white"
                           : "bg-gray-200 text-gray-600"
                       }`}
                     >
                       {currentStep > step.number ? (
-                        <CheckCircle className="w-5 h-5 sm:w-6 sm:h-6" />
+                        <CheckCircle className="w-4 h-4 sm:w-6 sm:h-6" />
                       ) : (
-                        <step.icon className="w-5 h-5 sm:w-6 sm:h-6" />
+                        <step.icon className="w-4 h-4 sm:w-6 sm:h-6" />
                       )}
                     </div>
                     <div className="hidden sm:block">
@@ -851,14 +839,16 @@ export default function ProductUpload() {
             </div>
           )}
 
-          <div className="grid grid-cols-1 xl:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 xl:grid-cols-3 gap-6 sm:gap-8">
             {/* Main Form */}
             <div className="xl:col-span-2">
               <Card className="shadow-xl bg-white/90 backdrop-blur-sm border-0">
                 <CardHeader>
-                  <CardTitle className="text-2xl sm:text-3xl text-center bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent flex items-center justify-center gap-3">
-                    <Sparkles className="w-6 h-6 sm:w-8 sm:h-8 text-purple-600" />
-                    {uploadMode === "bulk" ? "Bulk Product Upload" : (
+                  <CardTitle className="text-xl sm:text-3xl text-center bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent flex items-center justify-center gap-2 sm:gap-3">
+                    <Sparkles className="w-5 h-5 sm:w-8 sm:h-8 text-purple-600" />
+                    {uploadMode === "bulk" ? (
+                      "Bulk Product Upload"
+                    ) : (
                       <>
                         {currentStep === 1 && "Product Details"}
                         {currentStep === 2 && "Images & Design"}
@@ -867,39 +857,53 @@ export default function ProductUpload() {
                     )}
                   </CardTitle>
                 </CardHeader>
-                <CardContent>
+                <CardContent className="p-4 sm:p-6">
                   {uploadMode === "bulk" ? (
                     <div className="space-y-6">
                       {/* Bulk Upload Interface */}
-                      <div className="text-center p-6 bg-gradient-to-br from-purple-50 to-pink-50 rounded-xl border border-purple-200">
-                        <Upload className="w-16 h-16 mx-auto mb-4 text-purple-600" />
-                        <h3 className="text-xl font-bold text-purple-800 mb-2">Upload up to 1000 products at once</h3>
-                        <p className="text-purple-600 mb-4">Use our CSV template to upload multiple products quickly</p>
+                      <div className="text-center p-4 sm:p-6 bg-gradient-to-br from-purple-50 to-pink-50 rounded-xl border border-purple-200">
+                        <Upload className="w-12 h-12 sm:w-16 sm:h-16 mx-auto mb-4 text-purple-600" />
+                        <h3 className="text-lg sm:text-xl font-bold text-purple-800 mb-2">
+                          Upload up to 1000 products at once
+                        </h3>
+                        <p className="text-purple-600 mb-4 text-sm sm:text-base">
+                          Use our CSV template to upload multiple products
+                          quickly
+                        </p>
 
                         <div className="flex flex-col sm:flex-row gap-3 justify-center mb-6">
                           <Button
                             variant="outline"
                             onClick={() => {
-                              const csvContent = "name,price,originalprice,category,description,brand,color,material,size,condition,tags,images\n\"Sample Product\",\"29.99\",\"39.99\",\"Clothing\",\"A beautiful sample product\",\"Brand Name\",\"Blue\",\"Cotton\",\"M\",\"new\",\"trendy|fashion|comfortable\",\"https://example.com/image1.jpg|https://example.com/image2.jpg\"";
-                              const blob = new Blob([csvContent], { type: 'text/csv' });
+                              const csvContent =
+                                'name,price,originalprice,category,description,brand,color,material,size,condition,tags,images\n"Sample Product","29.99","39.99","Clothing","A beautiful sample product","Brand Name","Blue","Cotton","M","new","trendy|fashion|comfortable","https://example.com/image1.jpg|https://example.com/image2.jpg"';
+                              const blob = new Blob([csvContent], {
+                                type: "text/csv",
+                              });
                               const url = URL.createObjectURL(blob);
-                              const a = document.createElement('a');
+                              const a = document.createElement("a");
                               a.href = url;
-                              a.download = 'product_upload_template.csv';
+                              a.download = "product_upload_template.csv";
                               a.click();
                               URL.revokeObjectURL(url);
                             }}
-                            className="border-purple-300 text-purple-600 hover:bg-purple-50"
+                            className="border-purple-300 text-purple-600 hover:bg-purple-50 text-sm"
                           >
                             <Package className="w-4 h-4 mr-2" />
-                            Download CSV Template
+                            <span className="hidden sm:inline">
+                              Download CSV Template
+                            </span>
+                            <span className="sm:hidden">Template</span>
                           </Button>
                           <Button
                             onClick={() => bulkFileInputRef.current?.click()}
-                            className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700"
+                            className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-sm"
                           >
                             <Upload className="w-4 h-4 mr-2" />
-                            Choose CSV File
+                            <span className="hidden sm:inline">
+                              Choose CSV File
+                            </span>
+                            <span className="sm:hidden">Upload</span>
                           </Button>
                         </div>
 
@@ -914,29 +918,47 @@ export default function ProductUpload() {
                           }}
                         />
 
-                        <div className="text-sm text-gray-600 bg-white/70 rounded-lg p-4">
-                          <p className="font-semibold mb-2">Required CSV columns:</p>
+                        <div className="text-xs sm:text-sm text-gray-600 bg-white/70 rounded-lg p-3 sm:p-4">
+                          <p className="font-semibold mb-2">
+                            Required CSV columns:
+                          </p>
                           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
-                            <span className="bg-purple-100 text-purple-700 px-2 py-1 rounded">name*</span>
-                            <span className="bg-purple-100 text-purple-700 px-2 py-1 rounded">price*</span>
-                            <span className="bg-purple-100 text-purple-700 px-2 py-1 rounded">category*</span>
-                            <span className="bg-purple-100 text-purple-700 px-2 py-1 rounded">description*</span>
+                            <span className="bg-purple-100 text-purple-700 px-2 py-1 rounded">
+                              name*
+                            </span>
+                            <span className="bg-purple-100 text-purple-700 px-2 py-1 rounded">
+                              price*
+                            </span>
+                            <span className="bg-purple-100 text-purple-700 px-2 py-1 rounded">
+                              category*
+                            </span>
+                            <span className="bg-purple-100 text-purple-700 px-2 py-1 rounded">
+                              description*
+                            </span>
                           </div>
-                          <p className="mt-2 text-xs">Optional: originalprice, brand, color, material, size, condition, tags (separated by |), images (URLs separated by |)</p>
+                          <p className="mt-2 text-xs">
+                            Optional: originalprice, brand, color, material,
+                            size, condition, tags (separated by |), images (URLs
+                            separated by |)
+                          </p>
                         </div>
                       </div>
 
                       {/* File Preview */}
                       {bulkFile && (
-                        <div className="bg-white rounded-xl p-6 border border-gray-200">
+                        <div className="bg-white rounded-xl p-4 sm:p-6 border border-gray-200">
                           <div className="flex items-center justify-between mb-4">
                             <div className="flex items-center space-x-3">
-                              <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
-                                <CheckCircle className="w-6 h-6 text-green-600" />
+                              <div className="w-10 h-10 sm:w-12 sm:h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                                <CheckCircle className="w-5 h-5 sm:w-6 sm:h-6 text-green-600" />
                               </div>
                               <div>
-                                <h4 className="font-semibold text-gray-800">{bulkFile.name}</h4>
-                                <p className="text-sm text-gray-600">{bulkData.length} products found</p>
+                                <h4 className="font-semibold text-gray-800 text-sm sm:text-base">
+                                  {bulkFile.name}
+                                </h4>
+                                <p className="text-xs sm:text-sm text-gray-600">
+                                  {bulkData.length} products found
+                                </p>
                               </div>
                             </div>
                             <Button
@@ -953,41 +975,59 @@ export default function ProductUpload() {
 
                           {bulkData.length > 0 && (
                             <div className="space-y-4">
-                              <div className="bg-gray-50 rounded-lg p-4 max-h-60 overflow-auto">
-                                <h5 className="font-semibold mb-2">Preview (first 5 products):</h5>
+                              <div className="bg-gray-50 rounded-lg p-3 sm:p-4 max-h-60 overflow-auto">
+                                <h5 className="font-semibold mb-2 text-sm sm:text-base">
+                                  Preview (first 5 products):
+                                </h5>
                                 <div className="space-y-2">
                                   {bulkData.slice(0, 5).map((item, index) => (
-                                    <div key={index} className="text-sm bg-white p-2 rounded border">
-                                      <span className="font-medium">{item.name}</span> -
-                                      <span className="text-green-600 ml-1">${item.price}</span> -
-                                      <span className="text-purple-600 ml-1">{item.category}</span>
+                                    <div
+                                      key={index}
+                                      className="text-xs sm:text-sm bg-white p-2 rounded border"
+                                    >
+                                      <span className="font-medium">
+                                        {item.name}
+                                      </span>{" "}
+                                      -
+                                      <span className="text-green-600 ml-1">
+                                        ${item.price}
+                                      </span>{" "}
+                                      -
+                                      <span className="text-purple-600 ml-1">
+                                        {item.category}
+                                      </span>
                                     </div>
                                   ))}
                                   {bulkData.length > 5 && (
-                                    <div className="text-sm text-gray-500">...and {bulkData.length - 5} more products</div>
+                                    <div className="text-xs sm:text-sm text-gray-500">
+                                      ...and {bulkData.length - 5} more products
+                                    </div>
                                   )}
                                 </div>
                               </div>
 
                               {isBulkProcessing ? (
                                 <div className="space-y-3">
-                                  <div className="w-full bg-gray-200 rounded-full h-3">
+                                  <div className="w-full bg-gray-200 rounded-full h-2 sm:h-3">
                                     <div
-                                      className="bg-gradient-to-r from-purple-600 to-pink-600 h-3 rounded-full transition-all duration-300"
-                                      style={{ width: `${bulkUploadProgress}%` }}
+                                      className="bg-gradient-to-r from-purple-600 to-pink-600 h-2 sm:h-3 rounded-full transition-all duration-300"
+                                      style={{
+                                        width: `${bulkUploadProgress}%`,
+                                      }}
                                     ></div>
                                   </div>
-                                  <p className="text-center text-sm text-gray-600">
-                                    Processing products... {Math.round(bulkUploadProgress)}% complete
+                                  <p className="text-center text-xs sm:text-sm text-gray-600">
+                                    Processing products...{" "}
+                                    {Math.round(bulkUploadProgress)}% complete
                                   </p>
                                 </div>
                               ) : (
                                 <Button
                                   onClick={processBulkUpload}
-                                  className="w-full bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white text-lg py-3"
+                                  className="w-full bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white text-sm sm:text-lg py-2 sm:py-3"
                                   size="lg"
                                 >
-                                  <Zap className="w-5 h-5 mr-2" />
+                                  <Zap className="w-4 h-4 sm:w-5 sm:h-5 mr-2" />
                                   Upload {bulkData.length} Products
                                 </Button>
                               )}
@@ -997,1024 +1037,1014 @@ export default function ProductUpload() {
                       )}
                     </div>
                   ) : (
-                    <form className="space-y-6">
-                    {/* Step 1: Product Details */}
-                    {currentStep === 1 && (
-                      <div className="space-y-6">
-                        <div className="flex items-center justify-between mb-4">
-                          <Label className="text-lg font-semibold">
-                            Auto-Generate Description
-                          </Label>
-                          <Button
-                            type="button"
-                            variant={autoDescription ? "default" : "outline"}
-                            size="sm"
-                            onClick={() => setAutoDescription(!autoDescription)}
-                          >
-                            <Wand2 className="w-4 h-4 mr-2" />
-                            {autoDescription ? "ON" : "OFF"}
-                          </Button>
-                        </div>
-
-                        <div>
-                          <Label
-                            htmlFor="name"
-                            className="text-lg font-semibold"
-                          >
-                            Product Name *
-                          </Label>
-                          <Input
-                            id="name"
-                            value={formData.name}
-                            onChange={(e) =>
-                              handleInputChange("name", e.target.value)
-                            }
-                            placeholder="e.g., Vintage Diamond Ring"
-                            className="mt-2 text-lg p-4"
-                            required
-                          />
-                        </div>
-
-                        <div>
-                          <Label
-                            htmlFor="category"
-                            className="text-lg font-semibold"
-                          >
-                            Category *
-                          </Label>
-                          <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mt-2">
-                            {categories.map((category) => (
-                              <div
-                                key={category.name}
-                                className={`p-4 border-2 rounded-lg cursor-pointer transition-all text-center relative overflow-hidden ${
-                                  formData.category === category.name
-                                    ? "border-purple-500 bg-purple-50"
-                                    : "border-gray-200 hover:border-purple-300"
-                                }`}
-                                onClick={() =>
-                                  handleInputChange("category", category.name)
-                                }
-                              >
-                                <div
-                                  className={`absolute inset-0 bg-gradient-to-br ${category.color} opacity-10`}
-                                ></div>
-                                <div className="relative">
-                                  <div className="text-3xl mb-2">
-                                    {category.icon}
-                                  </div>
-                                  <div className="font-medium">
-                                    {category.name}
-                                  </div>
-                                  <div className="text-sm text-gray-500">
-                                    {category.suggested}
-                                  </div>
-                                </div>
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-
-                        <div>
-                          <Label
-                            htmlFor="description"
-                            className="text-lg font-semibold"
-                          >
-                            Description *{" "}
-                            {autoDescription && (
-                              <Badge variant="outline" className="ml-2">
-                                AI Generated
-                              </Badge>
-                            )}
-                          </Label>
-                          <Textarea
-                            id="description"
-                            value={formData.description}
-                            onChange={(e) =>
-                              handleInputChange("description", e.target.value)
-                            }
-                            placeholder="Describe your product in detail..."
-                            rows={5}
-                            className="mt-2 text-lg"
-                            required
-                          />
-                          {autoDescription &&
-                            formData.name &&
-                            formData.category && (
-                              <Button
-                                type="button"
-                                variant="outline"
-                                size="sm"
-                                className="mt-2"
-                                onClick={() => {
-                                  const newDesc = generateDescription(
-                                    formData.name,
-                                    formData.category,
-                                    formData.brand,
-                                    formData.material,
-                                    formData.color,
-                                  );
-                                  handleInputChange("description", newDesc);
-                                }}
-                              >
-                                <Wand2 className="w-4 h-4 mr-2" />
-                                Regenerate Description
-                              </Button>
-                            )}
-                        </div>
-
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                          <div>
-                            <Label
-                              htmlFor="brand"
-                              className="text-lg font-semibold"
-                            >
-                              Brand
+                    <form className="space-y-4 sm:space-y-6">
+                      {/* Step 1: Product Details */}
+                      {currentStep === 1 && (
+                        <div className="space-y-4 sm:space-y-6">
+                          <div className="flex items-center justify-between mb-4">
+                            <Label className="text-base sm:text-lg font-semibold">
+                              Auto-Generate Description
                             </Label>
-                            <Input
-                              id="brand"
-                              value={formData.brand}
-                              onChange={(e) =>
-                                handleInputChange("brand", e.target.value)
-                              }
-                              placeholder="Brand name"
-                              className="mt-2"
-                            />
-                          </div>
-                          <div>
-                            <Label
-                              htmlFor="color"
-                              className="text-lg font-semibold"
-                            >
-                              Color
-                            </Label>
-                            <Input
-                              id="color"
-                              value={formData.color}
-                              onChange={(e) =>
-                                handleInputChange("color", e.target.value)
-                              }
-                              placeholder="Primary color"
-                              className="mt-2"
-                            />
-                          </div>
-                          <div>
-                            <Label
-                              htmlFor="material"
-                              className="text-lg font-semibold"
-                            >
-                              Material
-                            </Label>
-                            <Input
-                              id="material"
-                              value={formData.material}
-                              onChange={(e) =>
-                                handleInputChange("material", e.target.value)
-                              }
-                              placeholder="Material/Fabric"
-                              className="mt-2"
-                            />
-                          </div>
-                        </div>
-
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                          <div>
-                            <Label
-                              htmlFor="size"
-                              className="text-lg font-semibold"
-                            >
-                              Size
-                            </Label>
-                            <Input
-                              id="size"
-                              value={formData.size}
-                              onChange={(e) =>
-                                handleInputChange("size", e.target.value)
-                              }
-                              placeholder="Size/Dimensions"
-                              className="mt-2"
-                            />
-                          </div>
-                          <div>
-                            <Label
-                              htmlFor="condition"
-                              className="text-lg font-semibold"
-                            >
-                              Condition
-                            </Label>
-                            <Select
-                              value={formData.condition}
-                              onValueChange={(value) =>
-                                handleInputChange("condition", value as any)
-                              }
-                            >
-                              <SelectTrigger className="mt-2">
-                                <SelectValue />
-                              </SelectTrigger>
-                              <SelectContent>
-                                <SelectItem value="new">Brand New</SelectItem>
-                                <SelectItem value="like-new">
-                                  Like New
-                                </SelectItem>
-                                <SelectItem value="used">
-                                  Gently Used
-                                </SelectItem>
-                                <SelectItem value="refurbished">
-                                  Refurbished
-                                </SelectItem>
-                              </SelectContent>
-                            </Select>
-                          </div>
-                        </div>
-                      </div>
-                    )}
-
-                    {/* Step 2: Images & Design */}
-                    {currentStep === 2 && (
-                      <div className="space-y-6">
-                        <div>
-                          <Label className="text-lg font-semibold mb-3 block">
-                            Product Images * (Max 10)
-                          </Label>
-                          <div
-                            className={`border-2 border-dashed rounded-xl p-8 text-center transition-all ${
-                              dragOver
-                                ? "border-purple-500 bg-purple-50"
-                                : "border-gray-300 hover:border-purple-400"
-                            }`}
-                            onDrop={handleDrop}
-                            onDragOver={handleDragOver}
-                            onDragLeave={handleDragLeave}
-                          >
-                            <Camera className="w-16 h-16 mx-auto mb-4 text-gray-400" />
-                            <p className="text-xl font-medium mb-2">
-                              Drop your images here
-                            </p>
-                            <p className="text-gray-500 mb-4">
-                              or click to browse
-                            </p>
                             <Button
                               type="button"
-                              variant="outline"
-                              onClick={() => fileInputRef.current?.click()}
-                              className="px-8 py-3"
+                              variant={autoDescription ? "default" : "outline"}
+                              size="sm"
+                              onClick={() =>
+                                setAutoDescription(!autoDescription)
+                              }
                             >
-                              <Upload className="w-5 h-5 mr-2" />
-                              Choose Images
+                              <Wand2 className="w-4 h-4 mr-2" />
+                              {autoDescription ? "ON" : "OFF"}
                             </Button>
-                            <input
-                              ref={fileInputRef}
-                              type="file"
-                              multiple
-                              accept="image/*"
-                              className="hidden"
-                              onChange={(e) => handleFileUpload(e.target.files)}
-                            />
-                            <p className="text-sm text-gray-400 mt-2">
-                              Supports: JPG, PNG, WebP (Max 10MB each)
-                            </p>
                           </div>
 
-                          {formData.images.length > 0 && (
-                            <div className="mt-6 grid grid-cols-2 md:grid-cols-5 gap-4">
-                              {formData.images.map((image, index) => (
-                                <div key={index} className="relative group">
-                                  <img
-                                    src={image}
-                                    alt={`Product ${index + 1}`}
-                                    className="w-full h-32 object-cover rounded-lg border-2 border-gray-200"
-                                  />
-                                  <Button
-                                    type="button"
-                                    variant="destructive"
-                                    size="sm"
-                                    className="absolute top-2 right-2 h-8 w-8 p-0 opacity-0 group-hover:opacity-100 transition-opacity"
-                                    onClick={() => removeImage(index)}
-                                  >
-                                    <X className="w-4 h-4" />
-                                  </Button>
-                                  {index === 0 && (
-                                    <Badge className="absolute bottom-2 left-2 bg-purple-600 text-white">
-                                      Main
-                                    </Badge>
-                                  )}
+                          <div>
+                            <Label
+                              htmlFor="name"
+                              className="text-base sm:text-lg font-semibold"
+                            >
+                              Product Name *
+                            </Label>
+                            <Input
+                              id="name"
+                              value={formData.name}
+                              onChange={(e) =>
+                                handleInputChange("name", e.target.value)
+                              }
+                              placeholder="e.g., Vintage Diamond Ring"
+                              className="mt-2 text-sm sm:text-lg p-3 sm:p-4"
+                              required
+                            />
+                          </div>
+
+                          <div>
+                            <Label
+                              htmlFor="category"
+                              className="text-base sm:text-lg font-semibold"
+                            >
+                              Category *
+                            </Label>
+                            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 mt-2">
+                              {categories.map((category) => (
+                                <div
+                                  key={category.name}
+                                  className={`p-3 sm:p-4 border-2 rounded-lg cursor-pointer transition-all text-center relative overflow-hidden ${
+                                    formData.category === category.name
+                                      ? "border-purple-500 bg-purple-50"
+                                      : "border-gray-200 hover:border-purple-300"
+                                  }`}
+                                  onClick={() =>
+                                    handleInputChange("category", category.name)
+                                  }
+                                >
+                                  <div
+                                    className={`absolute inset-0 bg-gradient-to-br ${category.color} opacity-10`}
+                                  ></div>
+                                  <div className="relative">
+                                    <div className="text-2xl sm:text-3xl mb-1 sm:mb-2">
+                                      {category.icon}
+                                    </div>
+                                    <div className="font-medium text-xs sm:text-sm">
+                                      {category.name}
+                                    </div>
+                                    <div className="text-xs text-gray-500">
+                                      {category.suggested}
+                                    </div>
+                                  </div>
                                 </div>
                               ))}
                             </div>
-                          )}
-                        </div>
-
-                        <div>
-                          <Label className="text-lg font-semibold mb-3 block">
-                            Card Template
-                          </Label>
-                          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                            {templates.map((template) => (
-                              <div
-                                key={template.id}
-                                className={`p-4 border-2 rounded-lg cursor-pointer transition-all text-center ${
-                                  formData.template === template.id
-                                    ? "border-purple-500 bg-purple-50"
-                                    : "border-gray-200 hover:border-purple-300"
-                                }`}
-                                onClick={() =>
-                                  handleInputChange("template", template.id)
-                                }
-                              >
-                                <div className="text-4xl mb-2">
-                                  {template.preview}
-                                </div>
-                                <div className="font-medium text-sm">
-                                  {template.name}
-                                </div>
-                                <div className="text-xs text-gray-500 mt-1">
-                                  {template.description}
-                                </div>
-                              </div>
-                            ))}
                           </div>
-                        </div>
 
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                           <div>
                             <Label
-                              htmlFor="price"
-                              className="text-lg font-semibold"
+                              htmlFor="description"
+                              className="text-base sm:text-lg font-semibold"
                             >
-                              Price *
+                              Description *{" "}
+                              {autoDescription && (
+                                <Badge variant="outline" className="ml-2">
+                                  AI Generated
+                                </Badge>
+                              )}
                             </Label>
-                            <div className="relative mt-2">
-                              <DollarSign className="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400" />
-                              <Input
-                                id="price"
-                                value={formData.price}
-                                onChange={(e) =>
-                                  handleInputChange("price", e.target.value)
-                                }
-                                placeholder="0.00"
-                                className="pl-12 text-lg p-4"
-                                required
-                              />
-                            </div>
-                          </div>
-                          <div>
-                            <Label
-                              htmlFor="originalPrice"
-                              className="text-lg font-semibold"
-                            >
-                              Original Price (if on sale)
-                            </Label>
-                            <div className="relative mt-2">
-                              <DollarSign className="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400" />
-                              <Input
-                                id="originalPrice"
-                                value={formData.originalPrice}
-                                onChange={(e) =>
-                                  handleInputChange(
-                                    "originalPrice",
-                                    e.target.value,
-                                  )
-                                }
-                                placeholder="0.00"
-                                className="pl-12 text-lg p-4"
-                              />
-                            </div>
-                          </div>
-                        </div>
-
-                        <div>
-                          <Label
-                            htmlFor="tags"
-                            className="text-lg font-semibold"
-                          >
-                            Tags (comma separated)
-                          </Label>
-                          <div className="relative mt-2">
-                            <Tag className="absolute left-4 top-4 w-5 h-5 text-gray-400" />
                             <Textarea
-                              id="tags"
-                              value={formData.tags}
+                              id="description"
+                              value={formData.description}
                               onChange={(e) =>
-                                handleInputChange("tags", e.target.value)
+                                handleInputChange("description", e.target.value)
                               }
-                              placeholder="luxury, handmade, vintage, gift..."
-                              className="pl-12 text-lg"
-                              rows={3}
+                              placeholder="Describe your product in detail..."
+                              rows={4}
+                              className="mt-2 text-sm sm:text-lg"
+                              required
                             />
-                          </div>
-                          {formData.name && formData.category && (
-                            <div className="mt-2">
-                              <p className="text-sm text-gray-600 mb-2">
-                                Suggested tags:
-                              </p>
-                              <div className="flex flex-wrap gap-2">
-                                {getSuggestedTags(
-                                  formData.name,
-                                  formData.category,
-                                  formData.brand,
-                                ).map((tag) => (
-                                  <Badge
-                                    key={tag}
-                                    variant="outline"
-                                    className="cursor-pointer hover:bg-purple-50"
-                                    onClick={() => {
-                                      const currentTags = formData.tags
-                                        ? formData.tags
-                                            .split(",")
-                                            .map((t) => t.trim())
-                                        : [];
-                                      if (!currentTags.includes(tag)) {
-                                        handleInputChange(
-                                          "tags",
-                                          [...currentTags, tag].join(", "),
-                                        );
-                                      }
-                                    }}
-                                  >
-                                    + {tag}
-                                  </Badge>
-                                ))}
-                              </div>
-                            </div>
-                          )}
-                        </div>
-                      </div>
-                    )}
-
-                    {/* Step 3: Placement & Publish */}
-                    {currentStep === 3 && (
-                      <div className="space-y-6">
-                        <div>
-                          <Label className="text-lg font-semibold mb-4 block">
-                            Where should this product appear?
-                          </Label>
-                          <div className="space-y-3">
-                            {placements.map((placement) => (
-                              <div
-                                key={placement.id}
-                                className={`p-4 border-2 rounded-lg cursor-pointer transition-all ${
-                                  formData.placement === placement.id
-                                    ? "border-purple-500 bg-purple-50"
-                                    : "border-gray-200 hover:border-purple-300"
-                                }`}
-                                onClick={() =>
-                                  handleInputChange("placement", placement.id)
-                                }
-                              >
-                                <div className="flex items-center space-x-4">
-                                  <div className="text-2xl">
-                                    {placement.icon}
-                                  </div>
-                                  <div>
-                                    <div className="font-semibold">
-                                      {placement.name}
-                                    </div>
-                                    <div className="text-sm text-gray-600">
-                                      {placement.description}
-                                    </div>
-                                  </div>
-                                </div>
-                              </div>
-                            ))}
+                            {autoDescription &&
+                              formData.name &&
+                              formData.category && (
+                                <Button
+                                  type="button"
+                                  variant="outline"
+                                  size="sm"
+                                  className="mt-2"
+                                  onClick={() => {
+                                    const newDesc = generateDescription(
+                                      formData.name,
+                                      formData.category,
+                                      formData.brand,
+                                      formData.material,
+                                      formData.color,
+                                    );
+                                    handleInputChange("description", newDesc);
+                                  }}
+                                >
+                                  <Wand2 className="w-4 h-4 mr-2" />
+                                  Regenerate Description
+                                </Button>
+                              )}
                           </div>
 
-                          {formData.placement === "custom" && (
-                            <div className="mt-4">
+                          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
+                            <div>
                               <Label
-                                htmlFor="customSection"
-                                className="text-lg font-semibold"
+                                htmlFor="brand"
+                                className="text-base sm:text-lg font-semibold"
                               >
-                                Custom Section Name
+                                Brand
                               </Label>
                               <Input
-                                id="customSection"
-                                value={formData.customSection}
+                                id="brand"
+                                value={formData.brand}
                                 onChange={(e) =>
-                                  handleInputChange(
-                                    "customSection",
-                                    e.target.value,
-                                  )
+                                  handleInputChange("brand", e.target.value)
                                 }
-                                placeholder="e.g., Limited Edition, Holiday Collection"
+                                placeholder="Brand name"
                                 className="mt-2"
                               />
                             </div>
-                          )}
-                        </div>
-
-                        <div className="bg-blue-50 border border-blue-200 rounded-lg p-6">
-                          <h4 className="font-semibold text-blue-800 mb-3">
-                            Publishing Options
-                          </h4>
-                          <div className="space-y-3">
-                            <div className="flex items-center space-x-3">
-                              <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
-                              <span className="text-blue-700">
-                                Product will be automatically added to the
-                                selected category page
-                              </span>
-                            </div>
-                            <div className="flex items-center space-x-3">
-                              <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
-                              <span className="text-blue-700">
-                                Featured products appear on the homepage
-                              </span>
-                            </div>
-                            <div className="flex items-center space-x-3">
-                              <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
-                              <span className="text-blue-700">
-                                You can create your own seller page with custom
-                                products
-                              </span>
-                            </div>
-                          </div>
-                        </div>
-
-                        <div className="bg-green-50 border border-green-200 rounded-lg p-4">
-                          <div className="flex items-center space-x-3">
-                            <Shield className="w-6 h-6 text-green-600" />
                             <div>
-                              <h4 className="font-semibold text-green-800">
-                                Quality Guarantee
-                              </h4>
-                              <p className="text-green-600 text-sm">
-                                All products are reviewed before going live to
-                                maintain quality standards
-                              </p>
+                              <Label
+                                htmlFor="color"
+                                className="text-base sm:text-lg font-semibold"
+                              >
+                                Color
+                              </Label>
+                              <Input
+                                id="color"
+                                value={formData.color}
+                                onChange={(e) =>
+                                  handleInputChange("color", e.target.value)
+                                }
+                                placeholder="Primary color"
+                                className="mt-2"
+                              />
+                            </div>
+                            <div>
+                              <Label
+                                htmlFor="material"
+                                className="text-base sm:text-lg font-semibold"
+                              >
+                                Material
+                              </Label>
+                              <Input
+                                id="material"
+                                value={formData.material}
+                                onChange={(e) =>
+                                  handleInputChange("material", e.target.value)
+                                }
+                                placeholder="Material/Fabric"
+                                className="mt-2"
+                              />
+                            </div>
+                          </div>
+
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+                            <div>
+                              <Label
+                                htmlFor="size"
+                                className="text-base sm:text-lg font-semibold"
+                              >
+                                Size
+                              </Label>
+                              <Input
+                                id="size"
+                                value={formData.size}
+                                onChange={(e) =>
+                                  handleInputChange("size", e.target.value)
+                                }
+                                placeholder="Size/Dimensions"
+                                className="mt-2"
+                              />
+                            </div>
+                            <div>
+                              <Label
+                                htmlFor="condition"
+                                className="text-base sm:text-lg font-semibold"
+                              >
+                                Condition
+                              </Label>
+                              <Select
+                                value={formData.condition}
+                                onValueChange={(value) =>
+                                  handleInputChange("condition", value as any)
+                                }
+                              >
+                                <SelectTrigger className="mt-2">
+                                  <SelectValue />
+                                </SelectTrigger>
+                                <SelectContent>
+                                  <SelectItem value="new">Brand New</SelectItem>
+                                  <SelectItem value="like-new">
+                                    Like New
+                                  </SelectItem>
+                                  <SelectItem value="used">
+                                    Gently Used
+                                  </SelectItem>
+                                  <SelectItem value="refurbished">
+                                    Refurbished
+                                  </SelectItem>
+                                </SelectContent>
+                              </Select>
                             </div>
                           </div>
                         </div>
-                      </div>
-                    )}
-
-                    {/* Navigation Buttons */}
-                    <div className="flex justify-between pt-8 border-t">
-                      {currentStep > 1 && (
-                        <Button
-                          type="button"
-                          variant="outline"
-                          onClick={() => setCurrentStep((prev) => prev - 1)}
-                          className="px-8 py-3"
-                        >
-                          Previous
-                        </Button>
                       )}
 
-                      {currentStep < 3 ? (
-                        <Button
-                          type="button"
-                          onClick={handleNext}
-                          disabled={!validateStep(currentStep)}
-                          className="ml-auto bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white px-8 py-3"
-                        >
-                          Next Step
-                        </Button>
-                      ) : (
-                        <div className="ml-auto flex space-x-4">
+                      {/* Step 2: Images & Design */}
+                      {currentStep === 2 && (
+                        <div className="space-y-4 sm:space-y-6">
+                          <div>
+                            <Label className="text-base sm:text-lg font-semibold mb-3 block">
+                              Product Images * (Max 10)
+                            </Label>
+                            <div
+                              className={`border-2 border-dashed rounded-xl p-4 sm:p-8 text-center transition-all ${
+                                dragOver
+                                  ? "border-purple-500 bg-purple-50"
+                                  : "border-gray-300 hover:border-purple-400"
+                              }`}
+                              onDrop={handleDrop}
+                              onDragOver={handleDragOver}
+                              onDragLeave={handleDragLeave}
+                            >
+                              <Camera className="w-12 h-12 sm:w-16 sm:h-16 mx-auto mb-4 text-gray-400" />
+                              <p className="text-lg sm:text-xl font-medium mb-2">
+                                Drop your images here
+                              </p>
+                              <p className="text-gray-500 mb-4 text-sm sm:text-base">
+                                or click to browse
+                              </p>
+                              <Button
+                                type="button"
+                                variant="outline"
+                                onClick={() => fileInputRef.current?.click()}
+                                className="px-4 sm:px-8 py-2 sm:py-3"
+                              >
+                                <Upload className="w-4 h-4 sm:w-5 sm:h-5 mr-2" />
+                                Choose Images
+                              </Button>
+                              <input
+                                ref={fileInputRef}
+                                type="file"
+                                multiple
+                                accept="image/*"
+                                className="hidden"
+                                onChange={(e) =>
+                                  handleFileUpload(e.target.files)
+                                }
+                              />
+                              <p className="text-xs sm:text-sm text-gray-400 mt-2">
+                                Supports: JPG, PNG, WebP (Max 10MB each)
+                              </p>
+                            </div>
+
+                            {formData.images.length > 0 && (
+                              <div className="mt-4 sm:mt-6 grid grid-cols-3 sm:grid-cols-5 gap-2 sm:gap-4">
+                                {formData.images.map((image, index) => (
+                                  <div key={index} className="relative group">
+                                    <img
+                                      src={image}
+                                      alt={`Product ${index + 1}`}
+                                      className="w-full h-20 sm:h-32 object-cover rounded-lg border-2 border-gray-200"
+                                    />
+                                    <Button
+                                      type="button"
+                                      variant="destructive"
+                                      size="sm"
+                                      className="absolute top-1 right-1 h-6 w-6 sm:h-8 sm:w-8 p-0 opacity-0 group-hover:opacity-100 transition-opacity"
+                                      onClick={() => removeImage(index)}
+                                    >
+                                      <X className="w-3 h-3 sm:w-4 sm:h-4" />
+                                    </Button>
+                                    {index === 0 && (
+                                      <Badge className="absolute bottom-1 left-1 bg-purple-600 text-white text-xs">
+                                        Main
+                                      </Badge>
+                                    )}
+                                  </div>
+                                ))}
+                              </div>
+                            )}
+                          </div>
+
+                          <div>
+                            <Label className="text-base sm:text-lg font-semibold mb-3 block">
+                              Card Template
+                            </Label>
+                            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+                              {templates.map((template) => (
+                                <div
+                                  key={template.id}
+                                  className={`p-3 sm:p-4 border-2 rounded-lg cursor-pointer transition-all text-center ${
+                                    formData.template === template.id
+                                      ? "border-purple-500 bg-purple-50"
+                                      : "border-gray-200 hover:border-purple-300"
+                                  }`}
+                                  onClick={() =>
+                                    handleInputChange("template", template.id)
+                                  }
+                                >
+                                  <div className="text-2xl sm:text-4xl mb-2">
+                                    {template.preview}
+                                  </div>
+                                  <div className="font-medium text-xs sm:text-sm">
+                                    {template.name}
+                                  </div>
+                                  <div className="text-xs text-gray-500 mt-1">
+                                    {template.description}
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+                            <div>
+                              <Label
+                                htmlFor="price"
+                                className="text-base sm:text-lg font-semibold"
+                              >
+                                Price *
+                              </Label>
+                              <div className="relative mt-2">
+                                <DollarSign className="absolute left-3 sm:left-4 top-1/2 transform -translate-y-1/2 w-4 h-4 sm:w-5 sm:h-5 text-gray-400" />
+                                <Input
+                                  id="price"
+                                  value={formData.price}
+                                  onChange={(e) =>
+                                    handleInputChange("price", e.target.value)
+                                  }
+                                  placeholder="0.00"
+                                  className="pl-10 sm:pl-12 text-sm sm:text-lg p-3 sm:p-4"
+                                  required
+                                />
+                              </div>
+                            </div>
+                            <div>
+                              <Label
+                                htmlFor="originalPrice"
+                                className="text-base sm:text-lg font-semibold"
+                              >
+                                Original Price (if on sale)
+                              </Label>
+                              <div className="relative mt-2">
+                                <DollarSign className="absolute left-3 sm:left-4 top-1/2 transform -translate-y-1/2 w-4 h-4 sm:w-5 sm:h-5 text-gray-400" />
+                                <Input
+                                  id="originalPrice"
+                                  value={formData.originalPrice}
+                                  onChange={(e) =>
+                                    handleInputChange(
+                                      "originalPrice",
+                                      e.target.value,
+                                    )
+                                  }
+                                  placeholder="0.00"
+                                  className="pl-10 sm:pl-12 text-sm sm:text-lg p-3 sm:p-4"
+                                />
+                              </div>
+                            </div>
+                          </div>
+
+                          <div>
+                            <Label
+                              htmlFor="tags"
+                              className="text-base sm:text-lg font-semibold"
+                            >
+                              Tags (comma separated)
+                            </Label>
+                            <div className="relative mt-2">
+                              <Tag className="absolute left-3 sm:left-4 top-3 sm:top-4 w-4 h-4 sm:w-5 sm:h-5 text-gray-400" />
+                              <Textarea
+                                id="tags"
+                                value={formData.tags}
+                                onChange={(e) =>
+                                  handleInputChange("tags", e.target.value)
+                                }
+                                placeholder="luxury, handmade, vintage, gift..."
+                                className="pl-10 sm:pl-12 text-sm sm:text-lg"
+                                rows={3}
+                              />
+                            </div>
+                            {formData.name && formData.category && (
+                              <div className="mt-2">
+                                <p className="text-xs sm:text-sm text-gray-600 mb-2">
+                                  Suggested tags:
+                                </p>
+                                <div className="flex flex-wrap gap-1 sm:gap-2">
+                                  {getSuggestedTags(
+                                    formData.name,
+                                    formData.category,
+                                    formData.brand,
+                                  ).map((tag) => (
+                                    <Badge
+                                      key={tag}
+                                      variant="outline"
+                                      className="cursor-pointer hover:bg-purple-50 text-xs"
+                                      onClick={() => {
+                                        const currentTags = formData.tags
+                                          ? formData.tags
+                                              .split(",")
+                                              .map((t) => t.trim())
+                                          : [];
+                                        if (!currentTags.includes(tag)) {
+                                          handleInputChange(
+                                            "tags",
+                                            [...currentTags, tag].join(", "),
+                                          );
+                                        }
+                                      }}
+                                    >
+                                      + {tag}
+                                    </Badge>
+                                  ))}
+                                </div>
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                      )}
+
+                      {/* Step 3: Placement & Publish */}
+                      {currentStep === 3 && (
+                        <div className="space-y-4 sm:space-y-6">
+                          <div>
+                            <Label className="text-base sm:text-lg font-semibold mb-4 block">
+                              Where should this product appear?
+                            </Label>
+                            <div className="space-y-2 sm:space-y-3">
+                              {placements.map((placement) => (
+                                <div
+                                  key={placement.id}
+                                  className={`p-3 sm:p-4 border-2 rounded-lg cursor-pointer transition-all ${
+                                    formData.placement === placement.id
+                                      ? "border-purple-500 bg-purple-50"
+                                      : "border-gray-200 hover:border-purple-300"
+                                  }`}
+                                  onClick={() =>
+                                    handleInputChange("placement", placement.id)
+                                  }
+                                >
+                                  <div className="flex items-center space-x-3 sm:space-x-4">
+                                    <div className="text-xl sm:text-2xl">
+                                      {placement.icon}
+                                    </div>
+                                    <div>
+                                      <div className="font-semibold text-sm sm:text-base">
+                                        {placement.name}
+                                      </div>
+                                      <div className="text-xs sm:text-sm text-gray-600">
+                                        {placement.description}
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+
+                            {formData.placement === "custom" && (
+                              <div className="mt-4">
+                                <Label
+                                  htmlFor="customSection"
+                                  className="text-base sm:text-lg font-semibold"
+                                >
+                                  Custom Section Name
+                                </Label>
+                                <Input
+                                  id="customSection"
+                                  value={formData.customSection}
+                                  onChange={(e) =>
+                                    handleInputChange(
+                                      "customSection",
+                                      e.target.value,
+                                    )
+                                  }
+                                  placeholder="e.g., Limited Edition, Holiday Collection"
+                                  className="mt-2"
+                                />
+                              </div>
+                            )}
+                          </div>
+
+                          <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 sm:p-6">
+                            <h4 className="font-semibold text-blue-800 mb-3 text-sm sm:text-base">
+                              Publishing Options
+                            </h4>
+                            <div className="space-y-2 sm:space-y-3">
+                              <div className="flex items-center space-x-3">
+                                <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+                                <span className="text-blue-700 text-xs sm:text-sm">
+                                  Product will be automatically added to the
+                                  selected category page
+                                </span>
+                              </div>
+                              <div className="flex items-center space-x-3">
+                                <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+                                <span className="text-blue-700 text-xs sm:text-sm">
+                                  Featured products appear on the homepage
+                                </span>
+                              </div>
+                              <div className="flex items-center space-x-3">
+                                <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+                                <span className="text-blue-700 text-xs sm:text-sm">
+                                  Products can be edited anytime from your
+                                  dashboard
+                                </span>
+                              </div>
+                            </div>
+                          </div>
+
+                          {/* Form Navigation */}
+                          <div className="flex flex-col sm:flex-row justify-between space-y-3 sm:space-y-0 sm:space-x-4 pt-4 sm:pt-6">
+                            <Button
+                              type="button"
+                              variant="outline"
+                              onClick={() => setCurrentStep((prev) => prev - 1)}
+                              className="w-full sm:w-auto"
+                            >
+                              <ArrowLeft className="mr-2 w-4 h-4" />
+                              Previous Step
+                            </Button>
+                            <div className="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-3">
+                              <Button
+                                type="button"
+                                variant="outline"
+                                onClick={() => handleSubmit("draft")}
+                                disabled={isSubmitting}
+                                className="px-4 sm:px-8 py-2 sm:py-3"
+                              >
+                                {isSubmitting ? (
+                                  <>
+                                    <div className="animate-spin w-4 h-4 sm:w-5 sm:h-5 border-2 border-gray-600 border-t-transparent rounded-full mr-2" />
+                                    Saving...
+                                  </>
+                                ) : (
+                                  <>
+                                    <Save className="mr-2 w-4 h-4 sm:w-5 sm:h-5" />
+                                    Save as Draft
+                                  </>
+                                )}
+                              </Button>
+                              <Button
+                                type="button"
+                                onClick={() => handleSubmit("published")}
+                                disabled={isSubmitting}
+                                className="bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white px-4 sm:px-8 py-2 sm:py-3"
+                              >
+                                {isSubmitting ? (
+                                  <>
+                                    <div className="animate-spin w-4 h-4 sm:w-5 sm:h-5 border-2 border-white border-t-transparent rounded-full mr-2" />
+                                    Publishing...
+                                  </>
+                                ) : (
+                                  <>
+                                    <Globe className="mr-2 w-4 h-4 sm:w-5 sm:h-5" />
+                                    Publish Product
+                                  </>
+                                )}
+                              </Button>
+                            </div>
+                          </div>
+                        </div>
+                      )}
+
+                      {/* Step Navigation for Steps 1 & 2 */}
+                      {currentStep < 3 && (
+                        <div className="flex flex-col sm:flex-row justify-between space-y-3 sm:space-y-0 pt-4 sm:pt-6">
                           <Button
                             type="button"
                             variant="outline"
-                            onClick={() => handleSubmit("draft")}
-                            disabled={isSubmitting}
-                            className="px-8 py-3"
+                            onClick={() => setCurrentStep((prev) => prev - 1)}
+                            disabled={currentStep === 1}
+                            className="w-full sm:w-auto"
                           >
-                            {isSubmitting ? (
-                              <>
-                                <div className="animate-spin w-5 h-5 border-2 border-gray-600 border-t-transparent rounded-full mr-2" />
-                                Saving...
-                              </>
-                            ) : (
-                              <>
-                                <Save className="mr-2 w-5 h-5" />
-                                Save as Draft
-                              </>
-                            )}
+                            <ArrowLeft className="mr-2 w-4 h-4" />
+                            Previous Step
                           </Button>
                           <Button
                             type="button"
-                            onClick={() => handleSubmit("published")}
-                            disabled={isSubmitting}
-                            className="bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white px-8 py-3"
+                            onClick={handleNext}
+                            disabled={!validateStep(currentStep)}
+                            className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white w-full sm:w-auto"
                           >
-                            {isSubmitting ? (
-                              <>
-                                <div className="animate-spin w-5 h-5 border-2 border-white border-t-transparent rounded-full mr-2" />
-                                Publishing...
-                              </>
-                            ) : (
-                              <>
-                                <Globe className="mr-2 w-5 h-5" />
-                                Publish Product
-                              </>
-                            )}
+                            Next Step
+                            <ArrowLeft className="ml-2 w-4 h-4 rotate-180" />
                           </Button>
                         </div>
                       )}
-                    </div>
+                    </form>
                   )}
-                </form>
                 </CardContent>
               </Card>
             </div>
 
-            {/* Live Preview */}
-            <div>
-              <Card className="shadow-xl bg-white/90 backdrop-blur-sm sticky top-32 border-0">
-                <CardHeader>
-                  <CardTitle className="text-2xl text-center text-purple-600 flex items-center justify-center gap-2">
-                    <Eye className="w-6 h-6" />
-                    Live Preview
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  {formData.name ? (
-                    <div className="space-y-4">
-                      {formData.images.length > 0 && (
-                        <div className="relative">
-                          <img
-                            src={formData.images[0]}
-                            alt={formData.name}
-                            className="w-full h-48 object-cover rounded-lg"
-                          />
-                          {formData.images.length > 1 && (
-                            <Badge className="absolute bottom-2 right-2 bg-black/70 text-white">
-                              +{formData.images.length - 1} more
-                            </Badge>
-                          )}
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            className="absolute top-2 right-2 bg-white/80"
-                          >
-                            <Heart className="w-4 h-4" />
-                          </Button>
-                        </div>
-                      )}
-
-                      <div>
-                        <h3 className="text-xl font-bold text-gray-800 mb-2">
-                          {formData.name}
-                        </h3>
-                        <div className="flex items-center gap-2 mb-2">
-                          <span className="text-2xl font-bold text-purple-600">
-                            ${formData.price}
-                          </span>
-                          {formData.originalPrice && (
-                            <span className="text-lg text-gray-500 line-through">
-                              ${formData.originalPrice}
-                            </span>
-                          )}
-                        </div>
-                        <div className="flex items-center space-x-1 mb-3">
-                          {[...Array(5)].map((_, i) => (
-                            <Star
-                              key={i}
-                              className="w-4 h-4 text-yellow-400 fill-current"
+            {/* Live Preview - Only for Single Product Mode */}
+            {uploadMode === "single" && (
+              <div className="hidden xl:block">
+                <Card className="shadow-xl bg-white/90 backdrop-blur-sm sticky top-32 border-0">
+                  <CardHeader>
+                    <CardTitle className="text-xl sm:text-2xl text-center text-purple-600 flex items-center justify-center gap-2">
+                      <Eye className="w-5 h-5 sm:w-6 sm:h-6" />
+                      Live Preview
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    {formData.name ? (
+                      <div className="space-y-4">
+                        {formData.images.length > 0 && (
+                          <div className="relative">
+                            <img
+                              src={formData.images[0]}
+                              alt={formData.name}
+                              className="w-full h-32 sm:h-48 object-cover rounded-lg"
                             />
-                          ))}
-                          <span className="text-sm text-gray-500 ml-2">
-                            (New)
-                          </span>
+                            {formData.images.length > 1 && (
+                              <Badge className="absolute bottom-2 right-2 bg-black/70 text-white">
+                                +{formData.images.length - 1} more
+                              </Badge>
+                            )}
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              className="absolute top-2 right-2 bg-white/80"
+                            >
+                              <Heart className="w-4 h-4" />
+                            </Button>
+                          </div>
+                        )}
+                        <div>
+                          <h3 className="font-bold text-lg mb-2">
+                            {formData.name}
+                          </h3>
+                          <div className="flex items-center space-x-2 mb-2">
+                            {formData.price && (
+                              <span className="text-2xl font-bold text-purple-600">
+                                ${formData.price}
+                              </span>
+                            )}
+                            {formData.originalPrice && (
+                              <span className="text-gray-500 line-through">
+                                ${formData.originalPrice}
+                              </span>
+                            )}
+                          </div>
+                          <div className="flex items-center space-x-2 mb-3">
+                            <div className="flex text-yellow-400">
+                              {[...Array(5)].map((_, i) => (
+                                <Star
+                                  key={i}
+                                  className="w-4 h-4 fill-current"
+                                />
+                              ))}
+                            </div>
+                            <span className="text-sm text-gray-600">
+                              (124 reviews)
+                            </span>
+                          </div>
+                          {formData.description && (
+                            <p className="text-gray-700 text-sm mb-3 line-clamp-3">
+                              {formData.description}
+                            </p>
+                          )}
+                          <div className="flex flex-wrap gap-1 mb-4">
+                            {formData.category && (
+                              <Badge variant="secondary">
+                                {formData.category}
+                              </Badge>
+                            )}
+                            {formData.condition !== "new" && (
+                              <Badge variant="outline">
+                                {formData.condition}
+                              </Badge>
+                            )}
+                          </div>
+                          <Button className="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700">
+                            Add to Cart
+                          </Button>
                         </div>
                       </div>
-
-                      {formData.description && (
-                        <p className="text-gray-600 text-sm leading-relaxed">
-                          {formData.description.length > 100
-                            ? `${formData.description.substring(0, 100)}...`
-                            : formData.description}
-                        </p>
-                      )}
-
-                      <div className="flex flex-wrap gap-2">
-                        {formData.category && (
-                          <Badge className="bg-purple-100 text-purple-600">
-                            {formData.category}
-                          </Badge>
-                        )}
-                        {formData.condition !== "new" && (
-                          <Badge variant="outline">{formData.condition}</Badge>
-                        )}
-                        {formData.placement && (
-                          <Badge className="bg-green-100 text-green-600">
-                            {
-                              placements.find(
-                                (p) => p.id === formData.placement,
-                              )?.name
-                            }
-                          </Badge>
-                        )}
-                        {formData.tags
-                          .split(",")
-                          .slice(0, 2)
-                          .map((tag) => (
-                            <Badge
-                              key={tag.trim()}
-                              variant="outline"
-                              className="text-xs"
-                            >
-                              {tag.trim()}
-                            </Badge>
-                          ))}
+                    ) : (
+                      <div className="text-center text-gray-500 py-8">
+                        <Package className="w-16 h-16 mx-auto mb-4 opacity-50" />
+                        <p>Start filling out the form to see a preview</p>
                       </div>
-
-                      <div className="space-y-2 pt-4 border-t">
-                        <Button className="w-full bg-purple-600 hover:bg-purple-700 text-white">
-                          Add to Cart
-                        </Button>
-                        <Button variant="outline" className="w-full">
-                          <Heart className="w-4 h-4 mr-2" />
-                          Add to Wishlist
-                        </Button>
-                      </div>
-                    </div>
-                  ) : (
-                    <div className="text-center text-gray-500 py-12">
-                      <Package className="w-16 h-16 mx-auto mb-4 opacity-50" />
-                      <p className="text-lg font-medium">Live Preview</p>
-                      <p className="text-sm">
-                        Fill out the form to see your product
-                      </p>
-                    </div>
-                  )}
-                </CardContent>
-              </Card>
-            </div>
+                    )}
+                  </CardContent>
+                </Card>
+              </div>
+            )}
           </div>
 
           {/* Products Management */}
-          <div className="mt-16">
-            <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
-              <h2 className="text-3xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
-                Your Products ({filteredProducts.length})
-              </h2>
-
-              <div className="flex flex-col sm:flex-row gap-4 w-full md:w-auto">
-                <div className="relative">
-                  <Filter className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
-                  <Input
-                    placeholder="Search products..."
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    className="pl-10 w-full sm:w-64"
-                  />
-                </div>
-                <Select value={filterStatus} onValueChange={setFilterStatus}>
-                  <SelectTrigger className="w-full sm:w-48">
-                    <SelectValue placeholder="Filter by status" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="all">All Status</SelectItem>
-                    <SelectItem value="published">Published</SelectItem>
-                    <SelectItem value="draft">Draft</SelectItem>
-                    <SelectItem value="pending">Pending Review</SelectItem>
-                  </SelectContent>
-                </Select>
-                <div className="flex bg-gray-100 rounded-lg p-1">
-                  <Button
-                    variant={viewMode === "grid" ? "default" : "ghost"}
-                    size="sm"
-                    onClick={() => setViewMode("grid")}
-                    className="px-3 py-2"
-                  >
-                    <Layout className="w-4 h-4" />
-                  </Button>
-                  <Button
-                    variant={viewMode === "list" ? "default" : "ghost"}
-                    size="sm"
-                    onClick={() => setViewMode("list")}
-                    className="px-3 py-2"
-                  >
-                    <Filter className="w-4 h-4" />
-                  </Button>
+          {products.length > 0 && (
+            <div className="mt-12">
+              <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+                <h3 className="text-2xl font-bold text-purple-800">
+                  Your Products ({products.length})
+                </h3>
+                <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
+                  <div className="relative">
+                    <Input
+                      placeholder="Search products..."
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                      className="pl-10 w-full sm:w-64"
+                    />
+                    <Filter className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
+                  </div>
+                  <Select value={filterStatus} onValueChange={setFilterStatus}>
+                    <SelectTrigger className="w-full sm:w-32">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="all">All Status</SelectItem>
+                      <SelectItem value="published">Published</SelectItem>
+                      <SelectItem value="draft">Draft</SelectItem>
+                      <SelectItem value="pending">Pending</SelectItem>
+                    </SelectContent>
+                  </Select>
+                  <div className="flex rounded-lg border">
+                    <Button
+                      variant={viewMode === "grid" ? "default" : "ghost"}
+                      size="sm"
+                      onClick={() => setViewMode("grid")}
+                      className="rounded-r-none"
+                    >
+                      <Layout className="w-4 h-4" />
+                    </Button>
+                    <Button
+                      variant={viewMode === "list" ? "default" : "ghost"}
+                      size="sm"
+                      onClick={() => setViewMode("list")}
+                      className="rounded-l-none"
+                    >
+                      <Menu className="w-4 h-4" />
+                    </Button>
+                  </div>
                 </div>
               </div>
-            </div>
 
-            {viewMode === "grid" ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-                {filteredProducts.map((product) => (
-                  <Card
-                    key={product.id}
-                    className="shadow-lg hover:shadow-xl transition-all duration-300 group border-0 bg-white/80"
-                  >
-                    <div className="relative overflow-hidden rounded-t-lg">
-                      <img
-                        src={product.images[0]}
-                        alt={product.name}
-                        className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
-                      />
-                      <div className="absolute top-2 left-2 flex space-x-1">
-                        <Badge
-                          className={`text-xs ${product.status === "published" ? "bg-green-500" : product.status === "draft" ? "bg-gray-500" : "bg-orange-500"}`}
-                        >
-                          {product.status}
-                        </Badge>
-                        {product.placement !== "regular" && (
-                          <Badge className="bg-purple-500 text-xs">
-                            {
-                              placements.find((p) => p.id === product.placement)
-                                ?.icon
-                            }
-                          </Badge>
-                        )}
-                      </div>
-                      <div className="absolute top-2 right-2 flex space-x-1 opacity-0 group-hover:opacity-100 transition-opacity">
-                        <Button
-                          size="sm"
-                          variant="secondary"
-                          className="h-8 w-8 p-0 bg-white/80"
-                          onClick={() => setEditingProduct(product.id)}
-                        >
-                          <Edit3 className="w-4 h-4" />
-                        </Button>
-                        <Button
-                          size="sm"
-                          variant="secondary"
-                          className="h-8 w-8 p-0 bg-white/80"
-                          onClick={() => duplicateProduct(product)}
-                        >
-                          <Copy className="w-4 h-4" />
-                        </Button>
-                        <Button
-                          size="sm"
-                          variant="destructive"
-                          className="h-8 w-8 p-0"
-                          onClick={() => deleteProduct(product.id)}
-                        >
-                          <Trash2 className="w-4 h-4" />
-                        </Button>
-                      </div>
-                      {product.images.length > 1 && (
-                        <Badge className="absolute bottom-2 left-2 bg-black/70 text-white text-xs">
-                          +{product.images.length - 1} photos
-                        </Badge>
-                      )}
-                    </div>
-                    <CardContent className="p-4">
-                      <div className="flex justify-between items-start mb-2">
-                        <h4 className="font-semibold text-lg">
-                          {product.name}
-                        </h4>
-                        <div className="text-right">
-                          <span className="font-bold text-purple-600 text-lg">
-                            ${product.price}
-                          </span>
-                          {product.originalPrice && (
-                            <div className="text-sm text-gray-500 line-through">
-                              ${product.originalPrice}
-                            </div>
-                          )}
-                        </div>
-                      </div>
-                      <p className="text-gray-600 text-sm mb-3 line-clamp-2">
-                        {product.description}
-                      </p>
-                      <div className="flex flex-wrap gap-1 mb-2">
-                        <Badge variant="outline" className="text-xs">
-                          {product.category}
-                        </Badge>
-                        {product.condition !== "new" && (
-                          <Badge variant="outline" className="text-xs">
-                            {product.condition}
-                          </Badge>
-                        )}
-                        {product.tags.slice(0, 2).map((tag) => (
-                          <Badge
-                            key={tag}
-                            variant="outline"
-                            className="text-xs"
-                          >
-                            {tag}
-                          </Badge>
-                        ))}
-                      </div>
-                      <div className="flex items-center justify-between text-xs text-gray-500 mb-3">
-                        <span>
-                          Added{" "}
-                          {new Date(product.dateAdded).toLocaleDateString()}
-                        </span>
-                        <div className="flex items-center space-x-2">
-                          <span>{product.views} views</span>
-                          <span>{product.likes} likes</span>
-                        </div>
-                      </div>
-                      <div className="flex space-x-2">
-                        <Button
-                          size="sm"
-                          onClick={() => toggleProductStatus(product.id)}
-                          className={`flex-1 ${product.status === "published" ? "bg-orange-500 hover:bg-orange-600" : "bg-green-500 hover:bg-green-600"}`}
-                        >
-                          {product.status === "published"
-                            ? "Unpublish"
-                            : "Publish"}
-                        </Button>
-                        <Button variant="outline" size="sm">
-                          <Eye className="w-4 h-4" />
-                        </Button>
-                      </div>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
-            ) : (
-              <div className="space-y-4">
-                {filteredProducts.map((product) => (
-                  <Card
-                    key={product.id}
-                    className="shadow-lg border-0 bg-white/80"
-                  >
-                    <CardContent className="p-6">
-                      <div className="flex items-center space-x-6">
+              {/* Products Grid/List */}
+              {viewMode === "grid" ? (
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+                  {filteredProducts.map((product) => (
+                    <Card
+                      key={product.id}
+                      className="shadow-lg border-0 bg-white/80 relative group overflow-hidden"
+                    >
+                      <div className="relative">
                         <img
                           src={product.images[0]}
                           alt={product.name}
-                          className="w-24 h-24 object-cover rounded-lg"
+                          className="w-full h-32 sm:h-48 object-cover"
                         />
-                        <div className="flex-1">
-                          <div className="flex items-start justify-between">
-                            <div>
-                              <h3 className="text-xl font-bold mb-2">
-                                {product.name}
-                              </h3>
-                              <p className="text-gray-600 mb-2">
-                                {product.description.substring(0, 100)}...
-                              </p>
-                              <div className="flex items-center space-x-4">
-                                <span className="font-bold text-purple-600 text-lg">
-                                  ${product.price}
-                                </span>
-                                <Badge
-                                  className={`text-xs ${product.status === "published" ? "bg-green-500" : product.status === "draft" ? "bg-gray-500" : "bg-orange-500"}`}
-                                >
-                                  {product.status}
-                                </Badge>
-                                <Badge variant="outline" className="text-xs">
-                                  {product.category}
-                                </Badge>
+                        <Badge
+                          className={`absolute top-2 left-2 text-xs ${
+                            product.status === "published"
+                              ? "bg-green-500"
+                              : product.status === "draft"
+                                ? "bg-gray-500"
+                                : "bg-orange-500"
+                          } text-white`}
+                        >
+                          {product.status}
+                          {
+                            placements.find((p) => p.id === product.placement)
+                              ?.icon
+                          }
+                        </Badge>
+                        <div className="absolute top-2 right-2 flex space-x-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                          <Button
+                            size="sm"
+                            variant="secondary"
+                            className="h-6 w-6 sm:h-8 sm:w-8 p-0 bg-white/80"
+                            onClick={() => setEditingProduct(product.id)}
+                          >
+                            <Edit3 className="w-3 h-3 sm:w-4 sm:h-4" />
+                          </Button>
+                          <Button
+                            size="sm"
+                            variant="secondary"
+                            className="h-6 w-6 sm:h-8 sm:w-8 p-0 bg-white/80"
+                            onClick={() => duplicateProduct(product)}
+                          >
+                            <Copy className="w-3 h-3 sm:w-4 sm:h-4" />
+                          </Button>
+                          <Button
+                            size="sm"
+                            variant="destructive"
+                            className="h-6 w-6 sm:h-8 sm:w-8 p-0"
+                            onClick={() => deleteProduct(product.id)}
+                          >
+                            <Trash2 className="w-3 h-3 sm:w-4 sm:h-4" />
+                          </Button>
+                        </div>
+                        {product.images.length > 1 && (
+                          <Badge className="absolute bottom-2 left-2 bg-black/70 text-white text-xs">
+                            +{product.images.length - 1} photos
+                          </Badge>
+                        )}
+                      </div>
+                      <CardContent className="p-3 sm:p-4">
+                        <div className="flex justify-between items-start mb-2">
+                          <h4 className="font-semibold text-sm sm:text-lg line-clamp-1">
+                            {product.name}
+                          </h4>
+                          <div className="text-right">
+                            <span className="font-bold text-purple-600 text-sm sm:text-lg">
+                              ${product.price}
+                            </span>
+                            {product.originalPrice && (
+                              <div className="text-xs text-gray-500 line-through">
+                                ${product.originalPrice}
                               </div>
-                            </div>
-                            <div className="flex space-x-2">
-                              <Button
-                                variant="outline"
-                                size="sm"
-                                onClick={() => setEditingProduct(product.id)}
-                              >
-                                <Edit3 className="w-4 h-4" />
-                              </Button>
-                              <Button
-                                variant="outline"
-                                size="sm"
-                                onClick={() => duplicateProduct(product)}
-                              >
-                                <Copy className="w-4 h-4" />
-                              </Button>
-                              <Button
-                                size="sm"
-                                onClick={() => toggleProductStatus(product.id)}
-                                className={
-                                  product.status === "published"
-                                    ? "bg-orange-500 hover:bg-orange-600"
-                                    : "bg-green-500 hover:bg-green-600"
-                                }
-                              >
-                                {product.status === "published"
-                                  ? "Unpublish"
-                                  : "Publish"}
-                              </Button>
-                              <Button
-                                variant="destructive"
-                                size="sm"
-                                onClick={() => deleteProduct(product.id)}
-                              >
-                                <Trash2 className="w-4 h-4" />
-                              </Button>
+                            )}
+                          </div>
+                        </div>
+                        <p className="text-gray-600 text-xs sm:text-sm mb-3 line-clamp-2">
+                          {product.description}
+                        </p>
+                        <div className="flex flex-wrap gap-1 mb-2">
+                          <Badge variant="outline" className="text-xs">
+                            {product.category}
+                          </Badge>
+                          {product.condition !== "new" && (
+                            <Badge variant="outline" className="text-xs">
+                              {product.condition}
+                            </Badge>
+                          )}
+                          {product.tags.slice(0, 2).map((tag) => (
+                            <Badge
+                              key={tag}
+                              variant="outline"
+                              className="text-xs"
+                            >
+                              {tag}
+                            </Badge>
+                          ))}
+                        </div>
+                        <div className="flex items-center justify-between text-xs text-gray-500 mb-3">
+                          <span>
+                            Added{" "}
+                            {new Date(product.dateAdded).toLocaleDateString()}
+                          </span>
+                          <div className="flex items-center space-x-2">
+                            <span>{product.views} views</span>
+                            <span>{product.likes} likes</span>
+                          </div>
+                        </div>
+                        <div className="flex space-x-2">
+                          <Button
+                            size="sm"
+                            onClick={() => toggleProductStatus(product.id)}
+                            className={`flex-1 text-xs ${
+                              product.status === "published"
+                                ? "bg-orange-500 hover:bg-orange-600"
+                                : "bg-green-500 hover:bg-green-600"
+                            }`}
+                          >
+                            {product.status === "published"
+                              ? "Unpublish"
+                              : "Publish"}
+                          </Button>
+                          <Button variant="outline" size="sm" className="px-2">
+                            <Eye className="w-3 h-3 sm:w-4 sm:h-4" />
+                          </Button>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+              ) : (
+                <div className="space-y-4">
+                  {filteredProducts.map((product) => (
+                    <Card
+                      key={product.id}
+                      className="shadow-lg border-0 bg-white/80"
+                    >
+                      <CardContent className="p-4 sm:p-6">
+                        <div className="flex items-center space-x-4 sm:space-x-6">
+                          <img
+                            src={product.images[0]}
+                            alt={product.name}
+                            className="w-16 h-16 sm:w-24 sm:h-24 object-cover rounded-lg"
+                          />
+                          <div className="flex-1 min-w-0">
+                            <div className="flex flex-col sm:flex-row sm:items-start justify-between">
+                              <div className="flex-1 min-w-0">
+                                <h3 className="text-base sm:text-xl font-bold mb-2 truncate">
+                                  {product.name}
+                                </h3>
+                                <p className="text-gray-600 mb-2 text-sm sm:text-base line-clamp-2">
+                                  {product.description.substring(0, 100)}...
+                                </p>
+                                <div className="flex flex-wrap items-center space-x-2 sm:space-x-4 gap-1">
+                                  <span className="font-bold text-purple-600 text-sm sm:text-lg">
+                                    ${product.price}
+                                  </span>
+                                  <Badge
+                                    className={`text-xs ${
+                                      product.status === "published"
+                                        ? "bg-green-500"
+                                        : product.status === "draft"
+                                          ? "bg-gray-500"
+                                          : "bg-orange-500"
+                                    } text-white`}
+                                  >
+                                    {product.status}
+                                  </Badge>
+                                  <Badge variant="outline" className="text-xs">
+                                    {product.category}
+                                  </Badge>
+                                </div>
+                              </div>
+                              <div className="flex space-x-2 mt-2 sm:mt-0">
+                                <Button
+                                  variant="outline"
+                                  size="sm"
+                                  onClick={() => setEditingProduct(product.id)}
+                                  className="px-2"
+                                >
+                                  <Edit3 className="w-4 h-4" />
+                                </Button>
+                                <Button
+                                  variant="outline"
+                                  size="sm"
+                                  onClick={() => duplicateProduct(product)}
+                                  className="px-2"
+                                >
+                                  <Copy className="w-4 h-4" />
+                                </Button>
+                                <Button
+                                  size="sm"
+                                  onClick={() =>
+                                    toggleProductStatus(product.id)
+                                  }
+                                  className={`${
+                                    product.status === "published"
+                                      ? "bg-orange-500 hover:bg-orange-600"
+                                      : "bg-green-500 hover:bg-green-600"
+                                  } text-white`}
+                                >
+                                  {product.status === "published"
+                                    ? "Unpublish"
+                                    : "Publish"}
+                                </Button>
+                                <Button
+                                  variant="destructive"
+                                  size="sm"
+                                  onClick={() => deleteProduct(product.id)}
+                                  className="px-2"
+                                >
+                                  <Trash2 className="w-4 h-4" />
+                                </Button>
+                              </div>
                             </div>
                           </div>
                         </div>
-                      </div>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
-            )}
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+              )}
 
-            {filteredProducts.length === 0 && (
-              <div className="text-center text-gray-500 py-12">
-                <Upload className="w-16 h-16 mx-auto mb-4 opacity-50" />
-                {products.length === 0 ? (
-                  <>
-                    <p className="text-lg">No products added yet</p>
-                    <p>Start by adding your first product above</p>
-                  </>
-                ) : (
-                  <>
-                    <p className="text-lg">No products found</p>
-                    <p>Try adjusting your search or filter criteria</p>
-                  </>
-                )}
-              </div>
-            )}
-          </div>
+              {filteredProducts.length === 0 && (
+                <div className="text-center text-gray-500 py-12">
+                  <Upload className="w-16 h-16 mx-auto mb-4 opacity-50" />
+                  {products.length === 0 ? (
+                    <>
+                      <p className="text-lg">No products added yet</p>
+                      <p>Start by adding your first product above</p>
+                    </>
+                  ) : (
+                    <>
+                      <p className="text-lg">No products found</p>
+                      <p>Try adjusting your search or filter criteria</p>
+                    </>
+                  )}
+                </div>
+              )}
+            </div>
+          )}
         </div>
       </section>
 
@@ -2064,6 +2094,14 @@ export default function ProductUpload() {
                 <span className="block text-lg font-medium text-purple-600 font-semibold border-b-2 border-purple-600 pb-1">
                   📦 Product Upload
                 </span>
+                <div className="pt-4">
+                  <ShoppingCart
+                    cartItems={cartItems}
+                    onUpdateQuantity={updateQuantity}
+                    onRemoveItem={removeItem}
+                    onCheckout={handleCheckout}
+                  />
+                </div>
                 <Button
                   className="w-full bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white mt-6"
                   onClick={() => {
@@ -2076,12 +2114,6 @@ export default function ProductUpload() {
                 >
                   🛒 Shopify Store
                 </Button>
-                <div className="flex items-center justify-center pt-4">
-                  <span className="text-purple-600">
-                    Cart (
-                    {cartItems.reduce((sum, item) => sum + item.quantity, 0)})
-                  </span>
-                </div>
               </div>
             </div>
           </div>
