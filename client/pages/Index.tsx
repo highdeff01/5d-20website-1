@@ -145,7 +145,7 @@ function Index() {
         <div className="container mx-auto px-4 sm:px-6 py-4 sm:py-6">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-4 sm:space-x-12">
-              <h1 className="text-2xl sm:text-3xl font-bold tracking-tight bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent">
+              <h1 className="text-2xl sm:text-3xl font-bold tracking-tight bg-gradient-to-r from-purple-800 to-purple-900 bg-clip-text text-transparent">
                 LILLY'S
               </h1>
               <div className="hidden lg:flex items-center space-x-8 text-sm font-medium">
@@ -313,7 +313,7 @@ function Index() {
             </Badge>
 
             <h1 className="text-6xl md:text-8xl lg:text-9xl font-bold mb-8 tracking-tight leading-none">
-              <span className="block text-gray-800">LILLY'S</span>
+              <span className="block text-gray-900">LILLY'S</span>
               <span className="block bg-gradient-to-r from-primary via-purple-600 to-pink-500 bg-clip-text text-transparent">
                 COUTURE
               </span>
