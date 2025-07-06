@@ -856,15 +856,148 @@ export default function ProductUpload() {
             <div className="xl:col-span-2">
               <Card className="shadow-xl bg-white/90 backdrop-blur-sm border-0">
                 <CardHeader>
-                  <CardTitle className="text-3xl text-center bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent flex items-center justify-center gap-3">
-                    <Sparkles className="w-8 h-8 text-purple-600" />
-                    {currentStep === 1 && "Product Details"}
-                    {currentStep === 2 && "Images & Design"}
-                    {currentStep === 3 && "Placement & Publish"}
+                  <CardTitle className="text-2xl sm:text-3xl text-center bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent flex items-center justify-center gap-3">
+                    <Sparkles className="w-6 h-6 sm:w-8 sm:h-8 text-purple-600" />
+                    {uploadMode === "bulk" ? "Bulk Product Upload" : (
+                      <>
+                        {currentStep === 1 && "Product Details"}
+                        {currentStep === 2 && "Images & Design"}
+                        {currentStep === 3 && "Placement & Publish"}
+                      </>
+                    )}
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <form className="space-y-6">
+                  {uploadMode === "bulk" ? (
+                    <div className="space-y-6">
+                      {/* Bulk Upload Interface */}
+                      <div className="text-center p-6 bg-gradient-to-br from-purple-50 to-pink-50 rounded-xl border border-purple-200">
+                        <Upload className="w-16 h-16 mx-auto mb-4 text-purple-600" />
+                        <h3 className="text-xl font-bold text-purple-800 mb-2">Upload up to 1000 products at once</h3>
+                        <p className="text-purple-600 mb-4">Use our CSV template to upload multiple products quickly</p>
+
+                        <div className="flex flex-col sm:flex-row gap-3 justify-center mb-6">
+                          <Button
+                            variant="outline"
+                            onClick={() => {
+                              const csvContent = "name,price,originalprice,category,description,brand,color,material,size,condition,tags,images\n\"Sample Product\",\"29.99\",\"39.99\",\"Clothing\",\"A beautiful sample product\",\"Brand Name\",\"Blue\",\"Cotton\",\"M\",\"new\",\"trendy|fashion|comfortable\",\"https://example.com/image1.jpg|https://example.com/image2.jpg\"";
+                              const blob = new Blob([csvContent], { type: 'text/csv' });
+                              const url = URL.createObjectURL(blob);
+                              const a = document.createElement('a');
+                              a.href = url;
+                              a.download = 'product_upload_template.csv';
+                              a.click();
+                              URL.revokeObjectURL(url);
+                            }}
+                            className="border-purple-300 text-purple-600 hover:bg-purple-50"
+                          >
+                            <Package className="w-4 h-4 mr-2" />
+                            Download CSV Template
+                          </Button>
+                          <Button
+                            onClick={() => bulkFileInputRef.current?.click()}
+                            className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700"
+                          >
+                            <Upload className="w-4 h-4 mr-2" />
+                            Choose CSV File
+                          </Button>
+                        </div>
+
+                        <input
+                          ref={bulkFileInputRef}
+                          type="file"
+                          accept=".csv"
+                          className="hidden"
+                          onChange={(e) => {
+                            const file = e.target.files?.[0];
+                            if (file) handleBulkFileUpload(file);
+                          }}
+                        />
+
+                        <div className="text-sm text-gray-600 bg-white/70 rounded-lg p-4">
+                          <p className="font-semibold mb-2">Required CSV columns:</p>
+                          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+                            <span className="bg-purple-100 text-purple-700 px-2 py-1 rounded">name*</span>
+                            <span className="bg-purple-100 text-purple-700 px-2 py-1 rounded">price*</span>
+                            <span className="bg-purple-100 text-purple-700 px-2 py-1 rounded">category*</span>
+                            <span className="bg-purple-100 text-purple-700 px-2 py-1 rounded">description*</span>
+                          </div>
+                          <p className="mt-2 text-xs">Optional: originalprice, brand, color, material, size, condition, tags (separated by |), images (URLs separated by |)</p>
+                        </div>
+                      </div>
+
+                      {/* File Preview */}
+                      {bulkFile && (
+                        <div className="bg-white rounded-xl p-6 border border-gray-200">
+                          <div className="flex items-center justify-between mb-4">
+                            <div className="flex items-center space-x-3">
+                              <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                                <CheckCircle className="w-6 h-6 text-green-600" />
+                              </div>
+                              <div>
+                                <h4 className="font-semibold text-gray-800">{bulkFile.name}</h4>
+                                <p className="text-sm text-gray-600">{bulkData.length} products found</p>
+                              </div>
+                            </div>
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              onClick={() => {
+                                setBulkFile(null);
+                                setBulkData([]);
+                              }}
+                            >
+                              <X className="w-4 h-4" />
+                            </Button>
+                          </div>
+
+                          {bulkData.length > 0 && (
+                            <div className="space-y-4">
+                              <div className="bg-gray-50 rounded-lg p-4 max-h-60 overflow-auto">
+                                <h5 className="font-semibold mb-2">Preview (first 5 products):</h5>
+                                <div className="space-y-2">
+                                  {bulkData.slice(0, 5).map((item, index) => (
+                                    <div key={index} className="text-sm bg-white p-2 rounded border">
+                                      <span className="font-medium">{item.name}</span> -
+                                      <span className="text-green-600 ml-1">${item.price}</span> -
+                                      <span className="text-purple-600 ml-1">{item.category}</span>
+                                    </div>
+                                  ))}
+                                  {bulkData.length > 5 && (
+                                    <div className="text-sm text-gray-500">...and {bulkData.length - 5} more products</div>
+                                  )}
+                                </div>
+                              </div>
+
+                              {isBulkProcessing ? (
+                                <div className="space-y-3">
+                                  <div className="w-full bg-gray-200 rounded-full h-3">
+                                    <div
+                                      className="bg-gradient-to-r from-purple-600 to-pink-600 h-3 rounded-full transition-all duration-300"
+                                      style={{ width: `${bulkUploadProgress}%` }}
+                                    ></div>
+                                  </div>
+                                  <p className="text-center text-sm text-gray-600">
+                                    Processing products... {Math.round(bulkUploadProgress)}% complete
+                                  </p>
+                                </div>
+                              ) : (
+                                <Button
+                                  onClick={processBulkUpload}
+                                  className="w-full bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white text-lg py-3"
+                                  size="lg"
+                                >
+                                  <Zap className="w-5 h-5 mr-2" />
+                                  Upload {bulkData.length} Products
+                                </Button>
+                              )}
+                            </div>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  ) : (
+                    <form className="space-y-6">
                     {/* Step 1: Product Details */}
                     {currentStep === 1 && (
                       <div className="space-y-6">
