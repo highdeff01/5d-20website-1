@@ -1914,13 +1914,25 @@ function Index() {
                 >
                   📱 Mobile App
                 </Link>
-                <Link
-                  to="/sell-products"
-                  className="block text-lg font-medium bg-gradient-to-r from-green-600 to-emerald-600 text-white px-4 py-3 rounded-lg text-center"
-                  onClick={() => setShowMobileMenu(false)}
-                >
-                  💼 Sell Products
-                </Link>
+                <div className="space-y-3 py-4 border border-purple-200 rounded-xl bg-gradient-to-br from-purple-50 to-pink-50">
+                  <h3 className="font-bold text-purple-800 text-center mb-3">
+                    🚀 Start Your Business
+                  </h3>
+                  <Link
+                    to="/sell-products"
+                    className="block text-lg font-medium bg-gradient-to-r from-green-600 to-emerald-600 text-white px-4 py-4 rounded-xl text-center shadow-lg mx-2"
+                    onClick={() => setShowMobileMenu(false)}
+                  >
+                    💼 Start Selling
+                  </Link>
+                  <Link
+                    to="/admin/products"
+                    className="block text-lg font-medium bg-gradient-to-r from-purple-600 to-pink-600 text-white px-4 py-4 rounded-xl text-center shadow-lg mx-2"
+                    onClick={() => setShowMobileMenu(false)}
+                  >
+                    📦 Upload Products
+                  </Link>
+                </div>
                 <div className="border-t pt-6">
                   <h3 className="font-semibold text-gray-800 mb-4">
                     Shop Categories
