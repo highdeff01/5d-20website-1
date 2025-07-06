@@ -3373,11 +3373,12 @@ export default function ProductUpload() {
                                 Product Images * (Max 10)
                               </Label>
                               <div
-                                className={`border-2 border-dashed rounded-xl p-4 sm:p-8 text-center transition-all ${
+                                className={`border-2 border-dashed rounded-xl p-4 sm:p-8 text-center transition-all cursor-pointer ${
                                   dragOver
                                     ? "border-purple-500 bg-purple-50"
                                     : "border-gray-300 hover:border-purple-400"
                                 }`}
+                                onClick={() => fileInputRef.current?.click()}
                                 onDrop={handleDrop}
                                 onDragOver={handleDragOver}
                                 onDragLeave={handleDragLeave}
@@ -3419,7 +3420,9 @@ export default function ProductUpload() {
                                     <span className="text-purple-600 font-medium">
                                       {" "}
                                       • {formData.images.length} file
-                                      {formData.images.length > 1 ? "s" : ""}{" "}
+                                      {formData.images.length > 1
+                                        ? "s"
+                                        : ""}{" "}
                                       selected
                                     </span>
                                   )}
