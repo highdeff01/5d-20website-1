@@ -2201,7 +2201,7 @@ function Index() {
           title="Start Selling"
         >
           <span className="text-2xl group-hover:scale-110 transition-transform">
-            💼
+            ����
           </span>
         </Link>
 
@@ -2224,8 +2224,8 @@ function Index() {
             className="fixed inset-0 bg-black/50 backdrop-blur-sm"
             onClick={() => setShowMobileMenu(false)}
           />
-          <div className="fixed inset-y-0 right-0 max-w-sm w-full bg-white shadow-2xl">
-            <div className="p-6">
+          <div className="fixed inset-y-0 right-0 max-w-sm w-full bg-white shadow-2xl overflow-y-auto">
+            <div className="p-6 min-h-full">
               <div className="flex items-center justify-between mb-8">
                 <h2 className="text-xl font-bold">Menu</h2>
                 <Button
