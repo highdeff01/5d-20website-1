@@ -41,6 +41,17 @@ interface UserProduct {
   likes: number;
   dateAdded: string;
   lastUpdated: string;
+  collectionId?: string;
+}
+
+interface UserCollection {
+  id: string;
+  name: string;
+  description: string;
+  coverImage?: string;
+  productCount: number;
+  dateCreated: string;
+  isPublic: boolean;
 }
 
 export default function MyItems() {
