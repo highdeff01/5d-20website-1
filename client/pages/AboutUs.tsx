@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
   ArrowLeft,
   Users,
@@ -14,6 +14,7 @@ import {
   ChevronRight,
   Menu,
   ChevronDown,
+  X,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import ShoppingCart from "@/components/ShoppingCart";
@@ -22,8 +23,10 @@ import { useShoppingCart } from "@/hooks/useShoppingCart";
 export default function AboutUs() {
   const [showMobileMenu, setShowMobileMenu] = useState(false);
 
-  const { cartItems, updateQuantity, removeItem, handleCheckout } =
-    useShoppingCart();
+  // Scroll to top on page load
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
 
   const stats = [
     { number: "10,000+", label: "Happy Customers", icon: "👥" },
@@ -137,7 +140,7 @@ export default function AboutUs() {
                       to="/shop/clothing"
                       className="block px-4 py-3 text-gray-700 hover:bg-purple-50 hover:text-purple-600 transition-colors"
                     >
-                      👗 Clothing
+                      �� Clothing
                     </Link>
                     <Link
                       to="/shop/beauty"
@@ -468,6 +471,113 @@ export default function AboutUs() {
           </div>
         </div>
       </section>
+
+      {/* Mobile Menu */}
+      {showMobileMenu && (
+        <div className="fixed inset-0 z-50 lg:hidden">
+          <div
+            className="fixed inset-0 bg-black/50 backdrop-blur-sm"
+            onClick={() => setShowMobileMenu(false)}
+          />
+          <div className="fixed right-0 top-0 h-full w-80 bg-white shadow-2xl">
+            <div className="p-6">
+              <div className="flex items-center justify-between mb-8">
+                <h2 className="text-2xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
+                  Menu
+                </h2>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => setShowMobileMenu(false)}
+                >
+                  <X className="w-5 h-5" />
+                </Button>
+              </div>
+              <div className="space-y-6">
+                <Link
+                  to="/"
+                  className="block text-lg font-medium text-gray-800 hover:text-purple-600 transition-colors"
+                  onClick={() => setShowMobileMenu(false)}
+                >
+                  Home
+                </Link>
+                <Link
+                  to="/collections"
+                  className="block text-lg font-medium text-gray-800 hover:text-purple-600 transition-colors"
+                  onClick={() => setShowMobileMenu(false)}
+                >
+                  Collections
+                </Link>
+                <Link
+                  to="/about"
+                  className="block text-lg font-medium text-purple-600 border-b-2 border-purple-600 pb-1"
+                  onClick={() => setShowMobileMenu(false)}
+                >
+                  About
+                </Link>
+                <Link
+                  to="/contact"
+                  className="block text-lg font-medium text-gray-800 hover:text-purple-600 transition-colors"
+                  onClick={() => setShowMobileMenu(false)}
+                >
+                  Contact
+                </Link>
+                <div className="border-t pt-6">
+                  <h3 className="font-semibold text-gray-700 mb-4">Shop</h3>
+                  <div className="space-y-3 ml-4">
+                    <Link
+                      to="/shop/jewelry"
+                      className="block text-gray-600 hover:text-purple-600 transition-colors"
+                      onClick={() => setShowMobileMenu(false)}
+                    >
+                      💍 Jewelry
+                    </Link>
+                    <Link
+                      to="/shop/clothing"
+                      className="block text-gray-600 hover:text-purple-600 transition-colors"
+                      onClick={() => setShowMobileMenu(false)}
+                    >
+                      👗 Clothing
+                    </Link>
+                    <Link
+                      to="/shop/beauty"
+                      className="block text-gray-600 hover:text-purple-600 transition-colors"
+                      onClick={() => setShowMobileMenu(false)}
+                    >
+                      💄 Beauty
+                    </Link>
+                    <Link
+                      to="/shop/shoes-accessories"
+                      className="block text-gray-600 hover:text-purple-600 transition-colors"
+                      onClick={() => setShowMobileMenu(false)}
+                    >
+                      👜 Accessories
+                    </Link>
+                  </div>
+                </div>
+                <Button
+                  className="w-full bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white mt-6"
+                  onClick={() => {
+                    setShowMobileMenu(false);
+                    window.open(
+                      "https://lillys-fashion-couture.myshopify.com",
+                      "_blank",
+                    );
+                  }}
+                >
+                  🛒 Shopify Store
+                </Button>
+                <div className="flex items-center justify-center pt-4">
+                  <span className="text-gray-600">
+                    Cart (
+                    {cartItems.reduce((sum, item) => sum + item.quantity, 0)})
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
