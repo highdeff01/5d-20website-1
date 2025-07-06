@@ -22,6 +22,7 @@ import Contact from "./pages/Contact";
 import MobileApp from "./pages/MobileApp";
 import SellProducts from "./pages/SellProducts";
 import Membership from "./pages/Membership";
+import Signup from "./pages/Signup";
 
 const queryClient = new QueryClient();
 
