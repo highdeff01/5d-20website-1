@@ -1270,14 +1270,107 @@ export default function Membership() {
                 </div>
               )}
 
+              {/* Plans Tab */}
               {activeTab === "plans" && (
-                <div className="text-center py-12">
-                  <h2 className="text-2xl font-bold text-gray-800 mb-4">
-                    Membership Plans
-                  </h2>
-                  <p className="text-gray-600">
-                    Plan comparison and upgrade options will be displayed here.
-                  </p>
+                <div className="space-y-8">
+                  <div className="text-center">
+                    <h2 className="text-3xl font-bold text-gray-800 mb-4">
+                      Choose Your Plan
+                    </h2>
+                    <p className="text-gray-600 text-lg max-w-2xl mx-auto">
+                      Scale your business with the right membership tier.
+                      Upgrade or downgrade anytime.
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    {membershipTiers.map((tier, index) => (
+                      <Card
+                        key={index}
+                        className={`shadow-xl border-2 relative ${
+                          tier.popular
+                            ? "border-purple-500 transform scale-105"
+                            : "border-gray-200"
+                        }`}
+                      >
+                        {tier.popular && (
+                          <Badge className="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-purple-600 text-white">
+                            Most Popular
+                          </Badge>
+                        )}
+                        <CardHeader className="text-center pb-2">
+                          <div
+                            className={`w-16 h-16 mx-auto mb-4 bg-gradient-to-br ${tier.color} rounded-xl flex items-center justify-center`}
+                          >
+                            <Crown className="w-8 h-8 text-white" />
+                          </div>
+                          <CardTitle className="text-2xl font-bold">
+                            {tier.name}
+                          </CardTitle>
+                          <div className="text-4xl font-bold text-purple-600 mt-2">
+                            {tier.price}
+                          </div>
+                          {tier.price !== "Free" && (
+                            <div className="text-sm text-gray-500">
+                              per month
+                            </div>
+                          )}
+                        </CardHeader>
+                        <CardContent>
+                          <ul className="space-y-4 mb-8">
+                            {tier.features.map((feature, featureIndex) => (
+                              <li
+                                key={featureIndex}
+                                className="flex items-center"
+                              >
+                                <Check className="w-5 h-5 text-green-500 mr-3 flex-shrink-0" />
+                                <span className="text-sm">{feature}</span>
+                              </li>
+                            ))}
+                          </ul>
+                          <Button
+                            className={`w-full ${
+                              tier.popular
+                                ? "bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white"
+                                : "bg-gray-100 hover:bg-gray-200 text-gray-800"
+                            }`}
+                            size="lg"
+                          >
+                            {tier.name === "Premium" &&
+                            memberData.tier === "premium"
+                              ? "Current Plan"
+                              : tier.popular
+                                ? "Upgrade Now"
+                                : "Choose Plan"}
+                          </Button>
+                        </CardContent>
+                      </Card>
+                    ))}
+                  </div>
+
+                  <Card className="shadow-lg border-0 bg-gradient-to-r from-purple-50 to-pink-50">
+                    <CardContent className="p-8">
+                      <div className="text-center">
+                        <h3 className="text-2xl font-bold text-gray-800 mb-4">
+                          Need a Custom Solution?
+                        </h3>
+                        <p className="text-gray-600 mb-6">
+                          Contact our sales team for enterprise solutions and
+                          volume discounts
+                        </p>
+                        <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                          <Button className="bg-purple-600 hover:bg-purple-700 text-white">
+                            <MessageSquare className="w-4 h-4 mr-2" />
+                            Contact Sales
+                          </Button>
+                          <Button variant="outline">
+                            <Calendar className="w-4 h-4 mr-2" />
+                            Schedule Demo
+                          </Button>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
                 </div>
               )}
             </div>
