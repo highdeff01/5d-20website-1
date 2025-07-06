@@ -18,6 +18,7 @@ import ProductUpload from "./pages/admin/ProductUpload";
 import SocialAccounts from "./pages/SocialAccounts";
 import ProductPage from "./pages/products/ProductPage";
 import AboutUs from "./pages/AboutUs";
+import Contact from "./pages/Contact";
 
 const queryClient = new QueryClient();
 
@@ -42,6 +43,7 @@ const App = () => (
           <Route path="/social-accounts" element={<SocialAccounts />} />
           <Route path="/product/:productId" element={<ProductPage />} />
           <Route path="/about" element={<AboutUs />} />
+          <Route path="/contact" element={<Contact />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
