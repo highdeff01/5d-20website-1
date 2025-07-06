@@ -23,6 +23,8 @@ import MobileApp from "./pages/MobileApp";
 import SellProducts from "./pages/SellProducts";
 import Membership from "./pages/Membership";
 import Signup from "./pages/Signup";
+import Terms from "./pages/Terms";
+import Privacy from "./pages/Privacy";
 
 const queryClient = new QueryClient();
 
