@@ -238,8 +238,8 @@ function Index() {
             </div>
             <div className="flex justify-center">
               <img
-                src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F98c9162090064a05a85343bf31be8930?format=webp&width=800"
-                alt="Blue evil eye protective bracelet"
+                src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Ffe494094e5ff4c1ea3d8611630637ce7?format=webp&width=800"
+                alt="Pink evil eye protective bracelet"
                 className="w-32 h-32 object-contain hover:scale-110 transition-transform duration-300 drop-shadow-lg"
                 style={{
                   filter: "brightness(1.2) contrast(1.3) saturate(1.1)",
@@ -762,7 +762,7 @@ function Index() {
                   }}
                 />
                 <div className="absolute top-4 left-4">
-                  <Badge className="bg-teal-500 text-white">�� Pattern</Badge>
+                  <Badge className="bg-teal-500 text-white">🌊 Pattern</Badge>
                 </div>
                 <div className="absolute top-4 right-4 flex space-x-2">
                   <Button
@@ -1303,8 +1303,8 @@ function Index() {
               <div className="p-8 h-96 flex flex-col justify-between relative overflow-hidden">
                 <div className="absolute top-4 right-4 opacity-60">
                   <img
-                    src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F9f9f5e0484a343fe810daef579fa8ac1?format=webp&width=800"
-                    alt="Home & Kitchen essentials"
+                    src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F0f43091f365e460b91e2b579d5eaf844?format=webp&width=800"
+                    alt="Copper patterned handbag"
                     className="w-24 h-24 object-contain rounded-lg"
                     style={{
                       filter: "brightness(1.2) contrast(1.3) saturate(1.1)",
