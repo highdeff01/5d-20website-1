@@ -3414,7 +3414,15 @@ export default function ProductUpload() {
                                 />
                                 <p className="text-xs sm:text-sm text-gray-400 mt-2">
                                   Supports: All file types (Max 10MB each, 1-10
-                                  files)
+                                  files total)
+                                  {formData.images.length > 0 && (
+                                    <span className="text-purple-600 font-medium">
+                                      {" "}
+                                      • {formData.images.length} file
+                                      {formData.images.length > 1 ? "s" : ""}{" "}
+                                      selected
+                                    </span>
+                                  )}
                                 </p>
                               </div>
 
