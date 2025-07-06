@@ -115,6 +115,12 @@ export default function ProductUpload() {
   const [multiProductData, setMultiProductData] = useState<any[]>([]);
   const [showPreview, setShowPreview] = useState(false);
   const [readyToUpload, setReadyToUpload] = useState(false);
+  const [showOffers, setShowOffers] = useState(false);
+  const [showUserProfiles, setShowUserProfiles] = useState(false);
+  const [offers, setOffers] = useState<any[]>([]);
+  const [userBalance, setUserBalance] = useState(1250.75);
+  const [pendingWithdrawal, setPendingWithdrawal] = useState(0);
+  const [isUserMember, setIsUserMember] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const bulkFileInputRef = useRef<HTMLInputElement>(null);
   const folderInputRef = useRef<HTMLInputElement>(null);
