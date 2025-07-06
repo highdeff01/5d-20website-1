@@ -342,6 +342,18 @@ function Index() {
         </div>
       )}
 
+      {/* TEST SECTION - DEBUGGING v2024.1208.5 */}
+      <section className="py-12 mt-20 bg-red-100">
+        <div className="container mx-auto px-6">
+          <h1 className="text-4xl font-bold text-center text-red-600">
+            🚨 DEBUG: If you see this, basic rendering works!
+          </h1>
+          <p className="text-center mt-4 text-lg">
+            Deployment ID: {DEPLOYMENT_ID || "Not loaded"}
+          </p>
+        </div>
+      </section>
+
       {/* Featured Products Header */}
       <section className="py-12 mt-20">
         <div className="container mx-auto px-6">
