@@ -240,6 +240,40 @@ function Index() {
         </div>
       </nav>
 
+      {/* Search Input Section */}
+      {showSearchInput && (
+        <div className="fixed top-20 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-b border-border/10 shadow-lg">
+          <div className="container mx-auto px-6 py-4">
+            <div className="max-w-md mx-auto">
+              <div className="relative">
+                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+                <input
+                  type="text"
+                  placeholder="Search products..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-transparent"
+                  autoFocus
+                />
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => setShowSearchInput(false)}
+                  className="absolute right-2 top-1/2 transform -translate-y-1/2"
+                >
+                  <X className="w-4 h-4" />
+                </Button>
+              </div>
+              {searchQuery && (
+                <div className="mt-2 text-sm text-gray-600">
+                  Search functionality will filter products by "{searchQuery}"
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Featured Products Header */}
       <section className="py-12 mt-20">
         <div className="container mx-auto px-6">
