@@ -1267,9 +1267,9 @@ function Index() {
                     alt="Gold clover necklace"
                     className="w-24 h-24 object-contain rounded-lg"
                     style={{
-                      filter: "brightness(0.4) contrast(1.8) saturate(1.0)",
+                      filter: "brightness(0.25) contrast(2.0) saturate(0.8)",
                       mixBlendMode: "normal",
-                      backgroundColor: "rgba(128, 90, 213, 0.2)",
+                      backgroundColor: "rgba(128, 90, 213, 0.4)",
                     }}
                   />
                 </div>
@@ -1347,9 +1347,9 @@ function Index() {
                     alt="Luxury intimate clothing"
                     className="w-24 h-24 object-contain rounded-lg"
                     style={{
-                      filter: "brightness(0.5) contrast(1.7) saturate(1.0)",
+                      filter: "brightness(0.3) contrast(2.0) saturate(0.8)",
                       mixBlendMode: "normal",
-                      backgroundColor: "rgba(55, 65, 81, 0.2)",
+                      backgroundColor: "rgba(55, 65, 81, 0.4)",
                     }}
                   />
                 </div>
@@ -1387,9 +1387,9 @@ function Index() {
                     alt="Luxury handbag"
                     className="w-24 h-24 object-contain rounded-lg"
                     style={{
-                      filter: "brightness(0.5) contrast(1.7) saturate(1.0)",
+                      filter: "brightness(0.3) contrast(2.0) saturate(0.8)",
                       mixBlendMode: "normal",
-                      backgroundColor: "rgba(245, 158, 11, 0.2)",
+                      backgroundColor: "rgba(245, 158, 11, 0.4)",
                     }}
                   />
                 </div>
@@ -1670,9 +1670,9 @@ function Index() {
                   alt="AXE Ice Chill Deodorant"
                   className="w-full h-80 object-contain group-hover:scale-105 transition-transform duration-500 p-4"
                   style={{
-                    filter: "brightness(0.5) contrast(1.7) saturate(1.0)",
+                    filter: "brightness(0.25) contrast(2.0) saturate(0.8)",
                     mixBlendMode: "normal",
-                    backgroundColor: "rgba(6, 182, 212, 0.2)",
+                    backgroundColor: "rgba(6, 182, 212, 0.4)",
                   }}
                 />
                 <div className="absolute top-3 left-3">
