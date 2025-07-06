@@ -3809,6 +3809,159 @@ export default function ProductUpload() {
                               )}
                             </div>
 
+                            {/* Shipping Options */}
+                            <div className="bg-gradient-to-br from-green-50 to-teal-50 border border-green-200 rounded-lg p-4 sm:p-6">
+                              <h4 className="font-semibold text-green-800 mb-3 text-sm sm:text-base flex items-center">
+                                <Package className="w-5 h-5 mr-2" />
+                                Shipping & Storage Options
+                              </h4>
+                              <div className="space-y-3">
+                                <div
+                                  className={`p-3 border-2 rounded-lg cursor-pointer transition-all ${
+                                    formData.shippingOption === "self-ship"
+                                      ? "border-green-500 bg-green-50"
+                                      : "border-gray-200 hover:border-green-300"
+                                  }`}
+                                  onClick={() =>
+                                    handleInputChange(
+                                      "shippingOption",
+                                      "self-ship",
+                                    )
+                                  }
+                                >
+                                  <div className="flex items-center space-x-3">
+                                    <div className="text-lg">🚚</div>
+                                    <div>
+                                      <div className="font-semibold text-sm">
+                                        Ship Your Own Items
+                                      </div>
+                                      <div className="text-xs text-gray-600">
+                                        You handle storage, packaging, and
+                                        shipping
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                                <div
+                                  className={`p-3 border-2 rounded-lg cursor-pointer transition-all ${
+                                    formData.shippingOption ===
+                                    "platform-storage"
+                                      ? "border-green-500 bg-green-50"
+                                      : "border-gray-200 hover:border-green-300"
+                                  }`}
+                                  onClick={() =>
+                                    handleInputChange(
+                                      "shippingOption",
+                                      "platform-storage",
+                                    )
+                                  }
+                                >
+                                  <div className="flex items-center space-x-3">
+                                    <div className="text-lg">🏪</div>
+                                    <div>
+                                      <div className="font-semibold text-sm">
+                                        Send to Us for Storage
+                                      </div>
+                                      <div className="text-xs text-gray-600">
+                                        We handle storage, packaging, and
+                                        shipping (5% fee)
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+
+                            {/* Offer Management */}
+                            <div className="bg-gradient-to-br from-yellow-50 to-amber-50 border border-yellow-200 rounded-lg p-4 sm:p-6">
+                              <h4 className="font-semibold text-yellow-800 mb-3 text-sm sm:text-base flex items-center">
+                                <DollarSign className="w-5 h-5 mr-2" />
+                                Offer Management
+                              </h4>
+                              <div className="space-y-4">
+                                <div className="flex items-center space-x-3">
+                                  <input
+                                    type="checkbox"
+                                    id="allowOffers"
+                                    checked={formData.allowOffers}
+                                    onChange={(e) =>
+                                      handleInputChange(
+                                        "allowOffers",
+                                        e.target.checked,
+                                      )
+                                    }
+                                    className="rounded border-gray-300"
+                                  />
+                                  <label
+                                    htmlFor="allowOffers"
+                                    className="text-sm font-medium"
+                                  >
+                                    Allow buyers to send offers
+                                  </label>
+                                </div>
+
+                                {formData.allowOffers && (
+                                  <div className="ml-6 space-y-3">
+                                    <div>
+                                      <Label className="text-sm font-medium">
+                                        Minimum Offer Percentage
+                                      </Label>
+                                      <Select
+                                        value={formData.minimumOfferPercentage.toString()}
+                                        onValueChange={(value) =>
+                                          handleInputChange(
+                                            "minimumOfferPercentage",
+                                            parseInt(value),
+                                          )
+                                        }
+                                      >
+                                        <SelectTrigger className="mt-1">
+                                          <SelectValue />
+                                        </SelectTrigger>
+                                        <SelectContent>
+                                          <SelectItem value="10">
+                                            10% of listing price
+                                          </SelectItem>
+                                          <SelectItem value="15">
+                                            15% of listing price
+                                          </SelectItem>
+                                          <SelectItem value="20">
+                                            20% of listing price
+                                          </SelectItem>
+                                          <SelectItem value="25">
+                                            25% of listing price
+                                          </SelectItem>
+                                          <SelectItem value="30">
+                                            30% of listing price
+                                          </SelectItem>
+                                        </SelectContent>
+                                      </Select>
+                                    </div>
+
+                                    <div className="bg-white p-3 rounded border text-xs">
+                                      <div className="font-medium text-gray-800 mb-2">
+                                        Offer Rules:
+                                      </div>
+                                      <div className="space-y-1 text-gray-600">
+                                        <div>
+                                          • Regular users: Maximum 15% offers
+                                        </div>
+                                        <div>
+                                          • Members: Can request any amount
+                                        </div>
+                                        <div>
+                                          • You earn 90% of final sale price
+                                        </div>
+                                        <div>
+                                          • Platform keeps 10% commission
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                )}
+                              </div>
+                            </div>
+
                             <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 sm:p-6">
                               <h4 className="font-semibold text-blue-800 mb-3 text-sm sm:text-base">
                                 Publishing Options
