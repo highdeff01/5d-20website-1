@@ -3338,6 +3338,227 @@ export default function ProductUpload() {
           </div>
         </div>
       )}
+
+      {/* Duplicate Detection Dialog */}
+      {showDuplicates && duplicateProducts.length > 0 && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center">
+          <div
+            className="fixed inset-0 bg-black/50 backdrop-blur-sm"
+            onClick={() => setShowDuplicates(false)}
+          />
+          <div className="relative bg-white rounded-2xl p-6 m-4 max-w-4xl max-h-[80vh] overflow-auto shadow-2xl">
+            <div className="flex items-center justify-between mb-6">
+              <h3 className="text-2xl font-bold text-orange-600 flex items-center">
+                <AlertCircle className="w-6 h-6 mr-2" />
+                Duplicate Products Detected
+              </h3>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => setShowDuplicates(false)}
+              >
+                <X className="w-5 h-5" />
+              </Button>
+            </div>
+
+            <p className="text-gray-600 mb-6">
+              We found {duplicateProducts.length} potential duplicate(s). Please
+              review and decide what to do with each:
+            </p>
+
+            <div className="space-y-6">
+              {duplicateProducts.map((duplicate, index) => (
+                <div
+                  key={index}
+                  className="border border-orange-200 rounded-lg p-4 bg-orange-50"
+                >
+                  <div className="flex items-start justify-between mb-4">
+                    <div>
+                      <h4 className="font-bold text-lg text-orange-800">
+                        {duplicate.newProduct.name}
+                      </h4>
+                      <div className="text-sm text-gray-600">
+                        {duplicate.newProduct.category} • $
+                        {duplicate.newProduct.price}
+                        {duplicate.newProduct.brand &&
+                          ` • ${duplicate.newProduct.brand}`}
+                      </div>
+                    </div>
+                    <Badge
+                      className={`${
+                        duplicate.confidence > 0.9
+                          ? "bg-red-500"
+                          : duplicate.confidence > 0.7
+                            ? "bg-orange-500"
+                            : "bg-yellow-500"
+                      } text-white`}
+                    >
+                      {Math.round(duplicate.confidence * 100)}% match
+                    </Badge>
+                  </div>
+
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                    <div>
+                      <h5 className="font-semibold text-green-700 mb-2">
+                        New Product:
+                      </h5>
+                      <div className="bg-white p-3 rounded-lg border border-green-200">
+                        {duplicate.newProduct.images &&
+                          duplicate.newProduct.images[0] && (
+                            <img
+                              src={duplicate.newProduct.images[0]}
+                              alt={duplicate.newProduct.name}
+                              className="w-full h-32 object-cover rounded mb-2"
+                            />
+                          )}
+                        <div className="text-sm">
+                          <p>
+                            <strong>Name:</strong> {duplicate.newProduct.name}
+                          </p>
+                          <p>
+                            <strong>Price:</strong> $
+                            {duplicate.newProduct.price}
+                          </p>
+                          <p>
+                            <strong>Category:</strong>{" "}
+                            {duplicate.newProduct.category}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <h5 className="font-semibold text-red-700 mb-2">
+                        Similar Existing Product(s):
+                      </h5>
+                      <div className="space-y-2 max-h-40 overflow-auto">
+                        {duplicate.similarProducts.map((similar, idx) => (
+                          <div
+                            key={idx}
+                            className="bg-white p-3 rounded-lg border border-red-200"
+                          >
+                            {similar.images && similar.images[0] && (
+                              <img
+                                src={similar.images[0]}
+                                alt={similar.name}
+                                className="w-full h-24 object-cover rounded mb-2"
+                              />
+                            )}
+                            <div className="text-sm">
+                              <p>
+                                <strong>Name:</strong> {similar.name}
+                              </p>
+                              <p>
+                                <strong>Price:</strong> ${similar.price}
+                              </p>
+                              <p>
+                                <strong>Added:</strong>{" "}
+                                {new Date(
+                                  similar.dateAdded,
+                                ).toLocaleDateString()}
+                              </p>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex space-x-3 mt-4">
+                    <Button
+                      size="sm"
+                      className="bg-green-600 hover:bg-green-700 text-white"
+                      onClick={() => {
+                        // Keep new product - remove from duplicates
+                        setDuplicateProducts((prev) =>
+                          prev.filter((_, i) => i !== index),
+                        );
+                      }}
+                    >
+                      <Check className="w-4 h-4 mr-2" />
+                      Keep New
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      className="border-red-300 text-red-600 hover:bg-red-50"
+                      onClick={() => {
+                        // Skip new product - remove from bulkData and duplicates
+                        setBulkData((prev) =>
+                          prev.filter(
+                            (item) => item.name !== duplicate.newProduct.name,
+                          ),
+                        );
+                        setDuplicateProducts((prev) =>
+                          prev.filter((_, i) => i !== index),
+                        );
+                      }}
+                    >
+                      <X className="w-4 h-4 mr-2" />
+                      Skip New
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      className="border-blue-300 text-blue-600 hover:bg-blue-50"
+                      onClick={() => {
+                        // Create variation - add suffix to name
+                        const updatedProduct = {
+                          ...duplicate.newProduct,
+                          name: `${duplicate.newProduct.name} (Variation)`,
+                        };
+                        setBulkData((prev) =>
+                          prev.map((item) =>
+                            item.name === duplicate.newProduct.name
+                              ? updatedProduct
+                              : item,
+                          ),
+                        );
+                        setDuplicateProducts((prev) =>
+                          prev.filter((_, i) => i !== index),
+                        );
+                      }}
+                    >
+                      <Plus className="w-4 h-4 mr-2" />
+                      Create Variation
+                    </Button>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="flex justify-between items-center mt-6 pt-4 border-t">
+              <Button
+                variant="outline"
+                onClick={() => {
+                  // Skip all duplicates
+                  duplicateProducts.forEach((duplicate) => {
+                    setBulkData((prev) =>
+                      prev.filter(
+                        (item) => item.name !== duplicate.newProduct.name,
+                      ),
+                    );
+                  });
+                  setDuplicateProducts([]);
+                  setShowDuplicates(false);
+                }}
+              >
+                Skip All Duplicates
+              </Button>
+              <Button
+                onClick={() => {
+                  // Keep all new products
+                  setDuplicateProducts([]);
+                  setShowDuplicates(false);
+                }}
+                className="bg-green-600 hover:bg-green-700 text-white"
+              >
+                Keep All New Products
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
