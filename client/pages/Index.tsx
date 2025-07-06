@@ -652,11 +652,23 @@ export default function Index() {
                   >
                     Add to Cart
                   </Button>
-                  <Link to="/product/ocean-dreams-dress">
-                    <Button variant="outline" className="px-6 py-3">
-                      View
-                    </Button>
-                  </Link>
+                  <Button
+                    variant="outline"
+                    className="px-6 py-3"
+                    onClick={() =>
+                      handleProductView({
+                        id: "ocean-dreams-dress",
+                        name: "Ocean Dreams Dress",
+                        price: 320,
+                        image:
+                          "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fa1c557bde8fe4b8bbd85882c9aaa8df3?format=webp&width=800",
+                        category: "Clothing",
+                        badge: "Artistic",
+                      })
+                    }
+                  >
+                    Quick View
+                  </Button>
                 </div>
               </CardContent>
             </Card>
@@ -724,11 +736,23 @@ export default function Index() {
                   >
                     Add to Cart
                   </Button>
-                  <Link to="/product/rainbow-burst-scarf">
-                    <Button variant="outline" className="px-6 py-3">
-                      View
-                    </Button>
-                  </Link>
+                  <Button
+                    variant="outline"
+                    className="px-6 py-3"
+                    onClick={() =>
+                      handleProductView({
+                        id: "rainbow-burst-scarf",
+                        name: "Rainbow Burst Scarf",
+                        price: 185,
+                        image:
+                          "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F1856dd4a29f54d25aab2a1f95437b145?format=webp&width=800",
+                        category: "Shoes & Accessories",
+                        badge: "Rainbow",
+                      })
+                    }
+                  >
+                    Quick View
+                  </Button>
                 </div>
               </CardContent>
             </Card>
@@ -792,11 +816,23 @@ export default function Index() {
                   >
                     Add to Cart
                   </Button>
-                  <Link to="/product/azure-pattern-top">
-                    <Button variant="outline" className="px-6 py-3">
-                      View
-                    </Button>
-                  </Link>
+                  <Button
+                    variant="outline"
+                    className="px-6 py-3"
+                    onClick={() =>
+                      handleProductView({
+                        id: "azure-pattern-top",
+                        name: "Azure Pattern Top",
+                        price: 245,
+                        image:
+                          "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F96d971342d9f489a899785b4254dba6c?format=webp&width=800",
+                        category: "Clothing",
+                        badge: "Pattern",
+                      })
+                    }
+                  >
+                    Quick View
+                  </Button>
                 </div>
               </CardContent>
             </Card>
