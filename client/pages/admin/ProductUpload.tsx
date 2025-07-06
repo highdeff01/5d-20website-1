@@ -719,14 +719,24 @@ export default function ProductUpload() {
       const filePath = file.webkitRelativePath || file.name;
       const fileName = file.name;
 
-      // Extract data from path and filename
+      // Extract data from path and filename with intelligent categorization
       const pathData = extractDataFromPath(filePath, fileName);
 
       // Get image recognition data
       const imageData = await recognizeImageContent(file);
 
-      // Use path category if confident, otherwise use image recognition
-      const finalCategory = pathData.category || imageData.category;
+      // Use intelligent categorization system
+      const intelligentResult = intelligentCategorization(
+        pathData.productName || fileName,
+        pathData.brand,
+        imageData,
+      );
+
+      // Use the most confident categorization
+      const finalCategory =
+        intelligentResult.confidence > 0.6
+          ? intelligentResult.category
+          : pathData.category || imageData.category;
 
       const product = {
         name:
