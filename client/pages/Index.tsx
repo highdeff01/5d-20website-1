@@ -274,7 +274,7 @@ function Index() {
                 alt="White gold clover necklace"
                 className="w-32 h-32 object-contain hover:scale-110 transition-transform duration-300 drop-shadow-lg"
                 style={{
-                  filter: "brightness(1.2) contrast(1.3) saturate(1.1)",
+                  filter: "brightness(0.7) contrast(1.5) saturate(1.2)",
                   mixBlendMode: "multiply",
                   backgroundColor: "transparent",
                 }}
@@ -298,7 +298,7 @@ function Index() {
                 alt="Gold and teal jewelry bracelet"
                 className="w-32 h-32 object-contain hover:scale-110 transition-transform duration-300 drop-shadow-lg"
                 style={{
-                  filter: "brightness(1.2) contrast(1.3) saturate(1.1)",
+                  filter: "brightness(0.7) contrast(1.5) saturate(1.2)",
                   mixBlendMode: "multiply",
                   backgroundColor: "transparent",
                 }}
@@ -452,7 +452,7 @@ function Index() {
                   alt="White gold clover jewelry"
                   className="w-full h-full rounded-2xl object-contain border-2 border-purple-200 p-2"
                   style={{
-                    filter: "brightness(1.2) contrast(1.3) saturate(1.1)",
+                    filter: "brightness(0.7) contrast(1.5) saturate(1.2)",
                     mixBlendMode: "multiply",
                     backgroundColor: "transparent",
                   }}
@@ -1275,7 +1275,7 @@ function Index() {
                     alt="Gold clover necklace"
                     className="w-24 h-24 object-contain rounded-lg"
                     style={{
-                      filter: "brightness(1.2) contrast(1.3) saturate(1.1)",
+                      filter: "brightness(0.7) contrast(1.5) saturate(1.2)",
                       mixBlendMode: "multiply",
                       backgroundColor: "transparent",
                     }}
