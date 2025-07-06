@@ -1493,38 +1493,40 @@ export default function Index() {
                   48hr non-stop freshness with cooling effect
                 </p>
                 <span className="text-lg font-bold text-cyan-600">$12</span>
-                <Button
-                  onClick={() =>
-                    handleAddToCart({
-                      id: "ice-chill-deodorant",
-                      name: "Ice Chill Deodorant",
-                      price: 12,
-                      image:
-                        "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fb48aaef84c5d4e5fa9960bc14ba3849e?format=webp&width=800",
-                      category: "Beauty",
-                    })
-                  }
-                  className="flex-1 bg-cyan-500 hover:bg-cyan-600"
-                >
-                  Add to Cart
-                </Button>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() =>
-                    handleProductView({
-                      id: "ice-chill-deodorant",
-                      name: "Ice Chill Deodorant",
-                      price: 12,
-                      image:
-                        "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fb48aaef84c5d4e5fa9960bc14ba3849e?format=webp&width=800",
-                      category: "Beauty",
-                      badge: "Fresh",
-                    })
-                  }
-                >
-                  Quick View
-                </Button>
+                <div className="flex space-x-2 mt-3">
+                  <Button
+                    onClick={() =>
+                      handleAddToCart({
+                        id: "ice-chill-deodorant",
+                        name: "Ice Chill Deodorant",
+                        price: 12,
+                        image:
+                          "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fb48aaef84c5d4e5fa9960bc14ba3849e?format=webp&width=800",
+                        category: "Beauty",
+                      })
+                    }
+                    className="flex-1 bg-cyan-500 hover:bg-cyan-600"
+                  >
+                    Add to Cart
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() =>
+                      handleProductView({
+                        id: "ice-chill-deodorant",
+                        name: "Ice Chill Deodorant",
+                        price: 12,
+                        image:
+                          "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fb48aaef84c5d4e5fa9960bc14ba3849e?format=webp&width=800",
+                        category: "Beauty",
+                        badge: "Fresh",
+                      })
+                    }
+                  >
+                    Quick View
+                  </Button>
+                </div>
               </CardContent>
             </Card>
 
