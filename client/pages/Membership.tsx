@@ -110,6 +110,12 @@ export default function Membership() {
   const [selectedPeriod, setSelectedPeriod] = useState("month");
   const [searchQuery, setSearchQuery] = useState("");
   const [filterCategory, setFilterCategory] = useState("all");
+  const [showSignupModal, setShowSignupModal] = useState(false);
+  const [showMessaging, setShowMessaging] = useState(false);
+  const [selectedCustomer, setSelectedCustomer] = useState<Customer | null>(
+    null,
+  );
+  const [refreshData, setRefreshData] = useState(0);
 
   const { cartItems, updateQuantity, removeItem, handleCheckout } =
     useShoppingCart();
