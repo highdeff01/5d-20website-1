@@ -1,6 +1,8 @@
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { useState } from "react";
 import {
   ArrowLeft,
   Filter,
@@ -9,584 +11,503 @@ import {
   Search,
   ShoppingBag,
   Menu,
+  Star,
+  ArrowRight,
+  Grid,
+  List,
+  ChevronDown,
 } from "lucide-react";
 import { Link } from "react-router-dom";
+import ShoppingCart from "@/components/ShoppingCart";
+import { useShoppingCart } from "@/hooks/useShoppingCart";
 
 export default function Collections() {
+  const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("all");
+  const [showMobileMenu, setShowMobileMenu] = useState(false);
+
+  const { cartItems, addToCart, updateQuantity, removeItem, handleCheckout } =
+    useShoppingCart();
+
+  const collections = [
+    {
+      id: "haute-couture",
+      name: "Haute Couture",
+      description: "Exclusive designer pieces crafted with precision",
+      image: "👗",
+      items: 28,
+      category: "clothing",
+      featured: true,
+      gradient: "from-purple-500 to-pink-500",
+    },
+    {
+      id: "diamond-dreams",
+      name: "Diamond Dreams",
+      description: "Luxurious diamond jewelry collections",
+      image: "💍",
+      items: 45,
+      category: "jewelry",
+      featured: true,
+      gradient: "from-blue-500 to-purple-500",
+    },
+    {
+      id: "beauty-essentials",
+      name: "Beauty Essentials",
+      description: "Premium skincare and makeup collections",
+      image: "💄",
+      items: 67,
+      category: "beauty",
+      featured: false,
+      gradient: "from-pink-500 to-red-500",
+    },
+    {
+      id: "luxury-accessories",
+      name: "Luxury Accessories",
+      description: "Statement pieces and everyday elegance",
+      image: "👜",
+      items: 39,
+      category: "accessories",
+      featured: true,
+      gradient: "from-amber-500 to-orange-500",
+    },
+    {
+      id: "seasonal-edit",
+      name: "Seasonal Edit",
+      description: "Curated pieces for the current season",
+      image: "🌸",
+      items: 52,
+      category: "seasonal",
+      featured: true,
+      gradient: "from-emerald-500 to-teal-500",
+    },
+    {
+      id: "bridal-collection",
+      name: "Bridal Collection",
+      description: "Perfect pieces for your special day",
+      image: "💒",
+      items: 31,
+      category: "bridal",
+      featured: false,
+      gradient: "from-rose-500 to-pink-500",
+    },
+  ];
+
+  const filteredCollections = collections.filter((collection) => {
+    const matchesSearch = collection.name
+      .toLowerCase()
+      .includes(searchQuery.toLowerCase());
+    const matchesCategory =
+      selectedCategory === "all" || collection.category === selectedCategory;
+    return matchesSearch && matchesCategory;
+  });
+
   return (
-    <div className="min-h-screen bg-background relative overflow-hidden">
-      {/* Falling Flowers Animation */}
-      <div className="fixed inset-0 pointer-events-none z-10">
-        <div className="lily-fall lily-1">🌹</div>
-        <div className="lily-fall lily-2">🌺</div>
-        <div className="lily-fall lily-3">🌻</div>
-        <div className="lily-fall lily-4">🌷</div>
-        <div className="lily-fall lily-5">🌹</div>
-        <div className="lily-fall lily-6">🌸</div>
-        <div className="lily-fall lily-7">🌺</div>
-        <div className="lily-fall lily-8">🌻</div>
-      </div>
-
-      {/* Realistic Flower Decorations at Top */}
-      <div className="fixed top-0 left-0 right-0 z-[60] pointer-events-none">
-        <div className="relative h-40 overflow-hidden">
-          {/* Left side - Pink roses isolated */}
-          <div className="absolute top-2 left-4 opacity-70">
-            <img
-              src="https://images.pexels.com/photos/7291705/pexels-photo-7291705.jpeg"
-              alt="Pink roses isolated"
-              className="w-28 h-20 object-contain animate-pulse drop-shadow-lg flower-decoration"
-            />
-          </div>
-
-          {/* Center - Pink lilies isolated */}
-          <div className="absolute top-1 left-1/2 transform -translate-x-1/2 opacity-75">
-            <img
-              src="https://images.pexels.com/photos/132466/pexels-photo-132466.jpeg"
-              alt="Pink lilies isolated"
-              className="w-24 h-28 object-contain animate-bounce drop-shadow-lg flower-decoration"
-              style={{
-                animationDelay: "1s",
-              }}
-            />
-          </div>
-
-          {/* Right side - Orange flowers isolated */}
-          <div className="absolute top-2 right-4 opacity-70">
-            <img
-              src="https://images.pexels.com/photos/65589/flower-orange-bright-garden-flower-65589.jpeg"
-              alt="Orange flowers isolated"
-              className="w-28 h-20 object-contain animate-pulse drop-shadow-lg flower-decoration"
-              style={{
-                animationDelay: "2s",
-              }}
-            />
-          </div>
-
-          {/* Additional smaller decorative flowers */}
-          <div className="absolute top-6 left-1/4 opacity-50">
-            <img
-              src="https://images.pexels.com/photos/7291705/pexels-photo-7291705.jpeg"
-              alt="Pink roses accent"
-              className="w-20 h-14 object-contain animate-bounce drop-shadow-md flower-decoration"
-              style={{
-                animationDelay: "0.5s",
-              }}
-            />
-          </div>
-          <div className="absolute top-4 right-1/4 opacity-55">
-            <img
-              src="https://images.pexels.com/photos/132466/pexels-photo-132466.jpeg"
-              alt="Pink lilies accent"
-              className="w-18 h-22 object-contain animate-pulse drop-shadow-md flower-decoration"
-              style={{
-                animationDelay: "1.5s",
-              }}
-            />
-          </div>
-        </div>
-      </div>
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-pink-50 to-purple-100 relative overflow-hidden">
+      {/* Background Image Overlay */}
+      <div
+        className="fixed inset-0 opacity-3 z-0"
+        style={{
+          backgroundImage:
+            "url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3')",
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          backgroundRepeat: "no-repeat",
+        }}
+      />
 
       {/* Navigation */}
-      <nav className="border-b border-border/20 bg-background/60 backdrop-blur supports-[backdrop-filter]:bg-background/30 fixed top-0 left-0 right-0 z-50">
-        <div className="container mx-auto px-6 py-6">
+      <nav className="border-b border-white/20 bg-white/80 backdrop-blur-xl fixed top-0 left-0 right-0 z-50 shadow-lg">
+        <div className="container mx-auto px-6 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-12">
-              <Link
-                to="/"
-                className="text-3xl font-bold tracking-tight bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent"
-              >
-                LILLY'S
+              <Link to="/" className="flex items-center space-x-3">
+                <div className="w-10 h-10 bg-gradient-to-br from-purple-600 to-pink-600 rounded-xl flex items-center justify-center">
+                  <span className="text-white font-bold text-lg">L</span>
+                </div>
+                <h1 className="text-2xl font-bold bg-gradient-to-r from-purple-800 to-pink-800 bg-clip-text text-transparent">
+                  LILLY'S
+                </h1>
               </Link>
-              <div className="hidden lg:flex items-center space-x-8 text-sm font-medium">
-                <Link to="/collections" className="text-primary font-semibold">
-                  COLLECTIONS
+
+              <div className="hidden lg:flex items-center space-x-8">
+                <Link
+                  to="/collections"
+                  className="text-purple-600 font-semibold border-b-2 border-purple-600 pb-1"
+                >
+                  Collections
                 </Link>
+                <div className="relative group">
+                  <button className="text-gray-700 hover:text-purple-600 font-medium transition-colors flex items-center space-x-1">
+                    <span>Shop</span>
+                    <ChevronDown className="w-4 h-4" />
+                  </button>
+                  <div className="absolute top-full left-0 mt-2 w-56 bg-white rounded-xl shadow-xl border border-gray-100 py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                    <Link
+                      to="/shop/jewelry"
+                      className="block px-4 py-3 text-gray-700 hover:bg-purple-50 hover:text-purple-600 transition-colors"
+                    >
+                      💍 Jewelry
+                    </Link>
+                    <Link
+                      to="/shop/clothing"
+                      className="block px-4 py-3 text-gray-700 hover:bg-purple-50 hover:text-purple-600 transition-colors"
+                    >
+                      👗 Clothing
+                    </Link>
+                    <Link
+                      to="/shop/beauty"
+                      className="block px-4 py-3 text-gray-700 hover:bg-purple-50 hover:text-purple-600 transition-colors"
+                    >
+                      💄 Beauty
+                    </Link>
+                    <Link
+                      to="/shop/shoes-accessories"
+                      className="block px-4 py-3 text-gray-700 hover:bg-purple-50 hover:text-purple-600 transition-colors"
+                    >
+                      👜 Accessories
+                    </Link>
+                  </div>
+                </div>
                 <Link
                   to="/about"
-                  className="hover:text-primary transition-colors"
+                  className="text-gray-700 hover:text-purple-600 font-medium transition-colors"
                 >
-                  ABOUT
+                  About
                 </Link>
                 <Link
                   to="/contact"
-                  className="hover:text-primary transition-colors"
+                  className="text-gray-700 hover:text-purple-600 font-medium transition-colors"
                 >
-                  CONTACT
+                  Contact
                 </Link>
               </div>
             </div>
+
             <div className="flex items-center space-x-4">
-              <Button variant="ghost" size="sm">
-                <Search className="w-4 h-4" />
+              <Button
+                onClick={() =>
+                  window.open(
+                    "https://lillys-fashion-couture.myshopify.com",
+                    "_blank",
+                  )
+                }
+                className="bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white px-4 py-2 rounded-lg font-semibold shadow-lg"
+              >
+                🛒 Shopify
               </Button>
-              <Button variant="ghost" size="sm">
-                <ShoppingBag className="w-4 h-4" />
-              </Button>
-              <Button variant="ghost" size="sm" className="lg:hidden">
-                <Menu className="w-4 h-4" />
-              </Button>
-              <Button size="sm" className="hidden lg:inline-flex">
-                Book Consultation
+
+              <ShoppingCart
+                cartItems={cartItems}
+                onUpdateQuantity={updateQuantity}
+                onRemoveItem={removeItem}
+                onCheckout={handleCheckout}
+              />
+
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => setShowMobileMenu(true)}
+                className="lg:hidden"
+              >
+                <Menu className="w-5 h-5" />
               </Button>
             </div>
           </div>
         </div>
       </nav>
 
-      {/* Hero Section */}
-      <section className="py-24 bg-gradient-to-br from-pink-50 via-purple-50 to-pink-100 mt-20">
+      {/* Header Section */}
+      <section className="pt-32 pb-16 relative">
         <div className="container mx-auto px-6">
           <div className="flex items-center mb-8">
-            <Link to="/" className="mr-4">
-              <Button variant="ghost" size="sm">
+            <Link to="/">
+              <Button variant="ghost" className="mr-4">
                 <ArrowLeft className="mr-2 w-4 h-4" />
                 Back to Home
               </Button>
             </Link>
           </div>
 
-          <div className="text-center mb-12">
-            <h1 className="text-5xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-pink-600 to-purple-600 bg-clip-text text-transparent">
-              Our Collections
+          <div className="text-center max-w-4xl mx-auto mb-16">
+            <Badge className="mb-6 bg-gradient-to-r from-purple-600 to-pink-600 text-white px-6 py-2 text-lg">
+              ✨ Curated Collections
+            </Badge>
+            <h1 className="text-5xl md:text-7xl font-bold mb-8 bg-gradient-to-r from-purple-800 to-pink-800 bg-clip-text text-transparent">
+              Collections
             </h1>
-            <p className="text-xl text-gray-700 max-w-3xl mx-auto">
-              Discover our carefully curated collections, each piece
-              representing the pinnacle of craftsmanship and timeless elegance.
-              From formal wear to casual luxury, find your perfect expression of
-              style.
+            <p className="text-xl text-gray-600 max-w-2xl mx-auto leading-relaxed">
+              Discover our carefully curated collections, each telling a unique
+              story of elegance, style, and sophistication.
             </p>
           </div>
 
-          <div className="flex justify-center mb-12">
-            <div className="flex items-center space-x-4">
-              <Button
-                variant="outline"
-                size="sm"
-                className="border-primary/30 hover:bg-primary/10"
-              >
-                <Filter className="mr-2 w-4 h-4" />
-                Filter by Category
-              </Button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Collections Grid */}
-      <section className="py-20">
-        <div className="container mx-auto px-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {/* Textured Elegance Collection */}
-            <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-gradient-to-br from-pink-50 to-rose-100">
-              <div className="relative overflow-hidden">
-                <img
-                  src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F9f9f5e0484a343fe810daef579fa8ac1?format=webp&width=800"
-                  alt="Burgundy textured handbag"
-                  className="w-full h-80 object-contain group-hover:scale-105 transition-transform duration-500 p-8"
-                  style={{
-                    filter: "brightness(1.2) contrast(1.3) saturate(1.1)",
-                    mixBlendMode: "multiply",
-                    backgroundColor: "transparent",
-                  }}
+          {/* Search and Filter Bar */}
+          <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-6 mb-12 shadow-xl">
+            <div className="flex flex-col lg:flex-row gap-6 items-center">
+              <div className="relative flex-1">
+                <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
+                <Input
+                  placeholder="Search collections..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="pl-12 py-3 text-lg rounded-xl border-2 border-gray-200 focus:border-purple-500"
                 />
-                <div className="absolute top-4 left-4">
-                  <Badge className="bg-pink-500 text-white">
-                    👜 New Collection
-                  </Badge>
-                </div>
-                <div className="absolute top-4 right-4 flex space-x-2">
-                  <Button size="sm" variant="secondary" className="h-8 w-8 p-0">
-                    <Heart className="w-4 h-4" />
-                  </Button>
-                  <Button size="sm" variant="secondary" className="h-8 w-8 p-0">
-                    <Eye className="w-4 h-4" />
-                  </Button>
-                </div>
               </div>
-              <CardContent className="p-6">
-                <div className="flex justify-between items-start mb-2">
-                  <h3 className="text-xl font-semibold">Textured Elegance</h3>
-                  <span className="text-lg font-bold text-pink-600">
-                    From $1,850
-                  </span>
-                </div>
-                <p className="text-gray-600 mb-4">
-                  Sophisticated handbags featuring unique textures and premium
-                  materials, designed for the modern woman who values both style
-                  and functionality.
-                </p>
-                <div className="flex space-x-2 mb-4">
-                  <Badge variant="outline">Handbags</Badge>
-                  <Badge variant="outline">Luxury</Badge>
-                  <Badge variant="outline">Textured</Badge>
-                </div>
-                <Link to="/shop/shoes-accessories">
-                  <Button className="w-full bg-gradient-to-r from-pink-500 to-rose-600 hover:from-pink-600 hover:to-rose-700">
-                    Explore Collection
-                  </Button>
-                </Link>
-              </CardContent>
-            </Card>
 
-            {/* Protective Luxury Collection */}
-            <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-gradient-to-br from-purple-50 to-violet-100">
-              <div className="relative overflow-hidden">
-                <img
-                  src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F58b088204c5941629cce86cf5b2878f9?format=webp&width=800"
-                  alt="Gold clover necklace jewelry"
-                  className="w-full h-80 object-contain group-hover:scale-105 transition-transform duration-500 p-8"
-                  style={{
-                    filter: "brightness(1.2) contrast(1.3) saturate(1.1)",
-                    mixBlendMode: "multiply",
-                    backgroundColor: "transparent",
-                  }}
-                />
-                <div className="absolute top-4 left-4">
-                  <Badge className="bg-purple-500 text-white">
-                    ✨ Bestseller
-                  </Badge>
-                </div>
-                <div className="absolute top-4 right-4 flex space-x-2">
-                  <Button size="sm" variant="secondary" className="h-8 w-8 p-0">
-                    <Heart className="w-4 h-4" />
-                  </Button>
-                  <Button size="sm" variant="secondary" className="h-8 w-8 p-0">
-                    <Eye className="w-4 h-4" />
-                  </Button>
-                </div>
-              </div>
-              <CardContent className="p-6">
-                <div className="flex justify-between items-start mb-2">
-                  <h3 className="text-xl font-semibold">Protective Luxury</h3>
-                  <span className="text-lg font-bold text-purple-600">
-                    From $890
-                  </span>
-                </div>
-                <p className="text-gray-600 mb-4">
-                  Exquisite protective jewelry featuring evil eye designs and
-                  spiritual motifs, combining ancient wisdom with elegant luxury
-                  craftsmanship.
-                </p>
-                <div className="flex space-x-2 mb-4">
-                  <Badge variant="outline">Jewelry</Badge>
-                  <Badge variant="outline">Protection</Badge>
-                  <Badge variant="outline">Spiritual</Badge>
-                </div>
-                <Link to="/shop/jewelry">
-                  <Button className="w-full bg-gradient-to-r from-purple-500 to-violet-600 hover:from-purple-600 hover:to-violet-700">
-                    Explore Collection
-                  </Button>
-                </Link>
-              </CardContent>
-            </Card>
-
-            {/* Silk & Lace Collection */}
-            <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-gradient-to-br from-rose-50 to-pink-100">
-              <div className="relative overflow-hidden">
-                <img
-                  src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F98c9162090064a05a85343bf31be8930?format=webp&width=800"
-                  alt="Blue evil eye protective bracelet"
-                  className="w-full h-80 object-contain group-hover:scale-105 transition-transform duration-500 p-8"
-                  style={{
-                    filter: "brightness(1.2) contrast(1.3) saturate(1.1)",
-                    mixBlendMode: "multiply",
-                    backgroundColor: "transparent",
-                  }}
-                />
-                <div className="absolute top-4 left-4">
-                  <Badge className="bg-rose-500 text-white">💕 Intimate</Badge>
-                </div>
-                <div className="absolute top-4 right-4 flex space-x-2">
-                  <Button size="sm" variant="secondary" className="h-8 w-8 p-0">
-                    <Heart className="w-4 h-4" />
-                  </Button>
-                  <Button size="sm" variant="secondary" className="h-8 w-8 p-0">
-                    <Eye className="w-4 h-4" />
-                  </Button>
-                </div>
-              </div>
-              <CardContent className="p-6">
-                <div className="flex justify-between items-start mb-2">
-                  <h3 className="text-xl font-semibold">Silk & Lace</h3>
-                  <span className="text-lg font-bold text-rose-600">
-                    From $125
-                  </span>
-                </div>
-                <p className="text-gray-600 mb-4">
-                  Luxurious intimate apparel crafted from the finest silks and
-                  delicate laces, designed for comfort, elegance, and feminine
-                  confidence.
-                </p>
-                <div className="flex space-x-2 mb-4">
-                  <Badge variant="outline">Lingerie</Badge>
-                  <Badge variant="outline">Silk</Badge>
-                  <Badge variant="outline">Luxury</Badge>
-                </div>
-                <Link to="/shop/clothing">
-                  <Button className="w-full bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700">
-                    Explore Collection
-                  </Button>
-                </Link>
-              </CardContent>
-            </Card>
-
-            {/* Athletic Chic Collection */}
-            <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-gradient-to-br from-blue-50 to-indigo-100">
-              <div className="relative overflow-hidden">
-                <img
-                  src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Ff3a40d7520804d348e817d35756fc207?format=webp&width=800"
-                  alt="Blue patterned designer leggings"
-                  className="w-full h-80 object-contain group-hover:scale-105 transition-transform duration-500 p-8"
-                  style={{
-                    filter: "brightness(1.2) contrast(1.3) saturate(1.1)",
-                    mixBlendMode: "multiply",
-                    backgroundColor: "transparent",
-                  }}
-                />
-                <div className="absolute top-4 left-4">
-                  <Badge className="bg-indigo-500 text-white">🏃‍♀️ Active</Badge>
-                </div>
-                <div className="absolute top-4 right-4 flex space-x-2">
-                  <Button size="sm" variant="secondary" className="h-8 w-8 p-0">
-                    <Heart className="w-4 h-4" />
-                  </Button>
-                  <Button size="sm" variant="secondary" className="h-8 w-8 p-0">
-                    <Eye className="w-4 h-4" />
-                  </Button>
-                </div>
-              </div>
-              <CardContent className="p-6">
-                <div className="flex justify-between items-start mb-2">
-                  <h3 className="text-xl font-semibold">Athletic Chic</h3>
-                  <span className="text-lg font-bold text-indigo-600">
-                    From $285
-                  </span>
-                </div>
-                <p className="text-gray-600 mb-4">
-                  High-performance activewear with artistic patterns and premium
-                  fabrics, bridging the gap between fitness and fashion.
-                </p>
-                <div className="flex space-x-2 mb-4">
-                  <Badge variant="outline">Activewear</Badge>
-                  <Badge variant="outline">Performance</Badge>
-                  <Badge variant="outline">Artistic</Badge>
-                </div>
-                <Link to="/shop/clothing">
-                  <Button className="w-full bg-gradient-to-r from-indigo-500 to-blue-600 hover:from-indigo-600 hover:to-blue-700">
-                    Explore Collection
-                  </Button>
-                </Link>
-              </CardContent>
-            </Card>
-
-            {/* Gemstone Luxury Collection */}
-            <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-gradient-to-br from-teal-50 to-emerald-100">
-              <div className="relative overflow-hidden">
-                <img
-                  src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F30c05568e663495381159e3834a93778?format=webp&width=800"
-                  alt="Gold and teal jewelry bracelet"
-                  className="w-full h-80 object-contain group-hover:scale-105 transition-transform duration-500 p-8"
-                  style={{
-                    filter: "brightness(1.2) contrast(1.3) saturate(1.1)",
-                    mixBlendMode: "multiply",
-                    backgroundColor: "transparent",
-                  }}
-                />
-                <div className="absolute top-4 left-4">
-                  <Badge className="bg-teal-500 text-white">💎 Precious</Badge>
-                </div>
-                <div className="absolute top-4 right-4 flex space-x-2">
-                  <Button size="sm" variant="secondary" className="h-8 w-8 p-0">
-                    <Heart className="w-4 h-4" />
-                  </Button>
-                  <Button size="sm" variant="secondary" className="h-8 w-8 p-0">
-                    <Eye className="w-4 h-4" />
-                  </Button>
-                </div>
-              </div>
-              <CardContent className="p-6">
-                <div className="flex justify-between items-start mb-2">
-                  <h3 className="text-xl font-semibold">Gemstone Luxury</h3>
-                  <span className="text-lg font-bold text-teal-600">
-                    From $1,200
-                  </span>
-                </div>
-                <p className="text-gray-600 mb-4">
-                  Exquisite jewelry featuring precious metals and stunning
-                  gemstones, each piece carefully crafted to complement your
-                  couture wardrobe.
-                </p>
-                <div className="flex space-x-2 mb-4">
-                  <Badge variant="outline">Jewelry</Badge>
-                  <Badge variant="outline">Gemstones</Badge>
-                  <Badge variant="outline">Gold</Badge>
-                </div>
-                <Link to="/shop/jewelry">
-                  <Button className="w-full bg-gradient-to-r from-teal-500 to-emerald-600 hover:from-teal-600 hover:to-emerald-700">
-                    Explore Collection
-                  </Button>
-                </Link>
-              </CardContent>
-            </Card>
-
-            {/* Clover Collection */}
-            <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-gradient-to-br from-amber-50 to-yellow-100">
-              <div className="relative overflow-hidden">
-                <img
-                  src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F58b088204c5941629cce86cf5b2878f9?format=webp&width=800"
-                  alt="White gold clover necklace"
-                  className="w-full h-80 object-contain group-hover:scale-105 transition-transform duration-500 p-8"
-                  style={{
-                    filter: "brightness(1.2) contrast(1.3) saturate(1.1)",
-                    mixBlendMode: "multiply",
-                    backgroundColor: "transparent",
-                  }}
-                />
-                <div className="absolute top-4 left-4">
-                  <Badge className="bg-amber-500 text-white">🍀 Lucky</Badge>
-                </div>
-                <div className="absolute top-4 right-4 flex space-x-2">
-                  <Button size="sm" variant="secondary" className="h-8 w-8 p-0">
-                    <Heart className="w-4 h-4" />
-                  </Button>
-                  <Button size="sm" variant="secondary" className="h-8 w-8 p-0">
-                    <Eye className="w-4 h-4" />
-                  </Button>
-                </div>
-              </div>
-              <CardContent className="p-6">
-                <div className="flex justify-between items-start mb-2">
-                  <h3 className="text-xl font-semibold">Four Leaf Clover</h3>
-                  <span className="text-lg font-bold text-amber-600">
-                    From $650
-                  </span>
-                </div>
-                <p className="text-gray-600 mb-4">
-                  Elegant clover-inspired jewelry symbolizing luck and
-                  prosperity, crafted in precious metals with meticulous
-                  attention to detail.
-                </p>
-                <div className="flex space-x-2 mb-4">
-                  <Badge variant="outline">Jewelry</Badge>
-                  <Badge variant="outline">Clover</Badge>
-                  <Badge variant="outline">Lucky</Badge>
-                </div>
-                <Link to="/shop/jewelry">
-                  <Button className="w-full bg-gradient-to-r from-amber-500 to-yellow-600 hover:from-amber-600 hover:to-yellow-700">
-                    Explore Collection
-                  </Button>
-                </Link>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="py-24 bg-gradient-to-br from-pink-100 via-purple-100 to-rose-100 relative overflow-hidden">
-        <div className="container mx-auto px-6 text-center">
-          <h2 className="text-4xl font-bold mb-6 bg-gradient-to-r from-pink-600 to-purple-600 bg-clip-text text-transparent">
-            Need Something Unique?
-          </h2>
-          <p className="text-xl text-gray-700 mb-8 max-w-2xl mx-auto">
-            Can't find exactly what you're looking for? Our bespoke design
-            service creates one-of-a-kind pieces tailored specifically to your
-            vision.
-          </p>
-          <Button
-            size="lg"
-            className="bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 shadow-lg"
-          >
-            Start Custom Design
-          </Button>
-        </div>
-      </section>
-
-      {/* Footer */}
-      <footer className="bg-gradient-to-br from-purple-900 to-pink-900 text-white">
-        <div className="container mx-auto px-6 py-16">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
-            <div className="md:col-span-2">
-              <h3 className="text-3xl font-bold mb-6 bg-gradient-to-r from-pink-200 to-purple-200 bg-clip-text text-transparent">
-                LILLY'S FASHION COUTURE
-              </h3>
-              <p className="text-lg opacity-90 mb-6 max-w-md">
-                Creating timeless elegance through floral-inspired fashion,
-                luxury jewelry, and exceptional craftsmanship since 1985.
-              </p>
-              <div className="flex space-x-4">
-                <Button
-                  variant="outline"
-                  size="sm"
-                  className="border-pink-300/30 text-pink-200 hover:bg-pink-200 hover:text-purple-900"
+              <div className="flex gap-4 items-center">
+                <select
+                  value={selectedCategory}
+                  onChange={(e) => setSelectedCategory(e.target.value)}
+                  className="px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-purple-500 bg-white"
                 >
-                  Follow Us
-                </Button>
+                  <option value="all">All Categories</option>
+                  <option value="clothing">Clothing</option>
+                  <option value="jewelry">Jewelry</option>
+                  <option value="beauty">Beauty</option>
+                  <option value="accessories">Accessories</option>
+                  <option value="seasonal">Seasonal</option>
+                  <option value="bridal">Bridal</option>
+                </select>
+
+                <div className="flex bg-gray-100 rounded-lg p-1">
+                  <Button
+                    variant={viewMode === "grid" ? "default" : "ghost"}
+                    size="sm"
+                    onClick={() => setViewMode("grid")}
+                    className="px-3 py-2"
+                  >
+                    <Grid className="w-4 h-4" />
+                  </Button>
+                  <Button
+                    variant={viewMode === "list" ? "default" : "ghost"}
+                    size="sm"
+                    onClick={() => setViewMode("list")}
+                    className="px-3 py-2"
+                  >
+                    <List className="w-4 h-4" />
+                  </Button>
+                </div>
               </div>
             </div>
-
-            <div>
-              <h4 className="text-lg font-semibold mb-6 text-pink-200">
-                Collections
-              </h4>
-              <ul className="space-y-3">
-                <li>
-                  <a
-                    href="#"
-                    className="opacity-75 hover:opacity-100 hover:text-pink-200 transition-all"
-                  >
-                    Textured Elegance
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#"
-                    className="opacity-75 hover:opacity-100 hover:text-pink-200 transition-all"
-                  >
-                    Protective Luxury
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#"
-                    className="opacity-75 hover:opacity-100 hover:text-pink-200 transition-all"
-                  >
-                    Silk & Lace
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#"
-                    className="opacity-75 hover:opacity-100 hover:text-pink-200 transition-all"
-                  >
-                    Athletic Chic
-                  </a>
-                </li>
-              </ul>
-            </div>
-
-            <div>
-              <h4 className="text-lg font-semibold mb-6 text-purple-200">
-                Contact
-              </h4>
-              <ul className="space-y-3 opacity-75">
-                <li>123 Blossom Boulevard</li>
-                <li>New York, NY 10001</li>
-                <li>+1 (555) 123-ROSE</li>
-                <li>bloom@lillysfashion.com</li>
-              </ul>
-            </div>
-          </div>
-
-          <div className="border-t border-white/20 mt-12 pt-8 text-center opacity-75">
-            <p>
-              &copy; 2024 Lilly's Fashion Couture. Where elegance blooms. All
-              rights reserved.
-            </p>
           </div>
         </div>
-      </footer>
+      </section>
+
+      {/* Featured Collections */}
+      <section className="pb-12">
+        <div className="container mx-auto px-6">
+          <h2 className="text-3xl font-bold mb-8 text-gray-800">
+            Featured Collections
+          </h2>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16">
+            {filteredCollections
+              .filter((collection) => collection.featured)
+              .slice(0, 2)
+              .map((collection) => (
+                <Card
+                  key={collection.id}
+                  className="group overflow-hidden shadow-2xl hover:shadow-3xl transition-all duration-500 border-0 cursor-pointer bg-gradient-to-br from-white to-gray-50"
+                >
+                  <div className="relative h-80 overflow-hidden">
+                    <div
+                      className={`w-full h-full bg-gradient-to-br ${collection.gradient} flex items-center justify-center`}
+                    >
+                      <span className="text-9xl opacity-80">
+                        {collection.image}
+                      </span>
+                    </div>
+                    <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-all duration-300" />
+                    <div className="absolute top-6 left-6">
+                      <Badge className="bg-white/90 text-gray-800 px-4 py-2">
+                        Featured
+                      </Badge>
+                    </div>
+                    <div className="absolute bottom-6 right-6">
+                      <Button className="bg-white/90 text-gray-800 hover:bg-white shadow-lg">
+                        View Collection <ArrowRight className="ml-2 w-4 h-4" />
+                      </Button>
+                    </div>
+                  </div>
+                  <CardContent className="p-8">
+                    <h3 className="text-2xl font-bold mb-3 text-gray-800">
+                      {collection.name}
+                    </h3>
+                    <p className="text-gray-600 mb-4 text-lg leading-relaxed">
+                      {collection.description}
+                    </p>
+                    <div className="flex items-center justify-between">
+                      <span className="text-lg font-semibold text-purple-600">
+                        {collection.items} items
+                      </span>
+                      <div className="flex items-center space-x-2">
+                        <Button variant="ghost" size="sm">
+                          <Heart className="w-4 h-4" />
+                        </Button>
+                        <Button variant="ghost" size="sm">
+                          <Eye className="w-4 h-4" />
+                        </Button>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+          </div>
+        </div>
+      </section>
+
+      {/* All Collections */}
+      <section className="pb-20">
+        <div className="container mx-auto px-6">
+          <h2 className="text-3xl font-bold mb-8 text-gray-800">
+            All Collections
+          </h2>
+
+          {viewMode === "grid" ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {filteredCollections.map((collection) => (
+                <Card
+                  key={collection.id}
+                  className="group overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-500 border-0 cursor-pointer"
+                >
+                  <div className="relative h-64 overflow-hidden">
+                    <div
+                      className={`w-full h-full bg-gradient-to-br ${collection.gradient} flex items-center justify-center`}
+                    >
+                      <span className="text-6xl opacity-80">
+                        {collection.image}
+                      </span>
+                    </div>
+                    <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-all duration-300" />
+                    {collection.featured && (
+                      <div className="absolute top-4 left-4">
+                        <Badge className="bg-white/90 text-gray-800">
+                          Featured
+                        </Badge>
+                      </div>
+                    )}
+                    <div className="absolute top-4 right-4">
+                      <Button variant="ghost" size="sm" className="bg-white/80">
+                        <Heart className="w-4 h-4" />
+                      </Button>
+                    </div>
+                  </div>
+                  <CardContent className="p-6">
+                    <h3 className="text-xl font-bold mb-2 text-gray-800">
+                      {collection.name}
+                    </h3>
+                    <p className="text-gray-600 mb-4">
+                      {collection.description}
+                    </p>
+                    <div className="flex items-center justify-between">
+                      <span className="font-semibold text-purple-600">
+                        {collection.items} items
+                      </span>
+                      <Button
+                        size="sm"
+                        className="bg-purple-600 hover:bg-purple-700"
+                      >
+                        View <ArrowRight className="ml-1 w-3 h-3" />
+                      </Button>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          ) : (
+            <div className="space-y-6">
+              {filteredCollections.map((collection) => (
+                <Card
+                  key={collection.id}
+                  className="group overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 border-0 cursor-pointer"
+                >
+                  <div className="flex items-center p-6">
+                    <div
+                      className={`w-24 h-24 bg-gradient-to-br ${collection.gradient} rounded-xl flex items-center justify-center mr-6`}
+                    >
+                      <span className="text-3xl">{collection.image}</span>
+                    </div>
+                    <div className="flex-1">
+                      <div className="flex items-start justify-between">
+                        <div>
+                          <h3 className="text-xl font-bold mb-2 text-gray-800">
+                            {collection.name}
+                          </h3>
+                          <p className="text-gray-600 mb-3">
+                            {collection.description}
+                          </p>
+                          <div className="flex items-center space-x-4">
+                            <span className="font-semibold text-purple-600">
+                              {collection.items} items
+                            </span>
+                            {collection.featured && (
+                              <Badge className="bg-purple-100 text-purple-800">
+                                Featured
+                              </Badge>
+                            )}
+                          </div>
+                        </div>
+                        <div className="flex items-center space-x-2">
+                          <Button variant="ghost" size="sm">
+                            <Heart className="w-4 h-4" />
+                          </Button>
+                          <Button
+                            size="sm"
+                            className="bg-purple-600 hover:bg-purple-700"
+                          >
+                            View Collection
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </Card>
+              ))}
+            </div>
+          )}
+
+          {filteredCollections.length === 0 && (
+            <div className="text-center py-20">
+              <div className="text-6xl mb-6">🔍</div>
+              <h3 className="text-2xl font-bold mb-4 text-gray-800">
+                No collections found
+              </h3>
+              <p className="text-gray-600 max-w-md mx-auto">
+                Try adjusting your search terms or filters to find what you're
+                looking for.
+              </p>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* Call to Action */}
+      <section className="py-20 bg-gradient-to-r from-purple-900 to-pink-900">
+        <div className="container mx-auto px-6 text-center text-white">
+          <h2 className="text-4xl font-bold mb-6">
+            Can't Find What You're Looking For?
+          </h2>
+          <p className="text-xl mb-8 max-w-2xl mx-auto opacity-90">
+            Explore our individual shop categories or contact us for
+            personalized recommendations.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Button
+              onClick={() => (window.location.href = "/shop/jewelry")}
+              className="bg-white text-purple-900 hover:bg-gray-100 px-8 py-3 rounded-lg font-semibold"
+            >
+              Browse All Products
+            </Button>
+            <Button
+              onClick={() => (window.location.href = "/contact")}
+              variant="outline"
+              className="border-white text-white hover:bg-white hover:text-purple-900 px-8 py-3 rounded-lg font-semibold"
+            >
+              Contact Us
+            </Button>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
