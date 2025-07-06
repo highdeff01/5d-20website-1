@@ -499,7 +499,7 @@ function Index() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-6 lg:gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 md:gap-8 lg:gap-10">
             {/* Black Elegant Dress - Clothing */}
             <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-gradient-to-br from-gray-50 to-slate-100 relative cursor-move">
               <div className="relative overflow-hidden">
@@ -924,7 +924,7 @@ function Index() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 lg:gap-8">
             {/* Repeat the same products with "New" badges and different styling */}
             <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-pink-50/50 relative cursor-move">
               <div className="relative overflow-hidden">
@@ -1257,7 +1257,7 @@ function Index() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 xl:gap-8">
+          <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 xl:gap-10">
             {/* Jewelry */}
             <Card className="group overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-gradient-to-br from-purple-50 to-violet-100 relative">
               <div className="p-8 h-96 flex flex-col justify-between relative overflow-hidden">
