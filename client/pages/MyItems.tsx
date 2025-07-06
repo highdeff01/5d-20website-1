@@ -369,6 +369,46 @@ export default function MyItems() {
             </div>
           </div>
 
+          {/* Tabs for Products and Collections */}
+          <div className="flex items-center justify-between mb-6">
+            <div className="flex space-x-1 bg-gray-100 rounded-lg p-1">
+              <Button
+                variant={activeTab === "products" ? "default" : "ghost"}
+                size="sm"
+                onClick={() => setActiveTab("products")}
+                className="rounded-md"
+              >
+                <Package className="w-4 h-4 mr-2" />
+                Products
+              </Button>
+              {isUserMember && (
+                <Button
+                  variant={activeTab === "collections" ? "default" : "ghost"}
+                  size="sm"
+                  onClick={() => setActiveTab("collections")}
+                  className="rounded-md"
+                >
+                  <Collection className="w-4 h-4 mr-2" />
+                  Collections
+                  <Badge className="ml-2 bg-purple-600 text-white">
+                    <Crown className="w-3 h-3 mr-1" />
+                    Member
+                  </Badge>
+                </Button>
+              )}
+            </div>
+
+            {activeTab === "collections" && isUserMember && (
+              <Button
+                onClick={() => setShowCreateCollection(true)}
+                className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white"
+              >
+                <Plus className="w-4 h-4 mr-2" />
+                Create Collection
+              </Button>
+            )}
+          </div>
+
           {/* Controls */}
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center space-y-4 sm:space-y-0 mb-8">
             <div className="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
