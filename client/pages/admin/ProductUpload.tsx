@@ -104,10 +104,17 @@ export default function ProductUpload() {
   const [uploadType, setUploadType] = useState<"csv" | "folder" | "images">(
     "csv",
   );
+  const [duplicateProducts, setDuplicateProducts] = useState<any[]>([]);
+  const [showDuplicates, setShowDuplicates] = useState(false);
+  const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
+  const [selectionMode, setSelectionMode] = useState<
+    "single" | "multiple" | "folder"
+  >("folder");
   const fileInputRef = useRef<HTMLInputElement>(null);
   const bulkFileInputRef = useRef<HTMLInputElement>(null);
   const folderInputRef = useRef<HTMLInputElement>(null);
   const imageInputRef = useRef<HTMLInputElement>(null);
+  const multipleInputRef = useRef<HTMLInputElement>(null);
 
   const { cartItems, updateQuantity, removeItem, handleCheckout } =
     useShoppingCart();
