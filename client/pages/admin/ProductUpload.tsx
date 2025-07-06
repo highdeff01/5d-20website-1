@@ -1976,7 +1976,15 @@ export default function ProductUpload() {
 
   const handleNext = () => {
     if (validateStep(currentStep)) {
-      setCurrentStep((prev) => Math.min(prev + 1, 3));
+      const nextStep = Math.min(currentStep + 1, 3);
+      setCurrentStep(nextStep);
+
+      // Auto-trigger file selection when entering Step 2 (Images & Design)
+      if (nextStep === 2 && formData.images.length === 0) {
+        setTimeout(() => {
+          fileInputRef.current?.click();
+        }, 500);
+      }
     }
   };
 
