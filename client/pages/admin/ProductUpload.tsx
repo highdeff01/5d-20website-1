@@ -3384,10 +3384,12 @@ export default function ProductUpload() {
                               >
                                 <Camera className="w-12 h-12 sm:w-16 sm:h-16 mx-auto mb-4 text-gray-400" />
                                 <p className="text-lg sm:text-xl font-medium mb-2">
-                                  Drop your images here
+                                  {formData.images.length > 0
+                                    ? "Add More Files"
+                                    : "Select Files to Upload"}
                                 </p>
                                 <p className="text-gray-500 mb-4 text-sm sm:text-base">
-                                  or click to browse
+                                  Click anywhere or drag files here
                                 </p>
                                 <Button
                                   type="button"
@@ -3396,7 +3398,9 @@ export default function ProductUpload() {
                                   className="px-4 sm:px-8 py-2 sm:py-3"
                                 >
                                   <Upload className="w-4 h-4 sm:w-5 sm:h-5 mr-2" />
-                                  Select Files (1-10)
+                                  {formData.images.length > 0
+                                    ? "Add More (1-10)"
+                                    : "Select Files (1-10)"}
                                 </Button>
                                 <input
                                   ref={fileInputRef}
