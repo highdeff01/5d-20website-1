@@ -43,6 +43,7 @@ export default function Collections() {
       name: "Haute Couture",
       description: "Exclusive designer pieces crafted with precision",
       image: "👗",
+      realImage: "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F0822c9a99e90454e90fb2668b0c76933?format=webp&width=400",
       items: 28,
       category: "clothing",
       featured: true,
@@ -54,6 +55,7 @@ export default function Collections() {
       name: "Diamond Dreams",
       description: "Luxurious diamond jewelry collections",
       image: "💍",
+      realImage: "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fec6faad76e0a4127a1b1793b6e79281f?format=webp&width=400",
       items: 45,
       category: "jewelry",
       featured: true,
@@ -65,6 +67,7 @@ export default function Collections() {
       name: "Beauty Essentials",
       description: "Premium skincare and makeup collections",
       image: "💄",
+      realImage: "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fb48aaef84c5d4e5fa9960bc14ba3849e?format=webp&width=400",
       items: 67,
       category: "beauty",
       featured: false,
@@ -76,6 +79,7 @@ export default function Collections() {
       name: "Luxury Accessories",
       description: "Statement pieces and everyday elegance",
       image: "👜",
+      realImage: "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F1856dd4a29f54d25aab2a1f95437b145?format=webp&width=400",
       items: 39,
       category: "accessories",
       featured: true,
@@ -87,6 +91,7 @@ export default function Collections() {
       name: "Home Essentials",
       description: "Comfort and style for your living space",
       image: "🏠",
+      realImage: "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F43bf2e35e44b458fb944c73fb35a5605?format=webp&width=400",
       items: 42,
       category: "home",
       featured: true,
@@ -98,6 +103,7 @@ export default function Collections() {
       name: "Bridal Collection",
       description: "Perfect pieces for your special day",
       image: "💒",
+      realImage: "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fc15060186fc94e5586b70291e8647e98?format=webp&width=400",
       items: 31,
       category: "bridal",
       featured: false,
@@ -359,9 +365,7 @@ export default function Collections() {
                   title="Mobile App"
                 >
                   <Smartphone className="w-5 h-5 text-purple-600" />
-                  <span className="hidden sm:inline text-purple-600 font-medium">
-                    App
-                  </span>
+                  <span className="hidden sm:inline text-purple-600 font-medium">App</span>
                 </Button>
               </Link>
 
@@ -549,55 +553,65 @@ export default function Collections() {
           {viewMode === "grid" ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {filteredCollections.map((collection) => (
-                <Card
-                  key={collection.id}
-                  className="group overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-500 border-0 cursor-pointer"
-                >
-                  <div className="relative h-64 overflow-hidden">
-                    <div
-                      className={`w-full h-full bg-gradient-to-br ${collection.gradient} flex items-center justify-center`}
-                    >
-                      <span className="text-6xl opacity-80">
-                        {collection.image}
-                      </span>
-                    </div>
-                    <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-all duration-300" />
-                    {collection.featured && (
-                      <div className="absolute top-4 left-4">
-                        <Badge className="bg-white/90 text-gray-800">
-                          Featured
-                        </Badge>
+                <Link key={collection.id} to={collection.link}>
+                  <Card className="group overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-500 border-0 cursor-pointer">
+                    <div className="relative h-64 overflow-hidden">
+                      <div className="relative w-full h-full">
+                        <img
+                          src={collection.realImage}
+                          alt={collection.name}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                        />
+                        <div className={`absolute inset-0 bg-gradient-to-br ${collection.gradient} opacity-50 group-hover:opacity-30 transition-opacity duration-300`} />
+                        <div className="absolute inset-0 flex items-center justify-center">
+                          <span className="text-4xl opacity-90 drop-shadow-lg">
+                            {collection.image}
+                          </span>
+                        </div>
                       </div>
-                    )}
-                    <div className="absolute top-4 right-4">
-                      <Button variant="ghost" size="sm" className="bg-white/80">
-                        <Heart className="w-4 h-4" />
-                      </Button>
+                      <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-all duration-300" />
+                      {collection.featured && (
+                        <div className="absolute top-4 left-4">
+                          <Badge className="bg-white/90 text-gray-800">
+                            Featured
+                          </Badge>
+                        </div>
+                      )}
+                      <div className="absolute top-4 right-4">
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          className="bg-white/80"
+                          onClick={(e) => e.preventDefault()}
+                        >
+                          <Heart className="w-4 h-4" />
+                        </Button>
+                      </div>
                     </div>
-                  </div>
-                  <CardContent className="p-6">
-                    <h3 className="text-xl font-bold mb-2 bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
-                      {collection.name}
-                    </h3>
-                    <p className="text-purple-600 mb-4">
-                      {collection.description}
-                    </p>
-                    <div className="flex items-center justify-between">
-                      <span className="font-semibold text-purple-600">
-                        {collection.items} items
-                      </span>
-                      <Link to={collection.link}>
+                    <CardContent className="p-6">
+                      <h3 className="text-xl font-bold mb-2 bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
+                        {collection.name}
+                      </h3>
+                      <p className="text-purple-600 mb-4">
+                        {collection.description}
+                      </p>
+                      <div className="flex items-center justify-between">
+                        <span className="font-semibold text-purple-600">
+                          {collection.items} items
+                        </span>
                         <Button
                           size="sm"
                           className="bg-purple-600 hover:bg-purple-700"
+                          onClick={(e) => e.preventDefault()}
                         >
                           View <ArrowRight className="ml-1 w-3 h-3" />
                         </Button>
-                      </Link>
-                    </div>
-                  </CardContent>
-                </Card>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </Link>
               ))}
+            </div>
             </div>
           ) : (
             <div className="space-y-6">
