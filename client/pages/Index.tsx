@@ -128,16 +128,10 @@ export default function Index() {
                 LILLY'S
               </h1>
               <div className="hidden lg:flex items-center space-x-8 text-sm font-medium">
-                <Link
-                  to="/collections"
-                  className="hover:text-primary transition-colors"
-                >
+                <Link to="/collections" className="hover:text-primary">
                   COLLECTIONS
                 </Link>
-                <Link
-                  to="/about"
-                  className="hover:text-primary transition-colors"
-                >
+                <Link to="/about" className="hover:text-primary">
                   ABOUT
                 </Link>
                 <a href="#atelier" className="hover:text-primary">
