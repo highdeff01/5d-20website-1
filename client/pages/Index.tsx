@@ -286,8 +286,8 @@ function Index() {
             </div>
             <div className="flex justify-center hidden lg:block">
               <img
-                src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F30c05568e663495381159e3834a93778?format=webp&width=800"
-                alt="Gold and teal jewelry bracelet"
+                src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F3198b030705343dbb131dc260c341306?format=webp&width=800"
+                alt="Colorful evil eye bracelet"
                 className="w-32 h-32 object-contain hover:scale-110 transition-transform duration-300 drop-shadow-lg"
                 style={{
                   filter: "brightness(0.7) contrast(1.5) saturate(1.2)",
@@ -762,7 +762,7 @@ function Index() {
                   }}
                 />
                 <div className="absolute top-4 left-4">
-                  <Badge className="bg-teal-500 text-white">🌊 Pattern</Badge>
+                  <Badge className="bg-teal-500 text-white">�� Pattern</Badge>
                 </div>
                 <div className="absolute top-4 right-4 flex space-x-2">
                   <Button
@@ -1263,8 +1263,8 @@ function Index() {
               <div className="p-8 h-96 flex flex-col justify-between relative overflow-hidden">
                 <div className="absolute top-4 right-4 opacity-60">
                   <img
-                    src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F58b088204c5941629cce86cf5b2878f9?format=webp&width=800"
-                    alt="Gold clover necklace"
+                    src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F1f6c37f90fc2472898c26d3667a06f9a?format=webp&width=800"
+                    alt="Rose gold leaf ring"
                     className="w-24 h-24 object-contain rounded-lg"
                     style={{
                       filter: "brightness(0.8) contrast(1.4) saturate(1.0)",
@@ -1383,8 +1383,8 @@ function Index() {
               <div className="p-8 h-96 flex flex-col justify-between relative overflow-hidden">
                 <div className="absolute top-4 right-4 opacity-60">
                   <img
-                    src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F9f9f5e0484a343fe810daef579fa8ac1?format=webp&width=800"
-                    alt="Luxury handbag"
+                    src="https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F1a0cb14df57a4bb2931b570136ea5010?format=webp&width=800"
+                    alt="Red luxury handbag"
                     className="w-24 h-24 object-contain rounded-lg"
                     style={{
                       filter: "brightness(0.8) contrast(1.4) saturate(1.0)",
