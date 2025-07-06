@@ -371,11 +371,19 @@ export default function Beauty() {
                     <Badge variant="outline">Luxury</Badge>
                   </div>
                   <div className="flex space-x-2">
-                    <Button className="flex-1 bg-gradient-to-r from-teal-500 to-cyan-600 hover:from-teal-600 hover:to-cyan-700">
+                    <Button
+                      className="flex-1 bg-gradient-to-r from-teal-500 to-cyan-600 hover:from-teal-600 hover:to-cyan-700"
+                      onClick={() => handleAddToCart(product)}
+                    >
                       Add to Cart
                     </Button>
-                    <Button variant="outline" size="sm" className="px-3">
-                      Ingredients
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className="px-3"
+                      onClick={() => handleProductView(product)}
+                    >
+                      Quick View
                     </Button>
                   </div>
                 </CardContent>
@@ -384,6 +392,13 @@ export default function Beauty() {
           </div>
         </div>
       </section>
+
+      {/* Product Popout */}
+      <ProductPopout
+        product={selectedProduct}
+        isOpen={showProductPopout}
+        onClose={() => setShowProductPopout(false)}
+      />
 
       {/* Footer */}
       <footer className="bg-gradient-to-br from-purple-900 to-pink-900 text-white">
