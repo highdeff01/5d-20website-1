@@ -48,6 +48,25 @@ export default function Index() {
     setTimeout(() => setAddedToCartItem(null), 3000);
   };
 
+  const handleProductView = (productData: any) => {
+    setSelectedProduct({
+      ...productData,
+      description: `${productData.name} is a premium quality item from our ${productData.category} collection. Crafted with attention to detail and using the finest materials.`,
+      features: [
+        "Premium quality materials",
+        "Expert craftsmanship",
+        "Comfortable fit",
+        "Long-lasting durability",
+        "Easy care instructions",
+      ],
+      rating: 4.8,
+      reviews: 156,
+      inStock: true,
+      originalPrice: productData.price + 50,
+    });
+    setShowProductPopout(true);
+  };
+
   return (
     <div className="min-h-screen bg-background relative overflow-hidden">
       {/* Falling Flowers Animation */}
