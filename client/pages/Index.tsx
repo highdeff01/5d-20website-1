@@ -272,13 +272,10 @@ function Index() {
                 🛒 SHOPIFY
               </div>
 
-              {/* Shopping Cart */}
-              <ShoppingCart
-                cartItems={cartItems}
-                onUpdateQuantity={updateQuantity}
-                onRemoveItem={removeItem}
-                onCheckout={handleCheckout}
-              />
+              {/* Shopping Cart - TEMPORARILY DISABLED FOR DEBUG */}
+              <div className="text-xs text-gray-500">
+                Cart: {cartItems.length || 0}
+              </div>
 
               {/* Mobile Menu Button */}
               <Button
