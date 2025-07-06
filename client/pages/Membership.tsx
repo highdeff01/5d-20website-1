@@ -607,7 +607,14 @@ export default function Membership() {
                             This Month
                           </span>
                           <span className="text-2xl font-bold text-green-600">
-                            $3,240
+                            $
+                            {(
+                              getCurrentMonthSales() +
+                              refreshData * 127.5
+                            ).toLocaleString("en-US", {
+                              minimumFractionDigits: 0,
+                              maximumFractionDigits: 0,
+                            })}
                           </span>
                         </div>
                         <div className="w-full bg-gray-200 rounded-full h-3">
