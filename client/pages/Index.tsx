@@ -83,7 +83,7 @@ function Index() {
 
       {/* Floating Elements */}
       <div className="fixed inset-0 pointer-events-none z-10">
-        <div className="lily-fall lily-1">🌹</div>
+        <div className="lily-fall lily-1">���</div>
         <div className="lily-fall lily-2">🌺</div>
         <div className="lily-fall lily-3">🌻</div>
         <div className="lily-fall lily-4">🌷</div>
@@ -337,6 +337,92 @@ function Index() {
                 <Play className="mr-2 w-5 h-5" />
                 Watch Story
               </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Lilly's Showcase Slideshow */}
+      <section className="py-16 relative overflow-hidden">
+        <div className="container mx-auto px-6">
+          <div className="text-center mb-12">
+            <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-purple-800 to-pink-800 bg-clip-text text-transparent">
+              Discover Lilly's World
+            </h2>
+            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+              Immerse yourself in our curated collection of luxury fashion and
+              lifestyle
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div className="relative">
+              <div className="bg-gradient-to-br from-purple-100 via-pink-100 to-purple-200 rounded-3xl p-8 shadow-2xl">
+                <img
+                  src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?ixlib=rb-4.0.3&w=600&h=400&fit=crop"
+                  alt="Lilly's Fashion Showcase"
+                  className="w-full h-80 object-cover rounded-2xl shadow-lg"
+                />
+                <div className="absolute -top-4 -right-4 w-24 h-24 bg-gradient-to-br from-pink-400 to-purple-500 rounded-full flex items-center justify-center text-3xl shadow-xl animate-pulse">
+                  ✨
+                </div>
+              </div>
+            </div>
+
+            <div className="space-y-8">
+              <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-purple-200">
+                <div className="flex items-center space-x-4 mb-4">
+                  <div className="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-500 rounded-xl flex items-center justify-center text-2xl">
+                    👗
+                  </div>
+                  <div>
+                    <h3 className="text-xl font-bold text-purple-800">
+                      Premium Fashion
+                    </h3>
+                    <p className="text-purple-600">Curated luxury pieces</p>
+                  </div>
+                </div>
+                <p className="text-gray-700">
+                  Explore our handpicked collection of designer clothing,
+                  accessories, and jewelry that defines modern elegance.
+                </p>
+              </div>
+
+              <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-pink-200">
+                <div className="flex items-center space-x-4 mb-4">
+                  <div className="w-12 h-12 bg-gradient-to-br from-pink-500 to-purple-500 rounded-xl flex items-center justify-center text-2xl">
+                    💎
+                  </div>
+                  <div>
+                    <h3 className="text-xl font-bold text-pink-800">
+                      Exquisite Jewelry
+                    </h3>
+                    <p className="text-pink-600">Timeless elegance</p>
+                  </div>
+                </div>
+                <p className="text-gray-700">
+                  Discover stunning jewelry pieces that add sophistication and
+                  glamour to every occasion.
+                </p>
+              </div>
+
+              <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-purple-200">
+                <div className="flex items-center space-x-4 mb-4">
+                  <div className="w-12 h-12 bg-gradient-to-br from-purple-500 to-blue-500 rounded-xl flex items-center justify-center text-2xl">
+                    🏠
+                  </div>
+                  <div>
+                    <h3 className="text-xl font-bold text-purple-800">
+                      Lifestyle & Home
+                    </h3>
+                    <p className="text-purple-600">Elevate your space</p>
+                  </div>
+                </div>
+                <p className="text-gray-700">
+                  Transform your living space with our carefully selected home
+                  decor and lifestyle products.
+                </p>
+              </div>
             </div>
           </div>
         </div>
