@@ -3311,20 +3311,21 @@ export default function ProductUpload() {
                                   className="px-4 sm:px-8 py-2 sm:py-3"
                                 >
                                   <Upload className="w-4 h-4 sm:w-5 sm:h-5 mr-2" />
-                                  Choose Images
+                                  Select Files (1-10)
                                 </Button>
                                 <input
                                   ref={fileInputRef}
                                   type="file"
                                   multiple
-                                  accept="image/*"
+                                  accept="*/*"
                                   className="hidden"
                                   onChange={(e) =>
                                     handleFileUpload(e.target.files)
                                   }
                                 />
                                 <p className="text-xs sm:text-sm text-gray-400 mt-2">
-                                  Supports: JPG, PNG, WebP (Max 10MB each)
+                                  Supports: All file types (Max 10MB each, 1-10
+                                  files)
                                 </p>
                               </div>
 
