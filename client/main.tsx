@@ -25,6 +25,7 @@ import Membership from "./pages/Membership";
 import Signup from "./pages/Signup";
 import Terms from "./pages/Terms";
 import Privacy from "./pages/Privacy";
+import MyItems from "./pages/MyItems";
 
 const queryClient = new QueryClient();
 
