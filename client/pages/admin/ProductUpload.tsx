@@ -2335,9 +2335,35 @@ export default function ProductUpload() {
                                             <span className="text-green-600 font-medium">
                                               ${item.price}
                                             </span>
-                                            <span className="text-purple-600">
-                                              {item.category}
-                                            </span>
+                                            <div className="flex items-center space-x-1">
+                                              <span className="text-purple-600">
+                                                {item.category}
+                                              </span>
+                                              {item.aiSuggestion && (
+                                                <Badge
+                                                  variant="outline"
+                                                  className={`text-xs ${
+                                                    item.aiSuggestion
+                                                      .confidence > 0.8
+                                                      ? "text-green-600 border-green-600"
+                                                      : item.aiSuggestion
+                                                            .confidence > 0.6
+                                                        ? "text-blue-600 border-blue-600"
+                                                        : "text-orange-600 border-orange-600"
+                                                  }`}
+                                                  title={
+                                                    item.aiSuggestion.reason
+                                                  }
+                                                >
+                                                  🧠{" "}
+                                                  {Math.round(
+                                                    item.aiSuggestion
+                                                      .confidence * 100,
+                                                  )}
+                                                  %
+                                                </Badge>
+                                              )}
+                                            </div>
                                             {item.brand && (
                                               <span className="text-blue-600">
                                                 {item.brand}
