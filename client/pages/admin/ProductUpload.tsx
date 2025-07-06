@@ -3833,9 +3833,8 @@ export default function ProductUpload() {
                               <Button
                                 type="button"
                                 variant="outline"
-                                onClick={() =>
-                                  setCurrentStep((prev) => prev - 1)
-                                }
+                                onClick={handlePrevious}
+                                disabled={currentStep === 1}
                                 className="w-full sm:w-auto"
                               >
                                 <ArrowLeft className="mr-2 w-4 h-4" />
