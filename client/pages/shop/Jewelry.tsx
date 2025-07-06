@@ -464,10 +464,10 @@ export default function Jewelry() {
                 Contact
               </h4>
               <ul className="space-y-3 opacity-75">
-                <li>123 Blossom Boulevard</li>
+                <li>123 Fashion Ave</li>
                 <li>New York, NY 10001</li>
-                <li>+1 (555) 123-ROSE</li>
-                <li>bloom@lillysfashion.com</li>
+                <li>(555) 123-4567</li>
+                <li>hello@lillys.com</li>
               </ul>
             </div>
           </div>
