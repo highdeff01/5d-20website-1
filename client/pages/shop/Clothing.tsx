@@ -12,8 +12,46 @@ import {
   Star,
 } from "lucide-react";
 import { Link } from "react-router-dom";
+import { useState } from "react";
+import ProductPopout from "@/components/ProductPopout";
+import { useShoppingCart } from "@/hooks/useShoppingCart";
 
 export default function Clothing() {
+  const [selectedProduct, setSelectedProduct] = useState<any>(null);
+  const [showProductPopout, setShowProductPopout] = useState(false);
+  const { addToCart } = useShoppingCart();
+
+  const handleProductView = (product: any) => {
+    const productData = {
+      ...product,
+      price: parseFloat(product.price.replace("$", "").replace(",", "")),
+      description: product.description,
+      features: [
+        "Premium quality fabrics",
+        "Comfortable fit and feel",
+        "Machine washable",
+        "Sustainable materials",
+        "Expert craftsmanship",
+      ],
+      inStock: true,
+      originalPrice:
+        parseFloat(product.price.replace("$", "").replace(",", "")) + 50,
+      category: "Clothing",
+    };
+    setSelectedProduct(productData);
+    setShowProductPopout(true);
+  };
+
+  const handleAddToCart = (product: any) => {
+    addToCart({
+      id: product.id.toString(),
+      name: product.name,
+      price: parseFloat(product.price.replace("$", "").replace(",", "")),
+      image: product.image,
+      category: "Clothing",
+    });
+  };
+
   const products = [
     {
       id: 1,
