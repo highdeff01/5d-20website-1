@@ -20,6 +20,7 @@ import ShoppingCart from "@/components/ShoppingCart";
 import SocialMediaPopup from "@/components/SocialMediaPopup";
 import MobileApp from "@/components/MobileApp";
 import ProductPopout from "@/components/ProductPopout";
+import ProductFilter from "@/components/ProductFilter";
 import { useShoppingCart } from "@/hooks/useShoppingCart";
 
 export default function Index() {
@@ -32,6 +33,13 @@ export default function Index() {
   const [addedToCartItem, setAddedToCartItem] = useState<string | null>(null);
   const [selectedProduct, setSelectedProduct] = useState<any>(null);
   const [showProductPopout, setShowProductPopout] = useState(false);
+  const [showFilter, setShowFilter] = useState(false);
+  const [filters, setFilters] = useState({
+    categories: [],
+    priceRange: { min: 0, max: 1000 },
+    sortBy: "featured",
+    inStockOnly: false,
+  });
 
   const { cartItems, addToCart, updateQuantity, removeItem, handleCheckout } =
     useShoppingCart();
