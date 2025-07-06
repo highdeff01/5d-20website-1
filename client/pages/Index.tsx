@@ -141,40 +141,57 @@ function Index() {
         </div>
       </div>
 
-      {/* Navigation */}
+      {/* Navigation - v2024.1208.2 FORCED UPDATE */}
       <nav className="border-b border-border/10 bg-pink-50/40 backdrop-blur-md fixed top-0 left-0 right-0 z-50">
         <div className="container mx-auto px-4 sm:px-6 py-4 sm:py-6">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-4 sm:space-x-12">
               <h1 className="text-2xl sm:text-3xl font-bold tracking-tight bg-gradient-to-r from-purple-800 to-purple-900 bg-clip-text text-transparent">
                 LILLY'S
-                {/* v2024.1208 - Latest deployment with all updates */}
+                {/* v2024.1208.2 - FORCED CACHE BUST */}
               </h1>
               <div className="hidden lg:flex items-center space-x-8 text-sm font-medium">
-                <Link to="/collections" className="hover:text-primary">
+                <Link
+                  to="/collections"
+                  className="hover:text-primary transition-colors duration-200"
+                  data-update="v2024.1208.2"
+                >
                   COLLECTIONS
                 </Link>
-                <Link to="/about" className="hover:text-primary">
+                <Link
+                  to="/about"
+                  className="hover:text-primary transition-colors duration-200"
+                  data-update="v2024.1208.2"
+                >
                   ABOUT
                 </Link>
-                <Link to="/contact" className="hover:text-primary">
+                <Link
+                  to="/contact"
+                  className="hover:text-primary transition-colors duration-200"
+                  data-update="v2024.1208.2"
+                >
                   CONTACT
                 </Link>
               </div>
             </div>
-            <div className="flex items-center space-x-4">
+            <div className="flex items-center space-x-3">
+              {/* Search Button - UPDATED */}
               <Button
                 variant="ghost"
                 size="sm"
                 onClick={() => setShowSearchInput(!showSearchInput)}
                 title="Search Products"
+                className="hover:bg-pink-100 transition-colors"
+                data-feature="search-v2024"
               >
                 <Search className="w-4 h-4" />
               </Button>
+
+              {/* Filter Button */}
               <Button
                 variant="ghost"
                 size="sm"
-                className="hidden md:flex relative"
+                className="hidden md:flex relative hover:bg-pink-100 transition-colors"
                 onClick={() => setShowFilter(true)}
               >
                 <svg
@@ -199,8 +216,10 @@ function Index() {
                   <span className="absolute -top-1 -right-1 bg-pink-500 text-white rounded-full w-3 h-3 text-xs flex items-center justify-center"></span>
                 )}
               </Button>
+
+              {/* SHOPIFY BUTTON - MAJOR UPDATE */}
               <Button
-                variant="ghost"
+                variant="default"
                 size="sm"
                 onClick={() =>
                   window.open(
@@ -209,30 +228,39 @@ function Index() {
                   )
                 }
                 title="Visit Shopify Store"
-                className="bg-green-600 hover:bg-green-700 text-white"
+                className="bg-green-600 hover:bg-green-700 text-white font-semibold px-3 py-2 shadow-md"
+                data-feature="shopify-v2024"
               >
-                <span className="text-xs">Shopify</span>
+                <span className="text-xs font-bold">🛒 Shopify</span>
               </Button>
+
+              {/* Shopping Cart */}
               <ShoppingCart
                 cartItems={cartItems}
                 onUpdateQuantity={updateQuantity}
                 onRemoveItem={removeItem}
                 onCheckout={handleCheckout}
               />
+
+              {/* Mobile Menu Button */}
               <Button
                 variant="ghost"
                 size="sm"
                 onClick={() => setShowMobileMenu(true)}
                 title="Open Menu"
-                className="lg:hidden"
+                className="lg:hidden hover:bg-pink-100 transition-colors"
+                data-feature="mobile-menu-v2024"
               >
                 <Menu className="w-4 h-4" />
               </Button>
+
+              {/* Mobile App Button */}
               <Button
                 variant="ghost"
                 size="sm"
                 onClick={() => setShowMobileApp(true)}
                 title="Open Mobile App"
+                className="hover:bg-pink-100 transition-colors"
               >
                 <Smartphone className="w-4 h-4" />
                 <span className="text-xs ml-1 hidden sm:inline">Mobile</span>
