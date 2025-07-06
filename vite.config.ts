@@ -13,10 +13,10 @@ export default defineConfig(({ mode }) => ({
     outDir: "dist/spa",
     rollupOptions: {
       output: {
-        // Better cache busting with timestamps
-        entryFileNames: "assets/[name]-[hash]-[version].js",
-        chunkFileNames: "assets/[name]-[hash]-[version].js",
-        assetFileNames: "assets/[name]-[hash]-[version].[ext]",
+        // Better cache busting with unique hashes
+        entryFileNames: "assets/[name]-[hash].js",
+        chunkFileNames: "assets/[name]-[hash].js",
+        assetFileNames: "assets/[name]-[hash].[ext]",
       },
     },
   },
