@@ -32,7 +32,7 @@ import {
   Eye,
   Heart,
   CreditCard,
-  Bank,
+  Landmark,
   Percent,
   Send,
   MessageSquare,
