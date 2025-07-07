@@ -85,14 +85,37 @@
         }
       }
 
-      /* Better responsive breakpoints */
-      @media (max-width: 640px) {
+      /* Enhanced responsive breakpoints */
+      @media (max-width: 480px) {
+        html {
+          font-size: 14px;
+        }
         body {
           font-size: 14px;
         }
+
+        /* Mobile-specific optimizations */
+        * {
+          -webkit-tap-highlight-color: rgba(139, 92, 246, 0.3);
+        }
+
+        button,
+        a {
+          min-height: 44px; /* iOS accessibility guideline */
+          min-width: 44px;
+        }
       }
 
-      @media (min-width: 641px) and (max-width: 1024px) {
+      @media (min-width: 481px) and (max-width: 768px) {
+        html {
+          font-size: 15px;
+        }
+        body {
+          font-size: 15px;
+        }
+      }
+
+      @media (min-width: 769px) and (max-width: 1024px) {
         body {
           font-size: 16px;
         }
@@ -104,10 +127,29 @@
         }
       }
 
+      /* Touch device optimizations */
+      @media (hover: none) and (pointer: coarse) {
+        button:hover {
+          transform: scale(1.05);
+          transition: transform 0.2s ease;
+        }
+      }
+
       /* Enhanced iframe compatibility for Builder.io */
       .iframe-mode {
         position: relative;
         overflow-x: hidden;
+      }
+
+      /* Mobile navigation improvements */
+      @media (max-width: 1024px) {
+        .mobile-optimized {
+          padding: 0.5rem;
+        }
+
+        .mobile-nav {
+          padding: 0.75rem 1rem;
+        }
       }
     </style>
   </head>
