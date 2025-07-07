@@ -105,9 +105,9 @@ export default function UserProfile() {
   // Redirect if not signed in
   useEffect(() => {
     if (!isSignedIn) {
-      window.location.href = "/signup";
+      navigate("/auth");
     }
-  }, [isSignedIn]);
+  }, [isSignedIn, navigate]);
 
   const handleInputChange = (field: string, value: string) => {
     setFormData((prev) => ({
