@@ -33,6 +33,7 @@ import MobileApp from "@/components/MobileApp";
 import ProductPopout from "@/components/ProductPopout";
 import ProductFilter from "@/components/ProductFilter";
 import { useShoppingCart } from "@/hooks/useShoppingCart";
+import { useUserAuth } from "@/hooks/useUserAuth";
 import BackToTop from "@/components/BackToTop";
 
 function Index() {
