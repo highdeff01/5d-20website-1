@@ -631,50 +631,62 @@ export default function Collections() {
               {filteredCollections.map((collection) => (
                 <Card
                   key={collection.id}
-                  className="group overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 border-0 cursor-pointer"
+                  className="group overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-200 cursor-pointer"
                 >
-                  <div className="flex items-center p-6">
-                    <div
-                      className={`w-24 h-24 bg-gradient-to-br ${collection.gradient} rounded-xl flex items-center justify-center mr-6`}
-                    >
-                      <span className="text-3xl">{collection.image}</span>
-                    </div>
-                    <div className="flex-1">
-                      <div className="flex items-start justify-between">
-                        <div>
-                          <h3 className="text-xl font-bold mb-2 bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
-                            {collection.name}
-                          </h3>
-                          <p className="text-purple-600 mb-3">
-                            {collection.description}
-                          </p>
-                          <div className="flex items-center space-x-4">
-                            <span className="font-semibold text-purple-600">
-                              {collection.items} items
-                            </span>
-                            {collection.featured && (
-                              <Badge className="bg-purple-100 text-purple-800">
-                                Featured
-                              </Badge>
-                            )}
+                  <Link to={collection.link} className="block">
+                    <div className="flex items-center p-6">
+                      <div className="relative w-24 h-24 mr-6 overflow-hidden rounded-lg bg-white">
+                        <img
+                          src={collection.realImage}
+                          alt={collection.name}
+                          className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                          style={{
+                            filter: "brightness(1) contrast(1) saturate(1)",
+                            objectFit: "cover",
+                          }}
+                        />
+                      </div>
+                      <div className="flex-1">
+                        <div className="flex items-start justify-between">
+                          <div>
+                            <h3 className="text-2xl font-bold mb-2 text-gray-900">
+                              {collection.name}
+                            </h3>
+                            <p className="text-gray-600 mb-3 leading-relaxed">
+                              {collection.description}
+                            </p>
+                            <div className="flex items-center space-x-4">
+                              <span className="font-semibold text-purple-600 text-sm">
+                                {collection.items} items available
+                              </span>
+                              {collection.featured && (
+                                <Badge className="bg-purple-600 text-white text-xs">
+                                  Featured Collection
+                                </Badge>
+                              )}
+                            </div>
                           </div>
-                        </div>
-                        <div className="flex items-center space-x-2">
-                          <Button variant="ghost" size="sm">
-                            <Heart className="w-4 h-4" />
-                          </Button>
-                          <Link to={collection.link}>
+                          <div className="flex items-center space-x-3 ml-4">
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              className="text-gray-500 hover:text-purple-600"
+                              onClick={(e) => e.preventDefault()}
+                            >
+                              <Heart className="w-4 h-4" />
+                            </Button>
                             <Button
                               size="sm"
-                              className="bg-purple-600 hover:bg-purple-700"
+                              className="bg-purple-600 hover:bg-purple-700 text-white px-4"
                             >
-                              View Collection
+                              Explore Collection
+                              <ArrowRight className="w-4 h-4 ml-2" />
                             </Button>
-                          </Link>
+                          </div>
                         </div>
                       </div>
                     </div>
-                  </div>
+                  </Link>
                 </Card>
               ))}
             </div>
@@ -985,7 +997,7 @@ export default function Collections() {
                       className="block text-gray-600 hover:text-purple-600 transition-colors"
                       onClick={() => setShowMobileMenu(false)}
                     >
-                      👜 Accessories
+                      �� Accessories
                     </Link>
                   </div>
                 </div>
