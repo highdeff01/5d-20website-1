@@ -679,7 +679,7 @@ export default function Membership() {
                         </CardTitle>
                       </CardHeader>
                       <CardContent>
-                        <div className="grid grid-cols-2 gap-4">
+                        <div className="grid grid-cols-2 lg:grid-cols-3 gap-3">
                           <Link to="/admin/products">
                             <Button className="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white">
                               <Upload className="w-4 h-4 mr-2" />
@@ -694,14 +694,15 @@ export default function Membership() {
                             <BarChart3 className="w-4 h-4 mr-2" />
                             View Analytics
                           </Button>
-                          <Button
-                            onClick={handleSendOffers}
-                            variant="outline"
-                            className="w-full border-green-300 text-green-600 hover:bg-green-50"
-                          >
-                            <Gift className="w-4 h-4 mr-2" />
-                            Send Offers
-                          </Button>
+                          <Link to="/send-offers">
+                            <Button
+                              variant="outline"
+                              className="w-full border-green-300 text-green-600 hover:bg-green-50"
+                            >
+                              <Gift className="w-4 h-4 mr-2" />
+                              Send Offers
+                            </Button>
+                          </Link>
                           <Button
                             onClick={handleNotifications}
                             variant="outline"
@@ -709,6 +710,22 @@ export default function Membership() {
                           >
                             <Bell className="w-4 h-4 mr-2" />
                             Notifications
+                          </Button>
+                          <Button
+                            onClick={handleViewUsers}
+                            variant="outline"
+                            className="w-full border-indigo-300 text-indigo-600 hover:bg-indigo-50"
+                          >
+                            <Users className="w-4 h-4 mr-2" />
+                            Manage Users
+                          </Button>
+                          <Button
+                            onClick={handleManageOffers}
+                            variant="outline"
+                            className="w-full border-teal-300 text-teal-600 hover:bg-teal-50"
+                          >
+                            <Tag className="w-4 h-4 mr-2" />
+                            Offers Manager
                           </Button>
                         </div>
                       </CardContent>
