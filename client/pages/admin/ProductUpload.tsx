@@ -132,6 +132,8 @@ export default function ProductUpload() {
   const { cartItems, updateQuantity, removeItem, handleCheckout } =
     useShoppingCart();
 
+  const { currentUser, isSignedIn, addProduct } = useUserAuth();
+
   // Scroll to top on page load
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
