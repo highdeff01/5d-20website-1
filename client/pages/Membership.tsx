@@ -114,6 +114,7 @@ interface Supplier {
 }
 
 export default function Membership() {
+  const { isSignedIn } = useUserAuth();
   const [showMobileMenu, setShowMobileMenu] = useState(false);
   const [activeTab, setActiveTab] = useState("dashboard");
   const [selectedPeriod, setSelectedPeriod] = useState("month");
@@ -125,7 +126,6 @@ export default function Membership() {
     null,
   );
   const [refreshData, setRefreshData] = useState(0);
-  const [isSignedIn, setIsSignedIn] = useState(true); // Mock authentication state
   const [activityFilter, setActivityFilter] = useState("all");
   const [showProfileModal, setShowProfileModal] = useState(false);
   const [showOfferModal, setShowOfferModal] = useState(false);
