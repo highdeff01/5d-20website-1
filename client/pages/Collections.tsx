@@ -603,10 +603,10 @@ export default function Collections() {
                       </div>
                     </div>
                     <CardContent className="p-6">
-                      <h3 className="text-xl font-bold mb-2 bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
+                      <h3 className="text-2xl font-bold mb-3 text-gray-900">
                         {collection.name}
                       </h3>
-                      <p className="text-purple-600 mb-4">
+                      <p className="text-gray-600 mb-4 leading-relaxed">
                         {collection.description}
                       </p>
                       <div className="flex items-center justify-between">
@@ -997,7 +997,7 @@ export default function Collections() {
                       className="block text-gray-600 hover:text-purple-600 transition-colors"
                       onClick={() => setShowMobileMenu(false)}
                     >
-                      �� Accessories
+                      👜 Accessories
                     </Link>
                   </div>
                 </div>
