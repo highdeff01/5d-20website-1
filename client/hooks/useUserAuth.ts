@@ -119,27 +119,54 @@ export function useUserAuth() {
   }, [allSales]);
 
   const signUp = useCallback(
-    (name: string, email: string, password: string) => {
+    (
+      name: string,
+      email: string,
+      password: string,
+      membershipLevel: "free" | "member" | "premium" = "free",
+    ) => {
+      // Check if user already exists
+      const existingUser = allUsers.find((u) => u.email === email);
+      if (existingUser) {
+        return { success: false, error: "User already exists" };
+      }
+
+      const currentDate = new Date().toISOString();
       const newUser: User = {
         id: `user_${Date.now()}`,
         name,
         email,
-        membershipLevel: "free",
-        memberSince: new Date().toISOString(),
+        membershipLevel,
+        memberSince: currentDate,
         totalSales: 0,
         totalPurchases: 0,
+        salesCount: 0,
+        purchaseCount: 0,
+        rating: 5.0,
         favoriteProducts: [],
         favoriteUsers: [],
-        joinDate: new Date().toISOString(),
+        joinDate: currentDate,
+        lastActive: currentDate,
+        status: "active",
+        verified: false,
+        avatar: `https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face`,
+        paymentInfo: {},
+        preferences: {
+          notifications: true,
+          marketing: false,
+          publicProfile: true,
+        },
       };
 
       setAllUsers((prev) => [...prev, newUser]);
       setCurrentUser(newUser);
       setIsSignedIn(true);
 
+      console.log("New user created:", newUser);
+
       return { success: true, user: newUser };
     },
-    [],
+    [allUsers],
   );
 
   const signIn = useCallback(
