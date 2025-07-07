@@ -136,10 +136,10 @@ function Index() {
                   Sell Products
                 </Link>
                 <Link
-                  to="/my-items"
+                  to={isSignedIn ? "/my-items" : "/signup"}
                   className="text-gray-700 hover:text-purple-600 font-medium transition-colors"
                 >
-                  Users
+                  {isSignedIn ? "My Items" : "Join"}
                 </Link>
                 <div className="relative group">
                   <button className="text-gray-700 hover:text-purple-600 font-medium transition-colors flex items-center space-x-1">
@@ -246,7 +246,7 @@ function Index() {
                 }
                 className="bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white px-4 py-2 rounded-lg font-semibold shadow-lg"
               >
-                🛒 Shopify
+                ��� Shopify
               </Button>
 
               <ShoppingCart
