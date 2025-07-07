@@ -835,6 +835,9 @@ export default function MobileApp() {
           </div>
         </div>
       )}
+
+      {/* Back to Top Component */}
+      <BackToTop />
     </div>
   );
 }

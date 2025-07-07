@@ -1061,6 +1061,9 @@ export default function Collections() {
           </Button>
         </Link>
       </div>
+
+      {/* Back to Top Component */}
+      <BackToTop />
     </div>
   );
 }
