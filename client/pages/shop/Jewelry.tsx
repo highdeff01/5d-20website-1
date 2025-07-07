@@ -261,6 +261,13 @@ export default function Jewelry() {
           </div>
 
           <div className="text-center mb-12">
+            <div className="flex justify-center mb-4">
+              <GoBack
+                to="/collections"
+                label="← Back to Collections"
+                className="mb-2"
+              />
+            </div>
             <Badge className="mb-4 bg-purple-500 text-white text-lg px-6 py-2">
               ✨ Jewelry
             </Badge>
