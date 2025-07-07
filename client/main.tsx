@@ -65,7 +65,9 @@ const App = () => (
           <Route path="/mobile-app" element={<MobileApp />} />
           <Route path="/sell-products" element={<SellProducts />} />
           <Route path="/membership" element={<Membership />} />
-          <Route path="/signup" element={<Signup />} />
+          <Route path="/signup" element={<Auth />} />
+          <Route path="/auth" element={<Auth />} />
+          <Route path="/signin" element={<Auth />} />
           <Route path="/terms" element={<Terms />} />
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/my-items" element={<MyItems />} />
