@@ -49,6 +49,7 @@ import { Link } from "react-router-dom";
 import ShoppingCart from "@/components/ShoppingCart";
 import { useShoppingCart } from "@/hooks/useShoppingCart";
 import BackToTop from "@/components/BackToTop";
+import { useUserAuth } from "@/hooks/useUserAuth";
 
 interface Product {
   id: string;
