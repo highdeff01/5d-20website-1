@@ -596,7 +596,256 @@ export default function MobileApp() {
             <h2 className="text-4xl font-bold mb-6 bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
               What Users Say
             </h2>
-            <p className="text-xl text-purple-600">
+            <p className="text-xl text-purple-600 max-w-2xl mx-auto">
+              Join thousands of satisfied customers who love shopping with our mobile app
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {testimonials.map((testimonial, index) => (
+              <Card
+                key={index}
+                className="p-6 bg-white/90 backdrop-blur-sm border-0 shadow-xl"
+              >
+                <div className="flex items-center mb-4">
+                  <div className="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center text-white text-xl mr-4">
+                    {testimonial.avatar}
+                  </div>
+                  <div>
+                    <h4 className="font-bold text-purple-600">
+                      {testimonial.name}
+                    </h4>
+                    <div className="flex items-center">
+                      {[...Array(testimonial.rating)].map((_, i) => (
+                        <Star
+                          key={i}
+                          className="w-4 h-4 text-yellow-400 fill-current"
+                        />
+                      ))}
+                    </div>
+                  </div>
+                </div>
+                <p className="text-gray-600 italic">"{testimonial.text}"</p>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Download CTA Section */}
+      <section className="py-20 bg-gradient-to-r from-purple-600 to-pink-600 text-white">
+        <div className="container mx-auto px-6 text-center">
+          <div className="max-w-4xl mx-auto">
+            <h2 className="text-4xl md:text-5xl font-bold mb-6">
+              Ready to Transform Your Shopping?
+            </h2>
+            <p className="text-xl mb-8 opacity-90">
+              Download Lilly's Fashion Couture app now and experience luxury
+              shopping like never before. Available for iOS and Android.
+            </p>
+
+            <div className="flex flex-col sm:flex-row gap-6 justify-center mb-8">
+              <Button
+                className="bg-black hover:bg-gray-800 text-white px-8 py-4 rounded-xl font-semibold text-lg shadow-xl transition-transform hover:scale-105"
+                onClick={() =>
+                  window.open("https://apps.apple.com/app/lillys-fashion", "_blank")
+                }
+              >
+                <Download className="mr-3 w-6 h-6" />
+                Download for iOS
+              </Button>
+              <Button
+                className="bg-white hover:bg-gray-100 text-purple-600 px-8 py-4 rounded-xl font-semibold text-lg shadow-xl transition-transform hover:scale-105"
+                onClick={() =>
+                  window.open(
+                    "https://play.google.com/store/apps/details?id=com.lillys.fashion",
+                    "_blank"
+                  )
+                }
+              >
+                <Play className="mr-3 w-6 h-6" />
+                Get on Android
+              </Button>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
+              <div className="text-center">
+                <div className="w-16 h-16 bg-white/20 rounded-full mx-auto mb-4 flex items-center justify-center">
+                  <Download className="w-8 h-8" />
+                </div>
+                <h3 className="text-xl font-bold mb-2">Free Download</h3>
+                <p className="opacity-90">No cost, no subscription required</p>
+              </div>
+              <div className="text-center">
+                <div className="w-16 h-16 bg-white/20 rounded-full mx-auto mb-4 flex items-center justify-center">
+                  <Shield className="w-8 h-8" />
+                </div>
+                <h3 className="text-xl font-bold mb-2">Secure Shopping</h3>
+                <p className="opacity-90">Bank-level security for all transactions</p>
+              </div>
+              <div className="text-center">
+                <div className="w-16 h-16 bg-white/20 rounded-full mx-auto mb-4 flex items-center justify-center">
+                  <Award className="w-8 h-8" />
+                </div>
+                <h3 className="text-xl font-bold mb-2">Award Winning</h3>
+                <p className="opacity-90">Recognized for excellence in mobile commerce</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ Section */}
+      <section className="py-20 bg-white/50 backdrop-blur-sm">
+        <div className="container mx-auto px-6">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold mb-6 bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
+              Frequently Asked Questions
+            </h2>
+          </div>
+
+          <div className="max-w-4xl mx-auto space-y-6">
+            {[
+              {
+                question: "Is the mobile app free to download?",
+                answer:
+                  "Yes! The Lilly's Fashion Couture app is completely free to download and use. There are no hidden fees or subscription costs.",
+              },
+              {
+                question: "What are the system requirements?",
+                answer:
+                  "For iOS: Requires iOS 13.0 or later. For Android: Requires Android 7.0 or later. The app works on phones and tablets.",
+              },
+              {
+                question: "Can I sync my account between web and mobile?",
+                answer:
+                  "Absolutely! Your account, wishlist, cart, and order history automatically sync between the website and mobile app.",
+              },
+              {
+                question: "Does the app work offline?",
+                answer:
+                  "The app has limited offline functionality. You can browse previously viewed products and access your account information without internet connection.",
+              },
+              {
+                question: "How do I enable push notifications?",
+                answer:
+                  "Push notifications are enabled during the app setup process. You can manage notification preferences in the app settings or your device settings.",
+              },
+            ].map((faq, index) => (
+              <Card
+                key={index}
+                className="p-6 bg-white/90 backdrop-blur-sm border-0 shadow-lg"
+              >
+                <h3 className="text-lg font-bold text-purple-600 mb-3">
+                  {faq.question}
+                </h3>
+                <p className="text-gray-600">{faq.answer}</p>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Contact Support Section */}
+      <section className="py-16 bg-gradient-to-br from-purple-50 to-pink-50">
+        <div className="container mx-auto px-6 text-center">
+          <h2 className="text-3xl font-bold mb-6 bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
+            Need Help with the App?
+          </h2>
+          <p className="text-xl text-purple-600 mb-8 max-w-2xl mx-auto">
+            Our support team is here to help you get the most out of your mobile shopping experience.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Link to="/contact">
+              <Button className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white px-8 py-4 rounded-xl font-semibold text-lg shadow-xl">
+                Contact Support
+              </Button>
+            </Link>
+            <Button
+              variant="outline"
+              className="border-purple-600 text-purple-600 hover:bg-purple-50 px-8 py-4 rounded-xl font-semibold text-lg"
+              onClick={() => window.open("mailto:support@lillysfashion.com", "_blank")}
+            >
+              Email Us
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* Mobile Menu */}
+      {showMobileMenu && (
+        <div className="fixed inset-0 z-50 lg:hidden">
+          <div
+            className="fixed inset-0 bg-black/50 backdrop-blur-sm"
+            onClick={() => setShowMobileMenu(false)}
+          />
+          <div className="fixed inset-y-0 right-0 max-w-sm w-full bg-white shadow-2xl overflow-y-auto">
+            <div className="p-6 min-h-full">
+              <div className="flex items-center justify-between mb-8">
+                <h2 className="text-xl font-bold">Menu</h2>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => setShowMobileMenu(false)}
+                >
+                  <X className="w-5 h-5" />
+                </Button>
+              </div>
+              <div className="space-y-6">
+                <Link
+                  to="/"
+                  className="block text-lg font-medium text-purple-600 hover:text-purple-700 transition-colors"
+                  onClick={() => setShowMobileMenu(false)}
+                >
+                  Home
+                </Link>
+                <Link
+                  to="/collections"
+                  className="block text-lg font-medium text-purple-600 hover:text-purple-700 transition-colors"
+                  onClick={() => setShowMobileMenu(false)}
+                >
+                  Collections
+                </Link>
+                <Link
+                  to="/about"
+                  className="block text-lg font-medium text-purple-600 hover:text-purple-700 transition-colors"
+                  onClick={() => setShowMobileMenu(false)}
+                >
+                  About
+                </Link>
+                <Link
+                  to="/contact"
+                  className="block text-lg font-medium text-purple-600 hover:text-purple-700 transition-colors"
+                  onClick={() => setShowMobileMenu(false)}
+                >
+                  Contact
+                </Link>
+                <span className="block text-lg font-medium text-purple-600 font-semibold border-b-2 border-purple-600 pb-1">
+                  📱 Mobile App
+                </span>
+                <div className="pt-4">
+                  <Button
+                    className="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white mb-4"
+                    onClick={() => {
+                      setShowMobileMenu(false);
+                      window.open("https://apps.apple.com/app/lillys-fashion", "_blank");
+                    }}
+                  >
+                    <Download className="mr-2 w-4 h-4" />
+                    Download App
+                  </Button>
+                  <ShoppingCart
+                    cartItems={cartItems}
+                    onUpdateQuantity={updateQuantity}
+                    onRemoveItem={removeItem}
+                    onCheckout={handleCheckout}
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
               Join thousands of happy customers
             </p>
           </div>
