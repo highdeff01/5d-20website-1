@@ -2420,6 +2420,20 @@ function Index() {
                   Collections
                 </Link>
                 <Link
+                  to="/sell-products"
+                  className="block text-lg font-medium text-gray-800 hover:text-purple-600 transition-colors"
+                  onClick={() => setShowMobileMenu(false)}
+                >
+                  💼 Sell Products
+                </Link>
+                <Link
+                  to="/my-items"
+                  className="block text-lg font-medium text-gray-800 hover:text-purple-600 transition-colors"
+                  onClick={() => setShowMobileMenu(false)}
+                >
+                  👥 Users
+                </Link>
+                <Link
                   to="/about"
                   className="block text-lg font-medium text-gray-800 hover:text-purple-600 transition-colors"
                   onClick={() => setShowMobileMenu(false)}
