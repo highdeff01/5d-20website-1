@@ -573,16 +573,39 @@ export default function Membership() {
             </div>
 
             <div className="flex items-center space-x-2 sm:space-x-4">
-              {!isSignedIn && (
-                <Button
-                  onClick={() => setShowSignupModal(true)}
-                  variant="outline"
-                  size="sm"
-                  className="border-purple-300 text-purple-600 hover:bg-purple-50"
-                >
-                  <UserPlus className="w-4 h-4 mr-2" />
-                  <span className="hidden sm:inline">Sign Up</span>
-                </Button>
+              {!isSignedIn ? (
+                <div className="flex items-center space-x-2">
+                  <Link to="/auth">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className="border-purple-300 text-purple-600 hover:bg-purple-50"
+                    >
+                      <User className="w-4 h-4 mr-2" />
+                      Sign In
+                    </Button>
+                  </Link>
+                  <Link to="/auth">
+                    <Button
+                      size="sm"
+                      className="bg-gradient-to-r from-purple-600 to-pink-600 text-white"
+                    >
+                      <UserPlus className="w-4 h-4 mr-2" />
+                      <span className="hidden sm:inline">Join Now</span>
+                      <span className="sm:hidden">Join</span>
+                    </Button>
+                  </Link>
+                </div>
+              ) : (
+                <Link to="/dashboard">
+                  <Button
+                    size="sm"
+                    className="bg-gradient-to-r from-purple-600 to-pink-600 text-white"
+                  >
+                    <User className="w-4 h-4 mr-2" />
+                    Dashboard
+                  </Button>
+                </Link>
               )}
 
               <div className="hidden sm:block">
