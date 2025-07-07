@@ -75,7 +75,7 @@ export default function UserDashboard() {
           <h1 className="text-2xl font-bold text-gray-800 mb-4">
             Please sign in to access your dashboard
           </h1>
-          <Link to="/signup">
+          <Link to="/auth">
             <Button className="bg-gradient-to-r from-purple-600 to-pink-600 text-white">
               Sign In / Sign Up
             </Button>
