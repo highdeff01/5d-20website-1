@@ -566,7 +566,7 @@ export default function Collections() {
       <section className="pb-20">
         <div className="container mx-auto px-6">
           <h2 className="text-3xl font-bold mb-8 bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
-            All Collections
+            All Collections ({filteredCollections.length} collections)
           </h2>
 
           {viewMode === "grid" ? (
@@ -603,7 +603,7 @@ export default function Collections() {
                       </div>
                     </div>
                     <CardContent className="p-6">
-                      <h3 className="text-2xl font-black mb-3 text-black tracking-wide">
+                      <h3 className="text-3xl font-black mb-3 text-black tracking-wide bg-white/90 p-2 rounded">
                         {collection.name}
                       </h3>
                       <p className="text-gray-600 mb-4 leading-relaxed">
@@ -649,7 +649,7 @@ export default function Collections() {
                       <div className="flex-1">
                         <div className="flex items-start justify-between">
                           <div>
-                            <h3 className="text-2xl font-black mb-2 text-black tracking-wide">
+                            <h3 className="text-3xl font-black mb-2 text-black tracking-wide bg-white/90 p-2 rounded">
                               {collection.name}
                             </h3>
                             <p className="text-gray-600 mb-3 leading-relaxed">
