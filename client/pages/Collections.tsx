@@ -41,8 +41,9 @@ export default function Collections() {
   const collections = [
     {
       id: "haute-couture",
-      name: "Haute Couture",
-      description: "Exclusive designer pieces crafted with precision",
+      name: "Ethereal Elegance",
+      description:
+        "Exclusive designer pieces crafted with precision and artistry",
       image: "👗",
       realImage:
         "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F0822c9a99e90454e90fb2668b0c76933?format=webp&width=400",
@@ -54,9 +55,9 @@ export default function Collections() {
     },
     {
       id: "diamond-dreams",
-      name: "Diamond Dreams",
-      description: "Luxurious diamond jewelry collections",
-      image: "���",
+      name: "Celestial Diamonds",
+      description: "Luxurious diamond jewelry that captures starlight",
+      image: "💎",
       realImage:
         "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fec6faad76e0a4127a1b1793b6e79281f?format=webp&width=400",
       items: 45,
@@ -67,8 +68,8 @@ export default function Collections() {
     },
     {
       id: "beauty-essentials",
-      name: "Beauty Essentials",
-      description: "Premium skincare and makeup collections",
+      name: "Radiant Goddess",
+      description: "Premium beauty collection for your inner glow",
       image: "💄",
       realImage:
         "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fb48aaef84c5d4e5fa9960bc14ba3849e?format=webp&width=400",
@@ -80,8 +81,8 @@ export default function Collections() {
     },
     {
       id: "luxury-accessories",
-      name: "Luxury Accessories",
-      description: "Statement pieces and everyday elegance",
+      name: "Golden Aura",
+      description: "Statement accessories that define sophistication",
       image: "👜",
       realImage:
         "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F1856dd4a29f54d25aab2a1f95437b145?format=webp&width=400",
@@ -93,8 +94,8 @@ export default function Collections() {
     },
     {
       id: "home-essentials",
-      name: "Home Essentials",
-      description: "Comfort and style for your living space",
+      name: "Sanctuary Luxe",
+      description: "Transform your space into a luxury retreat",
       image: "🏠",
       realImage:
         "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F43bf2e35e44b458fb944c73fb35a5605?format=webp&width=400",
@@ -106,8 +107,8 @@ export default function Collections() {
     },
     {
       id: "bridal-collection",
-      name: "Bridal Collection",
-      description: "Perfect pieces for your special day",
+      name: "Eternal Romance",
+      description: "Perfect pieces for your most magical moments",
       image: "💒",
       realImage:
         "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fc15060186fc94e5586b70291e8647e98?format=webp&width=400",

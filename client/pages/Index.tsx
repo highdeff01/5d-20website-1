@@ -2002,27 +2002,36 @@ function Index() {
       </section>
 
       {/* Footer */}
-      <footer className="py-16 bg-gray-900 text-white">
-        <div className="container mx-auto px-6">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
-            <div>
+      <footer className="py-20 bg-gradient-to-br from-gray-900 via-purple-900/20 to-gray-900 text-white relative overflow-hidden">
+        {/* Background pattern */}
+        <div className="absolute inset-0 opacity-5">
+          <div className="absolute top-10 left-10 text-6xl">🌸</div>
+          <div className="absolute top-20 right-20 text-4xl">💎</div>
+          <div className="absolute bottom-20 left-20 text-5xl">🌺</div>
+          <div className="absolute bottom-10 right-10 text-3xl">✨</div>
+        </div>
+
+        <div className="container mx-auto px-6 relative z-10">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+            {/* Brand Section */}
+            <div className="md:col-span-1">
               <div className="flex items-center space-x-3 mb-6">
-                <div className="w-10 h-10 bg-gradient-to-br from-purple-600 to-pink-600 rounded-xl flex items-center justify-center">
-                  <span className="text-white font-bold text-lg">L</span>
+                <div className="w-12 h-12 bg-gradient-to-br from-purple-600 to-pink-600 rounded-xl flex items-center justify-center shadow-lg">
+                  <span className="text-white font-bold text-xl">L</span>
                 </div>
-                <h3 className="text-2xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+                <h3 className="text-3xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
                   LILLY'S
                 </h3>
               </div>
-              <p className="text-gray-400 mb-6 leading-relaxed">
-                Premium fashion and lifestyle products for the modern,
-                sophisticated customer.
+              <p className="text-gray-300 mb-6 leading-relaxed">
+                Where elegance blooms eternal. Premium fashion and luxury
+                lifestyle products curated for the sophisticated modern woman.
               </p>
-              <div className="flex space-x-4">
+              <div className="flex space-x-3">
                 <Button
                   variant="ghost"
                   size="sm"
-                  className="text-gray-400 hover:text-white"
+                  className="text-gray-400 hover:text-purple-400 hover:bg-purple-500/10 rounded-lg transition-all duration-300"
                   onClick={() =>
                     window.open(
                       "https://facebook.com/lillysfashioncouture",
@@ -2036,7 +2045,7 @@ function Index() {
                 <Button
                   variant="ghost"
                   size="sm"
-                  className="text-gray-400 hover:text-white"
+                  className="text-gray-400 hover:text-pink-400 hover:bg-pink-500/10 rounded-lg transition-all duration-300"
                   onClick={() =>
                     window.open(
                       "https://instagram.com/lillysfashioncouture",
@@ -2050,7 +2059,7 @@ function Index() {
                 <Button
                   variant="ghost"
                   size="sm"
-                  className="text-gray-400 hover:text-white"
+                  className="text-gray-400 hover:text-blue-400 hover:bg-blue-500/10 rounded-lg transition-all duration-300"
                   onClick={() =>
                     window.open("https://twitter.com/lillysfashion", "_blank")
                   }
@@ -2061,146 +2070,229 @@ function Index() {
               </div>
             </div>
 
+            {/* Quick Links */}
             <div>
-              <h4 className="text-lg font-semibold mb-6">Quick Links</h4>
-              <ul className="space-y-3">
+              <h4 className="text-xl font-semibold mb-6 text-purple-300">
+                Navigation
+              </h4>
+              <ul className="space-y-4">
                 <li>
                   <Link
                     to="/about"
-                    className="text-gray-400 hover:text-white transition-colors"
+                    className="text-gray-300 hover:text-purple-400 transition-colors flex items-center group"
                   >
+                    <span className="mr-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                      ✨
+                    </span>
                     About Us
                   </Link>
                 </li>
                 <li>
                   <Link
                     to="/contact"
-                    className="text-gray-400 hover:text-white transition-colors"
+                    className="text-gray-300 hover:text-purple-400 transition-colors flex items-center group"
                   >
+                    <span className="mr-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                      💬
+                    </span>
                     Contact
                   </Link>
                 </li>
                 <li>
                   <Link
                     to="/collections"
-                    className="text-gray-400 hover:text-white transition-colors"
+                    className="text-gray-300 hover:text-purple-400 transition-colors flex items-center group"
                   >
+                    <span className="mr-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                      👗
+                    </span>
                     Collections
                   </Link>
                 </li>
                 <li>
                   <Link
-                    to="/sell-products"
-                    className="text-gray-400 hover:text-white transition-colors"
+                    to="/membership"
+                    className="text-gray-300 hover:text-purple-400 transition-colors flex items-center group"
                   >
+                    <span className="mr-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                      👑
+                    </span>
+                    Membership
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to="/sell-products"
+                    className="text-gray-300 hover:text-purple-400 transition-colors flex items-center group"
+                  >
+                    <span className="mr-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                      💼
+                    </span>
                     Sell Products
                   </Link>
                 </li>
               </ul>
             </div>
 
+            {/* Collections */}
             <div>
-              <h4 className="text-lg font-semibold mb-6">Categories</h4>
-              <ul className="space-y-3">
+              <h4 className="text-xl font-semibold mb-6 text-pink-300">
+                Collections
+              </h4>
+              <ul className="space-y-4">
                 <li>
                   <Link
                     to="/shop/jewelry"
-                    className="text-gray-400 hover:text-white transition-colors"
+                    className="text-gray-300 hover:text-pink-400 transition-colors flex items-center group"
                   >
-                    Jewelry
+                    <span className="mr-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                      💎
+                    </span>
+                    Celestial Diamonds
                   </Link>
                 </li>
                 <li>
                   <Link
                     to="/shop/clothing"
-                    className="text-gray-400 hover:text-white transition-colors"
+                    className="text-gray-300 hover:text-pink-400 transition-colors flex items-center group"
                   >
-                    Clothing
+                    <span className="mr-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                      🌸
+                    </span>
+                    Ethereal Elegance
                   </Link>
                 </li>
                 <li>
                   <Link
                     to="/shop/beauty"
-                    className="text-gray-400 hover:text-white transition-colors"
+                    className="text-gray-300 hover:text-pink-400 transition-colors flex items-center group"
                   >
-                    Beauty
+                    <span className="mr-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                      💄
+                    </span>
+                    Radiant Goddess
                   </Link>
                 </li>
                 <li>
                   <Link
                     to="/shop/shoes-accessories"
-                    className="text-gray-400 hover:text-white transition-colors"
+                    className="text-gray-300 hover:text-pink-400 transition-colors flex items-center group"
                   >
-                    Accessories
+                    <span className="mr-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                      👜
+                    </span>
+                    Golden Aura
                   </Link>
                 </li>
               </ul>
             </div>
 
+            {/* Contact Info */}
             <div>
-              <h4 className="text-lg font-semibold mb-6">Contact Info</h4>
-              <ul className="space-y-3">
-                <li className="flex items-center space-x-3">
-                  <MapPin className="w-5 h-5 text-purple-400" />
-                  <span className="text-gray-400">
-                    123 Fashion Ave, NY 10001
-                  </span>
+              <h4 className="text-xl font-semibold mb-6 text-amber-300">
+                Get in Touch
+              </h4>
+              <ul className="space-y-4">
+                <li className="flex items-start space-x-3 group">
+                  <MapPin className="w-5 h-5 text-purple-400 mt-1 group-hover:text-purple-300 transition-colors" />
+                  <div>
+                    <p className="text-gray-300 text-sm font-medium">
+                      Visit Us
+                    </p>
+                    <span className="text-gray-400 text-sm">
+                      123 Fashion Ave, New York, NY 10001
+                    </span>
+                  </div>
                 </li>
-                <li className="flex items-center space-x-3">
-                  <Phone className="w-5 h-5 text-purple-400" />
-                  <a
-                    href="tel:+15551234567"
-                    className="text-gray-400 hover:text-purple-400 transition-colors"
-                  >
-                    (555) 123-4567
-                  </a>
+                <li className="flex items-start space-x-3 group">
+                  <Phone className="w-5 h-5 text-purple-400 mt-1 group-hover:text-purple-300 transition-colors" />
+                  <div>
+                    <p className="text-gray-300 text-sm font-medium">Call Us</p>
+                    <a
+                      href="tel:+15551234567"
+                      className="text-gray-400 hover:text-purple-400 transition-colors text-sm"
+                    >
+                      (555) 123-4567
+                    </a>
+                  </div>
                 </li>
-                <li className="flex items-center space-x-3">
-                  <Mail className="w-5 h-5 text-purple-400" />
-                  <a
-                    href="mailto:hello@lillys.com"
-                    className="text-gray-400 hover:text-purple-400 transition-colors"
-                  >
-                    hello@lillys.com
-                  </a>
+                <li className="flex items-start space-x-3 group">
+                  <Mail className="w-5 h-5 text-purple-400 mt-1 group-hover:text-purple-300 transition-colors" />
+                  <div>
+                    <p className="text-gray-300 text-sm font-medium">
+                      Email Us
+                    </p>
+                    <a
+                      href="mailto:hello@lillys.com"
+                      className="text-gray-400 hover:text-purple-400 transition-colors text-sm"
+                    >
+                      hello@lillys.com
+                    </a>
+                  </div>
                 </li>
               </ul>
             </div>
           </div>
 
-          <div className="border-t border-gray-800 mt-12 pt-8 text-center">
-            <div className="flex flex-col sm:flex-row items-center justify-center space-y-2 sm:space-y-0 sm:space-x-6 mb-4">
-              <Link
-                to="/terms"
-                className="text-gray-400 hover:text-purple-400 transition-colors text-sm"
-              >
-                Terms of Service
-              </Link>
-              <Link
-                to="/privacy"
-                className="text-gray-400 hover:text-purple-400 transition-colors text-sm"
-              >
-                Privacy Policy
-              </Link>
-              <Link
-                to="/contact"
-                className="text-gray-400 hover:text-purple-400 transition-colors text-sm"
-              >
-                Support
-              </Link>
-              <Link
-                to="/membership"
-                className="text-gray-400 hover:text-purple-400 transition-colors text-sm"
-              >
-                Membership
-              </Link>
+          {/* Newsletter Signup */}
+          <div className="border-t border-gray-700/50 pt-8 mb-8">
+            <div className="text-center max-w-md mx-auto">
+              <h4 className="text-lg font-semibold mb-3 bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+                Stay in the Loop
+              </h4>
+              <p className="text-gray-400 text-sm mb-4">
+                Subscribe for exclusive offers and new collection updates
+              </p>
+              <div className="flex gap-2">
+                <Input
+                  placeholder="Enter your email"
+                  className="bg-gray-800 border-gray-600 text-white placeholder-gray-400"
+                />
+                <Button className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700">
+                  Subscribe
+                </Button>
+              </div>
             </div>
-            <p className="text-gray-400">
-              &copy; 2024 Lilly's Fashion Couture. All rights reserved. |
-              <span className="text-purple-400 ml-1">
-                Built with ❤️ for fashion lovers
-              </span>
-            </p>
+          </div>
+
+          {/* Bottom Footer */}
+          <div className="border-t border-gray-700/50 pt-8 text-center">
+            <div className="flex flex-col sm:flex-row items-center justify-between space-y-4 sm:space-y-0">
+              <div className="flex flex-wrap items-center justify-center sm:justify-start space-x-6 text-sm">
+                <Link
+                  to="/terms"
+                  className="text-gray-400 hover:text-purple-400 transition-colors"
+                >
+                  Terms of Service
+                </Link>
+                <Link
+                  to="/privacy"
+                  className="text-gray-400 hover:text-purple-400 transition-colors"
+                >
+                  Privacy Policy
+                </Link>
+                <Link
+                  to="/contact"
+                  className="text-gray-400 hover:text-purple-400 transition-colors"
+                >
+                  Support
+                </Link>
+                <Link
+                  to="/mobile-app"
+                  className="text-gray-400 hover:text-purple-400 transition-colors"
+                >
+                  Mobile App
+                </Link>
+              </div>
+              <div className="text-gray-400 text-sm">
+                &copy; 2024 Lilly's Fashion Couture. All rights reserved.
+              </div>
+            </div>
+            <div className="mt-4 text-center">
+              <p className="text-purple-400 text-sm font-medium">
+                ✨ Where elegance blooms eternal ✨
+              </p>
+            </div>
           </div>
         </div>
       </footer>
