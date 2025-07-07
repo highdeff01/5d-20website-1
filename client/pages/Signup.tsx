@@ -441,35 +441,102 @@ export default function Signup() {
 
                     <div className="space-y-4">
                       <h4 className="font-semibold flex items-center">
-                        <Landmark className="w-4 h-4 mr-2" />
-                        Banking Information (for withdrawals)
+                        <DollarSign className="w-4 h-4 mr-2" />
+                        Payment Information (for withdrawals)
                       </h4>
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div className="space-y-2">
-                          <Label htmlFor="routingNumber">Routing Number</Label>
-                          <Input
-                            id="routingNumber"
-                            value={formData.routingNumber}
-                            onChange={(e) =>
-                              handleInputChange("routingNumber", e.target.value)
-                            }
-                            placeholder="Bank routing number"
-                            className="border-purple-200 focus:border-purple-400"
-                          />
-                        </div>
-                        <div className="space-y-2">
-                          <Label htmlFor="bankAccount">Account Number</Label>
-                          <Input
-                            id="bankAccount"
-                            value={formData.bankAccount}
-                            onChange={(e) =>
-                              handleInputChange("bankAccount", e.target.value)
-                            }
-                            placeholder="Bank account number"
-                            className="border-purple-200 focus:border-purple-400"
-                          />
-                        </div>
+
+                      <div className="flex items-center space-x-2 mb-4">
+                        <Checkbox
+                          id="skipPayment"
+                          checked={formData.skipPayment}
+                          onCheckedChange={(checked) =>
+                            handleInputChange("skipPayment", checked)
+                          }
+                        />
+                        <Label htmlFor="skipPayment" className="text-sm">
+                          Skip payment setup for now (you can add this later)
+                        </Label>
                       </div>
+
+                      {!formData.skipPayment && (
+                        <>
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div className="space-y-2">
+                              <Label htmlFor="paypalEmail">PayPal Email</Label>
+                              <Input
+                                id="paypalEmail"
+                                type="email"
+                                value={formData.paypalEmail}
+                                onChange={(e) =>
+                                  handleInputChange(
+                                    "paypalEmail",
+                                    e.target.value,
+                                  )
+                                }
+                                placeholder="your-email@paypal.com"
+                                className="border-purple-200 focus:border-purple-400"
+                              />
+                            </div>
+                            <div className="space-y-2">
+                              <Label htmlFor="cashAppTag">CashApp Tag</Label>
+                              <Input
+                                id="cashAppTag"
+                                value={formData.cashAppTag}
+                                onChange={(e) =>
+                                  handleInputChange(
+                                    "cashAppTag",
+                                    e.target.value,
+                                  )
+                                }
+                                placeholder="$YourCashTag"
+                                className="border-purple-200 focus:border-purple-400"
+                              />
+                            </div>
+                          </div>
+
+                          <div className="bg-blue-50 p-4 rounded-lg border border-blue-200">
+                            <h5 className="font-medium text-blue-800 mb-2">
+                              Alternative: Bank Account
+                            </h5>
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                              <div className="space-y-2">
+                                <Label htmlFor="routingNumber">
+                                  Routing Number
+                                </Label>
+                                <Input
+                                  id="routingNumber"
+                                  value={formData.routingNumber}
+                                  onChange={(e) =>
+                                    handleInputChange(
+                                      "routingNumber",
+                                      e.target.value,
+                                    )
+                                  }
+                                  placeholder="Bank routing number"
+                                  className="border-blue-200 focus:border-blue-400"
+                                />
+                              </div>
+                              <div className="space-y-2">
+                                <Label htmlFor="bankAccount">
+                                  Account Number
+                                </Label>
+                                <Input
+                                  id="bankAccount"
+                                  value={formData.bankAccount}
+                                  onChange={(e) =>
+                                    handleInputChange(
+                                      "bankAccount",
+                                      e.target.value,
+                                    )
+                                  }
+                                  placeholder="Bank account number"
+                                  className="border-blue-200 focus:border-blue-400"
+                                />
+                              </div>
+                            </div>
+                          </div>
+                        </>
+                      )}
                     </div>
 
                     <div className="flex items-center space-x-2">
