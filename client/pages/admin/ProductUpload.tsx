@@ -2431,6 +2431,102 @@ export default function ProductUpload() {
             </div>
           )}
 
+          {/* CSV Import & Expectancy Map */}
+          <div className="mb-6 sm:mb-8 grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {/* CSV Import Section */}
+            <Card className="bg-white/90 backdrop-blur-sm border-0 shadow-xl">
+              <CardHeader>
+                <CardTitle className="flex items-center text-purple-600">
+                  <Upload className="w-5 h-5 mr-2" />
+                  CSV Product Import
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-gray-600 mb-4">
+                  Import all {importStats?.totalProducts || 322} products from
+                  the master CSV database with template images.
+                </p>
+                <div className="grid grid-cols-2 gap-4 mb-4">
+                  <div className="text-center p-3 bg-blue-50 rounded-lg">
+                    <div className="text-2xl font-bold text-blue-600">
+                      {importStats?.collections?.length || 7}
+                    </div>
+                    <div className="text-sm text-gray-600">Collections</div>
+                  </div>
+                  <div className="text-center p-3 bg-green-50 rounded-lg">
+                    <div className="text-2xl font-bold text-green-600">
+                      {importStats?.brands?.length || 1}
+                    </div>
+                    <div className="text-sm text-gray-600">Brands</div>
+                  </div>
+                </div>
+                <Button
+                  onClick={handleCSVImport}
+                  className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white"
+                >
+                  <Upload className="w-4 h-4 mr-2" />
+                  Import All Products
+                </Button>
+              </CardContent>
+            </Card>
+
+            {/* Expectancy Map Section */}
+            <Card className="bg-white/90 backdrop-blur-sm border-0 shadow-xl">
+              <CardHeader>
+                <CardTitle className="flex items-center text-purple-600">
+                  <TrendingUp className="w-5 h-5 mr-2" />
+                  Inventory Expectancy Map
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                {getExpectancyStats() && (
+                  <div className="space-y-4">
+                    <div className="grid grid-cols-2 gap-4 mb-4">
+                      <div className="text-center p-3 bg-purple-50 rounded-lg">
+                        <div className="text-2xl font-bold text-purple-600">
+                          {getExpectancyStats().fulfillmentRate}%
+                        </div>
+                        <div className="text-sm text-gray-600">Fulfillment</div>
+                      </div>
+                      <div className="text-center p-3 bg-orange-50 rounded-lg">
+                        <div className="text-2xl font-bold text-orange-600">
+                          {getExpectancyStats().totalCurrent}/
+                          {getExpectancyStats().totalExpected}
+                        </div>
+                        <div className="text-sm text-gray-600">Items</div>
+                      </div>
+                    </div>
+                    <div className="space-y-2">
+                      {getExpectancyStats()
+                        .collections.slice(0, 3)
+                        .map((col, index) => (
+                          <div
+                            key={index}
+                            className="flex justify-between items-center"
+                          >
+                            <span className="text-sm font-medium">
+                              {col.name}
+                            </span>
+                            <Badge variant="outline" className="text-xs">
+                              {col.rate}% ({col.current}/{col.expected})
+                            </Badge>
+                          </div>
+                        ))}
+                    </div>
+                    <Button
+                      variant="outline"
+                      onClick={() => setShowCSVImport(true)}
+                      className="w-full border-purple-200 hover:bg-purple-50"
+                    >
+                      <Eye className="w-4 h-4 mr-2" />
+                      View Full Map
+                    </Button>
+                  </div>
+                )}
+              </CardContent>
+            </Card>
+          </div>
+
           {/* Upload Mode Toggle */}
           <div className="mb-6 sm:mb-8 flex justify-center">
             <div className="bg-white/90 backdrop-blur-sm rounded-2xl p-2 shadow-lg border">
