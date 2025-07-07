@@ -1523,6 +1523,9 @@ export default function Membership() {
           onClose={() => setShowSignupModal(false)}
         />
       )}
+
+      {/* Back to Top Component */}
+      <BackToTop />
     </div>
   );
 }
