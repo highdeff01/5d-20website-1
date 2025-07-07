@@ -110,11 +110,9 @@
       </div>
     </div>
 
-    <script type="module">
-      // Enhanced loading and cache busting
-      const cacheBuster = Date.now();
-      import(`/client/main.tsx?v=${cacheBuster}`);
+    <script type="module" src="/client/main.tsx"></script>
 
+    <script type="module">
       // Remove loading indicator once app loads
       window.addEventListener("load", () => {
         const loading = document.querySelector(".loading");
@@ -143,11 +141,6 @@
             );
           }
         });
-      }
-
-      // Force refresh for better responsive mode updates
-      if (window.location.search.includes("refresh=true")) {
-        window.location.reload(true);
       }
     </script>
   </body>
