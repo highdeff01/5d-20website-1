@@ -376,6 +376,7 @@ export function useUserAuth() {
   return {
     // User state
     currentUser,
+    user: currentUser, // Alias for backward compatibility
     isSignedIn,
     allUsers,
 
