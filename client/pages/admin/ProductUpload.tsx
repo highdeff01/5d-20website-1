@@ -97,8 +97,12 @@ interface ProductTemplate {
 }
 
 export default function ProductUpload() {
+  const { user, saveProduct } = useUserAuth();
   const [products, setProducts] = useState<Product[]>([]);
   const [showMobileMenu, setShowMobileMenu] = useState(false);
+  const [showCSVImport, setShowCSVImport] = useState(false);
+  const [importStats, setImportStats] = useState(null);
+  const [expectancyMap, setExpectancyMap] = useState(null);
   const [currentStep, setCurrentStep] = useState(1);
   const [dragOver, setDragOver] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
