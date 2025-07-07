@@ -2201,6 +2201,72 @@ export default function ProductUpload() {
     );
   };
 
+  // CSV Import Functions
+  const handleCSVImport = async () => {
+    try {
+      const allProducts = importAllProducts();
+      console.log(`Importing ${allProducts.length} products from CSV database`);
+
+      // Convert to our product format and add to products
+      const convertedProducts = allProducts.map((csvProduct, index) => ({
+        id: csvProduct.id || `csv-${Date.now()}-${index}`,
+        name: csvProduct.name,
+        price: csvProduct.price.toString(),
+        description: csvProduct.description,
+        category: csvProduct.collection,
+        images: [csvProduct.image],
+        tags: csvProduct.tags,
+        rating: 5,
+        condition: "new" as const,
+        brand: csvProduct.brand,
+        placement: "regular" as const,
+        template: "modern",
+        dateAdded: new Date().toISOString(),
+        status: "published" as const,
+        seller: user?.name || "Lilly's Fashion Contour",
+        views: 0,
+        likes: 0,
+      }));
+
+      setProducts((prev) => [...prev, ...convertedProducts]);
+      alert(`Successfully imported ${convertedProducts.length} products!`);
+      setShowCSVImport(false);
+    } catch (error) {
+      console.error("CSV Import Error:", error);
+      alert("Error importing CSV products. Please try again.");
+    }
+  };
+
+  const getExpectancyStats = () => {
+    if (!expectancyMap) return null;
+
+    const collections = Object.keys(expectancyMap);
+    const totalExpected = collections.reduce(
+      (sum, col) => sum + expectancyMap[col].expectedItems,
+      0,
+    );
+    const totalCurrent = collections.reduce(
+      (sum, col) => sum + expectancyMap[col].currentItems,
+      0,
+    );
+    const fulfillmentRate = ((totalCurrent / totalExpected) * 100).toFixed(1);
+
+    return {
+      totalExpected,
+      totalCurrent,
+      fulfillmentRate,
+      collections: collections.map((col) => ({
+        name: col,
+        expected: expectancyMap[col].expectedItems,
+        current: expectancyMap[col].currentItems,
+        rate: (
+          (expectancyMap[col].currentItems / expectancyMap[col].expectedItems) *
+          100
+        ).toFixed(1),
+      })),
+    };
+  };
+
   // Filter products
   const filteredProducts = products.filter((product) => {
     const matchesSearch =
