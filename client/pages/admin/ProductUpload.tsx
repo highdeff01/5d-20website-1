@@ -5308,6 +5308,193 @@ export default function ProductUpload() {
         </div>
       )}
 
+      {/* CSV Import Modal */}
+      {showCSVImport && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-2xl max-w-4xl w-full max-h-[80vh] overflow-y-auto">
+            <div className="p-6 border-b border-gray-200">
+              <div className="flex items-center justify-between">
+                <h2 className="text-2xl font-bold text-gray-800">
+                  Complete Expectancy Map & CSV Import
+                </h2>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => setShowCSVImport(false)}
+                >
+                  <X className="w-5 h-5" />
+                </Button>
+              </div>
+            </div>
+            <div className="p-6 space-y-6">
+              {/* Import Statistics */}
+              {importStats && (
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                  <div className="text-center p-4 bg-blue-50 rounded-lg">
+                    <div className="text-3xl font-bold text-blue-600">
+                      {importStats.totalProducts}
+                    </div>
+                    <div className="text-sm text-gray-600">Total Products</div>
+                  </div>
+                  <div className="text-center p-4 bg-green-50 rounded-lg">
+                    <div className="text-3xl font-bold text-green-600">
+                      {importStats.collections.length}
+                    </div>
+                    <div className="text-sm text-gray-600">Collections</div>
+                  </div>
+                  <div className="text-center p-4 bg-purple-50 rounded-lg">
+                    <div className="text-3xl font-bold text-purple-600">
+                      ${importStats.priceRange.min}-$
+                      {importStats.priceRange.max}
+                    </div>
+                    <div className="text-sm text-gray-600">Price Range</div>
+                  </div>
+                  <div className="text-center p-4 bg-orange-50 rounded-lg">
+                    <div className="text-3xl font-bold text-orange-600">
+                      {importStats.brands.length}
+                    </div>
+                    <div className="text-sm text-gray-600">Brands</div>
+                  </div>
+                </div>
+              )}
+
+              {/* Expectancy Map */}
+              {expectancyMap && (
+                <div>
+                  <h3 className="text-xl font-bold text-gray-800 mb-4">
+                    Collection Expectancy Map
+                  </h3>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {Object.entries(expectancyMap).map(([collection, data]) => (
+                      <Card key={collection} className="border-2">
+                        <CardHeader>
+                          <CardTitle className="text-lg">
+                            {collection}
+                          </CardTitle>
+                        </CardHeader>
+                        <CardContent>
+                          <div className="space-y-3">
+                            <div className="flex justify-between items-center">
+                              <span className="text-sm font-medium">
+                                Progress:
+                              </span>
+                              <Badge variant="outline">
+                                {(
+                                  (data.currentItems / data.expectedItems) *
+                                  100
+                                ).toFixed(1)}
+                                %
+                              </Badge>
+                            </div>
+                            <div className="w-full bg-gray-200 rounded-full h-2">
+                              <div
+                                className="bg-gradient-to-r from-blue-500 to-purple-500 h-2 rounded-full"
+                                style={{
+                                  width: `${Math.min((data.currentItems / data.expectedItems) * 100, 100)}%`,
+                                }}
+                              ></div>
+                            </div>
+                            <div className="grid grid-cols-2 gap-2 text-sm">
+                              <div>
+                                <span className="text-gray-600">Current:</span>
+                                <span className="font-bold ml-1">
+                                  {data.currentItems}
+                                </span>
+                              </div>
+                              <div>
+                                <span className="text-gray-600">Expected:</span>
+                                <span className="font-bold ml-1">
+                                  {data.expectedItems}
+                                </span>
+                              </div>
+                            </div>
+                            <div className="text-sm">
+                              <span className="text-gray-600">Avg Price:</span>
+                              <span className="font-bold ml-1">
+                                ${data.averagePrice?.toFixed(2) || "0.00"}
+                              </span>
+                            </div>
+                            <div className="text-xs text-gray-500">
+                              Categories: {data.categories.join(", ")}
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Collection Distribution */}
+              {importStats && (
+                <div>
+                  <h3 className="text-xl font-bold text-gray-800 mb-4">
+                    Product Distribution by Collection
+                  </h3>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {importStats.collections.map((collection, index) => (
+                      <div
+                        key={index}
+                        className="flex justify-between items-center p-3 bg-gray-50 rounded-lg"
+                      >
+                        <div>
+                          <div className="font-medium">{collection.name}</div>
+                          <div className="text-sm text-gray-600">
+                            Avg: ${collection.averagePrice.toFixed(2)}
+                          </div>
+                        </div>
+                        <Badge variant="outline">
+                          {collection.count} items
+                        </Badge>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Template Images Preview */}
+              <div>
+                <h3 className="text-xl font-bold text-gray-800 mb-4">
+                  Template Images by Category
+                </h3>
+                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                  {Object.entries(TEMPLATE_IMAGES).map(
+                    ([category, imageUrl]) => (
+                      <div key={category} className="text-center">
+                        <img
+                          src={imageUrl}
+                          alt={category}
+                          className="w-full h-24 object-cover rounded-lg mb-2"
+                        />
+                        <div className="text-sm font-medium">{category}</div>
+                      </div>
+                    ),
+                  )}
+                </div>
+              </div>
+
+              {/* Import Actions */}
+              <div className="flex space-x-4 pt-6 border-t">
+                <Button
+                  onClick={handleCSVImport}
+                  className="flex-1 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white"
+                >
+                  <Upload className="w-4 h-4 mr-2" />
+                  Import All {importStats?.totalProducts || 322} Products
+                </Button>
+                <Button
+                  variant="outline"
+                  onClick={() => setShowCSVImport(false)}
+                  className="border-gray-300"
+                >
+                  Cancel
+                </Button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Back to Top Component */}
       <BackToTop />
     </div>
