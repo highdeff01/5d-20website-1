@@ -58,7 +58,7 @@ export default function UserDashboard() {
   // Redirect if not signed in
   useEffect(() => {
     if (!isSignedIn) {
-      navigate("/signup");
+      navigate("/auth");
     }
   }, [isSignedIn, navigate]);
 
