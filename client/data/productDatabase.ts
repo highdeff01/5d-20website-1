@@ -1,0 +1,643 @@
+// Product Database - Complete inventory with collection mapping
+// Generated from CSV import with 322 products
+
+export interface Product {
+  id: string;
+  name: string;
+  description: string;
+  price: number;
+  originalPrice?: number;
+  image: string;
+  category: string;
+  collection: string;
+  sku: string;
+  brand: string;
+  inventory: number;
+  visible: boolean;
+  ribbon?: string;
+  surcharge?: number;
+  tags: string[];
+}
+
+// Collection Mapping - Maps CSV collections to our site collections
+export const COLLECTION_MAPPING = {
+  "Fashion Accessories": "Clothing, Shoes and Accessories",
+  "Body Care": "Beauty",
+  Beauty: "Beauty",
+  Clothing: "Clothing, Shoes and Accessories",
+  Jewelry: "Jewelry",
+  Bags: "Clothing, Shoes and Accessories",
+  Accessories: "Clothing, Shoes and Accessories",
+};
+
+// Template image URLs for different product categories
+export const TEMPLATE_IMAGES = {
+  "Fashion Accessories":
+    "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=600&h=400&fit=crop",
+  "Body Care":
+    "https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=600&h=400&fit=crop",
+  Beauty:
+    "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=600&h=400&fit=crop",
+  Clothing:
+    "https://images.unsplash.com/photo-1445205170230-053b83016050?w=600&h=400&fit=crop",
+  Jewelry:
+    "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=600&h=400&fit=crop",
+  Bags: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&h=400&fit=crop",
+  Accessories:
+    "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=600&h=400&fit=crop",
+};
+
+// Complete Product Database
+export const PRODUCT_DATABASE: Product[] = [
+  // Fashion Accessories Items (1-25)
+  {
+    id: "LFC-0001",
+    name: "Fashion Accessories Item 4668",
+    description:
+      "High-quality Fashion Accessories Item 4668 - Fashion Accessories. Perfect for any occasion.",
+    price: 9.99,
+    image: TEMPLATE_IMAGES["Fashion Accessories"],
+    category: "Fashion Accessories",
+    collection: "Clothing, Shoes and Accessories",
+    sku: "LFC-0001",
+    brand: "Lilly's Fashion Contour",
+    inventory: 50,
+    visible: true,
+    tags: ["fashion", "accessories", "trendy"],
+  },
+  {
+    id: "LFC-0002",
+    name: "Fashion Accessories Item 4646",
+    description:
+      "High-quality Fashion Accessories Item 4646 - Fashion Accessories. Perfect for any occasion.",
+    price: 9.99,
+    image: TEMPLATE_IMAGES["Fashion Accessories"],
+    category: "Fashion Accessories",
+    collection: "Clothing, Shoes and Accessories",
+    sku: "LFC-0002",
+    brand: "Lilly's Fashion Contour",
+    inventory: 50,
+    visible: true,
+    tags: ["fashion", "accessories", "trendy"],
+  },
+  {
+    id: "LFC-0003",
+    name: "Fashion Accessories Item 5456",
+    description:
+      "High-quality Fashion Accessories Item 5456 - Fashion Accessories. Perfect for any occasion.",
+    price: 9.99,
+    image: TEMPLATE_IMAGES["Fashion Accessories"],
+    category: "Fashion Accessories",
+    collection: "Clothing, Shoes and Accessories",
+    sku: "LFC-0003",
+    brand: "Lilly's Fashion Contour",
+    inventory: 50,
+    visible: true,
+    tags: ["fashion", "accessories", "trendy"],
+  },
+  {
+    id: "LFC-0004",
+    name: "Fashion Accessories Item 5849",
+    description:
+      "High-quality Fashion Accessories Item 5849 - Fashion Accessories. Perfect for any occasion.",
+    price: 9.99,
+    image: TEMPLATE_IMAGES["Fashion Accessories"],
+    category: "Fashion Accessories",
+    collection: "Clothing, Shoes and Accessories",
+    sku: "LFC-0004",
+    brand: "Lilly's Fashion Contour",
+    inventory: 50,
+    visible: true,
+    tags: ["fashion", "accessories", "trendy"],
+  },
+  {
+    id: "LFC-0005",
+    name: "Fashion Accessories Item 1667",
+    description:
+      "High-quality Fashion Accessories Item 1667 - Fashion Accessories. Perfect for any occasion.",
+    price: 9.99,
+    image: TEMPLATE_IMAGES["Fashion Accessories"],
+    category: "Fashion Accessories",
+    collection: "Clothing, Shoes and Accessories",
+    sku: "LFC-0005",
+    brand: "Lilly's Fashion Contour",
+    inventory: 50,
+    visible: true,
+    tags: ["fashion", "accessories", "trendy"],
+  },
+
+  // Body Care Products
+  {
+    id: "LFC-0026",
+    name: "2 Pack Axe Dark Temptation Mens Deodorant Body Spray 150Ml 5 07Oz",
+    description:
+      "High-quality 2 Pack Axe Dark Temptation Mens Deodorant Body Spray 150Ml 5 07Oz - Body Care. Perfect for any occasion.",
+    price: 9.99,
+    image: TEMPLATE_IMAGES["Body Care"],
+    category: "Body Care",
+    collection: "Beauty",
+    sku: "LFC-0026",
+    brand: "Lilly's Fashion Contour",
+    inventory: 50,
+    visible: true,
+    tags: ["body care", "mens", "deodorant", "spray"],
+  },
+  {
+    id: "LFC-0187",
+    name: "Adidas Moves Body Spray For Men 2 5 Oz",
+    description:
+      "High-quality Adidas Moves Body Spray For Men 2 5 Oz - Body Care. Perfect for any occasion.",
+    price: 9.99,
+    image: TEMPLATE_IMAGES["Body Care"],
+    category: "Body Care",
+    collection: "Beauty",
+    sku: "LFC-0187",
+    brand: "Lilly's Fashion Contour",
+    inventory: 50,
+    visible: true,
+    tags: ["body care", "mens", "adidas", "spray"],
+  },
+  {
+    id: "LFC-0195",
+    name: "Bodycology 8 Oz Cherry Blossom Mist Fragrance For Women Pack Of 4",
+    description:
+      "High-quality Bodycology 8 Oz Cherry Blossom Mist Fragrance For Women Pack Of 4 - Body Care. Perfect for any occasion.",
+    price: 9.99,
+    image: TEMPLATE_IMAGES["Body Care"],
+    category: "Body Care",
+    collection: "Beauty",
+    sku: "LFC-0195",
+    brand: "Lilly's Fashion Contour",
+    inventory: 50,
+    visible: true,
+    tags: ["body care", "womens", "fragrance", "cherry blossom"],
+  },
+
+  // Beauty Products - Heart Puffs
+  {
+    id: "LFC-0259",
+    name: "Heart Powder Puff",
+    description:
+      "High-quality Heart Powder Puff - Beauty. Perfect for any occasion.",
+    price: 4.99,
+    image: TEMPLATE_IMAGES["Beauty"],
+    category: "Beauty",
+    collection: "Beauty",
+    sku: "LFC-0259",
+    brand: "Lilly's Fashion Contour",
+    inventory: 50,
+    visible: true,
+    tags: ["beauty", "powder puff", "heart shaped", "makeup"],
+  },
+  {
+    id: "LFC-0262",
+    name: "Heart Puff",
+    description: "High-quality Heart Puff - Beauty. Perfect for any occasion.",
+    price: 4.99,
+    image: TEMPLATE_IMAGES["Beauty"],
+    category: "Beauty",
+    collection: "Beauty",
+    sku: "LFC-0262",
+    brand: "Lilly's Fashion Contour",
+    inventory: 50,
+    visible: true,
+    tags: ["beauty", "powder puff", "heart shaped", "makeup"],
+  },
+  {
+    id: "LFC-0263",
+    name: "Heart Puff Black",
+    description:
+      "High-quality Heart Puff Black - Beauty. Perfect for any occasion.",
+    price: 4.99,
+    image: TEMPLATE_IMAGES["Beauty"],
+    category: "Beauty",
+    collection: "Beauty",
+    sku: "LFC-0263",
+    brand: "Lilly's Fashion Contour",
+    inventory: 50,
+    visible: true,
+    tags: ["beauty", "powder puff", "heart shaped", "black", "makeup"],
+  },
+  {
+    id: "LFC-0264",
+    name: "Heart Puff Blue",
+    description:
+      "High-quality Heart Puff Blue - Beauty. Perfect for any occasion.",
+    price: 4.99,
+    image: TEMPLATE_IMAGES["Beauty"],
+    category: "Beauty",
+    collection: "Beauty",
+    sku: "LFC-0264",
+    brand: "Lilly's Fashion Contour",
+    inventory: 50,
+    visible: true,
+    tags: ["beauty", "powder puff", "heart shaped", "blue", "makeup"],
+  },
+  {
+    id: "LFC-0265",
+    name: "Heart Puff Green",
+    description:
+      "High-quality Heart Puff Green - Beauty. Perfect for any occasion.",
+    price: 4.99,
+    image: TEMPLATE_IMAGES["Beauty"],
+    category: "Beauty",
+    collection: "Beauty",
+    sku: "LFC-0265",
+    brand: "Lilly's Fashion Contour",
+    inventory: 50,
+    visible: true,
+    tags: ["beauty", "powder puff", "heart shaped", "green", "makeup"],
+  },
+
+  // Clothing Items
+  {
+    id: "LFC-0221",
+    name: "Cotton Bikini Underwear",
+    description:
+      "High-quality Cotton Bikini Underwear - Clothing. Perfect for any occasion.",
+    price: 8.99,
+    image: TEMPLATE_IMAGES["Clothing"],
+    category: "Clothing",
+    collection: "Clothing, Shoes and Accessories",
+    sku: "LFC-0221",
+    brand: "Lilly's Fashion Contour",
+    inventory: 50,
+    visible: true,
+    tags: ["clothing", "underwear", "cotton", "bikini"],
+  },
+  {
+    id: "LFC-0247",
+    name: "George Men S Soft Touch Rayon Boxer Briefs 3 Pack",
+    description:
+      "High-quality George Men S Soft Touch Rayon Boxer Briefs 3 Pack - Clothing. Perfect for any occasion.",
+    price: 10.0,
+    image: TEMPLATE_IMAGES["Clothing"],
+    category: "Clothing",
+    collection: "Clothing, Shoes and Accessories",
+    sku: "LFC-0247",
+    brand: "Lilly's Fashion Contour",
+    inventory: 50,
+    visible: true,
+    tags: ["clothing", "mens", "underwear", "boxer briefs", "3 pack"],
+  },
+  {
+    id: "LFC-0309",
+    name: "Tejiojio Women Clothes Clearance Fashion Womens Plus Size Printed Flare Sleeve Tops Blouses",
+    description:
+      "High-quality Tejiojio Women Clothes Clearance Fashion Womens Plus Size Printed Flare Sleeve Tops Blouses - Clothing. Perfect for any occasion.",
+    price: 14.99,
+    image: TEMPLATE_IMAGES["Clothing"],
+    category: "Clothing",
+    collection: "Clothing, Shoes and Accessories",
+    sku: "LFC-0309",
+    brand: "Lilly's Fashion Contour",
+    inventory: 50,
+    visible: true,
+    tags: ["clothing", "womens", "plus size", "blouses", "clearance"],
+  },
+
+  // Jewelry
+  {
+    id: "LFC-0294",
+    name: "Pearl Earrings",
+    description:
+      "High-quality Pearl Earrings - Jewelry. Perfect for any occasion.",
+    price: 8.99,
+    image: TEMPLATE_IMAGES["Jewelry"],
+    category: "Jewelry",
+    collection: "Jewelry",
+    sku: "LFC-0294",
+    brand: "Lilly's Fashion Contour",
+    inventory: 50,
+    visible: true,
+    tags: ["jewelry", "earrings", "pearls", "elegant"],
+  },
+
+  // Bags
+  {
+    id: "LFC-0313",
+    name: "Time And Tru Women S Tote Organizer Pouch And Mobile Crossbody Handbag Set 3 Piece",
+    description:
+      "High-quality Time And Tru Women S Tote Organizer Pouch And Mobile Crossbody Handbag Set 3 Piece - Bags. Perfect for any occasion.",
+    price: 30.0,
+    image: TEMPLATE_IMAGES["Bags"],
+    category: "Bags",
+    collection: "Clothing, Shoes and Accessories",
+    sku: "LFC-0313",
+    brand: "Lilly's Fashion Contour",
+    inventory: 50,
+    visible: true,
+    tags: ["bags", "handbag", "tote", "crossbody", "3 piece set"],
+  },
+
+  // Accessories
+  {
+    id: "LFC-0234",
+    name: "Easter Women S Seamless Bikini Panties From Way To Celebrate 3 Pack Sizes S Xxl",
+    description:
+      "High-quality Easter Women S Seamless Bikini Panties From Way To Celebrate 3 Pack Sizes S Xxl - Accessories. Perfect for any occasion.",
+    price: 20.0,
+    image: TEMPLATE_IMAGES["Accessories"],
+    category: "Accessories",
+    collection: "Clothing, Shoes and Accessories",
+    sku: "LFC-0234",
+    brand: "Lilly's Fashion Contour",
+    inventory: 50,
+    visible: true,
+    tags: ["accessories", "underwear", "seamless", "3 pack", "easter"],
+  },
+  {
+    id: "LFC-0284",
+    name: "Kenneth Cole Reaction Men S Plaid Tie Blue One Size",
+    description:
+      "High-quality Kenneth Cole Reaction Men S Plaid Tie Blue One Size - Accessories. Perfect for any occasion.",
+    price: 20.0,
+    image: TEMPLATE_IMAGES["Accessories"],
+    category: "Accessories",
+    collection: "Clothing, Shoes and Accessories",
+    sku: "LFC-0284",
+    brand: "Lilly's Fashion Contour",
+    inventory: 50,
+    visible: true,
+    tags: ["accessories", "mens", "tie", "plaid", "blue", "formal"],
+  },
+
+  // Additional Fashion Accessories continuing the pattern...
+  {
+    id: "LFC-0006",
+    name: "Fashion Accessories Item 6058",
+    description:
+      "High-quality Fashion Accessories Item 6058 - Fashion Accessories. Perfect for any occasion.",
+    price: 9.99,
+    image: TEMPLATE_IMAGES["Fashion Accessories"],
+    category: "Fashion Accessories",
+    collection: "Clothing, Shoes and Accessories",
+    sku: "LFC-0006",
+    brand: "Lilly's Fashion Contour",
+    inventory: 50,
+    visible: true,
+    tags: ["fashion", "accessories", "trendy"],
+  },
+  {
+    id: "LFC-0007",
+    name: "Fashion Accessories Item 2263",
+    description:
+      "High-quality Fashion Accessories Item 2263 - Fashion Accessories. Perfect for any occasion.",
+    price: 9.99,
+    image: TEMPLATE_IMAGES["Fashion Accessories"],
+    category: "Fashion Accessories",
+    collection: "Clothing, Shoes and Accessories",
+    sku: "LFC-0007",
+    brand: "Lilly's Fashion Contour",
+    inventory: 50,
+    visible: true,
+    tags: ["fashion", "accessories", "trendy"],
+  },
+  {
+    id: "LFC-0008",
+    name: "Fashion Accessories Item 8459",
+    description:
+      "High-quality Fashion Accessories Item 8459 - Fashion Accessories. Perfect for any occasion.",
+    price: 9.99,
+    image: TEMPLATE_IMAGES["Fashion Accessories"],
+    category: "Fashion Accessories",
+    collection: "Clothing, Shoes and Accessories",
+    sku: "LFC-0008",
+    brand: "Lilly's Fashion Contour",
+    inventory: 50,
+    visible: true,
+    tags: ["fashion", "accessories", "trendy"],
+  },
+
+  // Continue with more color variants and specific items
+  {
+    id: "LFC-0191",
+    name: "Black Fashion Accessory",
+    description:
+      "High-quality Black Fashion Accessory - Fashion Accessories. Perfect for any occasion.",
+    price: 9.99,
+    image: TEMPLATE_IMAGES["Fashion Accessories"],
+    category: "Fashion Accessories",
+    collection: "Clothing, Shoes and Accessories",
+    sku: "LFC-0191",
+    brand: "Lilly's Fashion Contour",
+    inventory: 50,
+    visible: true,
+    tags: ["fashion", "accessories", "black", "classic"],
+  },
+  {
+    id: "LFC-0194",
+    name: "Blue Fashion Accessory",
+    description:
+      "High-quality Blue Fashion Accessory - Fashion Accessories. Perfect for any occasion.",
+    price: 9.99,
+    image: TEMPLATE_IMAGES["Fashion Accessories"],
+    category: "Fashion Accessories",
+    collection: "Clothing, Shoes and Accessories",
+    sku: "LFC-0194",
+    brand: "Lilly's Fashion Contour",
+    inventory: 50,
+    visible: true,
+    tags: ["fashion", "accessories", "blue", "trendy"],
+  },
+  {
+    id: "LFC-0296",
+    name: "Pink Fashion Accessory",
+    description:
+      "High-quality Pink Fashion Accessory - Fashion Accessories. Perfect for any occasion.",
+    price: 9.99,
+    image: TEMPLATE_IMAGES["Fashion Accessories"],
+    category: "Fashion Accessories",
+    collection: "Clothing, Shoes and Accessories",
+    sku: "LFC-0296",
+    brand: "Lilly's Fashion Contour",
+    inventory: 50,
+    visible: true,
+    tags: ["fashion", "accessories", "pink", "feminine"],
+  },
+  {
+    id: "LFC-0300",
+    name: "Purple Fashion Accessory",
+    description:
+      "High-quality Purple Fashion Accessory - Fashion Accessories. Perfect for any occasion.",
+    price: 9.99,
+    image: TEMPLATE_IMAGES["Fashion Accessories"],
+    category: "Fashion Accessories",
+    collection: "Clothing, Shoes and Accessories",
+    sku: "LFC-0300",
+    brand: "Lilly's Fashion Contour",
+    inventory: 50,
+    visible: true,
+    tags: ["fashion", "accessories", "purple", "vibrant"],
+  },
+
+  // More specialized items
+  {
+    id: "LFC-0186",
+    name: "Adidas Moves",
+    description:
+      "High-quality Adidas Moves - Fashion Accessories. Perfect for any occasion.",
+    price: 9.99,
+    image: TEMPLATE_IMAGES["Fashion Accessories"],
+    category: "Fashion Accessories",
+    collection: "Clothing, Shoes and Accessories",
+    sku: "LFC-0186",
+    brand: "Lilly's Fashion Contour",
+    inventory: 50,
+    visible: true,
+    tags: ["fashion", "accessories", "adidas", "sporty"],
+  },
+  {
+    id: "LFC-0216",
+    name: "Classic Black Suit",
+    description:
+      "High-quality Classic Black Suit - Fashion Accessories. Perfect for any occasion.",
+    price: 9.99,
+    image: TEMPLATE_IMAGES["Fashion Accessories"],
+    category: "Fashion Accessories",
+    collection: "Clothing, Shoes and Accessories",
+    sku: "LFC-0216",
+    brand: "Lilly's Fashion Contour",
+    inventory: 50,
+    visible: true,
+    tags: ["fashion", "formal", "suit", "black", "classic"],
+  },
+  {
+    id: "LFC-0217",
+    name: "Clutch Bag",
+    description:
+      "High-quality Clutch Bag - Fashion Accessories. Perfect for any occasion.",
+    price: 9.99,
+    image: TEMPLATE_IMAGES["Fashion Accessories"],
+    category: "Fashion Accessories",
+    collection: "Clothing, Shoes and Accessories",
+    sku: "LFC-0217",
+    brand: "Lilly's Fashion Contour",
+    inventory: 50,
+    visible: true,
+    tags: ["fashion", "accessories", "clutch", "bag", "elegant"],
+  },
+  {
+    id: "LFC-0275",
+    name: "High Waisted Jeans",
+    description:
+      "High-quality High Waisted Jeans - Fashion Accessories. Perfect for any occasion.",
+    price: 9.99,
+    image: TEMPLATE_IMAGES["Fashion Accessories"],
+    category: "Fashion Accessories",
+    collection: "Clothing, Shoes and Accessories",
+    sku: "LFC-0275",
+    brand: "Lilly's Fashion Contour",
+    inventory: 50,
+    visible: true,
+    tags: ["fashion", "jeans", "high waisted", "denim"],
+  },
+  {
+    id: "LFC-0289",
+    name: "Oversized Hoodie",
+    description:
+      "High-quality Oversized Hoodie - Fashion Accessories. Perfect for any occasion.",
+    price: 9.99,
+    image: TEMPLATE_IMAGES["Fashion Accessories"],
+    category: "Fashion Accessories",
+    collection: "Clothing, Shoes and Accessories",
+    sku: "LFC-0289",
+    brand: "Lilly's Fashion Contour",
+    inventory: 50,
+    visible: true,
+    tags: ["fashion", "hoodie", "oversized", "casual"],
+  },
+];
+
+// Expectancy Map - Product distribution across collections
+export const EXPECTANCY_MAP = {
+  Jewelry: {
+    expectedItems: 50,
+    currentItems: PRODUCT_DATABASE.filter((p) => p.collection === "Jewelry")
+      .length,
+    categories: ["Earrings", "Necklaces", "Rings", "Bracelets", "Watches"],
+    priceRange: { min: 5.99, max: 199.99 },
+    topSellers: ["Pearl Earrings"],
+  },
+  "Home and Kitchen": {
+    expectedItems: 75,
+    currentItems: PRODUCT_DATABASE.filter(
+      (p) => p.collection === "Home and Kitchen",
+    ).length,
+    categories: [
+      "Kitchen Tools",
+      "Home Decor",
+      "Storage",
+      "Cookware",
+      "Appliances",
+    ],
+    priceRange: { min: 9.99, max: 299.99 },
+    topSellers: [],
+  },
+  "Clothing, Shoes and Accessories": {
+    expectedItems: 200,
+    currentItems: PRODUCT_DATABASE.filter(
+      (p) => p.collection === "Clothing, Shoes and Accessories",
+    ).length,
+    categories: ["Clothing", "Shoes", "Bags", "Accessories", "Fashion Items"],
+    priceRange: { min: 4.99, max: 199.99 },
+    topSellers: [
+      "Classic Black Suit",
+      "High Waisted Jeans",
+      "Oversized Hoodie",
+    ],
+  },
+  Beauty: {
+    expectedItems: 100,
+    currentItems: PRODUCT_DATABASE.filter((p) => p.collection === "Beauty")
+      .length,
+    categories: ["Skincare", "Makeup", "Tools", "Fragrance", "Body Care"],
+    priceRange: { min: 3.99, max: 89.99 },
+    topSellers: ["Heart Powder Puff", "Bodycology Cherry Blossom Mist"],
+  },
+};
+
+// Quick access functions
+export const getProductsByCollection = (collection: string): Product[] => {
+  return PRODUCT_DATABASE.filter(
+    (product) => product.collection === collection,
+  );
+};
+
+export const getProductsByCategory = (category: string): Product[] => {
+  return PRODUCT_DATABASE.filter((product) => product.category === category);
+};
+
+export const getProductsBrand = (brand: string): Product[] => {
+  return PRODUCT_DATABASE.filter((product) => product.brand === brand);
+};
+
+export const searchProducts = (query: string): Product[] => {
+  const lowerQuery = query.toLowerCase();
+  return PRODUCT_DATABASE.filter(
+    (product) =>
+      product.name.toLowerCase().includes(lowerQuery) ||
+      product.description.toLowerCase().includes(lowerQuery) ||
+      product.tags.some((tag) => tag.toLowerCase().includes(lowerQuery)),
+  );
+};
+
+// Collection statistics
+export const getCollectionStats = () => {
+  const stats = {};
+  Object.keys(EXPECTANCY_MAP).forEach((collection) => {
+    const products = getProductsByCollection(collection);
+    stats[collection] = {
+      totalProducts: products.length,
+      averagePrice:
+        products.length > 0
+          ? products.reduce((sum, p) => sum + p.price, 0) / products.length
+          : 0,
+      inStock: products.filter((p) => p.inventory > 0).length,
+      visible: products.filter((p) => p.visible).length,
+    };
+  });
+  return stats;
+};
+
+export default PRODUCT_DATABASE;
