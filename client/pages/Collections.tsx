@@ -276,6 +276,12 @@ export default function Collections() {
     return matchesSearch && matchesCategory;
   });
 
+  // Debug logging
+  console.log("Collections:", collections.length);
+  console.log("Filtered Collections:", filteredCollections.length);
+  console.log("Search Query:", searchQuery);
+  console.log("Selected Category:", selectedCategory);
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-pink-50 to-purple-100 relative overflow-hidden">
       {/* Background Image Overlay */}
@@ -568,6 +574,17 @@ export default function Collections() {
           <h2 className="text-3xl font-bold mb-8 bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
             All Collections ({filteredCollections.length} collections)
           </h2>
+
+          {/* Debug section */}
+          <div className="mb-8 p-4 bg-yellow-100 border border-yellow-400 rounded">
+            <p className="text-black font-bold">
+              DEBUG: Collections: {collections.length}, Filtered:{" "}
+              {filteredCollections.length}
+            </p>
+            <p className="text-black">
+              Search: "{searchQuery}", Category: "{selectedCategory}"
+            </p>
+          </div>
 
           {viewMode === "grid" ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
