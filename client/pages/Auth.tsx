@@ -1,0 +1,663 @@
+import { useState, useEffect } from "react";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Checkbox } from "@/components/ui/checkbox";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import {
+  ArrowLeft,
+  User,
+  Mail,
+  Phone,
+  Lock,
+  DollarSign,
+  Shield,
+  Star,
+  CheckCircle,
+  Gift,
+  Crown,
+  Zap,
+  TrendingUp,
+  Users,
+  Package,
+  Eye,
+  EyeOff,
+  Heart,
+  CreditCard,
+  Landmark,
+  Percent,
+  Send,
+  MessageSquare,
+  AlertCircle,
+  Loader,
+  X,
+} from "lucide-react";
+import { Link, useNavigate } from "react-router-dom";
+import { useUserAuth } from "@/hooks/useUserAuth";
+import BackToTop from "@/components/BackToTop";
+
+export default function Auth() {
+  const navigate = useNavigate();
+  const { signUp, signIn, isSignedIn } = useUserAuth();
+  const [isSignUpMode, setIsSignUpMode] = useState(true);
+  const [currentStep, setCurrentStep] = useState(1);
+  const [showPassword, setShowPassword] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
+  const [verificationSent, setVerificationSent] = useState(false);
+
+  // Redirect if already signed in
+  useEffect(() => {
+    if (isSignedIn) {
+      navigate("/dashboard");
+    }
+  }, [isSignedIn, navigate]);
+
+  const [formData, setFormData] = useState({
+    firstName: "",
+    lastName: "",
+    email: "",
+    phone: "",
+    password: "",
+    confirmPassword: "",
+    agreeToTerms: false,
+    paypalEmail: "",
+    cashAppTag: "",
+    skipPayment: true,
+    membershipLevel: "free" as "free" | "member" | "premium",
+    verificationCode: "",
+  });
+
+  const handleInputChange = (field: string, value: string | boolean) => {
+    setFormData((prev) => ({ ...prev, [field]: value }));
+    setError(""); // Clear error when user types
+  };
+
+  const validateEmail = (email: string) => {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  };
+
+  const handleSignIn = async () => {
+    setIsLoading(true);
+    setError("");
+
+    try {
+      if (!formData.email || !formData.password) {
+        setError("Please enter both email and password");
+        setIsLoading(false);
+        return;
+      }
+
+      if (!validateEmail(formData.email)) {
+        setError("Please enter a valid email address");
+        setIsLoading(false);
+        return;
+      }
+
+      const result = signIn(formData.email, formData.password);
+
+      if (result.success) {
+        setSuccess("Successfully signed in! Redirecting...");
+        setTimeout(() => {
+          navigate("/dashboard");
+        }, 1000);
+      } else {
+        setError(result.error || "Invalid email or password");
+      }
+    } catch (error) {
+      setError("An error occurred during sign in");
+    }
+
+    setIsLoading(false);
+  };
+
+  const handleSignUp = async () => {
+    setIsLoading(true);
+    setError("");
+
+    try {
+      // Validation
+      if (
+        !formData.firstName ||
+        !formData.lastName ||
+        !formData.email ||
+        !formData.password
+      ) {
+        setError("Please fill in all required fields");
+        setIsLoading(false);
+        return;
+      }
+
+      if (!validateEmail(formData.email)) {
+        setError("Please enter a valid email address");
+        setIsLoading(false);
+        return;
+      }
+
+      if (formData.password.length < 6) {
+        setError("Password must be at least 6 characters long");
+        setIsLoading(false);
+        return;
+      }
+
+      if (formData.password !== formData.confirmPassword) {
+        setError("Passwords do not match");
+        setIsLoading(false);
+        return;
+      }
+
+      if (!formData.agreeToTerms) {
+        setError("Please agree to the terms and conditions");
+        setIsLoading(false);
+        return;
+      }
+
+      const fullName = `${formData.firstName} ${formData.lastName}`.trim();
+      const result = signUp(
+        fullName,
+        formData.email,
+        formData.password,
+        formData.membershipLevel,
+      );
+
+      if (result.success) {
+        console.log("User created successfully:", result.user);
+
+        // Simulate sending verification email
+        console.log("📧 Sending welcome email to:", formData.email);
+        console.log("📧 Sending verification email to:", formData.email);
+
+        if (formData.phone) {
+          console.log("📱 Sending SMS welcome to:", formData.phone);
+        }
+
+        setSuccess(
+          "Account created successfully! Redirecting to your dashboard...",
+        );
+        setVerificationSent(true);
+
+        // Redirect to dashboard after 2 seconds
+        setTimeout(() => {
+          navigate("/dashboard");
+        }, 2000);
+      } else {
+        setError(result.error || "Failed to create account");
+      }
+    } catch (error) {
+      setError("An error occurred during signup");
+    }
+
+    setIsLoading(false);
+  };
+
+  const membershipPlans = [
+    {
+      id: "free",
+      name: "Free",
+      price: "Free",
+      commission: "15%",
+      color: "gray",
+      features: [
+        "List unlimited products",
+        "Basic support",
+        "Standard processing",
+      ],
+    },
+    {
+      id: "member",
+      name: "Member",
+      price: "$9.99/month",
+      commission: "10%",
+      color: "blue",
+      features: [
+        "Lower commission fees",
+        "Priority support",
+        "Fast processing",
+        "Featured listings",
+      ],
+    },
+    {
+      id: "premium",
+      name: "Premium",
+      price: "$19.99/month",
+      commission: "5%",
+      color: "purple",
+      features: [
+        "Lowest commission fees",
+        "VIP support",
+        "Instant processing",
+        "Featured listings",
+        "Advanced analytics",
+      ],
+    },
+  ];
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-pink-50 to-purple-100">
+      {/* Navigation */}
+      <nav className="border-b border-white/20 bg-white/80 backdrop-blur-xl fixed top-0 left-0 right-0 z-50 shadow-lg">
+        <div className="container mx-auto px-4 sm:px-6 py-4">
+          <div className="flex items-center justify-between">
+            <Link to="/" className="flex items-center space-x-3">
+              <div className="w-10 h-10 bg-gradient-to-br from-purple-600 to-pink-600 rounded-xl flex items-center justify-center">
+                <span className="text-white font-bold text-lg">L</span>
+              </div>
+              <h1 className="text-2xl font-bold bg-gradient-to-r from-purple-800 to-pink-800 bg-clip-text text-transparent">
+                LILLY'S
+              </h1>
+            </Link>
+            <Link to="/">
+              <Button variant="outline" size="sm">
+                <ArrowLeft className="w-4 h-4 mr-2" />
+                Back to Home
+              </Button>
+            </Link>
+          </div>
+        </div>
+      </nav>
+
+      {/* Main Content */}
+      <main className="pt-24 pb-16">
+        <div className="container mx-auto px-4 sm:px-6 max-w-md">
+          {/* Auth Toggle */}
+          <div className="text-center mb-8">
+            <h1 className="text-3xl font-bold text-gray-800 mb-4">
+              {isSignUpMode ? "Join Lilly's" : "Welcome Back"}
+            </h1>
+            <p className="text-gray-600 mb-6">
+              {isSignUpMode
+                ? "Create your account to start buying and selling"
+                : "Sign in to your account"}
+            </p>
+            <div className="flex bg-gray-100 rounded-lg p-1 max-w-xs mx-auto">
+              <Button
+                onClick={() => {
+                  setIsSignUpMode(false);
+                  setError("");
+                  setSuccess("");
+                }}
+                variant={!isSignUpMode ? "default" : "ghost"}
+                className={`flex-1 ${!isSignUpMode ? "bg-white shadow-sm" : ""}`}
+                size="sm"
+              >
+                Sign In
+              </Button>
+              <Button
+                onClick={() => {
+                  setIsSignUpMode(true);
+                  setError("");
+                  setSuccess("");
+                }}
+                variant={isSignUpMode ? "default" : "ghost"}
+                className={`flex-1 ${isSignUpMode ? "bg-white shadow-sm" : ""}`}
+                size="sm"
+              >
+                Sign Up
+              </Button>
+            </div>
+          </div>
+
+          {/* Success Message */}
+          {success && (
+            <div className="mb-6 p-4 bg-green-50 border border-green-200 rounded-xl flex items-center space-x-3">
+              <CheckCircle className="w-6 h-6 text-green-600" />
+              <p className="text-green-700 font-medium">{success}</p>
+            </div>
+          )}
+
+          {/* Error Message */}
+          {error && (
+            <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-xl flex items-center space-x-3">
+              <AlertCircle className="w-6 h-6 text-red-600" />
+              <p className="text-red-700 font-medium">{error}</p>
+            </div>
+          )}
+
+          {/* Auth Form */}
+          <Card className="shadow-2xl border-0 bg-white/90 backdrop-blur-sm">
+            <CardContent className="p-6 sm:p-8">
+              <div className="space-y-6">
+                {/* Sign In Form */}
+                {!isSignUpMode && (
+                  <div className="space-y-4">
+                    <div>
+                      <Label htmlFor="signin-email">Email Address</Label>
+                      <Input
+                        id="signin-email"
+                        type="email"
+                        value={formData.email}
+                        onChange={(e) =>
+                          handleInputChange("email", e.target.value)
+                        }
+                        placeholder="Enter your email"
+                        className="mt-1"
+                      />
+                    </div>
+                    <div>
+                      <Label htmlFor="signin-password">Password</Label>
+                      <div className="relative mt-1">
+                        <Input
+                          id="signin-password"
+                          type={showPassword ? "text" : "password"}
+                          value={formData.password}
+                          onChange={(e) =>
+                            handleInputChange("password", e.target.value)
+                          }
+                          placeholder="Enter your password"
+                        />
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="sm"
+                          className="absolute right-2 top-1/2 transform -translate-y-1/2"
+                          onClick={() => setShowPassword(!showPassword)}
+                        >
+                          {showPassword ? (
+                            <EyeOff className="w-4 h-4" />
+                          ) : (
+                            <Eye className="w-4 h-4" />
+                          )}
+                        </Button>
+                      </div>
+                    </div>
+                    <Button
+                      onClick={handleSignIn}
+                      disabled={isLoading}
+                      className="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white"
+                    >
+                      {isLoading ? (
+                        <>
+                          <Loader className="w-4 h-4 mr-2 animate-spin" />
+                          Signing In...
+                        </>
+                      ) : (
+                        "Sign In"
+                      )}
+                    </Button>
+                  </div>
+                )}
+
+                {/* Sign Up Form */}
+                {isSignUpMode && (
+                  <div className="space-y-4">
+                    <div className="grid grid-cols-2 gap-4">
+                      <div>
+                        <Label htmlFor="firstName">First Name</Label>
+                        <Input
+                          id="firstName"
+                          value={formData.firstName}
+                          onChange={(e) =>
+                            handleInputChange("firstName", e.target.value)
+                          }
+                          placeholder="First name"
+                          className="mt-1"
+                        />
+                      </div>
+                      <div>
+                        <Label htmlFor="lastName">Last Name</Label>
+                        <Input
+                          id="lastName"
+                          value={formData.lastName}
+                          onChange={(e) =>
+                            handleInputChange("lastName", e.target.value)
+                          }
+                          placeholder="Last name"
+                          className="mt-1"
+                        />
+                      </div>
+                    </div>
+
+                    <div>
+                      <Label htmlFor="email">Email Address</Label>
+                      <Input
+                        id="email"
+                        type="email"
+                        value={formData.email}
+                        onChange={(e) =>
+                          handleInputChange("email", e.target.value)
+                        }
+                        placeholder="Enter your email"
+                        className="mt-1"
+                      />
+                    </div>
+
+                    <div>
+                      <Label htmlFor="phone">Phone Number (optional)</Label>
+                      <Input
+                        id="phone"
+                        type="tel"
+                        value={formData.phone}
+                        onChange={(e) =>
+                          handleInputChange("phone", e.target.value)
+                        }
+                        placeholder="+1 (555) 123-4567"
+                        className="mt-1"
+                      />
+                    </div>
+
+                    <div>
+                      <Label htmlFor="password">Password</Label>
+                      <div className="relative mt-1">
+                        <Input
+                          id="password"
+                          type={showPassword ? "text" : "password"}
+                          value={formData.password}
+                          onChange={(e) =>
+                            handleInputChange("password", e.target.value)
+                          }
+                          placeholder="Create a password"
+                        />
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="sm"
+                          className="absolute right-2 top-1/2 transform -translate-y-1/2"
+                          onClick={() => setShowPassword(!showPassword)}
+                        >
+                          {showPassword ? (
+                            <EyeOff className="w-4 h-4" />
+                          ) : (
+                            <Eye className="w-4 h-4" />
+                          )}
+                        </Button>
+                      </div>
+                    </div>
+
+                    <div>
+                      <Label htmlFor="confirmPassword">Confirm Password</Label>
+                      <Input
+                        id="confirmPassword"
+                        type="password"
+                        value={formData.confirmPassword}
+                        onChange={(e) =>
+                          handleInputChange("confirmPassword", e.target.value)
+                        }
+                        placeholder="Confirm your password"
+                        className="mt-1"
+                      />
+                    </div>
+
+                    {/* Membership Plan Selection */}
+                    <div>
+                      <Label>Choose Your Plan</Label>
+                      <div className="mt-2 space-y-3">
+                        {membershipPlans.map((plan) => (
+                          <div
+                            key={plan.id}
+                            className={`p-4 border-2 rounded-lg cursor-pointer transition-colors ${
+                              formData.membershipLevel === plan.id
+                                ? `border-${plan.color}-500 bg-${plan.color}-50`
+                                : "border-gray-200 hover:border-gray-300"
+                            }`}
+                            onClick={() =>
+                              handleInputChange("membershipLevel", plan.id)
+                            }
+                          >
+                            <div className="flex items-center justify-between">
+                              <div>
+                                <div className="flex items-center space-x-2">
+                                  <h4 className="font-semibold">{plan.name}</h4>
+                                  <Badge
+                                    className={`bg-${plan.color}-100 text-${plan.color}-800`}
+                                  >
+                                    {plan.commission} commission
+                                  </Badge>
+                                </div>
+                                <p className="text-sm text-gray-600 mt-1">
+                                  {plan.price}
+                                </p>
+                              </div>
+                              <div
+                                className={`w-4 h-4 rounded-full border-2 ${
+                                  formData.membershipLevel === plan.id
+                                    ? `bg-${plan.color}-500 border-${plan.color}-500`
+                                    : "border-gray-300"
+                                }`}
+                              >
+                                {formData.membershipLevel === plan.id && (
+                                  <div className="w-full h-full rounded-full bg-white scale-50"></div>
+                                )}
+                              </div>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Payment Setup (Optional) */}
+                    <div className="border-t pt-4">
+                      <div className="flex items-center space-x-2 mb-3">
+                        <Checkbox
+                          id="skipPayment"
+                          checked={formData.skipPayment}
+                          onCheckedChange={(checked) =>
+                            handleInputChange("skipPayment", checked)
+                          }
+                        />
+                        <Label htmlFor="skipPayment" className="text-sm">
+                          I'll add payment information later
+                        </Label>
+                      </div>
+
+                      {!formData.skipPayment && (
+                        <div className="grid grid-cols-1 gap-4">
+                          <div>
+                            <Label htmlFor="paypalEmail">
+                              PayPal Email (optional)
+                            </Label>
+                            <Input
+                              id="paypalEmail"
+                              type="email"
+                              value={formData.paypalEmail}
+                              onChange={(e) =>
+                                handleInputChange("paypalEmail", e.target.value)
+                              }
+                              placeholder="your-email@paypal.com"
+                              className="mt-1"
+                            />
+                          </div>
+                          <div>
+                            <Label htmlFor="cashAppTag">
+                              CashApp Tag (optional)
+                            </Label>
+                            <Input
+                              id="cashAppTag"
+                              value={formData.cashAppTag}
+                              onChange={(e) =>
+                                handleInputChange("cashAppTag", e.target.value)
+                              }
+                              placeholder="$YourCashTag"
+                              className="mt-1"
+                            />
+                          </div>
+                        </div>
+                      )}
+                    </div>
+
+                    {/* Terms and Conditions */}
+                    <div className="flex items-start space-x-2">
+                      <Checkbox
+                        id="agreeToTerms"
+                        checked={formData.agreeToTerms}
+                        onCheckedChange={(checked) =>
+                          handleInputChange("agreeToTerms", checked)
+                        }
+                        className="mt-1"
+                      />
+                      <Label
+                        htmlFor="agreeToTerms"
+                        className="text-sm text-gray-600 leading-relaxed"
+                      >
+                        I agree to the{" "}
+                        <Link
+                          to="/terms"
+                          className="text-purple-600 hover:underline"
+                        >
+                          Terms of Service
+                        </Link>{" "}
+                        and{" "}
+                        <Link
+                          to="/privacy"
+                          className="text-purple-600 hover:underline"
+                        >
+                          Privacy Policy
+                        </Link>
+                        , and understand the commission structure for my chosen
+                        plan.
+                      </Label>
+                    </div>
+
+                    <Button
+                      onClick={handleSignUp}
+                      disabled={isLoading}
+                      className="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white"
+                    >
+                      {isLoading ? (
+                        <>
+                          <Loader className="w-4 h-4 mr-2 animate-spin" />
+                          Creating Account...
+                        </>
+                      ) : (
+                        "Create Account"
+                      )}
+                    </Button>
+                  </div>
+                )}
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Additional Links */}
+          <div className="text-center mt-6">
+            <p className="text-sm text-gray-600">
+              {isSignUpMode
+                ? "Already have an account?"
+                : "Don't have an account?"}{" "}
+              <button
+                onClick={() => {
+                  setIsSignUpMode(!isSignUpMode);
+                  setError("");
+                  setSuccess("");
+                }}
+                className="text-purple-600 hover:underline font-medium"
+              >
+                {isSignUpMode ? "Sign in here" : "Sign up here"}
+              </button>
+            </p>
+          </div>
+        </div>
+      </main>
+
+      <BackToTop />
+    </div>
+  );
+}
