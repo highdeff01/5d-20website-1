@@ -82,14 +82,33 @@ export default function Signup() {
 
   const completeSignup = async () => {
     setIsLoading(true);
-    // Simulate API call
-    await new Promise((resolve) => setTimeout(resolve, 2000));
 
-    // Send welcome email (simulate)
-    console.log("Sending welcome email to:", formData.email);
+    try {
+      // Create the user account
+      const fullName = `${formData.firstName} ${formData.lastName}`.trim();
+      const result = signUp(fullName, formData.email, formData.password);
 
-    setIsLoading(false);
-    navigate("/membership");
+      if (result.success) {
+        console.log("User created successfully:", result.user);
+
+        // Send welcome email (simulate)
+        console.log("Sending welcome email to:", formData.email);
+        console.log("Sending verification email to:", formData.email);
+
+        setIsLoading(false);
+
+        // Redirect to user dashboard
+        navigate("/dashboard");
+      } else {
+        console.error("Signup failed:", result.error);
+        alert(result.error || "Signup failed. Please try again.");
+        setIsLoading(false);
+      }
+    } catch (error) {
+      console.error("Signup error:", error);
+      alert("An error occurred during signup. Please try again.");
+      setIsLoading(false);
+    }
   };
 
   const renderStepIndicator = () => (
