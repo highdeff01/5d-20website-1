@@ -573,39 +573,32 @@ export default function Collections() {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {filteredCollections.map((collection) => (
                 <Link key={collection.id} to={collection.link}>
-                  <Card className="group overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-500 border-0 cursor-pointer">
-                    <div className="relative h-64 overflow-hidden">
-                      <div className="relative w-full h-full">
-                        <img
-                          src={collection.realImage}
-                          alt={collection.name}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                        />
-                        <div
-                          className={`absolute inset-0 bg-gradient-to-br ${collection.gradient} opacity-50 group-hover:opacity-30 transition-opacity duration-300`}
-                        />
-                        <div className="absolute inset-0 flex items-center justify-center">
-                          <span className="text-4xl opacity-90 drop-shadow-lg">
-                            {collection.image}
-                          </span>
-                        </div>
-                      </div>
-                      <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-all duration-300" />
+                  <Card className="group overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-200 cursor-pointer">
+                    <div className="relative h-64 overflow-hidden bg-white">
+                      <img
+                        src={collection.realImage}
+                        alt={collection.name}
+                        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-102"
+                        style={{
+                          filter: "brightness(1) contrast(1) saturate(1)",
+                          objectFit: "cover",
+                        }}
+                      />
                       {collection.featured && (
-                        <div className="absolute top-4 left-4">
-                          <Badge className="bg-white/90 text-gray-800">
+                        <div className="absolute top-3 left-3">
+                          <Badge className="bg-purple-600 text-white text-xs">
                             Featured
                           </Badge>
                         </div>
                       )}
-                      <div className="absolute top-4 right-4">
+                      <div className="absolute top-3 right-3">
                         <Button
                           variant="ghost"
                           size="sm"
-                          className="bg-white/80"
+                          className="bg-white/90 backdrop-blur-sm hover:bg-white text-gray-700 w-8 h-8 p-0"
                           onClick={(e) => e.preventDefault()}
                         >
-                          <Heart className="w-4 h-4" />
+                          <Heart className="w-3 h-3" />
                         </Button>
                       </div>
                     </div>
