@@ -15,6 +15,8 @@ import { Link } from "react-router-dom";
 import { useState } from "react";
 import ProductPopout from "@/components/ProductPopout";
 import { useShoppingCart } from "@/hooks/useShoppingCart";
+import BackToTop from "@/components/BackToTop";
+import GoBack from "@/components/GoBack";
 
 export default function Jewelry() {
   const [selectedProduct, setSelectedProduct] = useState<any>(null);
@@ -122,7 +124,7 @@ export default function Jewelry() {
       <div className="fixed inset-0 pointer-events-none z-10">
         <div className="lily-fall lily-1">🌹</div>
         <div className="lily-fall lily-2">🌺</div>
-        <div className="lily-fall lily-3">🌻</div>
+        <div className="lily-fall lily-3">����</div>
         <div className="lily-fall lily-4">🌷</div>
         <div className="lily-fall lily-5">🌹</div>
         <div className="lily-fall lily-6">🌸</div>
@@ -479,6 +481,9 @@ export default function Jewelry() {
           </div>
         </div>
       </footer>
+
+      {/* Navigation Components */}
+      <BackToTop />
     </div>
   );
 }
