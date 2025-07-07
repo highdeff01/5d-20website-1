@@ -367,10 +367,13 @@ export default function Collections() {
           {viewMode === "grid" ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {filteredCollections.map((collection) => (
-                <Link
+                <div
                   key={collection.id}
-                  to={collection.link}
-                  className="group"
+                  className="group cursor-pointer"
+                  onClick={() => {
+                    console.log(`Navigating to ${collection.link}`);
+                    window.location.href = collection.link;
+                  }}
                 >
                   <Card className="overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 border-0 bg-white">
                     <div className="relative h-64 overflow-hidden">
