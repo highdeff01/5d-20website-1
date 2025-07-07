@@ -197,13 +197,29 @@ function Index() {
                 >
                   👑 Membership
                 </Link>
-                <Button
-                  onClick={() => setShowSignupModal(true)}
-                  variant="outline"
-                  className="border-purple-300 text-purple-600 hover:bg-purple-50"
-                >
-                  Sign Up
-                </Button>
+                {!isSignedIn ? (
+                  <div className="flex items-center space-x-2">
+                    <Link to="/auth">
+                      <Button
+                        variant="outline"
+                        className="border-purple-300 text-purple-600 hover:bg-purple-50"
+                      >
+                        Sign In
+                      </Button>
+                    </Link>
+                    <Link to="/auth">
+                      <Button className="bg-gradient-to-r from-purple-600 to-pink-600 text-white">
+                        Sign Up
+                      </Button>
+                    </Link>
+                  </div>
+                ) : (
+                  <Link to="/dashboard">
+                    <Button className="bg-gradient-to-r from-purple-600 to-pink-600 text-white">
+                      Dashboard
+                    </Button>
+                  </Link>
+                )}
                 <Link
                   to="/sell-products"
                   className="bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white px-4 py-2 rounded-lg font-semibold transition-colors flex items-center"
