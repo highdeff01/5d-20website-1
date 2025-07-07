@@ -547,6 +547,142 @@ export default function MobileApp() {
         </div>
       </section>
 
+      {/* Mobile-Specific Features */}
+      <section className="py-16 bg-white/80 backdrop-blur-sm">
+        <div className="container mx-auto px-4 sm:px-6">
+          <h3 className="text-3xl font-bold text-center mb-8 bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
+            Mobile-Only Features
+          </h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="text-center p-6 bg-white rounded-xl shadow-lg">
+              <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-purple-500 rounded-full mx-auto mb-4 flex items-center justify-center">
+                <Bell className="w-8 h-8 text-white" />
+              </div>
+              <h4 className="font-bold text-purple-600 mb-2">
+                Push Notifications
+              </h4>
+              <p className="text-purple-500 text-sm">
+                Get instant alerts for sales, new arrivals, and order updates
+              </p>
+            </div>
+            <div className="text-center p-6 bg-white rounded-xl shadow-lg">
+              <div className="w-16 h-16 bg-gradient-to-br from-pink-500 to-red-500 rounded-full mx-auto mb-4 flex items-center justify-center">
+                <Camera className="w-8 h-8 text-white" />
+              </div>
+              <h4 className="font-bold text-purple-600 mb-2">Photo Search</h4>
+              <p className="text-purple-500 text-sm">
+                Take a photo to find similar products instantly
+              </p>
+            </div>
+            <div className="text-center p-6 bg-white rounded-xl shadow-lg">
+              <div className="w-16 h-16 bg-gradient-to-br from-green-500 to-teal-500 rounded-full mx-auto mb-4 flex items-center justify-center">
+                <CreditCard className="w-8 h-8 text-white" />
+              </div>
+              <h4 className="font-bold text-purple-600 mb-2">
+                Mobile Payments
+              </h4>
+              <p className="text-purple-500 text-sm">
+                Apple Pay, Google Pay, and biometric authentication
+              </p>
+            </div>
+            <div className="text-center p-6 bg-white rounded-xl shadow-lg">
+              <div className="w-16 h-16 bg-gradient-to-br from-orange-500 to-yellow-500 rounded-full mx-auto mb-4 flex items-center justify-center">
+                <Zap className="w-8 h-8 text-white" />
+              </div>
+              <h4 className="font-bold text-purple-600 mb-2">Offline Mode</h4>
+              <p className="text-purple-500 text-sm">
+                Browse saved products even without internet
+              </p>
+            </div>
+          </div>
+
+          {/* Mobile Demo Section */}
+          {isMobile && (
+            <div className="mt-12 p-6 bg-gradient-to-r from-purple-50 to-pink-50 rounded-2xl border border-purple-200">
+              <div className="text-center">
+                <Smartphone className="w-16 h-16 text-purple-600 mx-auto mb-4" />
+                <h3 className="text-2xl font-bold text-purple-600 mb-4">
+                  You're on Mobile! 📱
+                </h3>
+                <p className="text-purple-600 mb-6">
+                  You're already experiencing our mobile-optimized site! Try
+                  these mobile features:
+                </p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <Button
+                    className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white"
+                    onClick={() => {
+                      // Simulate photo search
+                      alert(
+                        "📷 Photo search would open your camera to find similar products!",
+                      );
+                    }}
+                  >
+                    <Camera className="mr-2 w-4 h-4" />
+                    Try Photo Search
+                  </Button>
+                  <Button
+                    variant="outline"
+                    className="border-purple-600 text-purple-600 hover:bg-purple-50"
+                    onClick={() => {
+                      // Add to home screen prompt simulation
+                      alert(
+                        "📱 Add to Home Screen: Tap your browser menu → Add to Home Screen",
+                      );
+                    }}
+                  >
+                    <Plus className="mr-2 w-4 h-4" />
+                    Add to Home Screen
+                  </Button>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Desktop Demo Buttons */}
+          {!isMobile && (
+            <div className="mt-12 text-center">
+              <h3 className="text-2xl font-bold text-purple-600 mb-6">
+                Test Mobile Experience
+              </h3>
+              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                <Button
+                  className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white px-8 py-4"
+                  onClick={() => {
+                    // Open in mobile simulator
+                    const mobileUrl = window.location.origin;
+                    window.open(
+                      mobileUrl,
+                      "mobile-demo",
+                      "width=375,height=812,toolbar=no,menubar=no,scrollbars=yes,resizable=yes",
+                    );
+                  }}
+                >
+                  <Smartphone className="mr-2 w-5 h-5" />
+                  Open Mobile Simulator
+                </Button>
+                <Button
+                  variant="outline"
+                  className="border-purple-600 text-purple-600 hover:bg-purple-50 px-8 py-4"
+                  onClick={() => {
+                    // Switch to mobile view
+                    document.body.style.maxWidth = "375px";
+                    document.body.style.margin = "0 auto";
+                    document.body.style.border = "2px solid #8B5CF6";
+                    alert(
+                      "🔄 Switched to mobile view! Refresh to return to desktop view.",
+                    );
+                  }}
+                >
+                  <Eye className="mr-2 w-5 h-5" />
+                  Switch to Mobile View
+                </Button>
+              </div>
+            </div>
+          )}
+        </div>
+      </section>
+
       {/* Download CTA Section */}
       <section className="py-20 bg-gradient-to-r from-purple-600 to-pink-600 text-white">
         <div className="container mx-auto px-4 sm:px-6 text-center">
