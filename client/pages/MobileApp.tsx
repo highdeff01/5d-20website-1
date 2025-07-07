@@ -30,13 +30,30 @@ import { useShoppingCart } from "@/hooks/useShoppingCart";
 export default function MobileApp() {
   const [showMobileMenu, setShowMobileMenu] = useState(false);
   const [activeFeature, setActiveFeature] = useState(0);
+  const [isMobile, setIsMobile] = useState(false);
+  const [showMobileDemo, setShowMobileDemo] = useState(false);
 
   const { cartItems, updateQuantity, removeItem, handleCheckout } =
     useShoppingCart();
 
-  // Scroll to top on page load
+  // Scroll to top on page load and detect mobile
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+
+    // Mobile detection
+    const checkMobile = () => {
+      const isMobileDevice =
+        /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
+          navigator.userAgent,
+        );
+      const isSmallScreen = window.innerWidth <= 768;
+      setIsMobile(isMobileDevice || isSmallScreen);
+    };
+
+    checkMobile();
+    window.addEventListener("resize", checkMobile);
+
+    return () => window.removeEventListener("resize", checkMobile);
   }, []);
 
   const features = [
