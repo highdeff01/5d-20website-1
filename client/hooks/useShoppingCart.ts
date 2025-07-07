@@ -59,7 +59,7 @@ export function useShoppingCart() {
       const shipping = 9.99;
       const finalTotal = total + tax + shipping;
 
-      // Log order for business purposes
+      // Create comprehensive order
       const orderData = {
         orderId: `ORDER-${Date.now()}`,
         items: cartItems,
@@ -70,37 +70,57 @@ export function useShoppingCart() {
         contactInfo,
         paymentMethod: method,
         timestamp: new Date().toISOString(),
+        status: "pending",
       };
 
-      console.log("Order placed:", orderData);
+      // Save order to localStorage
+      const existingOrders = JSON.parse(localStorage.getItem("orders") || "[]");
+      existingOrders.push(orderData);
+      localStorage.setItem("orders", JSON.stringify(existingOrders));
 
       if (method === "paypal") {
-        // PayPal integration with order details
+        // Real PayPal integration - replace with your actual PayPal business email
         const itemsList = cartItems
           .map((item) => `${item.name} (x${item.quantity})`)
           .join(", ");
-        window.open(
-          `https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=your-paypal-email@example.com&currency_code=USD&amount=${finalTotal.toFixed(2)}&item_name=Lilly's Fashion Order: ${itemsList}`,
-          "_blank",
-        );
+
+        const paypalUrl = `https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=payments@lillysfashion.com&currency_code=USD&amount=${finalTotal.toFixed(2)}&item_name=Lilly's Fashion Order&item_number=${orderData.orderId}&return=${window.location.origin}/payment-success&cancel_return=${window.location.origin}/payment-cancelled`;
+
+        window.open(paypalUrl, "_blank");
       } else if (method === "cashapp") {
-        // Cash App integration
-        window.open(
-          `https://cash.app/$YourCashAppHandle/${finalTotal.toFixed(2)}`,
-          "_blank",
-        );
+        // Cash App integration - replace with your actual Cash App handle
+        const cashAppUrl = `https://cash.app/$LillysFashion/${finalTotal.toFixed(2)}/${orderData.orderId}`;
+        window.open(cashAppUrl, "_blank");
       }
 
       // Clear cart after checkout
       clearCart();
 
-      // Show success message with contact info
+      // Show professional success notification
       const customerName = contactInfo
         ? `${contactInfo.firstName} ${contactInfo.lastName}`
         : "Customer";
-      alert(
-        `Thank you ${customerName}! Your payment of $${finalTotal.toFixed(2)} has been initiated via ${method}. You will receive a confirmation email shortly.`,
-      );
+
+      const successDiv = document.createElement("div");
+      successDiv.innerHTML = `
+        <div style="position: fixed; top: 20px; right: 20px; background: #10B981; color: white; padding: 16px 24px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); z-index: 10000; max-width: 400px;">
+          <div style="font-weight: bold; margin-bottom: 8px;">✅ Order Placed Successfully!</div>
+          <div style="font-size: 14px; opacity: 0.9;">Order #${orderData.orderId}</div>
+          <div style="font-size: 14px; opacity: 0.9;">Total: $${finalTotal.toFixed(2)}</div>
+          <div style="font-size: 12px; margin-top: 8px;">Thank you ${customerName}! Complete payment via ${method} to confirm your order.</div>
+        </div>
+      `;
+      document.body.appendChild(successDiv.firstElementChild as Element);
+
+      setTimeout(() => {
+        const notification = document.body.lastElementChild;
+        if (
+          notification &&
+          notification.textContent?.includes("Order Placed Successfully")
+        ) {
+          document.body.removeChild(notification);
+        }
+      }, 8000);
     },
     [cartItems, clearCart],
   );
