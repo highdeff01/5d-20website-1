@@ -2056,27 +2056,46 @@ export default function ProductUpload() {
     // Simulate API call
     await new Promise((resolve) => setTimeout(resolve, 2000));
 
-    const newProduct: Product = {
-      id: Date.now().toString(),
+    // Create product data
+    const productData = {
       name: formData.name,
-      price: formData.price,
-      originalPrice: formData.originalPrice,
+      price: parseFloat(formData.price) || 0,
       description: formData.description,
       category: formData.category,
       images: formData.images,
+      status: status as "active" | "sold" | "inactive",
       tags: formData.tags
         ? formData.tags
             .split(",")
             .map((tag) => tag.trim())
             .filter(Boolean)
         : getSuggestedTags(formData.name, formData.category, formData.brand),
-      rating: 5,
-      condition: formData.condition,
-      brand: formData.brand,
-      size: formData.size,
-      color: formData.color,
-      material: formData.material,
-      placement: formData.placement as any,
+    };
+
+    // Save product using the user auth system
+    const result = addProduct(productData);
+
+    if (result.success) {
+      // Show success notification
+      const successDiv = document.createElement("div");
+      successDiv.innerHTML = `
+        <div style="position: fixed; top: 20px; right: 20px; background: #10B981; color: white; padding: 16px 24px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); z-index: 10000; max-width: 400px;">
+          <div style="font-weight: bold; margin-bottom: 8px;">✅ Product Uploaded Successfully!</div>
+          <div style="font-size: 14px; opacity: 0.9;">${formData.name}</div>
+          <div style="font-size: 12px; margin-top: 8px;">Your product is now live and available for purchase!</div>
+        </div>
+      `;
+      document.body.appendChild(successDiv.firstElementChild as Element);
+
+      setTimeout(() => {
+        const notification = document.body.lastElementChild;
+        if (
+          notification &&
+          notification.textContent?.includes("Product Uploaded Successfully")
+        ) {
+          document.body.removeChild(notification);
+        }
+      }, 5000);
       customSection: formData.customSection,
       template: formData.template,
       dateAdded: new Date().toISOString(),
