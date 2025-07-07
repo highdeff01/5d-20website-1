@@ -47,6 +47,19 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import ShoppingCart from "@/components/ShoppingCart";
+import { useUserAuth } from "@/hooks/useUserAuth";
+import {
+  PRODUCT_DATABASE,
+  EXPECTANCY_MAP,
+  getCollectionStats,
+  COLLECTION_MAPPING,
+  TEMPLATE_IMAGES,
+} from "@/data/productDatabase";
+import {
+  importAllProducts,
+  getImportStatistics,
+  generateExpectancyMap,
+} from "@/utils/csvProductImporter";
 import { useShoppingCart } from "@/hooks/useShoppingCart";
 import BackToTop from "@/components/BackToTop";
 import { useUserAuth } from "@/hooks/useUserAuth";
