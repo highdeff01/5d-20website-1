@@ -2046,6 +2046,11 @@ export default function ProductUpload() {
   };
 
   const handleSubmit = async (status: "draft" | "published") => {
+    if (!isSignedIn || !currentUser) {
+      alert("Please sign in to upload products");
+      return;
+    }
+
     setIsSubmitting(true);
 
     // Simulate API call
