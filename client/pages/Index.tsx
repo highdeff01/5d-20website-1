@@ -127,6 +127,18 @@ function Index() {
                 >
                   Collections
                 </Link>
+                <Link
+                  to="/sell-products"
+                  className="text-gray-700 hover:text-purple-600 font-medium transition-colors"
+                >
+                  Sell Products
+                </Link>
+                <Link
+                  to="/my-items"
+                  className="text-gray-700 hover:text-purple-600 font-medium transition-colors"
+                >
+                  Users
+                </Link>
                 <div className="relative group">
                   <button className="text-gray-700 hover:text-purple-600 font-medium transition-colors flex items-center space-x-1">
                     <span>Shop</span>
