@@ -1178,6 +1178,7 @@ export default function Membership() {
                                 size="sm"
                                 variant="outline"
                                 className="flex-1"
+                                onClick={() => handleViewProfile(customer)}
                               >
                                 <Eye className="w-4 h-4 mr-2" />
                                 View Profile
@@ -1186,6 +1187,7 @@ export default function Membership() {
                                 size="sm"
                                 variant="outline"
                                 className="flex-1"
+                                onClick={() => handleSendOffer(customer)}
                               >
                                 <Send className="w-4 h-4 mr-2" />
                                 Send Offer
