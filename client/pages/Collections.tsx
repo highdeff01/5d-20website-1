@@ -603,7 +603,7 @@ export default function Collections() {
                       </div>
                     </div>
                     <CardContent className="p-6">
-                      <h3 className="text-2xl font-bold mb-3 text-gray-900">
+                      <h3 className="text-2xl font-black mb-3 text-black tracking-wide">
                         {collection.name}
                       </h3>
                       <p className="text-gray-600 mb-4 leading-relaxed">
@@ -649,7 +649,7 @@ export default function Collections() {
                       <div className="flex-1">
                         <div className="flex items-start justify-between">
                           <div>
-                            <h3 className="text-2xl font-bold mb-2 text-gray-900">
+                            <h3 className="text-2xl font-black mb-2 text-black tracking-wide">
                               {collection.name}
                             </h3>
                             <p className="text-gray-600 mb-3 leading-relaxed">
