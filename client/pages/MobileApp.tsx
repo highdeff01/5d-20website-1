@@ -430,9 +430,31 @@ export default function MobileApp() {
                     variant="outline"
                     className="border-purple-600 text-purple-600 hover:bg-purple-50 px-6 py-3 rounded-lg"
                     onClick={() => {
-                      // Open current site in mobile view
-                      const mobileUrl = window.location.origin + "?mobile=true";
-                      window.open(mobileUrl, "_blank", "width=375,height=667");
+                      // Switch current page to mobile view
+                      const viewport = document.querySelector(
+                        'meta[name="viewport"]',
+                      );
+                      if (viewport) {
+                        viewport.setAttribute(
+                          "content",
+                          "width=375, initial-scale=1",
+                        );
+                      }
+                      document.body.style.maxWidth = "375px";
+                      document.body.style.margin = "0 auto";
+                      document.body.style.border = "2px solid #8B5CF6";
+                      document.body.style.borderRadius = "20px";
+                      document.body.style.overflow = "hidden";
+
+                      // Show mobile navigation message
+                      const message = document.createElement("div");
+                      message.innerHTML = `
+                        <div style="position: fixed; top: 10px; left: 50%; transform: translateX(-50%); background: #8B5CF6; color: white; padding: 8px 16px; border-radius: 8px; z-index: 10000; font-size: 12px;">
+                          📱 Mobile View - <button onclick="location.reload()" style="color: #a78bfa; text-decoration: underline; background: none; border: none; cursor: pointer;">Reset</button>
+                        </div>
+                      `;
+                      document.body.appendChild(message.firstElementChild);
+                      window.scrollTo(0, 0);
                     }}
                   >
                     <Smartphone className="mr-2 w-4 h-4" />
@@ -667,13 +689,28 @@ export default function MobileApp() {
                   variant="outline"
                   className="border-purple-600 text-purple-600 hover:bg-purple-50 px-8 py-4"
                   onClick={() => {
-                    // Switch to mobile view
+                    // Enhanced mobile view switch that navigates to home
+                    const viewport = document.querySelector(
+                      'meta[name="viewport"]',
+                    );
+                    if (viewport) {
+                      viewport.setAttribute(
+                        "content",
+                        "width=375, initial-scale=1",
+                      );
+                    }
                     document.body.style.maxWidth = "375px";
                     document.body.style.margin = "0 auto";
                     document.body.style.border = "2px solid #8B5CF6";
-                    alert(
-                      "🔄 Switched to mobile view! Refresh to return to desktop view.",
-                    );
+                    document.body.style.borderRadius = "20px";
+                    document.body.style.overflow = "hidden";
+                    document.body.style.background = "#1a1a1a";
+                    document.body.style.padding = "8px";
+
+                    // Navigate to main site in mobile view
+                    setTimeout(() => {
+                      window.location.href = "/";
+                    }, 500);
                   }}
                 >
                   <Eye className="mr-2 w-5 h-5" />
