@@ -360,11 +360,15 @@ function Index() {
               connoisseur.
             </p>
             <div className="flex flex-col sm:flex-row gap-6 justify-center">
-              <Link to="/collections">
-                <Button className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white px-8 py-4 rounded-xl text-lg font-semibold shadow-xl hover:shadow-2xl transition-all">
-                  Explore Collections <ArrowRight className="ml-2 w-5 h-5" />
-                </Button>
-              </Link>
+              <Button
+                onClick={() => {
+                  console.log("Explore Collections clicked");
+                  window.location.href = "/collections";
+                }}
+                className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white px-8 py-4 rounded-xl text-lg font-semibold shadow-xl hover:shadow-2xl transition-all cursor-pointer"
+              >
+                Explore Collections <ArrowRight className="ml-2 w-5 h-5" />
+              </Button>
               <Button
                 variant="outline"
                 onClick={() => setShowMobileApp(true)}
@@ -1773,19 +1777,25 @@ function Index() {
             style today.
           </p>
           <div className="flex flex-col sm:flex-row gap-6 justify-center">
-            <Link to="/collections">
-              <Button className="bg-white text-purple-900 hover:bg-gray-100 px-8 py-4 rounded-xl text-lg font-semibold shadow-xl">
-                Browse All Collections
-              </Button>
-            </Link>
-            <Link to="/sell-products">
-              <Button
-                variant="outline"
-                className="border-white text-white hover:bg-white hover:text-purple-900 px-8 py-4 rounded-xl text-lg font-semibold"
-              >
-                Sell Your Products
-              </Button>
-            </Link>
+            <Button
+              onClick={() => {
+                console.log("Browse All Collections clicked");
+                window.location.href = "/collections";
+              }}
+              className="bg-white text-purple-900 hover:bg-gray-100 px-8 py-4 rounded-xl text-lg font-semibold shadow-xl cursor-pointer"
+            >
+              Browse All Collections
+            </Button>
+            <Button
+              variant="outline"
+              onClick={() => {
+                console.log("Sell Your Products clicked");
+                window.location.href = "/sell-products";
+              }}
+              className="border-white text-white hover:bg-white hover:text-purple-900 px-8 py-4 rounded-xl text-lg font-semibold cursor-pointer"
+            >
+              Sell Your Products
+            </Button>
           </div>
         </div>
       </section>
@@ -2006,15 +2016,17 @@ function Index() {
           </div>
 
           <div className="text-center mt-12">
-            <Link to="/collections">
-              <Button
-                size="lg"
-                className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white px-8 py-4 rounded-xl text-lg font-semibold shadow-xl"
-              >
-                View All Collections
-                <ArrowRight className="ml-2 w-5 h-5" />
-              </Button>
-            </Link>
+            <Button
+              size="lg"
+              onClick={() => {
+                console.log("View All Collections clicked");
+                window.location.href = "/collections";
+              }}
+              className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white px-8 py-4 rounded-xl text-lg font-semibold shadow-xl cursor-pointer"
+            >
+              View All Collections
+              <ArrowRight className="ml-2 w-5 h-5" />
+            </Button>
           </div>
         </div>
       </section>
@@ -2072,7 +2084,7 @@ function Index() {
                   }
                   title="Follow us on Instagram"
                 >
-                  📷
+                  ���
                 </Button>
                 <Button
                   variant="ghost"
