@@ -391,7 +391,10 @@ export default function Collections() {
                           variant="ghost"
                           size="sm"
                           className="bg-white/90 backdrop-blur-sm hover:bg-white text-gray-700 w-8 h-8 p-0"
-                          onClick={(e) => e.preventDefault()}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                          }}
                         >
                           <Heart className="w-4 h-4" />
                         </Button>
@@ -470,7 +473,10 @@ export default function Collections() {
                               variant="ghost"
                               size="sm"
                               className="text-gray-500 hover:text-purple-600"
-                              onClick={(e) => e.preventDefault()}
+                              onClick={(e) => {
+                                e.preventDefault();
+                                e.stopPropagation();
+                              }}
                             >
                               <Heart className="w-4 h-4" />
                             </Button>
