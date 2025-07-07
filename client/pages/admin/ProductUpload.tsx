@@ -2660,7 +2660,7 @@ export default function ProductUpload() {
                                   >
                                     <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
                                       <span className="text-blue-600 text-lg">
-                                        ��
+                                        📷
                                       </span>
                                     </div>
                                     <div className="flex-1 min-w-0">
@@ -2776,7 +2776,12 @@ export default function ProductUpload() {
                                           <img
                                             src={item.images[0]}
                                             alt={item.name}
-                                            className="w-12 h-12 object-cover rounded"
+                                            className="w-12 h-12 object-cover rounded bg-gray-100"
+                                            style={{
+                                              filter:
+                                                "brightness(1) contrast(1) saturate(1)",
+                                              objectFit: "cover",
+                                            }}
                                           />
                                         )}
                                         <div className="flex-1 min-w-0">
@@ -4190,7 +4195,11 @@ export default function ProductUpload() {
                             <img
                               src={formData.images[0]}
                               alt={formData.name}
-                              className="w-full h-32 sm:h-48 object-cover rounded-lg"
+                              className="w-full h-32 sm:h-48 object-cover rounded-lg bg-gray-100"
+                              style={{
+                                filter: "brightness(1) contrast(1) saturate(1)",
+                                objectFit: "cover",
+                              }}
                             />
                             {formData.images.length > 1 && (
                               <Badge className="absolute bottom-2 right-2 bg-black/70 text-white">
