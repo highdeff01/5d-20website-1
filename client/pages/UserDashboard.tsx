@@ -1,0 +1,486 @@
+import { useState, useEffect } from "react";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import {
+  ArrowLeft,
+  User,
+  Package,
+  DollarSign,
+  Star,
+  TrendingUp,
+  Eye,
+  Heart,
+  Upload,
+  Edit,
+  Settings,
+  ShoppingBag,
+  Calendar,
+  Activity,
+  Award,
+  Gift,
+  Crown,
+  Shield,
+  Bell,
+  MessageSquare,
+  Plus,
+  Camera,
+  CreditCard,
+  BarChart3,
+  Users,
+  Target,
+  Zap,
+  CheckCircle,
+  AlertCircle,
+  Info,
+} from "lucide-react";
+import { Link, useNavigate } from "react-router-dom";
+import { useUserAuth } from "@/hooks/useUserAuth";
+import BackToTop from "@/components/BackToTop";
+
+export default function UserDashboard() {
+  const navigate = useNavigate();
+  const { currentUser, isSignedIn, allProducts, allSales, updateUser } =
+    useUserAuth();
+  const [activeTab, setActiveTab] = useState("overview");
+  const [editingName, setEditingName] = useState(false);
+  const [newName, setNewName] = useState("");
+
+  // Redirect if not signed in
+  useEffect(() => {
+    if (!isSignedIn) {
+      navigate("/signup");
+    }
+  }, [isSignedIn, navigate]);
+
+  useEffect(() => {
+    if (currentUser) {
+      setNewName(currentUser.name);
+    }
+  }, [currentUser]);
+
+  if (!currentUser) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-pink-50 to-purple-100 flex items-center justify-center">
+        <div className="text-center">
+          <h1 className="text-2xl font-bold text-gray-800 mb-4">
+            Please sign in to access your dashboard
+          </h1>
+          <Link to="/signup">
+            <Button className="bg-gradient-to-r from-purple-600 to-pink-600 text-white">
+              Sign In / Sign Up
+            </Button>
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
+  const userProducts = allProducts.filter((p) => p.sellerId === currentUser.id);
+  const userSales = allSales.filter((s) => s.sellerId === currentUser.id);
+  const totalCommission = userSales.reduce(
+    (sum, sale) => sum + sale.commission,
+    0,
+  );
+
+  const handleNameUpdate = () => {
+    if (newName.trim() && newName !== currentUser.name) {
+      updateUser({ name: newName.trim() });
+      setEditingName(false);
+    } else {
+      setEditingName(false);
+      setNewName(currentUser.name);
+    }
+  };
+
+  const membershipBenefits = {
+    free: {
+      commission: "15%",
+      color: "gray",
+      features: ["List products", "Basic support", "Standard processing"],
+    },
+    member: {
+      commission: "10%",
+      color: "blue",
+      features: [
+        "Lower fees",
+        "Priority support",
+        "Fast processing",
+        "Featured listings",
+      ],
+    },
+    premium: {
+      commission: "5%",
+      color: "purple",
+      features: [
+        "Lowest fees",
+        "VIP support",
+        "Instant processing",
+        "Featured listings",
+        "Analytics",
+      ],
+    },
+  };
+
+  const currentBenefits =
+    membershipBenefits[currentUser.membershipLevel] || membershipBenefits.free;
+
+  const tabs = [
+    { id: "overview", label: "Overview", icon: BarChart3 },
+    { id: "products", label: "My Products", icon: Package },
+    { id: "sales", label: "Sales", icon: DollarSign },
+    { id: "profile", label: "Profile", icon: User },
+    { id: "settings", label: "Settings", icon: Settings },
+  ];
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-pink-50 to-purple-100">
+      {/* Navigation */}
+      <nav className="border-b border-white/20 bg-white/80 backdrop-blur-xl fixed top-0 left-0 right-0 z-50 shadow-lg">
+        <div className="container mx-auto px-4 sm:px-6 py-4">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center space-x-4">
+              <Link to="/" className="flex items-center space-x-3">
+                <div className="w-10 h-10 bg-gradient-to-br from-purple-600 to-pink-600 rounded-xl flex items-center justify-center">
+                  <span className="text-white font-bold text-lg">L</span>
+                </div>
+                <h1 className="text-2xl font-bold bg-gradient-to-r from-purple-800 to-pink-800 bg-clip-text text-transparent">
+                  LILLY'S
+                </h1>
+              </Link>
+              <div className="hidden md:flex items-center space-x-1">
+                <span className="text-purple-600 mx-2">/</span>
+                <span className="text-purple-800 font-bold">Dashboard</span>
+              </div>
+            </div>
+            <div className="flex items-center space-x-4">
+              <Link to="/admin/product-upload">
+                <Button variant="outline" size="sm">
+                  <Upload className="w-4 h-4 mr-2" />
+                  Upload
+                </Button>
+              </Link>
+              <Link to="/">
+                <Button variant="outline" size="sm">
+                  <ArrowLeft className="w-4 h-4 mr-2" />
+                  Home
+                </Button>
+              </Link>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      {/* Main Content */}
+      <main className="pt-24 pb-16">
+        <div className="container mx-auto px-4 sm:px-6 max-w-6xl">
+          {/* Welcome Header */}
+          <div className="bg-white/90 backdrop-blur-sm rounded-2xl shadow-xl border border-white/20 mb-8">
+            <div className="p-6 sm:p-8">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center space-y-4 sm:space-y-0 sm:space-x-6">
+                <div className="relative">
+                  <img
+                    src={
+                      currentUser.avatar ||
+                      `https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face`
+                    }
+                    alt={currentUser.name}
+                    className="w-20 h-20 sm:w-24 sm:h-24 rounded-full border-4 border-purple-200 shadow-lg"
+                  />
+                  <Button
+                    size="sm"
+                    className="absolute -bottom-2 -right-2 w-8 h-8 rounded-full bg-purple-600 hover:bg-purple-700"
+                  >
+                    <Camera className="w-4 h-4" />
+                  </Button>
+                </div>
+                <div className="flex-1">
+                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between">
+                    <div>
+                      <div className="flex items-center space-x-3 mb-2">
+                        {editingName ? (
+                          <div className="flex items-center space-x-2">
+                            <Input
+                              value={newName}
+                              onChange={(e) => setNewName(e.target.value)}
+                              className="text-2xl font-bold max-w-xs"
+                              onBlur={handleNameUpdate}
+                              onKeyDown={(e) => {
+                                if (e.key === "Enter") handleNameUpdate();
+                                if (e.key === "Escape") {
+                                  setEditingName(false);
+                                  setNewName(currentUser.name);
+                                }
+                              }}
+                              autoFocus
+                            />
+                            <Button size="sm" onClick={handleNameUpdate}>
+                              <CheckCircle className="w-4 h-4" />
+                            </Button>
+                          </div>
+                        ) : (
+                          <>
+                            <h1 className="text-2xl sm:text-3xl font-bold text-gray-800">
+                              Welcome back, {currentUser.name}!
+                            </h1>
+                            <Button
+                              size="sm"
+                              variant="ghost"
+                              onClick={() => setEditingName(true)}
+                            >
+                              <Edit className="w-4 h-4" />
+                            </Button>
+                          </>
+                        )}
+                      </div>
+                      <p className="text-gray-600">{currentUser.email}</p>
+                      <div className="flex items-center space-x-2 mt-2">
+                        <Badge
+                          className={`${
+                            currentUser.membershipLevel === "premium"
+                              ? "bg-purple-100 text-purple-800"
+                              : currentUser.membershipLevel === "member"
+                                ? "bg-blue-100 text-blue-800"
+                                : "bg-gray-100 text-gray-800"
+                          }`}
+                        >
+                          <Crown className="w-3 h-3 mr-1" />
+                          {currentUser.membershipLevel?.toUpperCase()}
+                        </Badge>
+                        {currentUser.verified && (
+                          <Badge className="bg-green-100 text-green-800">
+                            <Shield className="w-3 h-3 mr-1" />
+                            Verified
+                          </Badge>
+                        )}
+                        <Badge className="bg-orange-100 text-orange-800">
+                          Commission: {currentBenefits.commission}
+                        </Badge>
+                      </div>
+                    </div>
+                    <div className="mt-4 sm:mt-0 flex space-x-2">
+                      <Link to="/profile">
+                        <Button variant="outline">
+                          <Settings className="w-4 h-4 mr-2" />
+                          Settings
+                        </Button>
+                      </Link>
+                      <Link to="/admin/product-upload">
+                        <Button className="bg-gradient-to-r from-purple-600 to-pink-600 text-white">
+                          <Plus className="w-4 h-4 mr-2" />
+                          Add Product
+                        </Button>
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Quick Stats */}
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-6 pt-6 border-t border-gray-200">
+                <div className="text-center">
+                  <div className="text-2xl font-bold text-green-600">
+                    ${currentUser.totalSales?.toFixed(2) || "0.00"}
+                  </div>
+                  <div className="text-sm text-gray-600">Total Sales</div>
+                </div>
+                <div className="text-center">
+                  <div className="text-2xl font-bold text-blue-600">
+                    {userProducts.length}
+                  </div>
+                  <div className="text-sm text-gray-600">Products</div>
+                </div>
+                <div className="text-center">
+                  <div className="text-2xl font-bold text-purple-600">
+                    ${totalCommission.toFixed(2)}
+                  </div>
+                  <div className="text-sm text-gray-600">Earned</div>
+                </div>
+                <div className="text-center">
+                  <div className="flex items-center justify-center">
+                    <Star className="w-5 h-5 text-yellow-400 fill-current" />
+                    <span className="text-2xl font-bold text-yellow-600 ml-1">
+                      {currentUser.rating || "5.0"}
+                    </span>
+                  </div>
+                  <div className="text-sm text-gray-600">Rating</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Action Cards */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            <Link to="/admin/product-upload">
+              <Card className="border-0 shadow-lg hover:shadow-xl transition-shadow cursor-pointer bg-gradient-to-br from-purple-50 to-purple-100">
+                <CardContent className="p-6 text-center">
+                  <Upload className="w-12 h-12 text-purple-600 mx-auto mb-4" />
+                  <h3 className="font-semibold text-gray-800 mb-2">
+                    Upload Products
+                  </h3>
+                  <p className="text-sm text-gray-600">Add new items to sell</p>
+                </CardContent>
+              </Card>
+            </Link>
+
+            <Link to="/collections">
+              <Card className="border-0 shadow-lg hover:shadow-xl transition-shadow cursor-pointer bg-gradient-to-br from-blue-50 to-blue-100">
+                <CardContent className="p-6 text-center">
+                  <ShoppingBag className="w-12 h-12 text-blue-600 mx-auto mb-4" />
+                  <h3 className="font-semibold text-gray-800 mb-2">
+                    Browse Shop
+                  </h3>
+                  <p className="text-sm text-gray-600">Explore collections</p>
+                </CardContent>
+              </Card>
+            </Link>
+
+            <Link to="/profile">
+              <Card className="border-0 shadow-lg hover:shadow-xl transition-shadow cursor-pointer bg-gradient-to-br from-green-50 to-green-100">
+                <CardContent className="p-6 text-center">
+                  <Settings className="w-12 h-12 text-green-600 mx-auto mb-4" />
+                  <h3 className="font-semibold text-gray-800 mb-2">
+                    Profile Settings
+                  </h3>
+                  <p className="text-sm text-gray-600">Manage your account</p>
+                </CardContent>
+              </Card>
+            </Link>
+
+            <Card className="border-0 shadow-lg hover:shadow-xl transition-shadow cursor-pointer bg-gradient-to-br from-orange-50 to-orange-100">
+              <CardContent className="p-6 text-center">
+                <Gift className="w-12 h-12 text-orange-600 mx-auto mb-4" />
+                <h3 className="font-semibold text-gray-800 mb-2">Membership</h3>
+                <p className="text-sm text-gray-600">Upgrade for lower fees</p>
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* Membership Upgrade Banner */}
+          {currentUser.membershipLevel === "free" && (
+            <div className="bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-2xl p-6 mb-8">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between">
+                <div>
+                  <h3 className="text-xl font-bold mb-2">Upgrade to Member</h3>
+                  <p className="text-purple-100 mb-4 sm:mb-0">
+                    Reduce your commission to just 10% and get priority support!
+                  </p>
+                </div>
+                <Link to="/membership">
+                  <Button className="bg-white text-purple-600 hover:bg-gray-100">
+                    <Crown className="w-4 h-4 mr-2" />
+                    Upgrade Now
+                  </Button>
+                </Link>
+              </div>
+            </div>
+          )}
+
+          {/* Recent Activity */}
+          <Card className="bg-white/90 backdrop-blur-sm border-0 shadow-xl">
+            <CardHeader>
+              <CardTitle className="flex items-center text-purple-600">
+                <Activity className="w-5 h-5 mr-2" />
+                Recent Activity
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              {userSales.length === 0 && userProducts.length === 0 ? (
+                <div className="text-center py-12">
+                  <Package className="w-16 h-16 text-gray-400 mx-auto mb-4" />
+                  <h3 className="text-xl font-semibold text-gray-600 mb-2">
+                    Welcome to Lilly's!
+                  </h3>
+                  <p className="text-gray-500 mb-6">
+                    Start by uploading your first product to begin selling.
+                  </p>
+                  <Link to="/admin/product-upload">
+                    <Button className="bg-gradient-to-r from-purple-600 to-pink-600 text-white">
+                      <Upload className="w-4 h-4 mr-2" />
+                      Upload Your First Product
+                    </Button>
+                  </Link>
+                </div>
+              ) : (
+                <div className="space-y-4">
+                  {userProducts.slice(0, 3).map((product) => (
+                    <div
+                      key={product.id}
+                      className="flex items-center justify-between p-4 bg-gray-50 rounded-lg"
+                    >
+                      <div className="flex items-center space-x-3">
+                        <Package className="w-8 h-8 text-blue-600" />
+                        <div>
+                          <p className="font-medium text-gray-800">
+                            {product.name}
+                          </p>
+                          <p className="text-sm text-gray-600">
+                            Listed on{" "}
+                            {new Date(product.dateAdded).toLocaleDateString()}
+                          </p>
+                        </div>
+                      </div>
+                      <div className="text-right">
+                        <p className="font-semibold text-green-600">
+                          ${product.price}
+                        </p>
+                        <Badge
+                          className={
+                            product.status === "active"
+                              ? "bg-green-100 text-green-800"
+                              : "bg-gray-100 text-gray-600"
+                          }
+                        >
+                          {product.status}
+                        </Badge>
+                      </div>
+                    </div>
+                  ))}
+
+                  {userSales.slice(0, 2).map((sale) => (
+                    <div
+                      key={sale.id}
+                      className="flex items-center justify-between p-4 bg-green-50 rounded-lg"
+                    >
+                      <div className="flex items-center space-x-3">
+                        <DollarSign className="w-8 h-8 text-green-600" />
+                        <div>
+                          <p className="font-medium text-gray-800">
+                            Sale: {sale.productName}
+                          </p>
+                          <p className="text-sm text-gray-600">
+                            Sold to {sale.buyerName} on{" "}
+                            {new Date(sale.date).toLocaleDateString()}
+                          </p>
+                        </div>
+                      </div>
+                      <div className="text-right">
+                        <p className="font-semibold text-green-600">
+                          ${sale.amount}
+                        </p>
+                        <p className="text-sm text-green-500">
+                          +${sale.commission.toFixed(2)} earned
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </CardContent>
+          </Card>
+        </div>
+      </main>
+
+      <BackToTop />
+    </div>
+  );
+}
