@@ -124,6 +124,7 @@ export default function Membership() {
   );
   const [refreshData, setRefreshData] = useState(0);
   const [isSignedIn, setIsSignedIn] = useState(true); // Mock authentication state
+  const [activityFilter, setActivityFilter] = useState("all");
 
   const { cartItems, updateQuantity, removeItem, handleCheckout } =
     useShoppingCart();
