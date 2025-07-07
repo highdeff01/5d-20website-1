@@ -22,6 +22,8 @@ import {
   Camera,
   CreditCard,
   Search,
+  Plus,
+  Eye,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import ShoppingCart from "@/components/ShoppingCart";
