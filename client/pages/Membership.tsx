@@ -547,16 +547,18 @@ export default function Membership() {
       <section className="pt-20 sm:pt-24 lg:pt-32 pb-16">
         <div className="container mx-auto px-4 sm:px-6">
           <div className="flex items-center mb-4 sm:mb-6 lg:mb-8">
-            <Link to="/">
-              <Button
-                variant="ghost"
-                className="mr-4 hover:bg-purple-50 hover:text-purple-600 transition-colors"
-              >
-                <ArrowLeft className="mr-2 w-4 h-4" />
-                <span className="hidden sm:inline">Back to Home</span>
-                <span className="sm:hidden">Back</span>
-              </Button>
-            </Link>
+            <Button
+              variant="ghost"
+              onClick={() => {
+                console.log("Back to Home clicked");
+                window.location.href = "/";
+              }}
+              className="mr-4 hover:bg-purple-50 hover:text-purple-600 transition-colors cursor-pointer"
+            >
+              <ArrowLeft className="mr-2 w-4 h-4" />
+              <span className="hidden sm:inline">Back to Home</span>
+              <span className="sm:hidden">Back</span>
+            </Button>
           </div>
 
           {/* Member Profile Header with Account Preview */}
