@@ -482,6 +482,9 @@ export default function Clothing() {
           </div>
         </div>
       </footer>
+
+      {/* Navigation Components */}
+      <BackToTop />
     </div>
   );
 }
