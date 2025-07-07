@@ -18,6 +18,7 @@ import {
   CreditCard,
   Smartphone,
 } from "lucide-react";
+import CheckoutModal from "@/components/CheckoutModal";
 
 interface CartItem {
   id: string;
@@ -42,6 +43,7 @@ export default function ShoppingCart({
   onCheckout,
 }: ShoppingCartProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const [showCheckoutModal, setShowCheckoutModal] = useState(false);
 
   const subtotal = cartItems.reduce(
     (sum, item) => sum + item.price * item.quantity,
@@ -68,134 +70,143 @@ export default function ShoppingCart({
   };
 
   return (
-    <Sheet open={isOpen} onOpenChange={setIsOpen}>
-      <SheetTrigger asChild>
-        <Button variant="ghost" size="sm" className="relative">
-          <ShoppingBag className="w-4 h-4" />
-          {cartItems.length > 0 && (
-            <Badge className="absolute -top-2 -right-2 h-5 w-5 rounded-full p-0 flex items-center justify-center text-xs bg-primary">
-              {cartItems.reduce((sum, item) => sum + item.quantity, 0)}
-            </Badge>
-          )}
-        </Button>
-      </SheetTrigger>
-      <SheetContent className="w-[400px] sm:w-[540px]">
-        <SheetHeader>
-          <SheetTitle className="text-2xl bg-gradient-to-r from-primary to-purple-600 bg-clip-text text-transparent">
-            Shopping Cart
-          </SheetTitle>
-          <SheetDescription>
-            {cartItems.length === 0
-              ? "Your cart is empty"
-              : `${cartItems.length} item${cartItems.length !== 1 ? "s" : ""} in your cart`}
-          </SheetDescription>
-        </SheetHeader>
+    <>
+      <Sheet open={isOpen} onOpenChange={setIsOpen}>
+        <SheetTrigger asChild>
+          <Button variant="ghost" size="sm" className="relative">
+            <ShoppingBag className="w-4 h-4" />
+            {cartItems.length > 0 && (
+              <Badge className="absolute -top-2 -right-2 h-5 w-5 rounded-full p-0 flex items-center justify-center text-xs bg-primary">
+                {cartItems.reduce((sum, item) => sum + item.quantity, 0)}
+              </Badge>
+            )}
+          </Button>
+        </SheetTrigger>
+        <SheetContent className="w-[400px] sm:w-[540px]">
+          <SheetHeader>
+            <SheetTitle className="text-2xl bg-gradient-to-r from-primary to-purple-600 bg-clip-text text-transparent">
+              Shopping Cart
+            </SheetTitle>
+            <SheetDescription>
+              {cartItems.length === 0
+                ? "Your cart is empty"
+                : `${cartItems.length} item${cartItems.length !== 1 ? "s" : ""} in your cart`}
+            </SheetDescription>
+          </SheetHeader>
 
-        <div className="mt-8 flex-1 overflow-y-auto">
-          {cartItems.length === 0 ? (
-            <div className="flex flex-col items-center justify-center h-64 text-gray-500">
-              <ShoppingBag className="w-16 h-16 mb-4 opacity-50" />
-              <p className="text-lg">Your cart is empty</p>
-              <p className="text-sm">Add some beautiful items to get started</p>
-            </div>
-          ) : (
-            <div className="space-y-4">
-              {cartItems.map((item) => (
-                <Card key={item.id} className="overflow-hidden">
-                  <CardContent className="p-4">
-                    <div className="flex items-center space-x-4">
-                      <img
-                        src={item.image}
-                        alt={item.name}
-                        className="w-16 h-16 object-contain bg-gray-50 rounded-lg"
-                        style={{
-                          filter: "brightness(1.2) contrast(1.3) saturate(1.1)",
-                          mixBlendMode: "multiply",
-                          backgroundColor: "transparent",
-                        }}
-                      />
-                      <div className="flex-1">
-                        <h4 className="font-semibold text-sm">{item.name}</h4>
-                        <p className="text-xs text-gray-500">{item.category}</p>
-                        <p className="font-bold text-primary">
-                          ${item.price.toFixed(2)}
-                        </p>
+          <div className="mt-8 flex-1 overflow-y-auto">
+            {cartItems.length === 0 ? (
+              <div className="flex flex-col items-center justify-center h-64 text-gray-500">
+                <ShoppingBag className="w-16 h-16 mb-4 opacity-50" />
+                <p className="text-lg">Your cart is empty</p>
+                <p className="text-sm">
+                  Add some beautiful items to get started
+                </p>
+              </div>
+            ) : (
+              <div className="space-y-4">
+                {cartItems.map((item) => (
+                  <Card key={item.id} className="overflow-hidden">
+                    <CardContent className="p-4">
+                      <div className="flex items-center space-x-4">
+                        <img
+                          src={item.image}
+                          alt={item.name}
+                          className="w-16 h-16 object-contain bg-gray-50 rounded-lg"
+                          style={{
+                            filter:
+                              "brightness(1.2) contrast(1.3) saturate(1.1)",
+                            mixBlendMode: "multiply",
+                            backgroundColor: "transparent",
+                          }}
+                        />
+                        <div className="flex-1">
+                          <h4 className="font-semibold text-sm">{item.name}</h4>
+                          <p className="text-xs text-gray-500">
+                            {item.category}
+                          </p>
+                          <p className="font-bold text-primary">
+                            ${item.price.toFixed(2)}
+                          </p>
+                        </div>
+                        <div className="flex items-center space-x-2">
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            className="h-8 w-8 p-0"
+                            onClick={() => handleQuantityChange(item.id, -1)}
+                          >
+                            <Minus className="w-3 h-3" />
+                          </Button>
+                          <span className="w-8 text-center text-sm">
+                            {item.quantity}
+                          </span>
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            className="h-8 w-8 p-0"
+                            onClick={() => handleQuantityChange(item.id, 1)}
+                          >
+                            <Plus className="w-3 h-3" />
+                          </Button>
+                          <Button
+                            size="sm"
+                            variant="destructive"
+                            className="h-8 w-8 p-0 ml-2"
+                            onClick={() => onRemoveItem(item.id)}
+                          >
+                            <Trash2 className="w-3 h-3" />
+                          </Button>
+                        </div>
                       </div>
-                      <div className="flex items-center space-x-2">
-                        <Button
-                          size="sm"
-                          variant="outline"
-                          className="h-8 w-8 p-0"
-                          onClick={() => handleQuantityChange(item.id, -1)}
-                        >
-                          <Minus className="w-3 h-3" />
-                        </Button>
-                        <span className="w-8 text-center text-sm">
-                          {item.quantity}
-                        </span>
-                        <Button
-                          size="sm"
-                          variant="outline"
-                          className="h-8 w-8 p-0"
-                          onClick={() => handleQuantityChange(item.id, 1)}
-                        >
-                          <Plus className="w-3 h-3" />
-                        </Button>
-                        <Button
-                          size="sm"
-                          variant="destructive"
-                          className="h-8 w-8 p-0 ml-2"
-                          onClick={() => onRemoveItem(item.id)}
-                        >
-                          <Trash2 className="w-3 h-3" />
-                        </Button>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          )}
-        </div>
-
-        {cartItems.length > 0 && (
-          <div className="border-t pt-4 space-y-4">
-            <div className="space-y-2">
-              <div className="flex justify-between text-sm">
-                <span>Subtotal:</span>
-                <span>${subtotal.toFixed(2)}</span>
+                    </CardContent>
+                  </Card>
+                ))}
               </div>
-              <div className="flex justify-between text-sm">
-                <span>Tax:</span>
-                <span>${tax.toFixed(2)}</span>
-              </div>
-              <div className="flex justify-between font-bold text-lg border-t pt-2">
-                <span>Total:</span>
-                <span className="text-primary">${total.toFixed(2)}</span>
-              </div>
-            </div>
-
-            <div className="space-y-3">
-              <Button
-                onClick={() => handleCheckout("paypal")}
-                className="w-full bg-blue-600 hover:bg-blue-700 text-white"
-                size="lg"
-              >
-                <CreditCard className="mr-2 w-5 h-5" />
-                Pay with PayPal
-              </Button>
-              <Button
-                onClick={() => handleCheckout("cashapp")}
-                className="w-full bg-green-600 hover:bg-green-700 text-white"
-                size="lg"
-              >
-                <Smartphone className="mr-2 w-5 h-5" />
-                Pay with Cash App
-              </Button>
-            </div>
+            )}
           </div>
-        )}
-      </SheetContent>
-    </Sheet>
+
+          {cartItems.length > 0 && (
+            <div className="border-t pt-4 space-y-4">
+              <div className="space-y-2">
+                <div className="flex justify-between text-sm">
+                  <span>Subtotal:</span>
+                  <span>${subtotal.toFixed(2)}</span>
+                </div>
+                <div className="flex justify-between text-sm">
+                  <span>Tax:</span>
+                  <span>${tax.toFixed(2)}</span>
+                </div>
+                <div className="flex justify-between font-bold text-lg border-t pt-2">
+                  <span>Total:</span>
+                  <span className="text-primary">${total.toFixed(2)}</span>
+                </div>
+              </div>
+
+              <div className="space-y-3">
+                <Button
+                  onClick={() => {
+                    setShowCheckoutModal(true);
+                    setIsOpen(false);
+                  }}
+                  className="w-full bg-primary hover:bg-primary/90 text-white"
+                  size="lg"
+                >
+                  <CreditCard className="mr-2 w-5 h-5" />
+                  Proceed to Checkout
+                </Button>
+              </div>
+            </div>
+          )}
+        </SheetContent>
+      </Sheet>
+
+      <CheckoutModal
+        isOpen={showCheckoutModal}
+        onClose={() => setShowCheckoutModal(false)}
+        cartItems={cartItems}
+        onCheckout={onCheckout}
+      />
+    </>
   );
 }
