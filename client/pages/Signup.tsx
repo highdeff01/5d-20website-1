@@ -38,6 +38,7 @@ import {
   MessageSquare,
 } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
+import { useUserAuth } from "@/hooks/useUserAuth";
 
 export default function Signup() {
   const navigate = useNavigate();
