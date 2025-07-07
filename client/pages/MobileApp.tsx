@@ -824,6 +824,127 @@ export default function MobileApp() {
         </div>
       )}
 
+      {/* Mobile Demo Popout */}
+      {showMobileDemo && (
+        <div className="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4">
+          <div className="bg-gray-900 rounded-3xl p-8 max-w-md w-full relative">
+            {/* Close Button */}
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => setShowMobileDemo(false)}
+              className="absolute top-4 right-4 text-white hover:bg-white/20"
+            >
+              <X className="w-5 h-5" />
+            </Button>
+
+            {/* Phone Frame */}
+            <div
+              className="mx-auto"
+              style={{ width: "300px", height: "600px" }}
+            >
+              <div className="relative w-full h-full bg-black rounded-[2.5rem] p-2 shadow-2xl">
+                {/* Screen */}
+                <div className="w-full h-full bg-white rounded-[2rem] overflow-hidden relative">
+                  {/* Status Bar */}
+                  <div className="bg-gray-100 h-8 flex items-center justify-between px-4 text-xs">
+                    <div className="flex items-center space-x-1">
+                      <div className="w-1 h-1 bg-black rounded-full"></div>
+                      <div className="w-1 h-1 bg-black rounded-full"></div>
+                      <div className="w-1 h-1 bg-black rounded-full"></div>
+                      <span className="ml-2 font-semibold">Lilly's</span>
+                    </div>
+                    <div className="flex items-center space-x-1">
+                      <span>100%</span>
+                      <div className="w-6 h-3 border border-black rounded-sm">
+                        <div className="w-full h-full bg-green-500 rounded-sm"></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* App Content */}
+                  <iframe
+                    src="/"
+                    className="w-full h-full border-0"
+                    style={{
+                      height: "calc(100% - 32px)",
+                      transform: "scale(0.85)",
+                      transformOrigin: "top left",
+                      width: "118%",
+                    }}
+                  />
+                </div>
+
+                {/* Home Indicator */}
+                <div className="absolute bottom-2 left-1/2 transform -translate-x-1/2">
+                  <div className="w-32 h-1 bg-white rounded-full opacity-60"></div>
+                </div>
+              </div>
+            </div>
+
+            {/* Controls */}
+            <div className="mt-6 text-center">
+              <h3 className="text-white text-lg font-semibold mb-2">
+                Mobile Preview
+              </h3>
+              <p className="text-gray-300 text-sm mb-4">
+                Experience the mobile-optimized interface
+              </p>
+              <div className="flex gap-2 justify-center">
+                <Button
+                  size="sm"
+                  variant="outline"
+                  className="border-white/30 text-white hover:bg-white/10"
+                  onClick={() => {
+                    const iframe = document.querySelector("iframe");
+                    if (iframe) {
+                      iframe.src = "/collections";
+                    }
+                  }}
+                >
+                  Collections
+                </Button>
+                <Button
+                  size="sm"
+                  variant="outline"
+                  className="border-white/30 text-white hover:bg-white/10"
+                  onClick={() => {
+                    const iframe = document.querySelector("iframe");
+                    if (iframe) {
+                      iframe.src = "/shop/jewelry";
+                    }
+                  }}
+                >
+                  Shop
+                </Button>
+                <Button
+                  size="sm"
+                  className="bg-purple-600 hover:bg-purple-700 text-white"
+                  onClick={() => {
+                    setShowMobileDemo(false);
+                    // Check if mobile device
+                    const isMobile =
+                      /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
+                        navigator.userAgent,
+                      );
+
+                    if (isMobile) {
+                      // For mobile: open in new tab
+                      window.open("/", "_blank");
+                    } else {
+                      // For desktop: navigate current window
+                      window.location.href = "/";
+                    }
+                  }}
+                >
+                  Open Full Site
+                </Button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Back to Top Component */}
       <BackToTop />
     </div>
