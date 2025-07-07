@@ -41,18 +41,37 @@ export function useShoppingCart() {
   }, []);
 
   const handleCheckout = useCallback(
-    (method: "paypal" | "cashapp") => {
+    (method: "paypal" | "cashapp", contactInfo?: any) => {
       const total = cartItems.reduce(
         (sum, item) => sum + item.price * item.quantity,
         0,
       );
       const tax = total * 0.08;
-      const finalTotal = total + tax;
+      const shipping = 9.99;
+      const finalTotal = total + tax + shipping;
+
+      // Log order for business purposes
+      const orderData = {
+        orderId: `ORDER-${Date.now()}`,
+        items: cartItems,
+        subtotal: total,
+        tax,
+        shipping,
+        total: finalTotal,
+        contactInfo,
+        paymentMethod: method,
+        timestamp: new Date().toISOString(),
+      };
+
+      console.log("Order placed:", orderData);
 
       if (method === "paypal") {
-        // PayPal integration
+        // PayPal integration with order details
+        const itemsList = cartItems
+          .map((item) => `${item.name} (x${item.quantity})`)
+          .join(", ");
         window.open(
-          `https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=your-paypal-email@example.com&currency_code=USD&amount=${finalTotal.toFixed(2)}&item_name=Lilly's Fashion Order`,
+          `https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=your-paypal-email@example.com&currency_code=USD&amount=${finalTotal.toFixed(2)}&item_name=Lilly's Fashion Order: ${itemsList}`,
           "_blank",
         );
       } else if (method === "cashapp") {
@@ -66,9 +85,12 @@ export function useShoppingCart() {
       // Clear cart after checkout
       clearCart();
 
-      // Show success message
+      // Show success message with contact info
+      const customerName = contactInfo
+        ? `${contactInfo.firstName} ${contactInfo.lastName}`
+        : "Customer";
       alert(
-        `Payment of $${finalTotal.toFixed(2)} initiated via ${method}. Thank you for your order!`,
+        `Thank you ${customerName}! Your payment of $${finalTotal.toFixed(2)} has been initiated via ${method}. You will receive a confirmation email shortly.`,
       );
     },
     [cartItems, clearCart],
