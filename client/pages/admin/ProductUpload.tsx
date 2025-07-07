@@ -2096,17 +2096,32 @@ export default function ProductUpload() {
           document.body.removeChild(notification);
         }
       }, 5000);
-      customSection: formData.customSection,
-      template: formData.template,
-      dateAdded: new Date().toISOString(),
-      status,
-      seller: "Current User", // In real app, get from auth
-      views: 0,
-      likes: 0,
-    };
 
-    setProducts((prev) => [newProduct, ...prev]);
-    setSubmitSuccess(true);
+      // Reset form after success
+      setFormData({
+        name: "",
+        price: "",
+        originalPrice: "",
+        discountPercentage: "",
+        description: "",
+        category: "",
+        images: [],
+        tags: "",
+        brand: "",
+        size: "",
+        color: "",
+        material: "",
+        condition: "new",
+        placement: "regular",
+        customSection: "",
+        template: "",
+      });
+
+      setSubmitSuccess(true);
+    } else {
+      alert("Failed to upload product. Please try again.");
+    }
+
     setIsSubmitting(false);
 
     // Reset form after success
