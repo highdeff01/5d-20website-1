@@ -358,6 +358,21 @@ export function useUserAuth() {
     );
   }, [allProducts, currentUser]);
 
+  const updateUser = useCallback(
+    (updatedUserData: Partial<User>) => {
+      if (!currentUser) return { success: false, error: "No user logged in" };
+
+      const updatedUser = { ...currentUser, ...updatedUserData };
+      setCurrentUser(updatedUser);
+      setAllUsers((prev) =>
+        prev.map((u) => (u.id === currentUser.id ? updatedUser : u)),
+      );
+
+      return { success: true, user: updatedUser };
+    },
+    [currentUser],
+  );
+
   return {
     // User state
     currentUser,
