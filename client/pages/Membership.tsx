@@ -62,6 +62,7 @@ import {
 import { Link } from "react-router-dom";
 import ShoppingCart from "@/components/ShoppingCart";
 import { useShoppingCart } from "@/hooks/useShoppingCart";
+import { useUserAuth } from "@/hooks/useUserAuth";
 import SignupModal from "@/components/SignupModal";
 import BackToTop from "@/components/BackToTop";
 
