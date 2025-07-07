@@ -149,88 +149,92 @@ export default function UserManagement() {
     pendingOffers: 0,
   });
 
-  // Initialize mock data
+  // Initialize data - combine real users with some mock data for demo
   useEffect(() => {
-    const mockUsers: User[] = [
-      {
-        id: "user-001",
-        name: "Sarah Johnson",
-        email: "sarah@example.com",
-        phone: "+1 (555) 123-4567",
-        address: "123 Main St, New York, NY 10001",
-        paymentInfo: {
-          paypalEmail: "sarah@paypal.com",
-          cashAppTag: "$SarahJ123",
-        },
-        membershipLevel: "member",
-        joinDate: "2024-01-15",
-        lastActive: "2024-01-25",
-        totalSales: 1250.0,
-        totalPurchases: 890.5,
-        salesCount: 8,
-        purchaseCount: 15,
-        rating: 4.8,
-        status: "active",
-        verified: true,
-        avatar:
-          "https://images.unsplash.com/photo-1494790108755-2616b612b77c?w=150&h=150&fit=crop&crop=face",
-        preferences: {
-          notifications: true,
-          marketing: true,
-          publicProfile: true,
-        },
-      },
-      {
-        id: "user-002",
-        name: "Michael Chen",
-        email: "michael@example.com",
-        phone: "+1 (555) 987-6543",
-        address: "456 Oak Ave, Los Angeles, CA 90210",
-        paymentInfo: {
-          cardNumber: "**** **** **** 1234",
-          expiryDate: "12/26",
-        },
-        membershipLevel: "premium",
-        joinDate: "2023-11-20",
-        lastActive: "2024-01-24",
-        totalSales: 2340.75,
-        totalPurchases: 1560.25,
-        salesCount: 15,
-        purchaseCount: 22,
-        rating: 4.9,
-        status: "active",
-        verified: true,
-        avatar:
-          "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face",
-        preferences: {
-          notifications: true,
-          marketing: false,
-          publicProfile: true,
-        },
-      },
-      {
-        id: "user-003",
-        name: "Emily Rodriguez",
-        email: "emily@example.com",
-        membershipLevel: "free",
-        joinDate: "2024-01-20",
-        lastActive: "2024-01-23",
-        totalSales: 125.0,
-        totalPurchases: 67.99,
-        salesCount: 2,
-        purchaseCount: 3,
-        rating: 4.5,
-        status: "active",
-        verified: false,
-        avatar:
-          "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop&crop=face",
-        preferences: {
-          notifications: true,
-          marketing: true,
-          publicProfile: false,
-        },
-      },
-    ];
+    // Add some mock users if no real users exist
+    const mockUsers: User[] =
+      realUsers.length > 0
+        ? []
+        : [
+            {
+              id: "user-001",
+              name: "Sarah Johnson",
+              email: "sarah@example.com",
+              phone: "+1 (555) 123-4567",
+              address: "123 Main St, New York, NY 10001",
+              paymentInfo: {
+                paypalEmail: "sarah@paypal.com",
+                cashAppTag: "$SarahJ123",
+              },
+              membershipLevel: "member",
+              joinDate: "2024-01-15",
+              lastActive: "2024-01-25",
+              totalSales: 1250.0,
+              totalPurchases: 890.5,
+              salesCount: 8,
+              purchaseCount: 15,
+              rating: 4.8,
+              status: "active",
+              verified: true,
+              avatar:
+                "https://images.unsplash.com/photo-1494790108755-2616b612b77c?w=150&h=150&fit=crop&crop=face",
+              preferences: {
+                notifications: true,
+                marketing: true,
+                publicProfile: true,
+              },
+            },
+            {
+              id: "user-002",
+              name: "Michael Chen",
+              email: "michael@example.com",
+              phone: "+1 (555) 987-6543",
+              address: "456 Oak Ave, Los Angeles, CA 90210",
+              paymentInfo: {
+                cardNumber: "**** **** **** 1234",
+                expiryDate: "12/26",
+              },
+              membershipLevel: "premium",
+              joinDate: "2023-11-20",
+              lastActive: "2024-01-24",
+              totalSales: 2340.75,
+              totalPurchases: 1560.25,
+              salesCount: 15,
+              purchaseCount: 22,
+              rating: 4.9,
+              status: "active",
+              verified: true,
+              avatar:
+                "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face",
+              preferences: {
+                notifications: true,
+                marketing: false,
+                publicProfile: true,
+              },
+            },
+            {
+              id: "user-003",
+              name: "Emily Rodriguez",
+              email: "emily@example.com",
+              membershipLevel: "free",
+              joinDate: "2024-01-20",
+              lastActive: "2024-01-23",
+              totalSales: 125.0,
+              totalPurchases: 67.99,
+              salesCount: 2,
+              purchaseCount: 3,
+              rating: 4.5,
+              status: "active",
+              verified: false,
+              avatar:
+                "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop&crop=face",
+              preferences: {
+                notifications: true,
+                marketing: true,
+                publicProfile: false,
+              },
+            },
+          ];
 
     const mockSales: Sale[] = [
       {
