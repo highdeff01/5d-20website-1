@@ -42,6 +42,7 @@ import { useUserAuth } from "@/hooks/useUserAuth";
 
 export default function Signup() {
   const navigate = useNavigate();
+  const { signUp } = useUserAuth();
   const [currentStep, setCurrentStep] = useState(1);
   const [verificationMethod, setVerificationMethod] = useState<"email" | "sms">(
     "email",
