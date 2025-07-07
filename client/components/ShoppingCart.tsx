@@ -114,10 +114,8 @@ export default function ShoppingCart({
                           alt={item.name}
                           className="w-16 h-16 object-contain bg-gray-50 rounded-lg"
                           style={{
-                            filter:
-                              "brightness(1.2) contrast(1.3) saturate(1.1)",
-                            mixBlendMode: "multiply",
-                            backgroundColor: "transparent",
+                            filter: "brightness(1) contrast(1) saturate(1)",
+                            objectFit: "contain",
                           }}
                         />
                         <div className="flex-1">
