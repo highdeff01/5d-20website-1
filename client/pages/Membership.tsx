@@ -333,6 +333,16 @@ export default function Membership() {
     window.location.href = "/notifications";
   };
 
+  const handleViewUsers = () => {
+    // Switch to customers tab to view users
+    setActiveTab("customers");
+  };
+
+  const handleManageOffers = () => {
+    // Navigate to offers management page
+    window.location.href = "/send-offers";
+  };
+
   const handleMessageCustomer = (customer: Customer) => {
     setSelectedCustomer(customer);
     setShowMessaging(true);
