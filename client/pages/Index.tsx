@@ -33,6 +33,7 @@ import MobileApp from "@/components/MobileApp";
 import ProductPopout from "@/components/ProductPopout";
 import ProductFilter from "@/components/ProductFilter";
 import { useShoppingCart } from "@/hooks/useShoppingCart";
+import BackToTop from "@/components/BackToTop";
 
 function Index() {
   // COMPLETE SITE WITH ALL PRODUCTS - v2024.1209.2
