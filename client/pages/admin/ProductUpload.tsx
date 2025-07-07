@@ -155,6 +155,14 @@ export default function ProductUpload() {
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   }, []);
 
+  // Initialize expectancy map and import stats
+  useEffect(() => {
+    const stats = getImportStatistics();
+    const map = generateExpectancyMap();
+    setImportStats(stats);
+    setExpectancyMap(map);
+  }, []);
+
   const [formData, setFormData] = useState({
     name: "",
     price: "",
