@@ -307,16 +307,36 @@ export default function UserManagement() {
       },
     ];
 
-    setUsers(mockUsers);
-    setSales(mockSales);
+    // Combine real users with mock users
+    const allUsers = [...realUsers, ...mockUsers];
+    const allSalesData = [
+      ...realSales.map((sale) => ({
+        id: sale.id,
+        userId: sale.sellerId,
+        productName: sale.productName,
+        amount: sale.amount,
+        commission: sale.commission,
+        date: sale.date,
+        status: sale.status as
+          | "completed"
+          | "pending"
+          | "refunded"
+          | "disputed",
+        buyerName: sale.buyerName,
+      })),
+      ...mockSales,
+    ];
+
+    setUsers(allUsers);
+    setSales(allSalesData);
     setOffers(mockOffers);
     setRefunds(mockRefunds);
 
     // Calculate stats
     setStats({
-      totalUsers: mockUsers.length,
-      activeUsers: mockUsers.filter((u) => u.status === "active").length,
-      totalSales: mockSales.reduce((sum, sale) => sum + sale.amount, 0),
+      totalUsers: allUsers.length,
+      activeUsers: allUsers.filter((u) => u.status === "active").length,
+      totalSales: allSalesData.reduce((sum, sale) => sum + sale.amount, 0),
       totalCommission: mockSales.reduce(
         (sum, sale) => sum + sale.commission,
         0,
