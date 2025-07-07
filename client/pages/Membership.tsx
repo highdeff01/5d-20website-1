@@ -18,6 +18,7 @@ import {
   Upload,
   TrendingUp,
   Users,
+  User,
   DollarSign,
   Package,
   Eye,
