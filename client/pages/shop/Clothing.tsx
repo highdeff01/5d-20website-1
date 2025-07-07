@@ -15,6 +15,8 @@ import { Link } from "react-router-dom";
 import { useState } from "react";
 import ProductPopout from "@/components/ProductPopout";
 import { useShoppingCart } from "@/hooks/useShoppingCart";
+import BackToTop from "@/components/BackToTop";
+import GoBack from "@/components/GoBack";
 
 export default function Clothing() {
   const [selectedProduct, setSelectedProduct] = useState<any>(null);
