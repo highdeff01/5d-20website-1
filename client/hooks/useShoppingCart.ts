@@ -1,4 +1,4 @@
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
 
 export interface CartItem {
   id: string;
@@ -10,7 +10,16 @@ export interface CartItem {
 }
 
 export function useShoppingCart() {
-  const [cartItems, setCartItems] = useState<CartItem[]>([]);
+  const [cartItems, setCartItems] = useState<CartItem[]>(() => {
+    // Load cart from localStorage on init
+    const savedCart = localStorage.getItem("shoppingCart");
+    return savedCart ? JSON.parse(savedCart) : [];
+  });
+
+  // Save cart to localStorage whenever it changes
+  useEffect(() => {
+    localStorage.setItem("shoppingCart", JSON.stringify(cartItems));
+  }, [cartItems]);
 
   const addToCart = useCallback((item: Omit<CartItem, "quantity">) => {
     setCartItems((prev) => {

@@ -1,0 +1,343 @@
+import { useState, useCallback, useEffect } from "react";
+
+export interface User {
+  id: string;
+  name: string;
+  email: string;
+  membershipLevel: "free" | "member";
+  memberSince: string;
+  totalSales: number;
+  totalPurchases: number;
+  favoriteProducts: string[];
+  favoriteUsers: string[];
+  profileImage?: string;
+  bio?: string;
+  joinDate: string;
+}
+
+export interface Product {
+  id: string;
+  name: string;
+  price: number;
+  description: string;
+  category: string;
+  images: string[];
+  sellerId: string;
+  sellerName: string;
+  dateAdded: string;
+  status: "active" | "sold" | "inactive";
+  views: number;
+  favorites: number;
+  tags: string[];
+}
+
+export interface Sale {
+  id: string;
+  productId: string;
+  productName: string;
+  sellerId: string;
+  buyerId: string;
+  buyerName: string;
+  amount: number;
+  commission: number;
+  date: string;
+  status: "pending" | "completed" | "shipped";
+  paymentMethod: "paypal" | "cashapp";
+  contactInfo: any;
+}
+
+export function useUserAuth() {
+  const [currentUser, setCurrentUser] = useState<User | null>(null);
+  const [isSignedIn, setIsSignedIn] = useState(false);
+  const [allUsers, setAllUsers] = useState<User[]>([]);
+  const [allProducts, setAllProducts] = useState<Product[]>([]);
+  const [allSales, setAllSales] = useState<Sale[]>([]);
+
+  // Load data from localStorage on init
+  useEffect(() => {
+    const savedUser = localStorage.getItem("currentUser");
+    const savedUsers = localStorage.getItem("allUsers");
+    const savedProducts = localStorage.getItem("allProducts");
+    const savedSales = localStorage.getItem("allSales");
+
+    if (savedUser) {
+      const user = JSON.parse(savedUser);
+      setCurrentUser(user);
+      setIsSignedIn(true);
+    }
+
+    if (savedUsers) {
+      setAllUsers(JSON.parse(savedUsers));
+    }
+
+    if (savedProducts) {
+      setAllProducts(JSON.parse(savedProducts));
+    }
+
+    if (savedSales) {
+      setAllSales(JSON.parse(savedSales));
+    }
+  }, []);
+
+  // Save data to localStorage whenever it changes
+  useEffect(() => {
+    if (currentUser) {
+      localStorage.setItem("currentUser", JSON.stringify(currentUser));
+    }
+  }, [currentUser]);
+
+  useEffect(() => {
+    localStorage.setItem("allUsers", JSON.stringify(allUsers));
+  }, [allUsers]);
+
+  useEffect(() => {
+    localStorage.setItem("allProducts", JSON.stringify(allProducts));
+  }, [allProducts]);
+
+  useEffect(() => {
+    localStorage.setItem("allSales", JSON.stringify(allSales));
+  }, [allSales]);
+
+  const signUp = useCallback(
+    (name: string, email: string, password: string) => {
+      const newUser: User = {
+        id: `user_${Date.now()}`,
+        name,
+        email,
+        membershipLevel: "free",
+        memberSince: new Date().toISOString(),
+        totalSales: 0,
+        totalPurchases: 0,
+        favoriteProducts: [],
+        favoriteUsers: [],
+        joinDate: new Date().toISOString(),
+      };
+
+      setAllUsers((prev) => [...prev, newUser]);
+      setCurrentUser(newUser);
+      setIsSignedIn(true);
+
+      return { success: true, user: newUser };
+    },
+    [],
+  );
+
+  const signIn = useCallback(
+    (email: string, password: string) => {
+      const user = allUsers.find((u) => u.email === email);
+      if (user) {
+        setCurrentUser(user);
+        setIsSignedIn(true);
+        return { success: true, user };
+      }
+      return { success: false, error: "User not found" };
+    },
+    [allUsers],
+  );
+
+  const signOut = useCallback(() => {
+    setCurrentUser(null);
+    setIsSignedIn(false);
+    localStorage.removeItem("currentUser");
+  }, []);
+
+  const upgradeMembership = useCallback(() => {
+    if (currentUser) {
+      const updatedUser = {
+        ...currentUser,
+        membershipLevel: "member" as const,
+      };
+      setCurrentUser(updatedUser);
+      setAllUsers((prev) =>
+        prev.map((u) => (u.id === currentUser.id ? updatedUser : u)),
+      );
+    }
+  }, [currentUser]);
+
+  const addProduct = useCallback(
+    (
+      productData: Omit<
+        Product,
+        "id" | "sellerId" | "sellerName" | "dateAdded" | "views" | "favorites"
+      >,
+    ) => {
+      if (!currentUser) return { success: false, error: "Must be signed in" };
+
+      const newProduct: Product = {
+        ...productData,
+        id: `product_${Date.now()}`,
+        sellerId: currentUser.id,
+        sellerName: currentUser.name,
+        dateAdded: new Date().toISOString(),
+        views: 0,
+        favorites: 0,
+      };
+
+      setAllProducts((prev) => [...prev, newProduct]);
+      return { success: true, product: newProduct };
+    },
+    [currentUser],
+  );
+
+  const favoriteProduct = useCallback(
+    (productId: string) => {
+      if (!currentUser) return;
+
+      const updatedUser = {
+        ...currentUser,
+        favoriteProducts: currentUser.favoriteProducts.includes(productId)
+          ? currentUser.favoriteProducts.filter((id) => id !== productId)
+          : [...currentUser.favoriteProducts, productId],
+      };
+
+      setCurrentUser(updatedUser);
+      setAllUsers((prev) =>
+        prev.map((u) => (u.id === currentUser.id ? updatedUser : u)),
+      );
+
+      // Update product favorites count
+      setAllProducts((prev) =>
+        prev.map((p) =>
+          p.id === productId
+            ? {
+                ...p,
+                favorites: updatedUser.favoriteProducts.includes(productId)
+                  ? p.favorites + 1
+                  : p.favorites - 1,
+              }
+            : p,
+        ),
+      );
+    },
+    [currentUser],
+  );
+
+  const favoriteUser = useCallback(
+    (userId: string) => {
+      if (!currentUser) return;
+
+      const updatedUser = {
+        ...currentUser,
+        favoriteUsers: currentUser.favoriteUsers.includes(userId)
+          ? currentUser.favoriteUsers.filter((id) => id !== userId)
+          : [...currentUser.favoriteUsers, userId],
+      };
+
+      setCurrentUser(updatedUser);
+      setAllUsers((prev) =>
+        prev.map((u) => (u.id === currentUser.id ? updatedUser : u)),
+      );
+    },
+    [currentUser],
+  );
+
+  const recordSale = useCallback(
+    (
+      productId: string,
+      buyerInfo: any,
+      paymentMethod: "paypal" | "cashapp",
+      contactInfo: any,
+    ) => {
+      if (!currentUser) return { success: false, error: "Must be signed in" };
+
+      const product = allProducts.find((p) => p.id === productId);
+      if (!product) return { success: false, error: "Product not found" };
+
+      const commission = currentUser.membershipLevel === "member" ? 0.1 : 0.15; // 10% for members, 15% for free users
+      const sellerAmount = product.price * (1 - commission);
+
+      const newSale: Sale = {
+        id: `sale_${Date.now()}`,
+        productId,
+        productName: product.name,
+        sellerId: product.sellerId,
+        buyerId: buyerInfo.id || `guest_${Date.now()}`,
+        buyerName:
+          buyerInfo.name || contactInfo.firstName + " " + contactInfo.lastName,
+        amount: product.price,
+        commission: product.price * commission,
+        date: new Date().toISOString(),
+        status: "pending",
+        paymentMethod,
+        contactInfo,
+      };
+
+      setAllSales((prev) => [...prev, newSale]);
+
+      // Update seller's total sales
+      const updatedUser = {
+        ...currentUser,
+        totalSales: currentUser.totalSales + sellerAmount,
+      };
+      setCurrentUser(updatedUser);
+      setAllUsers((prev) =>
+        prev.map((u) => (u.id === currentUser.id ? updatedUser : u)),
+      );
+
+      // Mark product as sold
+      setAllProducts((prev) =>
+        prev.map((p) =>
+          p.id === productId ? { ...p, status: "sold" as const } : p,
+        ),
+      );
+
+      return { success: true, sale: newSale };
+    },
+    [currentUser, allProducts],
+  );
+
+  const getUserProducts = useCallback(
+    (userId?: string) => {
+      const targetUserId = userId || currentUser?.id;
+      if (!targetUserId) return [];
+      return allProducts.filter((p) => p.sellerId === targetUserId);
+    },
+    [allProducts, currentUser],
+  );
+
+  const getUserSales = useCallback(
+    (userId?: string) => {
+      const targetUserId = userId || currentUser?.id;
+      if (!targetUserId) return [];
+      return allSales.filter((s) => s.sellerId === targetUserId);
+    },
+    [allSales, currentUser],
+  );
+
+  const getFavoriteProducts = useCallback(() => {
+    if (!currentUser) return [];
+    return allProducts.filter((p) =>
+      currentUser.favoriteProducts.includes(p.id),
+    );
+  }, [allProducts, currentUser]);
+
+  return {
+    // User state
+    currentUser,
+    isSignedIn,
+    allUsers,
+
+    // Data
+    allProducts,
+    allSales,
+
+    // Auth actions
+    signUp,
+    signIn,
+    signOut,
+    upgradeMembership,
+
+    // Product actions
+    addProduct,
+    favoriteProduct,
+    favoriteUser,
+
+    // Sales actions
+    recordSale,
+
+    // Getters
+    getUserProducts,
+    getUserSales,
+    getFavoriteProducts,
+  };
+}
