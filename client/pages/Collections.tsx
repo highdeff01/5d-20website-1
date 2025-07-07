@@ -41,76 +41,56 @@ export default function Collections() {
 
   const collections = [
     {
-      id: "ethereal-elegance",
-      name: "Ethereal Elegance",
+      id: "jewelry",
+      name: "Jewelry",
       description:
-        "Exclusive designer pieces crafted with precision and artistry",
+        "Exquisite rings, necklaces, earrings and bracelets crafted with precious metals and stones",
       image:
-        "https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=500",
-      items: 28,
-      category: "clothing",
-      featured: true,
-      price: "From $285",
-      link: "/shop/clothing",
-    },
-    {
-      id: "celestial-diamonds",
-      name: "Celestial Diamonds",
-      description: "Luxurious diamond jewelry that captures starlight",
-      image:
-        "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=500",
+        "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=600&h=400&fit=crop",
       items: 45,
       category: "jewelry",
       featured: true,
-      price: "From $850",
+      price: "From $125",
       link: "/shop/jewelry",
     },
     {
-      id: "radiant-goddess",
-      name: "Radiant Goddess",
-      description: "Premium beauty collection for your inner glow",
+      id: "home-kitchen",
+      name: "Home and Kitchen",
+      description:
+        "Beautiful home decor, kitchen essentials and elegant living accessories",
       image:
-        "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=500",
-      items: 67,
-      category: "beauty",
-      featured: false,
-      price: "From $45",
-      link: "/shop/beauty",
-    },
-    {
-      id: "golden-aura",
-      name: "Golden Aura",
-      description: "Statement accessories that define sophistication",
-      image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500",
-      items: 39,
-      category: "accessories",
-      featured: true,
-      price: "From $125",
-      link: "/shop/shoes-accessories",
-    },
-    {
-      id: "sanctuary-luxe",
-      name: "Sanctuary Luxe",
-      description: "Transform your space into a luxury retreat",
-      image:
-        "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=500",
+        "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=600&h=400&fit=crop",
       items: 42,
       category: "home",
       featured: true,
-      price: "From $75",
+      price: "From $35",
       link: "/shop/home-kitchen",
     },
     {
-      id: "eternal-romance",
-      name: "Eternal Romance",
-      description: "Perfect pieces for your most magical moments",
+      id: "clothing-shoes-accessories",
+      name: "Clothing, Shoes and Accessories",
+      description:
+        "Fashion-forward clothing, stylish footwear and trendy accessories for every occasion",
       image:
-        "https://images.unsplash.com/photo-1594736797933-d0e3ba7a5702?w=500",
-      items: 31,
-      category: "bridal",
-      featured: false,
-      price: "From $450",
+        "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=600&h=400&fit=crop",
+      items: 78,
+      category: "fashion",
+      featured: true,
+      price: "From $65",
       link: "/shop/clothing",
+    },
+    {
+      id: "beauty",
+      name: "Beauty",
+      description:
+        "Premium skincare, makeup and beauty tools for your perfect glow",
+      image:
+        "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600&h=400&fit=crop",
+      items: 67,
+      category: "beauty",
+      featured: true,
+      price: "From $25",
+      link: "/shop/beauty",
     },
   ];
 
