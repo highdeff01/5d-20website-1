@@ -1695,6 +1695,311 @@ export default function Membership() {
         />
       )}
 
+      {/* Profile Modal */}
+      {showProfileModal && selectedCustomer && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-2xl max-w-2xl w-full max-h-[80vh] overflow-y-auto">
+            <div className="p-6 border-b border-gray-200">
+              <div className="flex items-center justify-between">
+                <h2 className="text-2xl font-bold text-gray-800">
+                  Customer Profile
+                </h2>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => setShowProfileModal(false)}
+                >
+                  <X className="w-5 h-5" />
+                </Button>
+              </div>
+            </div>
+            <div className="p-6 space-y-6">
+              <div className="flex items-center space-x-4">
+                <div className="w-20 h-20 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center text-white font-bold text-2xl">
+                  {selectedCustomer.name
+                    .split(" ")
+                    .map((n) => n[0])
+                    .join("")}
+                </div>
+                <div>
+                  <h3 className="text-xl font-bold text-gray-800">
+                    {selectedCustomer.name}
+                  </h3>
+                  <p className="text-gray-600">{selectedCustomer.email}</p>
+                  <p className="text-sm text-gray-500">
+                    Customer since{" "}
+                    {new Date(
+                      selectedCustomer.lastPurchase,
+                    ).toLocaleDateString()}
+                  </p>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-4">
+                <div className="text-center p-4 bg-green-50 rounded-lg">
+                  <div className="text-3xl font-bold text-green-600">
+                    {selectedCustomer.totalPurchases}
+                  </div>
+                  <div className="text-sm text-gray-600">Total Purchases</div>
+                </div>
+                <div className="text-center p-4 bg-purple-50 rounded-lg">
+                  <div className="text-3xl font-bold text-purple-600">
+                    ${(selectedCustomer.totalPurchases * 25).toLocaleString()}
+                  </div>
+                  <div className="text-sm text-gray-600">Total Spent</div>
+                </div>
+              </div>
+
+              <div>
+                <h4 className="font-semibold text-gray-800 mb-2">
+                  Favorite Categories
+                </h4>
+                <div className="flex flex-wrap gap-2">
+                  {selectedCustomer.favoriteCategories.map(
+                    (category, index) => (
+                      <Badge
+                        key={index}
+                        variant="outline"
+                        className="bg-purple-50 text-purple-600"
+                      >
+                        {category}
+                      </Badge>
+                    ),
+                  )}
+                </div>
+              </div>
+
+              <div>
+                <h4 className="font-semibold text-gray-800 mb-2">
+                  Recent Activity
+                </h4>
+                <div className="space-y-2">
+                  {selectedCustomer.viewedItems.map((item, index) => (
+                    <div
+                      key={index}
+                      className="flex items-center justify-between p-3 bg-gray-50 rounded-lg"
+                    >
+                      <span className="text-sm text-gray-700">{item}</span>
+                      <span className="text-xs text-gray-500">
+                        Viewed recently
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="flex space-x-3 pt-4">
+                <Button
+                  onClick={() => handleMessageCustomer(selectedCustomer)}
+                  className="flex-1 bg-blue-600 hover:bg-blue-700 text-white"
+                >
+                  <MessageSquare className="w-4 h-4 mr-2" />
+                  Send Message
+                </Button>
+                <Button
+                  onClick={() => handleSendOffer(selectedCustomer)}
+                  className="flex-1 bg-green-600 hover:bg-green-700 text-white"
+                >
+                  <Send className="w-4 h-4 mr-2" />
+                  Send Offer
+                </Button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Offer Modal */}
+      {showOfferModal && selectedCustomer && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-2xl max-w-lg w-full">
+            <div className="p-6 border-b border-gray-200">
+              <div className="flex items-center justify-between">
+                <h2 className="text-2xl font-bold text-gray-800">Send Offer</h2>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => setShowOfferModal(false)}
+                >
+                  <X className="w-5 h-5" />
+                </Button>
+              </div>
+            </div>
+            <div className="p-6 space-y-4">
+              <div>
+                <p className="text-gray-600 mb-4">
+                  Send a personalized offer to{" "}
+                  <strong>{selectedCustomer.name}</strong>
+                </p>
+              </div>
+
+              <div>
+                <Label
+                  htmlFor="offerTitle"
+                  className="text-sm font-medium text-gray-700"
+                >
+                  Offer Title
+                </Label>
+                <Input
+                  id="offerTitle"
+                  placeholder="e.g., Special Discount Just for You!"
+                  className="mt-1"
+                />
+              </div>
+
+              <div>
+                <Label
+                  htmlFor="offerDiscount"
+                  className="text-sm font-medium text-gray-700"
+                >
+                  Discount Percentage
+                </Label>
+                <Select>
+                  <SelectTrigger className="mt-1">
+                    <SelectValue placeholder="Select discount" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="10">10% Off</SelectItem>
+                    <SelectItem value="15">15% Off</SelectItem>
+                    <SelectItem value="20">20% Off</SelectItem>
+                    <SelectItem value="25">25% Off</SelectItem>
+                    <SelectItem value="30">30% Off</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+
+              <div>
+                <Label
+                  htmlFor="offerMessage"
+                  className="text-sm font-medium text-gray-700"
+                >
+                  Personal Message
+                </Label>
+                <Textarea
+                  id="offerMessage"
+                  placeholder="Add a personal touch to your offer..."
+                  className="mt-1"
+                  rows={3}
+                />
+              </div>
+
+              <div>
+                <Label
+                  htmlFor="offerExpiry"
+                  className="text-sm font-medium text-gray-700"
+                >
+                  Offer Expires
+                </Label>
+                <Select>
+                  <SelectTrigger className="mt-1">
+                    <SelectValue placeholder="Select expiry" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="24h">24 Hours</SelectItem>
+                    <SelectItem value="3d">3 Days</SelectItem>
+                    <SelectItem value="1w">1 Week</SelectItem>
+                    <SelectItem value="2w">2 Weeks</SelectItem>
+                    <SelectItem value="1m">1 Month</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+
+              <div className="flex space-x-3 pt-4">
+                <Button
+                  variant="outline"
+                  onClick={() => setShowOfferModal(false)}
+                  className="flex-1"
+                >
+                  Cancel
+                </Button>
+                <Button
+                  onClick={() => sendOffer({})}
+                  className="flex-1 bg-green-600 hover:bg-green-700 text-white"
+                >
+                  <Send className="w-4 h-4 mr-2" />
+                  Send Offer
+                </Button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Messaging Modal */}
+      {showMessaging && selectedCustomer && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-2xl max-w-lg w-full">
+            <div className="p-6 border-b border-gray-200">
+              <div className="flex items-center justify-between">
+                <h2 className="text-2xl font-bold text-gray-800">
+                  Send Message
+                </h2>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => setShowMessaging(false)}
+                >
+                  <X className="w-5 h-5" />
+                </Button>
+              </div>
+            </div>
+            <div className="p-6 space-y-4">
+              <div>
+                <p className="text-gray-600 mb-4">
+                  Send a message to <strong>{selectedCustomer.name}</strong>
+                </p>
+              </div>
+
+              <div>
+                <Label
+                  htmlFor="messageSubject"
+                  className="text-sm font-medium text-gray-700"
+                >
+                  Subject
+                </Label>
+                <Input
+                  id="messageSubject"
+                  placeholder="Enter message subject..."
+                  className="mt-1"
+                />
+              </div>
+
+              <div>
+                <Label
+                  htmlFor="messageContent"
+                  className="text-sm font-medium text-gray-700"
+                >
+                  Message
+                </Label>
+                <Textarea
+                  id="messageContent"
+                  placeholder="Type your message here..."
+                  className="mt-1"
+                  rows={4}
+                />
+              </div>
+
+              <div className="flex space-x-3 pt-4">
+                <Button
+                  variant="outline"
+                  onClick={() => setShowMessaging(false)}
+                  className="flex-1"
+                >
+                  Cancel
+                </Button>
+                <Button
+                  onClick={() => sendMessage("Message content here")}
+                  className="flex-1 bg-blue-600 hover:bg-blue-700 text-white"
+                >
+                  <MessageSquare className="w-4 h-4 mr-2" />
+                  Send Message
+                </Button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Back to Top Component */}
       <BackToTop />
     </div>
