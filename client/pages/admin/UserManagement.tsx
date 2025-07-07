@@ -124,7 +124,11 @@ interface Refund {
 }
 
 export default function UserManagement() {
-  const { user: currentUser } = useUserAuth();
+  const {
+    user: currentUser,
+    allUsers: realUsers,
+    allSales: realSales,
+  } = useUserAuth();
   const [activeTab, setActiveTab] = useState("users");
   const [users, setUsers] = useState<User[]>([]);
   const [sales, setSales] = useState<Sale[]>([]);
