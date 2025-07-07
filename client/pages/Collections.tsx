@@ -498,7 +498,7 @@ export default function Collections() {
                         </div>
                       </div>
                     </div>
-                  </Link>
+                  </div>
                 </Card>
               ))}
             </div>
