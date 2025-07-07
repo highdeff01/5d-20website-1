@@ -15,6 +15,8 @@ import Clothing from "./pages/shop/Clothing";
 import ShoesAccessories from "./pages/shop/ShoesAccessories";
 import Beauty from "./pages/shop/Beauty";
 import ProductUpload from "./pages/admin/ProductUpload";
+import UserManagement from "./pages/admin/UserManagement";
+import UserProfile from "./pages/UserProfile";
 import SocialAccounts from "./pages/SocialAccounts";
 import ProductPage from "./pages/products/ProductPage";
 import AboutUs from "./pages/AboutUs";
