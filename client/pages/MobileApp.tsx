@@ -422,7 +422,21 @@ export default function MobileApp() {
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
                   <Button
                     className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white px-6 py-3 rounded-lg shadow-lg"
-                    onClick={() => window.open("/", "_blank")}
+                    onClick={() => {
+                      // Check if mobile device
+                      const isMobile =
+                        /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
+                          navigator.userAgent,
+                        );
+
+                      if (isMobile) {
+                        // For mobile: just navigate to homepage
+                        window.location.href = "/";
+                      } else {
+                        // For desktop: open in new browser tab
+                        window.open("/", "_blank");
+                      }
+                    }}
                   >
                     <Play className="mr-2 w-4 h-4" />
                     Try Live Demo
@@ -430,33 +444,7 @@ export default function MobileApp() {
                   <Button
                     variant="outline"
                     className="border-purple-600 text-purple-600 hover:bg-purple-50 px-6 py-3 rounded-lg"
-                    onClick={() => {
-                      // Switch current page to mobile view
-                      const viewport = document.querySelector(
-                        'meta[name="viewport"]',
-                      );
-                      if (viewport) {
-                        viewport.setAttribute(
-                          "content",
-                          "width=375, initial-scale=1",
-                        );
-                      }
-                      document.body.style.maxWidth = "375px";
-                      document.body.style.margin = "0 auto";
-                      document.body.style.border = "2px solid #8B5CF6";
-                      document.body.style.borderRadius = "20px";
-                      document.body.style.overflow = "hidden";
-
-                      // Show mobile navigation message
-                      const message = document.createElement("div");
-                      message.innerHTML = `
-                        <div style="position: fixed; top: 10px; left: 50%; transform: translateX(-50%); background: #8B5CF6; color: white; padding: 8px 16px; border-radius: 8px; z-index: 10000; font-size: 12px;">
-                          📱 Mobile View - <button onclick="location.reload()" style="color: #a78bfa; text-decoration: underline; background: none; border: none; cursor: pointer;">Reset</button>
-                        </div>
-                      `;
-                      document.body.appendChild(message.firstElementChild);
-                      window.scrollTo(0, 0);
-                    }}
+                    onClick={() => setShowMobileDemo(true)}
                   >
                     <Smartphone className="mr-2 w-4 h-4" />
                     Mobile View
