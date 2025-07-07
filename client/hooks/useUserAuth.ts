@@ -387,6 +387,7 @@ export function useUserAuth() {
     signUp,
     signIn,
     signOut,
+    updateUser,
     upgradeMembership,
 
     // Product actions
