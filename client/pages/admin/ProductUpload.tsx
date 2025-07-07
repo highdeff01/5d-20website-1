@@ -62,7 +62,6 @@ import {
 } from "@/utils/csvProductImporter";
 import { useShoppingCart } from "@/hooks/useShoppingCart";
 import BackToTop from "@/components/BackToTop";
-import { useUserAuth } from "@/hooks/useUserAuth";
 
 interface Product {
   id: string;
