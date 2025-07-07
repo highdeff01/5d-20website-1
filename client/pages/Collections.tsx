@@ -437,9 +437,13 @@ export default function Collections() {
               {filteredCollections.map((collection) => (
                 <Card
                   key={collection.id}
-                  className="overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 border-0 bg-white"
+                  className="overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 border-0 bg-white cursor-pointer"
+                  onClick={() => {
+                    console.log(`Navigating to ${collection.link}`);
+                    window.location.href = collection.link;
+                  }}
                 >
-                  <Link to={collection.link} className="block">
+                  <div className="block">
                     <div className="flex items-center p-6">
                       <div className="relative w-32 h-32 mr-6 overflow-hidden rounded-lg">
                         <img
