@@ -2458,6 +2458,9 @@ function Index() {
           onFiltersChange={() => {}}
         />
       )}
+
+      {/* Back to Top Component */}
+      <BackToTop />
     </div>
   );
 }
