@@ -56,6 +56,7 @@ const App = () => (
           <Route path="/admin/product-upload" element={<ProductUpload />} />
           <Route path="/admin/users" element={<UserManagement />} />
           <Route path="/profile" element={<UserProfile />} />
+          <Route path="/dashboard" element={<UserDashboard />} />
           <Route path="/social-accounts" element={<SocialAccounts />} />
           <Route path="/product/:productId" element={<ProductPage />} />
           <Route path="/about" element={<AboutUs />} />
