@@ -354,7 +354,7 @@ export default function Collections() {
                       to="/shop/shoes-accessories"
                       className="block px-4 py-3 text-gray-700 hover:bg-purple-50 hover:text-purple-600 transition-colors"
                     >
-                      👜 Accessories
+                      ���� Accessories
                     </Link>
                   </div>
                 </div>
@@ -584,6 +584,17 @@ export default function Collections() {
             <p className="text-black">
               Search: "{searchQuery}", Category: "{selectedCategory}"
             </p>
+            <div className="mt-2">
+              <p className="text-black font-bold">All Collection Names:</p>
+              {collections.map((c, i) => (
+                <span
+                  key={i}
+                  className="text-black bg-white p-1 m-1 rounded inline-block"
+                >
+                  {c.name}
+                </span>
+              ))}
+            </div>
           </div>
 
           {viewMode === "grid" ? (
