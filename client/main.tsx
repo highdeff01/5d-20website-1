@@ -17,6 +17,7 @@ import Beauty from "./pages/shop/Beauty";
 import ProductUpload from "./pages/admin/ProductUpload";
 import UserManagement from "./pages/admin/UserManagement";
 import UserProfile from "./pages/UserProfile";
+import UserDashboard from "./pages/UserDashboard";
 import SocialAccounts from "./pages/SocialAccounts";
 import ProductPage from "./pages/products/ProductPage";
 import AboutUs from "./pages/AboutUs";
