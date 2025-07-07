@@ -304,17 +304,25 @@ function Index() {
                   </p>
                 </div>
               </div>
-              <div className="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-3">
-                <Link to="/learn-more">
-                  <Button className="bg-white text-green-600 hover:bg-gray-100 font-semibold px-6 py-2 rounded-lg shadow-lg border border-green-200 w-full sm:w-auto">
-                    Learn More
-                  </Button>
-                </Link>
-                <Link to="/admin/products">
-                  <Button className="bg-purple-600 text-white hover:bg-purple-700 font-semibold px-6 py-2 rounded-lg shadow-lg w-full sm:w-auto">
-                    Upload Now
-                  </Button>
-                </Link>
+              <div className="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-3 relative z-50">
+                <Button
+                  onClick={() => {
+                    console.log("Learn More clicked");
+                    window.location.href = "/learn-more";
+                  }}
+                  className="bg-white text-green-600 hover:bg-gray-100 font-semibold px-6 py-2 rounded-lg shadow-lg border border-green-200 w-full sm:w-auto cursor-pointer"
+                >
+                  Learn More
+                </Button>
+                <Button
+                  onClick={() => {
+                    console.log("Upload Now clicked");
+                    window.location.href = "/admin/products";
+                  }}
+                  className="bg-purple-600 text-white hover:bg-purple-700 font-semibold px-6 py-2 rounded-lg shadow-lg w-full sm:w-auto cursor-pointer"
+                >
+                  Upload Now
+                </Button>
               </div>
             </div>
           </div>
@@ -1794,7 +1802,7 @@ function Index() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
                   <div className="absolute bottom-4 left-4 text-white">
-                    <h3 className="text-2xl font-bold mb-2">💍 Jewelry</h3>
+                    <h3 className="text-2xl font-bold mb-2">��� Jewelry</h3>
                     <p className="text-sm opacity-90">
                       Exquisite precious pieces
                     </p>
