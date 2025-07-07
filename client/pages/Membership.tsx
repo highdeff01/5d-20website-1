@@ -395,10 +395,26 @@ export default function Membership() {
     setShowMessaging(true);
   };
 
+  const handleViewProfile = (customer: Customer) => {
+    setSelectedCustomer(customer);
+    setShowProfileModal(true);
+  };
+
+  const handleSendOffer = (customer: Customer) => {
+    setSelectedCustomer(customer);
+    setShowOfferModal(true);
+  };
+
   const sendMessage = (message: string) => {
     console.log(`Sending message to ${selectedCustomer?.name}: ${message}`);
     alert(`Message sent to ${selectedCustomer?.name}: "${message}"`);
     setShowMessaging(false);
+  };
+
+  const sendOffer = (offerData: any) => {
+    console.log(`Sending offer to ${selectedCustomer?.name}:`, offerData);
+    alert(`Offer sent to ${selectedCustomer?.name}!`);
+    setShowOfferModal(false);
   };
 
   const handleSellItemsClick = () => {
