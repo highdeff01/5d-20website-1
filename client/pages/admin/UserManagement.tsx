@@ -337,14 +337,14 @@ export default function UserManagement() {
       totalUsers: allUsers.length,
       activeUsers: allUsers.filter((u) => u.status === "active").length,
       totalSales: allSalesData.reduce((sum, sale) => sum + sale.amount, 0),
-      totalCommission: mockSales.reduce(
+      totalCommission: allSalesData.reduce(
         (sum, sale) => sum + sale.commission,
         0,
       ),
       pendingRefunds: mockRefunds.filter((r) => r.status === "pending").length,
       pendingOffers: mockOffers.filter((o) => o.status === "pending").length,
     });
-  }, []);
+  }, [realUsers, realSales]);
 
   // Filter users
   const filteredUsers = users.filter((user) => {
