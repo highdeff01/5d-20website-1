@@ -136,10 +136,10 @@ function Index() {
                   Sell Products
                 </Link>
                 <Link
-                  to={isSignedIn ? "/my-items" : "/signup"}
+                  to={isSignedIn ? "/dashboard" : "/auth"}
                   className="text-gray-700 hover:text-purple-600 font-medium transition-colors"
                 >
-                  {isSignedIn ? "My Items" : "Join"}
+                  {isSignedIn ? "Dashboard" : "Join"}
                 </Link>
                 <div className="relative group">
                   <button className="text-gray-700 hover:text-purple-600 font-medium transition-colors flex items-center space-x-1">
