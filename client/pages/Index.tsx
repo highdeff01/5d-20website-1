@@ -2446,11 +2446,11 @@ function Index() {
                   💼 Sell Products
                 </Link>
                 <Link
-                  to={isSignedIn ? "/my-items" : "/signup"}
+                  to={isSignedIn ? "/dashboard" : "/auth"}
                   className="block text-lg font-medium text-gray-800 hover:text-purple-600 transition-colors"
                   onClick={() => setShowMobileMenu(false)}
                 >
-                  {isSignedIn ? "📦 My Items" : "👥 Join"}
+                  {isSignedIn ? "📊 Dashboard" : "👥 Join"}
                 </Link>
                 <Link
                   to="/about"
