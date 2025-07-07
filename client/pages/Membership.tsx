@@ -664,6 +664,78 @@ export default function Membership() {
             </div>
           </div>
 
+          {/* Action Buttons Header */}
+          <div className="bg-white/90 backdrop-blur-sm rounded-2xl p-6 shadow-2xl border border-white/20 mb-8">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between space-y-4 sm:space-y-0">
+              <div className="flex flex-wrap gap-3">
+                <Button
+                  onClick={() => setActiveTab("customers")}
+                  className="bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white shadow-lg"
+                >
+                  <Users className="w-4 h-4 mr-2" />
+                  Users
+                </Button>
+                <Button
+                  onClick={() =>
+                    (window.location.href = "/admin/product-upload")
+                  }
+                  className="bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white shadow-lg"
+                >
+                  <Package className="w-4 h-4 mr-2" />
+                  Add Items
+                </Button>
+                <Button
+                  onClick={() => (window.location.href = "/sell-products")}
+                  className="bg-gradient-to-r from-purple-500 to-purple-600 hover:from-purple-600 hover:to-purple-700 text-white shadow-lg"
+                >
+                  <DollarSign className="w-4 h-4 mr-2" />
+                  Sell
+                </Button>
+                <Button
+                  onClick={() =>
+                    (window.location.href = "/admin/product-upload")
+                  }
+                  className="bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white shadow-lg"
+                >
+                  <Upload className="w-4 h-4 mr-2" />
+                  Upload
+                </Button>
+              </div>
+
+              <div className="flex items-center space-x-3">
+                <div className="flex items-center space-x-2">
+                  <Filter className="w-4 h-4 text-gray-500" />
+                  <Select
+                    value={activityFilter}
+                    onValueChange={setActivityFilter}
+                  >
+                    <SelectTrigger className="w-40 bg-white">
+                      <SelectValue placeholder="Filter activity" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="all">All Activity</SelectItem>
+                      <SelectItem value="recent">Recent (24h)</SelectItem>
+                      <SelectItem value="week">This Week</SelectItem>
+                      <SelectItem value="month">This Month</SelectItem>
+                      <SelectItem value="sales">Sales Only</SelectItem>
+                      <SelectItem value="uploads">Uploads Only</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                <Button
+                  variant="outline"
+                  onClick={() => {
+                    // Refresh data logic here
+                    console.log("Refreshing activity data...");
+                  }}
+                  className="border-purple-200 hover:bg-purple-50"
+                >
+                  <RefreshCw className="w-4 h-4" />
+                </Button>
+              </div>
+            </div>
+          </div>
+
           {/* Tabs */}
           <div className="bg-white/90 backdrop-blur-sm rounded-2xl shadow-2xl border border-white/20">
             <div className="p-6 border-b border-gray-200">
