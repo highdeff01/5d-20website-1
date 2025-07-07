@@ -4,15 +4,35 @@ export interface User {
   id: string;
   name: string;
   email: string;
-  membershipLevel: "free" | "member";
+  phone?: string;
+  address?: string;
+  membershipLevel: "free" | "member" | "premium";
   memberSince: string;
   totalSales: number;
   totalPurchases: number;
+  salesCount: number;
+  purchaseCount: number;
+  rating: number;
   favoriteProducts: string[];
   favoriteUsers: string[];
   profileImage?: string;
+  avatar?: string;
   bio?: string;
   joinDate: string;
+  lastActive: string;
+  status: "active" | "suspended" | "banned";
+  verified: boolean;
+  paymentInfo?: {
+    paypalEmail?: string;
+    cashAppTag?: string;
+    cardNumber?: string;
+    expiryDate?: string;
+  };
+  preferences?: {
+    notifications: boolean;
+    marketing: boolean;
+    publicProfile: boolean;
+  };
 }
 
 export interface Product {
