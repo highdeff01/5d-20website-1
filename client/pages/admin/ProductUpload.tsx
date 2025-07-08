@@ -1511,38 +1511,100 @@ export default function ProductUpload() {
       // Enhanced image matching for UUID-based filenames and complex naming
       const matchingImages = folderItems
         .filter((folderItem) => {
-          // Method 1: Direct ID/SKU matching (for UUID-based systems)
-          const csvId = csvItem.id || csvItem.sku || csvItem.name || "";
-          const csvImageName = csvItem.images || csvItem.image || "";
+          // Universal filename matching - check ALL CSV fields for any image/filename references
           const folderFileName = folderItem.filename || "";
-
-          // Extract UUID or ID patterns
-          const csvUUID = csvId.match(
-            /[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}/i,
-          )?.[0];
-          const folderUUID = folderFileName.match(
-            /[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}/i,
-          )?.[0];
-
-          // Direct UUID match
-          if (
-            csvUUID &&
-            folderUUID &&
-            csvUUID.toLowerCase() === folderUUID.toLowerCase()
-          ) {
-            return true;
-          }
-
-          // Method 2: Exact filename match (removing extensions)
-          const csvFileBase = csvImageName
-            .replace(/\.[^/.]+$/, "")
-            .toLowerCase();
           const folderFileBase = folderFileName
             .replace(/\.[^/.]+$/, "")
             .toLowerCase();
 
-          if (csvFileBase && folderFileBase && csvFileBase === folderFileBase) {
-            return true;
+          // Get ALL possible image/filename fields from CSV item (universal approach)
+          const possibleFields = [
+            csvItem.images,
+            csvItem.image,
+            csvItem.filename,
+            csvItem.file,
+            csvItem.photo,
+            csvItem.picture,
+            csvItem.id,
+            csvItem.sku,
+            csvItem.code,
+            ...(csvItem.allImageFields || []), // From flexible parsing
+            ...Object.values(csvItem).filter(
+              (val) =>
+                typeof val === "string" &&
+                val.length > 5 &&
+                (val.includes(".jpg") ||
+                  val.includes(".png") ||
+                  val.includes(".jpeg") ||
+                  val.includes(".gif") ||
+                  val.includes(".webp") ||
+                  val.match(
+                    /[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}/i,
+                  )),
+            ),
+          ].filter(Boolean);
+
+          // Test each possible field for filename matches
+          for (const csvField of possibleFields) {
+            if (!csvField) continue;
+
+            // Method 1: UUID matching
+            const csvUUID = csvField.match(
+              /[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}/i,
+            )?.[0];
+            const folderUUID = folderFileName.match(
+              /[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}/i,
+            )?.[0];
+
+            if (
+              csvUUID &&
+              folderUUID &&
+              csvUUID.toLowerCase() === folderUUID.toLowerCase()
+            ) {
+              console.log(
+                `✅ UUID match found: ${csvField} -> ${folderFileName}`,
+              );
+              return true;
+            }
+
+            // Method 2: Exact filename match
+            const csvFileBase = csvField.replace(/\.[^/.]+$/, "").toLowerCase();
+            if (
+              csvFileBase &&
+              folderFileBase &&
+              csvFileBase === folderFileBase
+            ) {
+              console.log(`✅ Exact match: ${csvField} -> ${folderFileName}`);
+              return true;
+            }
+
+            // Method 3: Normalized matching (remove special chars)
+            if (csvFileBase && folderFileBase) {
+              const normalizedCSV = csvFileBase
+                .replace(/[-_.]/g, "")
+                .toLowerCase();
+              const normalizedFolder = folderFileBase
+                .replace(/[-_.]/g, "")
+                .toLowerCase();
+
+              if (normalizedCSV === normalizedFolder) {
+                console.log(
+                  `✅ Normalized match: ${csvField} -> ${folderFileName}`,
+                );
+                return true;
+              }
+
+              // Partial contains matching
+              if (
+                normalizedCSV.includes(normalizedFolder) ||
+                normalizedFolder.includes(normalizedCSV)
+              ) {
+                console.log(
+                  `✅ Partial match: ${csvField} -> ${folderFileName}`,
+                );
+                return true;
+              }
+            }
           }
 
           // Method 3: Partial filename matching for variations like dash vs dot
