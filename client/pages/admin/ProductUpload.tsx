@@ -7114,13 +7114,37 @@ export default function ProductUpload() {
                 <h2 className="text-2xl font-bold text-gray-800">
                   🎯 CSV Mapping & Validation System
                 </h2>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => setShowCSVMapping(false)}
-                >
-                  <X className="w-5 h-5" />
-                </Button>
+                <div className="flex items-center space-x-2">
+                  {(csvData.length > 0 ||
+                    bulkFiles ||
+                    mappingResults.length > 0) && (
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => {
+                        // Clear all data and reset to upload step
+                        setCsvData([]);
+                        setBulkFiles(null);
+                        setMappingResults([]);
+                        setDuplicateMatches([]);
+                        setMissingImages([]);
+                        setValidationResults(null);
+                        setMappingProgress(0);
+                        setMappingStep("upload");
+                      }}
+                      className="border-red-300 text-red-600 hover:bg-red-50"
+                    >
+                      🗑️ Clear All
+                    </Button>
+                  )}
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => setShowCSVMapping(false)}
+                  >
+                    <X className="w-5 h-5" />
+                  </Button>
+                </div>
               </div>
 
               {/* Progress Steps */}
