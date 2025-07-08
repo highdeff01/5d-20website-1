@@ -1338,6 +1338,65 @@ export default function ProductUpload() {
     return folderData;
   };
 
+  // Enhanced image mapping to similar named items
+  const mapImagesToSimilarItems = (items: any[]): any[] => {
+    const itemsWithImages = items.filter(
+      (item) => item.images && item.images !== "",
+    );
+    const itemsWithoutImages = items.filter(
+      (item) => !item.images || item.images === "",
+    );
+
+    return items.map((item) => {
+      if (!item.images || item.images === "") {
+        // Find similar named items with images
+        const similarItems = itemsWithImages.filter((otherItem) => {
+          if (otherItem === item) return false;
+
+          const nameSimilarity = calculateSimilarity(item.name, otherItem.name);
+          const wordSimilarity = calculateWordSimilarity(
+            item.name,
+            otherItem.name,
+          );
+          const categoryMatch = item.category === otherItem.category;
+          const brandMatch =
+            item.brand && otherItem.brand
+              ? calculateSimilarity(item.brand, otherItem.brand) > 0.8
+              : false;
+
+          // High similarity threshold for image mapping
+          return (
+            nameSimilarity > 0.75 ||
+            wordSimilarity > 0.85 ||
+            (categoryMatch && nameSimilarity > 0.6) ||
+            (brandMatch && nameSimilarity > 0.5)
+          );
+        });
+
+        if (similarItems.length > 0) {
+          // Sort by similarity and pick the best match
+          const bestMatch = similarItems.sort((a, b) => {
+            const simA = calculateSimilarity(item.name, a.name);
+            const simB = calculateSimilarity(item.name, b.name);
+            return simB - simA;
+          })[0];
+
+          return {
+            ...item,
+            images: bestMatch.images,
+            imageMappedFrom: bestMatch.name,
+            imageMappingSimilarity: calculateSimilarity(
+              item.name,
+              bestMatch.name,
+            ),
+            hasAutoMappedImage: true,
+          };
+        }
+      }
+      return item;
+    });
+  };
+
   // Combine CSV data with folder images intelligently
   const combineCSVWithFolder = async (
     csvItems: any[],
