@@ -701,62 +701,113 @@ export default function Auth() {
 
             {showDebug && (
               <div className="mt-4 p-4 bg-gray-50 rounded-lg text-left">
-                <h4 className="font-semibold text-sm mb-2">
-                  Existing User Accounts:
-                </h4>
+                <div className="flex items-center justify-between mb-3">
+                  <h4 className="font-semibold text-sm">
+                    Existing User Accounts ({allUsers.length})
+                  </h4>
+                  <div className="flex items-center space-x-2">
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      onClick={() => window.open("/admin/database", "_blank")}
+                      className="text-xs h-6 px-2"
+                    >
+                      <Database className="w-3 h-3 mr-1" />
+                      Admin Panel
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      onClick={() => {
+                        if (
+                          confirm("This will clear all user data. Continue?")
+                        ) {
+                          localStorage.clear();
+                          window.location.reload();
+                        }
+                      }}
+                      className="text-xs h-6 px-2 text-red-600"
+                    >
+                      <Trash2 className="w-3 h-3 mr-1" />
+                      Clear Data
+                    </Button>
+                  </div>
+                </div>
+
                 {allUsers.length === 0 ? (
-                  <p className="text-sm text-gray-600">
-                    No users found. Please sign up to create an account.
-                  </p>
+                  <div className="text-center py-6">
+                    <Users className="w-8 h-8 text-gray-400 mx-auto mb-2" />
+                    <p className="text-sm text-gray-600">
+                      No users found. Create an account to get started.
+                    </p>
+                  </div>
                 ) : (
-                  <div className="space-y-2">
+                  <div className="space-y-3 max-h-64 overflow-y-auto">
                     {allUsers.map((user) => (
                       <div
                         key={user.id}
-                        className="text-xs bg-white p-2 rounded border flex justify-between items-start"
+                        className="bg-white p-3 rounded border hover:border-blue-300 transition-colors"
                       >
-                        <div>
-                          <div>
-                            <strong>Name:</strong> {user.name}
-                          </div>
-                          <div>
-                            <strong>Email:</strong> {user.email}
-                          </div>
-                          {user.phone && (
-                            <div>
-                              <strong>Phone:</strong> {user.phone}
+                        <div className="flex justify-between items-start">
+                          <div className="flex-1">
+                            <div className="flex items-center space-x-2 mb-1">
+                              <span className="font-medium text-sm">
+                                {user.name}
+                              </span>
+                              <Badge
+                                variant={
+                                  user.verified ? "default" : "secondary"
+                                }
+                                className="text-xs"
+                              >
+                                {user.verified ? "Verified" : "Unverified"}
+                              </Badge>
+                              {user.membershipLevel &&
+                                user.membershipLevel !== "free" && (
+                                  <Badge variant="outline" className="text-xs">
+                                    {user.membershipLevel}
+                                  </Badge>
+                                )}
                             </div>
-                          )}
-                          <div>
-                            <strong>Member Since:</strong>{" "}
-                            {new Date(user.joinDate).toLocaleDateString()}
+
+                            <div className="space-y-1 text-xs text-gray-600">
+                              <div className="flex items-center space-x-1">
+                                <Mail className="w-3 h-3" />
+                                <span>{user.email}</span>
+                              </div>
+                              {user.phone && (
+                                <div className="flex items-center space-x-1">
+                                  <Phone className="w-3 h-3" />
+                                  <span>{user.phone}</span>
+                                </div>
+                              )}
+                              <div className="flex items-center space-x-1">
+                                <Users className="w-3 h-3" />
+                                <span>@{user.username || "N/A"}</span>
+                              </div>
+                              <div className="flex items-center space-x-4 mt-2">
+                                <span className="flex items-center">
+                                  <DollarSign className="w-3 h-3 mr-1" />$
+                                  {(user.totalEarnings || 0).toFixed(2)}
+                                </span>
+                                <span className="flex items-center">
+                                  <TrendingUp className="w-3 h-3 mr-1" />
+                                  {user.salesCount || 0} sales
+                                </span>
+                                <span className="text-gray-500">
+                                  {new Date(user.joinDate).toLocaleDateString()}
+                                </span>
+                              </div>
+                            </div>
                           </div>
-                        </div>
-                        <div className="space-y-1">
-                          <Button
-                            size="sm"
-                            onClick={() => {
-                              setFormData((prev) => ({
-                                ...prev,
-                                emailOrPhone: user.email,
-                                password: "",
-                              }));
-                              setIsSignUpMode(false);
-                              setError("");
-                              setSuccess("");
-                            }}
-                            className="text-xs h-6 px-2"
-                          >
-                            Use Email
-                          </Button>
-                          {user.phone && (
+
+                          <div className="flex flex-col space-y-1 ml-3">
                             <Button
                               size="sm"
-                              variant="outline"
                               onClick={() => {
                                 setFormData((prev) => ({
                                   ...prev,
-                                  emailOrPhone: user.phone,
+                                  emailOrPhone: user.email,
                                   password: "",
                                 }));
                                 setIsSignUpMode(false);
@@ -765,14 +816,63 @@ export default function Auth() {
                               }}
                               className="text-xs h-6 px-2"
                             >
-                              Use Phone
+                              <Mail className="w-3 h-3 mr-1" />
+                              Email
                             </Button>
-                          )}
+                            {user.phone && (
+                              <Button
+                                size="sm"
+                                variant="outline"
+                                onClick={() => {
+                                  setFormData((prev) => ({
+                                    ...prev,
+                                    emailOrPhone: user.phone,
+                                    password: "",
+                                  }));
+                                  setIsSignUpMode(false);
+                                  setError("");
+                                  setSuccess("");
+                                }}
+                                className="text-xs h-6 px-2"
+                              >
+                                <Phone className="w-3 h-3 mr-1" />
+                                Phone
+                              </Button>
+                            )}
+                            <Button
+                              size="sm"
+                              variant="ghost"
+                              onClick={() =>
+                                window.open(
+                                  `/admin/database?user=${user.id}`,
+                                  "_blank",
+                                )
+                              }
+                              className="text-xs h-6 px-2"
+                            >
+                              <Eye className="w-3 h-3" />
+                            </Button>
+                          </div>
                         </div>
                       </div>
                     ))}
                   </div>
                 )}
+
+                <div className="mt-3 pt-3 border-t border-gray-200">
+                  <div className="flex items-center justify-between text-xs text-gray-500">
+                    <span>Total: {allUsers.length} accounts</span>
+                    <span>Database: localStorage</span>
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      onClick={() => setShowDebug(false)}
+                      className="text-xs h-5 px-1"
+                    >
+                      Hide
+                    </Button>
+                  </div>
+                </div>
               </div>
             )}
           </div>
