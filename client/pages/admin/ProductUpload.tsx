@@ -55,11 +55,7 @@ import {
   COLLECTION_MAPPING,
   TEMPLATE_IMAGES,
 } from "@/data/productDatabase";
-import {
-  importAllProducts,
-  getImportStatistics,
-  generateExpectancyMap,
-} from "@/utils/csvProductImporter";
+// CSV import removed in production mode
 import { useShoppingCart } from "@/hooks/useShoppingCart";
 import BackToTop from "@/components/BackToTop";
 
@@ -2743,7 +2739,7 @@ export default function ProductUpload() {
 
                           <div className="mt-4 text-xs text-gray-600">
                             <p>
-                              💡 Tip: Organize your images in folders like
+                              ��� Tip: Organize your images in folders like
                               "jewelry/rings" or "clothing/dresses" for best
                               results
                             </p>
