@@ -42,6 +42,7 @@ import DatabaseService from "../../services/DatabaseService";
 import ValidationService from "../../services/ValidationService";
 import RealTimeSyncService from "../../services/RealTimeSync";
 import MonitoringService from "../../services/MonitoringService";
+import TransactionProcessor from "../../services/TransactionProcessor";
 
 interface TestUser {
   id: string;
@@ -416,23 +417,53 @@ const SystemTest: React.FC = () => {
 
   const simulateStorePurchase = async (buyer: TestUser, seller: TestUser) => {
     const item = seller.items[0];
-    const transaction: TestTransaction = {
-      id: `purchase_${Date.now()}`,
+
+    // Use real transaction processor
+    const processor = TransactionProcessor.getInstance();
+    const result = await processor.processTransaction({
       type: "purchase",
-      fromUser: buyer.id,
-      toUser: seller.id,
+      fromUserId: buyer.id,
+      toUserId: seller.id,
       amount: item.price,
       itemId: item.id,
-      status: "pending",
-      timestamp: new Date().toISOString(),
-    };
+      itemDetails: {
+        id: item.id,
+        name: item.name,
+        description: "Store item for testing",
+        price: item.price,
+        images: [item.image],
+        category: "clothing",
+        condition: "new",
+        sellerId: seller.id,
+        isStoreItem: true,
+      },
+    });
 
-    const validationLayers = await runValidationLayers(transaction);
-    transaction.aiValidation = validationLayers;
-    transaction.status = "completed";
+    if (result.success && result.transaction) {
+      const testTransaction: TestTransaction = {
+        id: result.transaction.id,
+        type: "purchase",
+        fromUser: buyer.id,
+        toUser: seller.id,
+        amount: item.price,
+        itemId: item.id,
+        status: result.transaction.status,
+        timestamp: result.transaction.timestamp,
+        aiValidation: result.transaction.validationLayers.map((layer) => ({
+          layer: layer.layer,
+          status: layer.passed ? "passed" : "failed",
+          score: layer.score,
+          issues: layer.issues,
+          timestamp: layer.timestamp,
+          processingTime: layer.processingTimeMs,
+        })),
+      };
 
-    addTransaction(transaction);
-    return transaction;
+      addTransaction(testTransaction);
+      return testTransaction;
+    }
+
+    throw new Error("Purchase failed");
   };
 
   const simulateShippingReminders = async (purchase: TestTransaction) => {
@@ -507,57 +538,103 @@ const SystemTest: React.FC = () => {
   };
 
   const simulateUserSale = async (seller: TestUser, buyer: TestUser) => {
-    const transaction: TestTransaction = {
-      id: `sale_${Date.now()}`,
+    const item = seller.items[1]; // Designer Bag
+
+    // Use real transaction processor
+    const processor = TransactionProcessor.getInstance();
+    const result = await processor.processTransaction({
       type: "sale",
-      fromUser: seller.id,
-      toUser: buyer.id,
-      amount: 85.0,
-      itemId: "item_2",
-      status: "pending",
-      timestamp: new Date().toISOString(),
-    };
+      fromUserId: seller.id,
+      toUserId: buyer.id,
+      amount: item.price,
+      itemId: item.id,
+      itemDetails: {
+        id: item.id,
+        name: item.name,
+        description: "User item for sale",
+        price: item.price,
+        images: [item.image],
+        category: "accessories",
+        condition: "used",
+        sellerId: seller.id,
+        isStoreItem: false,
+      },
+    });
 
-    const validationLayers = await runValidationLayers(transaction);
-    transaction.aiValidation = validationLayers;
-    transaction.status = "completed";
+    if (result.success && result.transaction) {
+      const commission = result.transaction.businessLogic.commission;
+      const sellerEarnings = result.transaction.businessLogic.sellerEarnings;
 
-    // Calculate commission
-    const commission = transaction.amount * 0.1;
-    const sellerEarnings = transaction.amount - commission;
+      addTestResult(
+        `💵 Sale: $${result.transaction.amount} | Commission: $${commission.toFixed(2)} | Seller gets: $${sellerEarnings.toFixed(2)}`,
+      );
 
-    addTestResult(
-      `💵 Sale: $${transaction.amount} | Commission: $${commission} | Seller gets: $${sellerEarnings}`,
-    );
+      const testTransaction: TestTransaction = {
+        id: result.transaction.id,
+        type: "sale",
+        fromUser: seller.id,
+        toUser: buyer.id,
+        amount: item.price,
+        itemId: item.id,
+        status: result.transaction.status,
+        timestamp: result.transaction.timestamp,
+        aiValidation: result.transaction.validationLayers.map((layer) => ({
+          layer: layer.layer,
+          status: layer.passed ? "passed" : "failed",
+          score: layer.score,
+          issues: layer.issues,
+          timestamp: layer.timestamp,
+          processingTime: layer.processingTimeMs,
+        })),
+      };
 
-    addTransaction(transaction);
-    return transaction;
+      addTransaction(testTransaction);
+      return testTransaction;
+    }
+
+    throw new Error("Sale failed");
   };
 
   const simulateRefundMessage = async (buyer: TestUser, seller: TestUser) => {
-    const transaction: TestTransaction = {
-      id: `refund_msg_${Date.now()}`,
+    // Use real transaction processor
+    const processor = TransactionProcessor.getInstance();
+    const result = await processor.processTransaction({
       type: "message",
-      fromUser: buyer.id,
-      toUser: seller.id,
+      fromUserId: buyer.id,
+      toUserId: seller.id,
       content: "The item was damaged, I would like a refund please",
-      status: "pending",
-      timestamp: new Date().toISOString(),
-    };
+    });
 
-    const validationLayers = await runValidationLayers(transaction);
-    transaction.aiValidation = validationLayers;
-    transaction.status = "completed";
+    if (result.success && result.transaction) {
+      // AI auto-detects refund request
+      addTestResult(
+        "🤖 AI detected refund keywords and flagged for admin review",
+      );
+      addTestResult("🔄 Automatic refund process initiated");
 
-    addTransaction(transaction);
+      const testTransaction: TestTransaction = {
+        id: result.transaction.id,
+        type: "message",
+        fromUser: buyer.id,
+        toUser: seller.id,
+        content: "The item was damaged, I would like a refund please",
+        status: result.transaction.status,
+        timestamp: result.transaction.timestamp,
+        aiValidation: result.transaction.validationLayers.map((layer) => ({
+          layer: layer.layer,
+          status: layer.passed ? "passed" : "failed",
+          score: layer.score,
+          issues: layer.issues,
+          timestamp: layer.timestamp,
+          processingTime: layer.processingTimeMs,
+        })),
+      };
 
-    // AI auto-detects refund request
-    addTestResult(
-      "🤖 AI detected refund keywords and flagged for admin review",
-    );
-    addTestResult("🔄 Automatic refund process initiated");
+      addTransaction(testTransaction);
+      return testTransaction;
+    }
 
-    return transaction;
+    throw new Error("Message processing failed");
   };
 
   const verifyDashboardUpdates = async () => {
