@@ -676,14 +676,27 @@ export default function Auth() {
 
           {/* Debug Section */}
           <div className="text-center mt-4">
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => setShowDebug(!showDebug)}
-              className="text-xs"
-            >
-              {showDebug ? "Hide" : "Show"} Existing Accounts
-            </Button>
+            <div className="space-x-2">
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => setShowDebug(!showDebug)}
+                className="text-xs"
+              >
+                {showDebug ? "Hide" : "Show"} Existing Accounts
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => {
+                  localStorage.clear();
+                  window.location.reload();
+                }}
+                className="text-xs text-red-600 border-red-300"
+              >
+                Clear All Data
+              </Button>
+            </div>
 
             {showDebug && (
               <div className="mt-4 p-4 bg-gray-50 rounded-lg text-left">
