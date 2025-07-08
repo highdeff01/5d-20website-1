@@ -184,6 +184,7 @@ export default function UserProfile() {
   };
 
   const tabs = [
+    { id: "activation", label: "Account Status", icon: Activity },
     { id: "profile", label: "Profile", icon: User },
     { id: "payment", label: "Payment", icon: CreditCard },
     { id: "security", label: "Security", icon: Shield },
