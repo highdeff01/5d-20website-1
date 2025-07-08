@@ -1646,16 +1646,33 @@ export default function ProductUpload() {
 
         // Generate mapped image if no image provided
         let mappedImage = item.images?.[0];
+        let mappingKey = null;
+        let mappingConfidence = 70;
+
         if (!mappedImage && expectancyInfo?.imageMapping) {
           const productName = item.name.toLowerCase();
-          const mappingKey = Object.keys(expectancyInfo.imageMapping).find(
-            (key) => productName.includes(key),
+          mappingKey = Object.keys(expectancyInfo.imageMapping).find((key) =>
+            productName.includes(key),
           );
 
           if (mappingKey) {
             // Create a placeholder image with emoji
             const emoji = expectancyInfo.imageMapping[mappingKey];
             mappedImage = `data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400"><rect width="400" height="400" fill="%23f0f9ff"/><text x="200" y="200" font-size="100" text-anchor="middle" dy=".3em">${emoji}</text><text x="200" y="320" font-size="16" text-anchor="middle" fill="%23374151">${category}</text></svg>`;
+            mappingConfidence = 95;
+          } else {
+            // Create default category image
+            const defaultEmojis = {
+              Jewelry: "💎",
+              Clothing: "👗",
+              Beauty: "💄",
+              Accessories: "👜",
+              Shoes: "👠",
+              Home: "🏠",
+            };
+            const defaultEmoji = defaultEmojis[category] || "📦";
+            mappedImage = `data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400"><rect width="400" height="400" fill="%23f3f4f6"/><text x="200" y="200" font-size="100" text-anchor="middle" dy=".3em">${defaultEmoji}</text><text x="200" y="320" font-size="16" text-anchor="middle" fill="%23374151">${category}</text></svg>`;
+            mappingConfidence = 50;
           }
         }
 
@@ -1667,7 +1684,7 @@ export default function ProductUpload() {
           expectancyMapped: !!expectancyInfo,
           suggestedPrice:
             expectancyInfo?.avgPrice || parseFloat(item.price) || 25,
-          mappingConfidence: mappingKey ? 95 : 70,
+          mappingConfidence: mappingConfidence,
           enhancedDescription:
             item.description ||
             `${item.name} - Premium ${category.toLowerCase()} item with quality and style.`,
