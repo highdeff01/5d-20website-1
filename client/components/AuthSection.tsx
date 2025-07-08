@@ -9,6 +9,7 @@ import { useUserAuth } from "../hooks/useUserAuth";
 
 const AuthSection: React.FC = () => {
   const { signIn, signUp } = useUserAuth();
+  const navigate = useNavigate();
   const [signInData, setSignInData] = useState({ email: "", password: "" });
   const [signUpData, setSignUpData] = useState({
     firstName: "",
@@ -24,7 +25,10 @@ const AuthSection: React.FC = () => {
         const result = signIn(signInData.email, signInData.password);
         if (result.success) {
           alert("Signed in successfully!");
-          window.location.reload();
+          // Use React Router navigation for proper routing
+          setTimeout(() => {
+            navigate("/dashboard");
+          }, 100);
         } else {
           alert(
             "Invalid credentials. Please check your email and password or create a new account.",
@@ -101,9 +105,9 @@ const AuthSection: React.FC = () => {
           password: "",
         });
         alert("Account created successfully! You are now signed in.");
-        // Small delay before redirect to ensure state updates
+        // Use React Router navigation for proper routing
         setTimeout(() => {
-          window.location.href = "/dashboard";
+          navigate("/dashboard");
         }, 100);
       } else {
         const errorMessage =
