@@ -564,9 +564,16 @@ const Collections: React.FC = () => {
                 }`}
               >
                 <img
-                  src={collection.image}
+                  src={
+                    collection.image ||
+                    "https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&w=400&h=300&fit=crop"
+                  }
                   alt={collection.name}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                  onError={(e) => {
+                    e.currentTarget.src =
+                      "https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&w=400&h=300&fit=crop";
+                  }}
                 />
                 <div className="absolute top-2 right-2 bg-white/90 backdrop-blur rounded-full px-2 py-1 text-xs font-medium">
                   {collection.itemCount} items
