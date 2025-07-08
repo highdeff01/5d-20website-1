@@ -35,6 +35,7 @@ import ProductFilter from "@/components/ProductFilter";
 import { useShoppingCart } from "@/hooks/useShoppingCart";
 import { useUserAuth } from "@/hooks/useUserAuth";
 import BackToTop from "@/components/BackToTop";
+import AIChat from "@/components/AIChat";
 
 function Index() {
   // COMPLETE SITE WITH ALL PRODUCTS - v2024.1209.2
@@ -93,7 +94,7 @@ function Index() {
         <div className="lily-fall lily-2">🌺</div>
         <div className="lily-fall lily-3">🌻</div>
         <div className="lily-fall lily-4">🌷</div>
-        <div className="lily-fall lily-5">���</div>
+        <div className="lily-fall lily-5">����</div>
         <div className="lily-fall lily-6">🌸</div>
         <div className="lily-fall lily-7">🌺</div>
         <div className="lily-fall lily-8">🌻</div>
@@ -2620,6 +2621,7 @@ function Index() {
 
       {/* Back to Top Component */}
       <BackToTop />
+      <AIChat position="bottom-right" />
     </div>
   );
 }

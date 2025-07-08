@@ -48,6 +48,7 @@ import {
 import DatabaseService from "../../services/DatabaseService";
 import ValidationService from "../../services/ValidationService";
 import MonitoringService from "../../services/MonitoringService";
+import AdminFilteredMessages from "../../components/AdminFilteredMessages";
 
 interface UserData {
   id: string;
@@ -592,7 +593,7 @@ const DatabaseSettings: React.FC = () => {
 
         {/* Main Tabs */}
         <Tabs value={activeTab} onValueChange={setActiveTab}>
-          <TabsList className="grid w-full grid-cols-4 mb-8">
+          <TabsList className="grid w-full grid-cols-5 mb-8">
             <TabsTrigger value="accounts" className="flex items-center">
               <Users className="w-4 h-4 mr-2" />
               User Accounts
@@ -601,12 +602,16 @@ const DatabaseSettings: React.FC = () => {
               <MessageSquare className="w-4 h-4 mr-2" />
               Messages & Offers
             </TabsTrigger>
+            <TabsTrigger value="ai-messages" className="flex items-center">
+              <Brain className="w-4 h-4 mr-2" />
+              AI Filtered
+            </TabsTrigger>
             <TabsTrigger value="refunds" className="flex items-center">
               <DollarSign className="w-4 h-4 mr-2" />
               Refund Requests
             </TabsTrigger>
             <TabsTrigger value="ai-analysis" className="flex items-center">
-              <Brain className="w-4 h-4 mr-2" />
+              <Settings className="w-4 h-4 mr-2" />
               AI Analysis
             </TabsTrigger>
           </TabsList>
@@ -904,6 +909,11 @@ const DatabaseSettings: React.FC = () => {
                 )}
               </div>
             </div>
+          </TabsContent>
+
+          {/* AI Filtered Messages Tab */}
+          <TabsContent value="ai-messages">
+            <AdminFilteredMessages />
           </TabsContent>
 
           {/* Messages & Offers Tab */}
