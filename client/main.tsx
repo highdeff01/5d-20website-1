@@ -21,6 +21,7 @@ import SystemTest from "./pages/admin/SystemTest";
 import AIMessages from "./pages/admin/AIMessages";
 import UserProfile from "./pages/UserProfile";
 import UserDashboard from "./pages/UserDashboard";
+import UserSettings from "./pages/UserSettings";
 import MonitoringDashboard from "./pages/MonitoringDashboard";
 import LiveMonitoringDashboard from "./pages/admin/LiveMonitoringDashboard";
 import AppInitializer from "./components/AppInitializer";
