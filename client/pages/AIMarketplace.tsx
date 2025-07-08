@@ -440,6 +440,15 @@ const AIMarketplace: React.FC = () => {
                       </Button>
 
                       <Button
+                        onClick={createDemoTagAlong}
+                        className="w-full justify-start"
+                        variant="outline"
+                      >
+                        <Users className="w-4 h-4 mr-2" />
+                        Create Tag Along Request
+                      </Button>
+
+                      <Button
                         onClick={() => setActiveDemo("ai")}
                         className="w-full justify-start"
                         variant="outline"
