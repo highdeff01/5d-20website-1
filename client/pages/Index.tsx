@@ -314,7 +314,7 @@ function Index() {
                 }
                 className="bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white px-4 py-2 rounded-lg font-semibold shadow-lg"
               >
-                ��� Shopify
+                🛒 Shopify
               </Button>
 
               <ShoppingCart
@@ -1911,7 +1911,7 @@ function Index() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
                   <div className="absolute bottom-4 left-4 text-white">
-                    <h3 className="text-2xl font-bold mb-2">��� Jewelry</h3>
+                    <h3 className="text-2xl font-bold mb-2">💎 Jewelry</h3>
                     <p className="text-sm opacity-90">
                       Exquisite precious pieces
                     </p>
@@ -2048,7 +2048,7 @@ function Index() {
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
                   <div className="absolute bottom-4 left-4 text-white">
                     <h3 className="text-2xl font-bold mb-2">
-                      ��� Home & Kitchen
+                      🏠 Home & Kitchen
                     </h3>
                     <p className="text-sm opacity-90">Lifestyle essentials</p>
                   </div>
@@ -2414,7 +2414,7 @@ function Index() {
                   }
                   title="Follow us on Instagram"
                 >
-                  ���
+                  💫
                 </Button>
                 <Button
                   variant="ghost"
@@ -2894,7 +2894,7 @@ function Index() {
                       className="block text-gray-600 hover:text-purple-600 transition-colors"
                       onClick={() => setShowMobileMenu(false)}
                     >
-                      ��� Clothing
+                      👗 Clothing
                     </Link>
                     <Link
                       to="/shop/beauty"
@@ -2923,7 +2923,7 @@ function Index() {
                     }}
                     className="w-full bg-green-600 hover:bg-green-700 text-white mb-4"
                   >
-                    ���� Shopify Store
+                    🛒 Shopify Store
                   </Button>
                   <Link
                     to="/admin/products"
