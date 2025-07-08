@@ -17,7 +17,7 @@ import {
   CreditCard,
   X,
 } from "lucide-react";
-import PayPalCheckout from "./PayPalCheckout";
+import SimpleCheckout from "./SimpleCheckout";
 import { useUserAuth } from "../hooks/useUserAuth";
 
 interface Product {
@@ -235,11 +235,15 @@ const QuickPurchaseModal: React.FC<QuickPurchaseModalProps> = ({
                 </p>
               </div>
             ) : (
-              <PayPalCheckout
-                productId={product.id}
-                productName={product.name}
-                price={product.price}
-                sellerId={product.sellerId}
+              <SimpleCheckout
+                product={{
+                  id: product.id,
+                  name: product.name,
+                  price: product.price,
+                  sellerId: product.sellerId,
+                  sellerName: product.sellerName,
+                  description: product.description,
+                }}
                 onSuccess={handlePaymentSuccess}
                 onError={(error) => {
                   console.error("Payment failed:", error);
