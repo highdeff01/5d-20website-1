@@ -43,6 +43,7 @@ import MyItems from "./pages/MyItems";
 import LearnMore from "./pages/LearnMore";
 import Notifications from "./pages/Notifications";
 import SendOffers from "./pages/SendOffers";
+import LiveModeToggle from "./components/LiveModeToggle";
 
 const queryClient = new QueryClient();
 
