@@ -82,8 +82,49 @@ const Collections: React.FC = () => {
 
   const loadCollections = async () => {
     try {
-      // Generate demo collections based on users and products
-      const demoCollections: Collection[] = [
+      // Create collections from actual user products
+      const userCollections: Collection[] = [];
+
+      // Group products by user to create collections
+      const userProductMap = new Map();
+      allProducts.forEach(product => {
+        if (!userProductMap.has(product.sellerId)) {
+          userProductMap.set(product.sellerId, []);
+        }
+        userProductMap.get(product.sellerId).push(product);
+      });
+
+      // Create collections from user products
+      userProductMap.forEach((products, sellerId) => {
+        const seller = allUsers.find(u => u.id === sellerId);
+        if (seller && products.length > 0) {
+          userCollections.push({
+            id: `user_collection_${sellerId}`,
+            name: `${seller.name}'s Collection`,
+            description: `Personal collection by ${seller.name} • ${products.length} items`,
+            image: products[0].images?.[0] || "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=400&h=300&fit=crop",
+            itemCount: products.length,
+            creator: {
+              id: seller.id,
+              name: seller.name,
+              avatar: seller.avatar || "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop&crop=face",
+              verified: seller.verified || false,
+            },
+            category: products[0].category?.toLowerCase() || "general",
+            tags: [...new Set(products.flatMap(p => p.tags || []))],
+            isPublic: true,
+            likes: Math.floor(Math.random() * 20),
+            views: Math.floor(Math.random() * 100),
+            createdAt: seller.joinDate || new Date().toISOString(),
+            updatedAt: new Date().toISOString(),
+          });
+        }
+      });
+
+      console.log("User collections created:", userCollections.length);
+
+      // Only show demo collections if no user collections exist and user is not signed in
+      const demoCollections: Collection[] = userCollections.length === 0 && !user ? [
         {
           id: "col_1",
           name: "Vintage Elegance",
