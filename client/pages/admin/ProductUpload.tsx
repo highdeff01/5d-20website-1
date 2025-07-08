@@ -442,7 +442,7 @@ export default function ProductUpload() {
     {
       id: "regular",
       name: "Regular Catalog",
-      icon: "📦",
+      icon: "��",
       description: "Standard product listing",
     },
     {
@@ -7017,18 +7017,76 @@ export default function ProductUpload() {
                   {(duplicateMatches.length > 0 ||
                     missingImages.length > 0) && (
                     <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4 mb-6">
-                      <h4 className="font-semibold text-yellow-800 mb-2">
+                      <h4 className="font-semibold text-yellow-800 mb-3">
                         ⚠️ Issues Found
                       </h4>
                       {duplicateMatches.length > 0 && (
-                        <p className="text-yellow-700 text-sm">
-                          • {duplicateMatches.length} potential duplicates in
-                          CSV
-                        </p>
+                        <div className="mb-3">
+                          <p className="text-yellow-700 text-sm font-medium mb-2">
+                            • {duplicateMatches.length} potential duplicates
+                            detected
+                          </p>
+                          <div className="max-h-32 overflow-y-auto space-y-2">
+                            {duplicateMatches.slice(0, 3).map((dup, idx) => (
+                              <div
+                                key={idx}
+                                className="bg-white p-2 rounded border border-yellow-200 text-xs"
+                              >
+                                <div className="flex justify-between items-start">
+                                  <div>
+                                    <p className="font-medium">
+                                      "{dup.item1.name}" ↔ "{dup.item2.name}"
+                                    </p>
+                                    <div className="mt-1 flex space-x-3 text-gray-600">
+                                      <span>
+                                        Name:{" "}
+                                        {Math.round(dup.nameSimilarity * 100)}%
+                                      </span>
+                                      <span>
+                                        Word:{" "}
+                                        {Math.round(dup.wordSimilarity * 100)}%
+                                      </span>
+                                      <span>
+                                        Char:{" "}
+                                        {Math.round(dup.levenSimilarity * 100)}%
+                                      </span>
+                                      {dup.priceSimilarity > 0 && (
+                                        <span>
+                                          Price:{" "}
+                                          {Math.round(
+                                            dup.priceSimilarity * 100,
+                                          )}
+                                          %
+                                        </span>
+                                      )}
+                                    </div>
+                                  </div>
+                                  <span
+                                    className={`px-2 py-1 rounded-full text-xs ${
+                                      dup.duplicateType === "exact"
+                                        ? "bg-red-100 text-red-600"
+                                        : dup.duplicateType === "high"
+                                          ? "bg-orange-100 text-orange-600"
+                                          : "bg-yellow-100 text-yellow-600"
+                                    }`}
+                                  >
+                                    {dup.duplicateType}
+                                  </span>
+                                </div>
+                              </div>
+                            ))}
+                            {duplicateMatches.length > 3 && (
+                              <p className="text-yellow-600 text-xs">
+                                ... and {duplicateMatches.length - 3} more
+                              </p>
+                            )}
+                          </div>
+                        </div>
                       )}
                       {missingImages.length > 0 && (
                         <p className="text-yellow-700 text-sm">
-                          • {missingImages.length} items missing images
+                          • {missingImages.length} items missing images (will
+                          use auto-generated placeholders)
                         </p>
                       )}
                     </div>
