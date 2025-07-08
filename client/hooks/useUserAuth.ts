@@ -170,14 +170,31 @@ export function useUserAuth() {
   );
 
   const signIn = useCallback(
-    (email: string, password: string) => {
-      const user = allUsers.find((u) => u.email === email);
+    (emailOrPhone: string, password: string) => {
+      console.log("Attempting sign in with:", emailOrPhone);
+      console.log(
+        "Available users:",
+        allUsers.map((u) => ({ email: u.email, phone: u.phone, name: u.name })),
+      );
+
+      // Find user by email or phone number
+      const user = allUsers.find(
+        (u) => u.email === emailOrPhone || u.phone === emailOrPhone,
+      );
+
       if (user) {
+        console.log("User found:", user);
         setCurrentUser(user);
         setIsSignedIn(true);
         return { success: true, user };
       }
-      return { success: false, error: "User not found" };
+
+      console.log("User not found for:", emailOrPhone);
+      return {
+        success: false,
+        error:
+          "User not found. Please check your email/phone number or sign up for a new account.",
+      };
     },
     [allUsers],
   );
