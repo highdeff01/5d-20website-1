@@ -1,98 +1,220 @@
+import React, { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { useState, useEffect } from "react";
+import { Badge } from "@/components/ui/badge";
 import {
-  ArrowLeft,
-  Filter,
-  Heart,
-  Eye,
   Search,
-  ShoppingBag,
-  Menu,
-  Star,
-  ArrowRight,
-  Grid,
+  Filter,
+  Grid3X3,
   List,
-  ChevronDown,
-  X,
-  Smartphone,
-  Plus,
+  Heart,
+  Star,
+  Users,
+  Package,
+  TrendingUp,
+  Eye,
+  ArrowLeft,
+  User,
 } from "lucide-react";
 import { Link } from "react-router-dom";
-import ShoppingCart from "@/components/ShoppingCart";
-import { useShoppingCart } from "@/hooks/useShoppingCart";
-import BackToTop from "@/components/BackToTop";
+import { useUserAuth } from "../hooks/useUserAuth";
 
-export default function Collections() {
-  const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
+interface Collection {
+  id: string;
+  name: string;
+  description: string;
+  image: string;
+  itemCount: number;
+  creator: {
+    id: string;
+    name: string;
+    avatar: string;
+    verified: boolean;
+  };
+  category: string;
+  tags: string[];
+  isPublic: boolean;
+  likes: number;
+  views: number;
+  createdAt: string;
+  updatedAt: string;
+}
+
+const Collections: React.FC = () => {
+  const { user, allUsers, allProducts } = useUserAuth();
+  const [collections, setCollections] = useState<Collection[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
+  const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
   const [selectedCategory, setSelectedCategory] = useState("all");
-  const [showMobileMenu, setShowMobileMenu] = useState(false);
+  const [sortBy, setSortBy] = useState("newest");
+  const [loading, setLoading] = useState(true);
 
-  const { cartItems, addToCart, updateQuantity, removeItem, handleCheckout } =
-    useShoppingCart();
+  const categories = [
+    "all",
+    "jewelry",
+    "clothing",
+    "beauty",
+    "accessories",
+    "home",
+    "vintage",
+  ];
 
-  // Scroll to top on page load
   useEffect(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    loadCollections();
   }, []);
 
-  const collections = [
-    {
-      id: "jewelry",
-      name: "Jewelry",
-      description:
-        "Exquisite rings, necklaces, earrings and bracelets crafted with precious metals and stones",
-      image:
-        "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=600&h=400&fit=crop",
-      items: 45,
-      category: "jewelry",
-      featured: true,
-      price: "From $125",
-      link: "/shop/jewelry",
-    },
-    {
-      id: "home-kitchen",
-      name: "Home and Kitchen",
-      description:
-        "Beautiful home decor, kitchen essentials and elegant living accessories",
-      image:
-        "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=600&h=400&fit=crop",
-      items: 42,
-      category: "home",
-      featured: true,
-      price: "From $35",
-      link: "/shop/home-kitchen",
-    },
-    {
-      id: "clothing-shoes-accessories",
-      name: "Clothing, Shoes and Accessories",
-      description:
-        "Fashion-forward clothing, stylish footwear and trendy accessories for every occasion",
-      image:
-        "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=600&h=400&fit=crop",
-      items: 78,
-      category: "fashion",
-      featured: true,
-      price: "From $65",
-      link: "/shop/clothing",
-    },
-    {
-      id: "beauty",
-      name: "Beauty",
-      description:
-        "Premium skincare, makeup and beauty tools for your perfect glow",
-      image:
-        "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600&h=400&fit=crop",
-      items: 67,
-      category: "beauty",
-      featured: true,
-      price: "From $25",
-      link: "/shop/beauty",
-    },
-  ];
+  const loadCollections = async () => {
+    try {
+      // Generate demo collections based on users and products
+      const demoCollections: Collection[] = [
+        {
+          id: "col_1",
+          name: "Vintage Elegance",
+          description:
+            "Curated collection of timeless vintage pieces for the sophisticated woman",
+          image:
+            "https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=400&h=300&fit=crop",
+          itemCount: 24,
+          creator: {
+            id: "user_1",
+            name: "Sarah Johnson",
+            avatar:
+              "https://images.unsplash.com/photo-1494790108755-2616b2e43c6c?w=100&h=100&fit=crop&crop=face",
+            verified: true,
+          },
+          category: "vintage",
+          tags: ["vintage", "elegant", "timeless", "classic"],
+          isPublic: true,
+          likes: 156,
+          views: 2340,
+          createdAt: "2024-01-15",
+          updatedAt: "2024-01-20",
+        },
+        {
+          id: "col_2",
+          name: "Modern Minimalist",
+          description:
+            "Clean lines and modern aesthetics for the contemporary lifestyle",
+          image:
+            "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=400&h=300&fit=crop",
+          itemCount: 18,
+          creator: {
+            id: "user_2",
+            name: "Emma Davis",
+            avatar:
+              "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=face",
+            verified: false,
+          },
+          category: "clothing",
+          tags: ["minimalist", "modern", "clean", "contemporary"],
+          isPublic: true,
+          likes: 89,
+          views: 1567,
+          createdAt: "2024-01-18",
+          updatedAt: "2024-01-22",
+        },
+        {
+          id: "col_3",
+          name: "Luxury Jewelry",
+          description:
+            "Exquisite jewelry pieces for special occasions and everyday elegance",
+          image:
+            "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=400&h=300&fit=crop",
+          itemCount: 32,
+          creator: {
+            id: "user_3",
+            name: "Olivia Martinez",
+            avatar:
+              "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop&crop=face",
+            verified: true,
+          },
+          category: "jewelry",
+          tags: ["luxury", "jewelry", "elegant", "precious"],
+          isPublic: true,
+          likes: 234,
+          views: 3892,
+          createdAt: "2024-01-10",
+          updatedAt: "2024-01-25",
+        },
+        {
+          id: "col_4",
+          name: "Boho Chic",
+          description:
+            "Free-spirited bohemian style with artisanal touches and natural elements",
+          image:
+            "https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=400&h=300&fit=crop",
+          itemCount: 27,
+          creator: {
+            id: "user_4",
+            name: "Maya Patel",
+            avatar:
+              "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100&h=100&fit=crop&crop=face",
+            verified: true,
+          },
+          category: "accessories",
+          tags: ["boho", "chic", "artisanal", "natural", "free-spirit"],
+          isPublic: true,
+          likes: 178,
+          views: 2156,
+          createdAt: "2024-01-12",
+          updatedAt: "2024-01-24",
+        },
+        {
+          id: "col_5",
+          name: "Beauty Essentials",
+          description:
+            "Must-have beauty products for a complete skincare and makeup routine",
+          image:
+            "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=400&h=300&fit=crop",
+          itemCount: 41,
+          creator: {
+            id: "user_5",
+            name: "Sofia Chen",
+            avatar:
+              "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop&crop=face",
+            verified: false,
+          },
+          category: "beauty",
+          tags: ["beauty", "skincare", "makeup", "essentials"],
+          isPublic: true,
+          likes: 312,
+          views: 4567,
+          createdAt: "2024-01-08",
+          updatedAt: "2024-01-23",
+        },
+        {
+          id: "col_6",
+          name: "Home Comfort",
+          description:
+            "Cozy home essentials and decor for creating your perfect sanctuary",
+          image:
+            "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=400&h=300&fit=crop",
+          itemCount: 19,
+          creator: {
+            id: "user_6",
+            name: "Isabella Brown",
+            avatar:
+              "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face",
+            verified: true,
+          },
+          category: "home",
+          tags: ["home", "comfort", "cozy", "decor", "sanctuary"],
+          isPublic: true,
+          likes: 145,
+          views: 1876,
+          createdAt: "2024-01-16",
+          updatedAt: "2024-01-21",
+        },
+      ];
+
+      setCollections(demoCollections);
+    } catch (error) {
+      console.error("Failed to load collections:", error);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const filteredCollections = collections.filter((collection) => {
     const matchesSearch = collection.name
@@ -103,203 +225,81 @@ export default function Collections() {
     return matchesSearch && matchesCategory;
   });
 
+  const sortedCollections = [...filteredCollections].sort((a, b) => {
+    switch (sortBy) {
+      case "newest":
+        return (
+          new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime()
+        );
+      case "popular":
+        return b.likes - a.likes;
+      case "views":
+        return b.views - a.views;
+      case "items":
+        return b.itemCount - a.itemCount;
+      default:
+        return 0;
+    }
+  });
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-pink-50 to-purple-100 flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-purple-600 mx-auto mb-4"></div>
+          <p className="text-gray-600">Loading collections...</p>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-pink-50 to-purple-100">
-      {/* Navigation */}
-      <nav className="border-b border-gray-200 bg-white/80 backdrop-blur-sm fixed top-0 left-0 right-0 z-50 shadow-sm">
+      {/* Header */}
+      <header className="bg-white/80 backdrop-blur-md border-b border-gray-200 sticky top-0 z-40">
         <div className="container mx-auto px-6 py-4">
           <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-8">
-              <Link to="/" className="flex items-center space-x-3">
-                <div className="w-10 h-10 bg-gradient-to-br from-purple-600 to-pink-600 rounded-xl flex items-center justify-center">
-                  <span className="text-white font-bold text-lg">L</span>
-                </div>
-                <h1 className="text-2xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
-                  LILLY'S
-                </h1>
-              </Link>
-
-              <div className="hidden lg:flex items-center space-x-6 text-sm font-medium">
-                <Link
-                  to="/collections"
-                  className="text-purple-600 font-semibold"
-                >
-                  Collections
-                </Link>
-                <div className="relative group">
-                  <span className="text-gray-700 hover:text-purple-600 transition-colors cursor-pointer flex items-center">
-                    Shop <ChevronDown className="ml-1 w-4 h-4" />
-                  </span>
-                  <div className="absolute top-full left-0 w-48 bg-white shadow-lg border border-gray-200 rounded-md py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
-                    <Link
-                      to="/shop/jewelry"
-                      className="block px-4 py-2 text-gray-700 hover:bg-gray-100"
-                    >
-                      Jewelry
-                    </Link>
-                    <Link
-                      to="/shop/clothing"
-                      className="block px-4 py-2 text-gray-700 hover:bg-gray-100"
-                    >
-                      Clothing
-                    </Link>
-                    <Link
-                      to="/shop/beauty"
-                      className="block px-4 py-2 text-gray-700 hover:bg-gray-100"
-                    >
-                      Beauty
-                    </Link>
-                    <Link
-                      to="/shop/shoes-accessories"
-                      className="block px-4 py-2 text-gray-700 hover:bg-gray-100"
-                    >
-                      Accessories
-                    </Link>
-                  </div>
-                </div>
-                <Link
-                  to="/about"
-                  className="text-gray-700 hover:text-purple-600 transition-colors"
-                >
-                  About
-                </Link>
-                <Link
-                  to="/contact"
-                  className="text-gray-700 hover:text-purple-600 transition-colors"
-                >
-                  Contact
-                </Link>
-                <Link
-                  to="/membership"
-                  className="text-gray-700 hover:text-purple-600 transition-colors"
-                >
-                  Membership
-                </Link>
-              </div>
-            </div>
-
             <div className="flex items-center space-x-4">
-              <div className="hidden sm:block">
-                <ShoppingCart
-                  cartItems={cartItems}
-                  onUpdateQuantity={updateQuantity}
-                  onRemoveItem={removeItem}
-                  onCheckout={handleCheckout}
-                />
+              <Link to="/">
+                <Button variant="ghost" size="sm">
+                  <ArrowLeft className="w-4 h-4 mr-2" />
+                  Back to Home
+                </Button>
+              </Link>
+              <div>
+                <h1 className="text-2xl font-bold text-gray-900">
+                  Collections
+                </h1>
+                <p className="text-sm text-gray-600">
+                  Discover curated collections from our community
+                </p>
               </div>
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => setShowMobileMenu(true)}
-                className="lg:hidden"
-              >
-                <Menu className="w-5 h-5" />
-              </Button>
+            </div>
+            <div className="flex items-center space-x-2">
+              <Badge variant="secondary" className="text-purple-700">
+                {sortedCollections.length} Collections
+              </Badge>
+              {user && (
+                <Link to="/dashboard">
+                  <Button variant="outline" size="sm">
+                    <User className="w-4 h-4 mr-2" />
+                    My Collections
+                  </Button>
+                </Link>
+              )}
             </div>
           </div>
         </div>
-      </nav>
+      </header>
 
-      {/* Mobile Menu */}
-      {showMobileMenu && (
-        <div className="fixed inset-0 z-50 lg:hidden">
-          <div
-            className="fixed inset-0 bg-black/50"
-            onClick={() => setShowMobileMenu(false)}
-          />
-          <div className="fixed right-0 top-0 h-full w-80 bg-white shadow-xl p-6">
-            <div className="flex items-center justify-between mb-8">
-              <h2 className="text-xl font-bold text-gray-900">Menu</h2>
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => setShowMobileMenu(false)}
-              >
-                <X className="w-5 h-5" />
-              </Button>
-            </div>
-            <nav className="space-y-4">
-              <Link
-                to="/collections"
-                className="block text-lg font-medium text-purple-600"
-                onClick={() => setShowMobileMenu(false)}
-              >
-                Collections
-              </Link>
-              <Link
-                to="/shop/jewelry"
-                className="block text-lg text-gray-700"
-                onClick={() => setShowMobileMenu(false)}
-              >
-                Jewelry
-              </Link>
-              <Link
-                to="/shop/clothing"
-                className="block text-lg text-gray-700"
-                onClick={() => setShowMobileMenu(false)}
-              >
-                Clothing
-              </Link>
-              <Link
-                to="/shop/beauty"
-                className="block text-lg text-gray-700"
-                onClick={() => setShowMobileMenu(false)}
-              >
-                Beauty
-              </Link>
-              <Link
-                to="/shop/shoes-accessories"
-                className="block text-lg text-gray-700"
-                onClick={() => setShowMobileMenu(false)}
-              >
-                Accessories
-              </Link>
-              <Link
-                to="/about"
-                className="block text-lg text-gray-700"
-                onClick={() => setShowMobileMenu(false)}
-              >
-                About
-              </Link>
-              <Link
-                to="/contact"
-                className="block text-lg text-gray-700"
-                onClick={() => setShowMobileMenu(false)}
-              >
-                Contact
-              </Link>
-              <Link
-                to="/membership"
-                className="block text-lg text-gray-700"
-                onClick={() => setShowMobileMenu(false)}
-              >
-                Membership
-              </Link>
-            </nav>
-          </div>
-        </div>
-      )}
-
-      {/* Main Content */}
-      <main className="pt-20 pb-16">
-        <div className="container mx-auto px-6">
-          {/* Header */}
-          <div className="text-center py-16">
-            <h1 className="text-5xl md:text-6xl font-bold mb-6 text-gray-900">
-              Our Collections
-            </h1>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Discover curated collections of luxury fashion, jewelry, beauty,
-              and lifestyle products. Each piece is carefully selected to embody
-              elegance and sophistication.
-            </p>
-          </div>
-
-          {/* Search and Filters */}
-          <div className="mb-12">
-            <div className="flex flex-col sm:flex-row gap-4 items-center justify-between">
-              <div className="relative flex-1 max-w-md">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
+      {/* Search and Filters */}
+      <section className="container mx-auto px-6 py-8">
+        <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-6 mb-8">
+          <div className="grid grid-cols-1 lg:grid-cols-4 gap-4">
+            {/* Search */}
+            <div className="lg:col-span-2">
+              <div className="relative">
+                <Search className="absolute left-3 top-3 h-4 w-4 text-gray-400" />
                 <Input
                   placeholder="Search collections..."
                   value={searchQuery}
@@ -307,219 +307,209 @@ export default function Collections() {
                   className="pl-10"
                 />
               </div>
+            </div>
 
-              <div className="flex items-center space-x-4">
-                <select
-                  value={selectedCategory}
-                  onChange={(e) => setSelectedCategory(e.target.value)}
-                  className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500"
+            {/* Category Filter */}
+            <div>
+              <select
+                value={selectedCategory}
+                onChange={(e) => setSelectedCategory(e.target.value)}
+                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500"
+              >
+                {categories.map((category) => (
+                  <option key={category} value={category}>
+                    {category.charAt(0).toUpperCase() + category.slice(1)}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            {/* Sort and View */}
+            <div className="flex space-x-2">
+              <select
+                value={sortBy}
+                onChange={(e) => setSortBy(e.target.value)}
+                className="flex-1 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500"
+              >
+                <option value="newest">Newest</option>
+                <option value="popular">Most Liked</option>
+                <option value="views">Most Viewed</option>
+                <option value="items">Most Items</option>
+              </select>
+              <div className="flex bg-gray-100 rounded-md">
+                <Button
+                  variant={viewMode === "grid" ? "default" : "ghost"}
+                  size="sm"
+                  onClick={() => setViewMode("grid")}
+                  className="rounded-r-none"
                 >
-                  <option value="all">All Categories</option>
-                  <option value="clothing">Clothing</option>
-                  <option value="jewelry">Jewelry</option>
-                  <option value="beauty">Beauty</option>
-                  <option value="accessories">Accessories</option>
-                  <option value="home">Home</option>
-                  <option value="bridal">Bridal</option>
-                </select>
-
-                <div className="flex items-center space-x-2">
-                  <Button
-                    variant={viewMode === "grid" ? "default" : "outline"}
-                    size="sm"
-                    onClick={() => setViewMode("grid")}
-                  >
-                    <Grid className="w-4 h-4" />
-                  </Button>
-                  <Button
-                    variant={viewMode === "list" ? "default" : "outline"}
-                    size="sm"
-                    onClick={() => setViewMode("list")}
-                  >
-                    <List className="w-4 h-4" />
-                  </Button>
-                </div>
+                  <Grid3X3 className="w-4 h-4" />
+                </Button>
+                <Button
+                  variant={viewMode === "list" ? "default" : "ghost"}
+                  size="sm"
+                  onClick={() => setViewMode("list")}
+                  className="rounded-l-none"
+                >
+                  <List className="w-4 h-4" />
+                </Button>
               </div>
             </div>
           </div>
+        </div>
 
-          {/* Collections Grid */}
-          {viewMode === "grid" ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {filteredCollections.map((collection) => (
-                <div
-                  key={collection.id}
-                  className="group cursor-pointer"
-                  onClick={() => {
-                    console.log(`Navigating to ${collection.link}`);
-                    window.location.href = collection.link;
-                  }}
-                >
-                  <Card className="overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 border-0 bg-white">
-                    <div className="relative h-64 overflow-hidden">
-                      <img
-                        src={collection.image}
-                        alt={collection.name}
-                        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                      />
-                      {collection.featured && (
-                        <div className="absolute top-4 left-4">
-                          <Badge className="bg-purple-600 text-white">
-                            Featured
-                          </Badge>
-                        </div>
-                      )}
-                      <div className="absolute top-4 right-4">
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          className="bg-white/90 backdrop-blur-sm hover:bg-white text-gray-700 w-8 h-8 p-0"
-                          onClick={(e) => {
-                            e.preventDefault();
-                            e.stopPropagation();
-                          }}
-                        >
-                          <Heart className="w-4 h-4" />
-                        </Button>
-                      </div>
-                    </div>
-
-                    <CardContent className="p-6">
-                      <h3 className="text-2xl font-bold mb-2 text-gray-900">
-                        {collection.name}
-                      </h3>
-                      <p className="text-gray-600 mb-4 leading-relaxed">
-                        {collection.description}
-                      </p>
-                      <div className="flex items-center justify-between">
-                        <div>
-                          <p className="text-sm text-gray-500">
-                            {collection.items} items
-                          </p>
-                          <p className="font-semibold text-purple-600">
-                            {collection.price}
-                          </p>
-                        </div>
-                        <Button
-                          size="sm"
-                          className="bg-purple-600 hover:bg-purple-700"
-                        >
-                          Explore <ArrowRight className="ml-1 w-3 h-3" />
-                        </Button>
-                      </div>
-                    </CardContent>
-                  </Card>
+        {/* Collections Grid/List */}
+        <div
+          className={
+            viewMode === "grid"
+              ? "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+              : "space-y-4"
+          }
+        >
+          {sortedCollections.map((collection) => (
+            <Card
+              key={collection.id}
+              className={`group hover:shadow-lg transition-all duration-300 cursor-pointer ${
+                viewMode === "list" ? "flex flex-row" : ""
+              }`}
+              onClick={() =>
+                (window.location.href = `/collections/${collection.id}`)
+              }
+            >
+              <div
+                className={`relative overflow-hidden ${
+                  viewMode === "list" ? "w-48 h-32" : "h-48"
+                }`}
+              >
+                <img
+                  src={collection.image}
+                  alt={collection.name}
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                />
+                <div className="absolute top-2 right-2 bg-white/90 backdrop-blur rounded-full px-2 py-1 text-xs font-medium">
+                  {collection.itemCount} items
                 </div>
-              ))}
-            </div>
-          ) : (
-            <div className="space-y-6">
-              {filteredCollections.map((collection) => (
-                <Card
-                  key={collection.id}
-                  className="overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 border-0 bg-white cursor-pointer"
-                  onClick={() => {
-                    console.log(`Navigating to ${collection.link}`);
-                    window.location.href = collection.link;
-                  }}
-                >
-                  <div className="block">
-                    <div className="flex items-center p-6">
-                      <div className="relative w-32 h-32 mr-6 overflow-hidden rounded-lg">
-                        <img
-                          src={collection.image}
-                          alt={collection.name}
-                          className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
-                        />
-                      </div>
-                      <div className="flex-1">
-                        <div className="flex items-start justify-between">
-                          <div>
-                            <h3 className="text-2xl font-bold mb-2 text-gray-900">
-                              {collection.name}
-                            </h3>
-                            <p className="text-gray-600 mb-3 leading-relaxed">
-                              {collection.description}
-                            </p>
-                            <div className="flex items-center space-x-4">
-                              <span className="text-sm text-gray-500">
-                                {collection.items} items available
-                              </span>
-                              <span className="font-semibold text-purple-600">
-                                {collection.price}
-                              </span>
-                              {collection.featured && (
-                                <Badge className="bg-purple-600 text-white text-xs">
-                                  Featured
-                                </Badge>
-                              )}
-                            </div>
-                          </div>
-                          <div className="flex items-center space-x-3 ml-4">
-                            <Button
-                              variant="ghost"
-                              size="sm"
-                              className="text-gray-500 hover:text-purple-600"
-                              onClick={(e) => {
-                                e.preventDefault();
-                                e.stopPropagation();
-                              }}
-                            >
-                              <Heart className="w-4 h-4" />
-                            </Button>
-                            <Button
-                              size="sm"
-                              className="bg-purple-600 hover:bg-purple-700 text-white"
-                            >
-                              Explore Collection{" "}
-                              <ArrowRight className="w-4 h-4 ml-2" />
-                            </Button>
-                          </div>
-                        </div>
-                      </div>
+                {collection.creator.verified && (
+                  <div className="absolute top-2 left-2 bg-blue-500 text-white rounded-full p-1">
+                    <Star className="w-3 h-3" />
+                  </div>
+                )}
+              </div>
+
+              <CardContent className={`p-4 flex-1`}>
+                <div className="flex items-start justify-between mb-2">
+                  <h3 className="font-semibold text-lg text-gray-900 group-hover:text-purple-600 transition-colors">
+                    {collection.name}
+                  </h3>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="opacity-0 group-hover:opacity-100 transition-opacity"
+                  >
+                    <Heart className="w-4 h-4" />
+                  </Button>
+                </div>
+
+                <p className="text-gray-600 text-sm mb-3 line-clamp-2">
+                  {collection.description}
+                </p>
+
+                {/* Creator */}
+                <div className="flex items-center space-x-2 mb-3">
+                  <img
+                    src={collection.creator.avatar}
+                    alt={collection.creator.name}
+                    className="w-6 h-6 rounded-full"
+                  />
+                  <span className="text-sm text-gray-700">
+                    {collection.creator.name}
+                  </span>
+                  {collection.creator.verified && (
+                    <Badge variant="secondary" className="text-xs">
+                      Verified
+                    </Badge>
+                  )}
+                </div>
+
+                {/* Tags */}
+                <div className="flex flex-wrap gap-1 mb-3">
+                  {collection.tags.slice(0, 3).map((tag) => (
+                    <Badge key={tag} variant="outline" className="text-xs">
+                      {tag}
+                    </Badge>
+                  ))}
+                  {collection.tags.length > 3 && (
+                    <Badge variant="outline" className="text-xs">
+                      +{collection.tags.length - 3}
+                    </Badge>
+                  )}
+                </div>
+
+                {/* Stats */}
+                <div className="flex items-center justify-between text-sm text-gray-500">
+                  <div className="flex items-center space-x-4">
+                    <div className="flex items-center space-x-1">
+                      <Heart className="w-4 h-4" />
+                      <span>{collection.likes}</span>
+                    </div>
+                    <div className="flex items-center space-x-1">
+                      <Eye className="w-4 h-4" />
+                      <span>{collection.views}</span>
                     </div>
                   </div>
-                </Card>
-              ))}
-            </div>
-          )}
-
-          {/* No Results */}
-          {filteredCollections.length === 0 && (
-            <div className="text-center py-20">
-              <div className="text-6xl mb-6">🔍</div>
-              <h3 className="text-2xl font-bold mb-4 text-gray-900">
-                No collections found
-              </h3>
-              <p className="text-gray-600 mb-6">
-                Try adjusting your search or filter criteria
-              </p>
-              <Button
-                onClick={() => {
-                  setSearchQuery("");
-                  setSelectedCategory("all");
-                }}
-              >
-                Clear Filters
-              </Button>
-            </div>
-          )}
+                  <div className="text-xs text-gray-400">
+                    Updated{" "}
+                    {new Date(collection.updatedAt).toLocaleDateString()}
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          ))}
         </div>
-      </main>
 
-      {/* Quick Upload Button */}
-      <Link to="/admin/products">
-        <Button
-          size="lg"
-          className="fixed bottom-6 right-6 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white shadow-2xl rounded-full h-14 w-14 flex items-center justify-center group hover:scale-110 transition-all duration-300"
-          title="Upload Products"
-        >
-          <Plus className="w-6 h-6 group-hover:scale-110 transition-transform" />
-        </Button>
-      </Link>
+        {sortedCollections.length === 0 && (
+          <div className="text-center py-12">
+            <Package className="w-16 h-16 text-gray-400 mx-auto mb-4" />
+            <h3 className="text-xl font-semibold text-gray-600 mb-2">
+              No collections found
+            </h3>
+            <p className="text-gray-500 mb-6">
+              Try adjusting your search or filters
+            </p>
+            <Button
+              onClick={() => {
+                setSearchQuery("");
+                setSelectedCategory("all");
+              }}
+            >
+              Clear Filters
+            </Button>
+          </div>
+        )}
+      </section>
 
-      {/* Back to Top Component */}
-      <BackToTop />
+      {/* Create Collection CTA */}
+      {user && (
+        <section className="container mx-auto px-6 pb-12">
+          <Card className="bg-gradient-to-r from-purple-600 to-pink-600 text-white">
+            <CardContent className="p-8 text-center">
+              <h2 className="text-2xl font-bold mb-4">
+                Create Your Own Collection
+              </h2>
+              <p className="text-purple-100 mb-6">
+                Showcase your favorite items and share your style with the
+                community
+              </p>
+              <Button variant="secondary" size="lg">
+                <Package className="w-4 h-4 mr-2" />
+                Create Collection
+              </Button>
+            </CardContent>
+          </Card>
+        </section>
+      )}
     </div>
   );
-}
+};
+
+export default Collections;
