@@ -274,10 +274,51 @@ const Collections: React.FC = () => {
     }
   };
 
+  // Update collection item counts based on actual data
+  const updateCollectionItemCounts = (
+    collections: Collection[],
+  ): Collection[] => {
+    if (!allProducts) return collections;
+
+    return collections.map((collection) => {
+      // Category mapping for counting items
+      const categoryMap: { [key: string]: string[] } = {
+        jewelry: ["Jewelry"],
+        clothing: ["Clothing"],
+        beauty: ["Beauty"],
+        shoes: ["Shoes"],
+        accessories: ["Accessories"],
+        home: ["Home"],
+      };
+
+      const categories = categoryMap[collection.category?.toLowerCase()] || [
+        collection.category,
+      ];
+
+      // Count items in this category
+      const itemCount = allProducts.filter(
+        (product) =>
+          categories.includes(product.category) ||
+          (collection.items &&
+            collection.items.some((item) => item.id === product.id)),
+      ).length;
+
+      return {
+        ...collection,
+        itemCount: Math.max(itemCount, collection.items?.length || 0),
+      };
+    });
+  };
+
   // Legacy method for compatibility - now redirects to new logic
   const loadCollections = async () => {
     // This method is kept for any legacy calls
-    await initializeCollections();
+    setLoading(true);
+    await loadDefaultCollections();
+    if (user && isSignedIn) {
+      await loadUserSpecificData();
+    }
+    setLoading(false);
   };
 
   const filteredCollections = getAllCollections().filter((collection) => {
