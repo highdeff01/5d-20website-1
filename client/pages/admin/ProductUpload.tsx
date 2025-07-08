@@ -7676,6 +7676,59 @@ export default function ProductUpload() {
                                         )}
                                       </div>
                                     )}
+
+                                  {/* Show auto-mapped image info */}
+                                  {result.csvItem.hasAutoMappedImage && (
+                                    <div className="mt-2 p-2 bg-green-50 border border-green-200 rounded">
+                                      <div className="flex items-center space-x-2">
+                                        <span className="text-green-600 font-medium text-xs">
+                                          🖼️ Auto-mapped image
+                                        </span>
+                                        <span className="text-green-500 text-xs">
+                                          from "{result.csvItem.imageMappedFrom}
+                                          " (
+                                          {Math.round(
+                                            result.csvItem
+                                              .imageMappingSimilarity * 100,
+                                          )}
+                                          % similarity)
+                                        </span>
+                                      </div>
+                                    </div>
+                                  )}
+
+                                  {/* Show matched folder images info */}
+                                  {result.csvItem.matchedImages &&
+                                    result.csvItem.matchedImages.length > 0 && (
+                                      <div className="mt-2 p-2 bg-green-50 border border-green-200 rounded">
+                                        <div className="text-green-600 font-medium text-xs mb-1">
+                                          📁 Matched with{" "}
+                                          {result.csvItem.matchedImages.length}{" "}
+                                          folder image(s)
+                                        </div>
+                                        <div className="flex flex-wrap gap-1">
+                                          {result.csvItem.matchedImages
+                                            .slice(0, 3)
+                                            .map((img, idx) => (
+                                              <span
+                                                key={idx}
+                                                className="text-green-500 text-xs bg-white px-1 py-0.5 rounded border"
+                                              >
+                                                {img.filename}
+                                              </span>
+                                            ))}
+                                          {result.csvItem.matchedImages.length >
+                                            3 && (
+                                            <span className="text-green-500 text-xs">
+                                              +
+                                              {result.csvItem.matchedImages
+                                                .length - 3}{" "}
+                                              more
+                                            </span>
+                                          )}
+                                        </div>
+                                      </div>
+                                    )}
                                 </div>
                               )}
                             </div>
