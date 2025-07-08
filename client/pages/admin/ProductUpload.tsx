@@ -349,7 +349,7 @@ export default function ProductUpload() {
           bag: "👜",
           belt: "👔",
           accessory: "💍",
-          heel: "👠",
+          heel: "���",
           sneaker: "👟",
         },
       },
@@ -1506,14 +1506,26 @@ export default function ProductUpload() {
       });
     });
 
+    // Final step: Map images between similar items that still don't have images
+    const finalItems = mapImagesToSimilarItems(combinedItems);
+
+    const mappedImageCount = finalItems.filter(
+      (item) => item.hasAutoMappedImage,
+    ).length;
+
     console.log(
       `🔗 Combined ${csvItems.length} CSV items with ${folderItems.length} folder images`,
     );
     console.log(
-      `📊 Result: ${combinedItems.length} enhanced products (${combinedItems.filter((i) => i.aiEnhanced).length} AI-enhanced)`,
+      `📊 Result: ${finalItems.length} enhanced products (${finalItems.filter((i) => i.aiEnhanced).length} AI-enhanced)`,
     );
+    if (mappedImageCount > 0) {
+      console.log(
+        `🖼️ Auto-mapped ${mappedImageCount} images to similar named items`,
+      );
+    }
 
-    return combinedItems;
+    return finalItems;
   };
 
   const findCatalogMatches = async (data: any[]): Promise<any[]> => {
