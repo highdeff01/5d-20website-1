@@ -250,11 +250,9 @@ function Index() {
                     <Button
                       className="bg-gradient-to-r from-purple-600 to-pink-600 text-white"
                       onClick={() => {
-                        console.log("Sign Up clicked");
-                        const authElement =
-                          document.getElementById("auth-section");
-                        console.log("Auth element found:", authElement);
-                        authElement?.scrollIntoView({ behavior: "smooth" });
+                        document
+                          .getElementById("auth-section")
+                          ?.scrollIntoView({ behavior: "smooth" });
                       }}
                     >
                       Sign Up
@@ -373,7 +371,7 @@ function Index() {
           <div className="bg-gradient-to-r from-green-600 via-emerald-600 to-green-700 rounded-2xl p-4 sm:p-6 text-center text-white shadow-2xl mb-8">
             <div className="flex flex-col sm:flex-row items-center justify-between space-y-4 sm:space-y-0">
               <div className="flex items-center space-x-3">
-                <span className="text-3xl">💼</span>
+                <span className="text-3xl">����</span>
                 <div className="text-left">
                   <h3 className="text-lg sm:text-xl font-bold">
                     Ready to Start Selling?
@@ -1063,7 +1061,7 @@ function Index() {
                 />
                 <div className="absolute top-3 left-3">
                   <Badge className="bg-green-500 text-white text-sm">
-                    �� Just Added
+                    ✨ Just Added
                   </Badge>
                 </div>
               </div>
@@ -1772,7 +1770,7 @@ function Index() {
                 </div>
                 <div>
                   <Badge className="mb-4 bg-pink-500 text-white border-none text-base px-4 py-2">
-                    👗 Clothing
+                    �� Clothing
                   </Badge>
                   <h3 className="text-2xl xl:text-3xl font-bold mb-4 text-gray-800">
                     Fashion Forward
