@@ -15,10 +15,11 @@ const AuthGuard: React.FC<AuthGuardProps> = ({
   redirectTo = "/",
   requireAuth = true,
 }) => {
-  const { isSignedIn, currentUser } = useUserAuth();
+  const { isSignedIn, currentUser, isLoading } = useUserAuth();
 
   useEffect(() => {
-    if (requireAuth && !isSignedIn) {
+    // Only redirect if auth is loaded and user is definitely not signed in
+    if (requireAuth && !isLoading && !isSignedIn && !currentUser) {
       // Scroll to auth section instead of redirecting
       setTimeout(() => {
         const authSection = document.getElementById("auth-section");
@@ -28,9 +29,9 @@ const AuthGuard: React.FC<AuthGuardProps> = ({
           // If no auth section, redirect to home
           window.location.href = redirectTo;
         }
-      }, 100);
+      }, 200);
     }
-  }, [isSignedIn, requireAuth, redirectTo]);
+  }, [isSignedIn, currentUser, isLoading, requireAuth, redirectTo]);
 
   if (requireAuth && !isSignedIn) {
     return (
