@@ -1,0 +1,429 @@
+import React, { useState, useEffect } from "react";
+import { useParams, Link } from "react-router-dom";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import {
+  ArrowLeft,
+  Heart,
+  Eye,
+  User,
+  Package,
+  Plus,
+  Grid3X3,
+  List,
+  Star,
+  Filter,
+  Search,
+} from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { useUserAuth } from "@/hooks/useUserAuth";
+import UserDataService from "@/services/UserDataService";
+
+interface CollectionItem {
+  id: string;
+  name: string;
+  price: number;
+  image: string;
+  category: string;
+  description: string;
+  brand?: string;
+  dateAdded: string;
+}
+
+interface Collection {
+  id: string;
+  name: string;
+  description: string;
+  image: string;
+  itemCount: number;
+  creator: {
+    id: string;
+    name: string;
+    avatar: string;
+    verified: boolean;
+  };
+  category: string;
+  tags: string[];
+  isPublic: boolean;
+  likes: number;
+  views: number;
+  createdAt: string;
+  updatedAt: string;
+  items?: CollectionItem[];
+}
+
+const CollectionDetail: React.FC = () => {
+  const { collectionId } = useParams<{ collectionId: string }>();
+  const { user, allProducts } = useUserAuth();
+  const [collection, setCollection] = useState<Collection | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [isLiked, setIsLiked] = useState(false);
+
+  useEffect(() => {
+    loadCollection();
+  }, [collectionId]);
+
+  const loadCollection = async () => {
+    if (!collectionId) return;
+
+    try {
+      setLoading(true);
+
+      // First try to find in default collections
+      const defaultCollections = await UserDataService.loadDefaultCollections();
+      let foundCollection = defaultCollections.find(
+        (c) => c.id === collectionId,
+      );
+
+      // If not found in defaults, try user collections
+      if (!foundCollection && user?.id) {
+        const userCollections = await UserDataService.getUserCollections(
+          user.id,
+        );
+        foundCollection = userCollections.find((c) => c.id === collectionId);
+      }
+
+      if (foundCollection) {
+        // Get items for this collection based on category
+        const collectionItems = getCollectionItems(foundCollection);
+
+        setCollection({
+          ...foundCollection,
+          items: collectionItems,
+          itemCount: collectionItems.length,
+          views: foundCollection.views + 1, // Increment view count
+        });
+
+        // Update view count in storage
+        updateViewCount(foundCollection);
+      }
+
+      setLoading(false);
+    } catch (error) {
+      console.error("Error loading collection:", error);
+      setLoading(false);
+    }
+  };
+
+  const getCollectionItems = (collection: Collection): CollectionItem[] => {
+    if (!allProducts) return [];
+
+    // Filter products based on collection category
+    const categoryMap: { [key: string]: string[] } = {
+      jewelry: ["Jewelry"],
+      clothing: ["Clothing"],
+      beauty: ["Beauty"],
+      shoes: ["Shoes"],
+      accessories: ["Accessories"],
+      home: ["Home"],
+    };
+
+    const categories = categoryMap[collection.category.toLowerCase()] || [
+      collection.category,
+    ];
+
+    return allProducts
+      .filter((product) => categories.includes(product.category))
+      .slice(0, 20) // Limit to 20 items per collection
+      .map((product) => ({
+        id: product.id,
+        name: product.name,
+        price: parseFloat(product.price.toString()),
+        image: Array.isArray(product.images)
+          ? product.images[0]
+          : product.images,
+        category: product.category,
+        description: product.description,
+        brand: product.brand,
+        dateAdded: product.dateAdded || new Date().toISOString(),
+      }));
+  };
+
+  const updateViewCount = async (collection: Collection) => {
+    try {
+      // Update view count in localStorage for now
+      const collections = await UserDataService.loadDefaultCollections();
+      const updatedCollections = collections.map((c) =>
+        c.id === collection.id ? { ...c, views: c.views + 1 } : c,
+      );
+      localStorage.setItem(
+        "defaultCollections",
+        JSON.stringify(updatedCollections),
+      );
+    } catch (error) {
+      console.error("Error updating view count:", error);
+    }
+  };
+
+  const toggleLike = () => {
+    setIsLiked(!isLiked);
+    if (collection) {
+      setCollection({
+        ...collection,
+        likes: isLiked ? collection.likes - 1 : collection.likes + 1,
+      });
+    }
+  };
+
+  const filteredItems =
+    collection?.items?.filter(
+      (item) =>
+        item.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        item.description.toLowerCase().includes(searchQuery.toLowerCase()),
+    ) || [];
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-purple-50 to-pink-50 flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-purple-600 mx-auto mb-4"></div>
+          <p className="text-gray-600">Loading collection...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (!collection) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-purple-50 to-pink-50 flex items-center justify-center">
+        <div className="text-center">
+          <h2 className="text-2xl font-bold text-gray-800 mb-4">
+            Collection Not Found
+          </h2>
+          <p className="text-gray-600 mb-6">
+            The collection you're looking for doesn't exist.
+          </p>
+          <Link to="/collections">
+            <Button>
+              <ArrowLeft className="w-4 h-4 mr-2" />
+              Back to Collections
+            </Button>
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-purple-50 to-pink-50">
+      {/* Header */}
+      <div className="bg-white shadow-sm border-b">
+        <div className="container mx-auto px-6 py-4">
+          <div className="flex items-center justify-between">
+            <Link to="/collections">
+              <Button
+                variant="ghost"
+                className="text-gray-600 hover:text-gray-800"
+              >
+                <ArrowLeft className="w-4 h-4 mr-2" />
+                Back to Collections
+              </Button>
+            </Link>
+            <div className="flex items-center space-x-4">
+              <Button
+                variant="outline"
+                onClick={toggleLike}
+                className={`${isLiked ? "bg-red-50 text-red-600 border-red-200" : ""}`}
+              >
+                <Heart
+                  className={`w-4 h-4 mr-2 ${isLiked ? "fill-current" : ""}`}
+                />
+                {collection.likes}
+              </Button>
+              <div className="flex items-center text-gray-600">
+                <Eye className="w-4 h-4 mr-1" />
+                {collection.views}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Collection Header */}
+      <div className="container mx-auto px-6 py-8">
+        <div className="bg-white rounded-xl shadow-lg overflow-hidden mb-8">
+          <div className="md:flex">
+            <div className="md:w-1/3">
+              <img
+                src={
+                  collection.image ||
+                  "https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&w=400&h=300&fit=crop"
+                }
+                alt={collection.name}
+                className="w-full h-64 md:h-full object-cover"
+              />
+            </div>
+            <div className="md:w-2/3 p-6 md:p-8">
+              <div className="flex items-start justify-between mb-4">
+                <div>
+                  <h1 className="text-3xl font-bold text-gray-800 mb-2">
+                    {collection.name}
+                  </h1>
+                  <p className="text-gray-600 text-lg">
+                    {collection.description}
+                  </p>
+                </div>
+                {collection.creator?.verified && (
+                  <Badge className="bg-blue-100 text-blue-800">
+                    <Star className="w-3 h-3 mr-1" />
+                    Verified
+                  </Badge>
+                )}
+              </div>
+
+              <div className="flex items-center space-x-4 mb-4">
+                <div className="flex items-center space-x-2">
+                  <img
+                    src={collection.creator?.avatar || "/default-avatar.png"}
+                    alt={collection.creator?.name || "Creator"}
+                    className="w-8 h-8 rounded-full"
+                  />
+                  <span className="font-medium text-gray-800">
+                    {collection.creator?.name || "Unknown Creator"}
+                  </span>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap gap-2 mb-4">
+                {collection.tags?.map((tag, index) => (
+                  <Badge key={index} variant="secondary">
+                    {tag}
+                  </Badge>
+                ))}
+              </div>
+
+              <div className="flex items-center justify-between">
+                <div className="flex items-center space-x-4 text-sm text-gray-600">
+                  <div className="flex items-center">
+                    <Package className="w-4 h-4 mr-1" />
+                    {collection.itemCount} items
+                  </div>
+                  <div className="flex items-center">
+                    <Heart className="w-4 h-4 mr-1" />
+                    {collection.likes} likes
+                  </div>
+                  <div className="flex items-center">
+                    <Eye className="w-4 h-4 mr-1" />
+                    {collection.views} views
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Items Section */}
+        <div className="bg-white rounded-xl shadow-lg p-6">
+          <div className="flex items-center justify-between mb-6">
+            <h2 className="text-2xl font-bold text-gray-800">
+              Items ({filteredItems.length})
+            </h2>
+            <div className="flex items-center space-x-4">
+              <div className="relative">
+                <Search className="w-4 h-4 absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
+                <Input
+                  placeholder="Search items..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="pl-10 w-64"
+                />
+              </div>
+              <Button
+                variant={viewMode === "grid" ? "default" : "outline"}
+                size="sm"
+                onClick={() => setViewMode("grid")}
+              >
+                <Grid3X3 className="w-4 h-4" />
+              </Button>
+              <Button
+                variant={viewMode === "list" ? "default" : "outline"}
+                size="sm"
+                onClick={() => setViewMode("list")}
+              >
+                <List className="w-4 h-4" />
+              </Button>
+            </div>
+          </div>
+
+          {filteredItems.length === 0 ? (
+            <div className="text-center py-12">
+              <Package className="w-16 h-16 text-gray-300 mx-auto mb-4" />
+              <h3 className="text-xl font-semibold text-gray-600 mb-2">
+                No Items Found
+              </h3>
+              <p className="text-gray-500">
+                {searchQuery
+                  ? "No items match your search criteria."
+                  : "This collection doesn't have any items yet."}
+              </p>
+            </div>
+          ) : (
+            <div
+              className={
+                viewMode === "grid"
+                  ? "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
+                  : "space-y-4"
+              }
+            >
+              {filteredItems.map((item) => (
+                <Card
+                  key={item.id}
+                  className={`group hover:shadow-lg transition-all duration-300 cursor-pointer ${
+                    viewMode === "list" ? "flex flex-row" : ""
+                  }`}
+                >
+                  <div
+                    className={`relative overflow-hidden ${
+                      viewMode === "list" ? "w-32 h-24" : "h-48"
+                    }`}
+                  >
+                    <img
+                      src={
+                        item.image ||
+                        "https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&w=300&h=300&fit=crop"
+                      }
+                      alt={item.name}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                      onError={(e) => {
+                        e.currentTarget.src =
+                          "https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&w=300&h=300&fit=crop";
+                      }}
+                    />
+                    <div className="absolute top-2 right-2 bg-white/90 backdrop-blur rounded-full px-2 py-1 text-xs font-medium">
+                      ${item.price}
+                    </div>
+                  </div>
+                  <CardContent
+                    className={`p-4 ${viewMode === "list" ? "flex-1" : ""}`}
+                  >
+                    <h3 className="font-semibold text-gray-800 mb-2 line-clamp-2">
+                      {item.name}
+                    </h3>
+                    <p className="text-sm text-gray-600 mb-2 line-clamp-2">
+                      {item.description}
+                    </p>
+                    <div className="flex items-center justify-between">
+                      <Badge variant="outline" className="text-xs">
+                        {item.category}
+                      </Badge>
+                      {item.brand && (
+                        <span className="text-xs text-gray-500">
+                          {item.brand}
+                        </span>
+                      )}
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default CollectionDetail;
