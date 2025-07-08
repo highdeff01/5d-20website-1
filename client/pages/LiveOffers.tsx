@@ -26,6 +26,7 @@ import { Link } from "react-router-dom";
 import { useUserAuth } from "../hooks/useUserAuth";
 import OffersManager from "../components/OffersManager";
 import OffersService, { Offer } from "../services/OffersService";
+import AuthGuard from "../components/AuthGuard";
 
 const LiveOffers: React.FC = () => {
   const { user, allProducts } = useUserAuth();
