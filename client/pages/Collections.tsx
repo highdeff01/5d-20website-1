@@ -541,7 +541,8 @@ const Collections: React.FC = () => {
             </Button>
           </div>
         )}
-        ){/* Guest Uploads Section */}
+
+        {/* Guest Uploads Section */}
         {(activeTab === "all" || activeTab === "guests") && (
           <div className="space-y-4">
             <div className="flex items-center justify-between mb-6">

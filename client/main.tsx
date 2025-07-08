@@ -26,6 +26,7 @@ import AppInitializer from "./components/AppInitializer";
 import AIMarketplace from "./pages/AIMarketplace";
 import UserSearch from "./pages/UserSearch";
 import LiveOffers from "./pages/LiveOffers";
+import GuestUpload from "./pages/GuestUpload";
 import Auth from "./pages/Auth";
 import SocialAccounts from "./pages/SocialAccounts";
 import ProductPage from "./pages/products/ProductPage";
