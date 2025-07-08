@@ -48,6 +48,7 @@ import {
 import { Link } from "react-router-dom";
 import { useUserAuth } from "@/hooks/useUserAuth";
 import AccountActivation from "../components/AccountActivation";
+import ProfilePictureUpload from "../components/ProfilePictureUpload";
 import BackToTop from "@/components/BackToTop";
 
 export default function UserProfile() {
