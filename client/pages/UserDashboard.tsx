@@ -56,12 +56,21 @@ function UserDashboard() {
   const [editingName, setEditingName] = useState(false);
   const [newName, setNewName] = useState("");
 
+  // Debug logging
+  useEffect(() => {
+    console.log("UserDashboard loaded - isSignedIn:", isSignedIn);
+    console.log("UserDashboard loaded - currentUser:", currentUser);
+    const savedUser = localStorage.getItem("currentUser");
+    console.log("UserDashboard - localStorage currentUser:", savedUser);
+  }, [isSignedIn, currentUser]);
+
   // Redirect if not signed in
   useEffect(() => {
-    if (!isSignedIn) {
+    if (!isSignedIn && !currentUser) {
+      console.log("No user found, redirecting to auth...");
       navigate("/auth");
     }
-  }, [isSignedIn, navigate]);
+  }, [isSignedIn, currentUser, navigate]);
 
   useEffect(() => {
     if (currentUser) {
@@ -69,7 +78,30 @@ function UserDashboard() {
     }
   }, [currentUser]);
 
+  // Show loading state briefly to allow auth to load
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setIsLoading(false);
+    }, 500); // Wait 500ms for auth to load
+
+    return () => clearTimeout(timer);
+  }, []);
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-pink-50 to-purple-100 flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-purple-600 mx-auto mb-4"></div>
+          <h1 className="text-xl text-gray-600">Loading your dashboard...</h1>
+        </div>
+      </div>
+    );
+  }
+
   if (!currentUser) {
+    console.log("No current user found after loading, showing sign-in prompt");
     return (
       <div className="min-h-screen bg-gradient-to-br from-slate-50 via-pink-50 to-purple-100 flex items-center justify-center">
         <div className="text-center">
