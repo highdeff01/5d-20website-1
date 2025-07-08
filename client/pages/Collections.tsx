@@ -152,8 +152,18 @@ const Collections: React.FC = () => {
       setDefaultCollections(defaultColls);
     } catch (error) {
       console.error("Error loading default collections:", error);
+      // Clear any corrupted cached data
+      localStorage.removeItem("defaultCollections");
       setDefaultCollections([]);
     }
+  };
+
+  // Clear all cached collection data if needed
+  const clearCachedData = () => {
+    localStorage.removeItem("defaultCollections");
+    localStorage.removeItem("userCollections");
+    localStorage.removeItem("guestUploads");
+    window.location.reload();
   };
 
   const loadGuestUploads = () => {
