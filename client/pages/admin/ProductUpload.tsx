@@ -300,7 +300,7 @@ export default function ProductUpload() {
         },
         emojiMapping: {
           decor: "🏠",
-          kitchen: "���️",
+          kitchen: "🍽️",
           bedroom: "🛏️",
           bath: "🛁",
           candle: "🕯️",
@@ -3219,37 +3219,126 @@ export default function ProductUpload() {
 
             const product: any = {};
 
-            // Map values to headers - handle your specific CSV format
-            if (headers.length >= 12 && values.length >= 12) {
-              // Your specific format: ID, Type, Name, Description, Image, Category, Price, Code, Quantity, Available, Featured, Brand
-              product.id = values[0] || "";
-              product.type = values[1] || "";
-              product.name = values[2] || "";
-              product.description = values[3] || "";
-              product.images = values[4] || "";
-              product.category = values[5] || "";
-              product.price = values[6] || "";
-              product.code = values[7] || "";
-              product.quantity = values[8] || "";
-              product.available = values[9] || "";
-              product.featured = values[10] || "";
-              product.brand = values[11] || "";
+            // Flexible CSV parsing - works with ANY format
+            // First, map all values to headers (or create generic field names)
+            const maxFields = Math.max(headers.length, values.length);
+            for (let fieldIndex = 0; fieldIndex < maxFields; fieldIndex++) {
+              const header = headers[fieldIndex] || `field_${fieldIndex}`;
+              const value = values[fieldIndex] || "";
+              product[header] = value;
+            }
 
-              // Debug output for first few items
-              if (data.length < 3) {
-                console.log(`📄 Parsed CSV item ${data.length + 1}:`, {
-                  id: product.id,
-                  name: product.name,
-                  images: product.images,
-                  category: product.category,
-                  price: product.price,
-                });
-              }
-            } else {
-              // Fallback to header mapping
-              headers.forEach((header, index) => {
-                product[header] = values[index] || "";
-              });
+            // Smart field detection - check ALL fields for common patterns
+            const allFieldValues = Object.values(product);
+
+            // Find the most likely NAME field (usually contains words, not numbers/UUIDs)
+            if (!product.name) {
+              const nameField = allFieldValues.find(
+                (val) =>
+                  typeof val === "string" &&
+                  val.length > 3 &&
+                  val.length < 200 &&
+                  !/^[a-f0-9-]{20,}$/i.test(val) && // Not a UUID
+                  !/^\d+(\.\d+)?$/.test(val) && // Not just a number
+                  /[a-zA-Z]/.test(val) && // Contains letters
+                  val.split(" ").length >= 2, // Multiple words
+              );
+              product.name =
+                nameField ||
+                allFieldValues[1] ||
+                allFieldValues[0] ||
+                "Unknown Product";
+            }
+
+            // Find IMAGE/FILENAME fields - check ALL fields for image extensions
+            const imageExtensions = [
+              ".jpg",
+              ".jpeg",
+              ".png",
+              ".gif",
+              ".webp",
+              ".bmp",
+              ".svg",
+            ];
+            const imageFields = allFieldValues.filter(
+              (val) =>
+                typeof val === "string" &&
+                imageExtensions.some((ext) => val.toLowerCase().includes(ext)),
+            );
+
+            if (!product.images && imageFields.length > 0) {
+              product.images = imageFields[0]; // Use first found image
+              product.allImageFields = imageFields; // Store all for matching
+            }
+
+            // Find PRICE field (contains numbers with decimals, dollar signs, or price keywords)
+            if (!product.price) {
+              const priceField = allFieldValues.find(
+                (val) =>
+                  typeof val === "string" &&
+                  (/^\$?\d+(\.\d{2})?$/.test(val) || // $25.99 or 25.99
+                    (/^[0-9.]+$/.test(val) &&
+                      parseFloat(val) > 0 &&
+                      parseFloat(val) < 10000)), // reasonable price range
+              );
+              product.price = priceField || "29.99";
+            }
+
+            // Find CATEGORY field (common fashion/product categories)
+            if (!product.category) {
+              const categoryKeywords = [
+                "clothing",
+                "jewelry",
+                "beauty",
+                "activewear",
+                "shoes",
+                "accessories",
+                "home",
+                "kitchen",
+                "electronics",
+              ];
+              const categoryField = allFieldValues.find(
+                (val) =>
+                  typeof val === "string" &&
+                  categoryKeywords.some((keyword) =>
+                    val.toLowerCase().includes(keyword.toLowerCase()),
+                  ),
+              );
+              product.category = categoryField || "Clothing";
+            }
+
+            // Find ID field (UUIDs, SKUs, or unique identifiers)
+            if (!product.id) {
+              const idField = allFieldValues.find(
+                (val) =>
+                  typeof val === "string" &&
+                  (val.match(
+                    /[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}/i,
+                  ) || // UUID
+                    val.match(/^[A-Z]{2,5}-\d{3,6}$/i) || // SKU pattern like LFC-0005
+                    (val.length > 10 &&
+                      val.length < 50 &&
+                      /^[a-f0-9-]+$/i.test(val))), // Other unique patterns
+              );
+              product.id =
+                idField ||
+                `product-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
+            }
+
+            // Debug output for first few items
+            if (data.length < 3) {
+              console.log(
+                `📄 Flexible CSV parsing for item ${data.length + 1}:`,
+                {
+                  detectedName: product.name,
+                  detectedImages: product.images,
+                  allImageFields: product.allImageFields,
+                  detectedPrice: product.price,
+                  detectedCategory: product.category,
+                  detectedId: product.id,
+                  allFields: Object.keys(product).length,
+                },
+              );
             }
 
             // Extract additional data from file path if available
