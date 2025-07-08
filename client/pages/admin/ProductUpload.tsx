@@ -1205,6 +1205,238 @@ export default function ProductUpload() {
     }
   };
 
+  // Enhanced CSV + Folder processing
+  const processCSVFolderMapping = async () => {
+    try {
+      setMappingStep("mapping");
+      setMappingProgress(10);
+
+      let csvItems = [];
+      let folderItems = [];
+      let combinedItems = [];
+
+      // Process CSV if available
+      if (csvData.length > 0 && csvData[0].type === "csv") {
+        console.log("📄 Processing CSV file...");
+        csvItems = await parseBulkFile(csvData[0].file);
+        setMappingProgress(30);
+      }
+
+      // Process folder if available
+      if (bulkFiles) {
+        console.log("📁 Processing image folder...");
+        const imageFiles = Array.from(bulkFiles).filter(
+          (f: any) => f.type.startsWith("image/") && f.size <= 10 * 1024 * 1024,
+        );
+
+        folderItems = await processFolderForMapping(imageFiles);
+        setMappingProgress(50);
+      }
+
+      // Combine and enhance data
+      if (csvItems.length > 0 && folderItems.length > 0) {
+        console.log("🔗 Combining CSV and folder data...");
+        combinedItems = await combineCSVWithFolder(csvItems, folderItems);
+      } else if (csvItems.length > 0) {
+        combinedItems = csvItems;
+      } else if (folderItems.length > 0) {
+        combinedItems = folderItems;
+      }
+
+      setCsvData(combinedItems);
+      setMappingProgress(70);
+
+      // Find potential matches in existing catalog
+      const matches = await findCatalogMatches(combinedItems);
+      setMappingResults(matches);
+      setMappingProgress(80);
+
+      // AI duplicate detection
+      const duplicates = await detectAIDuplicates(combinedItems);
+      setDuplicateMatches(duplicates);
+      setMappingProgress(90);
+
+      // Check for missing images
+      const missing = await validateImages(combinedItems);
+      setMissingImages(missing);
+      setMappingProgress(100);
+
+      setMappingStep("mapping");
+
+      console.log(
+        `✅ Processing complete: ${combinedItems.length} items ready for mapping`,
+      );
+    } catch (error) {
+      console.error("❌ Processing failed:", error);
+      alert("Error processing files: " + (error as Error).message);
+      setShowCSVMapping(false);
+    }
+  };
+
+  // Process folder images for mapping
+  const processFolderForMapping = async (
+    imageFiles: File[],
+  ): Promise<any[]> => {
+    const folderData = [];
+
+    for (let i = 0; i < Math.min(imageFiles.length, 200); i++) {
+      const file = imageFiles[i];
+      setMappingProgress(30 + (i / imageFiles.length) * 20);
+
+      try {
+        // Extract comprehensive data from filename and path
+        const extractedData = extractDataFromFilename(
+          file.name,
+          file.webkitRelativePath || file.name,
+        );
+
+        // Convert image to base64
+        const imageUrl = await new Promise<string>((resolve) => {
+          const reader = new FileReader();
+          reader.onload = (e) => resolve(e.target?.result as string);
+          reader.readAsDataURL(file);
+        });
+
+        // Create product data from folder analysis
+        const folderProduct = {
+          name: extractedData.name,
+          price: extractedData.price?.toString() || "29.99",
+          category: extractedData.category || "Accessories",
+          description: `${extractedData.name} - Premium ${extractedData.category || "product"} with quality and style.`,
+          brand: extractedData.brand || "",
+          color: extractedData.color || "",
+          size: extractedData.size || "",
+          material: extractedData.material || "",
+          condition: extractedData.condition || "new",
+          images: imageUrl,
+          tags: extractedData.keywords.join("|"),
+          filename: file.name,
+          path: file.webkitRelativePath,
+
+          // Enhanced folder data
+          extractedPrice: extractedData.price,
+          extractedDimensions: extractedData.dimensions,
+          extractedBrand: extractedData.brand,
+          extractedColor: extractedData.color,
+          extractedSize: extractedData.size,
+          extractedMaterial: extractedData.material,
+          extractedCategory: extractedData.category,
+          extractedCondition: extractedData.condition,
+          aiKeywords: extractedData.keywords,
+          aiConfidence: extractedData.aiConfidence,
+          dataSource: "folder",
+          fileSize: file.size,
+          lastModified: new Date(file.lastModified).toISOString(),
+        };
+
+        folderData.push(folderProduct);
+      } catch (error) {
+        console.warn(`⚠️ Error processing ${file.name}:`, error);
+      }
+    }
+
+    return folderData;
+  };
+
+  // Combine CSV data with folder images intelligently
+  const combineCSVWithFolder = async (
+    csvItems: any[],
+    folderItems: any[],
+  ): Promise<any[]> => {
+    const combinedItems = [];
+
+    // Create mapping between CSV items and folder images
+    for (const csvItem of csvItems) {
+      // Find matching folder images for this CSV item
+      const matchingImages = folderItems.filter((folderItem) => {
+        const nameSimilarity = calculateSimilarity(
+          csvItem.name,
+          folderItem.name,
+        );
+        const categoryMatch = csvItem.category === folderItem.extractedCategory;
+        const priceMatch =
+          csvItem.price && folderItem.extractedPrice
+            ? Math.abs(parseFloat(csvItem.price) - folderItem.extractedPrice) <
+              10
+            : false;
+
+        // Match if name similarity > 60% or category + partial name match
+        return (
+          nameSimilarity > 0.6 ||
+          (categoryMatch && nameSimilarity > 0.3) ||
+          priceMatch
+        );
+      });
+
+      // Enhanced CSV item with folder data
+      const enhancedItem = {
+        ...csvItem,
+        // Merge extracted folder data
+        extractedBrand: matchingImages[0]?.extractedBrand || csvItem.brand,
+        extractedColor: matchingImages[0]?.extractedColor || csvItem.color,
+        extractedMaterial:
+          matchingImages[0]?.extractedMaterial || csvItem.material,
+        extractedDimensions: matchingImages[0]?.extractedDimensions,
+        extractedCategory:
+          matchingImages[0]?.extractedCategory || csvItem.category,
+        aiKeywords: matchingImages[0]?.aiKeywords || [],
+
+        // Add matched images
+        matchedImages: matchingImages.map((img) => ({
+          url: img.images,
+          filename: img.filename,
+          confidence: img.aiConfidence,
+          path: img.path,
+        })),
+
+        // Update main image if better one found
+        images:
+          matchingImages.length > 0
+            ? csvItem.images || matchingImages[0].images
+            : csvItem.images,
+
+        // Enhanced metadata
+        dataSource: "csv+folder",
+        imageMatches: matchingImages.length,
+        aiEnhanced: matchingImages.length > 0,
+        combinedConfidence:
+          matchingImages.length > 0
+            ? Math.max(matchingImages[0].aiConfidence, 0.8)
+            : 0.7,
+      };
+
+      combinedItems.push(enhancedItem);
+    }
+
+    // Add folder items that didn't match any CSV items
+    const unmatchedFolderItems = folderItems.filter((folderItem) => {
+      return !csvItems.some((csvItem) => {
+        const similarity = calculateSimilarity(csvItem.name, folderItem.name);
+        return similarity > 0.6;
+      });
+    });
+
+    // Add unmatched folder items as new products
+    unmatchedFolderItems.forEach((folderItem) => {
+      combinedItems.push({
+        ...folderItem,
+        dataSource: "folder-only",
+        imageMatches: 1,
+        aiEnhanced: true,
+        combinedConfidence: folderItem.aiConfidence,
+      });
+    });
+
+    console.log(
+      `🔗 Combined ${csvItems.length} CSV items with ${folderItems.length} folder images`,
+    );
+    console.log(
+      `📊 Result: ${combinedItems.length} enhanced products (${combinedItems.filter((i) => i.aiEnhanced).length} AI-enhanced)`,
+    );
+
+    return combinedItems;
+  };
+
   const findCatalogMatches = async (data: any[]): Promise<any[]> => {
     const matches = [];
 
