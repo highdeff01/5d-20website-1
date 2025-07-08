@@ -1274,16 +1274,19 @@ export default function ProductUpload() {
   };
 
   // Parse folder structure to identify main folders and subfolders
-  const parseFolderHierarchy = (files: File[]): { [mainFolder: string]: { [subFolder: string]: File[] } } => {
-    const hierarchy: { [mainFolder: string]: { [subFolder: string]: File[] } } = {};
+  const parseFolderHierarchy = (
+    files: File[],
+  ): { [mainFolder: string]: { [subFolder: string]: File[] } } => {
+    const hierarchy: { [mainFolder: string]: { [subFolder: string]: File[] } } =
+      {};
 
-    files.forEach(file => {
+    files.forEach((file) => {
       const path = file.webkitRelativePath || file.name;
-      const pathParts = path.split('/').filter(part => part.length > 0);
+      const pathParts = path.split("/").filter((part) => part.length > 0);
 
       if (pathParts.length >= 2) {
         const mainFolder = pathParts[0];
-        const subFolder = pathParts.length > 2 ? pathParts[1] : 'main';
+        const subFolder = pathParts.length > 2 ? pathParts[1] : "main";
 
         if (!hierarchy[mainFolder]) {
           hierarchy[mainFolder] = {};
@@ -1295,13 +1298,13 @@ export default function ProductUpload() {
         hierarchy[mainFolder][subFolder].push(file);
       } else {
         // Root level files go to 'Root' main folder
-        if (!hierarchy['Root']) {
-          hierarchy['Root'] = {};
+        if (!hierarchy["Root"]) {
+          hierarchy["Root"] = {};
         }
-        if (!hierarchy['Root']['main']) {
-          hierarchy['Root']['main'] = [];
+        if (!hierarchy["Root"]["main"]) {
+          hierarchy["Root"]["main"] = [];
         }
-        hierarchy['Root']['main'].push(file);
+        hierarchy["Root"]["main"].push(file);
       }
     });
 
@@ -1317,23 +1320,31 @@ export default function ProductUpload() {
     // Parse folder hierarchy
     const folderHierarchy = parseFolderHierarchy(imageFiles);
 
-    console.log('📁 Folder structure:', Object.keys(folderHierarchy).map(main => ({
-      mainFolder: main,
-      subFolders: Object.keys(folderHierarchy[main])
-    })));
+    console.log(
+      "📁 Folder structure:",
+      Object.keys(folderHierarchy).map((main) => ({
+        mainFolder: main,
+        subFolders: Object.keys(folderHierarchy[main]),
+      })),
+    );
 
     let processedCount = 0;
     const totalFiles = imageFiles.length;
 
     // Process each main folder as a collection
-    for (const [mainFolderName, subFolders] of Object.entries(folderHierarchy)) {
+    for (const [mainFolderName, subFolders] of Object.entries(
+      folderHierarchy,
+    )) {
       console.log(`📂 Processing main folder: ${mainFolderName}`);
 
       // Process each subfolder as a subcategory
       for (const [subFolderName, files] of Object.entries(subFolders)) {
-        console.log(`📁 Processing subfolder: ${subFolderName} (${files.length} files)`);
+        console.log(
+          `📁 Processing subfolder: ${subFolderName} (${files.length} files)`,
+        );
 
-        for (const file of files.slice(0, 50)) { // Limit per subfolder
+        for (const file of files.slice(0, 50)) {
+          // Limit per subfolder
           setMappingProgress(30 + (processedCount / totalFiles) * 20);
           processedCount++;
 
@@ -1347,48 +1358,59 @@ export default function ProductUpload() {
             // Convert image to base64
             const imageUrl = await new Promise<string>((resolve) => {
               const reader = new FileReader();
-          reader.onload = (e) => resolve(e.target?.result as string);
-          reader.readAsDataURL(file);
-        });
+              reader.onload = (e) => resolve(e.target?.result as string);
+              reader.readAsDataURL(file);
+            });
 
-        // Create product data from folder analysis
-        const folderProduct = {
-          name: extractedData.name,
-          price: extractedData.price?.toString() || "29.99",
-          category: extractedData.category || "Accessories",
-          description: `${extractedData.name} - Premium ${extractedData.category || "product"} with quality and style.`,
-          brand: extractedData.brand || "",
-          color: extractedData.color || "",
-          size: extractedData.size || "",
-          material: extractedData.material || "",
-          condition: extractedData.condition || "new",
-          images: imageUrl,
-          tags: extractedData.keywords.join("|"),
-          filename: file.name,
-          path: file.webkitRelativePath,
+            // Create product data from folder analysis with hierarchical info
+            const folderProduct = {
+              name: extractedData.name,
+              price: extractedData.price?.toString() || "29.99",
+              category: extractedData.category || mainFolderName, // Use main folder as category if not detected
+              description: `${extractedData.name} - Premium ${extractedData.category || mainFolderName} with quality and style.`,
+              brand: extractedData.brand || "",
+              color: extractedData.color || "",
+              size: extractedData.size || "",
+              material: extractedData.material || "",
+              condition: extractedData.condition || "new",
+              images: imageUrl,
+              tags: extractedData.keywords.join("|"),
+              filename: file.name,
+              path: file.webkitRelativePath,
 
-          // Enhanced folder data
-          extractedPrice: extractedData.price,
-          extractedDimensions: extractedData.dimensions,
-          extractedBrand: extractedData.brand,
-          extractedColor: extractedData.color,
-          extractedSize: extractedData.size,
-          extractedMaterial: extractedData.material,
-          extractedCategory: extractedData.category,
-          extractedCondition: extractedData.condition,
-          aiKeywords: extractedData.keywords,
-          aiConfidence: extractedData.aiConfidence,
-          dataSource: "folder",
-          fileSize: file.size,
-          lastModified: new Date(file.lastModified).toISOString(),
-        };
+              // Enhanced folder data
+              extractedPrice: extractedData.price,
+              extractedDimensions: extractedData.dimensions,
+              extractedBrand: extractedData.brand,
+              extractedColor: extractedData.color,
+              extractedSize: extractedData.size,
+              extractedMaterial: extractedData.material,
+              extractedCategory: extractedData.category,
+              extractedCondition: extractedData.condition,
+              aiKeywords: extractedData.keywords,
+              aiConfidence: extractedData.aiConfidence,
+              dataSource: "folder",
+              fileSize: file.size,
+              lastModified: new Date(file.lastModified).toISOString(),
 
-        folderData.push(folderProduct);
-      } catch (error) {
-        console.warn(`⚠️ Error processing ${file.name}:`, error);
+              // Hierarchical folder structure
+              mainFolder: mainFolderName,
+              subFolder: subFolderName,
+              folderHierarchy: `${mainFolderName}/${subFolderName}`,
+              isHierarchical: true,
+            };
+
+            folderData.push(folderProduct);
+          } catch (error) {
+            console.warn(`⚠️ Error processing ${file.name}:`, error);
+          }
+        }
       }
     }
 
+    console.log(
+      `📁 Processed ${folderData.length} items from ${Object.keys(folderHierarchy).length} main folders`,
+    );
     return folderData;
   };
 
