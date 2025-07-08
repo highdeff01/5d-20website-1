@@ -100,8 +100,7 @@ export default function ProductUpload() {
   const { user, saveProduct } = useUserAuth();
   const [products, setProducts] = useState<Product[]>([]);
   const [showMobileMenu, setShowMobileMenu] = useState(false);
-  const [showCSVImport, setShowCSVImport] = useState(false);
-  const [importStats, setImportStats] = useState(null);
+  // PRODUCTION MODE: CSV import removed
   const [expectancyMap, setExpectancyMap] = useState(null);
   const [currentStep, setCurrentStep] = useState(1);
   const [dragOver, setDragOver] = useState(false);
@@ -119,9 +118,7 @@ export default function ProductUpload() {
   const [bulkData, setBulkData] = useState<any[]>([]);
   const [bulkUploadProgress, setBulkUploadProgress] = useState(0);
   const [isBulkProcessing, setIsBulkProcessing] = useState(false);
-  const [uploadType, setUploadType] = useState<"csv" | "folder" | "images">(
-    "csv",
-  );
+  const [uploadType, setUploadType] = useState<"folder" | "images">("images");
   const [duplicateProducts, setDuplicateProducts] = useState<any[]>([]);
   const [showDuplicates, setShowDuplicates] = useState(false);
   const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
