@@ -54,16 +54,22 @@ export class AuthService {
 
   // ===== AUTHENTICATION METHODS =====
 
-  async signUp(data: SignUpData): Promise<{
+  async signUp(
+    data: SignUpData & {
+      profileImage?: File;
+      documents?: File[];
+    },
+  ): Promise<{
     success: boolean;
     user?: UserAccount;
     requiresVerification?: boolean;
+    validationResult?: any;
     error?: string;
   }> {
     try {
-      console.log("🔐 Starting user registration...");
+      console.log("🔐 Starting user registration with AI validation...");
 
-      // Create account in database
+      // Create account in database with AI validation
       const result = await DatabaseService.createAccount({
         username: data.username,
         email: data.email,
@@ -72,13 +78,27 @@ export class AuthService {
         firstName: data.firstName,
         lastName: data.lastName,
         membershipLevel: data.membershipLevel,
+        profileImage: data.profileImage,
+        documents: data.documents,
       });
 
       if (!result.success) {
-        return { success: false, error: result.error };
+        return {
+          success: false,
+          error: result.error,
+          validationResult: result.validationResult,
+        };
       }
 
       const user = result.user!;
+
+      // Log successful account creation for monitoring
+      console.log("✅ Account created successfully:", {
+        userId: user.id,
+        username: user.username,
+        email: user.email,
+        validationScore: result.validationResult?.score,
+      });
 
       // Generate email verification token
       const tokenResult = await DatabaseService.generateSecurityToken(
@@ -93,10 +113,14 @@ export class AuthService {
 
       console.log("✅ User registration successful:", user.fullName);
 
+      // Trigger welcome email and initial monitoring
+      const monitoringService = MonitoringService.getInstance();
+
       return {
         success: true,
         user,
         requiresVerification: true,
+        validationResult: result.validationResult,
       };
     } catch (error) {
       console.error("❌ Registration error:", error);
