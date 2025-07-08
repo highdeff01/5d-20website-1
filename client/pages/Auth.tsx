@@ -30,8 +30,6 @@ import {
   Gift,
   Crown,
   Zap,
-  TrendingUp,
-  Users,
   Package,
   Eye,
   EyeOff,
