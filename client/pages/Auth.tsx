@@ -66,6 +66,7 @@ export default function Auth() {
     firstName: "",
     lastName: "",
     email: "",
+    emailOrPhone: "", // For sign-in
     phone: "",
     password: "",
     confirmPassword: "",
