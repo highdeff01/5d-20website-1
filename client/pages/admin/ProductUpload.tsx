@@ -223,7 +223,7 @@ export default function ProductUpload() {
         },
         emojiMapping: {
           dress: "👗",
-          top: "👕",
+          top: "��",
           bottom: "👖",
           jacket: "🧥",
           shirt: "👔",
@@ -3544,6 +3544,14 @@ export default function ProductUpload() {
                             >
                               <Upload className="w-4 h-4 mr-2" />
                               Choose CSV File
+                            </Button>
+                            <Button
+                              onClick={handleMapCSV}
+                              variant="outline"
+                              className="border-orange-300 text-orange-600 hover:bg-orange-50 text-sm"
+                            >
+                              <Target className="w-4 h-4 mr-2" />
+                              Map CSV
                             </Button>
                           </div>
 
