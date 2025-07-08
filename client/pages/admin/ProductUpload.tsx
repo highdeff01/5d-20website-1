@@ -1173,6 +1173,125 @@ export default function ProductUpload() {
     setMappingProgress(0);
   };
 
+  // Function to create actual test products for Dan
+  const createRealTestProducts = async () => {
+    if (!user) {
+      alert("Please sign in first to create test products");
+      return;
+    }
+
+    const testProducts = [
+      {
+        id: `test-product-${Date.now()}-1`,
+        name: "Premium Designer Handbag",
+        price: "295.00",
+        description:
+          "Authentic premium designer handbag in excellent condition. Perfect for special occasions and everyday elegance.",
+        category: "Clothing",
+        brand: "Chanel",
+        color: "Black",
+        size: "Medium",
+        condition: "like-new",
+        material: "Leather",
+        images: [
+          "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=400&h=400&fit=crop",
+        ],
+        tags: ["designer", "handbag", "luxury", "leather", "black"],
+        placement: "featured" as const,
+        template: "luxury" as const,
+        rating: 4.8,
+        dateAdded: new Date().toISOString(),
+        status: "published" as const,
+        seller: user.id,
+        views: 15,
+        likes: 3,
+      },
+      {
+        id: `test-product-${Date.now()}-2`,
+        name: "Sapphire Pendant Necklace",
+        price: "189.99",
+        description:
+          "Beautiful sapphire pendant with 18k gold chain. Perfect gift for special occasions.",
+        category: "Jewelry",
+        brand: "Tiffany & Co",
+        color: "Blue",
+        size: "One Size",
+        condition: "new",
+        material: "Gold",
+        images: [
+          "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=400&h=400&fit=crop",
+        ],
+        tags: ["jewelry", "sapphire", "necklace", "gold", "pendant"],
+        placement: "new-arrival" as const,
+        template: "modern" as const,
+        rating: 4.9,
+        dateAdded: new Date().toISOString(),
+        status: "published" as const,
+        seller: user.id,
+        views: 8,
+        likes: 2,
+      },
+      {
+        id: `test-product-${Date.now()}-3`,
+        name: "Smart Fitness Watch",
+        price: "149.50",
+        description:
+          "Advanced fitness tracking with heart rate monitor and GPS. 7-day battery life.",
+        category: "Beauty",
+        brand: "Apple",
+        color: "Black",
+        size: "42mm",
+        condition: "like-new",
+        material: "Aluminum",
+        images: [
+          "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=400&fit=crop",
+        ],
+        tags: ["smartwatch", "fitness", "apple", "technology", "health"],
+        placement: "regular" as const,
+        template: "modern" as const,
+        rating: 4.6,
+        dateAdded: new Date().toISOString(),
+        status: "published" as const,
+        seller: user.id,
+        views: 12,
+        likes: 1,
+      },
+    ];
+
+    try {
+      // Add products to the main products array
+      setProducts((prev) => [...prev, ...testProducts]);
+
+      // Save each product using the saveProduct function if available
+      if (saveProduct) {
+        for (const product of testProducts) {
+          await saveProduct(product);
+        }
+      }
+
+      // Save to localStorage for persistence
+      const existingProducts = JSON.parse(
+        localStorage.getItem("allProducts") || "[]",
+      );
+      const updatedProducts = [...existingProducts, ...testProducts];
+      localStorage.setItem("allProducts", JSON.stringify(updatedProducts));
+
+      // Create collections for these products
+      await addProductsToUserCollections(testProducts);
+
+      alert(
+        `✅ Created ${testProducts.length} test products and added them to collections! Check /collections to see them.`,
+      );
+
+      console.log("🎯 Test products created:", testProducts);
+
+      return testProducts;
+    } catch (error) {
+      console.error("Error creating test products:", error);
+      alert("Error creating test products: " + error);
+    }
+  };
+
   const processCSVMapping = async (file: File) => {
     try {
       setMappingStep("mapping");
@@ -7418,7 +7537,7 @@ export default function ProductUpload() {
                             user.type === "member" ? "default" : "secondary"
                           }
                         >
-                          {user.type === "member" ? "�� Member" : "👤 Regular"}
+                          {user.type === "member" ? "�� Member" : "�� Regular"}
                         </Badge>
                         <span className="text-sm text-gray-500">
                           Joined {user.joined}
