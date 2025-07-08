@@ -170,14 +170,12 @@ function Index() {
                 >
                   Sell Products
                 </button>
-                {isSignedIn && (
-                  <Link
-                    to="/dashboard"
-                    className="text-gray-700 hover:text-purple-600 font-medium transition-colors"
-                  >
-                    Dashboard
-                  </Link>
-                )}
+                <Link
+                  to="/dashboard"
+                  className="text-gray-700 hover:text-purple-600 font-medium transition-colors"
+                >
+                  Dashboard {isSignedIn ? "✓" : "(test)"}
+                </Link>
                 <div className="relative group">
                   <button className="text-gray-700 hover:text-purple-600 font-medium transition-colors flex items-center space-x-1">
                     <span>Shop</span>
@@ -206,7 +204,7 @@ function Index() {
                       to="/shop/shoes-accessories"
                       className="block px-4 py-3 text-gray-700 hover:bg-purple-50 hover:text-purple-600 transition-colors"
                     >
-                      👜 Accessories
+                      ��� Accessories
                     </Link>
                   </div>
                 </div>
