@@ -1676,7 +1676,10 @@ export default function ProductUpload() {
         category: csvItem.category,
       });
 
-      // Enhanced image matching for UUID-based filenames and complex naming
+      // Enhanced image matching with STRICT LIMITS to prevent duplicates
+      let exactMatches = [];
+      let partialMatches = [];
+
       const matchingImages = folderItems
         .filter((folderItem) => {
           // Universal filename matching - check ALL CSV fields for any image/filename references
