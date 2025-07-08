@@ -2957,11 +2957,16 @@ export default function ProductUpload() {
                               <div className="bg-gray-50 rounded-lg p-3 sm:p-4 max-h-80 overflow-auto">
                                 <div className="flex items-center justify-between mb-3">
                                   <h5 className="font-semibold text-sm sm:text-base">
-                                    Preview ({Math.min(5, bulkData.length)} of {bulkData.length} products):
+                                    Preview ({Math.min(5, bulkData.length)} of{" "}
+                                    {bulkData.length} products):
                                   </h5>
                                   <div className="flex space-x-1">
                                     <Button
-                                      variant={viewMode === "grid" ? "default" : "outline"}
+                                      variant={
+                                        viewMode === "grid"
+                                          ? "default"
+                                          : "outline"
+                                      }
                                       size="sm"
                                       onClick={() => setViewMode("grid")}
                                       className="px-2 py-1"
@@ -2969,7 +2974,11 @@ export default function ProductUpload() {
                                       <Layout className="w-3 h-3" />
                                     </Button>
                                     <Button
-                                      variant={viewMode === "list" ? "default" : "outline"}
+                                      variant={
+                                        viewMode === "list"
+                                          ? "default"
+                                          : "outline"
+                                      }
                                       size="sm"
                                       onClick={() => setViewMode("list")}
                                       className="px-2 py-1"
@@ -2982,175 +2991,189 @@ export default function ProductUpload() {
                                 {/* Grid View */}
                                 {viewMode === "grid" ? (
                                   <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
-                                    {bulkData.slice(0, 15).map((item, index) => (
-                                      <div
-                                        key={index}
-                                        className="bg-white p-2 rounded-lg border border-gray-200 hover:border-blue-300 transition-colors"
-                                      >
-                                        {item.images && item.images[0] ? (
-                                          <div className="relative mb-2">
-                                            <img
-                                              src={item.images[0]}
-                                              alt={item.name}
-                                              className="w-full h-24 object-cover rounded bg-gray-100"
-                                            />
-                                            {item.confidence && (
-                                              <div className="absolute -top-1 -right-1 bg-green-500 text-white text-xs px-1 py-0.5 rounded-full">
-                                                {Math.round(item.confidence * 100)}%
-                                              </div>
-                                            )}
+                                    {bulkData
+                                      .slice(0, 15)
+                                      .map((item, index) => (
+                                        <div
+                                          key={index}
+                                          className="bg-white p-2 rounded-lg border border-gray-200 hover:border-blue-300 transition-colors"
+                                        >
+                                          {item.images && item.images[0] ? (
+                                            <div className="relative mb-2">
+                                              <img
+                                                src={item.images[0]}
+                                                alt={item.name}
+                                                className="w-full h-24 object-cover rounded bg-gray-100"
+                                              />
+                                              {item.confidence && (
+                                                <div className="absolute -top-1 -right-1 bg-green-500 text-white text-xs px-1 py-0.5 rounded-full">
+                                                  {Math.round(
+                                                    item.confidence * 100,
+                                                  )}
+                                                  %
+                                                </div>
+                                              )}
+                                            </div>
+                                          ) : (
+                                            <div className="w-full h-24 bg-gray-100 rounded flex items-center justify-center mb-2">
+                                              <span className="text-gray-400 text-xs">
+                                                No Image
+                                              </span>
+                                            </div>
+                                          )}
+                                          <div className="text-xs">
+                                            <p
+                                              className="font-medium truncate"
+                                              title={item.name}
+                                            >
+                                              {item.name}
+                                            </p>
+                                            <p className="text-green-600 font-semibold">
+                                              ${item.price}
+                                            </p>
+                                            <p className="text-gray-500 truncate">
+                                              {item.category}
+                                            </p>
                                           </div>
-                                        ) : (
-                                          <div className="w-full h-24 bg-gray-100 rounded flex items-center justify-center mb-2">
-                                            <span className="text-gray-400 text-xs">No Image</span>
-                                          </div>
-                                        )}
-                                        <div className="text-xs">
-                                          <p className="font-medium truncate" title={item.name}>
-                                            {item.name}
-                                          </p>
-                                          <p className="text-green-600 font-semibold">
-                                            ${item.price}
-                                          </p>
-                                          <p className="text-gray-500 truncate">
-                                            {item.category}
-                                          </p>
                                         </div>
-                                      </div>
-                                    ))}
+                                      ))}
                                     {bulkData.length > 15 && (
                                       <div className="flex items-center justify-center bg-white p-2 rounded-lg border border-dashed border-gray-300">
                                         <span className="text-gray-500 text-xs text-center">
-                                          +{bulkData.length - 15}<br />more
+                                          +{bulkData.length - 15}
+                                          <br />
+                                          more
                                         </span>
                                       </div>
                                     )}
                                   </div>
                                 ) : (
                                   /* List View */
-                                <div className="space-y-3">
-                                  {bulkData.slice(0, 5).map((item, index) => (
-                                    <div
-                                      key={index}
-                                      className="text-xs sm:text-sm bg-white p-3 rounded border"
-                                    >
-                                      <div className="flex items-start space-x-3">
-                                        {item.images && item.images[0] ? (
-                                          <div className="relative">
-                                            <img
-                                              src={item.images[0]}
-                                              alt={item.name}
-                                              className="w-20 h-20 object-cover rounded-lg bg-gray-100 border border-gray-200 shadow-sm"
-                                              style={{
-                                                filter:
-                                                  "brightness(1) contrast(1) saturate(1)",
-                                                objectFit: "cover",
-                                              }}
-                                            />
-                                            {item.confidence && (
-                                              <div className="absolute -top-1 -right-1 bg-green-500 text-white text-xs px-1 py-0.5 rounded-full">
-                                                {Math.round(
-                                                  item.confidence * 100,
-                                                )}
-                                                %
-                                              </div>
-                                            )}
-                                          </div>
-                                        ) : (
-                                          <div className="w-20 h-20 bg-gray-100 rounded-lg border border-gray-200 flex items-center justify-center">
-                                            <span className="text-gray-400 text-xs">
-                                              No Image
-                                            </span>
-                                          </div>
-                                        )}
-                                        <div className="flex-1 min-w-0">
-                                          <div className="flex items-center space-x-2 mb-1">
-                                            <span className="font-medium truncate">
-                                              {item.name}
-                                            </span>
-                                            {item.confidence &&
-                                              uploadType !== "csv" && (
-                                                <Badge
-                                                  variant="outline"
-                                                  className={`text-xs ${
-                                                    item.confidence > 0.7
-                                                      ? "text-green-600 border-green-600"
-                                                      : item.confidence > 0.4
-                                                        ? "text-yellow-600 border-yellow-600"
-                                                        : "text-gray-600 border-gray-600"
-                                                  }`}
-                                                >
-                                                  {item.confidence > 0.7
-                                                    ? "🎯"
-                                                    : item.confidence > 0.4
-                                                      ? "⚡"
-                                                      : "🤖"}{" "}
-                                                  AI
-                                                </Badge>
-                                              )}
-                                          </div>
-                                          <div className="flex flex-wrap items-center gap-2 text-xs">
-                                            <span className="text-green-600 font-medium">
-                                              ${item.price}
-                                            </span>
-                                            <div className="flex items-center space-x-1">
-                                              <span className="text-purple-600">
-                                                {item.category}
-                                              </span>
-                                              {item.aiSuggestion && (
-                                                <Badge
-                                                  variant="outline"
-                                                  className={`text-xs ${
-                                                    item.aiSuggestion
-                                                      .confidence > 0.8
-                                                      ? "text-green-600 border-green-600"
-                                                      : item.aiSuggestion
-                                                            .confidence > 0.6
-                                                        ? "text-blue-600 border-blue-600"
-                                                        : "text-orange-600 border-orange-600"
-                                                  }`}
-                                                  title={
-                                                    item.aiSuggestion.reason
-                                                  }
-                                                >
-                                                  🧠{" "}
+                                  <div className="space-y-3">
+                                    {bulkData.slice(0, 5).map((item, index) => (
+                                      <div
+                                        key={index}
+                                        className="text-xs sm:text-sm bg-white p-3 rounded border"
+                                      >
+                                        <div className="flex items-start space-x-3">
+                                          {item.images && item.images[0] ? (
+                                            <div className="relative">
+                                              <img
+                                                src={item.images[0]}
+                                                alt={item.name}
+                                                className="w-20 h-20 object-cover rounded-lg bg-gray-100 border border-gray-200 shadow-sm"
+                                                style={{
+                                                  filter:
+                                                    "brightness(1) contrast(1) saturate(1)",
+                                                  objectFit: "cover",
+                                                }}
+                                              />
+                                              {item.confidence && (
+                                                <div className="absolute -top-1 -right-1 bg-green-500 text-white text-xs px-1 py-0.5 rounded-full">
                                                   {Math.round(
-                                                    item.aiSuggestion
-                                                      .confidence * 100,
+                                                    item.confidence * 100,
                                                   )}
                                                   %
+                                                </div>
+                                              )}
+                                            </div>
+                                          ) : (
+                                            <div className="w-20 h-20 bg-gray-100 rounded-lg border border-gray-200 flex items-center justify-center">
+                                              <span className="text-gray-400 text-xs">
+                                                No Image
+                                              </span>
+                                            </div>
+                                          )}
+                                          <div className="flex-1 min-w-0">
+                                            <div className="flex items-center space-x-2 mb-1">
+                                              <span className="font-medium truncate">
+                                                {item.name}
+                                              </span>
+                                              {item.confidence &&
+                                                uploadType !== "csv" && (
+                                                  <Badge
+                                                    variant="outline"
+                                                    className={`text-xs ${
+                                                      item.confidence > 0.7
+                                                        ? "text-green-600 border-green-600"
+                                                        : item.confidence > 0.4
+                                                          ? "text-yellow-600 border-yellow-600"
+                                                          : "text-gray-600 border-gray-600"
+                                                    }`}
+                                                  >
+                                                    {item.confidence > 0.7
+                                                      ? "🎯"
+                                                      : item.confidence > 0.4
+                                                        ? "⚡"
+                                                        : "🤖"}{" "}
+                                                    AI
+                                                  </Badge>
+                                                )}
+                                            </div>
+                                            <div className="flex flex-wrap items-center gap-2 text-xs">
+                                              <span className="text-green-600 font-medium">
+                                                ${item.price}
+                                              </span>
+                                              <div className="flex items-center space-x-1">
+                                                <span className="text-purple-600">
+                                                  {item.category}
+                                                </span>
+                                                {item.aiSuggestion && (
+                                                  <Badge
+                                                    variant="outline"
+                                                    className={`text-xs ${
+                                                      item.aiSuggestion
+                                                        .confidence > 0.8
+                                                        ? "text-green-600 border-green-600"
+                                                        : item.aiSuggestion
+                                                              .confidence > 0.6
+                                                          ? "text-blue-600 border-blue-600"
+                                                          : "text-orange-600 border-orange-600"
+                                                    }`}
+                                                    title={
+                                                      item.aiSuggestion.reason
+                                                    }
+                                                  >
+                                                    🧠{" "}
+                                                    {Math.round(
+                                                      item.aiSuggestion
+                                                        .confidence * 100,
+                                                    )}
+                                                    %
+                                                  </Badge>
+                                                )}
+                                              </div>
+                                              {item.brand && (
+                                                <span className="text-blue-600">
+                                                  {item.brand}
+                                                </span>
+                                              )}
+                                              {item.color && (
+                                                <span className="text-orange-600">
+                                                  {item.color}
+                                                </span>
+                                              )}
+                                              {item.condition !== "new" && (
+                                                <Badge
+                                                  variant="outline"
+                                                  className="text-xs"
+                                                >
+                                                  {item.condition}
                                                 </Badge>
                                               )}
                                             </div>
-                                            {item.brand && (
-                                              <span className="text-blue-600">
-                                                {item.brand}
-                                              </span>
-                                            )}
-                                            {item.color && (
-                                              <span className="text-orange-600">
-                                                {item.color}
-                                              </span>
-                                            )}
-                                            {item.condition !== "new" && (
-                                              <Badge
-                                                variant="outline"
-                                                className="text-xs"
-                                              >
-                                                {item.condition}
-                                              </Badge>
-                                            )}
                                           </div>
                                         </div>
                                       </div>
-                                    </div>
-                                  ))}
-                                  {bulkData.length > 5 && (
-                                    <div className="text-xs sm:text-sm text-gray-500 text-center p-2 bg-white rounded border-dashed border">
-                                      ...and {bulkData.length - 5} more products
-                                    </div>
-                                  )}
-                                </div>
+                                    ))}
+                                    {bulkData.length > 5 && (
+                                      <div className="text-xs sm:text-sm text-gray-500 text-center p-2 bg-white rounded border-dashed border">
+                                        ...and {bulkData.length - 5} more
+                                        products
+                                      </div>
+                                    )}
+                                  </div>
+                                )}
                               </div>
 
                               {isBulkProcessing ? (
