@@ -180,16 +180,21 @@ export function useUserAuth() {
 
         console.log("Creating new user:", newUser);
 
-        setAllUsers((prev) => {
-          const updatedUsers = [...prev, newUser];
-          console.log("Updated users array:", updatedUsers);
-          return updatedUsers;
-        });
+        // Immediately save to localStorage to ensure persistence
+        const updatedUsers = [...allUsers, newUser];
+        localStorage.setItem("allUsers", JSON.stringify(updatedUsers));
+        localStorage.setItem("currentUser", JSON.stringify(newUser));
 
+        // Update state
+        setAllUsers(updatedUsers);
         setCurrentUser(newUser);
         setIsSignedIn(true);
 
-        console.log("New user created successfully:", newUser);
+        console.log(
+          "New user saved to localStorage and state updated:",
+          newUser,
+        );
+        console.log("All users now:", updatedUsers);
 
         return { success: true, user: newUser };
       } catch (error) {

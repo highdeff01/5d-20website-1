@@ -108,9 +108,15 @@ const AuthSection: React.FC = () => {
           password: "",
         });
 
-        // Success! Navigate to dashboard immediately without blocking alert
+        // Verify user was saved
+        const savedUser = localStorage.getItem("currentUser");
+        console.log("Saved user in localStorage:", savedUser);
+
+        // Success! Navigate to dashboard
         console.log("Account created successfully, navigating to dashboard...");
-        navigate("/dashboard");
+        setTimeout(() => {
+          navigate("/dashboard");
+        }, 200); // Small delay to ensure state updates
       } else {
         const errorMessage =
           result?.error || "Failed to create account. Email may already exist.";
