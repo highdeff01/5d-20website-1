@@ -41,7 +41,7 @@ const PayPalCheckout: React.FC<PayPalCheckoutProps> = ({
   const [isProcessing, setIsProcessing] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
-  const [useDemo, setUseDemo] = useState(true); // Demo mode for development
+  const [useDemo, setUseDemo] = useState(true); // Always use demo mode for development
   const paypalRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -344,18 +344,35 @@ const PayPalCheckout: React.FC<PayPalCheckoutProps> = ({
             </Button>
           </div>
         ) : (
-          <div>
-            <div
-              id="paypal-button-container"
-              ref={paypalRef}
-              className="min-h-[50px]"
-            />
-            {isProcessing && (
-              <div className="text-center mt-3">
-                <Loader className="w-5 h-5 animate-spin mx-auto mb-2" />
-                <p className="text-sm text-gray-600">Processing payment...</p>
+          <div className="space-y-3">
+            <div className="bg-blue-50 border border-blue-200 rounded-lg p-3">
+              <div className="flex items-center space-x-2 text-blue-800">
+                <Shield className="w-4 h-4" />
+                <span className="text-sm font-medium">Development Mode</span>
               </div>
-            )}
+              <p className="text-xs text-blue-700 mt-1">
+                Real PayPal integration requires production setup. Using demo
+                mode for testing.
+              </p>
+            </div>
+
+            <Button
+              onClick={handleDemoPayment}
+              disabled={isProcessing}
+              className="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white"
+            >
+              {isProcessing ? (
+                <>
+                  <Loader className="w-4 h-4 mr-2 animate-spin" />
+                  Processing Demo Payment...
+                </>
+              ) : (
+                <>
+                  <CreditCard className="w-4 h-4 mr-2" />
+                  Demo: Pay with PayPal
+                </>
+              )}
+            </Button>
           </div>
         )}
 

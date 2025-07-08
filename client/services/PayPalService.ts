@@ -25,19 +25,32 @@ interface PayPalCheckoutOptions {
 }
 
 class PayPalService {
-  private static readonly PAYPAL_CLIENT_ID = "your-paypal-client-id"; // In production, use env vars
-  private static readonly PAYPAL_BASE_URL = "https://api.paypal.com"; // Use sandbox for testing
+  private static readonly PAYPAL_CLIENT_ID = "demo-client-id"; // Demo mode - not real PayPal
+  private static readonly PAYPAL_BASE_URL = "https://api.sandbox.paypal.com"; // Sandbox for testing
   private static readonly PAYMENTS_KEY = "paypalPayments";
+  private static readonly DEMO_MODE = true; // Set to true for development
 
   static initializePayPal(): Promise<any> {
     return new Promise((resolve, reject) => {
+      // In demo mode, don't load real PayPal SDK
+      if (this.DEMO_MODE) {
+        console.log("🧪 PayPal Demo Mode - Not loading real PayPal SDK");
+        resolve({
+          demo: true,
+          Buttons: () => ({
+            render: () => console.log("Demo PayPal buttons rendered"),
+          }),
+        });
+        return;
+      }
+
       // Check if PayPal SDK is already loaded
       if (window.paypal) {
         resolve(window.paypal);
         return;
       }
 
-      // Load PayPal SDK
+      // Load PayPal SDK (only in production)
       const script = document.createElement("script");
       script.src = `https://www.paypal.com/sdk/js?client-id=${this.PAYPAL_CLIENT_ID}&currency=USD`;
       script.onload = () => {
@@ -97,6 +110,14 @@ class PayPalService {
     onError: (error: any) => void,
   ): Promise<void> {
     try {
+      // In demo mode, don't render real PayPal buttons
+      if (this.DEMO_MODE) {
+        console.log(
+          "🧪 Demo mode - PayPal buttons not rendered. Use demo button instead.",
+        );
+        return;
+      }
+
       const paypal = await this.initializePayPal();
 
       paypal
