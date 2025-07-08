@@ -508,6 +508,102 @@ const AIMarketplace: React.FC = () => {
               </div>
             </TabsContent>
 
+            {/* Tag Along Tab */}
+            <TabsContent value="tagalong">
+              <div className="space-y-6">
+                <div className="text-center mb-6">
+                  <h2 className="text-2xl font-bold mb-2 flex items-center justify-center">
+                    <Users className="w-8 h-8 mr-3 text-pink-600" />
+                    Tag Along Requests
+                  </h2>
+                  <p className="text-gray-600">
+                    Request items from friends' stores with AI automation for
+                    the entire process
+                  </p>
+                </div>
+
+                <TagAlongManager />
+
+                <Card>
+                  <CardHeader>
+                    <CardTitle>🤖 AI-Powered Tag Along Features</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div className="bg-purple-50 p-4 rounded-lg">
+                        <h4 className="font-semibold text-sm mb-1 flex items-center">
+                          <Bot className="w-4 h-4 mr-1 text-purple-600" />
+                          Automatic Decision Making
+                        </h4>
+                        <p className="text-xs text-gray-600">
+                          AI analyzes requests and automatically
+                          approves/declines based on market data, relationship
+                          strength, and demand patterns
+                        </p>
+                      </div>
+
+                      <div className="bg-green-50 p-4 rounded-lg">
+                        <h4 className="font-semibold text-sm mb-1 flex items-center">
+                          <DollarSign className="w-4 h-4 mr-1 text-green-600" />
+                          Smart Commission Split
+                        </h4>
+                        <p className="text-xs text-gray-600">
+                          AI calculates optimal commission splits and handles
+                          automatic payments to requesters when sales complete
+                        </p>
+                      </div>
+
+                      <div className="bg-blue-50 p-4 rounded-lg">
+                        <h4 className="font-semibold text-sm mb-1 flex items-center">
+                          <Upload className="w-4 h-4 mr-1 text-blue-600" />
+                          File Sharing & Analysis
+                        </h4>
+                        <p className="text-xs text-gray-600">
+                          Share product images, specs, and references with AI
+                          content validation and automatic item recommendations
+                        </p>
+                      </div>
+
+                      <div className="bg-orange-50 p-4 rounded-lg">
+                        <h4 className="font-semibold text-sm mb-1 flex items-center">
+                          <RefreshCw className="w-4 h-4 mr-1 text-orange-600" />
+                          Automatic Issue Resolution
+                        </h4>
+                        <p className="text-xs text-gray-600">
+                          AI monitors for no-response situations, price changes,
+                          overcharges and automatically processes refunds or
+                          escalations
+                        </p>
+                      </div>
+
+                      <div className="bg-pink-50 p-4 rounded-lg">
+                        <h4 className="font-semibold text-sm mb-1 flex items-center">
+                          <Network className="w-4 h-4 mr-1 text-pink-600" />
+                          Friend Mode Integration
+                        </h4>
+                        <p className="text-xs text-gray-600">
+                          Automatically suggests tag along requests to your
+                          network based on aggressiveness level and successful
+                          patterns
+                        </p>
+                      </div>
+
+                      <div className="bg-yellow-50 p-4 rounded-lg">
+                        <h4 className="font-semibold text-sm mb-1 flex items-center">
+                          <Activity className="w-4 h-4 mr-1 text-yellow-600" />
+                          Real-time Processing
+                        </h4>
+                        <p className="text-xs text-gray-600">
+                          All requests, approvals, file sharing, and commission
+                          payments are processed in real-time with AI monitoring
+                        </p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </TabsContent>
+
             {/* AI Assistant Tab */}
             <TabsContent value="ai">
               <div className="text-center py-8">
