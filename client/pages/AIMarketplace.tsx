@@ -33,9 +33,11 @@ import EnhancedAIChat from "../components/EnhancedAIChat";
 import MultiUserChat from "../components/MultiUserChat";
 import SaleProgressTracker from "../components/SaleProgressTracker";
 import TagAlongManager from "../components/TagAlongManager";
+import OffersManager from "../components/OffersManager";
 import EnhancedAIService from "../services/EnhancedAIService";
 import DatabaseService from "../services/DatabaseService";
 import TagAlongService from "../services/TagAlongService";
+import OffersService from "../services/OffersService";
 
 const AIMarketplace: React.FC = () => {
   const { user, isSignedIn } = useUserAuth();
