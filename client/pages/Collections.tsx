@@ -351,6 +351,19 @@ const Collections: React.FC = () => {
               <Badge variant="secondary" className="text-purple-700">
                 {sortedCollections.length} Collections
               </Badge>
+              {loading && (
+                <Badge variant="outline" className="text-blue-600">
+                  Loading...
+                </Badge>
+              )}
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => window.location.reload()}
+                className="text-gray-600 hover:text-gray-800"
+              >
+                <RefreshCw className="w-4 h-4" />
+              </Button>
               {user && (
                 <div className="flex items-center space-x-2">
                   <Badge variant="outline" className="text-green-700">
