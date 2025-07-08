@@ -31,6 +31,14 @@ interface CollectionItem {
   dateAdded: string;
 }
 
+interface Subcategory {
+  id: string;
+  name: string;
+  description: string;
+  itemCount: number;
+  items: CollectionItem[];
+}
+
 interface Collection {
   id: string;
   name: string;
@@ -51,6 +59,8 @@ interface Collection {
   createdAt: string;
   updatedAt: string;
   items?: CollectionItem[];
+  isHierarchical?: boolean;
+  subcategories?: Subcategory[];
 }
 
 const CollectionDetail: React.FC = () => {
