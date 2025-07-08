@@ -5437,15 +5437,14 @@ export default function ProductUpload() {
                 </div>
               </div>
 
-              {/* Import Actions */}
-              <div className="flex space-x-4 pt-6 border-t">
-                <Button
-                  onClick={handleCSVImport}
-                  className="flex-1 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white"
-                >
-                  <Upload className="w-4 h-4 mr-2" />
-                  Import All {importStats?.totalProducts || 322} Products
-                </Button>
+              {/* CSV Import removed in production mode */}
+              <div className="pt-6 border-t">
+                <div className="text-center p-4 bg-gray-50 rounded-lg">
+                  <p className="text-gray-600">
+                    Production mode - Use the upload form above to add products
+                    manually
+                  </p>
+                </div>
                 <Button
                   variant="outline"
                   onClick={() => setShowCSVImport(false)}
