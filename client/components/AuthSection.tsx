@@ -18,6 +18,7 @@ const AuthSection: React.FC = () => {
     phone: "",
     password: "",
   });
+  const [isCreatingAccount, setIsCreatingAccount] = useState(false);
 
   const handleSignIn = () => {
     if (signInData.email && signInData.password) {
@@ -62,6 +63,8 @@ const AuthSection: React.FC = () => {
       alert("Please enter a valid email address");
       return;
     }
+
+    setIsCreatingAccount(true);
 
     try {
       // Use provided name or generate from email
