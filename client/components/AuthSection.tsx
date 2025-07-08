@@ -14,6 +14,7 @@ const AuthSection: React.FC = () => {
     firstName: "",
     lastName: "",
     email: "",
+    phone: "",
     password: "",
   });
 
@@ -39,34 +40,51 @@ const AuthSection: React.FC = () => {
   };
 
   const handleSignUp = () => {
-    if (
-      signUpData.firstName &&
-      signUpData.lastName &&
-      signUpData.email &&
-      signUpData.password
-    ) {
-      try {
-        const result = signUp(
-          `${signUpData.firstName} ${signUpData.lastName}`,
-          signUpData.email,
-          signUpData.password,
-          "free",
+    // Only email is required for basic signup
+    if (!signUpData.email) {
+      alert("Email is required to create an account");
+      return;
+    }
+
+    try {
+      // Use provided name or generate from email
+      const fullName =
+        signUpData.firstName && signUpData.lastName
+          ? `${signUpData.firstName} ${signUpData.lastName}`
+          : signUpData.firstName
+            ? signUpData.firstName
+            : signUpData.email.split("@")[0];
+
+      // Store form data for next page
+      const formData = {
+        name: fullName,
+        email: signUpData.email,
+        phone: signUpData.phone,
+        firstName: signUpData.firstName,
+        lastName: signUpData.lastName,
+        timestamp: new Date().toISOString(),
+      };
+      localStorage.setItem("userFormData", JSON.stringify(formData));
+
+      const result = signUp(
+        fullName,
+        signUpData.email,
+        signUpData.password || "defaultpass123", // Default password if not provided
+        "free",
+      );
+
+      if (result.success) {
+        alert("Account created successfully! You are now signed in.");
+        // Redirect to dashboard or profile completion
+        window.location.href = "/dashboard";
+      } else {
+        alert(
+          result.error || "Failed to create account. Email may already exist.",
         );
-        if (result.success) {
-          alert("Account created successfully! You are now signed in.");
-          window.location.reload();
-        } else {
-          alert(
-            result.error ||
-              "Failed to create account. Email may already exist.",
-          );
-        }
-      } catch (error) {
-        console.error("Signup error:", error);
-        alert("Failed to create account. Please try again.");
       }
-    } else {
-      alert("Please fill in all fields");
+    } catch (error) {
+      console.error("Signup error:", error);
+      alert("Failed to create account. Please try again.");
     }
   };
 
@@ -205,7 +223,7 @@ const AuthSection: React.FC = () => {
 
                 <div className="space-y-2">
                   <Label htmlFor="signUpEmail" className="text-pink-100">
-                    Email
+                    Email <span className="text-red-300">*</span>
                   </Label>
                   <Input
                     id="signUpEmail"
@@ -220,19 +238,38 @@ const AuthSection: React.FC = () => {
                 </div>
 
                 <div className="space-y-2">
+                  <Label htmlFor="signUpPhone" className="text-pink-100">
+                    Phone Number (optional)
+                  </Label>
+                  <Input
+                    id="signUpPhone"
+                    type="tel"
+                    placeholder="+1 (555) 123-4567"
+                    value={signUpData.phone}
+                    onChange={(e) =>
+                      setSignUpData({ ...signUpData, phone: e.target.value })
+                    }
+                    className="bg-white/20 border-white/30 text-white placeholder-pink-200"
+                  />
+                </div>
+
+                <div className="space-y-2">
                   <Label htmlFor="signUpPassword" className="text-pink-100">
-                    Password
+                    Password (optional)
                   </Label>
                   <Input
                     id="signUpPassword"
                     type="password"
-                    placeholder="Create a secure password"
+                    placeholder="Leave blank for quick signup"
                     value={signUpData.password}
                     onChange={(e) =>
                       setSignUpData({ ...signUpData, password: e.target.value })
                     }
                     className="bg-white/20 border-white/30 text-white placeholder-pink-200"
                   />
+                  <p className="text-xs text-pink-200/70">
+                    * Only email required • Add details later in your profile
+                  </p>
                 </div>
 
                 <Button
