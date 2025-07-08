@@ -74,6 +74,10 @@ const App = () => (
             <Route path="/admin/messages" element={<AIMessages />} />
             <Route path="/admin/test" element={<SystemTest />} />
             <Route path="/admin/monitoring" element={<MonitoringDashboard />} />
+            <Route
+              path="/admin/live-monitoring"
+              element={<LiveMonitoringDashboard />}
+            />
             <Route path="/ai-marketplace" element={<AIMarketplace />} />
             <Route path="/profile" element={<UserProfile />} />
             <Route path="/dashboard" element={<UserDashboard />} />
