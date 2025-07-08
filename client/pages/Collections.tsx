@@ -49,14 +49,16 @@ interface Collection {
 const Collections: React.FC = () => {
   const { user, allUsers, allProducts, isSignedIn } = useUserAuth();
   const [myCollections, setMyCollections] = useState<Collection[]>([]);
-  const [defaultCollections, setDefaultCollections] = useState<Collection[]>([]);
+  const [defaultCollections, setDefaultCollections] = useState<Collection[]>(
+    [],
+  );
   const [guestUploads, setGuestUploads] = useState<any[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
   const [selectedCategory, setSelectedCategory] = useState("all");
-  const [activeTab, setActiveTab] = useState<"my" | "default" | "all" | "guests">(
-    isSignedIn ? "my" : "all",
-  );
+  const [activeTab, setActiveTab] = useState<
+    "my" | "default" | "all" | "guests"
+  >(isSignedIn ? "my" : "all");
   const [sortBy, setSortBy] = useState("newest");
   const [loading, setLoading] = useState(true);
   const [aiRecommendations, setAiRecommendations] = useState<string[]>([]);
@@ -136,19 +138,16 @@ const Collections: React.FC = () => {
 
       // Load user collections through AI-enhanced service
       const userCollections = await UserDataService.getUserCollections(user.id);
-      setMyCollections(userCollections.filter(c => !c.isAdmin));
+      setMyCollections(userCollections.filter((c) => !c.isAdmin));
 
       // Generate AI recommendations
-      const recommendations = await UserDataService.aiService?.generateRecommendations(
-        user.id,
-        {
+      const recommendations =
+        (await UserDataService.aiService?.generateRecommendations(user.id, {
           pageHistory: session?.pageHistory || [],
           collections: userCollections,
-          preferences: session?.preferences || {}
-        }
-      ) || [];
+          preferences: session?.preferences || {},
+        })) || [];
       setAiRecommendations(recommendations);
-
     } catch (error) {
       console.error("Error loading user-specific data:", error);
     }
@@ -206,7 +205,7 @@ const Collections: React.FC = () => {
       await UserDataService.saveCollection(user.id, newCollection);
 
       // Update local state
-      setMyCollections(prev => [...prev, newCollection]);
+      setMyCollections((prev) => [...prev, newCollection]);
 
       return newCollection;
     } catch (error) {
@@ -228,8 +227,8 @@ const Collections: React.FC = () => {
       await UserDataService.saveCollection(user.id, updatedCollection);
 
       // Update local state
-      setMyCollections(prev =>
-        prev.map(c => c.id === collection.id ? updatedCollection : c)
+      setMyCollections((prev) =>
+        prev.map((c) => (c.id === collection.id ? updatedCollection : c)),
       );
     } catch (error) {
       console.error("Error saving collection:", error);
@@ -247,7 +246,7 @@ const Collections: React.FC = () => {
       case "all":
         return [...myCollections, ...defaultCollections];
       case "guests":
-        return guestUploads.map(upload => ({
+        return guestUploads.map((upload) => ({
           id: upload.id,
           name: upload.name,
           description: upload.description || "",
@@ -276,49 +275,6 @@ const Collections: React.FC = () => {
   const loadCollections = async () => {
     // This method is kept for any legacy calls
     await initializeCollections();
-        if (seller && products.length > 0) {
-          userCollections.push({
-            id: `user_collection_${sellerId}`,
-            name: `${seller.name}'s Collection`,
-            description: `Personal collection by ${seller.name} • ${products.length} items`,
-            image:
-              products[0].images?.[0] ||
-              "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=400&h=300&fit=crop",
-            itemCount: products.length,
-            creator: {
-              id: seller.id,
-              name: seller.name,
-              avatar:
-                seller.avatar ||
-                "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop&crop=face",
-              verified: seller.verified || false,
-            },
-            category: products[0].category?.toLowerCase() || "general",
-            tags: [...new Set(products.flatMap((p) => p.tags || []))],
-            isPublic: true,
-            likes: Math.floor(Math.random() * 20),
-            views: Math.floor(Math.random() * 100),
-            createdAt: seller.joinDate || new Date().toISOString(),
-            updatedAt: new Date().toISOString(),
-          });
-        }
-      });
-
-      console.log("User collections created:", userCollections.length);
-
-      // PRODUCTION MODE: No demo collections - only real user collections
-      const demoCollections: Collection[] = [];
-
-      // Combine user collections with minimal demo collections
-      const allCollections = [...userCollections, ...demoCollections];
-      console.log("Total collections loaded:", allCollections.length);
-
-      setCollections(allCollections);
-    } catch (error) {
-      console.error("Failed to load collections:", error);
-    } finally {
-      setLoading(false);
-    }
   };
 
   const filteredCollections = collections.filter((collection) => {
