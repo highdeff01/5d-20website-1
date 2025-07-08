@@ -46,8 +46,9 @@ import BackToTop from "@/components/BackToTop";
 
 export default function Auth() {
   const navigate = useNavigate();
-  const { signUp, signIn, isSignedIn } = useUserAuth();
+  const { signUp, signIn, isSignedIn, allUsers } = useUserAuth();
   const [isSignUpMode, setIsSignUpMode] = useState(true);
+  const [showDebug, setShowDebug] = useState(false);
   const [currentStep, setCurrentStep] = useState(1);
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
