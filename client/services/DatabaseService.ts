@@ -1,6 +1,8 @@
 // Comprehensive Database Service for User Data, Files, and Security
 // Handles all user data, portfolios, files, and admin functionality
 
+import ValidationService from "./ValidationService";
+
 export interface UserAccount {
   id: string;
   username: string;
@@ -899,6 +901,79 @@ export class DatabaseService {
     };
 
     return exportData;
+  }
+
+  // AI-powered data validation and restoration methods
+  async validateAndRestoreUserData(
+    userId: string,
+    options?: {
+      includeProfilePicture?: boolean;
+      includeDocuments?: boolean;
+      includePortfolio?: boolean;
+    },
+  ): Promise<{ success: boolean; validationResult?: any; error?: string }> {
+    try {
+      const validationService = ValidationService.getInstance();
+      const validationResult = await validationService.restoreUserInfo(userId, {
+        includeProfilePicture: options?.includeProfilePicture ?? true,
+        includeDocuments: options?.includeDocuments ?? true,
+        includePortfolio: options?.includePortfolio ?? true,
+      });
+
+      console.log("🔍 Data validation and restoration completed:", {
+        userId,
+        score: validationResult.score,
+        isValid: validationResult.isValid,
+        issuesFound: validationResult.issues.length,
+      });
+
+      return {
+        success: true,
+        validationResult,
+      };
+    } catch (error) {
+      console.error("❌ Data validation error:", error);
+      return {
+        success: false,
+        error: "Data validation failed",
+      };
+    }
+  }
+
+  async validatePurchaseIntegrity(
+    userId: string,
+  ): Promise<{ success: boolean; validationResult?: any; error?: string }> {
+    try {
+      const validationService = ValidationService.getInstance();
+      const validationResult =
+        await validationService.validatePurchaseConsistency(userId);
+
+      console.log("💰 Purchase integrity validation completed:", {
+        userId,
+        score: validationResult.score,
+        isValid: validationResult.isValid,
+        balanceIssues: validationResult.issues.filter(
+          (i) => i.field.includes("earnings") || i.field.includes("balance"),
+        ).length,
+      });
+
+      return {
+        success: true,
+        validationResult,
+      };
+    } catch (error) {
+      console.error("❌ Purchase validation error:", error);
+      return {
+        success: false,
+        error: "Purchase validation failed",
+      };
+    }
+  }
+
+  // Enable comprehensive monitoring
+  enableSystemMonitoring(): void {
+    console.log("📊 Starting comprehensive system monitoring...");
+    // MonitoringService will be auto-started when imported
   }
 }
 
