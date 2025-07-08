@@ -75,9 +75,22 @@ const Collections: React.FC = () => {
   ];
 
   useEffect(() => {
-    loadCollections();
+    initializeCollections();
     loadGuestUploads();
+
+    // Set up authentication monitoring
+    const interval = setInterval(() => {
+      checkAuthenticationAndRoute();
+    }, 5000);
+
+    return () => clearInterval(interval);
   }, []);
+
+  useEffect(() => {
+    if (user && isSignedIn) {
+      loadUserSpecificData();
+    }
+  }, [user, isSignedIn]);
 
   const loadGuestUploads = () => {
     try {
