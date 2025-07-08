@@ -2,7 +2,6 @@
 // Handles requests, approvals, file sharing, commissions, and automated AI decisions
 
 import DatabaseService, { UserAccount } from "./DatabaseService";
-import EnhancedAIService from "./EnhancedAIService";
 import TransactionProcessor from "./TransactionProcessor";
 import ValidationService from "./ValidationService";
 
@@ -192,7 +191,7 @@ class TagAlongService {
     - Description: ${requestData.description}
     - Max Price: ${requestData.maxPrice || "Not specified"}
     - Promotion Type: ${requestData.promotionType}
-    
+
     Provide analysis for:
     1. Likelihood of success
     2. Appropriate pricing/discount
