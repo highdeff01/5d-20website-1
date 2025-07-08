@@ -112,20 +112,7 @@ const UserSearch: React.FC = () => {
     }
   };
 
-          stats: {
-            followers: 2340,
-            following: 890,
-            listings: 156,
-            sales: 234,
-            rating: 4.9,
-            reviews: 187,
-          },
-          badges: ["Top Seller", "Eco-Friendly", "Vintage Expert"],
-          specialties: ["Vintage Clothing", "Accessories", "Designer Pieces"],
-          joinedDate: "2023-03-15",
-          lastActive: "2024-01-25T10:30:00Z",
-          isOnline: true,
-        },
+
         {
           id: "user_2",
           name: "Emma Davis",
