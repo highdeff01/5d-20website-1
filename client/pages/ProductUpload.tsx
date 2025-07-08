@@ -40,9 +40,6 @@ const ProductUpload: React.FC = () => {
     return null; // AuthGuard will handle the redirect
   }
 
-  // Load saved form data from authenticated user
-  const savedData = JSON.parse(localStorage.getItem("userFormData") || "{}");
-
   const [images, setImages] = useState<ProductImage[]>([]);
   const [dragOver, setDragOver] = useState(false);
   const [uploading, setUploading] = useState(false);
@@ -64,9 +61,9 @@ const ProductUpload: React.FC = () => {
       processingTime: "1-3",
     },
     sellerInfo: {
-      name: user?.name || savedData.name || "",
-      email: user?.email || savedData.email || "",
-      phone: user?.phone || savedData.phone || "",
+      name: user?.name || "",
+      email: user?.email || "",
+      phone: user?.phone || "",
       location: "",
     },
   });

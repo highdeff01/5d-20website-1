@@ -265,7 +265,7 @@ export default function LearnMore() {
               experience and boost your sales
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link to="/membership">
+              <Link to="/auth">
                 <Button className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white px-8 py-3 text-lg">
                   <Crown className="w-5 h-5 mr-2" />
                   Become a Member
