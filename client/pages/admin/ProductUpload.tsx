@@ -3187,10 +3187,27 @@ export default function ProductUpload() {
 
             const product: any = {};
 
-            // Map values to headers
-            headers.forEach((header, index) => {
-              product[header] = values[index] || "";
-            });
+            // Map values to headers - handle your specific CSV format
+            if (headers.length >= 12 && values.length >= 12) {
+              // Your specific format: ID, Type, Name, Description, Image, Category, Price, Code, Quantity, Available, Featured, Brand
+              product.id = values[0] || "";
+              product.type = values[1] || "";
+              product.name = values[2] || "";
+              product.description = values[3] || "";
+              product.images = values[4] || "";
+              product.category = values[5] || "";
+              product.price = values[6] || "";
+              product.code = values[7] || "";
+              product.quantity = values[8] || "";
+              product.available = values[9] || "";
+              product.featured = values[10] || "";
+              product.brand = values[11] || "";
+            } else {
+              // Fallback to header mapping
+              headers.forEach((header, index) => {
+                product[header] = values[index] || "";
+              });
+            }
 
             // Extract additional data from file path if available
             if (product.path || product.filepath || product.file_path) {
