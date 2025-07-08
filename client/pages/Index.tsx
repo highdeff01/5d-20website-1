@@ -96,7 +96,7 @@ function Index() {
 
       {/* Floating Elements */}
       <div className="fixed inset-0 pointer-events-none z-10">
-        <div className="lily-fall lily-1">���</div>
+        <div className="lily-fall lily-1">�����</div>
         <div className="lily-fall lily-2">🌺</div>
         <div className="lily-fall lily-3">🌻</div>
         <div className="lily-fall lily-4">🌷</div>
@@ -136,6 +136,20 @@ function Index() {
                 >
                   Collections
                 </Link>
+                <Link
+                  to="/users"
+                  className="text-gray-700 hover:text-purple-600 font-medium transition-colors"
+                >
+                  Users
+                </Link>
+                {isSignedIn && (
+                  <Link
+                    to="/offers"
+                    className="text-gray-700 hover:text-purple-600 font-medium transition-colors"
+                  >
+                    Offers
+                  </Link>
+                )}
                 <Link
                   to="/sell-products"
                   className="text-gray-700 hover:text-purple-600 font-medium transition-colors"
