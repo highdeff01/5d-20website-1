@@ -277,7 +277,7 @@ const Collections: React.FC = () => {
     await initializeCollections();
   };
 
-  const filteredCollections = collections.filter((collection) => {
+  const filteredCollections = getAllCollections().filter((collection) => {
     const matchesSearch = collection.name
       .toLowerCase()
       .includes(searchQuery.toLowerCase());
