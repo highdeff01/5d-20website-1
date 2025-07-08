@@ -100,13 +100,11 @@ export interface TagAlongStats {
 class TagAlongService {
   private static instance: TagAlongService;
   private requests: Map<string, TagAlongRequest> = new Map();
-  private aiService: EnhancedAIService;
   private transactionProcessor: TransactionProcessor;
   private validationService: ValidationService;
   private autoProcessingInterval: NodeJS.Timeout | null = null;
 
   private constructor() {
-    this.aiService = EnhancedAIService.getInstance();
     this.transactionProcessor = TransactionProcessor.getInstance();
     this.validationService = ValidationService.getInstance();
     this.startAutoProcessing();
