@@ -466,6 +466,9 @@ const AIMarketplace: React.FC = () => {
                         <li>• Automatic sale processing and forwarding</li>
                         <li>• 10+ sale status tracking with timelines</li>
                         <li>• Turn-based conversation management</li>
+                        <li>• Tag along requests with AI automation</li>
+                        <li>• Secure file sharing with content validation</li>
+                        <li>• Auto commission splits and refund processing</li>
                         <li>• Item similarity matching and recommendations</li>
                         <li>• User interest analysis and networking</li>
                         <li>• Automatic discount offers and negotiations</li>
