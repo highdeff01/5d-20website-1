@@ -349,7 +349,7 @@ export default function ProductUpload() {
           bag: "👜",
           belt: "👔",
           accessory: "💍",
-          heel: "���",
+          heel: "����",
           sneaker: "👟",
         },
       },
@@ -2352,6 +2352,169 @@ export default function ProductUpload() {
       );
     } catch (error) {
       console.error("Error adding products to collections:", error);
+    }
+  };
+
+  // Create hierarchical collection with subcategories
+  const createHierarchicalCollection = async (
+    mainFolder: string,
+    subFolders: { [subFolder: string]: Product[] },
+    userCollections: any[],
+  ) => {
+    const collectionId = `user_${user.id}_folder_${mainFolder.toLowerCase().replace(/[^a-z0-9]/g, "_")}_${Date.now()}`;
+
+    // Calculate total items across all subfolders
+    const totalItems = Object.values(subFolders).reduce(
+      (sum, items) => sum + items.length,
+      0,
+    );
+
+    // Create subcategories from subfolders
+    const subcategories = Object.entries(subFolders).map(
+      ([subFolder, items]) => ({
+        id: `${collectionId}_sub_${subFolder.toLowerCase().replace(/[^a-z0-9]/g, "_")}`,
+        name: subFolder === "main" ? "Main Items" : subFolder,
+        description: `${subFolder} items from ${mainFolder} folder`,
+        itemCount: items.length,
+        items: items.map((p) => ({
+          id: p.id,
+          name: p.name,
+          price: parseFloat(p.price.toString()),
+          image: Array.isArray(p.images) ? p.images[0] : p.images,
+          category: p.category,
+          description: p.description,
+          brand: p.brand,
+          dateAdded: new Date().toISOString(),
+          subCategory: subFolder,
+        })),
+      }),
+    );
+
+    // Create the main collection
+    const newCollection = {
+      id: collectionId,
+      name: `${mainFolder} Collection`,
+      description: `Collection created from ${mainFolder} folder with ${Object.keys(subFolders).length} subcategories`,
+      image: getCollectionImageByCategory(mainFolder),
+      itemCount: totalItems,
+      creator: {
+        id: user.id,
+        name: user.name || "User",
+        avatar: user.avatar || "",
+        verified: user.verified || false,
+      },
+      category: mainFolder.toLowerCase(),
+      tags: [mainFolder.toLowerCase(), "folder-import", "hierarchical"],
+      isPublic: false,
+      likes: 0,
+      views: 0,
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+      isHierarchical: true,
+      subcategories: subcategories,
+      items: subcategories.flatMap((sub) => sub.items), // All items for compatibility
+    };
+
+    // Save the hierarchical collection
+    await UserDataService.saveCollection(user.id, newCollection);
+
+    console.log(
+      `✅ Created hierarchical collection "${newCollection.name}" with ${totalItems} items across ${subcategories.length} subcategories`,
+    );
+  };
+
+  // Create traditional category-based collection
+  const createTraditionalCollection = async (
+    category: string,
+    categoryProducts: Product[],
+    userCollections: any[],
+  ) => {
+    const categoryCollectionMap: { [key: string]: string } = {
+      Jewelry: "jewelry",
+      Clothing: "clothing",
+      Beauty: "beauty",
+      Shoes: "shoes",
+      Accessories: "accessories",
+      Home: "home",
+    };
+
+    const collectionKey = categoryCollectionMap[category];
+    if (!collectionKey) return;
+
+    // Find or create collection for this category
+    let targetCollection = userCollections.find(
+      (c) =>
+        c.category === collectionKey ||
+        c.name.toLowerCase().includes(collectionKey) ||
+        c.id.includes(collectionKey),
+    );
+
+    if (!targetCollection) {
+      // Create new collection for this category
+      const newCollection = {
+        id: `user_${user.id}_${collectionKey}_${Date.now()}`,
+        name: `My ${category} Collection`,
+        description: `Personal ${category} collection with items from uploads`,
+        image: getCollectionImageByCategory(category),
+        itemCount: categoryProducts.length,
+        creator: {
+          id: user.id,
+          name: user.name || "User",
+          avatar: user.avatar || "",
+          verified: user.verified || false,
+        },
+        category: collectionKey,
+        tags: [collectionKey, "category-import", "personal"],
+        isPublic: false,
+        likes: 0,
+        views: 0,
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+        items: categoryProducts.map((p) => ({
+          id: p.id,
+          name: p.name,
+          price: parseFloat(p.price.toString()),
+          image: Array.isArray(p.images) ? p.images[0] : p.images,
+          category: p.category,
+          description: p.description,
+          brand: p.brand,
+          dateAdded: new Date().toISOString(),
+        })),
+      };
+
+      // Save the new collection
+      await UserDataService.saveCollection(user.id, newCollection);
+
+      console.log(
+        `✅ Created collection "${newCollection.name}" with ${categoryProducts.length} ${category} items`,
+      );
+    } else {
+      // Add items to existing collection
+      const existingItems = targetCollection.items || [];
+      const newItems = categoryProducts.map((p) => ({
+        id: p.id,
+        name: p.name,
+        price: parseFloat(p.price.toString()),
+        image: Array.isArray(p.images) ? p.images[0] : p.images,
+        category: p.category,
+        description: p.description,
+        brand: p.brand,
+        dateAdded: new Date().toISOString(),
+      }));
+
+      const updatedCollection = {
+        ...targetCollection,
+        items: [...existingItems, ...newItems],
+        itemCount: existingItems.length + newItems.length,
+        updatedAt: new Date().toISOString(),
+      };
+
+      // Save updated collection
+      await UserDataService.saveCollection(user.id, updatedCollection);
+
+      console.log(
+        `✅ Added ${newItems.length} ${category} items to existing collection "${targetCollection.name}"`,
+      );
     }
   };
 
@@ -4584,7 +4747,7 @@ export default function ProductUpload() {
                                 <span>Smart pricing based on category</span>
                               </div>
                               <div className="flex items-start space-x-2">
-                                <span className="text-blue-600">📝</span>
+                                <span className="text-blue-600">��</span>
                                 <span>Auto-generated descriptions</span>
                               </div>
                               <div className="flex items-start space-x-2">
