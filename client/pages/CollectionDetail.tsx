@@ -385,6 +385,69 @@ const CollectionDetail: React.FC = () => {
             </div>
           </div>
 
+          {/* Subcategory Filter - only show for hierarchical collections */}
+          {collection.isHierarchical && collection.subcategories && (
+            <div className="mb-6 p-4 bg-gray-50 rounded-lg">
+              <div className="flex items-center justify-between mb-3">
+                <h3 className="font-semibold text-gray-800">Subcategories</h3>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => setShowSubcategories(!showSubcategories)}
+                >
+                  {showSubcategories ? "Hide" : "Show"}
+                </Button>
+              </div>
+
+              {showSubcategories && (
+                <div className="flex flex-wrap gap-2">
+                  <Button
+                    variant={
+                      selectedSubcategory === "all" ? "default" : "outline"
+                    }
+                    size="sm"
+                    onClick={() => setSelectedSubcategory("all")}
+                    className="flex items-center space-x-2"
+                  >
+                    <Package className="w-4 h-4" />
+                    <span>All Items ({collection.itemCount})</span>
+                  </Button>
+
+                  {collection.subcategories.map((subcategory) => (
+                    <Button
+                      key={subcategory.id}
+                      variant={
+                        selectedSubcategory === subcategory.id
+                          ? "default"
+                          : "outline"
+                      }
+                      size="sm"
+                      onClick={() => setSelectedSubcategory(subcategory.id)}
+                      className="flex items-center space-x-2"
+                    >
+                      <div className="text-xs">📁</div>
+                      <span>
+                        {subcategory.name} ({subcategory.itemCount})
+                      </span>
+                    </Button>
+                  ))}
+                </div>
+              )}
+
+              {selectedSubcategory !== "all" && (
+                <div className="mt-3 p-3 bg-white rounded border">
+                  <div className="text-sm text-gray-600">
+                    {
+                      collection.subcategories.find(
+                        (sub) => sub.id === selectedSubcategory,
+                      )?.description
+                    }
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+
           {filteredItems.length === 0 ? (
             <div className="text-center py-12">
               <Package className="w-16 h-16 text-gray-300 mx-auto mb-4" />
