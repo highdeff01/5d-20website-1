@@ -107,7 +107,15 @@ const AIChat: React.FC<AIChatProps> = ({
         inputMessage,
       );
 
-      setMessages((prev) => [...prev, message]);
+      // Check if message already exists to prevent duplicates
+      setMessages((prev) => {
+        const existingMessage = prev.find((m) => m.id === message.id);
+        if (existingMessage) {
+          return prev; // Don't add duplicate
+        }
+        return [...prev, message];
+      });
+
       setInputMessage("");
 
       // Update suggestions based on response
