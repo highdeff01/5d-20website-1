@@ -1393,39 +1393,61 @@ function Index() {
                   Summer elegance with daisy embellishments
                 </p>
                 <span className="text-lg font-bold text-blue-600">$295</span>
-                <div className="flex space-x-2 mt-3">
-                  <Button
-                    onClick={() =>
-                      handleAddToCart({
-                        id: "blue-daisy-dress",
-                        name: "Blue Daisy Dress",
-                        price: 295,
-                        image:
-                          "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fc15060186fc94e5586b70291e8647e98?format=webp&width=800",
-                        category: "Clothing",
-                      })
-                    }
-                    className="flex-1 bg-blue-500 hover:bg-blue-600"
-                  >
-                    Add to Cart
-                  </Button>
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={() =>
-                      handleProductView({
-                        id: "blue-daisy-dress",
-                        name: "Blue Daisy Dress",
-                        price: 295,
-                        image:
-                          "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fc15060186fc94e5586b70291e8647e98?format=webp&width=800",
-                        category: "Clothing",
-                        badge: "New Addition",
-                      })
-                    }
-                  >
-                    Quick View
-                  </Button>
+                <div className="space-y-2 mt-3">
+                  <div className="flex space-x-2">
+                    <Button
+                      onClick={() =>
+                        handleAddToCart({
+                          id: "blue-daisy-dress",
+                          name: "Blue Daisy Dress",
+                          price: 295,
+                          image:
+                            "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fc15060186fc94e5586b70291e8647e98?format=webp&width=800",
+                          category: "Clothing",
+                        })
+                      }
+                      className="flex-1 bg-blue-500 hover:bg-blue-600"
+                    >
+                      Add to Cart
+                    </Button>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() =>
+                        handleProductView({
+                          id: "blue-daisy-dress",
+                          name: "Blue Daisy Dress",
+                          price: 295,
+                          image:
+                            "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fc15060186fc94e5586b70291e8647e98?format=webp&width=800",
+                          category: "Clothing",
+                          badge: "New Addition",
+                        })
+                      }
+                    >
+                      Quick View
+                    </Button>
+                  </div>
+                  <QuickPurchaseModal
+                    product={{
+                      id: "blue-daisy-dress",
+                      name: "Blue Daisy Dress",
+                      price: 295,
+                      images: [
+                        "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2Fc15060186fc94e5586b70291e8647e98?format=webp&width=800",
+                      ],
+                      description: "Summer elegance with daisy embellishments",
+                      category: "Clothing",
+                      condition: "new",
+                      sellerId: "seller_1",
+                      sellerName: "Fashion Boutique",
+                    }}
+                    onSuccess={(paymentDetails) => {
+                      console.log("Purchase successful!", paymentDetails);
+                      // Refresh page to show updated product status
+                      window.location.reload();
+                    }}
+                  />
                 </div>
               </CardContent>
             </Card>
