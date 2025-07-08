@@ -27,6 +27,7 @@ import AIMarketplace from "./pages/AIMarketplace";
 import Collections from "./pages/Collections";
 import UserSearch from "./pages/UserSearch";
 import ProductUpload from "./pages/ProductUpload";
+import LiveOffers from "./pages/LiveOffers";
 import Auth from "./pages/Auth";
 import SocialAccounts from "./pages/SocialAccounts";
 import ProductPage from "./pages/products/ProductPage";
@@ -92,6 +93,7 @@ const App = () => (
             <Route path="/collections" element={<Collections />} />
             <Route path="/users" element={<UserSearch />} />
             <Route path="/upload" element={<ProductUpload />} />
+            <Route path="/offers" element={<LiveOffers />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
