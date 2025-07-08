@@ -8,7 +8,15 @@ import MonitoringService from "./MonitoringService";
 
 export interface Transaction {
   id: string;
-  type: "purchase" | "sale" | "offer" | "refund" | "shipping" | "message";
+  type:
+    | "purchase"
+    | "sale"
+    | "offer"
+    | "refund"
+    | "shipping"
+    | "message"
+    | "tag_along"
+    | "commission";
   fromUserId: string;
   toUserId: string;
   amount?: number;
@@ -27,6 +35,7 @@ export interface Transaction {
   metadata: TransactionMetadata;
   validationLayers: ValidationResult[];
   businessLogic: BusinessLogicResult;
+  tagAlongData?: TagAlongTransactionData;
 }
 
 export interface ItemDetails {
@@ -39,6 +48,17 @@ export interface ItemDetails {
   condition: string;
   sellerId: string;
   isStoreItem: boolean;
+}
+
+export interface TagAlongTransactionData {
+  requestId: string;
+  originalPrice: number;
+  discountPercent: number;
+  commissionSplit: number;
+  requesterId: string;
+  friendId: string;
+  guestId: string;
+  automaticProcessing: boolean;
 }
 
 export interface TransactionMetadata {
