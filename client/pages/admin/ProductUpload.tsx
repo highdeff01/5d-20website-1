@@ -2965,17 +2965,33 @@ export default function ProductUpload() {
                                       className="text-xs sm:text-sm bg-white p-3 rounded border"
                                     >
                                       <div className="flex items-start space-x-3">
-                                        {item.images && item.images[0] && (
-                                          <img
-                                            src={item.images[0]}
-                                            alt={item.name}
-                                            className="w-12 h-12 object-cover rounded bg-gray-100"
-                                            style={{
-                                              filter:
-                                                "brightness(1) contrast(1) saturate(1)",
-                                              objectFit: "cover",
-                                            }}
-                                          />
+                                        {item.images && item.images[0] ? (
+                                          <div className="relative">
+                                            <img
+                                              src={item.images[0]}
+                                              alt={item.name}
+                                              className="w-20 h-20 object-cover rounded-lg bg-gray-100 border border-gray-200 shadow-sm"
+                                              style={{
+                                                filter:
+                                                  "brightness(1) contrast(1) saturate(1)",
+                                                objectFit: "cover",
+                                              }}
+                                            />
+                                            {item.confidence && (
+                                              <div className="absolute -top-1 -right-1 bg-green-500 text-white text-xs px-1 py-0.5 rounded-full">
+                                                {Math.round(
+                                                  item.confidence * 100,
+                                                )}
+                                                %
+                                              </div>
+                                            )}
+                                          </div>
+                                        ) : (
+                                          <div className="w-20 h-20 bg-gray-100 rounded-lg border border-gray-200 flex items-center justify-center">
+                                            <span className="text-gray-400 text-xs">
+                                              No Image
+                                            </span>
+                                          </div>
                                         )}
                                         <div className="flex-1 min-w-0">
                                           <div className="flex items-center space-x-2 mb-1">
