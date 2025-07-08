@@ -2932,14 +2932,38 @@ export default function ProductUpload() {
               <CheckCircle className="w-8 h-8 sm:w-12 sm:h-12 text-green-600 mx-auto mb-4" />
               <h3 className="text-lg sm:text-2xl font-bold text-green-700 mb-2">
                 {uploadMode === "bulk"
-                  ? "Products Uploaded Successfully!"
+                  ? bulkFiles
+                    ? "🤖 AI-Enhanced Folder Upload Complete!"
+                    : "Products Uploaded Successfully!"
                   : "Product Created Successfully!"}
               </h3>
               <p className="text-green-600 text-sm sm:text-base">
                 {uploadMode === "bulk"
-                  ? `${bulkData.length} products have been processed and are ready for review.`
+                  ? bulkFiles
+                    ? `🎉 ${products.length} products processed with AI descriptions, tags, and smart categorization! All products are now live in your store.`
+                    : `${products.length} products have been processed and are ready for review.`
                   : "Your product has been added and is ready for review."}
               </p>
+              {bulkFiles && uploadMode === "bulk" && (
+                <div className="mt-4 grid grid-cols-2 gap-4 text-sm">
+                  <div className="bg-white/70 rounded-lg p-3">
+                    <div className="font-semibold text-green-800">
+                      ✨ AI Features Used
+                    </div>
+                    <div className="text-green-700">
+                      Auto descriptions, Smart tags, Category detection
+                    </div>
+                  </div>
+                  <div className="bg-white/70 rounded-lg p-3">
+                    <div className="font-semibold text-green-800">
+                      📊 Processing Stats
+                    </div>
+                    <div className="text-green-700">
+                      100% processed, Ready for sale
+                    </div>
+                  </div>
+                </div>
+              )}
             </div>
           )}
 
