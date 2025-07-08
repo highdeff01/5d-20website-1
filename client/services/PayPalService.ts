@@ -26,7 +26,7 @@ interface PayPalCheckoutOptions {
 
 class PayPalService {
   private static readonly PAYPAL_CLIENT_ID =
-    process.env.PAYPAL_CLIENT_ID ||
+    import.meta.env.VITE_PAYPAL_CLIENT_ID ||
     "AYGb7zMgMbFP8kgVRw0uKQz5QbFkNHYhEJz4A0DpNwO8QV2z3KlJZKWDT8yU9vBF"; // Production client ID
   private static readonly PAYPAL_BASE_URL = "https://api.paypal.com"; // Production URL
   private static readonly PAYMENTS_KEY = "paypalPayments";
