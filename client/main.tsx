@@ -82,6 +82,7 @@ const App = () => (
             <Route path="/ai-marketplace" element={<AIMarketplace />} />
             <Route path="/profile" element={<UserProfile />} />
             <Route path="/dashboard" element={<UserDashboard />} />
+            <Route path="/settings" element={<UserSettings />} />
             <Route path="/social-accounts" element={<SocialAccounts />} />
             <Route path="/product/:productId" element={<ProductPage />} />
             <Route path="/about" element={<AboutUs />} />
