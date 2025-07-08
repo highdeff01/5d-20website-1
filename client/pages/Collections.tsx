@@ -127,10 +127,8 @@ const Collections: React.FC = () => {
 
       console.log("User collections created:", userCollections.length);
 
-      // Only show demo collections if no user collections exist and user is not signed in
-      const demoCollections: Collection[] =
-        userCollections.length === 0 && !user
-          ? [
+      // PRODUCTION MODE: No demo collections - only real user collections
+      const demoCollections: Collection[] = [];
               {
                 id: "col_1",
                 name: "Vintage Elegance",
