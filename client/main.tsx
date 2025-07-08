@@ -18,6 +18,7 @@ import ProductUpload from "./pages/admin/ProductUpload";
 import UserManagement from "./pages/admin/UserManagement";
 import UserProfile from "./pages/UserProfile";
 import UserDashboard from "./pages/UserDashboard";
+import MonitoringDashboard from "./pages/MonitoringDashboard";
 import Auth from "./pages/Auth";
 import SocialAccounts from "./pages/SocialAccounts";
 import ProductPage from "./pages/products/ProductPage";
