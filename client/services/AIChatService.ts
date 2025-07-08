@@ -686,8 +686,12 @@ export class AIChatService {
       throw new Error("Session not found");
     }
 
+    // Generate unique ID with session and message count to prevent duplicates
+    const messageCount = session.messages.length;
+    const uniqueId = `msg_${sessionId}_${Date.now()}_${messageCount}_${Math.random().toString(36).substr(2, 8)}`;
+
     const message: ChatMessage = {
-      id: `msg_${Date.now()}_${Math.random().toString(36).substr(2, 8)}`,
+      id: uniqueId,
       userId: messageData.userId!,
       userRole: messageData.userRole!,
       content: messageData.content!,
@@ -699,8 +703,22 @@ export class AIChatService {
       priority: messageData.priority!,
     };
 
-    session.messages.push(message);
-    return message;
+    // Check if this message already exists to prevent duplicates
+    const existingMessage = session.messages.find(
+      (m) =>
+        m.content === message.content &&
+        m.userId === message.userId &&
+        Math.abs(
+          new Date(m.timestamp).getTime() -
+            new Date(message.timestamp).getTime(),
+        ) < 1000,
+    );
+
+    if (!existingMessage) {
+      session.messages.push(message);
+    }
+
+    return existingMessage || message;
   }
 
   private startMessageFiltering(): void {
