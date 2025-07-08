@@ -53,6 +53,7 @@ const App = () => (
       <AppInitializer>
         <Toaster />
         <Sonner />
+        <LiveModeToggle />
         <BrowserRouter>
           <Routes>
             <Route path="/" element={<Index />} />
