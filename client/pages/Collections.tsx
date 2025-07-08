@@ -310,6 +310,48 @@ const Collections: React.FC = () => {
 
       {/* Search and Filters */}
       <section className="container mx-auto px-6 py-8">
+        {/* Tabs */}
+        <div className="bg-white rounded-2xl shadow-sm border border-gray-200 mb-6">
+          <div className="border-b border-gray-200">
+            <nav className="flex">
+              <button
+                onClick={() => setActiveTab("all")}
+                className={`py-4 px-6 text-sm font-medium border-b-2 transition-colors ${
+                  activeTab === "all"
+                    ? "border-purple-500 text-purple-600"
+                    : "border-transparent text-gray-500 hover:text-gray-700"
+                }`}
+              >
+                All Collections (
+                {sortedCollections.length +
+                  guestUploads.filter((u) => u.status === "active").length}
+                )
+              </button>
+              <button
+                onClick={() => setActiveTab("members")}
+                className={`py-4 px-6 text-sm font-medium border-b-2 transition-colors ${
+                  activeTab === "members"
+                    ? "border-purple-500 text-purple-600"
+                    : "border-transparent text-gray-500 hover:text-gray-700"
+                }`}
+              >
+                Member Collections ({sortedCollections.length})
+              </button>
+              <button
+                onClick={() => setActiveTab("guests")}
+                className={`py-4 px-6 text-sm font-medium border-b-2 transition-colors ${
+                  activeTab === "guests"
+                    ? "border-purple-500 text-purple-600"
+                    : "border-transparent text-gray-500 hover:text-gray-700"
+                }`}
+              >
+                Guest Quick Sales (
+                {guestUploads.filter((u) => u.status === "active").length})
+              </button>
+            </nav>
+          </div>
+        </div>
+
         <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-6 mb-8">
           <div className="grid grid-cols-1 lg:grid-cols-4 gap-4">
             {/* Search */}
