@@ -92,6 +92,78 @@ const Collections: React.FC = () => {
     }
   }, [user, isSignedIn]);
 
+  // Check authentication and route appropriately
+  const checkAuthenticationAndRoute = async () => {
+    const currentUser = localStorage.getItem("currentUser");
+    const parsedUser = currentUser ? JSON.parse(currentUser) : null;
+
+    if (parsedUser && !user) {
+      // User logged in but state not updated
+      window.location.reload();
+    } else if (!parsedUser && user) {
+      // User logged out
+      setActiveTab("all");
+      setMyCollections([]);
+    }
+  };
+
+  // Initialize collections with AI integration
+  const initializeCollections = async () => {
+    try {
+      setLoading(true);
+
+      // Load default collections
+      await loadDefaultCollections();
+
+      // If user is signed in, load their specific data
+      if (user && isSignedIn) {
+        await loadUserSpecificData();
+      }
+
+      setLoading(false);
+    } catch (error) {
+      console.error("Error initializing collections:", error);
+      setLoading(false);
+    }
+  };
+
+  // Load user-specific data through UserDataService
+  const loadUserSpecificData = async () => {
+    if (!user?.id) return;
+
+    try {
+      // Get session data
+      const session = UserDataService.getSession();
+      setSessionData(session);
+
+      // Load user collections through AI-enhanced service
+      const userCollections = await UserDataService.getUserCollections(user.id);
+      setMyCollections(userCollections.filter((c) => !c.isAdmin));
+
+      // Generate AI recommendations
+      const recommendations =
+        (await UserDataService.aiService?.generateRecommendations(user.id, {
+          pageHistory: session?.pageHistory || [],
+          collections: userCollections,
+          preferences: session?.preferences || {},
+        })) || [];
+      setAiRecommendations(recommendations);
+    } catch (error) {
+      console.error("Error loading user-specific data:", error);
+    }
+  };
+
+  // Load default/admin collections
+  const loadDefaultCollections = async () => {
+    try {
+      const defaultColls = await UserDataService.loadDefaultCollections();
+      setDefaultCollections(defaultColls);
+    } catch (error) {
+      console.error("Error loading default collections:", error);
+      setDefaultCollections([]);
+    }
+  };
+
   const loadGuestUploads = () => {
     try {
       const savedGuestUploads = localStorage.getItem("guestUploads");
