@@ -90,16 +90,19 @@ export default function Auth() {
             You're all set to explore the marketplace.
           </p>
           <div className="space-y-3">
-            <Link to="/dashboard">
-              <Button className="w-full bg-green-600 text-white">
-                Go to Dashboard
-              </Button>
-            </Link>
-            <Link to="/">
-              <Button variant="outline" className="w-full">
-                Back to Home
-              </Button>
-            </Link>
+            <Button
+              className="w-full bg-green-600 text-white"
+              onClick={() => navigate("/dashboard")}
+            >
+              Go to Dashboard
+            </Button>
+            <Button
+              variant="outline"
+              className="w-full"
+              onClick={() => navigate("/")}
+            >
+              Back to Home
+            </Button>
           </div>
         </div>
       </div>
