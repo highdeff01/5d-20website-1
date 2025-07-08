@@ -140,7 +140,7 @@ const Collections: React.FC = () => {
                   "https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=400&h=300&fit=crop",
                 itemCount: 24,
                 creator: {
-                  id: "user_1",
+                  id: "demo",
                   name: "Sarah Johnson",
                   avatar:
                     "https://images.unsplash.com/photo-1494790108755-2616b2e43c6c?w=100&h=100&fit=crop&crop=face",
@@ -387,7 +387,8 @@ const Collections: React.FC = () => {
                     : "border-transparent text-gray-500 hover:text-gray-700"
                 }`}
               >
-                Member Collections ({sortedCollections.length})
+                Member Collections (
+                {collections.filter((c) => c.creator.id !== "demo").length})
               </button>
               <button
                 onClick={() => setActiveTab("guests")}
