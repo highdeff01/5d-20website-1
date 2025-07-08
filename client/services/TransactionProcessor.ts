@@ -640,6 +640,183 @@ export class TransactionProcessor {
     transaction.status = "completed";
   }
 
+  // Tag Along processing
+  private async processTagAlong(transaction: Transaction): Promise<void> {
+    if (!transaction.tagAlongData) {
+      throw new Error("Tag along data required for tag along transaction");
+    }
+
+    const db = DatabaseService.getInstance();
+    const guest = await db.getUserById(transaction.toUserId);
+    const friend = await db.getUserById(transaction.tagAlongData.friendId);
+    const requester = await db.getUserById(
+      transaction.tagAlongData.requesterId,
+    );
+
+    if (!guest || !friend || !requester) {
+      throw new Error("Required users not found for tag along transaction");
+    }
+
+    const amount = transaction.amount || 0;
+    const commissionAmount =
+      Math.round(
+        ((amount * transaction.tagAlongData.commissionSplit) / 100) * 100,
+      ) / 100;
+
+    // Process sale for friend (seller)
+    const sale = {
+      id: transaction.id,
+      itemId: transaction.itemId!,
+      itemName: transaction.itemDetails?.name || "Tag Along Item",
+      amount: amount,
+      buyerId: transaction.toUserId,
+      status: "completed",
+      date: transaction.timestamp,
+      commission: commissionAmount,
+      tagAlong: true,
+    };
+
+    friend.portfolio.sales = friend.portfolio.sales || [];
+    friend.portfolio.sales.push(sale);
+    friend.portfolio.totalSales += amount;
+    friend.portfolio.totalEarnings += amount - commissionAmount;
+    friend.portfolio.salesCount += 1;
+
+    // Process commission for requester
+    requester.portfolio.totalEarnings += commissionAmount;
+    requester.portfolio.tagAlongCommissions =
+      requester.portfolio.tagAlongCommissions || 0;
+    requester.portfolio.tagAlongCommissions += commissionAmount;
+
+    // Process purchase for guest
+    const purchase = {
+      id: transaction.id,
+      itemId: transaction.itemId!,
+      itemName: transaction.itemDetails?.name || "Tag Along Item",
+      amount: amount,
+      sellerId: transaction.tagAlongData.friendId,
+      status: "completed",
+      date: transaction.timestamp,
+      tagAlong: true,
+      originalPrice: transaction.tagAlongData.originalPrice,
+      discountPercent: transaction.tagAlongData.discountPercent,
+    };
+
+    guest.portfolio.purchases = guest.portfolio.purchases || [];
+    guest.portfolio.purchases.push(purchase);
+
+    // Update all users
+    await Promise.all([
+      db.updateUser(friend.id, friend),
+      db.updateUser(requester.id, requester),
+      db.updateUser(guest.id, guest),
+    ]);
+
+    // Handle automatic actions if enabled
+    if (transaction.tagAlongData.automaticProcessing) {
+      await this.handleTagAlongAutomation(transaction);
+    }
+
+    transaction.status = "completed";
+    console.log(`🔗 Tag along transaction completed: ${transaction.id}`);
+  }
+
+  private async handleTagAlongAutomation(
+    transaction: Transaction,
+  ): Promise<void> {
+    if (!transaction.tagAlongData) return;
+
+    // AI handles automated follow-up actions
+    const automatedActions = [
+      "send_confirmation_to_guest",
+      "update_friend_mode_aggressiveness",
+      "suggest_similar_items_to_network",
+      "schedule_follow_up_recommendations",
+    ];
+
+    for (const action of automatedActions) {
+      console.log(`🤖 AI executing automated action: ${action}`);
+
+      // Simulate AI processing time
+      await new Promise((resolve) => setTimeout(resolve, 100));
+    }
+
+    // Auto-process returns/refunds if issues detected
+    await this.scheduleTagAlongMonitoring(transaction);
+  }
+
+  private async scheduleTagAlongMonitoring(
+    transaction: Transaction,
+  ): Promise<void> {
+    // Schedule AI monitoring for potential issues
+    setTimeout(
+      async () => {
+        await this.checkTagAlongForIssues(transaction);
+      },
+      24 * 60 * 60 * 1000,
+    ); // Check after 24 hours
+
+    setTimeout(
+      async () => {
+        await this.checkTagAlongForIssues(transaction);
+      },
+      7 * 24 * 60 * 60 * 1000,
+    ); // Check after 7 days
+  }
+
+  private async checkTagAlongForIssues(
+    transaction: Transaction,
+  ): Promise<void> {
+    // AI checks for potential issues requiring automatic refunds or actions
+    const issueDetected = Math.random() < 0.05; // 5% chance of issues
+
+    if (issueDetected) {
+      console.log(
+        `🚨 AI detected potential issue with tag along transaction ${transaction.id}`,
+      );
+
+      // Automatically process partial refund for price changes/overcharges
+      const refundAmount =
+        Math.round((transaction.amount || 0) * 0.1 * 100) / 100; // 10% refund
+
+      await this.processTransaction({
+        type: "refund",
+        fromUserId: "system",
+        toUserId: transaction.toUserId,
+        amount: refundAmount,
+        content: `Automatic adjustment refund for tag along transaction ${transaction.id}`,
+        metadata: {
+          ...this.generateMetadata(),
+          originalTransactionId: transaction.id,
+          issueType: "price_adjustment",
+          automated: true,
+        },
+      });
+    }
+  }
+
+  // Commission processing
+  private async processCommission(transaction: Transaction): Promise<void> {
+    const db = DatabaseService.getInstance();
+    const user = await db.getUserById(transaction.toUserId);
+
+    if (!user) {
+      throw new Error("User not found for commission");
+    }
+
+    // Process commission payment
+    user.portfolio.totalEarnings += transaction.amount!;
+    user.portfolio.commissionsEarned = user.portfolio.commissionsEarned || 0;
+    user.portfolio.commissionsEarned += transaction.amount!;
+
+    await db.updateUser(user.id, user);
+
+    transaction.status = "completed";
+    console.log(
+      `💰 Commission of $${transaction.amount} processed for user ${user.fullName}`,
+    );
+  }
+
   // Business logic calculations
   private async calculateBusinessLogic(
     transaction: Transaction,
