@@ -181,6 +181,13 @@ export default function Auth() {
       // Use the same signup system as AuthSection
       const fullName = `${formData.firstName} ${formData.lastName}`;
 
+      console.log("=== Auth.tsx SignUp Process ===");
+      console.log("Form data:", formData);
+      console.log("Full name:", fullName);
+      console.log("Email:", formData.email);
+      console.log("Password:", formData.password ? "[PRESENT]" : "[MISSING]");
+      console.log("signUp function available:", typeof signUp);
+
       console.log("Creating account with useUserAuth signup...");
       const result = signUp(
         fullName,
@@ -190,6 +197,8 @@ export default function Auth() {
       );
 
       console.log("SignUp result from useUserAuth:", result);
+      console.log("Result success:", result?.success);
+      console.log("Result error:", result?.error);
 
       if (result && result.success) {
         console.log("✅ User created successfully:", result.user);
