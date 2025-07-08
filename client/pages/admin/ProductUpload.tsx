@@ -2118,11 +2118,37 @@ export default function ProductUpload() {
   const handleFolderUpload = async (files: FileList) => {
     if (!files || files.length === 0) return;
 
+    const imageFiles = Array.from(files).filter((file) =>
+      file.type.startsWith("image/"),
+    );
+
+    if (imageFiles.length === 0) {
+      alert(
+        "No image files found in the selected folder. Please select a folder containing image files.",
+      );
+      return;
+    }
+
+    console.log(
+      `🚀 Starting AI-enhanced folder upload with ${imageFiles.length} images...`,
+    );
+
     try {
       setBulkFiles(files);
       setSelectedFiles([]); // Clear any previous single file selection
       setIsBulkProcessing(true);
       setBulkUploadProgress(0);
+
+      // Show immediate feedback
+      const startNotification = document.createElement("div");
+      startNotification.innerHTML = `
+        <div style="position: fixed; top: 20px; right: 20px; background: #8B5CF6; color: white; padding: 16px 24px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); z-index: 10000; max-width: 400px;">
+          <div style="font-weight: bold; margin-bottom: 8px;">🤖 AI Processing Started!</div>
+          <div style="font-size: 14px; opacity: 0.9;">Processing ${imageFiles.length} images with AI enhancement...</div>
+        </div>
+      `;
+      document.body.appendChild(startNotification);
+      setTimeout(() => startNotification.remove(), 4000);
 
       const data = await processFolderUpload(files);
 
@@ -2136,7 +2162,12 @@ export default function ProductUpload() {
       setBulkData(data);
       setIsBulkProcessing(false);
       setBulkUploadProgress(100);
+
+      console.log(
+        `✅ Folder upload complete: ${data.length} products processed and ready!`,
+      );
     } catch (error) {
+      console.error("❌ Folder upload failed:", error);
       alert(
         error instanceof Error ? error.message : "Failed to process folder",
       );
