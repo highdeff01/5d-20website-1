@@ -227,9 +227,9 @@ const ProductUpload: React.FC = () => {
             processingTime: "1-3",
           },
           sellerInfo: {
-            name: user?.name || savedData.name || "",
-            email: user?.email || savedData.email || "",
-            phone: user?.phone || savedData.phone || "",
+            name: user?.name || "",
+            email: user?.email || "",
+            phone: user?.phone || "",
             location: "",
           },
         });
