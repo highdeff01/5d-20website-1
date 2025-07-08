@@ -107,11 +107,10 @@ const AuthSection: React.FC = () => {
           phone: "",
           password: "",
         });
-        alert("Account created successfully! You are now signed in.");
-        // Use React Router navigation for proper routing
-        setTimeout(() => {
-          navigate("/dashboard");
-        }, 100);
+
+        // Success! Navigate to dashboard immediately without blocking alert
+        console.log("Account created successfully, navigating to dashboard...");
+        navigate("/dashboard");
       } else {
         const errorMessage =
           result?.error || "Failed to create account. Email may already exist.";
@@ -123,6 +122,8 @@ const AuthSection: React.FC = () => {
       alert(
         "Failed to create account. Please try again. Error: " + error.message,
       );
+    } finally {
+      setIsCreatingAccount(false);
     }
   };
 
@@ -313,9 +314,12 @@ const AuthSection: React.FC = () => {
                 <Button
                   className="w-full bg-gradient-to-r from-green-500 to-emerald-500 hover:from-green-600 hover:to-emerald-600 text-white font-semibold py-3"
                   onClick={handleSignUp}
+                  disabled={isCreatingAccount}
                 >
                   <Star className="w-4 h-4 mr-2" />
-                  Create Account & Start Selling
+                  {isCreatingAccount
+                    ? "Creating Account..."
+                    : "Create Account & Start Selling"}
                 </Button>
 
                 <div className="text-center text-pink-200 text-xs">
