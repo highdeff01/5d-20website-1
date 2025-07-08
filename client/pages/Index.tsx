@@ -258,12 +258,6 @@ function Index() {
                       Sign Up
                     </Button>
                   </div>
-                ) : (
-                  <Link to="/dashboard">
-                    <Button className="bg-gradient-to-r from-purple-600 to-pink-600 text-white">
-                      Dashboard
-                    </Button>
-                  </Link>
                 )}
                 <button
                   onClick={() => {
