@@ -255,7 +255,7 @@ const Collections: React.FC = () => {
                   "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=400&h=300&fit=crop",
                 itemCount: 19,
                 creator: {
-                  id: "user_6",
+                  id: "demo",
                   name: "Isabella Brown",
                   avatar:
                     "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face",
