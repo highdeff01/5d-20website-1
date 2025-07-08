@@ -64,12 +64,16 @@ function UserDashboard() {
     console.log("UserDashboard - localStorage currentUser:", savedUser);
   }, [isSignedIn, currentUser]);
 
-  // Redirect if not signed in
+  // Redirect if not signed in - but wait a moment for auth to load
   useEffect(() => {
-    if (!isSignedIn && !currentUser) {
-      console.log("No user found, redirecting to auth...");
-      navigate("/auth");
-    }
+    const timer = setTimeout(() => {
+      if (!isSignedIn && !currentUser) {
+        console.log("No user found after delay, redirecting to auth...");
+        navigate("/auth");
+      }
+    }, 100);
+
+    return () => clearTimeout(timer);
   }, [isSignedIn, currentUser, navigate]);
 
   useEffect(() => {
