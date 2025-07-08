@@ -54,6 +54,7 @@ import AIChat from "../components/AIChat";
 import BackToTop from "@/components/BackToTop";
 
 export default function UserProfile() {
+  const navigate = useNavigate();
   const { user, updateUser, isSignedIn } = useUserAuth();
   const [activeTab, setActiveTab] = useState("activation");
   const [isEditing, setIsEditing] = useState(false);
