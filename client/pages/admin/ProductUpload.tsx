@@ -7816,9 +7816,73 @@ export default function ProductUpload() {
                   {/* Download Options */}
                   <div className="space-y-4">
                     <h4 className="font-semibold text-gray-800">
-                      📥 Download Reports
+                      📥 Download Reports & Enhanced Data
                     </h4>
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+                      {/* Enhanced CSV with all AI data */}
+                      <Button
+                        onClick={() => {
+                          const enhancedCSVContent = [
+                            // Comprehensive headers including all AI-extracted data
+                            "name,price,original_price,category,description,brand,color,size,material,condition,tags,images,extracted_brand,extracted_color,extracted_size,extracted_material,extracted_price,extracted_dimensions,extracted_category,ai_keywords,ai_confidence,data_source,image_matches,filename,path,file_size,last_modified",
+                            // Map all processed items with full data
+                            ...mappingResults
+                              .filter((r) => r.userChoice !== "skip")
+                              .map((result) => {
+                                const item = result.csvItem;
+                                return [
+                                  `"${item.name}"`,
+                                  item.price || "",
+                                  item.originalprice ||
+                                    item.original_price ||
+                                    "",
+                                  item.extractedCategory || item.category || "",
+                                  `"${item.description || `${item.name} - Premium ${item.category} item`}"`,
+                                  item.extractedBrand || item.brand || "",
+                                  item.extractedColor || item.color || "",
+                                  item.extractedSize || item.size || "",
+                                  item.extractedMaterial || item.material || "",
+                                  item.extractedCondition ||
+                                    item.condition ||
+                                    "new",
+                                  `"${typeof item.tags === "string" ? item.tags : (item.aiKeywords || []).join("|")}"`,
+                                  `"${item.matchedImages ? item.matchedImages.map((img) => img.url).join("|") : item.images || ""}"`,
+                                  item.extractedBrand || "",
+                                  item.extractedColor || "",
+                                  item.extractedSize || "",
+                                  item.extractedMaterial || "",
+                                  item.extractedPrice || "",
+                                  item.extractedDimensions || "",
+                                  item.extractedCategory || "",
+                                  `"${(item.aiKeywords || []).join("|")}"`,
+                                  item.aiConfidence ||
+                                    item.combinedConfidence ||
+                                    0.7,
+                                  item.dataSource || "csv",
+                                  item.imageMatches || 0,
+                                  item.filename || "",
+                                  item.path || "",
+                                  item.fileSize || "",
+                                  item.lastModified || new Date().toISOString(),
+                                ].join(",");
+                              }),
+                          ].join("\n");
+
+                          const blob = new Blob([enhancedCSVContent], {
+                            type: "text/csv",
+                          });
+                          const url = URL.createObjectURL(blob);
+                          const a = document.createElement("a");
+                          a.href = url;
+                          a.download = `enhanced-products-${new Date().toISOString().split("T")[0]}.csv`;
+                          a.click();
+                          URL.revokeObjectURL(url);
+                        }}
+                        className="bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white flex items-center justify-center"
+                      >
+                        <Download className="w-4 h-4 mr-2" />
+                        🤖 Enhanced CSV
+                      </Button>
                       <Button
                         variant="outline"
                         onClick={() => {
