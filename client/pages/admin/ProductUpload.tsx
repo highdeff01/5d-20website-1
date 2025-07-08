@@ -1777,8 +1777,23 @@ export default function ProductUpload() {
       console.log(
         `✅ CSV processed: ${enhancedData.length} items with expectancy mapping`,
       );
+
+      // Show success message with details
+      if (enhancedData.length > 0) {
+        const mappedCount = enhancedData.filter(
+          (item) => item.expectancyMapped,
+        ).length;
+        console.log(
+          `📊 Mapping results: ${mappedCount}/${enhancedData.length} items mapped to expectancy categories`,
+        );
+      }
     } catch (error) {
-      alert(error instanceof Error ? error.message : "Failed to parse file");
+      console.error("CSV processing error:", error);
+      const errorMessage =
+        error instanceof Error ? error.message : "Failed to parse file";
+      alert(
+        `CSV Import Error: ${errorMessage}\n\nPlease ensure your CSV has:\n• A 'name' column (required)\n• Proper comma separation\n• Valid UTF-8 encoding`,
+      );
       setBulkFile(null);
       setBulkData([]);
     } finally {
