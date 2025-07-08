@@ -60,12 +60,36 @@ export default function Auth() {
   const [success, setSuccess] = useState("");
   const [verificationSent, setVerificationSent] = useState(false);
 
-  // Redirect if already signed in
-  useEffect(() => {
-    if (isSignedIn) {
-      navigate("/dashboard");
-    }
-  }, [isSignedIn, navigate]);
+  // Show welcome message if already signed in instead of redirecting
+  if (isSignedIn) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-green-50 via-emerald-50 to-green-100 flex items-center justify-center p-6">
+        <div className="max-w-md w-full text-center">
+          <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <CheckCircle className="w-8 h-8 text-green-600" />
+          </div>
+          <h2 className="text-2xl font-bold text-gray-800 mb-4">
+            You're Already Signed In!
+          </h2>
+          <p className="text-gray-600 mb-6">
+            You're all set to explore the marketplace.
+          </p>
+          <div className="space-y-3">
+            <Link to="/dashboard">
+              <Button className="w-full bg-green-600 text-white">
+                Go to Dashboard
+              </Button>
+            </Link>
+            <Link to="/">
+              <Button variant="outline" className="w-full">
+                Back to Home
+              </Button>
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   const [formData, setFormData] = useState({
     firstName: "",
