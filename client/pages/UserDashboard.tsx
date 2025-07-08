@@ -489,3 +489,13 @@ function UserDashboard() {
     </div>
   );
 }
+
+const ProtectedUserDashboard = () => {
+  return (
+    <AuthGuard>
+      <UserDashboard />
+    </AuthGuard>
+  );
+};
+
+export default ProtectedUserDashboard;
