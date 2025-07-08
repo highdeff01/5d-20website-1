@@ -6647,7 +6647,7 @@ export default function ProductUpload() {
                             user.type === "member" ? "default" : "secondary"
                           }
                         >
-                          {user.type === "member" ? "💎 Member" : "👤 Regular"}
+                          {user.type === "member" ? "�� Member" : "👤 Regular"}
                         </Badge>
                         <span className="text-sm text-gray-500">
                           Joined {user.joined}
@@ -7662,60 +7662,191 @@ export default function ProductUpload() {
                   </div>
 
                   {/* Action Buttons */}
-                  <div className="flex justify-between items-center pt-4 border-t">
-                    <div className="flex space-x-2">
+                  <div className="space-y-4 pt-4 border-t">
+                    {/* Action Buttons */}
+                    <div className="flex flex-wrap justify-between items-center gap-3">
+                      <div className="flex flex-wrap space-x-2 gap-2">
+                        <Button
+                          variant="outline"
+                          onClick={() => {
+                            // Enhanced AI Auto-assign with confidence scoring
+                            setMappingResults((prev) =>
+                              prev.map((result) => {
+                                if (result.isNewProduct) {
+                                  return {
+                                    ...result,
+                                    userChoice: "new",
+                                    selectedMatch: null,
+                                  };
+                                }
+
+                                // Smart matching based on confidence and AI recommendation
+                                const bestMatch = result.potentialMatches[0];
+                                const shouldMatch =
+                                  result.aiRecommendation === "match" ||
+                                  result.matchConfidence > 0.8 ||
+                                  (bestMatch &&
+                                    bestMatch.categoryMatch &&
+                                    result.matchConfidence > 0.6);
+
+                                return {
+                                  ...result,
+                                  userChoice: shouldMatch ? "match" : "new",
+                                  selectedMatch: shouldMatch ? bestMatch : null,
+                                };
+                              }),
+                            );
+                          }}
+                          className="border-purple-300 text-purple-600 hover:bg-purple-50"
+                        >
+                          🤖 AI Auto-Assign
+                        </Button>
+
+                        <Button
+                          variant="outline"
+                          onClick={async () => {
+                            // Smart image mapping to similar named items
+                            const updatedResults = await Promise.all(
+                              mappingResults.map(async (result) => {
+                                if (
+                                  !result.csvItem.images ||
+                                  result.csvItem.images === ""
+                                ) {
+                                  // Find images from similar named items in the mapping results
+                                  const similarItems = mappingResults.filter(
+                                    (otherResult) => {
+                                      if (otherResult === result) return false;
+                                      const similarity = calculateSimilarity(
+                                        result.csvItem.name,
+                                        otherResult.csvItem.name,
+                                      );
+                                      return (
+                                        similarity > 0.7 &&
+                                        otherResult.csvItem.images
+                                      );
+                                    },
+                                  );
+
+                                  if (similarItems.length > 0) {
+                                    const bestSimilar = similarItems[0];
+                                    return {
+                                      ...result,
+                                      csvItem: {
+                                        ...result.csvItem,
+                                        images: bestSimilar.csvItem.images,
+                                        mappedFromSimilar:
+                                          bestSimilar.csvItem.name,
+                                      },
+                                    };
+                                  }
+                                }
+                                return result;
+                              }),
+                            );
+                            setMappingResults(updatedResults);
+                          }}
+                          className="border-blue-300 text-blue-600 hover:bg-blue-50"
+                        >
+                          🖼️ Map Images
+                        </Button>
+
+                        <Button
+                          variant="outline"
+                          onClick={() => {
+                            setMappingResults((prev) =>
+                              prev.map((result) => ({
+                                ...result,
+                                userChoice: "new",
+                                selectedMatch: null,
+                              })),
+                            );
+                          }}
+                          className="border-green-300 text-green-600 hover:bg-green-50"
+                        >
+                          📦 Create All New
+                        </Button>
+
+                        <Button
+                          variant="outline"
+                          onClick={() => {
+                            // Clear all selections and reset to pending
+                            setMappingResults((prev) =>
+                              prev.map((result) => ({
+                                ...result,
+                                userChoice: "pending",
+                                selectedMatch: null,
+                              })),
+                            );
+                          }}
+                          className="border-gray-300 text-gray-600 hover:bg-gray-50"
+                        >
+                          🗑️ Clear All
+                        </Button>
+                      </div>
+
                       <Button
-                        variant="outline"
-                        onClick={() => {
-                          // Auto-assign: new products stay new, matches get first suggestion
-                          setMappingResults((prev) =>
-                            prev.map((result) => ({
-                              ...result,
-                              userChoice: result.isNewProduct
-                                ? "new"
-                                : result.potentialMatches.length > 0
-                                  ? "match"
-                                  : "new",
-                              selectedMatch:
-                                result.potentialMatches.length > 0
-                                  ? result.potentialMatches[0]
-                                  : null,
-                            })),
-                          );
-                        }}
+                        onClick={finalizeMappingAndUpdate}
+                        disabled={mappingResults.some(
+                          (r) => r.userChoice === "pending",
+                        )}
+                        className="bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700"
                       >
-                        🤖 AI Auto-Assign
-                      </Button>
-                      <Button
-                        variant="outline"
-                        onClick={() => {
-                          setMappingResults((prev) =>
-                            prev.map((result) => ({
-                              ...result,
-                              userChoice: "new",
-                              selectedMatch: null,
-                            })),
-                          );
-                        }}
-                      >
-                        Create All New
+                        ✅ Finish Mapping (
+                        {
+                          mappingResults.filter((r) => r.userChoice !== "skip")
+                            .length
+                        }{" "}
+                        items)
                       </Button>
                     </div>
 
-                    <Button
-                      onClick={finalizeMappingAndUpdate}
-                      disabled={mappingResults.some(
-                        (r) => r.userChoice === "pending",
-                      )}
-                      className="bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700"
-                    >
-                      Finish Mapping (
-                      {
-                        mappingResults.filter((r) => r.userChoice !== "skip")
-                          .length
-                      }{" "}
-                      items)
-                    </Button>
+                    {/* Status Summary */}
+                    <div className="bg-gray-50 p-3 rounded-lg text-sm">
+                      <div className="flex justify-between items-center">
+                        <div className="grid grid-cols-4 gap-4 text-center flex-1">
+                          <div>
+                            <div className="font-medium text-green-600">
+                              {
+                                mappingResults.filter(
+                                  (r) => r.userChoice === "new",
+                                ).length
+                              }
+                            </div>
+                            <div className="text-gray-500">New Products</div>
+                          </div>
+                          <div>
+                            <div className="font-medium text-blue-600">
+                              {
+                                mappingResults.filter(
+                                  (r) => r.userChoice === "match",
+                                ).length
+                              }
+                            </div>
+                            <div className="text-gray-500">Will Update</div>
+                          </div>
+                          <div>
+                            <div className="font-medium text-red-600">
+                              {
+                                mappingResults.filter(
+                                  (r) => r.userChoice === "skip",
+                                ).length
+                              }
+                            </div>
+                            <div className="text-gray-500">Skipped</div>
+                          </div>
+                          <div>
+                            <div className="font-medium text-gray-600">
+                              {
+                                mappingResults.filter(
+                                  (r) => r.userChoice === "pending",
+                                ).length
+                              }
+                            </div>
+                            <div className="text-gray-500">Pending</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
                   </div>
                 </div>
               )}
