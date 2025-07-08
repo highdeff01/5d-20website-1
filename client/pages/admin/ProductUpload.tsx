@@ -3768,9 +3768,18 @@ export default function ProductUpload() {
                                     ></div>
                                   </div>
                                   <p className="text-center text-xs sm:text-sm text-gray-600">
-                                    Processing products...{" "}
-                                    {Math.round(bulkUploadProgress)}% complete
+                                    {bulkFiles
+                                      ? `🤖 AI Processing folder: ${Math.round(bulkUploadProgress)}% complete`
+                                      : `Processing products: ${Math.round(bulkUploadProgress)}% complete`}
                                   </p>
+                                  {bulkFiles && (
+                                    <div className="text-center">
+                                      <p className="text-xs text-purple-600">
+                                        ✨ Generating descriptions, tags, and
+                                        smart categorization...
+                                      </p>
+                                    </div>
+                                  )}
                                 </div>
                               ) : (
                                 <Button
