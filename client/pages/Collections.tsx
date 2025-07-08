@@ -579,101 +579,102 @@ const Collections: React.FC = () => {
                   viewMode === "list" ? "flex flex-row" : ""
                 }`}
               >
-              <div
-                className={`relative overflow-hidden ${
-                  viewMode === "list" ? "w-48 h-32" : "h-48"
-                }`}
-              >
-                <img
-                  src={
-                    collection.image ||
-                    "https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&w=400&h=300&fit=crop"
-                  }
-                  alt={collection.name}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                  onError={(e) => {
-                    e.currentTarget.src =
-                      "https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&w=400&h=300&fit=crop";
-                  }}
-                />
-                <div className="absolute top-2 right-2 bg-white/90 backdrop-blur rounded-full px-2 py-1 text-xs font-medium">
-                  {collection.itemCount} items
-                </div>
-                {collection.creator?.verified && (
-                  <div className="absolute top-2 left-2 bg-blue-500 text-white rounded-full p-1">
-                    <Star className="w-3 h-3" />
-                  </div>
-                )}
-              </div>
-
-              <CardContent className={`p-4 flex-1`}>
-                <div className="flex items-start justify-between mb-2">
-                  <h3 className="font-semibold text-lg text-gray-900 group-hover:text-purple-600 transition-colors">
-                    {collection.name}
-                  </h3>
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    className="opacity-0 group-hover:opacity-100 transition-opacity"
-                  >
-                    <Heart className="w-4 h-4" />
-                  </Button>
-                </div>
-
-                <p className="text-gray-600 text-sm mb-3 line-clamp-2">
-                  {collection.description}
-                </p>
-
-                {/* Creator */}
-                <div className="flex items-center space-x-2 mb-3">
+                <div
+                  className={`relative overflow-hidden ${
+                    viewMode === "list" ? "w-48 h-32" : "h-48"
+                  }`}
+                >
                   <img
-                    src={collection.creator?.avatar || "/default-avatar.png"}
-                    alt={collection.creator?.name || "Creator"}
-                    className="w-6 h-6 rounded-full"
+                    src={
+                      collection.image ||
+                      "https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&w=400&h=300&fit=crop"
+                    }
+                    alt={collection.name}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    onError={(e) => {
+                      e.currentTarget.src =
+                        "https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&w=400&h=300&fit=crop";
+                    }}
                   />
-                  <span className="text-sm text-gray-700">
-                    {collection.creator?.name || "Unknown Creator"}
-                  </span>
+                  <div className="absolute top-2 right-2 bg-white/90 backdrop-blur rounded-full px-2 py-1 text-xs font-medium">
+                    {collection.itemCount} items
+                  </div>
                   {collection.creator?.verified && (
-                    <Badge variant="secondary" className="text-xs">
-                      Verified
-                    </Badge>
+                    <div className="absolute top-2 left-2 bg-blue-500 text-white rounded-full p-1">
+                      <Star className="w-3 h-3" />
+                    </div>
                   )}
                 </div>
 
-                {/* Tags */}
-                <div className="flex flex-wrap gap-1 mb-3">
-                  {collection.tags.slice(0, 3).map((tag) => (
-                    <Badge key={tag} variant="outline" className="text-xs">
-                      {tag}
-                    </Badge>
-                  ))}
-                  {collection.tags.length > 3 && (
-                    <Badge variant="outline" className="text-xs">
-                      +{collection.tags.length - 3}
-                    </Badge>
-                  )}
-                </div>
-
-                {/* Stats */}
-                <div className="flex items-center justify-between text-sm text-gray-500">
-                  <div className="flex items-center space-x-4">
-                    <div className="flex items-center space-x-1">
+                <CardContent className={`p-4 flex-1`}>
+                  <div className="flex items-start justify-between mb-2">
+                    <h3 className="font-semibold text-lg text-gray-900 group-hover:text-purple-600 transition-colors">
+                      {collection.name}
+                    </h3>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      className="opacity-0 group-hover:opacity-100 transition-opacity"
+                    >
                       <Heart className="w-4 h-4" />
-                      <span>{collection.likes}</span>
+                    </Button>
+                  </div>
+
+                  <p className="text-gray-600 text-sm mb-3 line-clamp-2">
+                    {collection.description}
+                  </p>
+
+                  {/* Creator */}
+                  <div className="flex items-center space-x-2 mb-3">
+                    <img
+                      src={collection.creator?.avatar || "/default-avatar.png"}
+                      alt={collection.creator?.name || "Creator"}
+                      className="w-6 h-6 rounded-full"
+                    />
+                    <span className="text-sm text-gray-700">
+                      {collection.creator?.name || "Unknown Creator"}
+                    </span>
+                    {collection.creator?.verified && (
+                      <Badge variant="secondary" className="text-xs">
+                        Verified
+                      </Badge>
+                    )}
+                  </div>
+
+                  {/* Tags */}
+                  <div className="flex flex-wrap gap-1 mb-3">
+                    {collection.tags.slice(0, 3).map((tag) => (
+                      <Badge key={tag} variant="outline" className="text-xs">
+                        {tag}
+                      </Badge>
+                    ))}
+                    {collection.tags.length > 3 && (
+                      <Badge variant="outline" className="text-xs">
+                        +{collection.tags.length - 3}
+                      </Badge>
+                    )}
+                  </div>
+
+                  {/* Stats */}
+                  <div className="flex items-center justify-between text-sm text-gray-500">
+                    <div className="flex items-center space-x-4">
+                      <div className="flex items-center space-x-1">
+                        <Heart className="w-4 h-4" />
+                        <span>{collection.likes}</span>
+                      </div>
+                      <div className="flex items-center space-x-1">
+                        <Eye className="w-4 h-4" />
+                        <span>{collection.views}</span>
+                      </div>
                     </div>
-                    <div className="flex items-center space-x-1">
-                      <Eye className="w-4 h-4" />
-                      <span>{collection.views}</span>
+                    <div className="text-xs text-gray-400">
+                      Updated{" "}
+                      {new Date(collection.updatedAt).toLocaleDateString()}
                     </div>
                   </div>
-                  <div className="text-xs text-gray-400">
-                    Updated{" "}
-                    {new Date(collection.updatedAt).toLocaleDateString()}
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
+                </CardContent>
+              </Card>
+            </Link>
           ))}
         </div>
         {sortedCollections.length === 0 && (
