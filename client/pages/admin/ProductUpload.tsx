@@ -3097,25 +3097,32 @@ export default function ProductUpload() {
           let startLine = 0;
           let headers: string[] = [];
 
-          if (lines[0] && lines[0].toLowerCase().includes("name")) {
+          if (
+            lines[0] &&
+            (lines[0].toLowerCase().includes("name") ||
+              lines[0].toLowerCase().includes("product"))
+          ) {
             // Has headers
-            headers = lines[0].split(",").map((h) => h.trim().toLowerCase());
+            headers = lines[0]
+              .split(",")
+              .map((h) => h.trim().toLowerCase().replace(/"/g, ""));
             startLine = 1;
           } else {
-            // No headers, assume standard order
+            // No headers, detect format based on your data structure
+            // Your format appears to be: ID, Type, Name, Description, Image, Category, Price, Code, Quantity, Available, Featured, Brand
             headers = [
+              "id",
+              "type",
               "name",
-              "price",
-              "category",
               "description",
-              "brand",
-              "color",
-              "material",
-              "size",
-              "condition",
-              "tags",
               "images",
-              "path",
+              "category",
+              "price",
+              "code",
+              "quantity",
+              "available",
+              "featured",
+              "brand",
             ];
           }
 
