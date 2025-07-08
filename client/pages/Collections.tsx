@@ -245,8 +245,7 @@ const Collections: React.FC = () => {
                     : "border-transparent text-gray-500 hover:text-gray-700"
                 }`}
               >
-                Member Collections (
-                {collections.filter((c) => c.creator.id !== "demo").length})
+                Member Collections ({collections.length})
               </button>
               <button
                 onClick={() => setActiveTab("guests")}
