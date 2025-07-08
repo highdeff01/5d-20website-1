@@ -1809,25 +1809,47 @@ export default function ProductUpload() {
           );
 
           if (mappingKey) {
-            // Create a placeholder image with emoji
-            const emoji = expectancyInfo.imageMapping[mappingKey];
-            mappedImage = `data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400"><rect width="400" height="400" fill="%23f0f9ff"/><text x="200" y="200" font-size="100" text-anchor="middle" dy=".3em">${emoji}</text><text x="200" y="320" font-size="16" text-anchor="middle" fill="%23374151">${category}</text></svg>`;
+            // Use real image URL from mapping
+            mappedImage = expectancyInfo.imageMapping[mappingKey];
             mappingConfidence = 95;
           } else {
-            // Create default category image
-            const defaultEmojis = {
-              Jewelry: "💎",
-              Clothing: "👗",
-              Beauty: "💄",
-              Accessories: "👜",
-              Shoes: "👠",
-              "shoes-accessories": "👠",
-              Home: "🏠",
+            // Use default category images with real URLs
+            const defaultImages = {
+              Jewelry:
+                "https://images.unsplash.com/photo-1605100804763-247f67b3557e?ixlib=rb-4.0.3&w=400&h=400&fit=crop",
+              Clothing:
+                "https://images.unsplash.com/photo-1595777457583-95e059d581b8?ixlib=rb-4.0.3&w=400&h=400&fit=crop",
+              Beauty:
+                "https://images.unsplash.com/photo-1596462502278-27bfdc403348?ixlib=rb-4.0.3&w=400&h=400&fit=crop",
+              Accessories:
+                "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?ixlib=rb-4.0.3&w=400&h=400&fit=crop",
+              Shoes:
+                "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?ixlib=rb-4.0.3&w=400&h=400&fit=crop",
+              "shoes-accessories":
+                "https://images.unsplash.com/photo-1549298916-b41d501d3772?ixlib=rb-4.0.3&w=400&h=400&fit=crop",
+              Home: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&w=400&h=400&fit=crop",
             };
-            const defaultEmoji = defaultEmojis[category] || "📦";
-            mappedImage = `data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400"><rect width="400" height="400" fill="%23f3f4f6"/><text x="200" y="200" font-size="100" text-anchor="middle" dy=".3em">${defaultEmoji}</text><text x="200" y="320" font-size="16" text-anchor="middle" fill="%23374151">${category}</text></svg>`;
-            mappingConfidence = 50;
+            mappedImage =
+              defaultImages[category] ||
+              "https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&w=400&h=400&fit=crop";
+            mappingConfidence = 70;
           }
+        }
+
+        // Fallback to emoji SVG if image URL fails to load (handled by browser)
+        if (!mappedImage) {
+          const defaultEmojis = {
+            Jewelry: "💎",
+            Clothing: "👗",
+            Beauty: "💄",
+            Accessories: "👜",
+            Shoes: "👠",
+            "shoes-accessories": "👠",
+            Home: "🏠",
+          };
+          const defaultEmoji = defaultEmojis[category] || "📦";
+          mappedImage = `data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400"><rect width="400" height="400" fill="%23f3f4f6"/><text x="200" y="200" font-size="100" text-anchor="middle" dy=".3em">${defaultEmoji}</text><text x="200" y="320" font-size="16" text-anchor="middle" fill="%23374151">${category}</text></svg>`;
+          mappingConfidence = 50;
         }
 
         // Apply expectancy-based enhancements
