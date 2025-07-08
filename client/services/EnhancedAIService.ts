@@ -4,6 +4,8 @@
 import DatabaseService from "./DatabaseService";
 import AIChatService from "./AIChatService";
 import TransactionProcessor from "./TransactionProcessor";
+import TagAlongService from "./TagAlongService";
+import FileShareService from "./FileShareService";
 
 export interface SaleProgress {
   id: string;
@@ -140,18 +142,6 @@ export class EnhancedAIService {
     this.loadData();
     this.startItemMatching();
     this.startSaleMonitoring();
-  }
-
-  private getTagAlongService() {
-    // Lazy load to avoid circular dependencies
-    const { TagAlongService } = require("./TagAlongService");
-    return TagAlongService.getInstance();
-  }
-
-  private getFileShareService() {
-    // Lazy load to avoid circular dependencies
-    const { FileShareService } = require("./FileShareService");
-    return FileShareService.getInstance();
   }
 
   // Sale Progress Management
@@ -864,7 +854,7 @@ export class EnhancedAIService {
     files?: File[];
   }): Promise<any> {
     // Create the tag along request through the service
-    const tagAlongService = this.getTagAlongService();
+    const tagAlongService = TagAlongService.getInstance();
     const request = await tagAlongService.createTagAlongRequest(requestData);
 
     // AI analysis and automatic friend recommendations
@@ -1000,7 +990,7 @@ export class EnhancedAIService {
     tagAlongRequestId: string,
     description?: string,
   ): Promise<any> {
-    const fileShareService = this.getFileShareService();
+    const fileShareService = FileShareService.getInstance();
 
     const sharedFile = await fileShareService.uploadFile(userId, file, {
       contextId: tagAlongRequestId,
