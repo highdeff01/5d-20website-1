@@ -1668,7 +1668,30 @@ export default function ProductUpload() {
       const enhancedData = data.map((item, index) => {
         setBulkUploadProgress((index / data.length) * 80); // 80% for processing
 
-        const category = item.category || "Accessories";
+        // Normalize and match category
+        let category = item.category || "Accessories";
+
+        // Handle special category mappings
+        const categoryMappings = {
+          "shoes-accessories": "shoes-accessories",
+          shoe: "Shoes",
+          shoes: "Shoes",
+          footwear: "Shoes",
+          jewelry: "Jewelry",
+          clothing: "Clothing",
+          beauty: "Beauty",
+          accessories: "Accessories",
+          home: "Home",
+          kitchen: "Home",
+        };
+
+        const normalizedCategory = category
+          .toLowerCase()
+          .replace(/[^a-z]/g, "-");
+        if (categoryMappings[normalizedCategory]) {
+          category = categoryMappings[normalizedCategory];
+        }
+
         const expectancyInfo = expectancyMap?.[category];
 
         // Generate mapped image if no image provided
