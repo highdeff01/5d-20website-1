@@ -390,6 +390,9 @@ export default function UserProfile() {
 
             {/* Tab Content */}
             <div className="p-6">
+              {/* Account Activation Tab */}
+              {activeTab === "activation" && <AccountActivation />}
+
               {/* Profile Tab */}
               {activeTab === "profile" && (
                 <div className="space-y-6">
