@@ -388,12 +388,11 @@ function Index() {
                 </div>
               </div>
               <div className="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-3 relative z-50">
-                <Button
-                  asChild
-                  className="bg-white text-green-600 hover:bg-gray-100 font-semibold px-6 py-2 rounded-lg shadow-lg border border-green-200 w-full sm:w-auto cursor-pointer"
-                >
-                  Learn More
-                </Button>
+                <Link to="/learn-more">
+                  <Button className="bg-white text-green-600 hover:bg-gray-100 font-semibold px-6 py-2 rounded-lg shadow-lg border border-green-200 w-full sm:w-auto cursor-pointer">
+                    Learn More
+                  </Button>
+                </Link>
                 <Button
                   onClick={() => {
                     console.log("Upload Now clicked");
