@@ -1273,22 +1273,76 @@ export default function ProductUpload() {
     }
   };
 
-  // Process folder images for mapping
+  // Parse folder structure to identify main folders and subfolders
+  const parseFolderHierarchy = (files: File[]): { [mainFolder: string]: { [subFolder: string]: File[] } } => {
+    const hierarchy: { [mainFolder: string]: { [subFolder: string]: File[] } } = {};
+
+    files.forEach(file => {
+      const path = file.webkitRelativePath || file.name;
+      const pathParts = path.split('/').filter(part => part.length > 0);
+
+      if (pathParts.length >= 2) {
+        const mainFolder = pathParts[0];
+        const subFolder = pathParts.length > 2 ? pathParts[1] : 'main';
+
+        if (!hierarchy[mainFolder]) {
+          hierarchy[mainFolder] = {};
+        }
+        if (!hierarchy[mainFolder][subFolder]) {
+          hierarchy[mainFolder][subFolder] = [];
+        }
+
+        hierarchy[mainFolder][subFolder].push(file);
+      } else {
+        // Root level files go to 'Root' main folder
+        if (!hierarchy['Root']) {
+          hierarchy['Root'] = {};
+        }
+        if (!hierarchy['Root']['main']) {
+          hierarchy['Root']['main'] = [];
+        }
+        hierarchy['Root']['main'].push(file);
+      }
+    });
+
+    return hierarchy;
+  };
+
+  // Process folder images for mapping with hierarchical structure
   const processFolderForMapping = async (
     imageFiles: File[],
   ): Promise<any[]> => {
     const folderData = [];
 
-    for (let i = 0; i < Math.min(imageFiles.length, 200); i++) {
-      const file = imageFiles[i];
-      setMappingProgress(30 + (i / imageFiles.length) * 20);
+    // Parse folder hierarchy
+    const folderHierarchy = parseFolderHierarchy(imageFiles);
 
-      try {
-        // Extract comprehensive data from filename and path
-        const extractedData = extractDataFromFilename(
-          file.name,
-          file.webkitRelativePath || file.name,
-        );
+    console.log('📁 Folder structure:', Object.keys(folderHierarchy).map(main => ({
+      mainFolder: main,
+      subFolders: Object.keys(folderHierarchy[main])
+    })));
+
+    let processedCount = 0;
+    const totalFiles = imageFiles.length;
+
+    // Process each main folder as a collection
+    for (const [mainFolderName, subFolders] of Object.entries(folderHierarchy)) {
+      console.log(`📂 Processing main folder: ${mainFolderName}`);
+
+      // Process each subfolder as a subcategory
+      for (const [subFolderName, files] of Object.entries(subFolders)) {
+        console.log(`📁 Processing subfolder: ${subFolderName} (${files.length} files)`);
+
+        for (const file of files.slice(0, 50)) { // Limit per subfolder
+          setMappingProgress(30 + (processedCount / totalFiles) * 20);
+          processedCount++;
+
+          try {
+            // Extract comprehensive data from filename and path
+            const extractedData = extractDataFromFilename(
+              file.name,
+              file.webkitRelativePath || file.name,
+            );
 
         // Convert image to base64
         const imageUrl = await new Promise<string>((resolve) => {
@@ -5518,7 +5572,7 @@ export default function ProductUpload() {
                                   {formData.images.length > 0 && (
                                     <span className="text-purple-600 font-medium">
                                       {" "}
-                                      • {formData.images.length} file
+                                      ��� {formData.images.length} file
                                       {formData.images.length > 1
                                         ? "s"
                                         : ""}{" "}
