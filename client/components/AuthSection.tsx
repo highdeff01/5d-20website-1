@@ -69,14 +69,24 @@ const AuthSection: React.FC = () => {
       const result = signUp(
         fullName,
         signUpData.email,
-        signUpData.password || "defaultpass123", // Default password if not provided
+        signUpData.password || "quicksignup123", // Default password if not provided
         "free",
       );
 
       if (result.success) {
+        // Reset form
+        setSignUpData({
+          firstName: "",
+          lastName: "",
+          email: "",
+          phone: "",
+          password: "",
+        });
         alert("Account created successfully! You are now signed in.");
-        // Redirect to dashboard or profile completion
-        window.location.href = "/dashboard";
+        // Small delay before redirect to ensure state updates
+        setTimeout(() => {
+          window.location.href = "/dashboard";
+        }, 100);
       } else {
         alert(
           result.error || "Failed to create account. Email may already exist.",

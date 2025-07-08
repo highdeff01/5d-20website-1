@@ -44,9 +44,13 @@ interface Collection {
 const Collections: React.FC = () => {
   const { user, allUsers, allProducts } = useUserAuth();
   const [collections, setCollections] = useState<Collection[]>([]);
+  const [guestUploads, setGuestUploads] = useState<any[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
   const [selectedCategory, setSelectedCategory] = useState("all");
+  const [activeTab, setActiveTab] = useState<"all" | "members" | "guests">(
+    "all",
+  );
   const [sortBy, setSortBy] = useState("newest");
   const [loading, setLoading] = useState(true);
 
