@@ -214,8 +214,13 @@ export default function Auth() {
       } else {
         const errorMessage =
           result?.error || "Failed to create account. Please try again.";
-        console.error("Account creation failed:", errorMessage);
-        setError(errorMessage);
+        console.error("=== SIGNUP FAILED ===");
+        console.error("Result object:", result);
+        console.error("Error message:", errorMessage);
+        console.error("Current allUsers before signup:", allUsers);
+
+        // Show detailed error to user
+        setError(`Signup failed: ${errorMessage}. Check console for details.`);
       }
     } catch (error) {
       setError("An error occurred during signup");
