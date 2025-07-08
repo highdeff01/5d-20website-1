@@ -134,6 +134,16 @@ export default function ProductUpload() {
   const [pendingWithdrawal, setPendingWithdrawal] = useState(0);
   const [isUserMember, setIsUserMember] = useState(false);
   const [showCSVImport, setShowCSVImport] = useState(false);
+  const [showCSVMapping, setShowCSVMapping] = useState(false);
+  const [csvData, setCsvData] = useState<any[]>([]);
+  const [mappingResults, setMappingResults] = useState<any[]>([]);
+  const [mappingProgress, setMappingProgress] = useState(0);
+  const [mappingStep, setMappingStep] = useState<
+    "upload" | "mapping" | "validation" | "complete"
+  >("upload");
+  const [duplicateMatches, setDuplicateMatches] = useState<any[]>([]);
+  const [missingImages, setMissingImages] = useState<any[]>([]);
+  const [validationResults, setValidationResults] = useState<any>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const bulkFileInputRef = useRef<HTMLInputElement>(null);
   const folderInputRef = useRef<HTMLInputElement>(null);
@@ -3237,7 +3247,7 @@ export default function ProductUpload() {
                               💡 CSV Image Tips:
                             </p>
                             <ul className="space-y-1 text-purple-700">
-                              <li>• Add image URLs in the "images" column</li>
+                              <li>�� Add image URLs in the "images" column</li>
                               <li>• Separate multiple URLs with "|"</li>
                               <li>• Leave empty for auto-generated images</li>
                               <li>• Supports HTTPS URLs from any image host</li>
