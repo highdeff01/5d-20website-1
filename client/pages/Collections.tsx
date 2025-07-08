@@ -375,7 +375,7 @@ const Collections: React.FC = () => {
                 }`}
               >
                 All Collections (
-                {sortedCollections.length +
+                {collections.filter((c) => c.creator.id !== "demo").length +
                   guestUploads.filter((u) => u.status === "active").length}
                 )
               </button>
