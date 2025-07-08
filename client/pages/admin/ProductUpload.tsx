@@ -2198,41 +2198,7 @@ export default function ProductUpload() {
     );
   };
 
-  // CSV Import Functions
-  const handleCSVImport = async () => {
-    try {
-      const allProducts = importAllProducts();
-      console.log(`Importing ${allProducts.length} products from CSV database`);
-
-      // Convert to our product format and add to products
-      const convertedProducts = allProducts.map((csvProduct, index) => ({
-        id: csvProduct.id || `csv-${Date.now()}-${index}`,
-        name: csvProduct.name,
-        price: csvProduct.price.toString(),
-        description: csvProduct.description,
-        category: csvProduct.collection,
-        images: [csvProduct.image],
-        tags: csvProduct.tags,
-        rating: 5,
-        condition: "new" as const,
-        brand: csvProduct.brand,
-        placement: "regular" as const,
-        template: "modern",
-        dateAdded: new Date().toISOString(),
-        status: "published" as const,
-        seller: user?.name || "Lilly's Fashion Contour",
-        views: 0,
-        likes: 0,
-      }));
-
-      setProducts((prev) => [...prev, ...convertedProducts]);
-      alert(`Successfully imported ${convertedProducts.length} products!`);
-      setShowCSVImport(false);
-    } catch (error) {
-      console.error("CSV Import Error:", error);
-      alert("Error importing CSV products. Please try again.");
-    }
-  };
+  // PRODUCTION MODE: Real product uploads only - CSV import removed
 
   const getExpectancyStats = () => {
     if (!expectancyMap) return null;
@@ -2836,7 +2802,7 @@ export default function ProductUpload() {
 
                           <div className="mt-4 text-xs text-gray-600">
                             <p>
-                              📸 Supports: JPG, PNG, WebP • Max 10MB per image •
+                              �� Supports: JPG, PNG, WebP • Max 10MB per image •
                               Up to 1000 images
                             </p>
                           </div>
