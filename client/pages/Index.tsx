@@ -1,7 +1,8 @@
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { useState, useEffect } from "react";
 // Cache bust: Updated navigation 2024-01-20
 import {
@@ -136,12 +137,25 @@ function Index() {
                 >
                   Sell Products
                 </Link>
-                <Link
-                  to={isSignedIn ? "/dashboard" : "/auth"}
-                  className="text-gray-700 hover:text-purple-600 font-medium transition-colors"
-                >
-                  {isSignedIn ? "Dashboard" : "Join"}
-                </Link>
+                {isSignedIn ? (
+                  <Link
+                    to="/dashboard"
+                    className="text-gray-700 hover:text-purple-600 font-medium transition-colors"
+                  >
+                    Dashboard
+                  </Link>
+                ) : (
+                  <button
+                    onClick={() => {
+                      document
+                        .getElementById("auth-section")
+                        ?.scrollIntoView({ behavior: "smooth" });
+                    }}
+                    className="text-gray-700 hover:text-purple-600 font-medium transition-colors"
+                  >
+                    Join
+                  </button>
+                )}
                 <div className="relative group">
                   <button className="text-gray-700 hover:text-purple-600 font-medium transition-colors flex items-center space-x-1">
                     <span>Shop</span>
@@ -200,19 +214,27 @@ function Index() {
                 </Link>
                 {!isSignedIn ? (
                   <div className="flex items-center space-x-2">
-                    <Link to="/auth">
-                      <Button
-                        variant="outline"
-                        className="border-purple-300 text-purple-600 hover:bg-purple-50"
-                      >
-                        Sign In
-                      </Button>
-                    </Link>
-                    <Link to="/auth">
-                      <Button className="bg-gradient-to-r from-purple-600 to-pink-600 text-white">
-                        Sign Up
-                      </Button>
-                    </Link>
+                    <Button
+                      variant="outline"
+                      className="border-purple-300 text-purple-600 hover:bg-purple-50"
+                      onClick={() => {
+                        document
+                          .getElementById("auth-section")
+                          ?.scrollIntoView({ behavior: "smooth" });
+                      }}
+                    >
+                      Sign In
+                    </Button>
+                    <Button
+                      className="bg-gradient-to-r from-purple-600 to-pink-600 text-white"
+                      onClick={() => {
+                        document
+                          .getElementById("auth-section")
+                          ?.scrollIntoView({ behavior: "smooth" });
+                      }}
+                    >
+                      Sign Up
+                    </Button>
                   </div>
                 ) : (
                   <Link to="/dashboard">
