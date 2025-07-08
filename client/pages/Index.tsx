@@ -1961,7 +1961,9 @@ function Index() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
                   <div className="absolute bottom-4 left-4 text-white">
-                    <h3 className="text-2xl font-bold mb-2">👜 Accessories</h3>
+                    <h3 className="text-2xl font-bold mb-2">
+                      ���� Accessories
+                    </h3>
                     <p className="text-sm opacity-90">Style essentials</p>
                   </div>
                   <div className="absolute top-4 right-4">
@@ -2071,10 +2073,10 @@ function Index() {
       </section>
 
       {/* Sign In/Sign Up Section */}
-      <section
-        id="auth-section"
-        className="py-20 bg-gradient-to-br from-purple-900 via-pink-900 to-purple-800 text-white"
-      >
+      <AuthSection />
+
+      {/* OLD AUTH SECTION - TO BE REMOVED */}
+      <section id="auth-section-old" className="hidden">
         <div className="container mx-auto px-6">
           <div className="max-w-4xl mx-auto">
             <div className="text-center mb-12">
