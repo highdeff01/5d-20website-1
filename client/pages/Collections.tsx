@@ -573,15 +573,12 @@ const Collections: React.FC = () => {
           }
         >
           {sortedCollections.map((collection) => (
-            <Card
-              key={collection.id}
-              className={`group hover:shadow-lg transition-all duration-300 cursor-pointer ${
-                viewMode === "list" ? "flex flex-row" : ""
-              }`}
-              onClick={() =>
-                (window.location.href = `/collections/${collection.id}`)
-              }
-            >
+            <Link to={`/collections/${collection.id}`} key={collection.id}>
+              <Card
+                className={`group hover:shadow-lg transition-all duration-300 cursor-pointer ${
+                  viewMode === "list" ? "flex flex-row" : ""
+                }`}
+              >
               <div
                 className={`relative overflow-hidden ${
                   viewMode === "list" ? "w-48 h-32" : "h-48"
