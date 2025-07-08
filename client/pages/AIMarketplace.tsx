@@ -645,6 +645,92 @@ const AIMarketplace: React.FC = () => {
               </div>
             </TabsContent>
 
+            {/* Live Offers Tab */}
+            <TabsContent value="offers">
+              <div className="space-y-6">
+                <div className="text-center mb-6">
+                  <h2 className="text-2xl font-bold mb-2 flex items-center justify-center">
+                    <Target className="w-8 h-8 mr-3 text-orange-600" />
+                    Live Offers System
+                  </h2>
+                  <p className="text-gray-600">
+                    AI-powered offer management with automatic price analysis and bidding
+                  </p>
+                </div>
+
+                <OffersManager />
+
+                <Card>
+                  <CardHeader>
+                    <CardTitle>🎯 AI-Powered Offer Features</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div className="bg-blue-50 p-4 rounded-lg">
+                        <h4 className="font-semibold text-sm mb-1 flex items-center">
+                          <Bot className="w-4 h-4 mr-1 text-blue-600" />
+                          Price Analysis
+                        </h4>
+                        <p className="text-xs text-gray-600">
+                          AI analyzes every offer for market reasonableness, user reliability, and success probability with 0-100 scoring
+                        </p>
+                      </div>
+
+                      <div className="bg-green-50 p-4 rounded-lg">
+                        <h4 className="font-semibold text-sm mb-1 flex items-center">
+                          <Zap className="w-4 h-4 mr-1 text-green-600" />
+                          Auto-Processing
+                        </h4>
+                        <p className="text-xs text-gray-600">
+                          High-confidence offers (>90%) are automatically accepted or countered based on AI recommendations
+                        </p>
+                      </div>
+
+                      <div className="bg-purple-50 p-4 rounded-lg">
+                        <h4 className="font-semibold text-sm mb-1 flex items-center">
+                          <TrendingUp className="w-4 h-4 mr-1 text-purple-600" />
+                          Smart Bidding
+                        </h4>
+                        <p className="text-xs text-gray-600">
+                          Counter-offer suggestions with AI-calculated optimal pricing and bid sequence management
+                        </p>
+                      </div>
+
+                      <div className="bg-orange-50 p-4 rounded-lg">
+                        <h4 className="font-semibold text-sm mb-1 flex items-center">
+                          <Shield className="w-4 h-4 mr-1 text-orange-600" />
+                          Risk Assessment
+                        </h4>
+                        <p className="text-xs text-gray-600">
+                          Real-time fraud detection, price validation, and user reliability scoring with automatic flagging
+                        </p>
+                      </div>
+
+                      <div className="bg-pink-50 p-4 rounded-lg">
+                        <h4 className="font-semibold text-sm mb-1 flex items-center">
+                          <DollarSign className="w-4 h-4 mr-1 text-pink-600" />
+                          Transaction Integration
+                        </h4>
+                        <p className="text-xs text-gray-600">
+                          Seamless escrow processing, commission calculation, and automated payment handling
+                        </p>
+                      </div>
+
+                      <div className="bg-yellow-50 p-4 rounded-lg">
+                        <h4 className="font-semibold text-sm mb-1 flex items-center">
+                          <Activity className="w-4 h-4 mr-1 text-yellow-600" />
+                          Timeline Tracking
+                        </h4>
+                        <p className="text-xs text-gray-600">
+                          Complete offer lifecycle tracking with automated expiration, escalation, and resolution
+                        </p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </TabsContent>
+
             {/* AI Assistant Tab */}
             <TabsContent value="ai">
               <div className="text-center py-8">
