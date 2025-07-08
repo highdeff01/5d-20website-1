@@ -20,6 +20,7 @@ import {
   Settings,
   Plus,
   BookOpen,
+  RefreshCw,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useUserAuth } from "../hooks/useUserAuth";
