@@ -46,6 +46,7 @@ import {
 import { Link, useNavigate } from "react-router-dom";
 import { useUserAuth } from "@/hooks/useUserAuth";
 import BackToTop from "@/components/BackToTop";
+import AuthGuard from "@/components/AuthGuard";
 
 export default function UserDashboard() {
   const navigate = useNavigate();
