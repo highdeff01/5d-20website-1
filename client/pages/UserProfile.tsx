@@ -1048,6 +1048,7 @@ export default function UserProfile() {
       </main>
 
       <BackToTop />
+      <AIChat position="bottom-right" />
     </div>
   );
 }
