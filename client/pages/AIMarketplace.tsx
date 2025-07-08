@@ -31,8 +31,10 @@ import { useUserAuth } from "../hooks/useUserAuth";
 import EnhancedAIChat from "../components/EnhancedAIChat";
 import MultiUserChat from "../components/MultiUserChat";
 import SaleProgressTracker from "../components/SaleProgressTracker";
+import TagAlongManager from "../components/TagAlongManager";
 import EnhancedAIService from "../services/EnhancedAIService";
 import DatabaseService from "../services/DatabaseService";
+import TagAlongService from "../services/TagAlongService";
 
 const AIMarketplace: React.FC = () => {
   const { user, isSignedIn } = useUserAuth();
@@ -42,6 +44,8 @@ const AIMarketplace: React.FC = () => {
     conversations: 0,
     recommendations: 0,
     matches: 0,
+    tagAlongRequests: 0,
+    sharedFiles: 0,
   });
   const [loading, setLoading] = useState(true);
 
@@ -62,11 +66,21 @@ const AIMarketplace: React.FC = () => {
         );
         const matches = await enhancedAI.findUserMatches(user.id);
 
+        // Tag along data
+        const tagAlongService = TagAlongService.getInstance();
+        const tagAlongRequests = await tagAlongService.getRequestsByUser(
+          user.id,
+        );
+        const sharedFiles =
+          (await enhancedAI.getUserSharedFiles?.(user.id)) || [];
+
         setDemoData({
           sales: progresses.length,
           conversations: conversations.length,
           recommendations: recommendations.length,
           matches: matches.length,
+          tagAlongRequests: tagAlongRequests.length,
+          sharedFiles: sharedFiles.length,
         });
       }
     } catch (error) {
