@@ -1482,9 +1482,70 @@ export default function ProductUpload() {
 
     // Create mapping between CSV items and folder images
     for (const csvItem of csvItems) {
-      // Find matching folder images for this CSV item with enhanced criteria
+      // Enhanced image matching for UUID-based filenames and complex naming
       const matchingImages = folderItems
         .filter((folderItem) => {
+          // Method 1: Direct ID/SKU matching (for UUID-based systems)
+          const csvId = csvItem.id || csvItem.sku || csvItem.name || "";
+          const csvImageName = csvItem.images || csvItem.image || "";
+          const folderFileName = folderItem.filename || "";
+
+          // Extract UUID or ID patterns
+          const csvUUID = csvId.match(
+            /[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}/i,
+          )?.[0];
+          const folderUUID = folderFileName.match(
+            /[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}/i,
+          )?.[0];
+
+          // Direct UUID match
+          if (
+            csvUUID &&
+            folderUUID &&
+            csvUUID.toLowerCase() === folderUUID.toLowerCase()
+          ) {
+            return true;
+          }
+
+          // Method 2: Exact filename match (removing extensions)
+          const csvFileBase = csvImageName
+            .replace(/\.[^/.]+$/, "")
+            .toLowerCase();
+          const folderFileBase = folderFileName
+            .replace(/\.[^/.]+$/, "")
+            .toLowerCase();
+
+          if (csvFileBase && folderFileBase && csvFileBase === folderFileBase) {
+            return true;
+          }
+
+          // Method 3: Partial filename matching for variations like dash vs dot
+          if (csvFileBase && folderFileBase) {
+            const normalizedCSV = csvFileBase
+              .replace(/[-_.]/g, "")
+              .toLowerCase();
+            const normalizedFolder = folderFileBase
+              .replace(/[-_.]/g, "")
+              .toLowerCase();
+
+            if (
+              normalizedCSV &&
+              normalizedFolder &&
+              normalizedCSV === normalizedFolder
+            ) {
+              return true;
+            }
+
+            // Check if one contains the other (for variations like "file-name" vs "file_name_extra")
+            if (
+              normalizedCSV.includes(normalizedFolder) ||
+              normalizedFolder.includes(normalizedCSV)
+            ) {
+              return true;
+            }
+          }
+
+          // Method 4: Traditional name similarity (fallback)
           const nameSimilarity = calculateSimilarity(
             csvItem.name,
             folderItem.name,
@@ -1507,7 +1568,7 @@ export default function ProductUpload() {
                 0.7
               : false;
 
-          // Enhanced matching criteria with multiple similarity methods
+          // Relaxed matching criteria for fallback
           return (
             nameSimilarity > 0.6 ||
             wordSimilarity > 0.8 ||
@@ -1517,7 +1578,26 @@ export default function ProductUpload() {
           );
         })
         .sort((a, b) => {
-          // Sort by best similarity match
+          // Sort by match priority: exact matches first, then similarity
+          const csvId = csvItem.id || csvItem.sku || csvItem.name || "";
+          const csvImageName = csvItem.images || csvItem.image || "";
+
+          const aUUID = a.filename?.match(
+            /[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}/i,
+          )?.[0];
+          const bUUID = b.filename?.match(
+            /[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}/i,
+          )?.[0];
+          const csvUUID = csvId.match(
+            /[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}/i,
+          )?.[0];
+
+          if (csvUUID) {
+            if (aUUID === csvUUID) return -1;
+            if (bUUID === csvUUID) return 1;
+          }
+
+          // Fallback to similarity
           const simA = calculateSimilarity(csvItem.name, a.name);
           const simB = calculateSimilarity(csvItem.name, b.name);
           return simB - simA;
