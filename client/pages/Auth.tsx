@@ -106,22 +106,6 @@ export default function Auth() {
     );
   }
 
-  const [formData, setFormData] = useState({
-    firstName: "",
-    lastName: "",
-    email: "",
-    emailOrPhone: "", // For sign-in
-    phone: "",
-    password: "",
-    confirmPassword: "",
-    agreeToTerms: false,
-    paypalEmail: "",
-    cashAppTag: "",
-    skipPayment: true,
-    membershipLevel: "free" as "free" | "member" | "premium",
-    verificationCode: "",
-  });
-
   const handleInputChange = (field: string, value: string | boolean) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
     setError(""); // Clear error when user types
