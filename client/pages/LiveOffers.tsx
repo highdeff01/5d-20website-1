@@ -573,4 +573,12 @@ const LiveOffers: React.FC = () => {
   );
 };
 
-export default LiveOffers;
+const ProtectedLiveOffers = () => {
+  return (
+    <AuthGuard>
+      <LiveOffers />
+    </AuthGuard>
+  );
+};
+
+export default ProtectedLiveOffers;
