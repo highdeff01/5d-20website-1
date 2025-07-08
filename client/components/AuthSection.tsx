@@ -25,11 +25,9 @@ const AuthSection: React.FC = () => {
       try {
         const result = signIn(signInData.email, signInData.password);
         if (result.success) {
-          alert("Signed in successfully!");
-          // Use React Router navigation for proper routing
-          setTimeout(() => {
-            navigate("/dashboard");
-          }, 100);
+          // Don't automatically redirect - let user stay on current page
+          console.log("Signed in successfully:", result.user);
+          // Just update the UI state, no redirect
         } else {
           alert(
             "Invalid credentials. Please check your email and password or create a new account.",
