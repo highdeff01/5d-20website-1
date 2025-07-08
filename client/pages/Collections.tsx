@@ -75,22 +75,35 @@ const Collections: React.FC = () => {
   ];
 
   useEffect(() => {
-    initializeCollections();
-    loadGuestUploads();
+    const initializeData = async () => {
+      try {
+        setLoading(true);
+
+        // Load guest uploads and default collections
+        loadGuestUploads();
+        await loadDefaultCollections();
+
+        // Load user data if signed in
+        if (user && isSignedIn) {
+          await loadUserSpecificData();
+        }
+
+        setLoading(false);
+      } catch (error) {
+        console.error("Error initializing collections:", error);
+        setLoading(false);
+      }
+    };
+
+    initializeData();
 
     // Set up authentication monitoring
     const interval = setInterval(() => {
       checkAuthenticationAndRoute();
-    }, 5000);
+    }, 10000); // Reduced frequency to prevent excessive checking
 
     return () => clearInterval(interval);
-  }, []);
-
-  useEffect(() => {
-    if (user && isSignedIn) {
-      loadUserSpecificData();
-    }
-  }, [user, isSignedIn]);
+  }, [user?.id, isSignedIn]); // Only re-run when user ID or sign-in status changes
 
   // Check authentication and route appropriately
   const checkAuthenticationAndRoute = async () => {
