@@ -1413,11 +1413,28 @@ export default function ProductUpload() {
 
   const parseBulkFile = async (file: File) => {
     return new Promise<any[]>((resolve, reject) => {
+      if (!file) {
+        reject(new Error("No file provided"));
+        return;
+      }
+
+      if (!file.name.toLowerCase().endsWith(".csv")) {
+        reject(new Error("Please upload a CSV file"));
+        return;
+      }
+
       const reader = new FileReader();
       reader.onload = (e) => {
         try {
           const content = e.target?.result as string;
-          const lines = content.split("\n");
+          if (!content || content.trim().length === 0) {
+            reject(new Error("CSV file is empty"));
+            return;
+          }
+
+          const lines = content
+            .split("\n")
+            .filter((line) => line.trim().length > 0);
 
           // Handle both header and headerless CSV files
           let startLine = 0;
