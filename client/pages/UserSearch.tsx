@@ -111,6 +111,8 @@ const UserSearch: React.FC = () => {
       setLoading(false);
     }
   };
+
+  const filteredUsers = users.filter((userProfile) => {
     const matchesSearch =
       userProfile.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
       userProfile.username.toLowerCase().includes(searchQuery.toLowerCase()) ||
