@@ -92,29 +92,40 @@ export default function Auth() {
     setError("");
 
     try {
-      if (!formData.email || !formData.password) {
-        setError("Please enter both email and password");
+      if (!formData.emailOrPhone || !formData.password) {
+        setError("Please enter both email/phone and password");
         setIsLoading(false);
         return;
       }
 
-      if (!validateEmail(formData.email)) {
+      // Validate email format only if it looks like an email (contains @)
+      if (
+        formData.emailOrPhone.includes("@") &&
+        !validateEmail(formData.emailOrPhone)
+      ) {
         setError("Please enter a valid email address");
         setIsLoading(false);
         return;
       }
 
-      const result = signIn(formData.email, formData.password);
+      console.log("Attempting sign in with:", formData.emailOrPhone);
+      const result = signIn(formData.emailOrPhone, formData.password);
 
       if (result.success) {
         setSuccess("Successfully signed in! Redirecting...");
+        console.log("Sign in successful:", result.user);
         setTimeout(() => {
           navigate("/dashboard");
         }, 1000);
       } else {
-        setError(result.error || "Invalid email or password");
+        setError(
+          result.error ||
+            "Invalid credentials. Please check your email/phone and password.",
+        );
+        console.log("Sign in failed:", result.error);
       }
     } catch (error) {
+      console.error("Sign in error:", error);
       setError("An error occurred during sign in");
     }
 
