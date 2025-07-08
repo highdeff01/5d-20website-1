@@ -166,7 +166,18 @@ class UserDataService {
         userId,
       );
 
-      return validatedCollections;
+      // Ensure all collections have proper creator objects
+      const safeCollections = validatedCollections.map((collection) => ({
+        ...collection,
+        creator: collection.creator || {
+          id: "unknown",
+          name: "Unknown Creator",
+          avatar: "",
+          verified: false,
+        },
+      }));
+
+      return safeCollections;
     } catch (error) {
       console.error("Error loading user collections:", error);
       return [];
