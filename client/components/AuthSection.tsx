@@ -3,12 +3,12 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { User, Star, DollarSign, Package, Users } from "lucide-react";
+import { User, Star, DollarSign, Package, Users, Plus } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { useUserAuth } from "../hooks/useUserAuth";
 
 const AuthSection: React.FC = () => {
-  const { signIn, signUp } = useUserAuth();
+  const { signIn, signUp, currentUser, isSignedIn } = useUserAuth();
   const navigate = useNavigate();
   const [signInData, setSignInData] = useState({ email: "", password: "" });
   const [signUpData, setSignUpData] = useState({
@@ -19,6 +19,48 @@ const AuthSection: React.FC = () => {
     password: "",
   });
   const [isCreatingAccount, setIsCreatingAccount] = useState(false);
+
+  // If user is already signed in, show welcome message instead of forms
+  if (isSignedIn && currentUser) {
+    return (
+      <section
+        id="auth-section"
+        className="py-20 bg-gradient-to-br from-green-800 via-emerald-800 to-green-900 text-white"
+      >
+        <div className="container mx-auto px-6">
+          <div className="max-w-2xl mx-auto text-center">
+            <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+              <User className="w-10 h-10 text-green-600" />
+            </div>
+            <h2 className="text-4xl font-bold mb-4 bg-gradient-to-r from-green-200 to-emerald-200 bg-clip-text text-transparent">
+              Welcome back, {currentUser.name}! 👋
+            </h2>
+            <p className="text-xl text-green-100 mb-8">
+              You're signed in and ready to buy, sell, and explore our
+              marketplace.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Link to="/dashboard">
+                <Button className="bg-green-600 hover:bg-green-700 text-white px-8 py-3">
+                  <Package className="w-5 h-5 mr-2" />
+                  Go to Dashboard
+                </Button>
+              </Link>
+              <Link to="/upload">
+                <Button
+                  variant="outline"
+                  className="border-green-400 text-green-200 hover:bg-green-800 px-8 py-3"
+                >
+                  <Plus className="w-5 h-5 mr-2" />
+                  Upload Products
+                </Button>
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  }
 
   const handleSignIn = () => {
     if (signInData.email && signInData.password) {
