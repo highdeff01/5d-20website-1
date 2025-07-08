@@ -90,7 +90,7 @@ export default function ShoesAccessories() {
       name: "Luxury Sneaker Collection",
       price: "$380",
       image:
-        "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F9f9f5e0484a343fe810daef579fa8ac1?format=webp&width=800",
+        "https://images.unsplash.com/photo-1549298916-b41d501d3772?w=800&h=800&fit=crop&crop=center",
       description:
         "Premium sneakers with designer details and superior comfort.",
       rating: 4,
@@ -100,7 +100,7 @@ export default function ShoesAccessories() {
       name: "Rose Gold Accessories",
       price: "$175",
       image:
-        "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F9f9f5e0484a343fe810daef579fa8ac1?format=webp&width=800",
+        "https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=800&h=800&fit=crop&crop=center",
       description:
         "Elegant rose gold toned accessories with distinctive design patterns.",
       rating: 4,
@@ -110,7 +110,7 @@ export default function ShoesAccessories() {
       name: "Designer Boot Collection",
       price: "$520",
       image:
-        "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F9f9f5e0484a343fe810daef579fa8ac1?format=webp&width=800",
+        "https://images.unsplash.com/photo-1608256246200-53e635b5b65f?w=800&h=800&fit=crop&crop=center",
       description:
         "Luxury boots with premium leather and sophisticated styling.",
       rating: 5,
