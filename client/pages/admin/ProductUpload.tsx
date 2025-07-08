@@ -1501,6 +1501,13 @@ export default function ProductUpload() {
 
     // Create mapping between CSV items and folder images
     for (const csvItem of csvItems) {
+      console.log(`🔍 Processing CSV item:`, {
+        id: csvItem.id,
+        name: csvItem.name,
+        images: csvItem.images,
+        category: csvItem.category,
+      });
+
       // Enhanced image matching for UUID-based filenames and complex naming
       const matchingImages = folderItems
         .filter((folderItem) => {
@@ -5185,7 +5192,7 @@ export default function ProductUpload() {
                                                     {item.confidence > 0.7
                                                       ? "🎯"
                                                       : item.confidence > 0.4
-                                                        ? "���"
+                                                        ? "⚡"
                                                         : "🤖"}{" "}
                                                     AI
                                                   </Badge>
@@ -7918,7 +7925,7 @@ export default function ProductUpload() {
                       </div>
                       <p className="text-center text-sm text-gray-600">
                         {mappingProgress < 30
-                          ? "���� Analyzing files..."
+                          ? "🔍 Analyzing files..."
                           : mappingProgress < 60
                             ? "🤖 AI processing images and CSV..."
                             : mappingProgress < 90
