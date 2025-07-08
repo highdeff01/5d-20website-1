@@ -64,9 +64,9 @@ const ProductUpload: React.FC = () => {
       processingTime: "1-3",
     },
     sellerInfo: {
-      name: savedData.name || user?.name || "",
-      email: savedData.email || user?.email || "",
-      phone: savedData.phone || "",
+      name: user?.name || savedData.name || "",
+      email: user?.email || savedData.email || "",
+      phone: user?.phone || savedData.phone || "",
       location: "",
     },
   });
@@ -230,9 +230,9 @@ const ProductUpload: React.FC = () => {
             processingTime: "1-3",
           },
           sellerInfo: {
-            name: savedData.name || user?.name || "",
-            email: savedData.email || user?.email || "",
-            phone: savedData.phone || "",
+            name: user?.name || savedData.name || "",
+            email: user?.email || savedData.email || "",
+            phone: user?.phone || savedData.phone || "",
             location: "",
           },
         });
