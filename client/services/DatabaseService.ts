@@ -283,9 +283,60 @@ export class DatabaseService {
     firstName: string;
     lastName: string;
     membershipLevel?: "free" | "member" | "premium";
-  }): Promise<{ success: boolean; user?: UserAccount; error?: string }> {
+    profileImage?: File;
+    documents?: File[];
+  }): Promise<{
+    success: boolean;
+    user?: UserAccount;
+    error?: string;
+    validationResult?: any;
+  }> {
     try {
-      // Check if user already exists
+      console.log(
+        "👤 Creating new account with AI validation...",
+        userData.username,
+      );
+
+      // AI-powered validation of account creation data
+      const validationService = ValidationService.getInstance();
+      const validationResult = await validationService.validateAccountCreation({
+        firstName: userData.firstName,
+        lastName: userData.lastName,
+        username: userData.username,
+        email: userData.email,
+        phone: userData.phone,
+        profileImage: userData.profileImage,
+        documents: userData.documents,
+      });
+
+      console.log("🤖 AI Validation Results:", {
+        score: validationResult.score,
+        isValid: validationResult.isValid,
+        riskLevel: validationResult.riskLevel,
+        issuesCount: validationResult.issues.length,
+        suggestions: validationResult.suggestions,
+      });
+
+      // Log validation issues if any
+      if (validationResult.issues.length > 0) {
+        console.log("⚠️ Validation Issues Found:", validationResult.issues);
+      }
+
+      // Check validation results
+      if (!validationResult.isValid) {
+        const criticalIssues = validationResult.issues.filter(
+          (issue) => issue.type === "error",
+        );
+        if (criticalIssues.length > 0) {
+          return {
+            success: false,
+            error: `Account validation failed: ${criticalIssues[0].message}`,
+            validationResult,
+          };
+        }
+      }
+
+      // Check if user already exists (additional check after validation)
       const existingUser = await this.findUserByEmail(userData.email);
       if (existingUser) {
         return {
