@@ -32,10 +32,15 @@ interface ProductImage {
 }
 
 const ProductUpload: React.FC = () => {
-  const { user, addProduct } = useUserAuth();
+  const { user, addProduct, isSignedIn } = useUserAuth();
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  // Load saved form data
+  // Ensure user is authenticated
+  if (!isSignedIn || !user) {
+    return null; // AuthGuard will handle the redirect
+  }
+
+  // Load saved form data from authenticated user
   const savedData = JSON.parse(localStorage.getItem("userFormData") || "{}");
 
   const [images, setImages] = useState<ProductImage[]>([]);
@@ -775,4 +780,12 @@ const ProductUpload: React.FC = () => {
   );
 };
 
-export default ProductUpload;
+const ProtectedProductUpload: React.FC = () => {
+  return (
+    <AuthGuard>
+      <ProductUpload />
+    </AuthGuard>
+  );
+};
+
+export default ProtectedProductUpload;
