@@ -66,7 +66,19 @@ const Collections: React.FC = () => {
 
   useEffect(() => {
     loadCollections();
+    loadGuestUploads();
   }, []);
+
+  const loadGuestUploads = () => {
+    try {
+      const savedGuestUploads = localStorage.getItem("guestUploads");
+      if (savedGuestUploads) {
+        setGuestUploads(JSON.parse(savedGuestUploads));
+      }
+    } catch {
+      setGuestUploads([]);
+    }
+  };
 
   const loadCollections = async () => {
     try {
