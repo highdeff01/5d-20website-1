@@ -4,6 +4,8 @@
 import DatabaseService from "./DatabaseService";
 import AIChatService from "./AIChatService";
 import TransactionProcessor from "./TransactionProcessor";
+import TagAlongService, { TagAlongRequest } from "./TagAlongService";
+import FileShareService, { SharedFile } from "./FileShareService";
 
 export interface SaleProgress {
   id: string;
