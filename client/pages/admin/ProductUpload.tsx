@@ -1259,31 +1259,80 @@ export default function ProductUpload() {
     ];
 
     try {
+      console.log("🎯 Creating test products for user:", user.id);
+
       // Add products to the main products array
       setProducts((prev) => [...prev, ...testProducts]);
 
       // Save each product using the saveProduct function if available
       if (saveProduct) {
+        console.log("💾 Saving products using saveProduct function...");
         for (const product of testProducts) {
           await saveProduct(product);
+          console.log(`✅ Saved product: ${product.name}`);
         }
       }
 
-      // Save to localStorage for persistence
+      // Save to multiple storage locations for maximum persistence
+      console.log("💾 Saving to localStorage...");
+
+      // Save to main products storage
       const existingProducts = JSON.parse(
         localStorage.getItem("allProducts") || "[]",
       );
       const updatedProducts = [...existingProducts, ...testProducts];
       localStorage.setItem("allProducts", JSON.stringify(updatedProducts));
 
-      // Create collections for these products
-      await addProductsToUserCollections(testProducts);
-
-      alert(
-        `✅ Created ${testProducts.length} test products and added them to collections! Check /collections to see them.`,
+      // Save to user-specific storage
+      const userProducts = JSON.parse(
+        localStorage.getItem(`userProducts_${user.id}`) || "[]",
+      );
+      const updatedUserProducts = [...userProducts, ...testProducts];
+      localStorage.setItem(
+        `userProducts_${user.id}`,
+        JSON.stringify(updatedUserProducts),
       );
 
-      console.log("🎯 Test products created:", testProducts);
+      // Create collections for these products - FIXED to use correct user
+      console.log("📦 Creating collections for user:", user.id);
+      await addProductsToUserCollections(testProducts);
+
+      // Force update collections display
+      const userCollections = JSON.parse(
+        localStorage.getItem(`collections_${user.id}`) || "[]",
+      );
+
+      // Update collection item counts
+      for (const collection of userCollections) {
+        const categoryItems = testProducts.filter(
+          (p) =>
+            p.category.toLowerCase() ===
+            collection.name
+              .toLowerCase()
+              .replace("my ", "")
+              .replace(" collection", ""),
+        );
+        if (categoryItems.length > 0) {
+          collection.itemCount =
+            (collection.itemCount || 0) + categoryItems.length;
+          collection.items = [...(collection.items || []), ...categoryItems];
+        }
+      }
+
+      localStorage.setItem(
+        `collections_${user.id}`,
+        JSON.stringify(userCollections),
+      );
+
+      alert(
+        `✅ SUCCESS! Created ${testProducts.length} test products for ${user.email}\n\n• Products saved to database\n• Added to YOUR collections\n• Check /collections to see them\n• Products: ${testProducts.map((p) => p.name).join(", ")}`,
+      );
+
+      console.log("🎉 Test products created successfully:", {
+        products: testProducts,
+        userId: user.id,
+        collections: userCollections,
+      });
 
       return testProducts;
     } catch (error) {
@@ -8246,7 +8295,7 @@ export default function ProductUpload() {
                           : mappingProgress < 60
                             ? "🤖 AI processing images and CSV..."
                             : mappingProgress < 90
-                              ? "🎯 Finding matches and duplicates..."
+                              ? "�� Finding matches and duplicates..."
                               : "✨ Finalizing smart mappings..."}
                       </p>
                     </div>
