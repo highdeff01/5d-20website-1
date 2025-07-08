@@ -65,7 +65,7 @@ const UserSearch: React.FC = () => {
 
   useEffect(() => {
     loadUsers();
-  }, []);
+  }, [allUsers]); // Refresh when allUsers changes (new account created)
 
   const loadUsers = async () => {
     try {
@@ -249,7 +249,16 @@ const UserSearch: React.FC = () => {
         },
       ];
 
-      setUsers(demoUsers);
+      // Combine real users with demo users
+      const allUserProfiles = [...realUserProfiles, ...demoUsers];
+      console.log(
+        "Loading users - Real users:",
+        realUserProfiles.length,
+        "Demo users:",
+        demoUsers.length,
+      );
+
+      setUsers(allUserProfiles);
     } catch (error) {
       console.error("Failed to load users:", error);
     } finally {
