@@ -137,7 +137,7 @@ export default function Auth() {
     setIsLoading(false);
   };
 
-  const handleSignUp = async () => {
+  const handleSignUp = () => {
     setIsLoading(true);
     setError("");
 
