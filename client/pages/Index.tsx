@@ -2760,7 +2760,9 @@ function Index() {
                 <Button
                   onClick={() => {
                     setShowMobileMenu(false);
-                    setShowSignupModal(true);
+                    document
+                      .getElementById("auth-section")
+                      ?.scrollIntoView({ behavior: "smooth" });
                   }}
                   variant="outline"
                   className="w-full border-purple-300 text-purple-600 hover:bg-purple-50 text-lg font-medium"
