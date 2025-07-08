@@ -3202,6 +3202,17 @@ export default function ProductUpload() {
               product.available = values[9] || "";
               product.featured = values[10] || "";
               product.brand = values[11] || "";
+
+              // Debug output for first few items
+              if (data.length < 3) {
+                console.log(`📄 Parsed CSV item ${data.length + 1}:`, {
+                  id: product.id,
+                  name: product.name,
+                  images: product.images,
+                  category: product.category,
+                  price: product.price,
+                });
+              }
             } else {
               // Fallback to header mapping
               headers.forEach((header, index) => {
@@ -3583,7 +3594,7 @@ export default function ProductUpload() {
           (item) => item.expectancyMapped,
         ).length;
         console.log(
-          `📊 Mapping results: ${mappedCount}/${enhancedData.length} items mapped to expectancy categories`,
+          `��� Mapping results: ${mappedCount}/${enhancedData.length} items mapped to expectancy categories`,
         );
       }
     } catch (error) {
