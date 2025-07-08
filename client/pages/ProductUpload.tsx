@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useUserAuth } from "../hooks/useUserAuth";
+import AuthGuard from "../components/AuthGuard";
 
 interface ProductImage {
   id: string;
