@@ -33,7 +33,7 @@ const AuthGuard: React.FC<AuthGuardProps> = ({
     }
   }, [isSignedIn, currentUser, isLoading, requireAuth, redirectTo]);
 
-  if (requireAuth && !isSignedIn) {
+  if (requireAuth && !isLoading && !isSignedIn && !currentUser) {
     return (
       <div className="min-h-screen bg-gradient-to-br from-purple-900 via-pink-900 to-purple-800 flex items-center justify-center p-6">
         <Card className="max-w-md w-full bg-white/10 backdrop-blur border-white/20">
