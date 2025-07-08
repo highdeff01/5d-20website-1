@@ -52,7 +52,7 @@ import BackToTop from "@/components/BackToTop";
 
 export default function UserProfile() {
   const { user, updateUser, isSignedIn } = useUserAuth();
-  const [activeTab, setActiveTab] = useState("profile");
+  const [activeTab, setActiveTab] = useState("activation");
   const [isEditing, setIsEditing] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [saveSuccess, setSaveSuccess] = useState(false);
