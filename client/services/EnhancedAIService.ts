@@ -4,8 +4,6 @@
 import DatabaseService from "./DatabaseService";
 import AIChatService from "./AIChatService";
 import TransactionProcessor from "./TransactionProcessor";
-import TagAlongService, { TagAlongRequest } from "./TagAlongService";
-import FileShareService, { SharedFile } from "./FileShareService";
 
 export interface SaleProgress {
   id: string;
@@ -142,6 +140,18 @@ export class EnhancedAIService {
     this.loadData();
     this.startItemMatching();
     this.startSaleMonitoring();
+  }
+
+  private getTagAlongService() {
+    // Lazy load to avoid circular dependencies
+    const { TagAlongService } = require("./TagAlongService");
+    return TagAlongService.getInstance();
+  }
+
+  private getFileShareService() {
+    // Lazy load to avoid circular dependencies
+    const { FileShareService } = require("./FileShareService");
+    return FileShareService.getInstance();
   }
 
   // Sale Progress Management
@@ -854,7 +864,7 @@ export class EnhancedAIService {
     files?: File[];
   }): Promise<any> {
     // Create the tag along request through the service
-    const tagAlongService = TagAlongService.getInstance();
+    const tagAlongService = this.getTagAlongService();
     const request = await tagAlongService.createTagAlongRequest(requestData);
 
     // AI analysis and automatic friend recommendations
@@ -949,7 +959,7 @@ export class EnhancedAIService {
     discount: number,
   ): Promise<void> {
     console.log(
-      `�� Auto-suggesting to user ${userId}: ${item} with ${discount}% discount`,
+      `🤖 Auto-suggesting to user ${userId}: ${item} with ${discount}% discount`,
     );
 
     // In a real implementation, this would send a notification or message to the user
@@ -990,7 +1000,7 @@ export class EnhancedAIService {
     tagAlongRequestId: string,
     description?: string,
   ): Promise<any> {
-    const fileShareService = FileShareService.getInstance();
+    const fileShareService = this.getFileShareService();
 
     const sharedFile = await fileShareService.uploadFile(userId, file, {
       contextId: tagAlongRequestId,
