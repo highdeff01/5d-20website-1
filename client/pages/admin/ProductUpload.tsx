@@ -2986,6 +2986,17 @@ export default function ProductUpload() {
                             Upload a CSV file with product data (up to 1000
                             products)
                           </p>
+                          <div className="bg-white/70 rounded-lg p-3 mb-4 text-left text-xs">
+                            <p className="font-semibold text-purple-800 mb-2">
+                              💡 CSV Image Tips:
+                            </p>
+                            <ul className="space-y-1 text-purple-700">
+                              <li>• Add image URLs in the "images" column</li>
+                              <li>• Separate multiple URLs with "|"</li>
+                              <li>• Leave empty for auto-generated images</li>
+                              <li>• Supports HTTPS URLs from any image host</li>
+                            </ul>
+                          </div>
 
                           <div className="flex flex-col sm:flex-row gap-3 justify-center mb-6">
                             <Button
