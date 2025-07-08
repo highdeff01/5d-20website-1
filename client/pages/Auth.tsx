@@ -673,6 +673,56 @@ export default function Auth() {
               </button>
             </p>
           </div>
+
+          {/* Debug Section */}
+          <div className="text-center mt-4">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => setShowDebug(!showDebug)}
+              className="text-xs"
+            >
+              {showDebug ? "Hide" : "Show"} Existing Accounts
+            </Button>
+
+            {showDebug && (
+              <div className="mt-4 p-4 bg-gray-50 rounded-lg text-left">
+                <h4 className="font-semibold text-sm mb-2">
+                  Existing User Accounts:
+                </h4>
+                {allUsers.length === 0 ? (
+                  <p className="text-sm text-gray-600">
+                    No users found. Please sign up to create an account.
+                  </p>
+                ) : (
+                  <div className="space-y-2">
+                    {allUsers.map((user) => (
+                      <div
+                        key={user.id}
+                        className="text-xs bg-white p-2 rounded border"
+                      >
+                        <div>
+                          <strong>Name:</strong> {user.name}
+                        </div>
+                        <div>
+                          <strong>Email:</strong> {user.email}
+                        </div>
+                        {user.phone && (
+                          <div>
+                            <strong>Phone:</strong> {user.phone}
+                          </div>
+                        )}
+                        <div>
+                          <strong>Member Since:</strong>{" "}
+                          {new Date(user.joinDate).toLocaleDateString()}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
         </div>
       </main>
 
