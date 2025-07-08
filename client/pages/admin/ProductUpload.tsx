@@ -1024,7 +1024,7 @@ export default function ProductUpload() {
 
         // Log progress every 10 products
         if (i % 10 === 0) {
-          console.log(`✅ Processed ${i + 1}/${imageFiles.length} products`);
+          console.log(`�� Processed ${i + 1}/${imageFiles.length} products`);
         }
       } catch (error) {
         console.warn(`⚠️ Error processing ${fileName}:`, error);
@@ -8273,6 +8273,15 @@ export default function ProductUpload() {
                             className="border-green-500 text-green-700 hover:bg-green-50"
                           >
                             🐛 Debug Mapping Info
+                          </Button>
+
+                          <Button
+                            onClick={createRealTestProducts}
+                            variant="outline"
+                            size="sm"
+                            className="border-blue-500 text-blue-700 hover:bg-blue-50"
+                          >
+                            🧪 Create Test Products
                           </Button>
                         </div>
                       </div>
