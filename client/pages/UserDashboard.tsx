@@ -42,6 +42,7 @@ import {
   CheckCircle,
   AlertCircle,
   Info,
+  Brain,
 } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { useUserAuth } from "@/hooks/useUserAuth";
