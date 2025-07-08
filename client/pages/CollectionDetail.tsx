@@ -71,6 +71,8 @@ const CollectionDetail: React.FC = () => {
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
   const [searchQuery, setSearchQuery] = useState("");
   const [isLiked, setIsLiked] = useState(false);
+  const [selectedSubcategory, setSelectedSubcategory] = useState<string>("all");
+  const [showSubcategories, setShowSubcategories] = useState(true);
 
   useEffect(() => {
     loadCollection();
