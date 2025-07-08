@@ -1630,14 +1630,74 @@ export default function ProductUpload() {
   const handleBulkFileUpload = async (file: File) => {
     if (!file) return;
 
+    setIsBulkProcessing(true);
+    setBulkUploadProgress(0);
+
     try {
       setBulkFile(file);
       const data = await parseBulkFile(file);
-      setBulkData(data);
+
+      // Apply expectancy map image mapping
+      const enhancedData = data.map((item, index) => {
+        setBulkUploadProgress((index / data.length) * 80); // 80% for processing
+
+        const category = item.category || "Accessories";
+        const expectancyInfo = expectancyMap?.[category];
+
+        // Generate mapped image if no image provided
+        let mappedImage = item.images?.[0];
+        if (!mappedImage && expectancyInfo?.imageMapping) {
+          const productName = item.name.toLowerCase();
+          const mappingKey = Object.keys(expectancyInfo.imageMapping).find(
+            (key) => productName.includes(key),
+          );
+
+          if (mappingKey) {
+            // Create a placeholder image with emoji
+            const emoji = expectancyInfo.imageMapping[mappingKey];
+            mappedImage = `data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400"><rect width="400" height="400" fill="%23f0f9ff"/><text x="200" y="200" font-size="100" text-anchor="middle" dy=".3em">${emoji}</text><text x="200" y="320" font-size="16" text-anchor="middle" fill="%23374151">${category}</text></svg>`;
+          }
+        }
+
+        // Apply expectancy-based enhancements
+        return {
+          ...item,
+          images: mappedImage ? [mappedImage] : item.images || [],
+          category: category,
+          expectancyMapped: !!expectancyInfo,
+          suggestedPrice:
+            expectancyInfo?.avgPrice || parseFloat(item.price) || 25,
+          mappingConfidence: mappingKey ? 95 : 70,
+          enhancedDescription:
+            item.description ||
+            `${item.name} - Premium ${category.toLowerCase()} item with quality and style.`,
+          expectancyCategory: expectancyInfo ? category : "Unmapped",
+        };
+      });
+
+      setBulkUploadProgress(100);
+      setBulkData(enhancedData);
+
+      // Update expectancy map current counts
+      if (expectancyMap) {
+        const updatedMap = { ...expectancyMap };
+        enhancedData.forEach((item) => {
+          if (updatedMap[item.category]) {
+            updatedMap[item.category].currentItems += 1;
+          }
+        });
+        setExpectancyMap(updatedMap);
+      }
+
+      console.log(
+        `✅ CSV processed: ${enhancedData.length} items with expectancy mapping`,
+      );
     } catch (error) {
       alert(error instanceof Error ? error.message : "Failed to parse file");
       setBulkFile(null);
       setBulkData([]);
+    } finally {
+      setIsBulkProcessing(false);
     }
   };
 
