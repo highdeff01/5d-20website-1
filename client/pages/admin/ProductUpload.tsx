@@ -1657,20 +1657,75 @@ export default function ProductUpload() {
 
     for (let i = 0; i < data.length; i++) {
       for (let j = i + 1; j < data.length; j++) {
-        const similarity = calculateSimilarity(data[i].name, data[j].name);
-        if (similarity > 0.8) {
+        const item1 = data[i];
+        const item2 = data[j];
+
+        // Multi-factor duplicate detection
+        const nameSimilarity = calculateSimilarity(item1.name, item2.name);
+        const wordSimilarity = calculateWordSimilarity(item1.name, item2.name);
+        const levenSimilarity = calculateLevenshteinSimilarity(
+          item1.name,
+          item2.name,
+        );
+
+        // Price similarity check
+        const priceSimilarity =
+          item1.price && item2.price
+            ? Math.max(
+                0,
+                1 -
+                  Math.abs(parseFloat(item1.price) - parseFloat(item2.price)) /
+                    Math.max(parseFloat(item1.price), parseFloat(item2.price)),
+              )
+            : 0;
+
+        // Category and brand matching
+        const categoryMatch =
+          (item1.extractedCategory || item1.category) ===
+          (item2.extractedCategory || item2.category);
+        const brandMatch =
+          (item1.extractedBrand || item1.brand) ===
+          (item2.extractedBrand || item2.brand);
+
+        // Comprehensive duplicate scoring
+        const duplicateScore =
+          nameSimilarity * 0.4 +
+          wordSimilarity * 0.2 +
+          levenSimilarity * 0.15 +
+          priceSimilarity * 0.15 +
+          (categoryMatch ? 0.05 : 0) +
+          (brandMatch ? 0.05 : 0);
+
+        // Flag as duplicate if high similarity
+        if (
+          duplicateScore > 0.75 ||
+          nameSimilarity > 0.9 ||
+          (wordSimilarity > 0.95 && categoryMatch)
+        ) {
           duplicates.push({
-            item1: data[i],
-            item2: data[j],
-            similarity: similarity,
+            item1: item1,
+            item2: item2,
+            nameSimilarity: nameSimilarity,
+            wordSimilarity: wordSimilarity,
+            levenSimilarity: levenSimilarity,
+            priceSimilarity: priceSimilarity,
+            duplicateScore: duplicateScore,
             index1: i,
             index2: j,
+            duplicateType:
+              nameSimilarity > 0.95
+                ? "exact"
+                : duplicateScore > 0.85
+                  ? "high"
+                  : "potential",
+            recommendation: duplicateScore > 0.85 ? "merge" : "review",
           });
         }
       }
     }
 
-    return duplicates;
+    // Sort duplicates by score (highest first)
+    return duplicates.sort((a, b) => b.duplicateScore - a.duplicateScore);
   };
 
   const validateImages = async (data: any[]): Promise<any[]> => {
