@@ -941,61 +941,89 @@ export default function ProductUpload() {
       (file) => file.type.startsWith("image/") && file.size <= 10 * 1024 * 1024,
     );
 
-    for (let i = 0; i < Math.min(imageFiles.length, 1000); i++) {
+    console.log(`🔄 Processing ${imageFiles.length} images from folder...`);
+
+    for (let i = 0; i < Math.min(imageFiles.length, 500); i++) {
       const file = imageFiles[i];
       const filePath = file.webkitRelativePath || file.name;
       const fileName = file.name;
 
-      // Extract data from path and filename with intelligent categorization
-      const pathData = extractDataFromPath(filePath, fileName);
+      // Update progress
+      setBulkUploadProgress((i / imageFiles.length) * 100);
 
-      // Get image recognition data
-      const imageData = await recognizeImageContent(file);
+      try {
+        // Extract data from path and filename with intelligent categorization
+        const pathData = extractDataFromPath(filePath, fileName);
 
-      // Use intelligent categorization system
-      const intelligentResult = intelligentCategorization(
-        pathData.productName || fileName,
-        pathData.brand,
-        imageData,
-      );
+        // Get image recognition data
+        const imageData = await recognizeImageContent(file);
 
-      // Use the most confident categorization
-      const finalCategory =
-        intelligentResult.confidence > 0.6
-          ? intelligentResult.category
-          : pathData.category || imageData.category;
+        // Use intelligent categorization system
+        const intelligentResult = intelligentCategorization(
+          pathData.productName || fileName,
+          pathData.brand,
+          imageData,
+        );
 
-      const product = {
-        name:
+        // Use the most confident categorization
+        const finalCategory =
+          intelligentResult.confidence > 0.6
+            ? intelligentResult.category
+            : pathData.category || imageData.category || "Accessories";
+
+        // Convert file to base64 for proper storage
+        const imageUrl = await new Promise<string>((resolve) => {
+          const reader = new FileReader();
+          reader.onload = (e) => resolve(e.target?.result as string);
+          reader.readAsDataURL(file);
+        });
+
+        const productName =
           pathData.productName ||
-          fileName.replace(/\.[^/.]+$/, "").replace(/[_-]/g, " "),
-        price: pathData.price || getDefaultPrice(finalCategory),
-        category: finalCategory,
-        description: generateSmartDescription(
-          pathData.productName || fileName,
-          finalCategory,
-          pathData.brand,
-          pathData.color,
-        ),
-        brand: pathData.brand,
-        color: pathData.color,
-        size: pathData.size,
-        condition: pathData.condition,
-        images: [URL.createObjectURL(file)],
-        tags: generateSmartTags(
-          pathData.productName || fileName,
-          finalCategory,
-          pathData.brand,
-        ),
-        file: file,
-        confidence: imageData.confidence,
-        aiSuggestion:
-          intelligentResult.confidence > 0.6 ? intelligentResult : undefined,
-      };
+          fileName.replace(/\.[^/.]+$/, "").replace(/[_-]/g, " ");
 
-      products.push(product);
+        const product = {
+          name: productName,
+          price: pathData.price || getDefaultPrice(finalCategory),
+          category: finalCategory,
+          description: generateSmartDescription(
+            productName,
+            finalCategory,
+            pathData.brand,
+            pathData.color,
+          ),
+          brand: pathData.brand || "Premium Brand",
+          color: pathData.color || "",
+          size: pathData.size || "",
+          condition: pathData.condition || "new",
+          images: [imageUrl],
+          tags: generateSmartTags(productName, finalCategory, pathData.brand),
+          file: file,
+          confidence: Math.max(
+            imageData.confidence || 0.7,
+            intelligentResult.confidence || 0.7,
+          ),
+          aiSuggestion:
+            intelligentResult.confidence > 0.6 ? intelligentResult : undefined,
+          material: pathData.material || "",
+          processed: true,
+        };
+
+        products.push(product);
+
+        // Log progress every 10 products
+        if (i % 10 === 0) {
+          console.log(`✅ Processed ${i + 1}/${imageFiles.length} products`);
+        }
+      } catch (error) {
+        console.warn(`⚠️ Error processing ${fileName}:`, error);
+        // Continue with next file
+      }
     }
 
+    console.log(
+      `🎉 Folder processing complete: ${products.length} products ready`,
+    );
     return products;
   };
 
