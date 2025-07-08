@@ -74,6 +74,7 @@ export function useUserAuth() {
   const [allUsers, setAllUsers] = useState<User[]>([]);
   const [allProducts, setAllProducts] = useState<Product[]>([]);
   const [allSales, setAllSales] = useState<Sale[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
 
   // Load data from localStorage on init
   useEffect(() => {
@@ -99,6 +100,9 @@ export function useUserAuth() {
     if (savedSales) {
       setAllSales(JSON.parse(savedSales));
     }
+
+    // Set loading to false after all data is loaded
+    setIsLoading(false);
   }, []);
 
   // Save data to localStorage whenever it changes
@@ -434,6 +438,7 @@ export function useUserAuth() {
     currentUser,
     user: currentUser, // Alias for backward compatibility
     isSignedIn,
+    isLoading,
     allUsers,
 
     // Data
