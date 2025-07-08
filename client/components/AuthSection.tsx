@@ -41,6 +41,12 @@ const AuthSection: React.FC = () => {
 
   const handleSignUp = () => {
     console.log("Starting signup process...", signUpData);
+    console.log("SignUp function available:", typeof signUp);
+
+    if (!signUp) {
+      alert("Sign up function not available. Please refresh the page.");
+      return;
+    }
 
     // Only email is required for basic signup
     if (!signUpData.email) {
