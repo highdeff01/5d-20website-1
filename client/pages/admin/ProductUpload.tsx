@@ -1704,42 +1704,88 @@ export default function ProductUpload() {
 
     const newProducts: Product[] = [];
 
+    // Check if this is folder upload data or CSV data
+    const isFolder = bulkData[0]?.file instanceof File;
+
     for (let i = 0; i < bulkData.length; i++) {
       const item = bulkData[i];
 
-      // Simulate processing delay
-      await new Promise((resolve) => setTimeout(resolve, 50));
+      // Simulate processing delay for AI enhancement
+      await new Promise((resolve) => setTimeout(resolve, isFolder ? 200 : 50));
 
-      const newProduct: Product = {
-        id: `bulk-${Date.now()}-${i}`,
-        name: item.name,
-        price: item.price,
-        originalPrice: item.originalprice || item.original_price || "",
-        description: item.description,
-        category: item.category,
-        images: item.images
-          ? item.images.split("|").filter(Boolean)
-          : [
-              `https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&w=400&h=400&fit=crop`,
-            ],
-        tags: item.tags
-          ? item.tags.split("|").map((tag: string) => tag.trim())
-          : getSuggestedTags(item.name, item.category, item.brand),
-        rating: 5,
-        condition: (item.condition as any) || "new",
-        brand: item.brand || "",
-        size: item.size || "",
-        color: item.color || "",
-        material: item.material || "",
-        placement: (item.placement as any) || "regular",
-        customSection: item.customsection || item.custom_section || "",
-        template: item.template || "modern",
-        dateAdded: new Date().toISOString(),
-        status: "draft",
-        seller: "Current User",
-        views: 0,
-        likes: 0,
-      };
+      let newProduct: Product;
+
+      if (isFolder) {
+        // Enhanced processing for folder uploads with AI
+        const enhancedDescription = await generateAIDescription(item);
+        const aiTags = await generateAITags(item);
+
+        newProduct = {
+          id: `folder-${Date.now()}-${i}`,
+          name: item.name,
+          price: parseFloat(item.price) || 29.99,
+          originalPrice: "",
+          description: enhancedDescription,
+          category: item.category,
+          images: item.images || [],
+          tags: aiTags,
+          rating: 5,
+          condition: (item.condition as any) || "new",
+          brand: item.brand || "",
+          size: item.size || "",
+          color: item.color || "",
+          material: "",
+          placement: "regular" as any,
+          customSection: "",
+          template: "modern",
+          dateAdded: new Date().toISOString(),
+          status: "active",
+          seller: user?.name || "Current User",
+          views: 0,
+          likes: 0,
+          aiGenerated: true,
+          confidence: item.confidence || 0.8,
+        };
+
+        // Add to user's products via auth system
+        try {
+          await addProduct(newProduct);
+        } catch (error) {
+          console.warn("Failed to save to auth system:", error);
+        }
+      } else {
+        // Standard CSV processing
+        newProduct = {
+          id: `bulk-${Date.now()}-${i}`,
+          name: item.name,
+          price: parseFloat(item.price) || 29.99,
+          originalPrice: item.originalprice || item.original_price || "",
+          description: item.description,
+          category: item.category,
+          images: item.images
+            ? item.images.split("|").filter(Boolean)
+            : [
+                `https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&w=400&h=400&fit=crop`,
+              ],
+          tags: item.tags
+            ? item.tags.split("|").map((tag: string) => tag.trim())
+            : getSuggestedTags(item.name, item.category, item.brand),
+          rating: 5,
+          condition: (item.condition as any) || "new",
+          brand: item.brand || "",
+          size: item.size || "",
+          color: item.color || "",
+          material: item.material || "",
+          placement: (item.placement as any) || "regular",
+          customSection: item.customsection || item.custom_section || "",
+          template: item.template || "modern",
+          dateAdded: new Date().toISOString(),
+          status: "draft",
+          seller: user?.name || "Current User",
+          views: 0,
+          likes: 0,
+        };
+      }
 
       newProducts.push(newProduct);
       setBulkUploadProgress(((i + 1) / bulkData.length) * 100);
@@ -1750,6 +1796,7 @@ export default function ProductUpload() {
     setIsBulkProcessing(false);
     setBulkData([]);
     setBulkFile(null);
+    setBulkFiles(null);
 
     setTimeout(() => {
       setSubmitSuccess(false);
