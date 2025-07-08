@@ -699,22 +699,61 @@ export default function Auth() {
                     {allUsers.map((user) => (
                       <div
                         key={user.id}
-                        className="text-xs bg-white p-2 rounded border"
+                        className="text-xs bg-white p-2 rounded border flex justify-between items-start"
                       >
                         <div>
-                          <strong>Name:</strong> {user.name}
-                        </div>
-                        <div>
-                          <strong>Email:</strong> {user.email}
-                        </div>
-                        {user.phone && (
                           <div>
-                            <strong>Phone:</strong> {user.phone}
+                            <strong>Name:</strong> {user.name}
                           </div>
-                        )}
-                        <div>
-                          <strong>Member Since:</strong>{" "}
-                          {new Date(user.joinDate).toLocaleDateString()}
+                          <div>
+                            <strong>Email:</strong> {user.email}
+                          </div>
+                          {user.phone && (
+                            <div>
+                              <strong>Phone:</strong> {user.phone}
+                            </div>
+                          )}
+                          <div>
+                            <strong>Member Since:</strong>{" "}
+                            {new Date(user.joinDate).toLocaleDateString()}
+                          </div>
+                        </div>
+                        <div className="space-y-1">
+                          <Button
+                            size="sm"
+                            onClick={() => {
+                              setFormData((prev) => ({
+                                ...prev,
+                                emailOrPhone: user.email,
+                                password: "",
+                              }));
+                              setIsSignUpMode(false);
+                              setError("");
+                              setSuccess("");
+                            }}
+                            className="text-xs h-6 px-2"
+                          >
+                            Use Email
+                          </Button>
+                          {user.phone && (
+                            <Button
+                              size="sm"
+                              variant="outline"
+                              onClick={() => {
+                                setFormData((prev) => ({
+                                  ...prev,
+                                  emailOrPhone: user.phone,
+                                  password: "",
+                                }));
+                                setIsSignUpMode(false);
+                                setError("");
+                                setSuccess("");
+                              }}
+                              className="text-xs h-6 px-2"
+                            >
+                              Use Phone
+                            </Button>
+                          )}
                         </div>
                       </div>
                     ))}
