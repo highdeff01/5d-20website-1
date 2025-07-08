@@ -7043,13 +7043,103 @@ export default function ProductUpload() {
                       >
                         <div className="flex items-start justify-between">
                           <div className="flex-1">
-                            <h4 className="font-semibold text-gray-800">
-                              {result.csvItem.name}
-                            </h4>
-                            <p className="text-sm text-gray-600">
-                              {result.csvItem.category} • $
-                              {result.csvItem.price}
-                            </p>
+                            <div className="flex items-center space-x-2 mb-1">
+                              <h4 className="font-semibold text-gray-800">
+                                {result.csvItem.name}
+                              </h4>
+                              {result.aiRecommendation && (
+                                <span
+                                  className={`px-2 py-1 rounded-full text-xs ${
+                                    result.aiRecommendation === "match"
+                                      ? "bg-orange-100 text-orange-600"
+                                      : "bg-green-100 text-green-600"
+                                  }`}
+                                >
+                                  🤖 AI: {result.aiRecommendation}
+                                </span>
+                              )}
+                              {result.csvItem.aiConfidence && (
+                                <span className="px-2 py-1 bg-purple-100 text-purple-600 rounded-full text-xs">
+                                  {Math.round(
+                                    result.csvItem.aiConfidence * 100,
+                                  )}
+                                  % confident
+                                </span>
+                              )}
+                            </div>
+
+                            <div className="text-sm text-gray-600 space-y-1">
+                              <p>
+                                {result.csvItem.extractedCategory ||
+                                  result.csvItem.category}{" "}
+                                • $
+                                {result.csvItem.price ||
+                                  result.csvItem.extractedPrice}
+                                {result.csvItem.extractedDimensions && (
+                                  <span className="ml-2 text-blue-600">
+                                    📏 {result.csvItem.extractedDimensions}
+                                  </span>
+                                )}
+                              </p>
+
+                              {/* Show extracted AI data */}
+                              {result.extractedData && (
+                                <div className="bg-blue-50 p-2 rounded text-xs">
+                                  <strong className="text-blue-800">
+                                    🤖 AI Extracted:
+                                  </strong>
+                                  <div className="mt-1 flex flex-wrap gap-2">
+                                    {result.csvItem.extractedBrand && (
+                                      <span className="bg-white px-2 py-1 rounded border">
+                                        Brand: {result.csvItem.extractedBrand}
+                                      </span>
+                                    )}
+                                    {result.csvItem.extractedColor && (
+                                      <span className="bg-white px-2 py-1 rounded border">
+                                        Color: {result.csvItem.extractedColor}
+                                      </span>
+                                    )}
+                                    {result.csvItem.extractedSize && (
+                                      <span className="bg-white px-2 py-1 rounded border">
+                                        Size: {result.csvItem.extractedSize}
+                                      </span>
+                                    )}
+                                    {result.csvItem.extractedMaterial && (
+                                      <span className="bg-white px-2 py-1 rounded border">
+                                        Material:{" "}
+                                        {result.csvItem.extractedMaterial}
+                                      </span>
+                                    )}
+                                    {result.csvItem.extractedPrice &&
+                                      result.csvItem.extractedPrice !==
+                                        result.csvItem.price && (
+                                        <span className="bg-yellow-100 px-2 py-1 rounded border border-yellow-300">
+                                          Price: $
+                                          {result.csvItem.extractedPrice}
+                                        </span>
+                                      )}
+                                  </div>
+                                  {result.csvItem.aiKeywords &&
+                                    result.csvItem.aiKeywords.length > 0 && (
+                                      <div className="mt-1">
+                                        <span className="text-blue-700">
+                                          Keywords:{" "}
+                                        </span>
+                                        {result.csvItem.aiKeywords.map(
+                                          (keyword, idx) => (
+                                            <span
+                                              key={idx}
+                                              className="inline-block bg-blue-200 px-1 py-0.5 rounded text-xs mr-1"
+                                            >
+                                              {keyword}
+                                            </span>
+                                          ),
+                                        )}
+                                      </div>
+                                    )}
+                                </div>
+                              )}
+                            </div>
 
                             {!result.isNewProduct &&
                               result.potentialMatches.length > 0 && (
