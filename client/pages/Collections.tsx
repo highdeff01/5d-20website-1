@@ -254,7 +254,7 @@ const Collections: React.FC = () => {
         collections = [...myCollections, ...defaultCollections];
         break;
       case "guests":
-        return guestUploads.map((upload) => ({
+        collections = guestUploads.map((upload) => ({
           id: upload.id,
           name: upload.name,
           description: upload.description || "",
@@ -274,9 +274,14 @@ const Collections: React.FC = () => {
           createdAt: upload.createdAt || new Date().toISOString(),
           updatedAt: upload.updatedAt || new Date().toISOString(),
         }));
+        break;
       default:
-        return [];
+        collections = [];
+        break;
     }
+
+    // Update item counts based on actual product data
+    return updateCollectionItemCounts(collections);
   };
 
   // Update collection item counts based on actual data
