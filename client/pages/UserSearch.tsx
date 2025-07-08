@@ -103,7 +103,6 @@ const UserSearch: React.FC = () => {
 
       // PRODUCTION MODE: No demo users - only real users
       const demoUsers: UserProfile[] = [];
-        {
           id: "user_1",
           name: "Sarah Johnson",
           username: "@sarahjstyle",
