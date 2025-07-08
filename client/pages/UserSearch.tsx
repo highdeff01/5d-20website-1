@@ -111,12 +111,7 @@ const UserSearch: React.FC = () => {
       setLoading(false);
     }
   };
-          avatar:
-            "https://images.unsplash.com/photo-1494790108755-2616b2e43c6c?w=150&h=150&fit=crop&crop=face",
-          bio: "Vintage fashion curator & sustainable style advocate. Helping you find unique pieces with history.",
-          location: "New York, NY",
-          verified: true,
-          membershipLevel: "premium",
+
           stats: {
             followers: 2340,
             following: 890,
