@@ -1212,41 +1212,112 @@ export default function ProductUpload() {
       const item = data[i];
       setMappingProgress(40 + (i / data.length) * 20);
 
-      // Find similar products in existing catalog
+      // Enhanced filename analysis if item has filename data
+      if (item.filename || item.path || item.name) {
+        const filenameData = extractDataFromFilename(
+          item.filename || item.name,
+          item.path,
+        );
+
+        // Merge extracted data with CSV data
+        item.extractedPrice = filenameData.price;
+        item.extractedDimensions = filenameData.dimensions;
+        item.extractedBrand = filenameData.brand || item.brand;
+        item.extractedColor = filenameData.color || item.color;
+        item.extractedSize = filenameData.size || item.size;
+        item.extractedMaterial = filenameData.material || item.material;
+        item.extractedCategory = filenameData.category || item.category;
+        item.extractedCondition = filenameData.condition || item.condition;
+        item.aiKeywords = filenameData.keywords;
+        item.aiConfidence = filenameData.aiConfidence;
+
+        // Use extracted price if CSV price is missing
+        if (!item.price && filenameData.price) {
+          item.price = filenameData.price.toString();
+        }
+      }
+
+      // Find similar products using comprehensive matching
       const similarProducts = products.filter((product) => {
         const nameSimilarity = calculateSimilarity(item.name, product.name);
-        const categorySimilarity = item.category === product.category ? 1 : 0;
+        const categorySimilarity =
+          (item.extractedCategory || item.category) === product.category
+            ? 1
+            : 0;
         const brandSimilarity =
-          item.brand && product.brand
-            ? calculateSimilarity(item.brand, product.brand)
+          (item.extractedBrand || item.brand) && product.brand
+            ? calculateSimilarity(
+                item.extractedBrand || item.brand,
+                product.brand,
+              )
+            : 0;
+        const priceSimilarity =
+          item.price && product.price
+            ? Math.max(
+                0,
+                1 -
+                  Math.abs(parseFloat(item.price) - parseFloat(product.price)) /
+                    Math.max(parseFloat(item.price), parseFloat(product.price)),
+              )
             : 0;
 
+        // Multi-factor similarity scoring
         const overallSimilarity =
-          nameSimilarity * 0.5 +
-          categorySimilarity * 0.3 +
-          brandSimilarity * 0.2;
-        return overallSimilarity > 0.6;
+          nameSimilarity * 0.4 +
+          categorySimilarity * 0.25 +
+          brandSimilarity * 0.2 +
+          priceSimilarity * 0.15;
+
+        return overallSimilarity > 0.65; // Higher threshold for better precision
       });
+
+      // Sort similar products by relevance
+      const sortedMatches = similarProducts
+        .map((product) => ({
+          ...product,
+          similarity: calculateSimilarity(item.name, product.name),
+          categoryMatch:
+            (item.extractedCategory || item.category) === product.category,
+          priceMatch:
+            item.price && product.price
+              ? Math.abs(parseFloat(item.price) - parseFloat(product.price)) <
+                10
+              : false,
+        }))
+        .sort((a, b) => {
+          // Primary: exact category matches first
+          if (a.categoryMatch && !b.categoryMatch) return -1;
+          if (!a.categoryMatch && b.categoryMatch) return 1;
+
+          // Secondary: price matches
+          if (a.priceMatch && !b.priceMatch) return -1;
+          if (!a.priceMatch && b.priceMatch) return 1;
+
+          // Tertiary: highest similarity
+          return b.similarity - a.similarity;
+        });
+
+      const bestMatch = sortedMatches[0];
+      const matchConfidence = bestMatch ? bestMatch.similarity : 0;
 
       matches.push({
         csvItem: item,
         csvIndex: i,
-        potentialMatches: similarProducts,
-        matchConfidence:
-          similarProducts.length > 0
-            ? Math.max(
-                ...similarProducts.map((p) =>
-                  calculateSimilarity(item.name, p.name),
-                ),
-              )
-            : 0,
-        isNewProduct: similarProducts.length === 0,
+        potentialMatches: sortedMatches.slice(0, 5), // Show top 5 matches
+        matchConfidence: matchConfidence,
+        isNewProduct: sortedMatches.length === 0,
         userChoice: "pending", // 'new', 'match', 'skip'
         selectedMatch: null,
+        aiRecommendation: bestMatch && matchConfidence > 0.8 ? "match" : "new",
+        extractedData:
+          item.extractedPrice ||
+          item.extractedDimensions ||
+          item.extractedBrand,
       });
     }
 
-    return matches;
+    // Sort matches by confidence (highest first)
+    return matches.sort((a, b) => b.matchConfidence - a.matchConfidence);
   };
 
   // Word-based similarity for semantic matching
