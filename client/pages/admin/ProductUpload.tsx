@@ -167,7 +167,7 @@ export default function ProductUpload() {
       brands: ["Lilly Fashion", "Premium Collection", "Designer Series"],
     };
 
-    // Create working expectancy map
+    // Create working expectancy map with real image URLs
     const map = {
       Jewelry: {
         expectedItems: 85,
@@ -175,10 +175,22 @@ export default function ProductUpload() {
         categories: ["Rings", "Necklaces", "Earrings", "Bracelets"],
         avgPrice: 125.5,
         imageMapping: {
+          ring: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?ixlib=rb-4.0.3&w=400&h=400&fit=crop",
+          necklace:
+            "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?ixlib=rb-4.0.3&w=400&h=400&fit=crop",
+          earring:
+            "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?ixlib=rb-4.0.3&w=400&h=400&fit=crop",
+          bracelet:
+            "https://images.unsplash.com/photo-1611652022419-a9419f74343d?ixlib=rb-4.0.3&w=400&h=400&fit=crop",
+          watch:
+            "https://images.unsplash.com/photo-1524805444973-151ef98f0f37?ixlib=rb-4.0.3&w=400&h=400&fit=crop",
+        },
+        emojiMapping: {
           ring: "💍",
           necklace: "📿",
           earring: "💎",
           bracelet: "⭐",
+          watch: "⌚",
         },
       },
       Clothing: {
@@ -187,10 +199,25 @@ export default function ProductUpload() {
         categories: ["Dresses", "Tops", "Bottoms", "Outerwear"],
         avgPrice: 75.0,
         imageMapping: {
+          dress:
+            "https://images.unsplash.com/photo-1595777457583-95e059d581b8?ixlib=rb-4.0.3&w=400&h=400&fit=crop",
+          top: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?ixlib=rb-4.0.3&w=400&h=400&fit=crop",
+          bottom:
+            "https://images.unsplash.com/photo-1624378515195-6bbdb73dff1a?ixlib=rb-4.0.3&w=400&h=400&fit=crop",
+          jacket:
+            "https://images.unsplash.com/photo-1551028719-00167b16eac5?ixlib=rb-4.0.3&w=400&h=400&fit=crop",
+          shirt:
+            "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?ixlib=rb-4.0.3&w=400&h=400&fit=crop",
+          pants:
+            "https://images.unsplash.com/photo-1624378515195-6bbdb73dff1a?ixlib=rb-4.0.3&w=400&h=400&fit=crop",
+        },
+        emojiMapping: {
           dress: "👗",
           top: "👕",
           bottom: "👖",
           jacket: "🧥",
+          shirt: "👔",
+          pants: "👖",
         },
       },
       Beauty: {
@@ -199,10 +226,25 @@ export default function ProductUpload() {
         categories: ["Makeup", "Skincare", "Fragrance", "Tools"],
         avgPrice: 35.0,
         imageMapping: {
+          makeup:
+            "https://images.unsplash.com/photo-1596462502278-27bfdc403348?ixlib=rb-4.0.3&w=400&h=400&fit=crop",
+          skincare:
+            "https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?ixlib=rb-4.0.3&w=400&h=400&fit=crop",
+          fragrance:
+            "https://images.unsplash.com/photo-1541643600914-78b084683601?ixlib=rb-4.0.3&w=400&h=400&fit=crop",
+          tool: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?ixlib=rb-4.0.3&w=400&h=400&fit=crop",
+          perfume:
+            "https://images.unsplash.com/photo-1541643600914-78b084683601?ixlib=rb-4.0.3&w=400&h=400&fit=crop",
+          lipstick:
+            "https://images.unsplash.com/photo-1586495777744-4413f21062fa?ixlib=rb-4.0.3&w=400&h=400&fit=crop",
+        },
+        emojiMapping: {
           makeup: "💄",
           skincare: "🧴",
           fragrance: "🌸",
           tool: "🪒",
+          perfume: "🧴",
+          lipstick: "💄",
         },
       },
       Accessories: {
@@ -211,10 +253,21 @@ export default function ProductUpload() {
         categories: ["Bags", "Belts", "Scarves", "Sunglasses"],
         avgPrice: 45.0,
         imageMapping: {
+          bag: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?ixlib=rb-4.0.3&w=400&h=400&fit=crop",
+          belt: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?ixlib=rb-4.0.3&w=400&h=400&fit=crop",
+          scarf:
+            "https://images.unsplash.com/photo-1601924994987-69e26d50dc26?ixlib=rb-4.0.3&w=400&h=400&fit=crop",
+          sunglasses:
+            "https://images.unsplash.com/photo-1511499767150-a48a237f0083?ixlib=rb-4.0.3&w=400&h=400&fit=crop",
+          wallet:
+            "https://images.unsplash.com/photo-1627123424574-724758594e93?ixlib=rb-4.0.3&w=400&h=400&fit=crop",
+        },
+        emojiMapping: {
           bag: "👜",
           belt: "👔",
           scarf: "🧣",
           sunglasses: "🕶️",
+          wallet: "💳",
         },
       },
       Home: {
@@ -223,10 +276,24 @@ export default function ProductUpload() {
         categories: ["Decor", "Kitchen", "Bedroom", "Bath"],
         avgPrice: 85.0,
         imageMapping: {
+          decor:
+            "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&w=400&h=400&fit=crop",
+          kitchen:
+            "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-4.0.3&w=400&h=400&fit=crop",
+          bedroom:
+            "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&w=400&h=400&fit=crop",
+          bath: "https://images.unsplash.com/photo-1620626011761-996317b8d101?ixlib=rb-4.0.3&w=400&h=400&fit=crop",
+          candle:
+            "https://images.unsplash.com/photo-1602874801007-c9bc2b8e2f9b?ixlib=rb-4.0.3&w=400&h=400&fit=crop",
+          vase: "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?ixlib=rb-4.0.3&w=400&h=400&fit=crop",
+        },
+        emojiMapping: {
           decor: "🏠",
           kitchen: "🍽️",
           bedroom: "🛏️",
           bath: "🛁",
+          candle: "🕯️",
+          vase: "🏺",
         },
       },
       Shoes: {
@@ -235,6 +302,15 @@ export default function ProductUpload() {
         categories: ["Heels", "Sneakers", "Boots", "Sandals"],
         avgPrice: 95.0,
         imageMapping: {
+          heel: "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?ixlib=rb-4.0.3&w=400&h=400&fit=crop",
+          sneaker:
+            "https://images.unsplash.com/photo-1549298916-b41d501d3772?ixlib=rb-4.0.3&w=400&h=400&fit=crop",
+          boot: "https://images.unsplash.com/photo-1544966503-7cc5ac882d5d?ixlib=rb-4.0.3&w=400&h=400&fit=crop",
+          sandal:
+            "https://images.unsplash.com/photo-1603808033192-082d6919d3e1?ixlib=rb-4.0.3&w=400&h=400&fit=crop",
+          shoe: "https://images.unsplash.com/photo-1549298916-b41d501d3772?ixlib=rb-4.0.3&w=400&h=400&fit=crop",
+        },
+        emojiMapping: {
           heel: "👠",
           sneaker: "👟",
           boot: "👢",
@@ -248,6 +324,16 @@ export default function ProductUpload() {
         categories: ["Shoes", "Bags", "Belts", "Jewelry"],
         avgPrice: 65.0,
         imageMapping: {
+          shoe: "https://images.unsplash.com/photo-1549298916-b41d501d3772?ixlib=rb-4.0.3&w=400&h=400&fit=crop",
+          bag: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?ixlib=rb-4.0.3&w=400&h=400&fit=crop",
+          belt: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?ixlib=rb-4.0.3&w=400&h=400&fit=crop",
+          accessory:
+            "https://images.unsplash.com/photo-1605100804763-247f67b3557e?ixlib=rb-4.0.3&w=400&h=400&fit=crop",
+          heel: "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?ixlib=rb-4.0.3&w=400&h=400&fit=crop",
+          sneaker:
+            "https://images.unsplash.com/photo-1549298916-b41d501d3772?ixlib=rb-4.0.3&w=400&h=400&fit=crop",
+        },
+        emojiMapping: {
           shoe: "👠",
           bag: "👜",
           belt: "👔",
