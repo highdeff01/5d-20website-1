@@ -59,6 +59,21 @@ export default function Auth() {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
   const [verificationSent, setVerificationSent] = useState(false);
+  const [formData, setFormData] = useState({
+    firstName: "",
+    lastName: "",
+    email: "",
+    emailOrPhone: "", // For sign-in
+    phone: "",
+    password: "",
+    confirmPassword: "",
+    agreeToTerms: false,
+    paypalEmail: "",
+    cashAppTag: "",
+    skipPayment: true,
+    membershipLevel: "free" as "free" | "member" | "premium",
+    verificationCode: "",
+  });
 
   // Show welcome message if already signed in instead of redirecting
   if (isSignedIn) {
