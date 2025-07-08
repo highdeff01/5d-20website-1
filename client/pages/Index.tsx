@@ -2789,13 +2789,26 @@ function Index() {
                     🎯 Offers
                   </Link>
                 )}
-                <Link
-                  to="/sell-products"
-                  className="block text-lg font-medium text-gray-800 hover:text-purple-600 transition-colors"
-                  onClick={() => setShowMobileMenu(false)}
+                <button
+                  onClick={() => {
+                    setShowMobileMenu(false);
+                    // Check if user is signed in before redirecting
+                    const currentUser = localStorage.getItem("currentUser");
+                    if (currentUser) {
+                      window.location.href = "/upload";
+                    } else {
+                      // Scroll to auth section
+                      const authSection =
+                        document.getElementById("auth-section");
+                      if (authSection) {
+                        authSection.scrollIntoView({ behavior: "smooth" });
+                      }
+                    }
+                  }}
+                  className="block text-lg font-medium text-gray-800 hover:text-purple-600 transition-colors text-left"
                 >
                   💼 Sell Products
-                </Link>
+                </button>
                 {isSignedIn && (
                   <Link
                     to="/dashboard"
