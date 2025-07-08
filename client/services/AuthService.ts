@@ -548,16 +548,22 @@ export class AuthService {
     storageAvailable: boolean;
     userCount: number;
     lastBackup?: string;
+    monitoringActive?: boolean;
+    systemHealth?: string;
   }> {
     try {
       const databaseOnline = await this.testDatabaseConnection();
       const users = await DatabaseService.getAllUsersForAdmin();
+      const monitoringService = MonitoringService.getInstance();
+      const latestReport = await monitoringService.getLatestReport();
 
       return {
         databaseOnline,
         storageAvailable: databaseOnline,
         userCount: users.length,
         lastBackup: new Date().toISOString(),
+        monitoringActive: true,
+        systemHealth: latestReport?.systemHealth || "unknown",
       };
     } catch (error) {
       console.error("❌ Error getting system status:", error);
@@ -565,7 +571,138 @@ export class AuthService {
         databaseOnline: false,
         storageAvailable: false,
         userCount: 0,
+        monitoringActive: false,
       };
+    }
+  }
+
+  // ===== AI VALIDATION AND MONITORING METHODS =====
+
+  async validateUserAccount(userId: string): Promise<{
+    success: boolean;
+    validationResult?: any;
+    error?: string;
+  }> {
+    try {
+      const result = await DatabaseService.validateAndRestoreUserData(userId);
+
+      if (result.success && result.validationResult) {
+        console.log("🔍 User account validation completed:", {
+          userId,
+          score: result.validationResult.score,
+          issues: result.validationResult.issues.length,
+          riskLevel: result.validationResult.riskLevel,
+        });
+      }
+
+      return result;
+    } catch (error) {
+      console.error("❌ Error validating user account:", error);
+      return { success: false, error: "Validation failed" };
+    }
+  }
+
+  async validateUserPurchases(userId: string): Promise<{
+    success: boolean;
+    validationResult?: any;
+    error?: string;
+  }> {
+    try {
+      const result = await DatabaseService.validatePurchaseIntegrity(userId);
+
+      if (result.success && result.validationResult) {
+        console.log("💰 Purchase validation completed:", {
+          userId,
+          score: result.validationResult.score,
+          balanceCorrect: result.validationResult.isValid,
+          issues: result.validationResult.issues.length,
+        });
+      }
+
+      return result;
+    } catch (error) {
+      console.error("❌ Error validating purchases:", error);
+      return { success: false, error: "Purchase validation failed" };
+    }
+  }
+
+  async getMonitoringReport(): Promise<{
+    success: boolean;
+    report?: any;
+    error?: string;
+  }> {
+    try {
+      const monitoringService = MonitoringService.getInstance();
+      const report = await monitoringService.runFullSystemCheck();
+
+      console.log("📊 System monitoring report generated:", {
+        timestamp: report.timestamp,
+        systemHealth: report.systemHealth,
+        overdueShipments: report.overdueShipments.length,
+        balanceDiscrepancies: report.balanceDiscrepancies.length,
+        recommendations: report.recommendations.length,
+      });
+
+      return { success: true, report };
+    } catch (error) {
+      console.error("❌ Error generating monitoring report:", error);
+      return { success: false, error: "Failed to generate monitoring report" };
+    }
+  }
+
+  async getMonitoringHistory(limit: number = 10): Promise<{
+    success: boolean;
+    history?: any[];
+    error?: string;
+  }> {
+    try {
+      const monitoringService = MonitoringService.getInstance();
+      const history = await monitoringService.getMonitoringHistory(limit);
+
+      return { success: true, history };
+    } catch (error) {
+      console.error("❌ Error getting monitoring history:", error);
+      return { success: false, error: "Failed to get monitoring history" };
+    }
+  }
+
+  // Auto-restore user data if validation fails
+  async autoRestoreUserData(userId: string): Promise<{
+    success: boolean;
+    restored?: boolean;
+    error?: string;
+  }> {
+    try {
+      console.log("🔧 Attempting auto-restore for user:", userId);
+
+      // First validate current data
+      const validation = await this.validateUserAccount(userId);
+
+      if (!validation.success || !validation.validationResult?.isValid) {
+        // Attempt restoration
+        const validationService = ValidationService.getInstance();
+        const restoreResult = await validationService.restoreUserInfo(userId, {
+          includeProfilePicture: true,
+          includeDocuments: true,
+          includePortfolio: true,
+        });
+
+        console.log("🔧 Auto-restore completed:", {
+          userId,
+          success: restoreResult.isValid,
+          issuesFixed: validation.validationResult?.issues.length || 0,
+        });
+
+        return {
+          success: true,
+          restored: restoreResult.isValid,
+        };
+      }
+
+      return { success: true, restored: false };
+    } catch (error) {
+      console.error("❌ Error during auto-restore:", error);
+      return { success: false, error: "Auto-restore failed" };
     }
   }
 }
