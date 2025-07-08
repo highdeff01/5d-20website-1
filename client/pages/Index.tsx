@@ -140,24 +140,13 @@ function Index() {
                 >
                   Sell Products
                 </Link>
-                {isSignedIn ? (
+                {isSignedIn && (
                   <Link
                     to="/dashboard"
                     className="text-gray-700 hover:text-purple-600 font-medium transition-colors"
                   >
                     Dashboard
                   </Link>
-                ) : (
-                  <button
-                    onClick={() => {
-                      document
-                        .getElementById("auth-section")
-                        ?.scrollIntoView({ behavior: "smooth" });
-                    }}
-                    className="text-gray-700 hover:text-purple-600 font-medium transition-colors"
-                  >
-                    Join
-                  </button>
                 )}
                 <div className="relative group">
                   <button className="text-gray-700 hover:text-purple-600 font-medium transition-colors flex items-center space-x-1">
@@ -2725,7 +2714,7 @@ function Index() {
                 >
                   💼 Sell Products
                 </Link>
-                {isSignedIn ? (
+                {isSignedIn && (
                   <Link
                     to="/dashboard"
                     className="block text-lg font-medium text-gray-800 hover:text-purple-600 transition-colors"
@@ -2733,18 +2722,6 @@ function Index() {
                   >
                     📊 Dashboard
                   </Link>
-                ) : (
-                  <button
-                    onClick={() => {
-                      setShowMobileMenu(false);
-                      document
-                        .getElementById("auth-section")
-                        ?.scrollIntoView({ behavior: "smooth" });
-                    }}
-                    className="block text-lg font-medium text-gray-800 hover:text-purple-600 transition-colors text-left w-full"
-                  >
-                    👥 Join
-                  </button>
                 )}
                 <Link
                   to="/about"
