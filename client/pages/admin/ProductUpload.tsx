@@ -3643,7 +3643,7 @@ export default function ProductUpload() {
                       {/* Images Only Upload */}
                       {uploadType === "images" && (
                         <div className="text-center p-4 sm:p-6 bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl border border-blue-200">
-                          <div className="text-5xl mb-4">���️</div>
+                          <div className="text-5xl mb-4">�����</div>
                           <h3 className="text-lg sm:text-xl font-bold text-blue-800 mb-2">
                             AI-Powered Image Upload
                           </h3>
@@ -6465,6 +6465,546 @@ export default function ProductUpload() {
                   Cancel
                 </Button>
               </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* CSV Mapping Modal */}
+      {showCSVMapping && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-2xl max-w-6xl w-full max-h-[90vh] overflow-y-auto">
+            <div className="p-6 border-b border-gray-200">
+              <div className="flex items-center justify-between">
+                <h2 className="text-2xl font-bold text-gray-800">
+                  🎯 CSV Mapping & Validation System
+                </h2>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => setShowCSVMapping(false)}
+                >
+                  <X className="w-5 h-5" />
+                </Button>
+              </div>
+
+              {/* Progress Steps */}
+              <div className="mt-4 flex items-center space-x-2 sm:space-x-4">
+                <div
+                  className={`flex items-center space-x-2 px-3 py-1 rounded-full text-sm ${
+                    mappingStep === "upload"
+                      ? "bg-blue-100 text-blue-800"
+                      : ["mapping", "validation", "complete"].includes(
+                            mappingStep,
+                          )
+                        ? "bg-green-100 text-green-800"
+                        : "bg-gray-100 text-gray-600"
+                  }`}
+                >
+                  <span className="w-2 h-2 bg-current rounded-full"></span>
+                  Upload
+                </div>
+                <div
+                  className={`flex items-center space-x-2 px-3 py-1 rounded-full text-sm ${
+                    mappingStep === "mapping"
+                      ? "bg-blue-100 text-blue-800"
+                      : ["validation", "complete"].includes(mappingStep)
+                        ? "bg-green-100 text-green-800"
+                        : "bg-gray-100 text-gray-600"
+                  }`}
+                >
+                  <span className="w-2 h-2 bg-current rounded-full"></span>
+                  Mapping
+                </div>
+                <div
+                  className={`flex items-center space-x-2 px-3 py-1 rounded-full text-sm ${
+                    mappingStep === "validation"
+                      ? "bg-blue-100 text-blue-800"
+                      : mappingStep === "complete"
+                        ? "bg-green-100 text-green-800"
+                        : "bg-gray-100 text-gray-600"
+                  }`}
+                >
+                  <span className="w-2 h-2 bg-current rounded-full"></span>
+                  Validation
+                </div>
+                <div
+                  className={`flex items-center space-x-2 px-3 py-1 rounded-full text-sm ${
+                    mappingStep === "complete"
+                      ? "bg-green-100 text-green-800"
+                      : "bg-gray-100 text-gray-600"
+                  }`}
+                >
+                  <span className="w-2 h-2 bg-current rounded-full"></span>
+                  Complete
+                </div>
+              </div>
+            </div>
+
+            <div className="p-6">
+              {/* Upload Step */}
+              {mappingStep === "upload" && (
+                <div className="space-y-6">
+                  <div className="text-center">
+                    <Upload className="w-16 h-16 mx-auto text-blue-600 mb-4" />
+                    <h3 className="text-xl font-bold text-gray-800 mb-2">
+                      Upload CSV for Mapping
+                    </h3>
+                    <p className="text-gray-600 mb-6">
+                      Select a CSV file to analyze and map to your existing
+                      catalog
+                    </p>
+
+                    <Button
+                      onClick={() => {
+                        const input = document.createElement("input");
+                        input.type = "file";
+                        input.accept = ".csv";
+                        input.onchange = (e: any) => {
+                          const file = e.target.files?.[0];
+                          if (file) processCSVMapping(file);
+                        };
+                        input.click();
+                      }}
+                      className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700"
+                    >
+                      <Upload className="w-4 h-4 mr-2" />
+                      Select CSV File
+                    </Button>
+                  </div>
+
+                  {mappingProgress > 0 && (
+                    <div className="w-full bg-gray-200 rounded-full h-3">
+                      <div
+                        className="bg-gradient-to-r from-blue-600 to-purple-600 h-3 rounded-full transition-all duration-300"
+                        style={{ width: `${mappingProgress}%` }}
+                      ></div>
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {/* Mapping Step */}
+              {mappingStep === "mapping" && (
+                <div className="space-y-6">
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                    <div className="bg-blue-50 p-4 rounded-lg text-center">
+                      <div className="text-2xl font-bold text-blue-600">
+                        {csvData.length}
+                      </div>
+                      <div className="text-sm text-gray-600">CSV Items</div>
+                    </div>
+                    <div className="bg-orange-50 p-4 rounded-lg text-center">
+                      <div className="text-2xl font-bold text-orange-600">
+                        {mappingResults.filter((r) => !r.isNewProduct).length}
+                      </div>
+                      <div className="text-sm text-gray-600">
+                        Potential Matches
+                      </div>
+                    </div>
+                    <div className="bg-green-50 p-4 rounded-lg text-center">
+                      <div className="text-2xl font-bold text-green-600">
+                        {mappingResults.filter((r) => r.isNewProduct).length}
+                      </div>
+                      <div className="text-sm text-gray-600">New Products</div>
+                    </div>
+                  </div>
+
+                  {/* Validation Issues */}
+                  {(duplicateMatches.length > 0 ||
+                    missingImages.length > 0) && (
+                    <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4 mb-6">
+                      <h4 className="font-semibold text-yellow-800 mb-2">
+                        ⚠️ Issues Found
+                      </h4>
+                      {duplicateMatches.length > 0 && (
+                        <p className="text-yellow-700 text-sm">
+                          • {duplicateMatches.length} potential duplicates in
+                          CSV
+                        </p>
+                      )}
+                      {missingImages.length > 0 && (
+                        <p className="text-yellow-700 text-sm">
+                          • {missingImages.length} items missing images
+                        </p>
+                      )}
+                    </div>
+                  )}
+
+                  {/* Mapping Results */}
+                  <div className="space-y-4 max-h-96 overflow-y-auto">
+                    {mappingResults.map((result, index) => (
+                      <div
+                        key={index}
+                        className="border border-gray-200 rounded-lg p-4"
+                      >
+                        <div className="flex items-start justify-between">
+                          <div className="flex-1">
+                            <h4 className="font-semibold text-gray-800">
+                              {result.csvItem.name}
+                            </h4>
+                            <p className="text-sm text-gray-600">
+                              {result.csvItem.category} • $
+                              {result.csvItem.price}
+                            </p>
+
+                            {!result.isNewProduct &&
+                              result.potentialMatches.length > 0 && (
+                                <div className="mt-2">
+                                  <p className="text-sm font-medium text-orange-600 mb-1">
+                                    Potential matches (
+                                    {result.potentialMatches.length}):
+                                  </p>
+                                  <select
+                                    className="w-full p-2 border border-gray-300 rounded text-sm"
+                                    value={result.selectedMatch?.id || ""}
+                                    onChange={(e) => {
+                                      const selectedProduct =
+                                        result.potentialMatches.find(
+                                          (p) => p.id === e.target.value,
+                                        );
+                                      handleUserChoice(
+                                        index,
+                                        "match",
+                                        selectedProduct,
+                                      );
+                                    }}
+                                  >
+                                    <option value="">Select a match...</option>
+                                    {result.potentialMatches.map((match) => (
+                                      <option key={match.id} value={match.id}>
+                                        {match.name} (${match.price})
+                                      </option>
+                                    ))}
+                                  </select>
+                                </div>
+                              )}
+                          </div>
+
+                          <div className="flex flex-col space-y-2 ml-4">
+                            <Button
+                              size="sm"
+                              variant={
+                                result.userChoice === "new"
+                                  ? "default"
+                                  : "outline"
+                              }
+                              onClick={() => handleUserChoice(index, "new")}
+                              className="text-xs"
+                            >
+                              Create New
+                            </Button>
+                            {!result.isNewProduct && (
+                              <Button
+                                size="sm"
+                                variant={
+                                  result.userChoice === "match"
+                                    ? "default"
+                                    : "outline"
+                                }
+                                onClick={() =>
+                                  handleUserChoice(
+                                    index,
+                                    "match",
+                                    result.selectedMatch,
+                                  )
+                                }
+                                className="text-xs"
+                                disabled={!result.selectedMatch}
+                              >
+                                Update Existing
+                              </Button>
+                            )}
+                            <Button
+                              size="sm"
+                              variant={
+                                result.userChoice === "skip"
+                                  ? "default"
+                                  : "outline"
+                              }
+                              onClick={() => handleUserChoice(index, "skip")}
+                              className="text-xs bg-red-50 hover:bg-red-100"
+                            >
+                              Skip
+                            </Button>
+                          </div>
+                        </div>
+
+                        {result.userChoice !== "pending" && (
+                          <div className="mt-2 p-2 bg-gray-50 rounded text-sm">
+                            <strong>Action:</strong>{" "}
+                            {result.userChoice === "new"
+                              ? "Will create new product"
+                              : result.userChoice === "match"
+                                ? `Will update "${result.selectedMatch?.name}"`
+                                : "Will skip this item"}
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Action Buttons */}
+                  <div className="flex justify-between items-center pt-4 border-t">
+                    <div className="flex space-x-2">
+                      <Button
+                        variant="outline"
+                        onClick={() => {
+                          // Auto-assign: new products stay new, matches get first suggestion
+                          setMappingResults((prev) =>
+                            prev.map((result) => ({
+                              ...result,
+                              userChoice: result.isNewProduct
+                                ? "new"
+                                : result.potentialMatches.length > 0
+                                  ? "match"
+                                  : "new",
+                              selectedMatch:
+                                result.potentialMatches.length > 0
+                                  ? result.potentialMatches[0]
+                                  : null,
+                            })),
+                          );
+                        }}
+                      >
+                        🤖 AI Auto-Assign
+                      </Button>
+                      <Button
+                        variant="outline"
+                        onClick={() => {
+                          setMappingResults((prev) =>
+                            prev.map((result) => ({
+                              ...result,
+                              userChoice: "new",
+                              selectedMatch: null,
+                            })),
+                          );
+                        }}
+                      >
+                        Create All New
+                      </Button>
+                    </div>
+
+                    <Button
+                      onClick={finalizeMappingAndUpdate}
+                      disabled={mappingResults.some(
+                        (r) => r.userChoice === "pending",
+                      )}
+                      className="bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700"
+                    >
+                      Finish Mapping (
+                      {
+                        mappingResults.filter((r) => r.userChoice !== "skip")
+                          .length
+                      }{" "}
+                      items)
+                    </Button>
+                  </div>
+                </div>
+              )}
+
+              {/* Validation Step */}
+              {mappingStep === "validation" && (
+                <div className="space-y-6 text-center">
+                  <div>
+                    <Wand2 className="w-16 h-16 mx-auto text-purple-600 mb-4 animate-spin" />
+                    <h3 className="text-xl font-bold text-gray-800 mb-2">
+                      AI Validation in Progress
+                    </h3>
+                    <p className="text-gray-600 mb-6">
+                      Processing products, checking for duplicates, and
+                      validating images...
+                    </p>
+
+                    <div className="w-full bg-gray-200 rounded-full h-3 mb-4">
+                      <div
+                        className="bg-gradient-to-r from-purple-600 to-pink-600 h-3 rounded-full transition-all duration-300"
+                        style={{ width: `${mappingProgress}%` }}
+                      ></div>
+                    </div>
+                    <p className="text-sm text-gray-600">
+                      {Math.round(mappingProgress)}% complete
+                    </p>
+                  </div>
+                </div>
+              )}
+
+              {/* Complete Step */}
+              {mappingStep === "complete" && validationResults && (
+                <div className="space-y-6">
+                  <div className="text-center">
+                    <CheckCircle className="w-16 h-16 mx-auto text-green-600 mb-4" />
+                    <h3 className="text-xl font-bold text-gray-800 mb-2">
+                      🎉 CSV Mapping Complete!
+                    </h3>
+                    <p className="text-gray-600 mb-6">
+                      Your catalog has been successfully updated
+                    </p>
+                  </div>
+
+                  {/* Results Summary */}
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                    <div className="bg-green-50 p-4 rounded-lg text-center">
+                      <div className="text-2xl font-bold text-green-600">
+                        {validationResults.newProducts}
+                      </div>
+                      <div className="text-sm text-gray-600">New Products</div>
+                    </div>
+                    <div className="bg-blue-50 p-4 rounded-lg text-center">
+                      <div className="text-2xl font-bold text-blue-600">
+                        {validationResults.updatedProducts}
+                      </div>
+                      <div className="text-sm text-gray-600">
+                        Updated Products
+                      </div>
+                    </div>
+                    <div className="bg-yellow-50 p-4 rounded-lg text-center">
+                      <div className="text-2xl font-bold text-yellow-600">
+                        {validationResults.skippedProducts}
+                      </div>
+                      <div className="text-sm text-gray-600">Skipped</div>
+                    </div>
+                    <div className="bg-purple-50 p-4 rounded-lg text-center">
+                      <div className="text-2xl font-bold text-purple-600">
+                        {validationResults.totalProcessed}
+                      </div>
+                      <div className="text-sm text-gray-600">
+                        Total Processed
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Validation Issues */}
+                  {(validationResults.duplicatesFound > 0 ||
+                    validationResults.missingImages > 0) && (
+                    <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4 mb-6">
+                      <h4 className="font-semibold text-yellow-800 mb-2">
+                        ⚠️ Issues Resolved
+                      </h4>
+                      {validationResults.duplicatesFound > 0 && (
+                        <p className="text-yellow-700 text-sm">
+                          • {validationResults.duplicatesFound} duplicates
+                          identified and handled
+                        </p>
+                      )}
+                      {validationResults.missingImages > 0 && (
+                        <p className="text-yellow-700 text-sm">
+                          • {validationResults.missingImages} items had missing
+                          images (auto-generated placeholders applied)
+                        </p>
+                      )}
+                    </div>
+                  )}
+
+                  {/* Download Options */}
+                  <div className="space-y-4">
+                    <h4 className="font-semibold text-gray-800">
+                      📥 Download Reports
+                    </h4>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                      <Button
+                        variant="outline"
+                        onClick={() => {
+                          const reportData = {
+                            summary: validationResults,
+                            timestamp: new Date().toISOString(),
+                            newProducts: products
+                              .filter((p) => p.csvImported)
+                              .slice(0, validationResults.newProducts),
+                          };
+                          const blob = new Blob(
+                            [JSON.stringify(reportData, null, 2)],
+                            { type: "application/json" },
+                          );
+                          const url = URL.createObjectURL(blob);
+                          const a = document.createElement("a");
+                          a.href = url;
+                          a.download = `csv-mapping-report-${new Date().toISOString().split("T")[0]}.json`;
+                          a.click();
+                          URL.revokeObjectURL(url);
+                        }}
+                        className="flex items-center justify-center"
+                      >
+                        <Download className="w-4 h-4 mr-2" />
+                        JSON Report
+                      </Button>
+                      <Button
+                        variant="outline"
+                        onClick={() => {
+                          const csvContent = [
+                            "action,product_name,category,price,status",
+                            ...mappingResults.map(
+                              (result) =>
+                                `${result.userChoice},${result.csvItem.name},${result.csvItem.category},${result.csvItem.price},${result.userChoice === "skip" ? "skipped" : "processed"}`,
+                            ),
+                          ].join("\n");
+                          const blob = new Blob([csvContent], {
+                            type: "text/csv",
+                          });
+                          const url = URL.createObjectURL(blob);
+                          const a = document.createElement("a");
+                          a.href = url;
+                          a.download = `csv-mapping-log-${new Date().toISOString().split("T")[0]}.csv`;
+                          a.click();
+                          URL.revokeObjectURL(url);
+                        }}
+                        className="flex items-center justify-center"
+                      >
+                        <Download className="w-4 h-4 mr-2" />
+                        CSV Log
+                      </Button>
+                      <Button
+                        onClick={() => {
+                          const successProducts = products
+                            .filter((p) => p.csvImported || p.csvUpdated)
+                            .slice(
+                              0,
+                              validationResults.newProducts +
+                                validationResults.updatedProducts,
+                            );
+                          const csvContent = [
+                            "id,name,price,category,status,date_added",
+                            ...successProducts.map(
+                              (p) =>
+                                `${p.id},${p.name},${p.price},${p.category},${p.status},${p.dateAdded}`,
+                            ),
+                          ].join("\n");
+                          const blob = new Blob([csvContent], {
+                            type: "text/csv",
+                          });
+                          const url = URL.createObjectURL(blob);
+                          const a = document.createElement("a");
+                          a.href = url;
+                          a.download = `updated-catalog-${new Date().toISOString().split("T")[0]}.csv`;
+                          a.click();
+                          URL.revokeObjectURL(url);
+                        }}
+                        className="bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 flex items-center justify-center"
+                      >
+                        <Download className="w-4 h-4 mr-2" />
+                        Updated Catalog
+                      </Button>
+                    </div>
+                  </div>
+
+                  {/* Close Button */}
+                  <div className="text-center pt-4 border-t">
+                    <Button
+                      onClick={() => {
+                        setShowCSVMapping(false);
+                        setMappingStep("upload");
+                        setCsvData([]);
+                        setMappingResults([]);
+                        setValidationResults(null);
+                        setMappingProgress(0);
+                      }}
+                      className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700"
+                    >
+                      Close & Return to Upload
+                    </Button>
+                  </div>
+                </div>
+              )}
             </div>
           </div>
         </div>
