@@ -48,7 +48,7 @@ import { useUserAuth } from "@/hooks/useUserAuth";
 import BackToTop from "@/components/BackToTop";
 import AuthGuard from "@/components/AuthGuard";
 
-export default function UserDashboard() {
+function UserDashboard() {
   const navigate = useNavigate();
   const { currentUser, isSignedIn, allProducts, allSales, updateUser } =
     useUserAuth();
