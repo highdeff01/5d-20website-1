@@ -229,6 +229,33 @@ export default function ProductUpload() {
           bath: "🛁",
         },
       },
+      Shoes: {
+        expectedItems: 40,
+        currentItems: 8,
+        categories: ["Heels", "Sneakers", "Boots", "Sandals"],
+        avgPrice: 95.0,
+        imageMapping: {
+          heel: "👠",
+          sneaker: "👟",
+          boot: "👢",
+          sandal: "🩴",
+          shoe: "👞",
+        },
+      },
+      "shoes-accessories": {
+        expectedItems: 25,
+        currentItems: 6,
+        categories: ["Shoes", "Bags", "Belts", "Jewelry"],
+        avgPrice: 65.0,
+        imageMapping: {
+          shoe: "👠",
+          bag: "👜",
+          belt: "👔",
+          accessory: "💍",
+          heel: "👠",
+          sneaker: "👟",
+        },
+      },
     };
 
     setImportStats(stats);
