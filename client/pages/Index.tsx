@@ -887,6 +887,23 @@ function Index() {
                     Quick View
                   </Button>
                 </div>
+                <div className="flex space-x-2 mt-2">
+                  <QuickOfferButton
+                    product={{
+                      id: "azure-pattern-top",
+                      name: "Azure Pattern Top",
+                      price: 245,
+                      images: [
+                        "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F96d971342d9f489a899785b4254dba6c?format=webp&width=800",
+                      ],
+                      sellerId: "demo_seller_1",
+                      sellerName: "Fashion Designer",
+                    }}
+                    variant="outline"
+                    size="sm"
+                    className="flex-1"
+                  />
+                </div>
                 <Button
                   onClick={() =>
                     handleBuyNow({
@@ -2809,7 +2826,7 @@ function Index() {
                       className="block text-gray-600 hover:text-purple-600 transition-colors"
                       onClick={() => setShowMobileMenu(false)}
                     >
-                      👗 Clothing
+                      ��� Clothing
                     </Link>
                     <Link
                       to="/shop/beauty"
