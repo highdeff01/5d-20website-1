@@ -613,7 +613,7 @@ const Collections: React.FC = () => {
                   <span className="text-sm text-gray-700">
                     {collection.creator.name}
                   </span>
-                  {collection.creator.verified && (
+                  {collection.creator?.verified && (
                     <Badge variant="secondary" className="text-xs">
                       Verified
                     </Badge>
