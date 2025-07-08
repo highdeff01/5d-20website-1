@@ -178,25 +178,30 @@ export default function Auth() {
         return;
       }
 
-      const result = await AuthService.signUp({
-        firstName: formData.firstName,
-        lastName: formData.lastName,
-        username: formData.email, // Use email as username
-        email: formData.email,
-        phone: formData.phone,
-        password: formData.password,
-        membershipLevel: formData.membershipLevel,
-      });
+      // Use the same signup system as AuthSection
+      const fullName = `${formData.firstName} ${formData.lastName}`;
 
-      if (result.success) {
+      console.log("Creating account with useUserAuth signup...");
+      const result = signUp(
+        fullName,
+        formData.email,
+        formData.password,
+        formData.membershipLevel || "free",
+      );
+
+      console.log("SignUp result from useUserAuth:", result);
+
+      if (result && result.success) {
         console.log("✅ User created successfully:", result.user);
 
         setSuccess(
-          "Account created successfully! You can now sign in to your account.",
+          "Account created successfully! Redirecting to your dashboard...",
         );
-        setVerificationSent(true);
 
-        // Switch to sign in mode after 2 seconds
+        // Navigate to dashboard instead of switching to sign in
+        setTimeout(() => {
+          navigate("/dashboard");
+        }, 1500);
         setTimeout(() => {
           setIsSignUpMode(false);
           setFormData((prev) => ({
