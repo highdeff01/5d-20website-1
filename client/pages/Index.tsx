@@ -2055,6 +2055,244 @@ function Index() {
         </div>
       </section>
 
+      {/* Sign In/Sign Up Section */}
+      <section
+        id="auth-section"
+        className="py-20 bg-gradient-to-br from-purple-900 via-pink-900 to-purple-800 text-white"
+      >
+        <div className="container mx-auto px-6">
+          <div className="max-w-4xl mx-auto">
+            <div className="text-center mb-12">
+              <h2 className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-pink-200 to-purple-200 bg-clip-text text-transparent">
+                Join Our Community
+              </h2>
+              <p className="text-xl text-pink-100 max-w-2xl mx-auto">
+                Sign in to your account or create a new one to start buying,
+                selling, and earning
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              {/* Sign In Form */}
+              <Card className="bg-white/10 backdrop-blur border-white/20">
+                <CardHeader>
+                  <CardTitle className="text-2xl text-white flex items-center">
+                    <User className="w-6 h-6 mr-2" />
+                    Sign In
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="signInEmail" className="text-pink-100">
+                      Email or Phone
+                    </Label>
+                    <Input
+                      id="signInEmail"
+                      type="text"
+                      placeholder="Enter your email or phone number"
+                      className="bg-white/20 border-white/30 text-white placeholder-pink-200"
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="signInPassword" className="text-pink-100">
+                      Password
+                    </Label>
+                    <Input
+                      id="signInPassword"
+                      type="password"
+                      placeholder="Enter your password"
+                      className="bg-white/20 border-white/30 text-white placeholder-pink-200"
+                    />
+                  </div>
+                  <Button
+                    className="w-full bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600 text-white font-semibold py-3"
+                    onClick={() => {
+                      const email = (
+                        document.getElementById(
+                          "signInEmail",
+                        ) as HTMLInputElement
+                      )?.value;
+                      const password = (
+                        document.getElementById(
+                          "signInPassword",
+                        ) as HTMLInputElement
+                      )?.value;
+
+                      if (email && password) {
+                        // Get the auth functions from the hook
+                        window.location.href = `/auth?email=${encodeURIComponent(email)}&action=signin`;
+                      } else {
+                        alert("Please enter both email and password");
+                      }
+                    }}
+                  >
+                    <User className="w-4 h-4 mr-2" />
+                    Sign In
+                  </Button>
+                  <div className="text-center">
+                    <Link
+                      to="/auth"
+                      className="text-pink-200 hover:text-white text-sm"
+                    >
+                      Forgot password? Reset here
+                    </Link>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Sign Up Form */}
+              <Card className="bg-white/10 backdrop-blur border-white/20">
+                <CardHeader>
+                  <CardTitle className="text-2xl text-white flex items-center">
+                    <Star className="w-6 h-6 mr-2" />
+                    Create Account
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="bg-green-500/20 border border-green-400/30 rounded-lg p-4 mb-4">
+                    <div className="flex items-center justify-center mb-2">
+                      <DollarSign className="w-5 h-5 text-green-300 mr-1" />
+                      <span className="text-green-200 font-semibold">
+                        Keep 90% of Your Sales!
+                      </span>
+                    </div>
+                    <p className="text-green-100 text-sm text-center">
+                      Only 10% platform fee • Fast withdrawals
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-3">
+                    <div className="space-y-2">
+                      <Label
+                        htmlFor="signUpFirstName"
+                        className="text-pink-100"
+                      >
+                        First Name
+                      </Label>
+                      <Input
+                        id="signUpFirstName"
+                        placeholder="John"
+                        className="bg-white/20 border-white/30 text-white placeholder-pink-200"
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="signUpLastName" className="text-pink-100">
+                        Last Name
+                      </Label>
+                      <Input
+                        id="signUpLastName"
+                        placeholder="Doe"
+                        className="bg-white/20 border-white/30 text-white placeholder-pink-200"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="space-y-2">
+                    <Label htmlFor="signUpEmail" className="text-pink-100">
+                      Email
+                    </Label>
+                    <Input
+                      id="signUpEmail"
+                      type="email"
+                      placeholder="john@example.com"
+                      className="bg-white/20 border-white/30 text-white placeholder-pink-200"
+                    />
+                  </div>
+
+                  <div className="space-y-2">
+                    <Label htmlFor="signUpPassword" className="text-pink-100">
+                      Password
+                    </Label>
+                    <Input
+                      id="signUpPassword"
+                      type="password"
+                      placeholder="Create a secure password"
+                      className="bg-white/20 border-white/30 text-white placeholder-pink-200"
+                    />
+                  </div>
+
+                  <Button
+                    className="w-full bg-gradient-to-r from-green-500 to-emerald-500 hover:from-green-600 hover:to-emerald-600 text-white font-semibold py-3"
+                    onClick={() => {
+                      const firstName = (
+                        document.getElementById(
+                          "signUpFirstName",
+                        ) as HTMLInputElement
+                      )?.value;
+                      const lastName = (
+                        document.getElementById(
+                          "signUpLastName",
+                        ) as HTMLInputElement
+                      )?.value;
+                      const email = (
+                        document.getElementById(
+                          "signUpEmail",
+                        ) as HTMLInputElement
+                      )?.value;
+                      const password = (
+                        document.getElementById(
+                          "signUpPassword",
+                        ) as HTMLInputElement
+                      )?.value;
+
+                      if (firstName && lastName && email && password) {
+                        window.location.href = `/auth?name=${encodeURIComponent(firstName + " " + lastName)}&email=${encodeURIComponent(email)}&action=signup`;
+                      } else {
+                        alert("Please fill in all fields");
+                      }
+                    }}
+                  >
+                    <Star className="w-4 h-4 mr-2" />
+                    Create Account & Start Selling
+                  </Button>
+
+                  <div className="text-center text-pink-200 text-xs">
+                    By signing up, you agree to our{" "}
+                    <Link
+                      to="/terms"
+                      className="text-pink-100 hover:text-white underline"
+                    >
+                      Terms of Service
+                    </Link>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+
+            {/* Benefits Section */}
+            <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div className="text-center p-6 bg-white/10 rounded-lg backdrop-blur">
+                <Package className="w-12 h-12 text-pink-300 mx-auto mb-4" />
+                <h3 className="text-lg font-semibold text-white mb-2">
+                  Start Selling Today
+                </h3>
+                <p className="text-pink-100 text-sm">
+                  List unlimited products and reach thousands of customers
+                </p>
+              </div>
+              <div className="text-center p-6 bg-white/10 rounded-lg backdrop-blur">
+                <DollarSign className="w-12 h-12 text-green-300 mx-auto mb-4" />
+                <h3 className="text-lg font-semibold text-white mb-2">
+                  Keep More Earnings
+                </h3>
+                <p className="text-pink-100 text-sm">
+                  Only 10% platform fee - you keep 90% of every sale
+                </p>
+              </div>
+              <div className="text-center p-6 bg-white/10 rounded-lg backdrop-blur">
+                <Users className="w-12 h-12 text-purple-300 mx-auto mb-4" />
+                <h3 className="text-lg font-semibold text-white mb-2">
+                  Join Community
+                </h3>
+                <p className="text-pink-100 text-sm">
+                  Connect with buyers and sellers in our growing marketplace
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Footer */}
       <footer className="py-20 bg-gradient-to-br from-gray-900 via-purple-900/20 to-gray-900 text-white relative overflow-hidden">
         {/* Background pattern */}
