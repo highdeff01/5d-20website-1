@@ -203,19 +203,10 @@ export default function Auth() {
           navigate("/dashboard");
         }, 1500);
       } else {
-        const errorMessage = result?.error || "Failed to create account. Please try again.";
+        const errorMessage =
+          result?.error || "Failed to create account. Please try again.";
         console.error("Account creation failed:", errorMessage);
         setError(errorMessage);
-        setTimeout(() => {
-          setIsSignUpMode(false);
-          setFormData((prev) => ({
-            ...prev,
-            emailOrPhone: formData.email,
-            password: "",
-          }));
-        }, 2000);
-      } else {
-        setError(result.error || "Failed to create account");
       }
     } catch (error) {
       setError("An error occurred during signup");
