@@ -269,11 +269,31 @@ const AIMarketplace: React.FC = () => {
                 <div className="text-sm text-gray-600">User Matches</div>
               </CardContent>
             </Card>
+
+            <Card>
+              <CardContent className="p-6 text-center">
+                <Users className="w-8 h-8 text-pink-600 mx-auto mb-2" />
+                <div className="text-2xl font-bold text-pink-600">
+                  {demoData.tagAlongRequests}
+                </div>
+                <div className="text-sm text-gray-600">Tag Along</div>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardContent className="p-6 text-center">
+                <Upload className="w-8 h-8 text-indigo-600 mx-auto mb-2" />
+                <div className="text-2xl font-bold text-indigo-600">
+                  {demoData.sharedFiles}
+                </div>
+                <div className="text-sm text-gray-600">Shared Files</div>
+              </CardContent>
+            </Card>
           </div>
 
           {/* Main Demo Tabs */}
           <Tabs value={activeDemo} onValueChange={setActiveDemo}>
-            <TabsList className="grid w-full grid-cols-5 mb-8">
+            <TabsList className="grid w-full grid-cols-6 mb-8">
               <TabsTrigger value="overview">
                 <Eye className="w-4 h-4 mr-2" />
                 Overview
@@ -285,6 +305,10 @@ const AIMarketplace: React.FC = () => {
               <TabsTrigger value="chat">
                 <MessageSquare className="w-4 h-4 mr-2" />
                 Multi-User Chat
+              </TabsTrigger>
+              <TabsTrigger value="tagalong">
+                <Users className="w-4 h-4 mr-2" />
+                Tag Along
               </TabsTrigger>
               <TabsTrigger value="ai">
                 <Bot className="w-4 h-4 mr-2" />
