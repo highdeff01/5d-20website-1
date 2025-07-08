@@ -606,12 +606,12 @@ const Collections: React.FC = () => {
                 {/* Creator */}
                 <div className="flex items-center space-x-2 mb-3">
                   <img
-                    src={collection.creator.avatar}
-                    alt={collection.creator.name}
+                    src={collection.creator?.avatar || "/default-avatar.png"}
+                    alt={collection.creator?.name || "Creator"}
                     className="w-6 h-6 rounded-full"
                   />
                   <span className="text-sm text-gray-700">
-                    {collection.creator.name}
+                    {collection.creator?.name || "Unknown Creator"}
                   </span>
                   {collection.creator?.verified && (
                     <Badge variant="secondary" className="text-xs">
