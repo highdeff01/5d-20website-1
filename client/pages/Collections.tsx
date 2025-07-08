@@ -355,46 +355,121 @@ const Collections: React.FC = () => {
 
       {/* Search and Filters */}
       <section className="container mx-auto px-6 py-8">
+        {/* AI Recommendations */}
+        {aiRecommendations.length > 0 && (
+          <div className="bg-gradient-to-r from-blue-50 to-purple-50 rounded-2xl p-4 mb-6 border border-blue-200">
+            <div className="flex items-start space-x-3">
+              <div className="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
+                <BookOpen className="w-4 h-4 text-blue-600" />
+              </div>
+              <div className="flex-1">
+                <h3 className="font-semibold text-blue-900 mb-2">
+                  AI Recommendations
+                </h3>
+                <div className="space-y-1">
+                  {aiRecommendations.slice(0, 3).map((rec, index) => (
+                    <p key={index} className="text-sm text-blue-700">
+                      {rec}
+                    </p>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Session Info */}
+        {sessionData && user && (
+          <div className="bg-green-50 rounded-lg p-3 mb-6 border border-green-200">
+            <div className="flex items-center justify-between text-sm">
+              <span className="text-green-700">
+                ✅ Session Active - {sessionData.pageHistory?.length || 0} pages
+                visited
+              </span>
+              <span className="text-green-600">
+                Last updated:{" "}
+                {new Date(sessionData.lastActivity).toLocaleTimeString()}
+              </span>
+            </div>
+          </div>
+        )}
+
         {/* Tabs */}
         <div className="bg-white rounded-2xl shadow-sm border border-gray-200 mb-6">
           <div className="border-b border-gray-200">
-            <nav className="flex">
+            <nav className="flex overflow-x-auto">
+              {isSignedIn && (
+                <button
+                  onClick={() => setActiveTab("my")}
+                  className={`py-4 px-6 text-sm font-medium border-b-2 transition-colors whitespace-nowrap ${
+                    activeTab === "my"
+                      ? "border-purple-500 text-purple-600"
+                      : "border-transparent text-gray-500 hover:text-gray-700"
+                  }`}
+                >
+                  <User className="w-4 h-4 inline mr-2" />
+                  My Collections ({myCollections.length})
+                </button>
+              )}
+              <button
+                onClick={() => setActiveTab("default")}
+                className={`py-4 px-6 text-sm font-medium border-b-2 transition-colors whitespace-nowrap ${
+                  activeTab === "default"
+                    ? "border-purple-500 text-purple-600"
+                    : "border-transparent text-gray-500 hover:text-gray-700"
+                }`}
+              >
+                <Crown className="w-4 h-4 inline mr-2" />
+                Default Collections ({defaultCollections.length})
+              </button>
               <button
                 onClick={() => setActiveTab("all")}
-                className={`py-4 px-6 text-sm font-medium border-b-2 transition-colors ${
+                className={`py-4 px-6 text-sm font-medium border-b-2 transition-colors whitespace-nowrap ${
                   activeTab === "all"
                     ? "border-purple-500 text-purple-600"
                     : "border-transparent text-gray-500 hover:text-gray-700"
                 }`}
               >
+                <Package className="w-4 h-4 inline mr-2" />
                 All Collections (
-                {collections.length +
-                  guestUploads.filter((u) => u.status === "active").length}
-                )
-              </button>
-              <button
-                onClick={() => setActiveTab("members")}
-                className={`py-4 px-6 text-sm font-medium border-b-2 transition-colors ${
-                  activeTab === "members"
-                    ? "border-purple-500 text-purple-600"
-                    : "border-transparent text-gray-500 hover:text-gray-700"
-                }`}
-              >
-                Member Collections ({collections.length})
+                {myCollections.length + defaultCollections.length})
               </button>
               <button
                 onClick={() => setActiveTab("guests")}
-                className={`py-4 px-6 text-sm font-medium border-b-2 transition-colors ${
+                className={`py-4 px-6 text-sm font-medium border-b-2 transition-colors whitespace-nowrap ${
                   activeTab === "guests"
                     ? "border-purple-500 text-purple-600"
                     : "border-transparent text-gray-500 hover:text-gray-700"
                 }`}
               >
-                Guest Quick Sales (
+                <Users className="w-4 h-4 inline mr-2" />
+                Guest Sales (
                 {guestUploads.filter((u) => u.status === "active").length})
               </button>
             </nav>
           </div>
+
+          {/* Create Collection Button for authenticated users */}
+          {isSignedIn && activeTab === "my" && (
+            <div className="p-4 bg-gray-50 border-t">
+              <Button
+                onClick={() => {
+                  // Add create collection logic
+                  const newCollectionData = {
+                    name: "New Collection",
+                    description: "Your new collection",
+                    category: "general",
+                    isPublic: true,
+                  };
+                  createNewCollection(newCollectionData);
+                }}
+                className="w-full sm:w-auto"
+              >
+                <Plus className="w-4 h-4 mr-2" />
+                Create New Collection
+              </Button>
+            </div>
+          )}
         </div>
         <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-6 mb-8">
           <div className="grid grid-cols-1 lg:grid-cols-4 gap-4">
