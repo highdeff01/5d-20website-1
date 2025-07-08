@@ -1866,12 +1866,16 @@ export default function ProductUpload() {
         // Apply expectancy-based enhancements
         return {
           ...item,
-          images: mappedImage ? [mappedImage] : item.images || [],
+          images: hasValidImages
+            ? item.images
+            : mappedImage
+              ? [mappedImage]
+              : item.images || [],
           category: category,
           expectancyMapped: !!expectancyInfo,
           suggestedPrice:
             expectancyInfo?.avgPrice || parseFloat(item.price) || 25,
-          mappingConfidence: mappingConfidence,
+          mappingConfidence: hasValidImages ? 100 : mappingConfidence,
           enhancedDescription:
             item.description ||
             `${item.name} - Premium ${category.toLowerCase()} item with quality and style.`,
