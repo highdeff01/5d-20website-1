@@ -58,7 +58,7 @@ export default function ShoesAccessories() {
       name: "Luxury Textured Handbag",
       price: "$1,850",
       image:
-        "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F9f9f5e0484a343fe810daef579fa8ac1?format=webp&width=800",
+        "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=800&h=800&fit=crop&crop=center",
       description:
         "Sophisticated handbag with unique burgundy texture and premium leather construction.",
       rating: 5,
@@ -69,7 +69,7 @@ export default function ShoesAccessories() {
       name: "Designer Heel Collection",
       price: "$450",
       image:
-        "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F9f9f5e0484a343fe810daef579fa8ac1?format=webp&width=800",
+        "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=800&h=800&fit=crop&crop=center",
       description:
         "Elegant high heels with premium materials and comfortable design.",
       rating: 5,
@@ -80,7 +80,7 @@ export default function ShoesAccessories() {
       name: "Classic Black Handbag",
       price: "$2,100",
       image:
-        "https://cdn.builder.io/api/v1/image/assets%2F05b041be32d34efbb1e61aac38222b43%2F9f9f5e0484a343fe810daef579fa8ac1?format=webp&width=800",
+        "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=800&h=800&fit=crop&crop=center",
       description:
         "Timeless black leather handbag with gold hardware and luxurious finish.",
       rating: 5,
@@ -321,7 +321,7 @@ export default function ShoesAccessories() {
                     )}
                     {product.isBestseller && (
                       <Badge className="bg-orange-500 text-white">
-                        🏆 Bestseller
+                        �� Bestseller
                       </Badge>
                     )}
                   </div>
