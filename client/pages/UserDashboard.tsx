@@ -356,13 +356,17 @@ export default function UserDashboard() {
               </Card>
             </Link>
 
-            <Card className="border-0 shadow-lg hover:shadow-xl transition-shadow cursor-pointer bg-gradient-to-br from-orange-50 to-orange-100">
-              <CardContent className="p-6 text-center">
-                <Gift className="w-12 h-12 text-orange-600 mx-auto mb-4" />
-                <h3 className="font-semibold text-gray-800 mb-2">Membership</h3>
-                <p className="text-sm text-gray-600">Upgrade for lower fees</p>
-              </CardContent>
-            </Card>
+            <Link to="/offers">
+              <Card className="border-0 shadow-lg hover:shadow-xl transition-shadow cursor-pointer bg-gradient-to-br from-orange-50 to-orange-100">
+                <CardContent className="p-6 text-center">
+                  <Target className="w-12 h-12 text-orange-600 mx-auto mb-4" />
+                  <h3 className="font-semibold text-gray-800 mb-2">
+                    Live Offers
+                  </h3>
+                  <p className="text-sm text-gray-600">Make & manage offers</p>
+                </CardContent>
+              </Card>
+            </Link>
           </div>
 
           {/* Membership Upgrade Banner */}
