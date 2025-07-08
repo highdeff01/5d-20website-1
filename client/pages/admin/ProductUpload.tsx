@@ -6951,37 +6951,171 @@ export default function ProductUpload() {
                   <div className="text-center">
                     <Upload className="w-16 h-16 mx-auto text-blue-600 mb-4" />
                     <h3 className="text-xl font-bold text-gray-800 mb-2">
-                      Upload CSV for Mapping
+                      Upload CSV + Folder for Smart Mapping
                     </h3>
                     <p className="text-gray-600 mb-6">
-                      Select a CSV file to analyze and map to your existing
-                      catalog
+                      Upload a CSV file and optionally a folder of images to
+                      create enhanced product mappings
                     </p>
 
-                    <Button
-                      onClick={() => {
-                        const input = document.createElement("input");
-                        input.type = "file";
-                        input.accept = ".csv";
-                        input.onchange = (e: any) => {
-                          const file = e.target.files?.[0];
-                          if (file) processCSVMapping(file);
-                        };
-                        input.click();
-                      }}
-                      className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700"
-                    >
-                      <Upload className="w-4 h-4 mr-2" />
-                      Select CSV File
-                    </Button>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                      {/* CSV Upload */}
+                      <div className="border-2 border-dashed border-blue-300 rounded-lg p-6 bg-blue-50">
+                        <div className="text-center">
+                          <Upload className="w-12 h-12 mx-auto text-blue-600 mb-3" />
+                          <h4 className="font-semibold text-blue-800 mb-2">
+                            CSV File
+                          </h4>
+                          <p className="text-sm text-blue-600 mb-3">
+                            Product data and information
+                          </p>
+                          <Button
+                            onClick={() => {
+                              const input = document.createElement("input");
+                              input.type = "file";
+                              input.accept = ".csv";
+                              input.onchange = (e: any) => {
+                                const file = e.target.files?.[0];
+                                if (file) {
+                                  setCsvData([
+                                    { file, name: file.name, type: "csv" },
+                                  ]);
+                                  setMappingProgress(25);
+                                }
+                              };
+                              input.click();
+                            }}
+                            variant="outline"
+                            className="border-blue-300 text-blue-600 hover:bg-blue-100"
+                          >
+                            <Upload className="w-4 h-4 mr-2" />
+                            Select CSV
+                          </Button>
+                          {csvData.length > 0 && csvData[0].type === "csv" && (
+                            <p className="text-xs text-green-600 mt-2">
+                              ✅ {csvData[0].name}
+                            </p>
+                          )}
+                        </div>
+                      </div>
+
+                      {/* Folder Upload */}
+                      <div className="border-2 border-dashed border-green-300 rounded-lg p-6 bg-green-50">
+                        <div className="text-center">
+                          <div className="text-4xl mb-3">📁</div>
+                          <h4 className="font-semibold text-green-800 mb-2">
+                            Image Folder
+                          </h4>
+                          <p className="text-sm text-green-600 mb-3">
+                            Product images with smart filename analysis
+                          </p>
+                          <Button
+                            onClick={() => {
+                              const input = document.createElement("input");
+                              input.type = "file";
+                              input.webkitdirectory = true;
+                              input.multiple = true;
+                              input.onchange = (e: any) => {
+                                const files = e.target.files;
+                                if (files && files.length > 0) {
+                                  const imageFiles = Array.from(files).filter(
+                                    (f: any) =>
+                                      f.type.startsWith("image/") &&
+                                      f.size <= 10 * 1024 * 1024,
+                                  );
+                                  setBulkFiles(files);
+                                  setMappingProgress((prev) =>
+                                    Math.max(prev, 25),
+                                  );
+                                }
+                              };
+                              input.click();
+                            }}
+                            variant="outline"
+                            className="border-green-300 text-green-600 hover:bg-green-100"
+                          >
+                            <div className="text-lg mr-2">📁</div>
+                            Select Folder
+                          </Button>
+                          {bulkFiles && (
+                            <p className="text-xs text-green-600 mt-2">
+                              ✅{" "}
+                              {
+                                Array.from(bulkFiles).filter((f: any) =>
+                                  f.type.startsWith("image/"),
+                                ).length
+                              }{" "}
+                              images
+                            </p>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Process Button */}
+                    {(csvData.length > 0 || bulkFiles) && (
+                      <div className="space-y-4">
+                        <div className="bg-purple-50 p-4 rounded-lg border border-purple-200">
+                          <h4 className="font-semibold text-purple-800 mb-2">
+                            🤖 AI Processing Options
+                          </h4>
+                          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
+                            <div className="text-center">
+                              <div className="text-purple-600 font-medium">
+                                CSV Only
+                              </div>
+                              <div className="text-purple-500">
+                                Standard mapping
+                              </div>
+                            </div>
+                            <div className="text-center">
+                              <div className="text-purple-600 font-medium">
+                                Folder Only
+                              </div>
+                              <div className="text-purple-500">
+                                AI image analysis
+                              </div>
+                            </div>
+                            <div className="text-center">
+                              <div className="text-purple-600 font-medium">
+                                CSV + Folder
+                              </div>
+                              <div className="text-purple-500">
+                                Enhanced smart mapping
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <Button
+                          onClick={() => processCSVFolderMapping()}
+                          className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700"
+                          size="lg"
+                        >
+                          <Wand2 className="w-4 h-4 mr-2" />
+                          Start AI Analysis & Mapping
+                        </Button>
+                      </div>
+                    )}
                   </div>
 
-                  {mappingProgress > 0 && (
-                    <div className="w-full bg-gray-200 rounded-full h-3">
-                      <div
-                        className="bg-gradient-to-r from-blue-600 to-purple-600 h-3 rounded-full transition-all duration-300"
-                        style={{ width: `${mappingProgress}%` }}
-                      ></div>
+                  {mappingProgress > 0 && mappingProgress < 100 && (
+                    <div className="space-y-2">
+                      <div className="w-full bg-gray-200 rounded-full h-3">
+                        <div
+                          className="bg-gradient-to-r from-blue-600 to-purple-600 h-3 rounded-full transition-all duration-300"
+                          style={{ width: `${mappingProgress}%` }}
+                        ></div>
+                      </div>
+                      <p className="text-center text-sm text-gray-600">
+                        {mappingProgress < 30
+                          ? "🔍 Analyzing files..."
+                          : mappingProgress < 60
+                            ? "🤖 AI processing images and CSV..."
+                            : mappingProgress < 90
+                              ? "🎯 Finding matches and duplicates..."
+                              : "✨ Finalizing smart mappings..."}
+                      </p>
                     </div>
                   )}
                 </div>
