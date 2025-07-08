@@ -96,12 +96,12 @@ function Index() {
 
       {/* Floating Elements */}
       <div className="fixed inset-0 pointer-events-none z-10">
-        <div className="lily-fall lily-1">�����</div>
+        <div className="lily-fall lily-1">🌹</div>
         <div className="lily-fall lily-2">🌺</div>
         <div className="lily-fall lily-3">🌻</div>
         <div className="lily-fall lily-4">🌷</div>
-        <div className="lily-fall lily-5">����</div>
-        <div className="lily-fall lily-6">🌸</div>
+        <div className="lily-fall lily-5">🌸</div>
+        <div className="lily-fall lily-6">🌼</div>
         <div className="lily-fall lily-7">🌺</div>
         <div className="lily-fall lily-8">🌻</div>
       </div>
