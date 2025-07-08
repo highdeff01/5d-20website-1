@@ -140,13 +140,12 @@ const Collections: React.FC = () => {
       const userCollections = await UserDataService.getUserCollections(user.id);
       setMyCollections(userCollections.filter((c) => !c.isAdmin));
 
-      // Generate AI recommendations
-      const recommendations =
-        (await UserDataService.aiService?.generateRecommendations(user.id, {
-          pageHistory: session?.pageHistory || [],
-          collections: userCollections,
-          preferences: session?.preferences || {},
-        })) || [];
+      // Generate AI recommendations (simplified for demo)
+      const recommendations = [
+        `Welcome back, ${user.name}! You have ${userCollections.length} collections.`,
+        "Consider organizing your items into themed collections.",
+        "Share your collections to connect with other users.",
+      ];
       setAiRecommendations(recommendations);
     } catch (error) {
       console.error("Error loading user-specific data:", error);
