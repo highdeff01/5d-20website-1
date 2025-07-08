@@ -90,6 +90,7 @@ const App = () => (
             <Route path="/send-offers" element={<SendOffers />} />
             <Route path="/users" element={<UserSearch />} />
             <Route path="/upload" element={<ProductUpload />} />
+            <Route path="/guest-upload" element={<GuestUpload />} />
             <Route path="/offers" element={<LiveOffers />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />

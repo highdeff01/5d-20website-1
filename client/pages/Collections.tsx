@@ -351,7 +351,6 @@ const Collections: React.FC = () => {
             </nav>
           </div>
         </div>
-
         <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-6 mb-8">
           <div className="grid grid-cols-1 lg:grid-cols-4 gap-4">
             {/* Search */}
@@ -415,7 +414,6 @@ const Collections: React.FC = () => {
             </div>
           </div>
         </div>
-
         {/* Collections Grid/List */}
         <div
           className={
@@ -523,30 +521,27 @@ const Collections: React.FC = () => {
               </CardContent>
             </Card>
           ))}
+        </div>
+        {sortedCollections.length === 0 && (
+          <div className="text-center py-12">
+            <Package className="w-16 h-16 text-gray-400 mx-auto mb-4" />
+            <h3 className="text-xl font-semibold text-gray-600 mb-2">
+              No collections found
+            </h3>
+            <p className="text-gray-500 mb-6">
+              Try adjusting your search or filters
+            </p>
+            <Button
+              onClick={() => {
+                setSearchQuery("");
+                setSelectedCategory("all");
+              }}
+            >
+              Clear Filters
+            </Button>
           </div>
-
-          {sortedCollections.length === 0 && (
-            <div className="text-center py-12">
-              <Package className="w-16 h-16 text-gray-400 mx-auto mb-4" />
-              <h3 className="text-xl font-semibold text-gray-600 mb-2">
-                No collections found
-              </h3>
-              <p className="text-gray-500 mb-6">
-                Try adjusting your search or filters
-              </p>
-              <Button
-                onClick={() => {
-                  setSearchQuery("");
-                  setSelectedCategory("all");
-                }}
-              >
-                Clear Filters
-              </Button>
-            </div>
-          )}
         )}
-
-        {/* Guest Uploads Section */}
+        ){/* Guest Uploads Section */}
         {(activeTab === "all" || activeTab === "guests") && (
           <div className="space-y-4">
             <div className="flex items-center justify-between mb-6">
