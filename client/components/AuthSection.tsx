@@ -110,11 +110,9 @@ const AuthSection: React.FC = () => {
         const savedUser = localStorage.getItem("currentUser");
         console.log("Saved user in localStorage:", savedUser);
 
-        // Success! Navigate to dashboard
-        console.log("Account created successfully, navigating to dashboard...");
-        setTimeout(() => {
-          navigate("/dashboard");
-        }, 200); // Small delay to ensure state updates
+        // Success! Stay on current page, just update UI
+        console.log("Account created successfully, user can continue browsing");
+        // The AuthSection will automatically update to show signed-in state
       } else {
         const errorMessage =
           result?.error || "Failed to create account. Email may already exist.";
