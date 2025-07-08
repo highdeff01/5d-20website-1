@@ -1406,26 +1406,46 @@ export default function ProductUpload() {
 
     // Create mapping between CSV items and folder images
     for (const csvItem of csvItems) {
-      // Find matching folder images for this CSV item
-      const matchingImages = folderItems.filter((folderItem) => {
-        const nameSimilarity = calculateSimilarity(
-          csvItem.name,
-          folderItem.name,
-        );
-        const categoryMatch = csvItem.category === folderItem.extractedCategory;
-        const priceMatch =
-          csvItem.price && folderItem.extractedPrice
-            ? Math.abs(parseFloat(csvItem.price) - folderItem.extractedPrice) <
-              10
-            : false;
+      // Find matching folder images for this CSV item with enhanced criteria
+      const matchingImages = folderItems
+        .filter((folderItem) => {
+          const nameSimilarity = calculateSimilarity(
+            csvItem.name,
+            folderItem.name,
+          );
+          const wordSimilarity = calculateWordSimilarity(
+            csvItem.name,
+            folderItem.name,
+          );
+          const categoryMatch =
+            csvItem.category === folderItem.extractedCategory;
+          const priceMatch =
+            csvItem.price && folderItem.extractedPrice
+              ? Math.abs(
+                  parseFloat(csvItem.price) - folderItem.extractedPrice,
+                ) < 10
+              : false;
+          const brandMatch =
+            csvItem.brand && folderItem.extractedBrand
+              ? calculateSimilarity(csvItem.brand, folderItem.extractedBrand) >
+                0.7
+              : false;
 
-        // Match if name similarity > 60% or category + partial name match
-        return (
-          nameSimilarity > 0.6 ||
-          (categoryMatch && nameSimilarity > 0.3) ||
-          priceMatch
-        );
-      });
+          // Enhanced matching criteria with multiple similarity methods
+          return (
+            nameSimilarity > 0.6 ||
+            wordSimilarity > 0.8 ||
+            (categoryMatch && nameSimilarity > 0.4) ||
+            (brandMatch && nameSimilarity > 0.3) ||
+            priceMatch
+          );
+        })
+        .sort((a, b) => {
+          // Sort by best similarity match
+          const simA = calculateSimilarity(csvItem.name, a.name);
+          const simB = calculateSimilarity(csvItem.name, b.name);
+          return simB - simA;
+        });
 
       // Enhanced CSV item with folder data
       const enhancedItem = {
