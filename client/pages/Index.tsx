@@ -10,6 +10,7 @@ import {
   Star,
   Sparkles,
   Users,
+  User,
   Award,
   Heart,
   Menu,
@@ -25,6 +26,8 @@ import {
   Plus,
   Eye,
   CreditCard,
+  DollarSign,
+  Package,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import ShoppingCart from "@/components/ShoppingCart";
