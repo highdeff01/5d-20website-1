@@ -176,33 +176,32 @@ export default function Auth() {
         return;
       }
 
-      const fullName = `${formData.firstName} ${formData.lastName}`.trim();
-      const result = signUp(
-        fullName,
-        formData.email,
-        formData.password,
-        formData.membershipLevel,
-      );
+      const result = await AuthService.signUp({
+        firstName: formData.firstName,
+        lastName: formData.lastName,
+        username: formData.email, // Use email as username
+        email: formData.email,
+        phone: formData.phone,
+        password: formData.password,
+        membershipLevel: formData.membershipLevel,
+      });
 
       if (result.success) {
-        console.log("User created successfully:", result.user);
-
-        // Simulate sending verification email
-        console.log("📧 Sending welcome email to:", formData.email);
-        console.log("📧 Sending verification email to:", formData.email);
-
-        if (formData.phone) {
-          console.log("📱 Sending SMS welcome to:", formData.phone);
-        }
+        console.log("✅ User created successfully:", result.user);
 
         setSuccess(
-          "Account created successfully! Redirecting to your dashboard...",
+          "Account created successfully! You can now sign in to your account.",
         );
         setVerificationSent(true);
 
-        // Redirect to dashboard after 2 seconds
+        // Switch to sign in mode after 2 seconds
         setTimeout(() => {
-          navigate("/dashboard");
+          setIsSignUpMode(false);
+          setFormData((prev) => ({
+            ...prev,
+            emailOrPhone: formData.email,
+            password: "",
+          }));
         }, 2000);
       } else {
         setError(result.error || "Failed to create account");
