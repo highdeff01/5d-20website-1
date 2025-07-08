@@ -89,6 +89,9 @@ const App = () => (
             <Route path="/learn-more" element={<LearnMore />} />
             <Route path="/notifications" element={<Notifications />} />
             <Route path="/send-offers" element={<SendOffers />} />
+            <Route path="/collections" element={<Collections />} />
+            <Route path="/users" element={<UserSearch />} />
+            <Route path="/upload" element={<ProductUpload />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
