@@ -435,7 +435,7 @@ export default function ProductUpload() {
     {
       id: "premium",
       name: "Premium Showcase",
-      icon: "👑",
+      icon: "��",
       description: "Premium products section",
     },
     {
@@ -1163,6 +1163,268 @@ export default function ProductUpload() {
     } catch (error) {
       return [item.category.toLowerCase(), "quality", "premium"];
     }
+  };
+
+  // CSV Mapping System Functions
+  const handleMapCSV = () => {
+    setShowCSVMapping(true);
+    setMappingStep("upload");
+    setMappingProgress(0);
+  };
+
+  const processCSVMapping = async (file: File) => {
+    try {
+      setMappingStep("mapping");
+      setMappingProgress(20);
+
+      // Parse CSV file
+      const data = await parseBulkFile(file);
+      setCsvData(data);
+      setMappingProgress(40);
+
+      // Find potential matches in existing catalog
+      const matches = await findCatalogMatches(data);
+      setMappingResults(matches);
+      setMappingProgress(60);
+
+      // AI duplicate detection
+      const duplicates = await detectAIDuplicates(data);
+      setDuplicateMatches(duplicates);
+      setMappingProgress(80);
+
+      // Check for missing images
+      const missing = await validateImages(data);
+      setMissingImages(missing);
+      setMappingProgress(100);
+
+      setMappingStep("mapping");
+    } catch (error) {
+      alert("Error processing CSV: " + (error as Error).message);
+      setShowCSVMapping(false);
+    }
+  };
+
+  const findCatalogMatches = async (data: any[]): Promise<any[]> => {
+    const matches = [];
+
+    for (let i = 0; i < data.length; i++) {
+      const item = data[i];
+      setMappingProgress(40 + (i / data.length) * 20);
+
+      // Find similar products in existing catalog
+      const similarProducts = products.filter((product) => {
+        const nameSimilarity = calculateSimilarity(item.name, product.name);
+        const categorySimilarity = item.category === product.category ? 1 : 0;
+        const brandSimilarity =
+          item.brand && product.brand
+            ? calculateSimilarity(item.brand, product.brand)
+            : 0;
+
+        const overallSimilarity =
+          nameSimilarity * 0.5 +
+          categorySimilarity * 0.3 +
+          brandSimilarity * 0.2;
+        return overallSimilarity > 0.6;
+      });
+
+      matches.push({
+        csvItem: item,
+        csvIndex: i,
+        potentialMatches: similarProducts,
+        matchConfidence:
+          similarProducts.length > 0
+            ? Math.max(
+                ...similarProducts.map((p) =>
+                  calculateSimilarity(item.name, p.name),
+                ),
+              )
+            : 0,
+        isNewProduct: similarProducts.length === 0,
+        userChoice: "pending", // 'new', 'match', 'skip'
+        selectedMatch: null,
+      });
+    }
+
+    return matches;
+  };
+
+  const calculateSimilarity = (str1: string, str2: string): number => {
+    const s1 = str1.toLowerCase().trim();
+    const s2 = str2.toLowerCase().trim();
+
+    if (s1 === s2) return 1;
+
+    const words1 = s1.split(/\s+/);
+    const words2 = s2.split(/\s+/);
+
+    let commonWords = 0;
+    words1.forEach((word) => {
+      if (words2.includes(word)) commonWords++;
+    });
+
+    return commonWords / Math.max(words1.length, words2.length);
+  };
+
+  const detectAIDuplicates = async (data: any[]): Promise<any[]> => {
+    const duplicates = [];
+
+    for (let i = 0; i < data.length; i++) {
+      for (let j = i + 1; j < data.length; j++) {
+        const similarity = calculateSimilarity(data[i].name, data[j].name);
+        if (similarity > 0.8) {
+          duplicates.push({
+            item1: data[i],
+            item2: data[j],
+            similarity: similarity,
+            index1: i,
+            index2: j,
+          });
+        }
+      }
+    }
+
+    return duplicates;
+  };
+
+  const validateImages = async (data: any[]): Promise<any[]> => {
+    const missing = [];
+
+    for (let i = 0; i < data.length; i++) {
+      const item = data[i];
+      if (
+        !item.images ||
+        item.images.length === 0 ||
+        (typeof item.images === "string" && item.images.trim() === "")
+      ) {
+        missing.push({
+          item: item,
+          index: i,
+          hasPlaceholder: false,
+        });
+      }
+    }
+
+    return missing;
+  };
+
+  const handleUserChoice = (
+    matchIndex: number,
+    choice: "new" | "match" | "skip",
+    selectedMatch?: any,
+  ) => {
+    setMappingResults((prev) =>
+      prev.map((result, index) =>
+        index === matchIndex
+          ? {
+              ...result,
+              userChoice: choice,
+              selectedMatch: selectedMatch || null,
+            }
+          : result,
+      ),
+    );
+  };
+
+  const finalizeMappingAndUpdate = async () => {
+    setMappingStep("validation");
+    setMappingProgress(0);
+
+    const newProducts = [];
+    const updatedProducts = [];
+
+    for (let i = 0; i < mappingResults.length; i++) {
+      const result = mappingResults[i];
+      setMappingProgress((i / mappingResults.length) * 100);
+
+      if (result.userChoice === "new") {
+        // Create new product
+        const newProduct = await createProductFromCSV(result.csvItem);
+        newProducts.push(newProduct);
+      } else if (result.userChoice === "match" && result.selectedMatch) {
+        // Update existing product
+        const updatedProduct = await updateProductFromCSV(
+          result.selectedMatch,
+          result.csvItem,
+        );
+        updatedProducts.push(updatedProduct);
+      }
+      // Skip products with choice 'skip'
+    }
+
+    // Update catalog
+    setProducts((prev) => [
+      ...newProducts,
+      ...prev.map((p) => {
+        const updated = updatedProducts.find((up) => up.id === p.id);
+        return updated || p;
+      }),
+    ]);
+
+    // Generate validation results
+    setValidationResults({
+      newProducts: newProducts.length,
+      updatedProducts: updatedProducts.length,
+      skippedProducts: mappingResults.filter((r) => r.userChoice === "skip")
+        .length,
+      duplicatesFound: duplicateMatches.length,
+      missingImages: missingImages.length,
+      totalProcessed: mappingResults.length,
+    });
+
+    setMappingStep("complete");
+  };
+
+  const createProductFromCSV = async (csvItem: any): Promise<Product> => {
+    return {
+      id: `csv-${Date.now()}-${Math.random()}`,
+      name: csvItem.name,
+      price: parseFloat(csvItem.price) || 29.99,
+      originalPrice: csvItem.originalprice || csvItem.original_price || "",
+      description:
+        csvItem.description ||
+        `Premium ${csvItem.category} item - ${csvItem.name}`,
+      category: csvItem.category || "Accessories",
+      images: csvItem.images ? csvItem.images.split("|").filter(Boolean) : [],
+      tags: csvItem.tags
+        ? csvItem.tags.split("|")
+        : [csvItem.category.toLowerCase()],
+      rating: 5,
+      condition: csvItem.condition || "new",
+      brand: csvItem.brand || "",
+      size: csvItem.size || "",
+      color: csvItem.color || "",
+      material: csvItem.material || "",
+      placement: "regular" as any,
+      customSection: "",
+      template: "modern",
+      dateAdded: new Date().toISOString(),
+      status: "active",
+      seller: user?.name || "Current User",
+      views: 0,
+      likes: 0,
+      csvImported: true,
+    };
+  };
+
+  const updateProductFromCSV = async (
+    existingProduct: Product,
+    csvItem: any,
+  ): Promise<Product> => {
+    return {
+      ...existingProduct,
+      price: parseFloat(csvItem.price) || existingProduct.price,
+      originalPrice:
+        csvItem.originalprice ||
+        csvItem.original_price ||
+        existingProduct.originalPrice,
+      description: csvItem.description || existingProduct.description,
+      brand: csvItem.brand || existingProduct.brand,
+      size: csvItem.size || existingProduct.size,
+      color: csvItem.color || existingProduct.color,
+      material: csvItem.material || existingProduct.material,
+      csvUpdated: true,
+      lastUpdated: new Date().toISOString(),
+    };
   };
 
   const generateSmartDescription = (
@@ -3247,7 +3509,7 @@ export default function ProductUpload() {
                               💡 CSV Image Tips:
                             </p>
                             <ul className="space-y-1 text-purple-700">
-                              <li>�� Add image URLs in the "images" column</li>
+                              <li>• Add image URLs in the "images" column</li>
                               <li>• Separate multiple URLs with "|"</li>
                               <li>• Leave empty for auto-generated images</li>
                               <li>• Supports HTTPS URLs from any image host</li>
@@ -4987,7 +5249,7 @@ export default function ProductUpload() {
                                           • You earn 90% of final sale price
                                         </div>
                                         <div>
-                                          • Platform keeps 10% commission
+                                          ��� Platform keeps 10% commission
                                         </div>
                                       </div>
                                     </div>
