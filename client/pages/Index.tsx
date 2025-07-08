@@ -389,10 +389,7 @@ function Index() {
               </div>
               <div className="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-3 relative z-50">
                 <Button
-                  onClick={() => {
-                    console.log("Learn More clicked");
-                    window.location.href = "/learn-more";
-                  }}
+                  asChild
                   className="bg-white text-green-600 hover:bg-gray-100 font-semibold px-6 py-2 rounded-lg shadow-lg border border-green-200 w-full sm:w-auto cursor-pointer"
                 >
                   Learn More
@@ -1934,7 +1931,7 @@ function Index() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
                   <div className="absolute bottom-4 left-4 text-white">
-                    <h3 className="text-2xl font-bold mb-2">💎 Jewelry</h3>
+                    <h3 className="text-2xl font-bold mb-2">�� Jewelry</h3>
                     <p className="text-sm opacity-90">
                       Exquisite precious pieces
                     </p>
