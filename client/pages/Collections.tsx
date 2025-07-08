@@ -120,26 +120,6 @@ const Collections: React.FC = () => {
     }
   };
 
-  // Initialize collections with AI integration
-  const initializeCollections = async () => {
-    try {
-      setLoading(true);
-
-      // Load default collections
-      await loadDefaultCollections();
-
-      // If user is signed in, load their specific data
-      if (user && isSignedIn) {
-        await loadUserSpecificData();
-      }
-
-      setLoading(false);
-    } catch (error) {
-      console.error("Error initializing collections:", error);
-      setLoading(false);
-    }
-  };
-
   // Load user-specific data through UserDataService
   const loadUserSpecificData = async () => {
     if (!user?.id) return;
