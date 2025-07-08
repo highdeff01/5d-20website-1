@@ -7903,14 +7903,48 @@ export default function ProductUpload() {
                           </div>
                         </div>
 
-                        <Button
-                          onClick={() => processCSVFolderMapping()}
-                          className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700"
-                          size="lg"
-                        >
-                          <Wand2 className="w-4 h-4 mr-2" />
-                          Start AI Analysis & Mapping
-                        </Button>
+                        <div className="flex flex-col gap-3">
+                          <Button
+                            onClick={() => processCSVFolderMapping()}
+                            className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700"
+                            size="lg"
+                          >
+                            <Wand2 className="w-4 h-4 mr-2" />
+                            Start AI Analysis & Mapping
+                          </Button>
+
+                          <Button
+                            onClick={() => {
+                              console.log("🐛 DEBUG MAPPING INFO:");
+                              console.log("CSV Data:", csvData);
+                              console.log(
+                                "Bulk Files:",
+                                bulkFiles
+                                  ? Array.from(bulkFiles)
+                                      .slice(0, 10)
+                                      .map((f) => ({
+                                        name: f.name,
+                                        size: f.size,
+                                        type: f.type,
+                                      }))
+                                  : "None",
+                              );
+
+                              if (csvData.length > 0) {
+                                console.log("CSV Sample:", csvData[0]);
+                              }
+
+                              alert(
+                                `🐛 Debug Info:\n\nCSV items: ${csvData.length}\nFolder files: ${bulkFiles ? bulkFiles.length : 0}\n\nCheck browser console for detailed info.`,
+                              );
+                            }}
+                            variant="outline"
+                            size="sm"
+                            className="border-green-500 text-green-700 hover:bg-green-50"
+                          >
+                            🐛 Debug Mapping Info
+                          </Button>
+                        </div>
                       </div>
                     )}
                   </div>
