@@ -40,6 +40,7 @@ import { useShoppingCart } from "@/hooks/useShoppingCart";
 import { useUserAuth } from "@/hooks/useUserAuth";
 import BackToTop from "@/components/BackToTop";
 import AIChat from "@/components/AIChat";
+import AuthSection from "@/components/AuthSection";
 
 function Index() {
   // COMPLETE SITE WITH ALL PRODUCTS - v2024.1209.2
