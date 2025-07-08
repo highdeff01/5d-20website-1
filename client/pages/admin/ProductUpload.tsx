@@ -2291,15 +2291,61 @@ export default function ProductUpload() {
         Home: "home",
       };
 
-      // Group products by category
-      const productsByCategory: { [key: string]: Product[] } = {};
-      products.forEach((product) => {
-        const category = product.category;
-        if (!productsByCategory[category]) {
-          productsByCategory[category] = [];
+      // Check if products have hierarchical folder structure
+      const hasHierarchicalData = products.some((p) => (p as any).mainFolder);
+
+      if (hasHierarchicalData) {
+        // Group products by main folder (collection) and subfolder (subcategory)
+        const productsByMainFolder: {
+          [mainFolder: string]: { [subFolder: string]: Product[] };
+        } = {};
+
+        products.forEach((product) => {
+          const productAny = product as any;
+          const mainFolder = productAny.mainFolder || product.category;
+          const subFolder = productAny.subFolder || "main";
+
+          if (!productsByMainFolder[mainFolder]) {
+            productsByMainFolder[mainFolder] = {};
+          }
+          if (!productsByMainFolder[mainFolder][subFolder]) {
+            productsByMainFolder[mainFolder][subFolder] = [];
+          }
+          productsByMainFolder[mainFolder][subFolder].push(product);
+        });
+
+        // Process each main folder as a collection
+        for (const [mainFolder, subFolders] of Object.entries(
+          productsByMainFolder,
+        )) {
+          await createHierarchicalCollection(
+            mainFolder,
+            subFolders,
+            userCollections,
+          );
         }
-        productsByCategory[category].push(product);
-      });
+      } else {
+        // Traditional category-based grouping
+        const productsByCategory: { [key: string]: Product[] } = {};
+        products.forEach((product) => {
+          const category = product.category;
+          if (!productsByCategory[category]) {
+            productsByCategory[category] = [];
+          }
+          productsByCategory[category].push(product);
+        });
+
+        // Process each category traditionally
+        for (const [category, categoryProducts] of Object.entries(
+          productsByCategory,
+        )) {
+          await createTraditionalCollection(
+            category,
+            categoryProducts,
+            userCollections,
+          );
+        }
+      }
 
       // Process each category
       for (const [category, categoryProducts] of Object.entries(
@@ -6209,7 +6255,7 @@ export default function ProductUpload() {
                                           • Regular users: Maximum 15% offers
                                         </div>
                                         <div>
-                                          • Members: Can request any amount
+                                          �� Members: Can request any amount
                                         </div>
                                         <div>
                                           • You earn 90% of final sale price
