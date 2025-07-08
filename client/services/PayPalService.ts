@@ -30,7 +30,7 @@ class PayPalService {
     "AYGb7zMgMbFP8kgVRw0uKQz5QbFkNHYhEJz4A0DpNwO8QV2z3KlJZKWDT8yU9vBF"; // Production client ID
   private static readonly PAYPAL_BASE_URL = "https://api.paypal.com"; // Production URL
   private static readonly PAYMENTS_KEY = "paypalPayments";
-  private static readonly DEMO_MODE = false; // PRODUCTION MODE ENABLED
+  private static readonly DEMO_MODE = !import.meta.env.VITE_PAYPAL_CLIENT_ID; // Auto-detect: demo if no client ID provided
 
   static initializePayPal(): Promise<any> {
     return new Promise((resolve, reject) => {
