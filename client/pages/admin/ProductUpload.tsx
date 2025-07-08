@@ -3082,6 +3082,14 @@ export default function ProductUpload() {
     }
 
     setProducts((prev) => [...newProducts, ...prev]);
+
+    // Add products to user collections based on category
+    if (user?.id && newProducts.length > 0) {
+      await addProductsToUserCollections(
+        newProducts.filter((p) => p.status !== "draft"),
+      );
+    }
+
     setSubmitSuccess(true);
     setIsBulkProcessing(false);
     setBulkData([]);
