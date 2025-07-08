@@ -163,7 +163,7 @@ const Collections: React.FC = () => {
                   "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=400&h=300&fit=crop",
                 itemCount: 18,
                 creator: {
-                  id: "user_2",
+                  id: "demo",
                   name: "Emma Davis",
                   avatar:
                     "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=face",
@@ -186,7 +186,7 @@ const Collections: React.FC = () => {
                   "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=400&h=300&fit=crop",
                 itemCount: 32,
                 creator: {
-                  id: "user_3",
+                  id: "demo",
                   name: "Olivia Martinez",
                   avatar:
                     "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop&crop=face",
