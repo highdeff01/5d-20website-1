@@ -8,7 +8,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { useUserAuth } from "../hooks/useUserAuth";
 
 const AuthSection: React.FC = () => {
-  const { signIn, signUp, currentUser, isSignedIn } = useUserAuth();
+  const { signIn, signUp, currentUser, isSignedIn, isLoading } = useUserAuth();
   const navigate = useNavigate();
   const [signInData, setSignInData] = useState({ email: "", password: "" });
   const [signUpData, setSignUpData] = useState({
@@ -19,6 +19,23 @@ const AuthSection: React.FC = () => {
     password: "",
   });
   const [isCreatingAccount, setIsCreatingAccount] = useState(false);
+
+  // Show loading state during initialization to prevent glitching
+  if (isLoading) {
+    return (
+      <section
+        id="auth-section"
+        className="py-20 bg-gradient-to-br from-gray-800 via-gray-900 to-gray-800 text-white"
+      >
+        <div className="container mx-auto px-6">
+          <div className="max-w-2xl mx-auto text-center">
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-white mx-auto mb-4"></div>
+            <p className="text-gray-300">Loading...</p>
+          </div>
+        </div>
+      </section>
+    );
+  }
 
   // If user is already signed in, show welcome message instead of forms
   if (isSignedIn && currentUser) {
