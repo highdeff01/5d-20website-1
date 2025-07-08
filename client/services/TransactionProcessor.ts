@@ -256,6 +256,12 @@ export class TransactionProcessor {
         case "shipping":
           await this.processShipping(transaction);
           break;
+        case "tag_along":
+          await this.processTagAlong(transaction);
+          break;
+        case "commission":
+          await this.processCommission(transaction);
+          break;
       }
 
       // Update business account
