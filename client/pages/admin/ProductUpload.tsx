@@ -102,6 +102,7 @@ export default function ProductUpload() {
   const [showMobileMenu, setShowMobileMenu] = useState(false);
   // PRODUCTION MODE: CSV import removed
   const [expectancyMap, setExpectancyMap] = useState(null);
+  const [importStats, setImportStats] = useState<any>(null);
   const [currentStep, setCurrentStep] = useState(1);
   const [dragOver, setDragOver] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
