@@ -2425,13 +2425,12 @@ export default function ProductUpload() {
                     <div className="text-sm text-gray-600">Brands</div>
                   </div>
                 </div>
-                <Button
-                  onClick={handleCSVImport}
-                  className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white"
-                >
-                  <Upload className="w-4 h-4 mr-2" />
-                  Import All Products
-                </Button>
+                {/* CSV Import removed in production mode */}
+                <div className="text-center p-4 bg-gray-50 rounded-lg">
+                  <p className="text-gray-600">
+                    Production mode - manual product upload only
+                  </p>
+                </div>
               </CardContent>
             </Card>
 
