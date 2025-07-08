@@ -2,6 +2,8 @@
 // Provides secure authentication, token management, and session handling
 
 import DatabaseService, { UserAccount } from "./DatabaseService";
+import ValidationService from "./ValidationService";
+import MonitoringService from "./MonitoringService";
 
 export interface AuthState {
   isAuthenticated: boolean;
@@ -46,6 +48,8 @@ export class AuthService {
 
   constructor() {
     this.loadSessionFromStorage();
+    // Start system monitoring when auth service initializes
+    MonitoringService.getInstance().startMonitoring();
   }
 
   // ===== AUTHENTICATION METHODS =====
