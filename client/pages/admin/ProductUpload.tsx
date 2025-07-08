@@ -153,10 +153,15 @@ export default function ProductUpload() {
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   }, []);
 
-  // Initialize expectancy map and import stats
+  // Initialize expectancy map and import stats (production mode - no CSV import)
   useEffect(() => {
-    const stats = getImportStatistics();
-    const map = generateExpectancyMap();
+    const stats = {
+      totalProducts: 0,
+      collections: [],
+      priceRange: { min: 0, max: 0 },
+      brands: [],
+    };
+    const map = null; // No expectancy map in production mode
     setImportStats(stats);
     setExpectancyMap(map);
   }, []);
