@@ -111,7 +111,6 @@ const UserSearch: React.FC = () => {
       setLoading(false);
     }
   };
-          username: "@sarahjstyle",
           avatar:
             "https://images.unsplash.com/photo-1494790108755-2616b2e43c6c?w=150&h=150&fit=crop&crop=face",
           bio: "Vintage fashion curator & sustainable style advocate. Helping you find unique pieces with history.",
