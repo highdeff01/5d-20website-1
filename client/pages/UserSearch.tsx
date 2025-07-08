@@ -101,10 +101,16 @@ const UserSearch: React.FC = () => {
         isOnline: Math.random() > 0.7, // Random online status
       }));
 
-      // PRODUCTION MODE: No demo users - only real users
-      const demoUsers: UserProfile[] = [];
-          id: "user_1",
-          name: "Sarah Johnson",
+      // PRODUCTION MODE: Only real users, no demo data
+      console.log("Loading real users only:", realUserProfiles.length);
+
+      setUsers(realUserProfiles);
+    } catch (error) {
+      console.error("Failed to load users:", error);
+    } finally {
+      setLoading(false);
+    }
+  };
           username: "@sarahjstyle",
           avatar:
             "https://images.unsplash.com/photo-1494790108755-2616b2e43c6c?w=150&h=150&fit=crop&crop=face",
