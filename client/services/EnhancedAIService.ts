@@ -842,6 +842,221 @@ export class EnhancedAIService {
     await this.saveSaleProgress(progress);
   }
 
+  // Tag Along Request Management
+  async createTagAlongRequest(requestData: {
+    requesterId: string;
+    friendId: string;
+    guestId: string;
+    itemRequested: string;
+    description: string;
+    maxPrice?: number;
+    promotionType: "discount" | "free" | "commission_share";
+    files?: File[];
+  }): Promise<any> {
+    // Create the tag along request through the service
+    const tagAlongService = TagAlongService.getInstance();
+    const request = await tagAlongService.createTagAlongRequest(requestData);
+
+    // AI analysis and automatic friend recommendations
+    await this.analyzeTagAlongForFriendMode(request);
+
+    return request;
+  }
+
+  private async analyzeTagAlongForFriendMode(request: any): Promise<void> {
+    // AI analyzes the tag along request and suggests to friends
+    const friendSettings = this.friendModeSettings.get(request.friendId);
+
+    if (friendSettings?.enabled && friendSettings.autoSuggestItems) {
+      const suggestions = await this.generateItemSuggestions(
+        request.itemRequested,
+      );
+
+      // Auto-suggest similar items to the friend's network
+      await this.autoSuggestToNetwork(
+        request.friendId,
+        suggestions,
+        friendSettings.aggressiveness,
+      );
+    }
+
+    // Update friend mode behavior based on tag along patterns
+    this.updateFriendModeBasedOnActivity(
+      request.friendId,
+      request.promotionType,
+    );
+  }
+
+  private async generateItemSuggestions(
+    itemRequested: string,
+  ): Promise<string[]> {
+    // AI generates similar item suggestions
+    const suggestions = [
+      `${itemRequested} - Premium Edition`,
+      `${itemRequested} - Budget Version`,
+      `${itemRequested} - Similar Style`,
+      `${itemRequested} - Complete Set`,
+      `Alternatives to ${itemRequested}`,
+    ];
+
+    return suggestions.slice(0, 3); // Top 3 suggestions
+  }
+
+  private async autoSuggestToNetwork(
+    userId: string,
+    suggestions: string[],
+    aggressiveness: "passive" | "moderate" | "aggressive",
+  ): Promise<void> {
+    // Auto-suggest items based on friend mode aggressiveness
+    const matches = this.userMatches.get(userId) || [];
+    const targetCount =
+      aggressiveness === "aggressive"
+        ? 5
+        : aggressiveness === "moderate"
+          ? 3
+          : 1;
+
+    for (let i = 0; i < Math.min(targetCount, matches.length); i++) {
+      const match = matches[i];
+      const discount = this.calculateAutoDiscount(aggressiveness);
+
+      await this.sendAutoSuggestion(
+        match.userId,
+        suggestions[i % suggestions.length],
+        discount,
+      );
+    }
+  }
+
+  private calculateAutoDiscount(
+    aggressiveness: "passive" | "moderate" | "aggressive",
+  ): number {
+    switch (aggressiveness) {
+      case "aggressive":
+        return Math.floor(Math.random() * 10 + 15); // 15-25%
+      case "moderate":
+        return Math.floor(Math.random() * 8 + 8); // 8-16%
+      case "passive":
+        return Math.floor(Math.random() * 5 + 3); // 3-8%
+      default:
+        return 5;
+    }
+  }
+
+  private async sendAutoSuggestion(
+    userId: string,
+    item: string,
+    discount: number,
+  ): Promise<void> {
+    console.log(
+      `�� Auto-suggesting to user ${userId}: ${item} with ${discount}% discount`,
+    );
+
+    // In a real implementation, this would send a notification or message to the user
+    // For now, we'll just log the action
+  }
+
+  private updateFriendModeBasedOnActivity(
+    userId: string,
+    promotionType: string,
+  ): void {
+    const settings = this.friendModeSettings.get(userId);
+    if (!settings) return;
+
+    // AI adjusts friend mode settings based on activity patterns
+    if (promotionType === "free" && settings.aggressiveness === "passive") {
+      settings.aggressiveness = "moderate";
+      console.log(
+        `🤖 Updated ${userId} friend mode to moderate due to generous promotion activity`,
+      );
+    } else if (
+      promotionType === "commission_share" &&
+      settings.aggressiveness === "moderate"
+    ) {
+      settings.aggressiveness = "aggressive";
+      console.log(
+        `🤖 Updated ${userId} friend mode to aggressive due to commission sharing activity`,
+      );
+    }
+
+    this.friendModeSettings.set(userId, settings);
+    this.saveFriendModeSettings(userId);
+  }
+
+  // File sharing with AI recommendations
+  async shareFileWithTagAlong(
+    userId: string,
+    file: File,
+    tagAlongRequestId: string,
+    description?: string,
+  ): Promise<any> {
+    const fileShareService = FileShareService.getInstance();
+
+    const sharedFile = await fileShareService.uploadFile(userId, file, {
+      contextId: tagAlongRequestId,
+      description,
+      category: "reference",
+      expiresInHours: 168, // 7 days
+    });
+
+    // AI analyzes the shared file for item recommendations
+    await this.analyzeSharedFileForRecommendations(sharedFile, userId);
+
+    return sharedFile;
+  }
+
+  private async analyzeSharedFileForRecommendations(
+    sharedFile: any,
+    userId: string,
+  ): Promise<void> {
+    if (!sharedFile.aiValidation) return;
+
+    // AI analyzes file content and makes recommendations
+    if (
+      sharedFile.aiValidation.contentType === "image" &&
+      sharedFile.aiValidation.imageAnalysis?.isProductImage
+    ) {
+      const recommendations = await this.getItemRecommendations(
+        userId,
+        `similar to ${sharedFile.aiValidation.imageAnalysis.objectsDetected.join(" ")}`,
+      );
+
+      // Auto-notify interested friends about the shared product image
+      const friendSettings = this.friendModeSettings.get(userId);
+      if (friendSettings?.enabled && friendSettings.notifyOnSimilarItems) {
+        await this.notifyFriendsAboutSharedFile(
+          userId,
+          sharedFile,
+          recommendations,
+        );
+      }
+    }
+  }
+
+  private async notifyFriendsAboutSharedFile(
+    userId: string,
+    sharedFile: any,
+    recommendations: any[],
+  ): Promise<void> {
+    const matches = this.userMatches.get(userId) || [];
+
+    for (const match of matches.slice(0, 3)) {
+      // Notify top 3 matches
+      if (match.matchType === "looking_for_similar") {
+        console.log(
+          `🔔 Notifying ${match.userId} about shared file from ${userId}: ${sharedFile.name}`,
+        );
+
+        // In real implementation, send notification to user
+        await this.sendAutoSuggestion(
+          match.userId,
+          `Check out ${sharedFile.name} shared by a friend`,
+          this.calculateAutoDiscount("moderate"),
+        );
+      }
+    }
+  }
+
   // Public API methods
   async getSaleProgress(progressId: string): Promise<SaleProgress | null> {
     return this.saleProgresses.get(progressId) || null;
