@@ -228,13 +228,11 @@ export default function Auth() {
         console.log("✅ User created successfully:", result.user);
 
         setSuccess(
-          "Account created successfully! Redirecting to your dashboard...",
+          "Account created successfully! You can now browse or go to your dashboard.",
         );
 
-        // Navigate to dashboard instead of switching to sign in
-        setTimeout(() => {
-          navigate("/dashboard");
-        }, 1500);
+        // Don't auto-redirect, let user choose where to go next
+        // The page will update to show signed-in state
       } else {
         const errorMessage =
           result?.error || "Failed to create account. Please try again.";
