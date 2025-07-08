@@ -127,46 +127,78 @@ export function useUserAuth() {
       password: string,
       membershipLevel: "free" | "member" | "premium" = "free",
     ) => {
-      // Check if user already exists
-      const existingUser = allUsers.find((u) => u.email === email);
-      if (existingUser) {
-        return { success: false, error: "User already exists" };
+      try {
+        console.log("SignUp function called with:", {
+          name,
+          email,
+          membershipLevel,
+        });
+        console.log("Current allUsers:", allUsers);
+
+        // Validate inputs
+        if (!name || !email) {
+          console.error("Missing required fields:", { name, email });
+          return { success: false, error: "Name and email are required" };
+        }
+
+        // Check if user already exists
+        const existingUser = allUsers.find((u) => u.email === email);
+        if (existingUser) {
+          console.error("User already exists:", existingUser);
+          return {
+            success: false,
+            error: "User already exists with this email",
+          };
+        }
+
+        const currentDate = new Date().toISOString();
+        const newUser: User = {
+          id: `user_${Date.now()}`,
+          name,
+          email,
+          membershipLevel,
+          memberSince: currentDate,
+          totalSales: 0,
+          totalPurchases: 0,
+          salesCount: 0,
+          purchaseCount: 0,
+          rating: 5.0,
+          favoriteProducts: [],
+          favoriteUsers: [],
+          joinDate: currentDate,
+          lastActive: currentDate,
+          status: "active",
+          verified: false,
+          avatar: `https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face`,
+          paymentInfo: {},
+          preferences: {
+            notifications: true,
+            marketing: false,
+            publicProfile: true,
+          },
+        };
+
+        console.log("Creating new user:", newUser);
+
+        setAllUsers((prev) => {
+          const updatedUsers = [...prev, newUser];
+          console.log("Updated users array:", updatedUsers);
+          return updatedUsers;
+        });
+
+        setCurrentUser(newUser);
+        setIsSignedIn(true);
+
+        console.log("New user created successfully:", newUser);
+
+        return { success: true, user: newUser };
+      } catch (error) {
+        console.error("Error in signUp function:", error);
+        return {
+          success: false,
+          error: "Failed to create account: " + error.message,
+        };
       }
-
-      const currentDate = new Date().toISOString();
-      const newUser: User = {
-        id: `user_${Date.now()}`,
-        name,
-        email,
-        membershipLevel,
-        memberSince: currentDate,
-        totalSales: 0,
-        totalPurchases: 0,
-        salesCount: 0,
-        purchaseCount: 0,
-        rating: 5.0,
-        favoriteProducts: [],
-        favoriteUsers: [],
-        joinDate: currentDate,
-        lastActive: currentDate,
-        status: "active",
-        verified: false,
-        avatar: `https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face`,
-        paymentInfo: {},
-        preferences: {
-          notifications: true,
-          marketing: false,
-          publicProfile: true,
-        },
-      };
-
-      setAllUsers((prev) => [...prev, newUser]);
-      setCurrentUser(newUser);
-      setIsSignedIn(true);
-
-      console.log("New user created:", newUser);
-
-      return { success: true, user: newUser };
     },
     [allUsers],
   );
