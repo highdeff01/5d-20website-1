@@ -229,7 +229,7 @@ const AIMarketplace: React.FC = () => {
           </div>
 
           {/* Stats Overview */}
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+          <div className="grid grid-cols-1 md:grid-cols-6 gap-4 mb-8">
             <Card>
               <CardContent className="p-6 text-center">
                 <Package className="w-8 h-8 text-blue-600 mx-auto mb-2" />
