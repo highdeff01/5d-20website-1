@@ -297,8 +297,8 @@ const AIChat: React.FC<AIChatProps> = ({
           {/* Messages Area */}
           <ScrollArea className="flex-1 p-4">
             <div className="space-y-4">
-              {messages.map((message) => (
-                <div key={message.id} className="space-y-2">
+              {messages.map((message, index) => (
+                <div key={`${message.id}-${index}`} className="space-y-2">
                   {/* User message */}
                   {message.userId !== "ai" && (
                     <div className="flex justify-end">
