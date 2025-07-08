@@ -40,9 +40,16 @@ const AuthSection: React.FC = () => {
   };
 
   const handleSignUp = () => {
+    console.log("Starting signup process...", signUpData);
+
     // Only email is required for basic signup
     if (!signUpData.email) {
       alert("Email is required to create an account");
+      return;
+    }
+
+    if (!signUpData.email.includes("@")) {
+      alert("Please enter a valid email address");
       return;
     }
 
@@ -55,6 +62,8 @@ const AuthSection: React.FC = () => {
             ? signUpData.firstName
             : signUpData.email.split("@")[0];
 
+      console.log("Generated full name:", fullName);
+
       // Store form data for next page
       const formData = {
         name: fullName,
@@ -66,6 +75,7 @@ const AuthSection: React.FC = () => {
       };
       localStorage.setItem("userFormData", JSON.stringify(formData));
 
+      console.log("Calling signUp function...");
       const result = signUp(
         fullName,
         signUpData.email,
@@ -73,7 +83,9 @@ const AuthSection: React.FC = () => {
         "free",
       );
 
-      if (result.success) {
+      console.log("SignUp result:", result);
+
+      if (result && result.success) {
         // Reset form
         setSignUpData({
           firstName: "",
@@ -88,13 +100,16 @@ const AuthSection: React.FC = () => {
           window.location.href = "/dashboard";
         }, 100);
       } else {
-        alert(
-          result.error || "Failed to create account. Email may already exist.",
-        );
+        const errorMessage =
+          result?.error || "Failed to create account. Email may already exist.";
+        console.error("Account creation failed:", errorMessage);
+        alert(errorMessage);
       }
     } catch (error) {
       console.error("Signup error:", error);
-      alert("Failed to create account. Please try again.");
+      alert(
+        "Failed to create account. Please try again. Error: " + error.message,
+      );
     }
   };
 
