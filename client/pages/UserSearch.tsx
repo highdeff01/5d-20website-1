@@ -249,16 +249,10 @@ const UserSearch: React.FC = () => {
         },
       ];
 
-      // Combine real users with demo users
-      const allUserProfiles = [...realUserProfiles, ...demoUsers];
-      console.log(
-        "Loading users - Real users:",
-        realUserProfiles.length,
-        "Demo users:",
-        demoUsers.length,
-      );
+      // PRODUCTION MODE: Only real users, no demo data
+      console.log("Loading real users only:", realUserProfiles.length);
 
-      setUsers(allUserProfiles);
+      setUsers(realUserProfiles);
     } catch (error) {
       console.error("Failed to load users:", error);
     } finally {
