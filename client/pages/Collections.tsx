@@ -49,16 +49,14 @@ interface Collection {
 const Collections: React.FC = () => {
   const { user, allUsers, allProducts, isSignedIn } = useUserAuth();
   const [myCollections, setMyCollections] = useState<Collection[]>([]);
-  const [defaultCollections, setDefaultCollections] = useState<Collection[]>(
-    [],
-  );
+  const [defaultCollections, setDefaultCollections] = useState<Collection[]>([]);
   const [guestUploads, setGuestUploads] = useState<any[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
   const [selectedCategory, setSelectedCategory] = useState("all");
-  const [activeTab, setActiveTab] = useState<
-    "my" | "default" | "all" | "guests"
-  >(isSignedIn ? "my" : "all");
+  const [activeTab, setActiveTab] = useState<"my" | "default" | "all" | "guests">(
+    isSignedIn ? "my" : "all",
+  );
   const [sortBy, setSortBy] = useState("newest");
   const [loading, setLoading] = useState(true);
   const [aiRecommendations, setAiRecommendations] = useState<string[]>([]);
@@ -138,16 +136,19 @@ const Collections: React.FC = () => {
 
       // Load user collections through AI-enhanced service
       const userCollections = await UserDataService.getUserCollections(user.id);
-      setMyCollections(userCollections.filter((c) => !c.isAdmin));
+      setMyCollections(userCollections.filter(c => !c.isAdmin));
 
       // Generate AI recommendations
-      const recommendations =
-        (await UserDataService.aiService?.generateRecommendations(user.id, {
+      const recommendations = await UserDataService.aiService?.generateRecommendations(
+        user.id,
+        {
           pageHistory: session?.pageHistory || [],
           collections: userCollections,
-          preferences: session?.preferences || {},
-        })) || [];
+          preferences: session?.preferences || {}
+        }
+      ) || [];
       setAiRecommendations(recommendations);
+
     } catch (error) {
       console.error("Error loading user-specific data:", error);
     }
@@ -175,23 +176,106 @@ const Collections: React.FC = () => {
     }
   };
 
-  const loadCollections = async () => {
+  // Create new collection for current user
+  const createNewCollection = async (collectionData: Partial<Collection>) => {
+    if (!user?.id) return;
+
     try {
-      // Create collections from actual user products
-      const userCollections: Collection[] = [];
+      const newCollection: Collection = {
+        id: `user_${user.id}_${Date.now()}`,
+        name: collectionData.name || "New Collection",
+        description: collectionData.description || "",
+        image: collectionData.image || "",
+        itemCount: 0,
+        creator: {
+          id: user.id,
+          name: user.name,
+          avatar: user.avatar || "",
+          verified: user.verified || false,
+        },
+        category: collectionData.category || "general",
+        tags: collectionData.tags || [],
+        isPublic: collectionData.isPublic ?? true,
+        likes: 0,
+        views: 0,
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+      };
 
-      // Group products by user to create collections
-      const userProductMap = new Map();
-      allProducts.forEach((product) => {
-        if (!userProductMap.has(product.sellerId)) {
-          userProductMap.set(product.sellerId, []);
-        }
-        userProductMap.get(product.sellerId).push(product);
-      });
+      // Save through UserDataService with AI validation
+      await UserDataService.saveCollection(user.id, newCollection);
 
-      // Create collections from user products
-      userProductMap.forEach((products, sellerId) => {
-        const seller = allUsers.find((u) => u.id === sellerId);
+      // Update local state
+      setMyCollections(prev => [...prev, newCollection]);
+
+      return newCollection;
+    } catch (error) {
+      console.error("Error creating collection:", error);
+      throw error;
+    }
+  };
+
+  // Save existing collection
+  const saveCollection = async (collection: Collection) => {
+    if (!user?.id) return;
+
+    try {
+      const updatedCollection = {
+        ...collection,
+        updatedAt: new Date().toISOString(),
+      };
+
+      await UserDataService.saveCollection(user.id, updatedCollection);
+
+      // Update local state
+      setMyCollections(prev =>
+        prev.map(c => c.id === collection.id ? updatedCollection : c)
+      );
+    } catch (error) {
+      console.error("Error saving collection:", error);
+      throw error;
+    }
+  };
+
+  // Get all collections based on active tab
+  const getAllCollections = (): Collection[] => {
+    switch (activeTab) {
+      case "my":
+        return myCollections;
+      case "default":
+        return defaultCollections;
+      case "all":
+        return [...myCollections, ...defaultCollections];
+      case "guests":
+        return guestUploads.map(upload => ({
+          id: upload.id,
+          name: upload.name,
+          description: upload.description || "",
+          image: upload.image || "",
+          itemCount: 1,
+          creator: {
+            id: "guest",
+            name: "Guest User",
+            avatar: "",
+            verified: false,
+          },
+          category: upload.category || "general",
+          tags: upload.tags || [],
+          isPublic: true,
+          likes: 0,
+          views: 0,
+          createdAt: upload.createdAt || new Date().toISOString(),
+          updatedAt: upload.updatedAt || new Date().toISOString(),
+        }));
+      default:
+        return [];
+    }
+  };
+
+  // Legacy method for compatibility - now redirects to new logic
+  const loadCollections = async () => {
+    // This method is kept for any legacy calls
+    await initializeCollections();
         if (seller && products.length > 0) {
           userCollections.push({
             id: `user_collection_${sellerId}`,
