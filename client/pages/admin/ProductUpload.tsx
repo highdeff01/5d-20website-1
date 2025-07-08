@@ -1249,7 +1249,8 @@ export default function ProductUpload() {
     return matches;
   };
 
-  const calculateSimilarity = (str1: string, str2: string): number => {
+  // Word-based similarity for semantic matching
+  const calculateWordSimilarity = (str1: string, str2: string): number => {
     const s1 = str1.toLowerCase().trim();
     const s2 = str2.toLowerCase().trim();
 
@@ -1264,6 +1265,320 @@ export default function ProductUpload() {
     });
 
     return commonWords / Math.max(words1.length, words2.length);
+  };
+
+  // Levenshtein distance for character-level similarity
+  const calculateLevenshteinSimilarity = (
+    str1: string,
+    str2: string,
+  ): number => {
+    const longer = str1.length > str2.length ? str1 : str2;
+    const shorter = str1.length > str2.length ? str2 : str1;
+
+    if (longer.length === 0) return 1.0;
+
+    const distance = levenshteinDistance(longer, shorter);
+    return (longer.length - distance) / longer.length;
+  };
+
+  const levenshteinDistance = (str1: string, str2: string): number => {
+    const matrix = [];
+
+    for (let i = 0; i <= str2.length; i++) {
+      matrix[i] = [i];
+    }
+
+    for (let j = 0; j <= str1.length; j++) {
+      matrix[0][j] = j;
+    }
+
+    for (let i = 1; i <= str2.length; i++) {
+      for (let j = 1; j <= str1.length; j++) {
+        if (str2.charAt(i - 1) === str1.charAt(j - 1)) {
+          matrix[i][j] = matrix[i - 1][j - 1];
+        } else {
+          matrix[i][j] = Math.min(
+            matrix[i - 1][j - 1] + 1,
+            matrix[i][j - 1] + 1,
+            matrix[i - 1][j] + 1,
+          );
+        }
+      }
+    }
+
+    return matrix[str2.length][str1.length];
+  };
+
+  // Comprehensive similarity using both methods
+  const calculateSimilarity = (str1: string, str2: string): number => {
+    const wordSim = calculateWordSimilarity(str1, str2);
+    const levenSim = calculateLevenshteinSimilarity(
+      str1.toLowerCase(),
+      str2.toLowerCase(),
+    );
+
+    // Weighted average: word similarity is more important for product names
+    return wordSim * 0.7 + levenSim * 0.3;
+  };
+
+  // Enhanced filename parsing with AI analysis
+  const extractDataFromFilename = (
+    filename: string,
+    filePath?: string,
+  ): any => {
+    const originalName = filename.replace(/\.[^/.]+$/, ""); // Remove extension
+    const pathParts = filePath ? filePath.split("/") : [];
+
+    const extracted = {
+      name: "",
+      price: null,
+      dimensions: null,
+      brand: null,
+      color: null,
+      size: null,
+      category: null,
+      condition: "new",
+      material: null,
+      keywords: [],
+    };
+
+    // Extract price patterns ($XX.XX, $XX, XX.XX, etc.)
+    const pricePatterns = [
+      /\$(\d+(?:\.\d{2})?)/g, // $29.99, $50
+      /(\d+\.\d{2})\$?/g, // 29.99, 29.99$
+      /price[_-]?(\d+(?:\.\d{2})?)/gi, // price_29.99, price29
+      /(\d+)[_-]?dollars?/gi, // 29_dollars, 50dollar
+    ];
+
+    for (const pattern of pricePatterns) {
+      const match = originalName.match(pattern);
+      if (match) {
+        const priceStr = match[1] || match[0].replace(/\$|dollars?/gi, "");
+        const price = parseFloat(priceStr);
+        if (price > 0 && price < 10000) {
+          extracted.price = price;
+          break;
+        }
+      }
+    }
+
+    // Extract dimensions (3x4, 10*5, 12 inch, etc.)
+    const dimensionPatterns = [
+      /(\d+)[x*×](\d+)(?:[x*×](\d+))?/gi, // 3x4, 10*5*2
+      /(\d+)[_-]?(?:inch|in|cm|mm)(?:[_-]?by[_-]?(\d+))?/gi, // 12inch, 5cm_by_3cm
+      /size[_-]?(\d+(?:\.\d+)?)[x*×]?(\d+(?:\.\d+)?)?/gi, // size_10x12
+    ];
+
+    for (const pattern of dimensionPatterns) {
+      const match = originalName.match(pattern);
+      if (match) {
+        const dims = match[0];
+        extracted.dimensions = dims;
+        extracted.keywords.push("sized", "dimensions");
+        break;
+      }
+    }
+
+    // Extract colors
+    const colorPatterns = [
+      /\b(red|blue|green|yellow|black|white|pink|purple|orange|brown|gray|grey|silver|gold|rose|navy|maroon|beige|tan|cream|ivory)\b/gi,
+      /color[_-]?([a-z]+)/gi,
+    ];
+
+    for (const pattern of colorPatterns) {
+      const match = originalName.match(pattern);
+      if (match) {
+        extracted.color = match[1] || match[0].replace(/color[_-]?/gi, "");
+        extracted.keywords.push("colored");
+        break;
+      }
+    }
+
+    // Extract brand names (common patterns)
+    const brandPatterns = [
+      /\b(nike|adidas|apple|samsung|sony|gucci|prada|chanel|versace|armani|calvin|klein|tommy|hilfiger|polo|ralph|lauren|coach|michael|kors|tiffany|cartier|rolex)\b/gi,
+      /brand[_-]?([a-z]+)/gi,
+      /by[_-]?([a-z]+)/gi,
+    ];
+
+    for (const pattern of brandPatterns) {
+      const match = originalName.match(pattern);
+      if (match) {
+        extracted.brand =
+          match[1] || match[0].replace(/brand[_-]?|by[_-]?/gi, "");
+        extracted.keywords.push("branded");
+        break;
+      }
+    }
+
+    // Extract sizes
+    const sizePatterns = [
+      /\b(xs|s|m|l|xl|xxl|xxxl)\b/gi,
+      /size[_-]?([a-z0-9]+)/gi,
+      /\b(\d+(?:\.\d+)?)[_-]?(us|uk|eu|cm|inch|in|mm)\b/gi,
+    ];
+
+    for (const pattern of sizePatterns) {
+      const match = originalName.match(pattern);
+      if (match) {
+        extracted.size = match[1] || match[0].replace(/size[_-]?/gi, "");
+        extracted.keywords.push("sized");
+        break;
+      }
+    }
+
+    // Extract materials
+    const materialPatterns = [
+      /\b(cotton|silk|wool|leather|denim|polyester|nylon|linen|cashmere|velvet|satin|chiffon|lace|gold|silver|platinum|diamond|pearl|ruby|emerald|sapphire|crystal|glass|plastic|metal|wood|ceramic)\b/gi,
+      /material[_-]?([a-z]+)/gi,
+      /made[_-]?of[_-]?([a-z]+)/gi,
+    ];
+
+    for (const pattern of materialPatterns) {
+      const match = originalName.match(pattern);
+      if (match) {
+        extracted.material =
+          match[1] || match[0].replace(/material[_-]?|made[_-]?of[_-]?/gi, "");
+        extracted.keywords.push("material");
+        break;
+      }
+    }
+
+    // Extract condition
+    const conditionPatterns = [
+      /\b(new|used|vintage|antique|refurbished|excellent|good|fair|poor)\b/gi,
+      /condition[_-]?([a-z]+)/gi,
+    ];
+
+    for (const pattern of conditionPatterns) {
+      const match = originalName.match(pattern);
+      if (match) {
+        const condition = match[1] || match[0].replace(/condition[_-]?/gi, "");
+        if (
+          ["new", "used", "vintage", "antique", "refurbished"].includes(
+            condition.toLowerCase(),
+          )
+        ) {
+          extracted.condition = condition.toLowerCase();
+          extracted.keywords.push(condition.toLowerCase());
+        }
+        break;
+      }
+    }
+
+    // AI category detection from filename and path
+    const categoryKeywords = {
+      Jewelry: [
+        "ring",
+        "necklace",
+        "bracelet",
+        "earring",
+        "watch",
+        "pendant",
+        "chain",
+        "jewel",
+        "diamond",
+        "gold",
+        "silver",
+      ],
+      Clothing: [
+        "shirt",
+        "dress",
+        "pants",
+        "jacket",
+        "skirt",
+        "blouse",
+        "top",
+        "bottom",
+        "outfit",
+        "fashion",
+        "apparel",
+      ],
+      Shoes: [
+        "shoe",
+        "boot",
+        "sneaker",
+        "heel",
+        "sandal",
+        "pump",
+        "loafer",
+        "oxford",
+        "athletic",
+        "footwear",
+      ],
+      Beauty: [
+        "makeup",
+        "cosmetic",
+        "lipstick",
+        "foundation",
+        "eyeshadow",
+        "mascara",
+        "perfume",
+        "skincare",
+        "beauty",
+      ],
+      Accessories: [
+        "bag",
+        "purse",
+        "wallet",
+        "belt",
+        "scarf",
+        "hat",
+        "sunglasses",
+        "handbag",
+        "clutch",
+        "tote",
+      ],
+      Home: [
+        "decor",
+        "furniture",
+        "lamp",
+        "vase",
+        "pillow",
+        "candle",
+        "frame",
+        "kitchen",
+        "bedroom",
+        "living",
+      ],
+    };
+
+    const fullText = (originalName + " " + pathParts.join(" ")).toLowerCase();
+    let maxMatches = 0;
+    let detectedCategory = null;
+
+    Object.entries(categoryKeywords).forEach(([category, keywords]) => {
+      const matches = keywords.filter((keyword) =>
+        fullText.includes(keyword),
+      ).length;
+      if (matches > maxMatches) {
+        maxMatches = matches;
+        detectedCategory = category;
+      }
+    });
+
+    extracted.category = detectedCategory;
+
+    // Clean up the product name by removing extracted data
+    let cleanName = originalName
+      .replace(/\$\d+(?:\.\d{2})?/g, "") // Remove prices
+      .replace(/\d+[x*×]\d+/g, "") // Remove dimensions
+      .replace(/size[_-]?\w+/gi, "") // Remove size references
+      .replace(/color[_-]?\w+/gi, "") // Remove color references
+      .replace(/brand[_-]?\w+/gi, "") // Remove brand references
+      .replace(/[_-]+/g, " ") // Replace underscores/dashes with spaces
+      .replace(/\s+/g, " ") // Normalize spaces
+      .trim();
+
+    extracted.name = cleanName || filename.replace(/\.[^/.]+$/, "");
+
+    // Add AI confidence score based on how much data was extracted
+    const extractedDataCount = Object.values(extracted).filter(
+      (v) => v !== null && v !== "" && (!Array.isArray(v) || v.length > 0),
+    ).length;
+    extracted.aiConfidence = Math.min(0.95, 0.4 + extractedDataCount * 0.1);
+
+    return extracted;
   };
 
   const detectAIDuplicates = async (data: any[]): Promise<any[]> => {
@@ -3605,7 +3920,7 @@ export default function ProductUpload() {
                       {/* Images Only Upload */}
                       {uploadType === "images" && (
                         <div className="text-center p-4 sm:p-6 bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl border border-blue-200">
-                          <div className="text-5xl mb-4">�������</div>
+                          <div className="text-5xl mb-4">�����</div>
                           <h3 className="text-lg sm:text-xl font-bold text-blue-800 mb-2">
                             AI-Powered Image Upload
                           </h3>
@@ -6067,7 +6382,7 @@ export default function ProductUpload() {
                         {duplicate.newProduct.category} • $
                         {duplicate.newProduct.price}
                         {duplicate.newProduct.brand &&
-                          ` • ${duplicate.newProduct.brand}`}
+                          ` �� ${duplicate.newProduct.brand}`}
                       </div>
                     </div>
                     <Badge
