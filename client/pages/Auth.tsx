@@ -42,6 +42,8 @@ import {
 } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { useUserAuth } from "@/hooks/useUserAuth";
+import AuthService from "@/services/AuthService";
+import DatabaseService from "@/services/DatabaseService";
 import BackToTop from "@/components/BackToTop";
 
 export default function Auth() {
