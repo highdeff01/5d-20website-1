@@ -202,6 +202,10 @@ export default function Auth() {
         setTimeout(() => {
           navigate("/dashboard");
         }, 1500);
+      } else {
+        const errorMessage = result?.error || "Failed to create account. Please try again.";
+        console.error("Account creation failed:", errorMessage);
+        setError(errorMessage);
         setTimeout(() => {
           setIsSignUpMode(false);
           setFormData((prev) => ({
