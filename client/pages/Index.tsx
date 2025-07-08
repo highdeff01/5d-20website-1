@@ -236,12 +236,20 @@ function Index() {
                     </Button>
                   </Link>
                 )}
-                <Link
-                  to="/sell-products"
+                <button
+                  onClick={() => {
+                    if (isSignedIn) {
+                      window.location.href = "/upload";
+                    } else {
+                      document
+                        .getElementById("auth-section")
+                        ?.scrollIntoView({ behavior: "smooth" });
+                    }
+                  }}
                   className="bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white px-4 py-2 rounded-lg font-semibold transition-colors flex items-center"
                 >
-                  💼 Sell Products
-                </Link>
+                  💼 {isSignedIn ? "Upload Product" : "Start Selling"}
+                </button>
               </div>
             </div>
 
@@ -1961,9 +1969,7 @@ function Index() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
                   <div className="absolute bottom-4 left-4 text-white">
-                    <h3 className="text-2xl font-bold mb-2">
-                      ���� Accessories
-                    </h3>
+                    <h3 className="text-2xl font-bold mb-2">👜 Accessories</h3>
                     <p className="text-sm opacity-90">Style essentials</p>
                   </div>
                   <div className="absolute top-4 right-4">
