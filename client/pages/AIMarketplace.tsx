@@ -654,7 +654,8 @@ const AIMarketplace: React.FC = () => {
                     Live Offers System
                   </h2>
                   <p className="text-gray-600">
-                    AI-powered offer management with automatic price analysis and bidding
+                    AI-powered offer management with automatic price analysis
+                    and bidding
                   </p>
                 </div>
 
@@ -672,7 +673,9 @@ const AIMarketplace: React.FC = () => {
                           Price Analysis
                         </h4>
                         <p className="text-xs text-gray-600">
-                          AI analyzes every offer for market reasonableness, user reliability, and success probability with 0-100 scoring
+                          AI analyzes every offer for market reasonableness,
+                          user reliability, and success probability with 0-100
+                          scoring
                         </p>
                       </div>
 
@@ -682,7 +685,8 @@ const AIMarketplace: React.FC = () => {
                           Auto-Processing
                         </h4>
                         <p className="text-xs text-gray-600">
-                          High-confidence offers (>90%) are automatically accepted or countered based on AI recommendations
+                          High-confidence offers (&gt;90%) are automatically
+                          accepted or countered based on AI recommendations
                         </p>
                       </div>
 
@@ -692,7 +696,8 @@ const AIMarketplace: React.FC = () => {
                           Smart Bidding
                         </h4>
                         <p className="text-xs text-gray-600">
-                          Counter-offer suggestions with AI-calculated optimal pricing and bid sequence management
+                          Counter-offer suggestions with AI-calculated optimal
+                          pricing and bid sequence management
                         </p>
                       </div>
 
@@ -702,7 +707,8 @@ const AIMarketplace: React.FC = () => {
                           Risk Assessment
                         </h4>
                         <p className="text-xs text-gray-600">
-                          Real-time fraud detection, price validation, and user reliability scoring with automatic flagging
+                          Real-time fraud detection, price validation, and user
+                          reliability scoring with automatic flagging
                         </p>
                       </div>
 
@@ -712,7 +718,8 @@ const AIMarketplace: React.FC = () => {
                           Transaction Integration
                         </h4>
                         <p className="text-xs text-gray-600">
-                          Seamless escrow processing, commission calculation, and automated payment handling
+                          Seamless escrow processing, commission calculation,
+                          and automated payment handling
                         </p>
                       </div>
 
@@ -722,7 +729,8 @@ const AIMarketplace: React.FC = () => {
                           Timeline Tracking
                         </h4>
                         <p className="text-xs text-gray-600">
-                          Complete offer lifecycle tracking with automated expiration, escalation, and resolution
+                          Complete offer lifecycle tracking with automated
+                          expiration, escalation, and resolution
                         </p>
                       </div>
                     </div>
