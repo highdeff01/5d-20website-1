@@ -1343,7 +1343,7 @@ export default function ProductUpload() {
 
       // Process folder if available
       if (bulkFiles) {
-        console.log("📁 Processing image folder...");
+        console.log("���� Processing image folder...");
         const imageFiles = Array.from(bulkFiles).filter(
           (f: any) => f.type.startsWith("image/") && f.size <= 10 * 1024 * 1024,
         );
@@ -1726,63 +1726,7 @@ export default function ProductUpload() {
             }
           }
 
-          // Method 3: Partial filename matching for variations like dash vs dot
-          if (csvFileBase && folderFileBase) {
-            const normalizedCSV = csvFileBase
-              .replace(/[-_.]/g, "")
-              .toLowerCase();
-            const normalizedFolder = folderFileBase
-              .replace(/[-_.]/g, "")
-              .toLowerCase();
-
-            if (
-              normalizedCSV &&
-              normalizedFolder &&
-              normalizedCSV === normalizedFolder
-            ) {
-              return true;
-            }
-
-            // Check if one contains the other (for variations like "file-name" vs "file_name_extra")
-            if (
-              normalizedCSV.includes(normalizedFolder) ||
-              normalizedFolder.includes(normalizedCSV)
-            ) {
-              return true;
-            }
-
-            // Method 3.1: Handle specific UUID pattern matching (for Dan's case)
-            // CSV: "03f2cad7-c127-41c9-bb84-d0410918bacf.2e40effcd79f6ccd861c9249d4db5994.jpg"
-            // File: "03f2cad7-c127-41c9-bb84-d0410918bacf-2e4.jpg"
-            const csvUUIDPart = csvFileBase.match(
-              /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}/i,
-            )?.[0];
-            const folderUUIDPart = folderFileBase.match(
-              /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}/i,
-            )?.[0];
-
-            if (
-              csvUUIDPart &&
-              folderUUIDPart &&
-              csvUUIDPart.toLowerCase() === folderUUIDPart.toLowerCase()
-            ) {
-              console.log(
-                `✅ UUID match found: ${csvUUIDPart} -> ${folderFileName}`,
-              );
-              return true;
-            }
-
-            // Method 3.2: Check for partial UUID matches with additional suffixes
-            if (
-              csvUUIDPart &&
-              folderFileBase.toLowerCase().includes(csvUUIDPart.toLowerCase())
-            ) {
-              console.log(
-                `✅ Partial UUID match: ${csvUUIDPart} in ${folderFileName}`,
-              );
-              return true;
-            }
-          }
+          // The matching logic above covers all cases - no additional fallback needed
 
           // Method 4: Traditional name similarity (fallback)
           const nameSimilarity = calculateSimilarity(
@@ -8298,7 +8242,7 @@ export default function ProductUpload() {
                       </div>
                       <p className="text-center text-sm text-gray-600">
                         {mappingProgress < 30
-                          ? "🔍 Analyzing files..."
+                          ? "��� Analyzing files..."
                           : mappingProgress < 60
                             ? "🤖 AI processing images and CSV..."
                             : mappingProgress < 90
