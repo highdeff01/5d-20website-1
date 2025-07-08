@@ -22,6 +22,7 @@ import AIMessages from "./pages/admin/AIMessages";
 import UserProfile from "./pages/UserProfile";
 import UserDashboard from "./pages/UserDashboard";
 import MonitoringDashboard from "./pages/MonitoringDashboard";
+import LiveMonitoringDashboard from "./pages/admin/LiveMonitoringDashboard";
 import AppInitializer from "./components/AppInitializer";
 import AIMarketplace from "./pages/AIMarketplace";
 import UserSearch from "./pages/UserSearch";
