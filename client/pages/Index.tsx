@@ -2002,7 +2002,7 @@ function Index() {
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
                   <div className="absolute bottom-4 left-4 text-white">
                     <h3 className="text-2xl font-bold mb-2">
-                      🏠 Home & Kitchen
+                      ��� Home & Kitchen
                     </h3>
                     <p className="text-sm opacity-90">Lifestyle essentials</p>
                   </div>
@@ -2722,13 +2722,27 @@ function Index() {
                 >
                   💼 Sell Products
                 </Link>
-                <Link
-                  to={isSignedIn ? "/dashboard" : "/auth"}
-                  className="block text-lg font-medium text-gray-800 hover:text-purple-600 transition-colors"
-                  onClick={() => setShowMobileMenu(false)}
-                >
-                  {isSignedIn ? "📊 Dashboard" : "👥 Join"}
-                </Link>
+                {isSignedIn ? (
+                  <Link
+                    to="/dashboard"
+                    className="block text-lg font-medium text-gray-800 hover:text-purple-600 transition-colors"
+                    onClick={() => setShowMobileMenu(false)}
+                  >
+                    📊 Dashboard
+                  </Link>
+                ) : (
+                  <button
+                    onClick={() => {
+                      setShowMobileMenu(false);
+                      document
+                        .getElementById("auth-section")
+                        ?.scrollIntoView({ behavior: "smooth" });
+                    }}
+                    className="block text-lg font-medium text-gray-800 hover:text-purple-600 transition-colors text-left w-full"
+                  >
+                    👥 Join
+                  </button>
+                )}
                 <Link
                   to="/about"
                   className="block text-lg font-medium text-gray-800 hover:text-purple-600 transition-colors"
