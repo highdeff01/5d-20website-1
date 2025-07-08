@@ -112,6 +112,29 @@ const AIMarketplace: React.FC = () => {
     }
   };
 
+  const createDemoTagAlong = async () => {
+    if (!user) return;
+
+    try {
+      const demoTagAlongData = {
+        requesterId: user.id,
+        friendId: `friend_${Date.now()}`,
+        guestId: `guest_${Date.now()}`,
+        itemRequested: "Premium Wireless Headphones",
+        description:
+          "Looking for high-quality noise-canceling headphones similar to what you showed me last week",
+        maxPrice: 299.99,
+        promotionType: "discount" as const,
+      };
+
+      await enhancedAI.createTagAlongRequest(demoTagAlongData);
+      await loadDemoData();
+      alert("Demo tag along request created! Check the Tag Along tab.");
+    } catch (error) {
+      console.error("Failed to create demo tag along request:", error);
+    }
+  };
+
   const createDemoConversation = async () => {
     if (!user) return;
 
