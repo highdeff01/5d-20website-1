@@ -2347,92 +2347,8 @@ export default function ProductUpload() {
         }
       }
 
-      // Process each category
-      for (const [category, categoryProducts] of Object.entries(
-        productsByCategory,
-      )) {
-        const collectionKey = categoryCollectionMap[category];
-        if (!collectionKey) continue;
-
-        // Find or create collection for this category
-        let targetCollection = userCollections.find(
-          (c) =>
-            c.category === collectionKey ||
-            c.name.toLowerCase().includes(collectionKey) ||
-            c.id.includes(collectionKey),
-        );
-
-        if (!targetCollection) {
-          // Create new collection for this category
-          const newCollection = {
-            id: `user_${user.id}_${collectionKey}_${Date.now()}`,
-            name: `My ${category} Collection`,
-            description: `Personal ${category} collection with items from CSV uploads`,
-            image: getCollectionImageByCategory(category),
-            itemCount: categoryProducts.length,
-            creator: {
-              id: user.id,
-              name: user.name || "User",
-              avatar: user.avatar || "",
-              verified: user.verified || false,
-            },
-            category: collectionKey,
-            tags: [collectionKey, "csv-import", "personal"],
-            isPublic: false,
-            likes: 0,
-            views: 0,
-            createdAt: new Date().toISOString(),
-            updatedAt: new Date().toISOString(),
-            items: categoryProducts.map((p) => ({
-              id: p.id,
-              name: p.name,
-              price: parseFloat(p.price.toString()),
-              image: Array.isArray(p.images) ? p.images[0] : p.images,
-              category: p.category,
-              description: p.description,
-              brand: p.brand,
-              dateAdded: new Date().toISOString(),
-            })),
-          };
-
-          // Save the new collection
-          await UserDataService.saveCollection(user.id, newCollection);
-
-          console.log(
-            `✅ Created collection "${newCollection.name}" with ${categoryProducts.length} ${category} items`,
-          );
-        } else {
-          // Add items to existing collection
-          const existingItems = targetCollection.items || [];
-          const newItems = categoryProducts.map((p) => ({
-            id: p.id,
-            name: p.name,
-            price: parseFloat(p.price.toString()),
-            image: Array.isArray(p.images) ? p.images[0] : p.images,
-            category: p.category,
-            description: p.description,
-            brand: p.brand,
-            dateAdded: new Date().toISOString(),
-          }));
-
-          const updatedCollection = {
-            ...targetCollection,
-            items: [...existingItems, ...newItems],
-            itemCount: existingItems.length + newItems.length,
-            updatedAt: new Date().toISOString(),
-          };
-
-          // Save updated collection
-          await UserDataService.saveCollection(user.id, updatedCollection);
-
-          console.log(
-            `✅ Added ${newItems.length} ${category} items to existing collection "${targetCollection.name}"`,
-          );
-        }
-      }
-
       console.log(
-        `🎉 Successfully organized ${products.length} products into category-based collections`,
+        `🎉 Successfully organized ${products.length} products into ${hasHierarchicalData ? "hierarchical folder-based" : "category-based"} collections`,
       );
     } catch (error) {
       console.error("Error adding products to collections:", error);
@@ -6255,7 +6171,7 @@ export default function ProductUpload() {
                                           • Regular users: Maximum 15% offers
                                         </div>
                                         <div>
-                                          �� Members: Can request any amount
+                                          • Members: Can request any amount
                                         </div>
                                         <div>
                                           • You earn 90% of final sale price
