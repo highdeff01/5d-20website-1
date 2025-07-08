@@ -20,6 +20,7 @@ import UserManagement from "./pages/admin/UserManagement";
 import DatabaseSettings from "./pages/admin/DatabaseSettings";
 import SystemTest from "./pages/admin/SystemTest";
 import SystemTester from "./pages/admin/SystemTester";
+import SystemFixer from "./pages/admin/SystemFixer";
 import AIMessages from "./pages/admin/AIMessages";
 import UserProfile from "./pages/UserProfile";
 import UserDashboard from "./pages/UserDashboard";
@@ -81,6 +82,7 @@ const App = () => (
             <Route path="/admin/messages" element={<AIMessages />} />
             <Route path="/admin/test" element={<SystemTest />} />
             <Route path="/admin/system-tester" element={<SystemTester />} />
+            <Route path="/admin/system-fixer" element={<SystemFixer />} />
             <Route path="/admin/monitoring" element={<MonitoringDashboard />} />
             <Route
               path="/admin/live-monitoring"
