@@ -129,9 +129,6 @@ const Collections: React.FC = () => {
 
       // PRODUCTION MODE: No demo collections - only real user collections
       const demoCollections: Collection[] = [];
-              {
-                id: "col_1",
-                name: "Vintage Elegance",
                 description:
                   "Curated collection of timeless vintage pieces for the sophisticated woman",
                 image:
