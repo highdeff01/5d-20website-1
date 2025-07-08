@@ -204,7 +204,7 @@ function Index() {
                       to="/shop/shoes-accessories"
                       className="block px-4 py-3 text-gray-700 hover:bg-purple-50 hover:text-purple-600 transition-colors"
                     >
-                      ��� Accessories
+                      👜 Accessories
                     </Link>
                   </div>
                 </div>
@@ -248,9 +248,11 @@ function Index() {
                     <Button
                       className="bg-gradient-to-r from-purple-600 to-pink-600 text-white"
                       onClick={() => {
-                        document
-                          .getElementById("auth-section")
-                          ?.scrollIntoView({ behavior: "smooth" });
+                        console.log("Sign Up clicked");
+                        const authElement =
+                          document.getElementById("auth-section");
+                        console.log("Auth element found:", authElement);
+                        authElement?.scrollIntoView({ behavior: "smooth" });
                       }}
                     >
                       Sign Up
