@@ -18,6 +18,7 @@ import ProductUpload from "./pages/admin/ProductUpload";
 import UserManagement from "./pages/admin/UserManagement";
 import DatabaseSettings from "./pages/admin/DatabaseSettings";
 import SystemTest from "./pages/admin/SystemTest";
+import AIMessages from "./pages/admin/AIMessages";
 import UserProfile from "./pages/UserProfile";
 import UserDashboard from "./pages/UserDashboard";
 import MonitoringDashboard from "./pages/MonitoringDashboard";
@@ -62,6 +63,7 @@ const App = () => (
             <Route path="/admin/product-upload" element={<ProductUpload />} />
             <Route path="/admin/users" element={<UserManagement />} />
             <Route path="/admin/database" element={<DatabaseSettings />} />
+            <Route path="/admin/messages" element={<AIMessages />} />
             <Route path="/admin/test" element={<SystemTest />} />
             <Route path="/admin/monitoring" element={<MonitoringDashboard />} />
             <Route path="/profile" element={<UserProfile />} />
