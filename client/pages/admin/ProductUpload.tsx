@@ -1236,10 +1236,29 @@ export default function ProductUpload() {
       // Combine and enhance data
       if (csvItems.length > 0 && folderItems.length > 0) {
         console.log("🔗 Combining CSV and folder data...");
+        console.log(
+          `📄 CSV Items (${csvItems.length}):`,
+          csvItems.slice(0, 3).map((item) => ({
+            id: item.id,
+            name: item.name,
+            images: item.images,
+            category: item.category,
+          })),
+        );
+        console.log(
+          `📁 Folder Items (${folderItems.length}):`,
+          folderItems.slice(0, 3).map((item) => ({
+            filename: item.filename,
+            name: item.name,
+            extractedCategory: item.extractedCategory,
+          })),
+        );
         combinedItems = await combineCSVWithFolder(csvItems, folderItems);
       } else if (csvItems.length > 0) {
+        console.log(`📄 Using CSV data only: ${csvItems.length} items`);
         combinedItems = csvItems;
       } else if (folderItems.length > 0) {
+        console.log(`📁 Using folder data only: ${folderItems.length} items`);
         combinedItems = folderItems;
       }
 
@@ -5166,7 +5185,7 @@ export default function ProductUpload() {
                                                     {item.confidence > 0.7
                                                       ? "🎯"
                                                       : item.confidence > 0.4
-                                                        ? "⚡"
+                                                        ? "���"
                                                         : "🤖"}{" "}
                                                     AI
                                                   </Badge>
@@ -7899,7 +7918,7 @@ export default function ProductUpload() {
                       </div>
                       <p className="text-center text-sm text-gray-600">
                         {mappingProgress < 30
-                          ? "🔍 Analyzing files..."
+                          ? "���� Analyzing files..."
                           : mappingProgress < 60
                             ? "🤖 AI processing images and CSV..."
                             : mappingProgress < 90
