@@ -23,6 +23,7 @@ import UserProfile from "./pages/UserProfile";
 import UserDashboard from "./pages/UserDashboard";
 import MonitoringDashboard from "./pages/MonitoringDashboard";
 import AppInitializer from "./components/AppInitializer";
+import AIMarketplace from "./pages/AIMarketplace";
 import Auth from "./pages/Auth";
 import SocialAccounts from "./pages/SocialAccounts";
 import ProductPage from "./pages/products/ProductPage";
