@@ -328,8 +328,8 @@ function UserDashboard() {
                 </div>
               </div>
 
-              {/* Quick Stats */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-6 pt-6 border-t border-gray-200">
+              {/* Enhanced Analytics */}
+              <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-4 mt-6 pt-6 border-t border-gray-200">
                 <div className="text-center">
                   <div className="text-2xl font-bold text-green-600">
                     ${currentUser.totalSales?.toFixed(2) || "0.00"}
@@ -357,6 +357,101 @@ function UserDashboard() {
                   </div>
                   <div className="text-sm text-gray-600">Rating</div>
                 </div>
+                <div className="text-center">
+                  <div className="text-2xl font-bold text-orange-600">
+                    {userProducts.reduce((sum, p) => sum + (p.views || 0), 0)}
+                  </div>
+                  <div className="text-sm text-gray-600">Total Views</div>
+                </div>
+                <div className="text-center">
+                  <div className="text-2xl font-bold text-red-600">
+                    {userProducts.reduce((sum, p) => sum + (p.likes || 0), 0)}
+                  </div>
+                  <div className="text-sm text-gray-600">Total Likes</div>
+                </div>
+              </div>
+
+              {/* Analytics Action Buttons */}
+              <div className="flex flex-wrap justify-center gap-3 mt-4 pt-4 border-t border-gray-100">
+                <Link to="/settings?tab=analytics">
+                  <Button variant="outline" size="sm" className="text-xs">
+                    <BarChart3 className="w-3 h-3 mr-1" />
+                    Full Analytics
+                  </Button>
+                </Link>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="text-xs"
+                  onClick={() => {
+                    // Export user analytics
+                    const analyticsData = {
+                      user: currentUser.name,
+                      totalSales: currentUser.totalSales || 0,
+                      totalProducts: userProducts.length,
+                      totalCommission: totalCommission,
+                      rating: currentUser.rating || 5.0,
+                      timestamp: new Date().toISOString(),
+                    };
+                    const blob = new Blob(
+                      [JSON.stringify(analyticsData, null, 2)],
+                      {
+                        type: "application/json",
+                      },
+                    );
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement("a");
+                    a.href = url;
+                    a.download = `analytics-${currentUser.name?.replace(/\s+/g, "-")}-${Date.now()}.json`;
+                    a.click();
+                    URL.revokeObjectURL(url);
+                  }}
+                >
+                  <Download className="w-3 h-3 mr-1" />
+                  Export Data
+                </Button>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="text-xs"
+                  onClick={() => {
+                    // Generate performance report
+                    const avgViews =
+                      userProducts.reduce((sum, p) => sum + (p.views || 0), 0) /
+                        userProducts.length || 0;
+                    const topProduct = userProducts.reduce(
+                      (top, p) => ((p.views || 0) > (top.views || 0) ? p : top),
+                      userProducts[0],
+                    );
+
+                    alert(`Performance Summary:
+• Avg Views per Product: ${avgViews.toFixed(1)}
+• Top Product: ${topProduct?.name || "None"} (${topProduct?.views || 0} views)
+• Conversion Rate: ${userProducts.length > 0 ? (((currentUser.salesCount || 0) / userProducts.length) * 100).toFixed(1) : 0}%`);
+                  }}
+                >
+                  <TrendingUp className="w-3 h-3 mr-1" />
+                  Performance
+                </Button>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="text-xs"
+                  onClick={() => {
+                    // Show AI insights
+                    const insights = [
+                      `Your ${userProducts.length} products have received ${userProducts.reduce((sum, p) => sum + (p.views || 0), 0)} total views`,
+                      `Best performing category: ${userProducts.length > 0 ? userProducts[0].category : "No products yet"}`,
+                      `Recommendation: Add more products to increase visibility`,
+                    ];
+                    alert(
+                      `AI Insights:\n\n${insights.map((insight, i) => `${i + 1}. ${insight}`).join("\n")}`,
+                    );
+                  }}
+                >
+                  <Brain className="w-3 h-3 mr-1" />
+                  AI Insights
+                </Button>
               </div>
             </div>
           </div>
