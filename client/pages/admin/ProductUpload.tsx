@@ -2197,6 +2197,148 @@ export default function ProductUpload() {
     };
   };
 
+  // Add products to user collections based on category
+  const addProductsToUserCollections = async (products: Product[]) => {
+    if (!user?.id) return;
+
+    try {
+      // Get user's existing collections
+      const userCollections = await UserDataService.getUserCollections(user.id);
+
+      // Category mapping for collections
+      const categoryCollectionMap: { [key: string]: string } = {
+        Jewelry: "jewelry",
+        Clothing: "clothing",
+        Beauty: "beauty",
+        Shoes: "shoes",
+        Accessories: "accessories",
+        Home: "home",
+      };
+
+      // Group products by category
+      const productsByCategory: { [key: string]: Product[] } = {};
+      products.forEach((product) => {
+        const category = product.category;
+        if (!productsByCategory[category]) {
+          productsByCategory[category] = [];
+        }
+        productsByCategory[category].push(product);
+      });
+
+      // Process each category
+      for (const [category, categoryProducts] of Object.entries(
+        productsByCategory,
+      )) {
+        const collectionKey = categoryCollectionMap[category];
+        if (!collectionKey) continue;
+
+        // Find or create collection for this category
+        let targetCollection = userCollections.find(
+          (c) =>
+            c.category === collectionKey ||
+            c.name.toLowerCase().includes(collectionKey) ||
+            c.id.includes(collectionKey),
+        );
+
+        if (!targetCollection) {
+          // Create new collection for this category
+          const newCollection = {
+            id: `user_${user.id}_${collectionKey}_${Date.now()}`,
+            name: `My ${category} Collection`,
+            description: `Personal ${category} collection with items from CSV uploads`,
+            image: getCollectionImageByCategory(category),
+            itemCount: categoryProducts.length,
+            creator: {
+              id: user.id,
+              name: user.name || "User",
+              avatar: user.avatar || "",
+              verified: user.verified || false,
+            },
+            category: collectionKey,
+            tags: [collectionKey, "csv-import", "personal"],
+            isPublic: false,
+            likes: 0,
+            views: 0,
+            createdAt: new Date().toISOString(),
+            updatedAt: new Date().toISOString(),
+            items: categoryProducts.map((p) => ({
+              id: p.id,
+              name: p.name,
+              price: parseFloat(p.price.toString()),
+              image: Array.isArray(p.images) ? p.images[0] : p.images,
+              category: p.category,
+              description: p.description,
+              brand: p.brand,
+              dateAdded: new Date().toISOString(),
+            })),
+          };
+
+          // Save the new collection
+          await UserDataService.saveCollection(user.id, newCollection);
+
+          console.log(
+            `✅ Created collection "${newCollection.name}" with ${categoryProducts.length} ${category} items`,
+          );
+        } else {
+          // Add items to existing collection
+          const existingItems = targetCollection.items || [];
+          const newItems = categoryProducts.map((p) => ({
+            id: p.id,
+            name: p.name,
+            price: parseFloat(p.price.toString()),
+            image: Array.isArray(p.images) ? p.images[0] : p.images,
+            category: p.category,
+            description: p.description,
+            brand: p.brand,
+            dateAdded: new Date().toISOString(),
+          }));
+
+          const updatedCollection = {
+            ...targetCollection,
+            items: [...existingItems, ...newItems],
+            itemCount: existingItems.length + newItems.length,
+            updatedAt: new Date().toISOString(),
+          };
+
+          // Save updated collection
+          await UserDataService.saveCollection(user.id, updatedCollection);
+
+          console.log(
+            `✅ Added ${newItems.length} ${category} items to existing collection "${targetCollection.name}"`,
+          );
+        }
+      }
+
+      console.log(
+        `🎉 Successfully organized ${products.length} products into category-based collections`,
+      );
+    } catch (error) {
+      console.error("Error adding products to collections:", error);
+    }
+  };
+
+  // Get collection image based on category
+  const getCollectionImageByCategory = (category: string): string => {
+    const categoryImages: { [key: string]: string } = {
+      Jewelry:
+        "https://images.unsplash.com/photo-1605100804763-247f67b3557e?ixlib=rb-4.0.3&w=400&h=300&fit=crop",
+      Clothing:
+        "https://images.unsplash.com/photo-1445205170230-053b83016050?ixlib=rb-4.0.3&w=400&h=300&fit=crop",
+      Beauty:
+        "https://images.unsplash.com/photo-1596462502278-27bfdc403348?ixlib=rb-4.0.3&w=400&h=300&fit=crop",
+      Shoes:
+        "https://images.unsplash.com/photo-1549298916-b41d501d3772?ixlib=rb-4.0.3&w=400&h=300&fit=crop",
+      Accessories:
+        "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?ixlib=rb-4.0.3&w=400&h=300&fit=crop",
+      Home: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&w=400&h=300&fit=crop",
+    };
+
+    return (
+      categoryImages[category] ||
+      "https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&w=400&h=300&fit=crop"
+    );
+  };
+
   const generateSmartDescription = (
     name: string,
     category: string,
