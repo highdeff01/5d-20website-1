@@ -133,6 +133,7 @@ export default function ProductUpload() {
   const [userBalance, setUserBalance] = useState(1250.75);
   const [pendingWithdrawal, setPendingWithdrawal] = useState(0);
   const [isUserMember, setIsUserMember] = useState(false);
+  const [showCSVImport, setShowCSVImport] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const bulkFileInputRef = useRef<HTMLInputElement>(null);
   const folderInputRef = useRef<HTMLInputElement>(null);
@@ -205,7 +206,7 @@ export default function ProductUpload() {
     },
     {
       name: "Shoes & Accessories",
-      icon: "👜",
+      icon: "����",
       suggested: "$30-400",
       color: "from-amber-500 to-orange-500",
     },
