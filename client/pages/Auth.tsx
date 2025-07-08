@@ -342,17 +342,23 @@ export default function Auth() {
                 {!isSignUpMode && (
                   <div className="space-y-4">
                     <div>
-                      <Label htmlFor="signin-email">Email Address</Label>
+                      <Label htmlFor="signin-email">
+                        Email Address or Phone Number
+                      </Label>
                       <Input
                         id="signin-email"
-                        type="email"
-                        value={formData.email}
+                        type="text"
+                        value={formData.emailOrPhone}
                         onChange={(e) =>
-                          handleInputChange("email", e.target.value)
+                          handleInputChange("emailOrPhone", e.target.value)
                         }
-                        placeholder="Enter your email"
+                        placeholder="Enter your email or phone number"
                         className="mt-1"
                       />
+                      <p className="text-xs text-gray-500 mt-1">
+                        You can sign in with either your email address or phone
+                        number
+                      </p>
                     </div>
                     <div>
                       <Label htmlFor="signin-password">Password</Label>
