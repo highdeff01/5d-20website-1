@@ -1718,6 +1718,7 @@ export default function ProductUpload() {
               Beauty: "💄",
               Accessories: "👜",
               Shoes: "👠",
+              "shoes-accessories": "👠",
               Home: "🏠",
             };
             const defaultEmoji = defaultEmojis[category] || "📦";
