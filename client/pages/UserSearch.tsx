@@ -111,9 +111,6 @@ const UserSearch: React.FC = () => {
       setLoading(false);
     }
   };
-
-
-        {
           id: "user_2",
           name: "Emma Davis",
           username: "@emmadecor",
