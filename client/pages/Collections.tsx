@@ -330,9 +330,18 @@ const Collections: React.FC = () => {
               <div>
                 <h1 className="text-2xl font-bold text-gray-900">
                   Collections
+                  {user && (
+                    <span className="ml-2 text-lg text-purple-600">
+                      • {user.name}
+                    </span>
+                  )}
                 </h1>
                 <p className="text-sm text-gray-600">
-                  Discover curated collections from our community
+                  {activeTab === "my" && isSignedIn
+                    ? "Your personal collections and saved items"
+                    : activeTab === "default"
+                      ? "Curated collections from our team"
+                      : "Discover collections from our community"}
                 </p>
               </div>
             </div>
@@ -341,12 +350,17 @@ const Collections: React.FC = () => {
                 {sortedCollections.length} Collections
               </Badge>
               {user && (
-                <Link to="/dashboard">
-                  <Button variant="outline" size="sm">
-                    <User className="w-4 h-4 mr-2" />
-                    My Collections
-                  </Button>
-                </Link>
+                <div className="flex items-center space-x-2">
+                  <Badge variant="outline" className="text-green-700">
+                    ✅ Signed In
+                  </Badge>
+                  <Link to="/dashboard">
+                    <Button variant="outline" size="sm">
+                      <Settings className="w-4 h-4 mr-2" />
+                      Dashboard
+                    </Button>
+                  </Link>
+                </div>
               )}
             </div>
           </div>
