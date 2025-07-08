@@ -20,6 +20,7 @@ import DatabaseSettings from "./pages/admin/DatabaseSettings";
 import UserProfile from "./pages/UserProfile";
 import UserDashboard from "./pages/UserDashboard";
 import MonitoringDashboard from "./pages/MonitoringDashboard";
+import AppInitializer from "./components/AppInitializer";
 import Auth from "./pages/Auth";
 import SocialAccounts from "./pages/SocialAccounts";
 import ProductPage from "./pages/products/ProductPage";
@@ -41,47 +42,49 @@ const queryClient = new QueryClient();
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Index />} />
-          <Route path="/collections" element={<Collections />} />
-          <Route path="/shop/jewelry" element={<Jewelry />} />
-          <Route path="/shop/home-kitchen" element={<HomeKitchen />} />
-          <Route path="/shop/clothing" element={<Clothing />} />
-          <Route
-            path="/shop/shoes-accessories"
-            element={<ShoesAccessories />}
-          />
-          <Route path="/shop/beauty" element={<Beauty />} />
-          <Route path="/admin/products" element={<ProductUpload />} />
-          <Route path="/admin/product-upload" element={<ProductUpload />} />
-          <Route path="/admin/users" element={<UserManagement />} />
-          <Route path="/admin/database" element={<DatabaseSettings />} />
-          <Route path="/admin/monitoring" element={<MonitoringDashboard />} />
-          <Route path="/profile" element={<UserProfile />} />
-          <Route path="/dashboard" element={<UserDashboard />} />
-          <Route path="/social-accounts" element={<SocialAccounts />} />
-          <Route path="/product/:productId" element={<ProductPage />} />
-          <Route path="/about" element={<AboutUs />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="/mobile-app" element={<MobileApp />} />
-          <Route path="/sell-products" element={<SellProducts />} />
-          <Route path="/membership" element={<Membership />} />
-          <Route path="/signup" element={<Auth />} />
-          <Route path="/auth" element={<Auth />} />
-          <Route path="/signin" element={<Auth />} />
-          <Route path="/terms" element={<Terms />} />
-          <Route path="/privacy" element={<Privacy />} />
-          <Route path="/my-items" element={<MyItems />} />
-          <Route path="/learn-more" element={<LearnMore />} />
-          <Route path="/notifications" element={<Notifications />} />
-          <Route path="/send-offers" element={<SendOffers />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </BrowserRouter>
+      <AppInitializer>
+        <Toaster />
+        <Sonner />
+        <BrowserRouter>
+          <Routes>
+            <Route path="/" element={<Index />} />
+            <Route path="/collections" element={<Collections />} />
+            <Route path="/shop/jewelry" element={<Jewelry />} />
+            <Route path="/shop/home-kitchen" element={<HomeKitchen />} />
+            <Route path="/shop/clothing" element={<Clothing />} />
+            <Route
+              path="/shop/shoes-accessories"
+              element={<ShoesAccessories />}
+            />
+            <Route path="/shop/beauty" element={<Beauty />} />
+            <Route path="/admin/products" element={<ProductUpload />} />
+            <Route path="/admin/product-upload" element={<ProductUpload />} />
+            <Route path="/admin/users" element={<UserManagement />} />
+            <Route path="/admin/database" element={<DatabaseSettings />} />
+            <Route path="/admin/monitoring" element={<MonitoringDashboard />} />
+            <Route path="/profile" element={<UserProfile />} />
+            <Route path="/dashboard" element={<UserDashboard />} />
+            <Route path="/social-accounts" element={<SocialAccounts />} />
+            <Route path="/product/:productId" element={<ProductPage />} />
+            <Route path="/about" element={<AboutUs />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="/mobile-app" element={<MobileApp />} />
+            <Route path="/sell-products" element={<SellProducts />} />
+            <Route path="/membership" element={<Membership />} />
+            <Route path="/signup" element={<Auth />} />
+            <Route path="/auth" element={<Auth />} />
+            <Route path="/signin" element={<Auth />} />
+            <Route path="/terms" element={<Terms />} />
+            <Route path="/privacy" element={<Privacy />} />
+            <Route path="/my-items" element={<MyItems />} />
+            <Route path="/learn-more" element={<LearnMore />} />
+            <Route path="/notifications" element={<Notifications />} />
+            <Route path="/send-offers" element={<SendOffers />} />
+            {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </BrowserRouter>
+      </AppInitializer>
     </TooltipProvider>
   </QueryClientProvider>
 );
