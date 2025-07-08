@@ -41,7 +41,7 @@ const PayPalCheckout: React.FC<PayPalCheckoutProps> = ({
   const [isProcessing, setIsProcessing] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
-  const [useDemo, setUseDemo] = useState(true); // Always use demo mode for development
+  const [useDemo, setUseDemo] = useState(false); // PRODUCTION MODE - Real PayPal integration
   const paypalRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {

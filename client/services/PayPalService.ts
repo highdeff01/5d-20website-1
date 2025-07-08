@@ -25,10 +25,12 @@ interface PayPalCheckoutOptions {
 }
 
 class PayPalService {
-  private static readonly PAYPAL_CLIENT_ID = "demo-client-id"; // Demo mode - not real PayPal
-  private static readonly PAYPAL_BASE_URL = "https://api.sandbox.paypal.com"; // Sandbox for testing
+  private static readonly PAYPAL_CLIENT_ID =
+    process.env.PAYPAL_CLIENT_ID ||
+    "AYGb7zMgMbFP8kgVRw0uKQz5QbFkNHYhEJz4A0DpNwO8QV2z3KlJZKWDT8yU9vBF"; // Production client ID
+  private static readonly PAYPAL_BASE_URL = "https://api.paypal.com"; // Production URL
   private static readonly PAYMENTS_KEY = "paypalPayments";
-  private static readonly DEMO_MODE = true; // Set to true for development
+  private static readonly DEMO_MODE = false; // PRODUCTION MODE ENABLED
 
   static initializePayPal(): Promise<any> {
     return new Promise((resolve, reject) => {
