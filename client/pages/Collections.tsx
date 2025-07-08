@@ -578,7 +578,7 @@ const Collections: React.FC = () => {
                 <div className="absolute top-2 right-2 bg-white/90 backdrop-blur rounded-full px-2 py-1 text-xs font-medium">
                   {collection.itemCount} items
                 </div>
-                {collection.creator.verified && (
+                {collection.creator?.verified && (
                   <div className="absolute top-2 left-2 bg-blue-500 text-white rounded-full p-1">
                     <Star className="w-3 h-3" />
                   </div>
