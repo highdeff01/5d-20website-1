@@ -16,6 +16,7 @@ import ShoesAccessories from "./pages/shop/ShoesAccessories";
 import Beauty from "./pages/shop/Beauty";
 import ProductUpload from "./pages/admin/ProductUpload";
 import UserManagement from "./pages/admin/UserManagement";
+import DatabaseSettings from "./pages/admin/DatabaseSettings";
 import UserProfile from "./pages/UserProfile";
 import UserDashboard from "./pages/UserDashboard";
 import MonitoringDashboard from "./pages/MonitoringDashboard";
@@ -57,6 +58,7 @@ const App = () => (
           <Route path="/admin/products" element={<ProductUpload />} />
           <Route path="/admin/product-upload" element={<ProductUpload />} />
           <Route path="/admin/users" element={<UserManagement />} />
+          <Route path="/admin/database" element={<DatabaseSettings />} />
           <Route path="/admin/monitoring" element={<MonitoringDashboard />} />
           <Route path="/profile" element={<UserProfile />} />
           <Route path="/dashboard" element={<UserDashboard />} />
