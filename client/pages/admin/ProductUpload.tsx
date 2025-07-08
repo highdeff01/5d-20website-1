@@ -1797,12 +1797,23 @@ export default function ProductUpload() {
 
         const expectancyInfo = expectancyMap?.[category];
 
-        // Generate mapped image if no image provided
-        let mappedImage = item.images?.[0];
+        // Generate mapped image if no image provided from CSV
+        let mappedImage = null;
         let mappingKey = null;
         let mappingConfidence = 70;
 
-        if (!mappedImage && expectancyInfo?.imageMapping) {
+        // Check if CSV provided valid image URLs
+        const hasValidImages =
+          item.images &&
+          item.images.length > 0 &&
+          item.images.some(
+            (img) =>
+              img &&
+              img.startsWith("http") &&
+              !img.includes("unsplash.com/photo-1441986300917"),
+          );
+
+        if (!hasValidImages && expectancyInfo?.imageMapping) {
           const productName = item.name.toLowerCase();
           mappingKey = Object.keys(expectancyInfo.imageMapping).find((key) =>
             productName.includes(key),
