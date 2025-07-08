@@ -2710,15 +2710,27 @@ function Index() {
         </Link>
 
         {/* Quick Upload Button */}
-        <Link
-          to="/admin/products"
+        <button
+          onClick={() => {
+            // Check if user is signed in before redirecting
+            const currentUser = localStorage.getItem("currentUser");
+            if (currentUser) {
+              window.location.href = "/upload";
+            } else {
+              // Scroll to auth section
+              const authSection = document.getElementById("auth-section");
+              if (authSection) {
+                authSection.scrollIntoView({ behavior: "smooth" });
+              }
+            }
+          }}
           className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white shadow-2xl rounded-full h-12 w-12 sm:h-14 sm:w-14 flex items-center justify-center group hover:scale-110 transition-all duration-300"
           title="Upload Products"
         >
           <span className="text-xl group-hover:scale-110 transition-transform">
             📦
           </span>
-        </Link>
+        </button>
       </div>
 
       {/* Mobile Menu */}
