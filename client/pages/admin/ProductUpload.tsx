@@ -2125,6 +2125,11 @@ export default function ProductUpload() {
       }),
     ]);
 
+    // Add products to user collections based on category
+    if (user?.id && newProducts.length > 0) {
+      await addProductsToUserCollections(newProducts);
+    }
+
     // Generate validation results
     setValidationResults({
       newProducts: newProducts.length,
