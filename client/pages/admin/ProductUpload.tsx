@@ -1344,9 +1344,9 @@ export default function ProductUpload() {
               file.webkitRelativePath || file.name,
             );
 
-        // Convert image to base64
-        const imageUrl = await new Promise<string>((resolve) => {
-          const reader = new FileReader();
+            // Convert image to base64
+            const imageUrl = await new Promise<string>((resolve) => {
+              const reader = new FileReader();
           reader.onload = (e) => resolve(e.target?.result as string);
           reader.readAsDataURL(file);
         });
