@@ -45,7 +45,7 @@ import {
   Smartphone,
   X,
 } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useUserAuth } from "@/hooks/useUserAuth";
 import AccountActivation from "../components/AccountActivation";
 import ProfilePictureUpload from "../components/ProfilePictureUpload";
