@@ -319,7 +319,7 @@ const AIMarketplace: React.FC = () => {
 
           {/* Main Demo Tabs */}
           <Tabs value={activeDemo} onValueChange={setActiveDemo}>
-            <TabsList className="grid w-full grid-cols-6 mb-8">
+            <TabsList className="grid w-full grid-cols-7 mb-8">
               <TabsTrigger value="overview">
                 <Eye className="w-4 h-4 mr-2" />
                 Overview
@@ -335,6 +335,10 @@ const AIMarketplace: React.FC = () => {
               <TabsTrigger value="tagalong">
                 <Users className="w-4 h-4 mr-2" />
                 Tag Along
+              </TabsTrigger>
+              <TabsTrigger value="offers">
+                <Target className="w-4 h-4 mr-2" />
+                Live Offers
               </TabsTrigger>
               <TabsTrigger value="ai">
                 <Bot className="w-4 h-4 mr-2" />
