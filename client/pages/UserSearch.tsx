@@ -101,8 +101,8 @@ const UserSearch: React.FC = () => {
         isOnline: Math.random() > 0.7, // Random online status
       }));
 
-      // Add demo users for demonstration
-      const demoUsers: UserProfile[] = [
+      // PRODUCTION MODE: No demo users - only real users
+      const demoUsers: UserProfile[] = [];
         {
           id: "user_1",
           name: "Sarah Johnson",
