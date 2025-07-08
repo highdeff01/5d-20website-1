@@ -150,12 +150,25 @@ function Index() {
                     Offers
                   </Link>
                 )}
-                <Link
-                  to="/sell-products"
+                <button
+                  onClick={() => {
+                    // Check if user is signed in before redirecting
+                    const currentUser = localStorage.getItem("currentUser");
+                    if (currentUser) {
+                      window.location.href = "/upload";
+                    } else {
+                      // Scroll to auth section
+                      const authSection =
+                        document.getElementById("auth-section");
+                      if (authSection) {
+                        authSection.scrollIntoView({ behavior: "smooth" });
+                      }
+                    }
+                  }}
                   className="text-gray-700 hover:text-purple-600 font-medium transition-colors"
                 >
                   Sell Products
-                </Link>
+                </button>
                 {isSignedIn && (
                   <Link
                     to="/dashboard"
