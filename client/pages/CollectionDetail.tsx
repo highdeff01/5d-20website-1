@@ -180,12 +180,37 @@ const CollectionDetail: React.FC = () => {
     }
   };
 
-  const filteredItems =
-    collection?.items?.filter(
+  // Get items based on selected subcategory
+  const getDisplayItems = (): CollectionItem[] => {
+    if (!collection) return [];
+
+    let items: CollectionItem[] = [];
+
+    if (collection.isHierarchical && collection.subcategories) {
+      if (selectedSubcategory === "all") {
+        // Show all items from all subcategories
+        items = collection.subcategories.flatMap((sub) => sub.items);
+      } else {
+        // Show items from selected subcategory
+        const subcategory = collection.subcategories.find(
+          (sub) => sub.id === selectedSubcategory,
+        );
+        items = subcategory?.items || [];
+      }
+    } else {
+      // Traditional collection
+      items = collection.items || [];
+    }
+
+    // Apply search filter
+    return items.filter(
       (item) =>
         item.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
         item.description.toLowerCase().includes(searchQuery.toLowerCase()),
-    ) || [];
+    );
+  };
+
+  const filteredItems = getDisplayItems();
 
   if (loading) {
     return (
