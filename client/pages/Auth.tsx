@@ -31,7 +31,6 @@ import {
   Crown,
   Zap,
   Package,
-  Eye,
   EyeOff,
   Heart,
   CreditCard,
