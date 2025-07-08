@@ -241,13 +241,18 @@ const Collections: React.FC = () => {
 
   // Get all collections based on active tab
   const getAllCollections = (): Collection[] => {
+    let collections: Collection[] = [];
+
     switch (activeTab) {
       case "my":
-        return myCollections;
+        collections = myCollections;
+        break;
       case "default":
-        return defaultCollections;
+        collections = defaultCollections;
+        break;
       case "all":
-        return [...myCollections, ...defaultCollections];
+        collections = [...myCollections, ...defaultCollections];
+        break;
       case "guests":
         return guestUploads.map((upload) => ({
           id: upload.id,
