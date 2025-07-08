@@ -43,6 +43,7 @@ import {
   AlertCircle,
   Info,
   Brain,
+  Download,
 } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { useUserAuth } from "@/hooks/useUserAuth";
