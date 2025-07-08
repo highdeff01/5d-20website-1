@@ -2750,7 +2750,7 @@ export default function ProductUpload() {
                       {/* Images Only Upload */}
                       {uploadType === "images" && (
                         <div className="text-center p-4 sm:p-6 bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl border border-blue-200">
-                          <div className="text-5xl mb-4">🖼️</div>
+                          <div className="text-5xl mb-4">���️</div>
                           <h3 className="text-lg sm:text-xl font-bold text-blue-800 mb-2">
                             AI-Powered Image Upload
                           </h3>
@@ -2955,9 +2955,79 @@ export default function ProductUpload() {
                           {bulkData.length > 0 && (
                             <div className="space-y-4">
                               <div className="bg-gray-50 rounded-lg p-3 sm:p-4 max-h-80 overflow-auto">
-                                <h5 className="font-semibold mb-2 text-sm sm:text-base">
-                                  Preview (first 5 products):
-                                </h5>
+                                <div className="flex items-center justify-between mb-3">
+                                  <h5 className="font-semibold text-sm sm:text-base">
+                                    Preview ({Math.min(5, bulkData.length)} of {bulkData.length} products):
+                                  </h5>
+                                  <div className="flex space-x-1">
+                                    <Button
+                                      variant={viewMode === "grid" ? "default" : "outline"}
+                                      size="sm"
+                                      onClick={() => setViewMode("grid")}
+                                      className="px-2 py-1"
+                                    >
+                                      <Layout className="w-3 h-3" />
+                                    </Button>
+                                    <Button
+                                      variant={viewMode === "list" ? "default" : "outline"}
+                                      size="sm"
+                                      onClick={() => setViewMode("list")}
+                                      className="px-2 py-1"
+                                    >
+                                      <Eye className="w-3 h-3" />
+                                    </Button>
+                                  </div>
+                                </div>
+
+                                {/* Grid View */}
+                                {viewMode === "grid" ? (
+                                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
+                                    {bulkData.slice(0, 15).map((item, index) => (
+                                      <div
+                                        key={index}
+                                        className="bg-white p-2 rounded-lg border border-gray-200 hover:border-blue-300 transition-colors"
+                                      >
+                                        {item.images && item.images[0] ? (
+                                          <div className="relative mb-2">
+                                            <img
+                                              src={item.images[0]}
+                                              alt={item.name}
+                                              className="w-full h-24 object-cover rounded bg-gray-100"
+                                            />
+                                            {item.confidence && (
+                                              <div className="absolute -top-1 -right-1 bg-green-500 text-white text-xs px-1 py-0.5 rounded-full">
+                                                {Math.round(item.confidence * 100)}%
+                                              </div>
+                                            )}
+                                          </div>
+                                        ) : (
+                                          <div className="w-full h-24 bg-gray-100 rounded flex items-center justify-center mb-2">
+                                            <span className="text-gray-400 text-xs">No Image</span>
+                                          </div>
+                                        )}
+                                        <div className="text-xs">
+                                          <p className="font-medium truncate" title={item.name}>
+                                            {item.name}
+                                          </p>
+                                          <p className="text-green-600 font-semibold">
+                                            ${item.price}
+                                          </p>
+                                          <p className="text-gray-500 truncate">
+                                            {item.category}
+                                          </p>
+                                        </div>
+                                      </div>
+                                    ))}
+                                    {bulkData.length > 15 && (
+                                      <div className="flex items-center justify-center bg-white p-2 rounded-lg border border-dashed border-gray-300">
+                                        <span className="text-gray-500 text-xs text-center">
+                                          +{bulkData.length - 15}<br />more
+                                        </span>
+                                      </div>
+                                    )}
+                                  </div>
+                                ) : (
+                                  /* List View */
                                 <div className="space-y-3">
                                   {bulkData.slice(0, 5).map((item, index) => (
                                     <div
