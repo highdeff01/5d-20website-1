@@ -300,7 +300,7 @@ export default function ProductUpload() {
         },
         emojiMapping: {
           decor: "🏠",
-          kitchen: "🍽️",
+          kitchen: "���️",
           bedroom: "🛏️",
           bath: "🛁",
           candle: "🕯️",
@@ -1567,6 +1567,38 @@ export default function ProductUpload() {
               normalizedCSV.includes(normalizedFolder) ||
               normalizedFolder.includes(normalizedCSV)
             ) {
+              return true;
+            }
+
+            // Method 3.1: Handle specific UUID pattern matching (for Dan's case)
+            // CSV: "03f2cad7-c127-41c9-bb84-d0410918bacf.2e40effcd79f6ccd861c9249d4db5994.jpg"
+            // File: "03f2cad7-c127-41c9-bb84-d0410918bacf-2e4.jpg"
+            const csvUUIDPart = csvFileBase.match(
+              /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}/i,
+            )?.[0];
+            const folderUUIDPart = folderFileBase.match(
+              /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}/i,
+            )?.[0];
+
+            if (
+              csvUUIDPart &&
+              folderUUIDPart &&
+              csvUUIDPart.toLowerCase() === folderUUIDPart.toLowerCase()
+            ) {
+              console.log(
+                `✅ UUID match found: ${csvUUIDPart} -> ${folderFileName}`,
+              );
+              return true;
+            }
+
+            // Method 3.2: Check for partial UUID matches with additional suffixes
+            if (
+              csvUUIDPart &&
+              folderFileBase.toLowerCase().includes(csvUUIDPart.toLowerCase())
+            ) {
+              console.log(
+                `✅ Partial UUID match: ${csvUUIDPart} in ${folderFileName}`,
+              );
               return true;
             }
           }
