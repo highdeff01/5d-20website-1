@@ -20,6 +20,9 @@ import {
 
 interface CSVItem {
   [key: string]: string;
+  imageUrls?: string[]; // Extracted image URLs
+  imageData?: string[]; // Base64 image data
+  imagePaths?: string[]; // File paths
 }
 
 interface ImageFile {
@@ -64,6 +67,55 @@ export default function CSVImageMatcher() {
       .replace(/\.[^/.]+$/, "") // Remove extension
       .toLowerCase()
       .replace(/[-_.]/g, ""); // Remove separators
+  };
+
+  // Extract images from CSV fields
+  const extractImagesFromCSV = (csvItem: CSVItem): CSVItem => {
+    const imageUrls: string[] = [];
+    const imageData: string[] = [];
+    const imagePaths: string[] = [];
+
+    Object.entries(csvItem).forEach(([key, value]) => {
+      if (!value || typeof value !== "string") return;
+
+      // Check for image URLs
+      if (
+        value.startsWith("http") &&
+        /\.(jpg|jpeg|png|gif|webp|bmp)$/i.test(value)
+      ) {
+        imageUrls.push(value);
+      }
+      // Check for base64 image data
+      else if (value.startsWith("data:image/")) {
+        imageData.push(value);
+      }
+      // Check for file paths
+      else if (
+        value.includes("/") &&
+        /\.(jpg|jpeg|png|gif|webp|bmp)$/i.test(value)
+      ) {
+        imagePaths.push(value);
+      }
+      // Check for multiple URLs separated by commas
+      else if (value.includes(",") && value.includes("http")) {
+        const urls = value
+          .split(",")
+          .map((url) => url.trim())
+          .filter(
+            (url) =>
+              url.startsWith("http") &&
+              /\.(jpg|jpeg|png|gif|webp|bmp)$/i.test(url),
+          );
+        imageUrls.push(...urls);
+      }
+    });
+
+    return {
+      ...csvItem,
+      imageUrls: imageUrls.length > 0 ? imageUrls : undefined,
+      imageData: imageData.length > 0 ? imageData : undefined,
+      imagePaths: imagePaths.length > 0 ? imagePaths : undefined,
+    };
   };
 
   // Detailed matching logic with debug info
@@ -232,7 +284,9 @@ export default function CSVImageMatcher() {
           item["name"] = values[2] || values[1] || values[0] || "Unknown";
         }
 
-        data.push(item);
+        // Extract embedded images from CSV fields
+        const enhancedItem = extractImagesFromCSV(item);
+        data.push(enhancedItem);
       }
 
       setCsvHeaders(headers);
@@ -517,17 +571,96 @@ export default function CSVImageMatcher() {
                   <div className="space-y-4">
                     <div className="p-4 bg-gray-50 rounded-lg">
                       <h4 className="font-semibold mb-2">CSV Item Data:</h4>
+
+                      {/* Show embedded images if any */}
+                      {(selectedMatch.csvItem.imageUrls ||
+                        selectedMatch.csvItem.imageData ||
+                        selectedMatch.csvItem.imagePaths) && (
+                        <div className="mb-4 p-3 bg-blue-50 rounded-lg">
+                          <h5 className="font-medium text-blue-800 mb-2">
+                            📸 Images Found in CSV:
+                          </h5>
+
+                          {selectedMatch.csvItem.imageUrls && (
+                            <div className="mb-2">
+                              <span className="text-xs font-medium text-blue-700">
+                                URLs:
+                              </span>
+                              <div className="flex flex-wrap gap-2 mt-1">
+                                {selectedMatch.csvItem.imageUrls.map(
+                                  (url, i) => (
+                                    <img
+                                      key={i}
+                                      src={url}
+                                      alt={`CSV Image ${i + 1}`}
+                                      className="w-16 h-16 object-cover rounded border"
+                                      onError={(e) => {
+                                        (
+                                          e.target as HTMLImageElement
+                                        ).style.display = "none";
+                                      }}
+                                    />
+                                  ),
+                                )}
+                              </div>
+                            </div>
+                          )}
+
+                          {selectedMatch.csvItem.imageData && (
+                            <div className="mb-2">
+                              <span className="text-xs font-medium text-blue-700">
+                                Base64 Data:
+                              </span>
+                              <div className="flex flex-wrap gap-2 mt-1">
+                                {selectedMatch.csvItem.imageData.map(
+                                  (data, i) => (
+                                    <img
+                                      key={i}
+                                      src={data}
+                                      alt={`CSV Base64 Image ${i + 1}`}
+                                      className="w-16 h-16 object-cover rounded border"
+                                    />
+                                  ),
+                                )}
+                              </div>
+                            </div>
+                          )}
+
+                          {selectedMatch.csvItem.imagePaths && (
+                            <div className="mb-2">
+                              <span className="text-xs font-medium text-blue-700">
+                                File Paths:
+                              </span>
+                              <div className="text-xs text-gray-600">
+                                {selectedMatch.csvItem.imagePaths.map(
+                                  (path, i) => (
+                                    <div key={i}>• {path}</div>
+                                  ),
+                                )}
+                              </div>
+                            </div>
+                          )}
+                        </div>
+                      )}
+
                       <div className="space-y-1 text-sm">
-                        {Object.entries(selectedMatch.csvItem).map(
-                          ([key, value]) => (
+                        {Object.entries(selectedMatch.csvItem)
+                          .filter(
+                            ([key]) =>
+                              ![
+                                "imageUrls",
+                                "imageData",
+                                "imagePaths",
+                              ].includes(key),
+                          )
+                          .map(([key, value]) => (
                             <div key={key} className="flex">
                               <span className="font-medium w-24 shrink-0">
                                 {key}:
                               </span>
                               <span className="text-gray-600">{value}</span>
                             </div>
-                          ),
-                        )}
+                          ))}
                       </div>
                     </div>
 
