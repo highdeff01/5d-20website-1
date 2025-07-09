@@ -30,7 +30,7 @@ export default function BackToTop() {
       {isVisible && (
         <Button
           onClick={scrollToTop}
-          className="fixed bottom-8 right-8 z-50 h-12 w-12 rounded-full bg-primary hover:bg-primary/90 text-white shadow-lg transition-all duration-300 animate-bounce"
+          className="fixed bottom-20 right-8 z-40 h-12 w-12 rounded-full bg-primary hover:bg-primary/90 text-white shadow-lg transition-all duration-300 animate-bounce"
           size="sm"
         >
           <ArrowUp className="w-5 h-5" />
