@@ -26,6 +26,7 @@ import AutoTestRunner from "./pages/admin/AutoTestRunner";
 import SystemFix from "./pages/admin/SystemFix";
 import CSVImageMatcher from "./pages/admin/CSVImageMatcher";
 import CSVGenerator from "./pages/admin/CSVGenerator";
+import SimpleCSVDebugger from "./pages/admin/SimpleCSVDebugger";
 import AIMessages from "./pages/admin/AIMessages";
 import UserProfile from "./pages/UserProfile";
 import UserDashboard from "./pages/UserDashboard";
@@ -93,6 +94,7 @@ const App = () => (
             <Route path="/admin/fix-all" element={<SystemFix />} />
             <Route path="/admin/csv-matcher" element={<CSVImageMatcher />} />
             <Route path="/admin/csv-generator" element={<CSVGenerator />} />
+            <Route path="/admin/csv-debug" element={<SimpleCSVDebugger />} />
             <Route path="/admin/monitoring" element={<MonitoringDashboard />} />
             <Route
               path="/admin/live-monitoring"
