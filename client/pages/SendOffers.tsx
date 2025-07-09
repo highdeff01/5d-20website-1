@@ -661,10 +661,19 @@ export default function SendOffers() {
                       )}
 
                       <div className="flex space-x-2">
-                        <Button size="sm" variant="outline" className="flex-1">
-                          <Eye className="w-4 h-4 mr-2" />
-                          View Details
-                        </Button>
+                        <Link
+                          to={`/products/${offer.productId}`}
+                          className="flex-1"
+                        >
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            className="w-full"
+                          >
+                            <Eye className="w-4 h-4 mr-2" />
+                            View Details
+                          </Button>
+                        </Link>
                         {offer.status === "pending" && (
                           <Button
                             size="sm"
