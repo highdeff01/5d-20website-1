@@ -45,6 +45,7 @@ import {
   Settings,
   Smartphone,
   Target,
+  Search,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import ShoppingCart from "@/components/ShoppingCart";
@@ -7641,7 +7642,9 @@ export default function ProductUpload() {
                             user.type === "member" ? "default" : "secondary"
                           }
                         >
-                          {user.type === "member" ? "�� Member" : "�� Regular"}
+                          {user.type === "member"
+                            ? "�� Member"
+                            : "���� Regular"}
                         </Badge>
                         <span className="text-sm text-gray-500">
                           Joined {user.joined}
