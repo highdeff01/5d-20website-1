@@ -108,7 +108,7 @@ function Index() {
       </div>
 
       {/* Floating Mobile App Button */}
-      <div className="fixed bottom-6 right-6 z-50 pointer-events-auto lg:hidden">
+      <div className="fixed bottom-6 left-6 z-50 pointer-events-auto lg:hidden">
         <Link to="/mobile-app">
           <Button className="w-14 h-14 rounded-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center">
             <Smartphone className="w-6 h-6" />
@@ -194,7 +194,7 @@ function Index() {
                       to="/shop/clothing"
                       className="block px-4 py-3 text-gray-700 hover:bg-purple-50 hover:text-purple-600 transition-colors"
                     >
-                      ��� Clothing
+                      👗 Clothing
                     </Link>
                     <Link
                       to="/shop/beauty"
@@ -226,7 +226,7 @@ function Index() {
                   to="/mobile-app"
                   className="text-purple-600 hover:text-purple-700 font-medium transition-colors flex items-center"
                 >
-                  �� Mobile App
+                  📱 Mobile App
                 </Link>
                 <Link
                   to="/membership"
