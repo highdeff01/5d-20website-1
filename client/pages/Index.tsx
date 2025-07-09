@@ -1873,23 +1873,22 @@ function Index() {
             style today.
           </p>
           <div className="flex flex-col sm:flex-row gap-6 justify-center">
-            <Button
+            <button
               onClick={() => {
                 window.location.href = "/collections";
               }}
-              className="bg-white text-purple-900 hover:bg-gray-100 px-8 py-4 rounded-xl text-lg font-semibold shadow-xl"
+              className="bg-white text-purple-900 hover:bg-gray-100 px-8 py-4 rounded-xl text-lg font-semibold shadow-xl transition-colors duration-200 cursor-pointer"
             >
               Browse All Collections
-            </Button>
-            <Button
+            </button>
+            <button
               onClick={() => {
                 window.location.href = "/sell-products";
               }}
-              variant="outline"
-              className="border-2 border-white text-white hover:bg-white hover:text-purple-900 px-8 py-4 rounded-xl text-lg font-semibold"
+              className="border-2 border-white bg-transparent text-white hover:bg-white hover:text-purple-900 px-8 py-4 rounded-xl text-lg font-semibold transition-colors duration-200 cursor-pointer"
             >
               Sell Your Products
-            </Button>
+            </button>
           </div>
         </div>
       </section>
