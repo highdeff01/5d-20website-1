@@ -2722,7 +2722,7 @@ function Index() {
       )}
 
       {/* Floating Action Buttons */}
-      <div className="fixed bottom-6 right-24 z-30 flex flex-col space-y-3">
+      <div className="fixed bottom-6 left-20 z-30 flex flex-col space-y-3 hidden sm:flex">
         {/* Sell Products Button */}
         <Link
           to="/sell-products"
