@@ -3628,6 +3628,23 @@ export default function ProductUpload() {
             return;
           }
 
+          console.log(`\n📊 CSV PARSING COMPLETE:`);
+          console.log(`   Total lines in file: ${lines.length}`);
+          console.log(
+            `   Header detection: ${startLine === 1 ? "Headers found" : "No headers, using defaults"}`,
+          );
+          console.log(`   Products parsed: ${data.length}`);
+          console.log(`   Headers used: ${headers.join(", ")}`);
+
+          // Show details of first few parsed products
+          data.slice(0, 3).forEach((product, index) => {
+            console.log(`\n   Product ${index + 1}:`);
+            console.log(`     Name: ${product.name}`);
+            console.log(`     Images: ${product.images || "None"}`);
+            console.log(`     Category: ${product.category || "None"}`);
+            console.log(`     Price: ${product.price || "None"}`);
+          });
+
           resolve(data);
         } catch (error) {
           reject(new Error("Invalid CSV format. Please check your file."));
@@ -6888,7 +6905,7 @@ export default function ProductUpload() {
                                           • You earn 90% of final sale price
                                         </div>
                                         <div>
-                                          ��� Platform keeps 10% commission
+                                          ����� Platform keeps 10% commission
                                         </div>
                                       </div>
                                     </div>
