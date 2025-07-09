@@ -678,28 +678,41 @@ export default function MobileApp() {
                   variant="outline"
                   className="border-purple-600 text-purple-600 hover:bg-purple-50 px-8 py-4"
                   onClick={() => {
-                    // Enhanced mobile view switch that navigates to home
-                    const viewport = document.querySelector(
-                      'meta[name="viewport"]',
-                    );
-                    if (viewport) {
-                      viewport.setAttribute(
-                        "content",
-                        "width=375, initial-scale=1",
+                    // Check if we're on mobile device
+                    const isMobile =
+                      /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
+                        navigator.userAgent,
                       );
-                    }
-                    document.body.style.maxWidth = "375px";
-                    document.body.style.margin = "0 auto";
-                    document.body.style.border = "2px solid #8B5CF6";
-                    document.body.style.borderRadius = "20px";
-                    document.body.style.overflow = "hidden";
-                    document.body.style.background = "#1a1a1a";
-                    document.body.style.padding = "8px";
 
-                    // Navigate to main site in mobile view
-                    setTimeout(() => {
+                    if (isMobile) {
+                      // On mobile: navigate directly to homepage
                       window.location.href = "/";
-                    }, 500);
+                    } else {
+                      // On desktop: simulate mobile view and navigate
+                      // Set viewport to mobile size
+                      const viewport = document.querySelector(
+                        'meta[name="viewport"]',
+                      );
+                      if (viewport) {
+                        viewport.setAttribute(
+                          "content",
+                          "width=375, initial-scale=1",
+                        );
+                      }
+
+                      // Apply mobile styling
+                      document.body.style.maxWidth = "375px";
+                      document.body.style.margin = "0 auto";
+                      document.body.style.border = "2px solid #8B5CF6";
+                      document.body.style.borderRadius = "20px";
+                      document.body.style.background = "#1a1a1a";
+                      document.body.style.padding = "8px";
+
+                      // Navigate to homepage with mobile simulation
+                      setTimeout(() => {
+                        window.location.href = "/?mobile=true";
+                      }, 300);
+                    }
                   }}
                 >
                   <Eye className="mr-2 w-5 h-5" />
