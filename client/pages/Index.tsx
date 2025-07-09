@@ -1874,18 +1874,24 @@ function Index() {
           </p>
           <div className="flex flex-col sm:flex-row gap-6 justify-center">
             <button
-              onClick={() => {
-                window.location.href = "/collections";
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                console.log("Browse All Collections clicked");
+                window.location.assign("/collections");
               }}
-              className="bg-white text-purple-900 hover:bg-gray-100 px-8 py-4 rounded-xl text-lg font-semibold shadow-xl transition-colors duration-200 cursor-pointer"
+              className="bg-white text-purple-900 hover:bg-gray-100 px-8 py-4 rounded-xl text-lg font-semibold shadow-xl transition-colors duration-200 cursor-pointer z-10 relative"
             >
               Browse All Collections
             </button>
             <button
-              onClick={() => {
-                window.location.href = "/sell-products";
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                console.log("Sell Your Products clicked");
+                window.location.assign("/sell-products");
               }}
-              className="border-2 border-white bg-transparent text-white hover:bg-white hover:text-purple-900 px-8 py-4 rounded-xl text-lg font-semibold transition-colors duration-200 cursor-pointer"
+              className="border-2 border-white bg-transparent text-white hover:bg-white hover:text-purple-900 px-8 py-4 rounded-xl text-lg font-semibold transition-colors duration-200 cursor-pointer z-10 relative"
             >
               Sell Your Products
             </button>
