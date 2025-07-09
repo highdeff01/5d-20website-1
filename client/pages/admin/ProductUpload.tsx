@@ -390,7 +390,7 @@ export default function ProductUpload() {
     },
     {
       name: "Clothing",
-      icon: "👗",
+      icon: "����",
       suggested: "$20-300",
       color: "from-pink-500 to-purple-500",
     },
@@ -1589,7 +1589,7 @@ export default function ProductUpload() {
 
             folderData.push(folderProduct);
           } catch (error) {
-            console.warn(`⚠️ Error processing ${file.name}:`, error);
+            console.warn(`���️ Error processing ${file.name}:`, error);
           }
         }
       }
@@ -2160,7 +2160,7 @@ export default function ProductUpload() {
 
     // Extract dimensions (3x4, 10*5, 12 inch, etc.)
     const dimensionPatterns = [
-      /(\d+)[x*×](\d+)(?:[x*×](\d+))?/gi, // 3x4, 10*5*2
+      /(\d+)[x*×](\d+)(?:[x*��](\d+))?/gi, // 3x4, 10*5*2
       /(\d+)[_-]?(?:inch|in|cm|mm)(?:[_-]?by[_-]?(\d+))?/gi, // 12inch, 5cm_by_3cm
       /size[_-]?(\d+(?:\.\d+)?)[x*×]?(\d+(?:\.\d+)?)?/gi, // size_10x12
     ];
@@ -3822,7 +3822,20 @@ export default function ProductUpload() {
           }
         }
 
-        if (!hasValidImages && expectancyInfo?.imageMapping) {
+        // Handle image mapping and filename resolution
+        if (
+          hasValidImages &&
+          processedImages.length > 0 &&
+          processedImages[0].type === "filename"
+        ) {
+          // CSV contains filenames - use them as placeholders for now
+          mappedImage = processedImages[0].placeholder;
+          mappingConfidence = 60;
+
+          console.log(
+            `📁 CSV filename detected: ${processedImages[0].filename} for product: ${item.name}`,
+          );
+        } else if (!hasValidImages && expectancyInfo?.imageMapping) {
           const productName = item.name.toLowerCase();
           mappingKey = Object.keys(expectancyInfo.imageMapping).find((key) =>
             productName.includes(key),
