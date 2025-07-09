@@ -3798,16 +3798,29 @@ export default function ProductUpload() {
         let mappingKey = null;
         let mappingConfidence = 70;
 
-        // Check if CSV provided valid image URLs
-        const hasValidImages =
-          item.images &&
-          item.images.length > 0 &&
-          item.images.some(
-            (img) =>
-              img &&
-              img.startsWith("http") &&
-              !img.includes("unsplash.com/photo-1441986300917"),
-          );
+        // Check if CSV provided images (URLs or filenames)
+        const csvImageValue = item.images || item.allImageFields?.[0] || "";
+        const hasValidImages = csvImageValue && csvImageValue.length > 0;
+
+        // Handle different image formats from CSV
+        let processedImages = [];
+        if (hasValidImages) {
+          if (typeof csvImageValue === "string") {
+            // Check if it's a URL
+            if (csvImageValue.startsWith("http")) {
+              processedImages = [csvImageValue];
+            } else {
+              // It's a filename - create a placeholder that can be matched later
+              processedImages = [
+                {
+                  filename: csvImageValue,
+                  type: "filename",
+                  placeholder: `https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&w=400&h=400&fit=crop&text=${encodeURIComponent(csvImageValue)}`,
+                },
+              ];
+            }
+          }
+        }
 
         if (!hasValidImages && expectancyInfo?.imageMapping) {
           const productName = item.name.toLowerCase();
