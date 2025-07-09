@@ -5173,6 +5173,16 @@ export default function ProductUpload() {
                               <Target className="w-4 h-4 mr-2" />
                               Map CSV
                             </Button>
+                            <Button
+                              onClick={() =>
+                                window.open("/admin/csv-filename", "_blank")
+                              }
+                              variant="outline"
+                              className="border-blue-300 text-blue-600 hover:bg-blue-50 text-sm"
+                            >
+                              <Search className="w-4 h-4 mr-2" />
+                              Fix Filenames
+                            </Button>
                           </div>
 
                           <input
@@ -7439,7 +7449,7 @@ export default function ProductUpload() {
                   Sell Products
                 </Link>
                 <span className="block text-lg font-medium text-purple-600 font-semibold border-b-2 border-purple-600 pb-1">
-                  ���� Product Upload
+                  📦 Product Upload
                 </span>
                 <div className="pt-4">
                   <ShoppingCart
@@ -8394,7 +8404,7 @@ export default function ProductUpload() {
                         {mappingProgress < 30
                           ? "��� Analyzing files..."
                           : mappingProgress < 60
-                            ? "🤖 AI processing images and CSV..."
+                            ? "��� AI processing images and CSV..."
                             : mappingProgress < 90
                               ? "�� Finding matches and duplicates..."
                               : "✨ Finalizing smart mappings..."}
