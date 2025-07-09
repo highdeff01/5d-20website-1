@@ -194,7 +194,7 @@ function Index() {
                       to="/shop/clothing"
                       className="block px-4 py-3 text-gray-700 hover:bg-purple-50 hover:text-purple-600 transition-colors"
                     >
-                      👗 Clothing
+                      ��� Clothing
                     </Link>
                     <Link
                       to="/shop/beauty"
@@ -226,7 +226,7 @@ function Index() {
                   to="/mobile-app"
                   className="text-purple-600 hover:text-purple-700 font-medium transition-colors flex items-center"
                 >
-                  📱 Mobile App
+                  �� Mobile App
                 </Link>
                 <Link
                   to="/membership"
@@ -371,7 +371,7 @@ function Index() {
           <div className="bg-gradient-to-r from-green-600 via-emerald-600 to-green-700 rounded-2xl p-4 sm:p-6 text-center text-white shadow-2xl mb-8">
             <div className="flex flex-col sm:flex-row items-center justify-between space-y-4 sm:space-y-0">
               <div className="flex items-center space-x-3">
-                <span className="text-3xl">����</span>
+                <span className="text-3xl">💼</span>
                 <div className="text-left">
                   <h3 className="text-lg sm:text-xl font-bold">
                     Ready to Start Selling?
