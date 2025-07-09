@@ -27,6 +27,7 @@ import SystemFix from "./pages/admin/SystemFix";
 import CSVImageMatcher from "./pages/admin/CSVImageMatcher";
 import CSVGenerator from "./pages/admin/CSVGenerator";
 import SimpleCSVDebugger from "./pages/admin/SimpleCSVDebugger";
+import CSVFilenameProcessor from "./pages/admin/CSVFilenameProcessor";
 import AIMessages from "./pages/admin/AIMessages";
 import UserProfile from "./pages/UserProfile";
 import UserDashboard from "./pages/UserDashboard";
