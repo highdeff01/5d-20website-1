@@ -3781,9 +3781,21 @@ export default function ProductUpload() {
       setBulkFile(file);
       const data = await parseBulkFile(file);
 
+      console.log(`\n🔧 STARTING ENHANCEMENT PROCESSING:`);
+      console.log(`   Input data length: ${data.length}`);
+      console.log(`   First item name: ${data[0]?.name || "No items"}`);
+
       // Apply expectancy map image mapping
       const enhancedData = data.map((item, index) => {
         setBulkUploadProgress((index / data.length) * 80); // 80% for processing
+
+        // Debug every item being processed
+        if (index < 5) {
+          // Show first 5 items being processed
+          console.log(
+            `\n   Processing item ${index + 1}/${data.length}: ${item.name}`,
+          );
+        }
 
         // Normalize and match category
         let category = item.category || "Accessories";
@@ -6905,7 +6917,7 @@ export default function ProductUpload() {
                                           • You earn 90% of final sale price
                                         </div>
                                         <div>
-                                          ����� Platform keeps 10% commission
+                                          ��� Platform keeps 10% commission
                                         </div>
                                       </div>
                                     </div>
