@@ -23,6 +23,7 @@ import SystemTester from "./pages/admin/SystemTester";
 import SystemFixer from "./pages/admin/SystemFixer";
 import ActualSystemTest from "./pages/admin/ActualSystemTest";
 import AutoTestRunner from "./pages/admin/AutoTestRunner";
+import SystemFix from "./pages/admin/SystemFix";
 import AIMessages from "./pages/admin/AIMessages";
 import UserProfile from "./pages/UserProfile";
 import UserDashboard from "./pages/UserDashboard";
@@ -87,6 +88,7 @@ const App = () => (
             <Route path="/admin/system-fixer" element={<SystemFixer />} />
             <Route path="/admin/live-test" element={<ActualSystemTest />} />
             <Route path="/admin/auto-test" element={<AutoTestRunner />} />
+            <Route path="/admin/fix-all" element={<SystemFix />} />
             <Route path="/admin/monitoring" element={<MonitoringDashboard />} />
             <Route
               path="/admin/live-monitoring"
