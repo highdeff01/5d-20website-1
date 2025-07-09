@@ -3952,6 +3952,18 @@ export default function ProductUpload() {
       });
 
       setBulkUploadProgress(100);
+
+      console.log(`\n✅ ENHANCEMENT COMPLETE:`);
+      console.log(`   Enhanced data length: ${enhancedData.length}`);
+      console.log(`   Original data length: ${data.length}`);
+
+      // Verify we didn't lose or duplicate items
+      if (enhancedData.length !== data.length) {
+        console.error(
+          `❌ MISMATCH: Enhanced data has ${enhancedData.length} items but original had ${data.length}`,
+        );
+      }
+
       setBulkData(enhancedData);
 
       // Update expectancy map current counts
