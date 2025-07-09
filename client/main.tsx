@@ -96,6 +96,10 @@ const App = () => (
             <Route path="/admin/csv-matcher" element={<CSVImageMatcher />} />
             <Route path="/admin/csv-generator" element={<CSVGenerator />} />
             <Route path="/admin/csv-debug" element={<SimpleCSVDebugger />} />
+            <Route
+              path="/admin/csv-filename"
+              element={<CSVFilenameProcessor />}
+            />
             <Route path="/admin/monitoring" element={<MonitoringDashboard />} />
             <Route
               path="/admin/live-monitoring"
