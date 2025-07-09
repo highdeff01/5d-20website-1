@@ -3779,6 +3779,15 @@ export default function ProductUpload() {
 
     try {
       setBulkFile(file);
+
+      console.log(`\n🚀 STARTING CSV PROCESSING:`);
+      console.log(`   File name: ${file.name}`);
+      console.log(`   File size: ${file.size} bytes`);
+      console.log(`   Upload type: ${uploadType}`);
+      console.log(
+        `   Has bulk files: ${bulkFiles ? "Yes (" + bulkFiles.length + " files)" : "No"}`,
+      );
+
       const data = await parseBulkFile(file);
 
       console.log(`\n🔧 STARTING ENHANCEMENT PROCESSING:`);
