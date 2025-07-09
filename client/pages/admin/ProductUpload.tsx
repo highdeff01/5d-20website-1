@@ -3998,7 +3998,7 @@ export default function ProductUpload() {
       const errorMessage =
         error instanceof Error ? error.message : "Failed to parse file";
       alert(
-        `CSV Import Error: ${errorMessage}\n\nPlease ensure your CSV has:\n• A 'name' column (required)\n• Proper comma separation\n• Valid UTF-8 encoding`,
+        `CSV Import Error: ${errorMessage}\n\nPlease ensure your CSV has:\n• A 'name' column (required)\n• Proper comma separation\n• Valid UTF-8 encoding\n\nIf you have image filename issues, use the CSV Filename Processor at /admin/csv-filename`,
       );
       setBulkFile(null);
       setBulkData([]);
@@ -7439,7 +7439,7 @@ export default function ProductUpload() {
                   Sell Products
                 </Link>
                 <span className="block text-lg font-medium text-purple-600 font-semibold border-b-2 border-purple-600 pb-1">
-                  📦 Product Upload
+                  ���� Product Upload
                 </span>
                 <div className="pt-4">
                   <ShoppingCart
