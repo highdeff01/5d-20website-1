@@ -3945,8 +3945,53 @@ export default function ProductUpload() {
           (item) => item.expectancyMapped,
         ).length;
         console.log(
-          `��� Mapping results: ${mappedCount}/${enhancedData.length} items mapped to expectancy categories`,
+          `Mapping results: ${mappedCount}/${enhancedData.length} items mapped to expectancy categories`,
         );
+
+        const filenameCount = enhancedData.filter(
+          (item) => item.originalFilename,
+        ).length;
+
+        console.log(
+          `Filename processing: ${filenameCount}/${enhancedData.length} items have filenames that need image matching`,
+        );
+
+        // Show detailed breakdown for first few items
+        enhancedData.slice(0, 3).forEach((item, index) => {
+          console.log(`\nItem ${index + 1}: ${item.name}`);
+          console.log(`   Original images field: ${item.images}`);
+          console.log(
+            `   Filename detected: ${item.originalFilename || "None"}`,
+          );
+          console.log(`   Category: ${item.category}`);
+          console.log(
+            `   Final images: ${Array.isArray(item.images) ? item.images.join(", ") : item.images}`,
+          );
+        });
+
+        // Alert user if filenames detected
+        const filenameItems = enhancedData.filter(
+          (item) => item.originalFilename,
+        );
+        if (filenameItems.length > 0) {
+          console.log(`\nFILENAME NOTICE:`);
+          console.log(
+            `${filenameItems.length} products have image filenames instead of URLs.`,
+          );
+          console.log(
+            `You may need to manually match these with uploaded images, or use the CSV Image Matcher at /admin/csv-matcher`,
+          );
+
+          filenameItems.forEach((item, index) => {
+            if (index < 5) {
+              // Show first 5
+              console.log(`   "${item.name}" -> "${item.originalFilename}"`);
+            }
+          });
+          if (filenameItems.length > 5) {
+            console.log(`   ... and ${filenameItems.length - 5} more`);
+          }
+        }
       }
     } catch (error) {
       console.error("CSV processing error:", error);
