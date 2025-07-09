@@ -306,6 +306,12 @@ export default function SendOffers() {
                 >
                   Collections
                 </Link>
+                <Link
+                  to="/users"
+                  className="text-gray-700 hover:text-purple-600 font-medium transition-colors"
+                >
+                  Browse Members
+                </Link>
                 <div className="relative group">
                   <button className="text-gray-700 hover:text-purple-600 font-medium transition-colors flex items-center space-x-1">
                     <span>Shop</span>
