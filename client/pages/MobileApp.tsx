@@ -123,7 +123,7 @@ export default function MobileApp() {
     { number: "500K+", label: "App Downloads", icon: "📱" },
     { number: "4.9", label: "App Store Rating", icon: "⭐" },
     { number: "99%", label: "User Satisfaction", icon: "💯" },
-    { number: "50%", label: "Faster Checkout", icon: "��" },
+    { number: "50%", label: "Faster Checkout", icon: "⚡" },
   ];
 
   return (
@@ -443,7 +443,7 @@ export default function MobileApp() {
                   </Button>
                   <Button
                     variant="outline"
-                    className="border-purple-600 text-purple-600 hover:bg-purple-50 px-6 py-3 rounded-lg"
+                    className="border-purple-600 text-purple-600 hover:bg-purple-50 px-6 py-3 rounded-lg order-1 sm:order-2"
                     onClick={() => setShowMobileDemo(true)}
                   >
                     <Smartphone className="mr-2 w-4 h-4" />
