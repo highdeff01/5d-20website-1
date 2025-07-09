@@ -650,36 +650,6 @@ export default function Membership() {
             </Button>
           </div>
 
-          {/* Signin Check */}
-          {!isSignedIn ? (
-            <div className="text-center py-12">
-              <div className="bg-white/90 backdrop-blur-sm rounded-2xl p-8 shadow-2xl border border-white/20 mb-8">
-                <Crown className="w-16 h-16 text-purple-600 mx-auto mb-4" />
-                <h2 className="text-3xl font-bold text-gray-800 mb-4">
-                  Join Lilly's Membership
-                </h2>
-                <p className="text-gray-600 mb-8 max-w-2xl mx-auto">
-                  Sign in to access your membership dashboard, manage your products,
-                  view sales analytics, and connect with customers and suppliers.
-                </p>
-                <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                  <Link to="/auth">
-                    <Button className="bg-gradient-to-r from-purple-600 to-pink-600 text-white px-8 py-3">
-                      <LogIn className="w-4 h-4 mr-2" />
-                      Sign In
-                    </Button>
-                  </Link>
-                  <Link to="/auth?tab=signup">
-                    <Button variant="outline" className="border-purple-300 text-purple-600 px-8 py-3">
-                      <UserPlus className="w-4 h-4 mr-2" />
-                      Join Now
-                    </Button>
-                  </Link>
-                </div>
-              </div>
-            </div>
-          ) : (
-            <>
           {/* Member Profile Header with Account Preview */}
           <div className="bg-white/90 backdrop-blur-sm rounded-2xl p-6 sm:p-8 shadow-2xl border border-white/20 mb-8">
             <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between space-y-6 lg:space-y-0">
