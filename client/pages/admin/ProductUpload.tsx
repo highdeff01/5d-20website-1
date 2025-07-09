@@ -349,7 +349,7 @@ export default function ProductUpload() {
           bag: "👜",
           belt: "👔",
           accessory: "💍",
-          heel: "����",
+          heel: "������",
           sneaker: "👟",
         },
       },
@@ -1836,7 +1836,18 @@ export default function ProductUpload() {
           const simA = calculateSimilarity(csvItem.name, a.name);
           const simB = calculateSimilarity(csvItem.name, b.name);
           return simB - simA;
-        });
+        })
+        .slice(0, 2); // STRICT LIMIT: Maximum 2 images per product
+
+      // Log matching results
+      if (matchingImages.length > 0) {
+        console.log(
+          `✅ Found ${matchingImages.length} image matches for "${csvItem.name}":`,
+          matchingImages.map((img) => img.filename),
+        );
+      } else {
+        console.log(`❌ No image matches found for "${csvItem.name}"`);
+      }
 
       // Enhanced CSV item with folder data
       const enhancedItem = {
