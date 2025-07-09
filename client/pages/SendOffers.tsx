@@ -570,16 +570,27 @@ export default function SendOffers() {
                             </div>
                           </div>
 
-                          <Button
-                            onClick={() => {
-                              setSelectedProduct(product);
-                              setShowOfferForm(true);
-                            }}
-                            className="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white"
-                          >
-                            <Send className="w-4 h-4 mr-2" />
-                            Make Offer
-                          </Button>
+                          <div className="space-y-2">
+                            <Link to={`/products/${product.id}`}>
+                              <Button
+                                variant="outline"
+                                className="w-full border-purple-300 text-purple-600 hover:bg-purple-50"
+                              >
+                                <Eye className="w-4 h-4 mr-2" />
+                                View Details
+                              </Button>
+                            </Link>
+                            <Button
+                              onClick={() => {
+                                setSelectedProduct(product);
+                                setShowOfferForm(true);
+                              }}
+                              className="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white"
+                            >
+                              <Send className="w-4 h-4 mr-2" />
+                              Make Offer
+                            </Button>
+                          </div>
                         </div>
                       </div>
                     </CardContent>
