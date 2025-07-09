@@ -123,7 +123,7 @@ export default function MobileApp() {
     { number: "500K+", label: "App Downloads", icon: "📱" },
     { number: "4.9", label: "App Store Rating", icon: "⭐" },
     { number: "99%", label: "User Satisfaction", icon: "💯" },
-    { number: "50%", label: "Faster Checkout", icon: "⚡" },
+    { number: "50%", label: "Faster Checkout", icon: "��" },
   ];
 
   return (
@@ -421,7 +421,7 @@ export default function MobileApp() {
               <div className="mt-8 text-center space-y-4">
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
                   <Button
-                    className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white px-6 py-3 rounded-lg shadow-lg"
+                    className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white px-6 py-3 rounded-lg shadow-lg order-2 sm:order-1"
                     onClick={() => {
                       // Check if mobile device
                       const isMobile =
