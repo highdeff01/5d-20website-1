@@ -390,7 +390,7 @@ export default function ProductUpload() {
     },
     {
       name: "Clothing",
-      icon: "����",
+      icon: "👗",
       suggested: "$20-300",
       color: "from-pink-500 to-purple-500",
     },
@@ -1589,7 +1589,7 @@ export default function ProductUpload() {
 
             folderData.push(folderProduct);
           } catch (error) {
-            console.warn(`���️ Error processing ${file.name}:`, error);
+            console.warn(`⚠️ Error processing ${file.name}:`, error);
           }
         }
       }
@@ -2160,7 +2160,7 @@ export default function ProductUpload() {
 
     // Extract dimensions (3x4, 10*5, 12 inch, etc.)
     const dimensionPatterns = [
-      /(\d+)[x*×](\d+)(?:[x*��](\d+))?/gi, // 3x4, 10*5*2
+      /(\d+)[x*×](\d+)(?:[x*×](\d+))?/gi, // 3x4, 10*5*2
       /(\d+)[_-]?(?:inch|in|cm|mm)(?:[_-]?by[_-]?(\d+))?/gi, // 12inch, 5cm_by_3cm
       /size[_-]?(\d+(?:\.\d+)?)[x*×]?(\d+(?:\.\d+)?)?/gi, // size_10x12
     ];
@@ -3886,18 +3886,34 @@ export default function ProductUpload() {
         }
 
         // Apply expectancy-based enhancements
+        let finalImages = [];
+        if (hasValidImages && processedImages.length > 0) {
+          if (processedImages[0].type === "filename") {
+            // Store filename info for later matching
+            finalImages = [processedImages[0].placeholder];
+          } else {
+            // It's a URL
+            finalImages =
+              typeof item.images === "string" ? [item.images] : item.images;
+          }
+        } else if (mappedImage) {
+          finalImages = [mappedImage];
+        } else {
+          finalImages = item.images || [];
+        }
+
         return {
           ...item,
-          images: hasValidImages
-            ? item.images
-            : mappedImage
-              ? [mappedImage]
-              : item.images || [],
+          images: finalImages,
+          originalFilename:
+            processedImages.length > 0 && processedImages[0].type === "filename"
+              ? processedImages[0].filename
+              : null,
           category: category,
           expectancyMapped: !!expectancyInfo,
           suggestedPrice:
             expectancyInfo?.avgPrice || parseFloat(item.price) || 25,
-          mappingConfidence: hasValidImages ? 100 : mappingConfidence,
+          mappingConfidence: mappingConfidence,
           enhancedDescription:
             item.description ||
             `${item.name} - Premium ${category.toLowerCase()} item with quality and style.`,
