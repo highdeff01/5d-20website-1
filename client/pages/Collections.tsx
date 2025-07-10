@@ -22,11 +22,17 @@ import {
   BookOpen,
   RefreshCw,
   Folder,
+  ShoppingCart,
+  CreditCard,
+  Check,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useUserAuth } from "../hooks/useUserAuth";
 import UserDataService from "../services/UserDataService";
 import { CATEGORY_STRUCTURE } from "../data/productDatabase";
+import EnhancedShoppingCartService from "../services/EnhancedShoppingCartService";
+import FavoritesService from "../services/FavoritesService";
+import ProductPopout from "../components/ProductPopout";
 
 interface Collection {
   id: string;
