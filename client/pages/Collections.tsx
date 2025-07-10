@@ -43,6 +43,7 @@ import { LivePageValidationAI } from "../services/LivePageValidationAI";
 import LiveValidationStatus from "../components/LiveValidationStatus";
 import AIAutoFixService from "../services/AIAutoFixService";
 import AIAutoFixNotifications from "../components/AIAutoFixNotifications";
+import AICollaborationStatus from "../components/AICollaborationStatus";
 
 interface Collection {
   id: string;
