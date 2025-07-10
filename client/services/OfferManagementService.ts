@@ -234,19 +234,6 @@ class OfferManagementService {
       };
     }
   }
-
-      // Update offer based on response
-      if (response === "accept") {
-        offer.status = "accepted";
-        offer.responseMessage = responseData?.message || "Offer accepted!";
-
-        // Process the sale
-        this.processSale(offer);
-
-        // Notify buyer
-        this.sendNotification({
-          type: "offer_accepted",
-          offerId: offer.id,
           message: `Your offer of $${offer.offeredPrice} for ${offer.itemName} was accepted!`,
           toUserId: offer.fromUser.id,
         });
