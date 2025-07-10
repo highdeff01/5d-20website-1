@@ -159,6 +159,11 @@ class OfferManagementService {
       // Save offer
       this.saveOffer(offer);
 
+      // Trigger live AI monitoring
+      setTimeout(() => {
+        LiveAIOfferMonitoring.checkForOfferUpdates?.();
+      }, 100);
+
       // Send notification to seller
       this.sendNotification({
         type: "offer_received",
@@ -189,30 +194,44 @@ class OfferManagementService {
   async respondToOffer(
     offerId: string,
     response: "accept" | "decline" | "counter",
+    userId: string,
     responseData?: {
       message?: string;
       counterPrice?: number;
     },
   ): Promise<OfferResult> {
     try {
+      // Use live AI monitoring for processing
+      const result = await LiveAIOfferMonitoring.processOfferResponse(
+        offerId,
+        response,
+        userId,
+        responseData,
+      );
+
+      if (!result.success) {
+        return {
+          success: false,
+          error: result.error,
+        };
+      }
+
+      // Get updated offer
       const offers = this.getOffers();
-      const offerIndex = offers.findIndex((o: Offer) => o.id === offerId);
+      const offer = offers.find((o: Offer) => o.id === offerId);
 
-      if (offerIndex === -1) {
-        return {
-          success: false,
-          error: "Offer not found",
-        };
-      }
-
-      const offer = offers[offerIndex];
-
-      if (offer.status !== "pending") {
-        return {
-          success: false,
-          error: "Offer is no longer pending",
-        };
-      }
+      return {
+        success: true,
+        offer: offer,
+      };
+    } catch (error) {
+      console.error("Error responding to offer:", error);
+      return {
+        success: false,
+        error: "Failed to respond to offer",
+      };
+    }
+  }
 
       // Update offer based on response
       if (response === "accept") {
