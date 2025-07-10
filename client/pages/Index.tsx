@@ -49,7 +49,7 @@ import FavoritesService from "@/services/FavoritesService";
 function Index() {
   // COMPLETE SITE WITH ALL PRODUCTS - v2024.1209.2
   const DEPLOYMENT_ID = "COMPLETE_PRODUCTS_SITE_v2024.1209.2";
-  const { user, isSignedIn } = useUserAuth();
+  const { user, isSignedIn, currentUser } = useUserAuth();
   const [searchQuery, setSearchQuery] = useState("");
   const [showSearchInput, setShowSearchInput] = useState(false);
   const [showSocialPopup, setShowSocialPopup] = useState(false);
@@ -60,6 +60,9 @@ function Index() {
   const [showProductPopout, setShowProductPopout] = useState(false);
   const [showFilter, setShowFilter] = useState(false);
   const [showPaymentModal, setShowPaymentModal] = useState(false);
+  const [favoriteStates, setFavoriteStates] = useState<Record<string, boolean>>(
+    {},
+  );
 
   const { cartItems, addToCart, updateQuantity, removeItem, handleCheckout } =
     useShoppingCart();
@@ -68,6 +71,20 @@ function Index() {
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   }, []);
+
+  // Initialize favorites state
+  useEffect(() => {
+    const initializeFavorites = () => {
+      const userId = currentUser?.id;
+      const favorites = FavoritesService.getFavorites(userId);
+      const favStates: Record<string, boolean> = {};
+      favorites.forEach((productId) => {
+        favStates[productId] = true;
+      });
+      setFavoriteStates(favStates);
+    };
+    initializeFavorites();
+  }, [currentUser]);
 
   const handleAddToCart = (productData: any) => {
     addToCart(productData);
@@ -81,6 +98,20 @@ function Index() {
   const handleBuyNow = (product: any) => {
     addToCart(product);
     setShowPaymentModal(true);
+  };
+
+  const handleToggleFavorite = (productId: string, sellerId?: string) => {
+    const userId = currentUser?.id;
+    const isNowFavorited = FavoritesService.toggleFavorite(
+      productId,
+      userId,
+      sellerId,
+    );
+
+    setFavoriteStates((prev) => ({
+      ...prev,
+      [productId]: isNowFavorited,
+    }));
   };
 
   return (
@@ -2483,7 +2514,7 @@ function Index() {
                     className="text-gray-300 hover:text-purple-400 transition-colors flex items-center group"
                   >
                     <span className="mr-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                      👗
+                      ��
                     </span>
                     Collections
                   </Link>
