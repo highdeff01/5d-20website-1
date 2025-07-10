@@ -61,6 +61,9 @@ import {
 // CSV import removed in production mode
 import { useShoppingCart } from "@/hooks/useShoppingCart";
 import BackToTop from "@/components/BackToTop";
+import ProductUpdateMessaging from "@/services/ProductUpdateMessaging";
+import SocialFeaturesService from "@/services/SocialFeaturesService";
+import AnalyticsService from "@/services/AnalyticsService";
 
 interface Product {
   id: string;
