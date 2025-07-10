@@ -772,12 +772,30 @@ const Collections: React.FC = () => {
         </div>
       </header>
 
-      {/* AI Auto-Fix Notifications for Admin */}
+      {/* AI Auto-Fix Notifications and Collaboration Status for Admin */}
       {user?.isAdmin && (
         <section className="container mx-auto px-6 py-4">
-          <AIAutoFixNotifications
-            isAdmin={user?.isAdmin || user?.email === "haynes.d1993@yahoo.com"}
-            className="max-w-4xl mx-auto"
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 max-w-6xl mx-auto">
+            <div className="lg:col-span-2">
+              <AIAutoFixNotifications
+                isAdmin={
+                  user?.isAdmin || user?.email === "haynes.d1993@yahoo.com"
+                }
+              />
+            </div>
+            <div>
+              <AICollaborationStatus showDetails={true} className="h-fit" />
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* AI Collaboration Status for all users (simplified) */}
+      {!user?.isAdmin && (
+        <section className="container mx-auto px-6 py-2">
+          <AICollaborationStatus
+            showDetails={false}
+            className="max-w-md ml-auto"
           />
         </section>
       )}
