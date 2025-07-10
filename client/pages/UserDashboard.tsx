@@ -853,7 +853,39 @@ function UserDashboard() {
                       </div>
                     </div>
 
-                    <div className="pt-4 border-t">
+                    <div className="pt-4 border-t space-y-4">
+                      <div>
+                        <h4 className="font-medium mb-3">
+                          Enhanced Favorites Status
+                        </h4>
+                        <div className="lazy-load">
+                          {/* Lazy load the status display */}
+                          {React.lazy(
+                            () =>
+                              import("../components/FavoritesStatusDisplay"),
+                          )
+                            .then((Component) => (
+                              <React.Suspense
+                                fallback={
+                                  <div className="text-center py-4 text-gray-500">
+                                    Loading status...
+                                  </div>
+                                }
+                              >
+                                <Component.default
+                                  userId={currentUser.id}
+                                  showGlobalStats={currentUser.isAdmin}
+                                />
+                              </React.Suspense>
+                            ))
+                            .catch(() => (
+                              <div className="text-center py-4 text-red-500">
+                                Error loading status
+                              </div>
+                            ))}
+                        </div>
+                      </div>
+
                       <Link to="/ai-management">
                         <Button className="w-full bg-gradient-to-r from-purple-600 to-blue-600 text-white">
                           <Brain className="w-4 h-4 mr-2" />
