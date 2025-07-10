@@ -340,6 +340,40 @@ class EnhancedAuthService {
       verified: true,
     };
   }
+  /**
+   * Create admin user object
+   */
+  private createAdminUser(email: string): User {
+    return {
+      id: "admin_haynes_d1993",
+      name: "Daniel Haynes",
+      email: email,
+      username: "dan_haynes_admin",
+      phone: "",
+      address: "",
+      membershipLevel: "premium",
+      memberSince: new Date().toISOString(),
+      totalSales: 0,
+      totalPurchases: 0,
+      salesCount: 0,
+      purchaseCount: 0,
+      productCount: 0,
+      rating: 5.0,
+      favoriteProducts: [],
+      favoriteUsers: [],
+      profileImage:
+        "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face",
+      avatar:
+        "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face",
+      bio: "Head Administrator - Platform Owner and Developer",
+      joinDate: new Date().toISOString(),
+      lastActive: new Date().toISOString(),
+      status: "active",
+      verified: true,
+      isAdmin: true,
+      adminLevel: "super_admin",
+    };
+  }
 }
 
 export default new EnhancedAuthService();
