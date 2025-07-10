@@ -15,6 +15,7 @@ import HomeKitchen from "./pages/shop/HomeKitchen";
 import Clothing from "./pages/shop/Clothing";
 import ShoesAccessories from "./pages/shop/ShoesAccessories";
 import Beauty from "./pages/shop/Beauty";
+import UserShop from "./pages/shop/UserShop";
 import ProductUpload from "./pages/admin/ProductUpload";
 import UserManagement from "./pages/admin/UserManagement";
 import DatabaseSettings from "./pages/admin/DatabaseSettings";
