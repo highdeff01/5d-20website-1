@@ -758,7 +758,11 @@ const Collections: React.FC = () => {
           {sortedCollections.map((collection) => (
             <Link to={`/collections/${collection.id}`} key={collection.id}>
               <Card
-                className={`group hover:shadow-lg transition-all duration-300 cursor-pointer ${
+                data-collection-id={collection.id}
+                data-category={collection.category}
+                data-title={collection.name}
+                data-count={collection.itemCount}
+                className={`group hover:shadow-lg transition-all duration-300 cursor-pointer collection-card ${
                   viewMode === "list" ? "flex flex-row" : ""
                 }`}
               >
