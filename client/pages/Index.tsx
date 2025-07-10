@@ -2859,6 +2859,13 @@ function Index() {
                   Collections
                 </Link>
                 <Link
+                  to="/favorites"
+                  className="block text-lg font-medium text-gray-800 hover:text-red-500 transition-colors"
+                  onClick={() => setShowMobileMenu(false)}
+                >
+                  ❤️ Favorites
+                </Link>
+                <Link
                   to="/users"
                   className="block text-lg font-medium text-gray-800 hover:text-purple-600 transition-colors"
                   onClick={() => setShowMobileMenu(false)}
