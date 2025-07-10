@@ -83,7 +83,7 @@ class LivePageValidationAIService {
    * Setup mutation observer to detect DOM changes
    */
   private setupPageObserver(): void {
-    if (typeof window === "undefined" || !document) return;
+    if (typeof window === "undefined" || !document || !document.body) return;
 
     this.pageObserver = new MutationObserver((mutations) => {
       const hasRelevantChanges = mutations.some((mutation) => {
