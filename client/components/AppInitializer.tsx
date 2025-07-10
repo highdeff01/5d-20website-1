@@ -8,6 +8,7 @@ import OffersService from "../services/OffersService";
 import TagAlongService from "../services/TagAlongService";
 import AIContentAnalyzer from "../services/AIContentAnalyzer";
 import UserNotificationService from "../services/UserNotificationService";
+import { initializeUserMigration } from "../utils/userMigration";
 
 const AppInitializer: React.FC<{ children: React.ReactNode }> = ({
   children,
