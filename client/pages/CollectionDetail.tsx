@@ -17,11 +17,16 @@ import {
   Search,
   Folder,
   ChevronRight,
+  ShoppingCart,
+  CreditCard,
 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { useUserAuth } from "@/hooks/useUserAuth";
+import { useShoppingCart } from "@/hooks/useShoppingCart";
 import UserDataService from "@/services/UserDataService";
 import { CATEGORY_STRUCTURE } from "@/data/productDatabase";
+import FavoritesService from "@/services/FavoritesService";
+import ProductPopout from "@/components/ProductPopout";
 
 interface CollectionItem {
   id: string;
