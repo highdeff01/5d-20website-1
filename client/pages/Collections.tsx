@@ -352,14 +352,23 @@ const Collections: React.FC = () => {
 
     const userId = user?.id;
     if (!userId) {
-      alert("Please sign in to add favorites");
+      setCartNotifications((prev) => [
+        ...prev,
+        "Please sign in to add favorites!",
+      ]);
+      setTimeout(() => {
+        setCartNotifications((prev) => prev.slice(1));
+      }, 3000);
       return;
     }
 
     try {
+      console.log(`❤️ Toggling favorite for item: ${itemId}`);
+
       const { default: EnhancedFavoritesManager } = await import(
         "../services/EnhancedFavoritesManager"
       );
+
       const result = await EnhancedFavoritesManager.toggleFavorite(
         userId,
         itemId,
@@ -378,16 +387,52 @@ const Collections: React.FC = () => {
           ...prev,
           [itemId]: result.newState,
         }));
+
+        // Show success notification
+        setCartNotifications((prev) => [
+          ...prev,
+          result.newState ? "Added to favorites! ❤️" : "Removed from favorites",
+        ]);
+        setTimeout(() => {
+          setCartNotifications((prev) => prev.slice(1));
+        }, 3000);
+
+        console.log(
+          `✅ Favorite ${result.newState ? "added" : "removed"} successfully`,
+        );
+      } else {
+        throw new Error("Toggle favorite failed");
       }
     } catch (error) {
       console.error("Error with enhanced favorites:", error);
 
       // Fallback to basic toggle
       const currentState = favoriteStates[itemId] || false;
+      const newState = !currentState;
+
       setFavoriteStates((prev) => ({
         ...prev,
-        [itemId]: !currentState,
+        [itemId]: newState,
       }));
+
+      // Store in localStorage as fallback
+      const favorites = JSON.parse(
+        localStorage.getItem("userFavorites") || "{}",
+      );
+      if (newState) {
+        favorites[itemId] = true;
+      } else {
+        delete favorites[itemId];
+      }
+      localStorage.setItem("userFavorites", JSON.stringify(favorites));
+
+      setCartNotifications((prev) => [
+        ...prev,
+        newState ? "Added to favorites! (offline)" : "Removed from favorites",
+      ]);
+      setTimeout(() => {
+        setCartNotifications((prev) => prev.slice(1));
+      }, 3000);
     }
   };
 
