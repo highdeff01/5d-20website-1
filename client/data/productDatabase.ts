@@ -37,6 +37,116 @@ export const COLLECTION_MAPPING = {
   Shoes: "Clothing, Shoes & Accessories",
 };
 
+// Detailed Category Structure based on Dropbox folders
+export const CATEGORY_STRUCTURE = {
+  Beauty: {
+    "Body Wash": { price: 5.99 },
+    Combs: {
+      "Double Sided Edge Comb": { price: 6.0, pack: "2 for $6" },
+      "Plastic Wide Tooth Comb": { price: 4.0 },
+      "Styling Combs": { price: 3.0 },
+    },
+    "Faux Mink Fluffy Curl Lashes": {},
+    "Female Cologne & Body Cream": { price: 5.99 },
+    "Lip Masks": { price: 3.99 },
+    "Makeup Puffs": {
+      price: 4.99,
+      subcategories: {
+        "Heart Puffs": {},
+        "Triangle Puffs": {},
+      },
+    },
+    "Male Adidas Cologne": { price: 15.0 },
+  },
+
+  "Clothing, Shoes & Accessories": {
+    Clothing: {
+      "Female Dress": {
+        "Casual Dress": { price: 12.0 },
+        "Maxi Dress": { price: 25.0 },
+        "Party Dress": { price: 15.0 },
+        "Sweater Dress": { price: 20.0 },
+        "Wedding Event Dress": { price: 40.0 },
+      },
+      "Female Pants": {
+        "Athletic Leggings": { price: 20.0 },
+        "Casual Pants": { price: 20.0 },
+        "Dress Pants": { price: 20.0 },
+        Jeans: { price: 13.0 },
+        Leggings: { price: 8.0 },
+        "Sweat Pants": { price: 8.0 },
+      },
+      "Female PJ's": {
+        price: 10.0,
+        subcategories: {
+          "Female Outfits": { price: 15.0 },
+        },
+      },
+      "Female Shorts": { price: 5.0 },
+      "Female Skirts": {
+        "Casual Skirts": { price: 10.0 },
+        "Pleated Skirts": { price: 25.0 },
+      },
+      "Female Tops": {
+        Blouse: {
+          price: 12.0,
+          subcategories: {
+            Casual: {},
+            "Dress Shirts": {},
+          },
+        },
+        Cardigan: { price: 12.0 },
+        "Hoodies For Teens": { price: 10.0 },
+        Sweater: { price: 8.0 },
+        "Teens Crop Tops": { price: 8.0 },
+      },
+      Jackets: { price: 12.0 },
+      "Kids Clothes": {
+        Dress: { price: 12.0 },
+        Leggings: { price: 7.0 },
+        Shorts: { price: 8.0 },
+        Tops: { price: 7.0 },
+      },
+      "Men Shirts": {
+        "Casual Shirts": { price: 13.0 },
+        "Dress Shirts": { price: 12.0 },
+        "T-Shirts": { price: 8.99 },
+      },
+      "Men Shorts": { price: 9.0 },
+    },
+    "Female Tote Bag": { price: 30.0 },
+    "Female Underwear": {
+      "Bikini Style Panty": {
+        "Cotton Bikini Panties": { price: 12.0, pack: "6-Pack" },
+        "Lace Trim": { price: 5.99, pack: "3-Pack" },
+        "Seamless Bikini Panties": { price: 5.99, pack: "3-Pack" },
+      },
+      "Brief Style Panties": { price: 12.0, pack: "6-Pack" },
+    },
+    "Kids Products": {},
+    "Male Boxer Briefs": { price: 10.0 },
+    "Male Ties": { price: 20.0 },
+    "Men Deodorant": { price: 5.99 },
+    "Men Products": {},
+    "Shoes Products": {},
+    Socks: {},
+    "Women Products": {},
+  },
+
+  "Home & Kitchen": {
+    "Hand Soap": { price: 2.99 },
+  },
+
+  Jewelry: {
+    Bracelets: {
+      "Evil Eye Beaded Bracelets": { price: 10.0 },
+      "Four Leaf Clover Bracelets": { price: 10.0 },
+      "Glazed Tassel Bracelets": { price: 3.0 },
+    },
+    "Olive Leaves Open Ring": { price: 2.0 },
+  },
+};
+
 // Template image URLs for different product categories
 export const TEMPLATE_IMAGES = {
   "Fashion Accessories":
