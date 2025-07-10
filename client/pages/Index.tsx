@@ -194,25 +194,28 @@ function Index() {
                     Offers
                   </Link>
                 )}
-                <button
-                  onClick={() => {
-                    // Check if user is signed in before redirecting
-                    const currentUser = localStorage.getItem("currentUser");
-                    if (currentUser) {
-                      window.location.href = "/upload";
-                    } else {
-                      // Scroll to auth section
+                {isSignedIn ? (
+                  <Link
+                    to="/upload"
+                    className="text-gray-700 hover:text-purple-600 font-medium transition-colors text-sm lg:text-base bg-green-50 px-3 py-1 rounded-lg hover:bg-green-100"
+                  >
+                    Upload Products
+                  </Link>
+                ) : (
+                  <button
+                    onClick={() => {
+                      // Scroll to auth section for guests
                       const authSection =
                         document.getElementById("auth-section");
                       if (authSection) {
                         authSection.scrollIntoView({ behavior: "smooth" });
                       }
-                    }
-                  }}
-                  className="text-gray-700 hover:text-purple-600 font-medium transition-colors"
-                >
-                  Sell Products
-                </button>
+                    }}
+                    className="text-gray-700 hover:text-purple-600 font-medium transition-colors text-sm lg:text-base"
+                  >
+                    Sell Products
+                  </button>
+                )}
                 {isSignedIn && (
                   <Link
                     to="/dashboard"
@@ -537,7 +540,7 @@ function Index() {
               <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-pink-200">
                 <div className="flex items-center space-x-4 mb-4">
                   <div className="w-12 h-12 bg-gradient-to-br from-pink-500 to-purple-500 rounded-xl flex items-center justify-center text-2xl">
-                    💎
+                    ����
                   </div>
                   <div>
                     <h3 className="text-xl font-bold text-pink-800">
