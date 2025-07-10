@@ -41,6 +41,74 @@ class AdminAccountService {
 
     this.adminAccounts = [headAdmin];
     this.saveAdminAccounts();
+
+    // Ensure head admin user exists in user system
+    this.ensureHeadAdminUser();
+  }
+
+  /**
+   * Ensure head admin user exists in the user system
+   */
+  private ensureHeadAdminUser(): void {
+    try {
+      const users = JSON.parse(localStorage.getItem("users") || "[]");
+      const existingAdmin = users.find(
+        (u: any) => u.email === "haynes.d1993@yahoo.com",
+      );
+
+      if (!existingAdmin) {
+        const adminUser = {
+          id: "admin_haynes_d1993",
+          name: "Daniel Haynes",
+          email: "haynes.d1993@yahoo.com",
+          username: "dan_haynes_admin",
+          password: "Dh011799",
+          phone: "",
+          address: "",
+          membershipLevel: "premium",
+          memberSince: new Date().toISOString(),
+          totalSales: 0,
+          totalPurchases: 0,
+          salesCount: 0,
+          purchaseCount: 0,
+          productCount: 0,
+          rating: 5.0,
+          favoriteProducts: [],
+          favoriteUsers: [],
+          profileImage:
+            "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face",
+          avatar:
+            "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face",
+          bio: "Head Administrator - Platform Owner and Developer",
+          joinDate: new Date().toISOString(),
+          lastActive: new Date().toISOString(),
+          status: "active",
+          verified: true,
+          isAdmin: true,
+          adminLevel: "super_admin",
+          paymentInfo: {
+            paypalEmail: "haynes.d1993@yahoo.com",
+            cashAppTag: "$DanHaynes",
+          },
+        };
+
+        users.push(adminUser);
+        localStorage.setItem("users", JSON.stringify(users));
+        console.log("Head admin user created successfully");
+      } else {
+        // Update existing admin user properties
+        existingAdmin.isAdmin = true;
+        existingAdmin.adminLevel = "super_admin";
+        existingAdmin.verified = true;
+        if (!existingAdmin.name || existingAdmin.name === "Unknown") {
+          existingAdmin.name = "Daniel Haynes";
+        }
+        localStorage.setItem("users", JSON.stringify(users));
+        console.log("Head admin user updated");
+      }
+    } catch (error) {
+      console.error("Error ensuring head admin user:", error);
+    }
   }
 
   /**
