@@ -97,6 +97,27 @@ const Collections: React.FC = () => {
     "vintage",
   ];
 
+  // Function to smoothly scroll to products section
+  const scrollToProducts = () => {
+    const productsSection = document.getElementById("products-section");
+    if (productsSection) {
+      productsSection.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+        inline: "nearest",
+      });
+    }
+  };
+
+  // Handle category change with smooth scroll
+  const handleCategoryChange = (category: string) => {
+    setSelectedCategory(category);
+    // Small delay to allow state update, then scroll
+    setTimeout(() => {
+      scrollToProducts();
+    }, 100);
+  };
+
   useEffect(() => {
     const initializeData = async () => {
       try {
