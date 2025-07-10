@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -171,7 +171,7 @@ export default function MobileApp({ isOpen, onClose }: MobileAppProps) {
   ];
 
   // Initialize favorites state
-  useState(() => {
+  useEffect(() => {
     const userId = currentUser?.id;
     const favorites = FavoritesService.getFavorites(userId);
     const favStates: Record<string, boolean> = {};
@@ -179,7 +179,7 @@ export default function MobileApp({ isOpen, onClose }: MobileAppProps) {
       favStates[productId] = true;
     });
     setFavoriteStates(favStates);
-  });
+  }, [currentUser]);
 
   const handleAddToCart = (product: any) => {
     addToCart(product);
