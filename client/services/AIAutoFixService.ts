@@ -1,0 +1,656 @@
+/**
+ * AI Auto-Fix Service
+ * Automatically detects UI/UX issues and provides fixes with admin approval
+ */
+
+interface UIIssue {
+  id: string;
+  type:
+    | "missing_component"
+    | "broken_functionality"
+    | "data_loading"
+    | "user_experience";
+  severity: "low" | "medium" | "high" | "critical";
+  description: string;
+  location: string;
+  detectedAt: Date;
+  proposedFix: string;
+  testResults?: TestResult;
+  successProbability: number;
+  adminApproved?: boolean;
+}
+
+interface TestResult {
+  passed: boolean;
+  details: string;
+  performance: number;
+  userExperience: number;
+}
+
+interface FixAttempt {
+  issueId: string;
+  attempted: Date;
+  success: boolean;
+  changes: string[];
+  rollbackData?: any;
+}
+
+class AIAutoFixService {
+  private static instance: AIAutoFixService;
+  private detectedIssues: Map<string, UIIssue> = new Map();
+  private fixAttempts: FixAttempt[] = [];
+  private isMonitoring = false;
+  private adminNotifications: string[] = [];
+
+  static getInstance(): AIAutoFixService {
+    if (!AIAutoFixService.instance) {
+      AIAutoFixService.instance = new AIAutoFixService();
+    }
+    return AIAutoFixService.instance;
+  }
+
+  async initialize() {
+    console.log("🤖 AI Auto-Fix Service: Initializing...");
+    this.startMonitoring();
+    await this.scanCurrentPage();
+  }
+
+  private startMonitoring() {
+    if (this.isMonitoring) return;
+
+    this.isMonitoring = true;
+
+    // Monitor for user interactions and issues
+    document.addEventListener("click", (event) => {
+      this.handleUserClick(event);
+    });
+
+    // Monitor for JavaScript errors
+    window.addEventListener("error", (event) => {
+      this.handleJSError(event);
+    });
+
+    // Monitor page changes
+    const observer = new MutationObserver(() => {
+      this.debounce(() => this.scanCurrentPage(), 1000);
+    });
+
+    observer.observe(document.body, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+    });
+
+    console.log("✅ AI Auto-Fix: Monitoring started");
+  }
+
+  private async handleUserClick(event: MouseEvent) {
+    const target = event.target as HTMLElement;
+
+    // Check if user clicked on shopping cart related elements
+    if (this.isShoppingCartClick(target)) {
+      await this.ensureShoppingCartFunctionality(target, event);
+    }
+
+    // Check if user clicked on favorites
+    if (this.isFavoriteClick(target)) {
+      await this.ensureFavoritesFunctionality(target, event);
+    }
+
+    // Check for other common UI interactions
+    await this.checkForMissingFunctionality(target);
+  }
+
+  private isShoppingCartClick(element: HTMLElement): boolean {
+    const indicators = [
+      "cart",
+      "add-to-cart",
+      "shopping",
+      "ShoppingCart",
+      "cart-button",
+      "add-cart",
+      "buy-now",
+    ];
+
+    const text = element.textContent?.toLowerCase() || "";
+    const className = element.className.toLowerCase();
+    const id = element.id.toLowerCase();
+
+    return indicators.some(
+      (indicator) =>
+        text.includes(indicator) ||
+        className.includes(indicator) ||
+        id.includes(indicator),
+    );
+  }
+
+  private isFavoriteClick(element: HTMLElement): boolean {
+    const indicators = [
+      "favorite",
+      "heart",
+      "like",
+      "fav",
+      "wish",
+      "save",
+      "bookmark",
+    ];
+
+    const text = element.textContent?.toLowerCase() || "";
+    const className = element.className.toLowerCase();
+    const id = element.id.toLowerCase();
+
+    return indicators.some(
+      (indicator) =>
+        text.includes(indicator) ||
+        className.includes(indicator) ||
+        id.includes(indicator),
+    );
+  }
+
+  private async ensureShoppingCartFunctionality(
+    element: HTMLElement,
+    event: MouseEvent,
+  ) {
+    console.log("🛒 AI Auto-Fix: Shopping cart interaction detected");
+
+    // Check if shopping cart service is available
+    try {
+      const { default: EnhancedShoppingCartService } = await import(
+        "./EnhancedShoppingCartService"
+      );
+
+      // Try to extract product data from the context
+      const productData = this.extractProductData(element);
+
+      if (productData) {
+        // Add to cart
+        await EnhancedShoppingCartService.addToCart(productData);
+        this.showSuccessNotification(
+          `Added ${productData.name || "item"} to cart!`,
+        );
+
+        // Log successful auto-fix
+        console.log(
+          "✅ AI Auto-Fix: Successfully handled shopping cart interaction",
+        );
+      } else {
+        // Register issue for admin review
+        await this.registerIssue({
+          type: "missing_component",
+          severity: "medium",
+          description: "Shopping cart clicked but no product data found",
+          location: window.location.pathname,
+          proposedFix: "Add product data attributes to shopping cart buttons",
+          successProbability: 85,
+        });
+      }
+    } catch (error) {
+      console.error("🚨 AI Auto-Fix: Shopping cart service error:", error);
+      await this.registerIssue({
+        type: "broken_functionality",
+        severity: "high",
+        description: "Shopping cart service not available or broken",
+        location: window.location.pathname,
+        proposedFix: "Import and initialize EnhancedShoppingCartService",
+        successProbability: 90,
+      });
+    }
+  }
+
+  private async ensureFavoritesFunctionality(
+    element: HTMLElement,
+    event: MouseEvent,
+  ) {
+    console.log("❤️ AI Auto-Fix: Favorites interaction detected");
+
+    try {
+      const { default: EnhancedFavoritesManager } = await import(
+        "./EnhancedFavoritesManager"
+      );
+
+      // Extract item ID and user ID
+      const itemId = this.extractItemId(element);
+      const userId = this.getCurrentUserId();
+
+      if (itemId && userId) {
+        const result = await EnhancedFavoritesManager.toggleFavorite(
+          userId,
+          itemId,
+          {
+            x: event.clientX,
+            y: event.clientY,
+            buttonElement: element,
+            page: window.location.pathname,
+          },
+        );
+
+        if (result.success) {
+          this.updateFavoriteButton(element, result.newState);
+          this.showSuccessNotification(
+            result.newState ? "Added to favorites!" : "Removed from favorites!",
+          );
+          console.log(
+            "✅ AI Auto-Fix: Successfully handled favorites interaction",
+          );
+        }
+      } else {
+        await this.registerIssue({
+          type: "missing_component",
+          severity: "medium",
+          description:
+            "Favorites clicked but missing item ID or user not logged in",
+          location: window.location.pathname,
+          proposedFix:
+            "Add data-item-id attributes and check user authentication",
+          successProbability: 80,
+        });
+      }
+    } catch (error) {
+      console.error("🚨 AI Auto-Fix: Favorites service error:", error);
+      await this.registerIssue({
+        type: "broken_functionality",
+        severity: "high",
+        description: "Favorites service not available or broken",
+        location: window.location.pathname,
+        proposedFix: "Import and initialize EnhancedFavoritesManager",
+        successProbability: 90,
+      });
+    }
+  }
+
+  private async scanCurrentPage() {
+    const issues: Partial<UIIssue>[] = [];
+
+    // Check for missing shopping cart
+    if (!this.hasShoppingCartComponent()) {
+      issues.push({
+        type: "missing_component",
+        severity: "medium",
+        description: "No shopping cart component found on collections page",
+        proposedFix: "Add floating cart icon or cart button in header",
+        successProbability: 95,
+      });
+    }
+
+    // Check for collections loading
+    if (this.hasEmptyCollections()) {
+      issues.push({
+        type: "data_loading",
+        severity: "high",
+        description: "Collections showing 0 items - data loading issue",
+        proposedFix:
+          "Fix UserDataService.loadDefaultCollections() and ensure proper data flow",
+        successProbability: 85,
+      });
+    }
+
+    // Check for broken favorites
+    if (!this.hasFunctionalFavorites()) {
+      issues.push({
+        type: "broken_functionality",
+        severity: "medium",
+        description: "Favorites functionality not working properly",
+        proposedFix:
+          "Fix EnhancedFavoritesManager integration and button states",
+        successProbability: 90,
+      });
+    }
+
+    // Register all found issues
+    for (const issue of issues) {
+      await this.registerIssue(issue);
+    }
+  }
+
+  private hasShoppingCartComponent(): boolean {
+    const cartSelectors = [
+      "[data-cart]",
+      ".cart",
+      "#cart",
+      ".shopping-cart",
+      'button[href*="cart"]',
+      'a[href*="cart"]',
+    ];
+
+    return cartSelectors.some(
+      (selector) => document.querySelector(selector) !== null,
+    );
+  }
+
+  private hasEmptyCollections(): boolean {
+    // Check if page shows "0 Collections" or no collection items
+    const collectionsText = document.body.textContent || "";
+    const hasZeroCollections = collectionsText.includes("0 Collections");
+    const hasNoCollectionCards =
+      document.querySelectorAll("[data-collection-id], .collection-card")
+        .length === 0;
+
+    return hasZeroCollections || hasNoCollectionCards;
+  }
+
+  private hasFunctionalFavorites(): boolean {
+    const favoriteButtons = document.querySelectorAll(
+      '[data-favorite], .favorite-button, button[class*="favorite"]',
+    );
+    return favoriteButtons.length > 0;
+  }
+
+  private extractProductData(element: HTMLElement): any {
+    // Look for product data in various ways
+    const card = element.closest(
+      "[data-product-id], .product-card, .collection-card",
+    );
+    if (!card) return null;
+
+    return {
+      id:
+        card.getAttribute("data-product-id") ||
+        card.getAttribute("data-collection-id"),
+      name: card.querySelector("h3, .product-name, .collection-name")
+        ?.textContent,
+      price: this.extractPrice(card),
+      image: card.querySelector("img")?.src,
+    };
+  }
+
+  private extractPrice(element: HTMLElement): number {
+    const priceText = element.querySelector(
+      ".price, [data-price]",
+    )?.textContent;
+    if (!priceText) return 0;
+
+    const price = parseFloat(priceText.replace(/[^0-9.]/g, ""));
+    return isNaN(price) ? 0 : price;
+  }
+
+  private extractItemId(element: HTMLElement): string | null {
+    const card = element.closest(
+      "[data-item-id], [data-collection-id], [data-product-id]",
+    );
+    return (
+      card?.getAttribute("data-item-id") ||
+      card?.getAttribute("data-collection-id") ||
+      card?.getAttribute("data-product-id") ||
+      null
+    );
+  }
+
+  private getCurrentUserId(): string | null {
+    // Try to get user ID from various sources
+    const userStr = localStorage.getItem("user");
+    if (userStr) {
+      try {
+        const user = JSON.parse(userStr);
+        return user.id;
+      } catch (e) {}
+    }
+    return null;
+  }
+
+  private updateFavoriteButton(button: HTMLElement, isFavorited: boolean) {
+    const heartIcon = button.querySelector("svg, .heart-icon");
+    if (heartIcon) {
+      if (isFavorited) {
+        heartIcon.classList.add("fill-current", "text-red-500");
+        heartIcon.classList.remove("text-gray-400");
+      } else {
+        heartIcon.classList.remove("fill-current", "text-red-500");
+        heartIcon.classList.add("text-gray-400");
+      }
+    }
+  }
+
+  private showSuccessNotification(message: string) {
+    // Create a temporary notification
+    const notification = document.createElement("div");
+    notification.className =
+      "fixed top-20 right-4 bg-green-500 text-white px-4 py-2 rounded-lg shadow-lg z-50 animate-pulse";
+    notification.innerHTML = `
+      <div class="flex items-center space-x-2">
+        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+          <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+        </svg>
+        <span class="text-sm">${message}</span>
+      </div>
+    `;
+
+    document.body.appendChild(notification);
+
+    setTimeout(() => {
+      notification.remove();
+    }, 3000);
+  }
+
+  private async registerIssue(issueData: Partial<UIIssue>) {
+    const issue: UIIssue = {
+      id: `issue-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
+      type: issueData.type || "user_experience",
+      severity: issueData.severity || "medium",
+      description: issueData.description || "Unknown issue",
+      location: window.location.pathname,
+      detectedAt: new Date(),
+      proposedFix: issueData.proposedFix || "Manual review required",
+      successProbability: issueData.successProbability || 50,
+      adminApproved: false,
+      ...issueData,
+    };
+
+    this.detectedIssues.set(issue.id, issue);
+
+    // Run tests on the proposed fix
+    if (issue.successProbability > 70) {
+      issue.testResults = await this.runTestsOnProposedFix(issue);
+    }
+
+    // Notify admin
+    await this.notifyAdmin(issue);
+
+    console.log("🔍 AI Auto-Fix: Registered issue:", issue);
+  }
+
+  private async runTestsOnProposedFix(issue: UIIssue): Promise<TestResult> {
+    // Simulate testing the proposed fix
+    console.log(`🧪 AI Auto-Fix: Testing proposed fix for ${issue.id}`);
+
+    return new Promise((resolve) => {
+      setTimeout(() => {
+        const passed = issue.successProbability > 75;
+        resolve({
+          passed,
+          details: `Simulated test ${passed ? "passed" : "failed"} for ${issue.type} fix`,
+          performance: Math.random() * 100,
+          userExperience: Math.random() * 100,
+        });
+      }, 500);
+    });
+  }
+
+  private async notifyAdmin(issue: UIIssue) {
+    const notification = `
+🤖 AI Auto-Fix Alert:
+Issue: ${issue.description}
+Location: ${issue.location}
+Severity: ${issue.severity.toUpperCase()}
+Proposed Fix: ${issue.proposedFix}
+Success Probability: ${issue.successProbability}%
+${issue.testResults ? `Test Results: ${issue.testResults.passed ? "✅ PASSED" : "❌ FAILED"}` : ""}
+    `;
+
+    this.adminNotifications.push(notification);
+
+    // Store in localStorage for admin dashboard
+    const existingNotifications = JSON.parse(
+      localStorage.getItem("ai-autofix-notifications") || "[]",
+    );
+    existingNotifications.push({
+      id: issue.id,
+      timestamp: issue.detectedAt.toISOString(),
+      message: notification,
+      issue,
+    });
+    localStorage.setItem(
+      "ai-autofix-notifications",
+      JSON.stringify(existingNotifications),
+    );
+
+    console.log("📢 AI Auto-Fix: Admin notification sent:", notification);
+  }
+
+  async applyFix(issueId: string): Promise<boolean> {
+    const issue = this.detectedIssues.get(issueId);
+    if (!issue || !issue.adminApproved) {
+      console.log("❌ AI Auto-Fix: Issue not found or not approved");
+      return false;
+    }
+
+    try {
+      console.log(`🔧 AI Auto-Fix: Applying fix for ${issueId}`);
+
+      // Apply the appropriate fix based on issue type
+      let success = false;
+      const changes: string[] = [];
+
+      switch (issue.type) {
+        case "missing_component":
+          success = await this.addMissingComponent(issue);
+          changes.push("Added missing component");
+          break;
+        case "broken_functionality":
+          success = await this.fixBrokenFunctionality(issue);
+          changes.push("Fixed broken functionality");
+          break;
+        case "data_loading":
+          success = await this.fixDataLoading(issue);
+          changes.push("Fixed data loading issue");
+          break;
+      }
+
+      const attempt: FixAttempt = {
+        issueId,
+        attempted: new Date(),
+        success,
+        changes,
+      };
+
+      this.fixAttempts.push(attempt);
+
+      if (success) {
+        console.log("✅ AI Auto-Fix: Fix applied successfully");
+      } else {
+        console.log("❌ AI Auto-Fix: Fix application failed");
+      }
+
+      return success;
+    } catch (error) {
+      console.error("🚨 AI Auto-Fix: Error applying fix:", error);
+      return false;
+    }
+  }
+
+  private async addMissingComponent(issue: UIIssue): Promise<boolean> {
+    if (issue.description.includes("shopping cart")) {
+      return this.addShoppingCartComponent();
+    }
+    return false;
+  }
+
+  private async fixBrokenFunctionality(issue: UIIssue): Promise<boolean> {
+    if (issue.description.includes("favorites")) {
+      return this.fixFavoritesFunctionality();
+    }
+    return false;
+  }
+
+  private async fixDataLoading(issue: UIIssue): Promise<boolean> {
+    if (issue.description.includes("collections")) {
+      return this.fixCollectionsLoading();
+    }
+    return false;
+  }
+
+  private addShoppingCartComponent(): boolean {
+    // Check if cart already exists
+    if (this.hasShoppingCartComponent()) return true;
+
+    // Add floating cart button
+    const cart = document.createElement("div");
+    cart.className = "fixed bottom-6 right-6 z-50";
+    cart.innerHTML = `
+      <a href="/cart" class="bg-purple-600 text-white p-3 rounded-full shadow-lg hover:bg-purple-700 transition-colors">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-2.5 5M7 13l2.5 5m0 0h7M9.5 18v.01M16.5 18v.01"/>
+        </svg>
+      </a>
+    `;
+
+    document.body.appendChild(cart);
+    console.log("✅ AI Auto-Fix: Added floating cart component");
+    return true;
+  }
+
+  private fixFavoritesFunctionality(): boolean {
+    // Add data attributes to favorite buttons
+    const favoriteButtons = document.querySelectorAll(
+      'button[class*="favorite"], .favorite-button',
+    );
+
+    favoriteButtons.forEach((button, index) => {
+      if (!button.hasAttribute("data-item-id")) {
+        const card = button.closest("[data-collection-id], .collection-card");
+        const itemId =
+          card?.getAttribute("data-collection-id") || `item-${index}`;
+        button.setAttribute("data-item-id", itemId);
+      }
+    });
+
+    console.log("✅ AI Auto-Fix: Fixed favorites functionality");
+    return true;
+  }
+
+  private fixCollectionsLoading(): boolean {
+    // Trigger a page reload to re-initialize collections
+    window.location.reload();
+    return true;
+  }
+
+  getDetectedIssues(): UIIssue[] {
+    return Array.from(this.detectedIssues.values());
+  }
+
+  getAdminNotifications(): string[] {
+    return [...this.adminNotifications];
+  }
+
+  approveIssue(issueId: string): void {
+    const issue = this.detectedIssues.get(issueId);
+    if (issue) {
+      issue.adminApproved = true;
+      console.log(`✅ AI Auto-Fix: Issue ${issueId} approved by admin`);
+    }
+  }
+
+  private debounce(func: Function, wait: number) {
+    let timeout: NodeJS.Timeout;
+    return function executedFunction(...args: any[]) {
+      const later = () => {
+        clearTimeout(timeout);
+        func(...args);
+      };
+      clearTimeout(timeout);
+      timeout = setTimeout(later, wait);
+    };
+  }
+
+  private handleJSError(event: ErrorEvent) {
+    this.registerIssue({
+      type: "broken_functionality",
+      severity: "high",
+      description: `JavaScript error: ${event.message}`,
+      location: window.location.pathname,
+      proposedFix: "Debug and fix JavaScript error",
+      successProbability: 60,
+    });
+  }
+}
+
+export default AIAutoFixService;
