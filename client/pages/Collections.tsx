@@ -227,32 +227,83 @@ const Collections: React.FC = () => {
       return;
     }
 
-    const isCurrentlyFavorited = favoriteStates[itemId];
+    try {
+      // Use the enhanced favorites tracking AI
+      const { favoritesTrackingAI } = await import(
+        "../services/FavoritesTrackingAI"
+      );
 
-    // Track with Advanced Engagement Calculator
-    if (isCurrentlyFavorited) {
-      await AdvancedEngagementCalculator.trackClickInteraction(
+      // Check current state
+      const isCurrentlyFavorited = favoritesTrackingAI.isFavorited(
         userId,
         itemId,
-        "collection_favorites",
-        "remove",
       );
-      aiLikesViewsTracker.trackUnlike(itemId, userId);
-    } else {
-      await AdvancedEngagementCalculator.trackLike(
+      const action = isCurrentlyFavorited ? "remove" : "add";
+
+      // Track the click with AI
+      const isNowFavorited = favoritesTrackingAI.trackFavoriteClick(
         userId,
         itemId,
-        "collection_favorites",
+        action,
       );
-      aiLikesViewsTracker.trackLike(itemId, userId);
+
+      // Track with Advanced Engagement Calculator
+      if (isCurrentlyFavorited) {
+        await AdvancedEngagementCalculator.trackClickInteraction(
+          userId,
+          itemId,
+          "collection_favorites",
+          "remove",
+        );
+        aiLikesViewsTracker.trackUnlike(itemId, userId);
+      } else {
+        await AdvancedEngagementCalculator.trackLike(
+          userId,
+          itemId,
+          "collection_favorites",
+        );
+        aiLikesViewsTracker.trackLike(itemId, userId);
+      }
+
+      // Also sync with existing FavoritesService for compatibility
+      favoritesTrackingAI.syncWithFavoritesService(userId);
+
+      // Update the favorites state immediately for UI responsiveness
+      setFavoriteStates((prev) => ({
+        ...prev,
+        [itemId]: isNowFavorited,
+      }));
+
+      console.log(`✅ AI Favorites: ${action} ${itemId} for user ${userId}`);
+    } catch (error) {
+      console.error("Error with AI favorites tracking:", error);
+
+      // Fallback to original system
+      const isCurrentlyFavorited = favoriteStates[itemId];
+
+      if (isCurrentlyFavorited) {
+        await AdvancedEngagementCalculator.trackClickInteraction(
+          userId,
+          itemId,
+          "collection_favorites",
+          "remove",
+        );
+        aiLikesViewsTracker.trackUnlike(itemId, userId);
+      } else {
+        await AdvancedEngagementCalculator.trackLike(
+          userId,
+          itemId,
+          "collection_favorites",
+        );
+        aiLikesViewsTracker.trackLike(itemId, userId);
+      }
+
+      const isNowFavorited = FavoritesService.toggleFavorite(itemId, userId);
+      setFavoriteStates((prev) => ({
+        ...prev,
+        [itemId]: isNowFavorited,
+      }));
     }
-
-    const isNowFavorited = FavoritesService.toggleFavorite(itemId, userId);
-
-    setFavoriteStates((prev) => ({
-      ...prev,
-      [itemId]: isNowFavorited,
-    }));
   };
 
   // Load user-specific data through UserDataService
