@@ -534,10 +534,34 @@ function UserDashboard() {
             </div>
           )}
 
-          {/* Product Categories */}
-          <div className="mb-8">
-            <UserProductCategories userId={currentUser.id} maxCategories={6} />
+          {/* Tab Navigation */}
+          <div className="bg-white rounded-lg shadow-sm border mb-8">
+            <nav className="flex overflow-x-auto">
+              {tabs.map((tab) => {
+                const Icon = tab.icon;
+                return (
+                  <button
+                    key={tab.id}
+                    onClick={() => setActiveTab(tab.id)}
+                    className={`py-4 px-6 text-sm font-medium border-b-2 transition-colors whitespace-nowrap flex items-center space-x-2 ${
+                      activeTab === tab.id
+                        ? "border-purple-500 text-purple-600 bg-purple-50"
+                        : "border-transparent text-gray-500 hover:text-gray-700 hover:bg-gray-50"
+                    }`}
+                  >
+                    <Icon className="w-4 h-4" />
+                    <span>{tab.label}</span>
+                  </button>
+                );
+              })}
+            </nav>
           </div>
+
+          {/* Tab Content */}
+          {activeTab === "overview" && (
+            <div className="space-y-8">
+              {/* Product Categories */}
+              <UserProductCategories userId={currentUser.id} maxCategories={6} />
 
           {/* AI Suggestions */}
           <div className="mb-8">
