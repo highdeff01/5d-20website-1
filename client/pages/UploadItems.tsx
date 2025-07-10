@@ -279,11 +279,28 @@ const UploadItems: React.FC = () => {
         status: "active",
       };
 
+      // Track upload with AI system BEFORE saving to database
+      const uploadMetadata = {
+        method: "form",
+        fileDetails: images.map((img) => ({
+          size: img.file.size,
+          format: img.file.type,
+          dimensions: { width: 0, height: 0 }, // Could be detected from image
+        })),
+      };
+
+      const uploadId = await UploadTrackingAI.trackUpload(
+        user?.id || "guest",
+        user?.name || "Guest User",
+        productData,
+        uploadMetadata,
+      );
+
       // Save to local storage (simulated upload)
       const existingProducts = JSON.parse(
         localStorage.getItem("products") || "[]",
       );
-      existingProducts.push(productData);
+      existingProducts.push({ ...productData, uploadId });
       localStorage.setItem("products", JSON.stringify(existingProducts));
 
       // Update user's product count
@@ -293,6 +310,13 @@ const UploadItems: React.FC = () => {
         users[userIndex].products = users[userIndex].products || [];
         users[userIndex].products.push(productData.id);
         localStorage.setItem("users", JSON.stringify(users));
+      }
+
+      // Create or update social profile
+      if (user?.id) {
+        await SocialProfileAI.createOrUpdateProfile(user.id, {
+          username: user.name,
+        });
       }
 
       setUploadResult(productData);
