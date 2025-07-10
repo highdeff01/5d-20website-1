@@ -307,11 +307,12 @@ const AIManagementDashboard: React.FC<AIManagementDashboardProps> = ({
 
       {/* Main Dashboard */}
       <Tabs value={activeTab} onValueChange={setActiveTab}>
-        <TabsList className="grid w-full grid-cols-9">
+        <TabsList className="grid w-full grid-cols-10">
           <TabsTrigger value="overview">Overview</TabsTrigger>
           <TabsTrigger value="testing">AI Testing</TabsTrigger>
           <TabsTrigger value="chat">AI Chat</TabsTrigger>
           <TabsTrigger value="personal">Personal AI</TabsTrigger>
+          <TabsTrigger value="goals">AI Goals</TabsTrigger>
           <TabsTrigger value="image-ai">Image AI</TabsTrigger>
           <TabsTrigger value="style-ai">Style AI</TabsTrigger>
           <TabsTrigger value="repair-ai">Site Repair</TabsTrigger>
@@ -1020,6 +1021,18 @@ const AIManagementDashboard: React.FC<AIManagementDashboardProps> = ({
               </div>
             </CardContent>
           </Card>
+        </TabsContent>
+
+        <TabsContent value="goals" className="space-y-6">
+          <div>
+            {React.createElement(
+              React.lazy(() => import("./AIGoalsManager")),
+              {
+                userId: userId,
+                currentErrors: [], // In production, would detect current errors
+              },
+            )}
+          </div>
         </TabsContent>
 
         <TabsContent value="help" className="space-y-6">
