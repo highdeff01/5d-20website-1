@@ -64,6 +64,7 @@ import GuestDashboard from "./pages/GuestDashboard";
 import UploadItems from "./pages/UploadItems";
 import MemberChat from "./pages/MemberChat";
 import LiveModeToggle from "./components/LiveModeToggle";
+import SystemStatusNotification from "./components/SystemStatusNotification";
 
 // Initialize services
 import AdminAccountService from "./services/AdminAccountService";
@@ -83,6 +84,7 @@ const App = () => (
         <Toaster />
         <Sonner />
         <LiveModeToggle />
+        <SystemStatusNotification />
         <BrowserRouter>
           <Routes>
             <Route path="/" element={<Index />} />
