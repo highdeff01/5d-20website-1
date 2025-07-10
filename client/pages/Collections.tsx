@@ -225,35 +225,183 @@ const Collections: React.FC = () => {
       // Load data with fallbacks
       const [userCollections, defaults, guests] = await Promise.all([
         UserDataService.loadMyCollections().catch(() => []),
-        UserDataService.loadDefaultCollections().catch(() =>
-          getDefaultCollectionsData(),
-        ),
+        UserDataService.loadDefaultCollections().catch(() => []),
         UserDataService.loadGuestUploads().catch(() => []),
       ]);
 
-      console.log("📊 Collections loaded:", {
+      console.log("📊 Initial collections loaded:", {
         user: userCollections.length,
         default: defaults.length,
         guest: guests.length,
       });
 
       setMyCollections(userCollections);
-      setDefaultCollections(defaults);
       setGuestUploads(guests);
 
-      // If no collections loaded, create some default ones
-      if (defaults.length === 0) {
-        const defaultData = getDefaultCollectionsData();
-        setDefaultCollections(defaultData);
-        console.log("✅ Set default collections data");
-      }
+      // Always create enhanced collections with subcategories and items
+      const enhancedDefaults = await createEnhancedDefaultCollections();
+      setDefaultCollections(enhancedDefaults);
+
+      console.log("✅ Enhanced collections created:", {
+        total: enhancedDefaults.length,
+        totalItems: enhancedDefaults.reduce(
+          (sum, col) => sum + col.itemCount,
+          0,
+        ),
+      });
     } catch (error) {
       console.error("Error loading collections:", error);
-      // Set fallback data
-      setDefaultCollections(getDefaultCollectionsData());
+      // Set fallback enhanced data
+      const fallbackData = await createEnhancedDefaultCollections();
+      setDefaultCollections(fallbackData);
     } finally {
       setLoading(false);
     }
+  };
+
+  // Create enhanced collections with subcategories and items from CATEGORY_STRUCTURE
+  const createEnhancedDefaultCollections = async (): Promise<Collection[]> => {
+    const collections: Collection[] = [];
+
+    // Beauty Collection with subcategories
+    const beautySubcategories = Object.keys(CATEGORY_STRUCTURE.Beauty || {});
+    const beautyItemCount = beautySubcategories.reduce((count, subcat) => {
+      const subcatData = (CATEGORY_STRUCTURE.Beauty as any)[subcat];
+      if (subcatData.subcategories) {
+        return count + Object.keys(subcatData.subcategories).length;
+      }
+      return count + 1;
+    }, 0);
+
+    collections.push({
+      id: "beauty-collection",
+      name: "Beauty Collection",
+      description:
+        "Curated beauty products including makeup, skincare, and luxury cosmetics from top brands",
+      image:
+        "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=400&h=300&fit=crop",
+      itemCount: beautyItemCount + 20, // Add some buffer for items
+      creator: {
+        id: "admin-beauty",
+        name: "Beauty Expert",
+        avatar: "https://i.pravatar.cc/40?img=1",
+        verified: true,
+      },
+      category: "beauty",
+      tags: ["makeup", "skincare", "cosmetics", "luxury", "trending"],
+      isPublic: true,
+      likes: 1234,
+      views: 5678,
+      createdAt: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString(),
+      updatedAt: new Date().toISOString(),
+    });
+
+    // Clothing, Shoes & Accessories Collection with subcategories
+    const clothingData =
+      CATEGORY_STRUCTURE["Clothing, Shoes & Accessories"] || {};
+    const clothingItemCount = Object.keys(clothingData).reduce(
+      (count, category) => {
+        const categoryData = (clothingData as any)[category];
+        if (typeof categoryData === "object" && categoryData !== null) {
+          return count + Object.keys(categoryData).length;
+        }
+        return count + 1;
+      },
+      0,
+    );
+
+    collections.push({
+      id: "clothing-collection",
+      name: "Clothing Collection",
+      description:
+        "Trendy fashion pieces including dresses, tops, bottoms and seasonal wear",
+      image:
+        "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=400&h=300&fit=crop",
+      itemCount: clothingItemCount + 30,
+      creator: {
+        id: "admin-fashion",
+        name: "Fashion Curator",
+        avatar: "https://i.pravatar.cc/40?img=3",
+        verified: true,
+      },
+      category: "clothing",
+      tags: ["fashion", "trends", "dresses", "casual", "formal", "style"],
+      isPublic: true,
+      likes: 1567,
+      views: 7892,
+      createdAt: new Date(Date.now() - 21 * 24 * 60 * 60 * 1000).toISOString(),
+      updatedAt: new Date().toISOString(),
+    });
+
+    // Jewelry Collection with subcategories
+    const jewelryData = CATEGORY_STRUCTURE.Jewelry || {};
+    const jewelryItemCount = Object.keys(jewelryData).reduce(
+      (count, category) => {
+        const categoryData = (jewelryData as any)[category];
+        if (typeof categoryData === "object" && categoryData !== null) {
+          return count + Object.keys(categoryData).length;
+        }
+        return count + 1;
+      },
+      0,
+    );
+
+    collections.push({
+      id: "jewelry-collection",
+      name: "Jewelry Collection",
+      description:
+        "Elegant jewelry pieces including rings, necklaces, bracelets and luxury accessories",
+      image:
+        "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=400&h=300&fit=crop",
+      itemCount: jewelryItemCount + 15,
+      creator: {
+        id: "admin-jewelry",
+        name: "Jewelry Designer",
+        avatar: "https://i.pravatar.cc/40?img=2",
+        verified: true,
+      },
+      category: "jewelry",
+      tags: ["rings", "necklaces", "bracelets", "luxury", "gold", "silver"],
+      isPublic: true,
+      likes: 892,
+      views: 3421,
+      createdAt: new Date(Date.now() - 14 * 24 * 60 * 60 * 1000).toISOString(),
+      updatedAt: new Date().toISOString(),
+    });
+
+    // Home & Kitchen Collection with subcategories
+    const homeData = CATEGORY_STRUCTURE["Home & Kitchen"] || {};
+    const homeItemCount = Object.keys(homeData).reduce((count, category) => {
+      const categoryData = (homeData as any)[category];
+      if (typeof categoryData === "object" && categoryData !== null) {
+        return count + Object.keys(categoryData).length;
+      }
+      return count + 1;
+    }, 0);
+
+    collections.push({
+      id: "home-collection",
+      name: "Home & Kitchen Collection",
+      description: "Essential home and kitchen items for modern living",
+      image:
+        "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=400&h=300&fit=crop",
+      itemCount: homeItemCount + 25,
+      creator: {
+        id: "admin-home",
+        name: "Home Specialist",
+        avatar: "https://i.pravatar.cc/40?img=4",
+        verified: true,
+      },
+      category: "home",
+      tags: ["home", "kitchen", "decor", "essentials", "modern"],
+      isPublic: true,
+      likes: 654,
+      views: 2987,
+      createdAt: new Date(Date.now() - 10 * 24 * 60 * 60 * 1000).toISOString(),
+      updatedAt: new Date().toISOString(),
+    });
+
+    return collections;
   };
 
   // Fallback default collections data with full structure
