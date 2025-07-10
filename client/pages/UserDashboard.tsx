@@ -780,6 +780,62 @@ function UserDashboard() {
             </div>
           )}
 
+          {activeTab === "custom-ai" &&
+            currentUser.membershipLevel !== "free" && (
+              <div className="space-y-6">
+                {React.createElement(
+                  React.lazy(() => import("../components/AIModuleBuilder")),
+                  {
+                    userId: currentUser.id,
+                    membershipLevel: currentUser.membershipLevel || "free",
+                    friends: [], // In production, load from friends list
+                  },
+                )}
+              </div>
+            )}
+
+          {activeTab === "page-builder" &&
+            currentUser.membershipLevel !== "free" && (
+              <div className="space-y-6">
+                {React.createElement(
+                  React.lazy(() => import("../components/CustomPageBuilder")),
+                  {
+                    userId: currentUser.id,
+                    membershipLevel: currentUser.membershipLevel || "free",
+                  },
+                )}
+              </div>
+            )}
+
+          {/* Member-only feature notices */}
+          {(activeTab === "custom-ai" || activeTab === "page-builder") &&
+            currentUser.membershipLevel === "free" && (
+              <div className="text-center py-16">
+                <div className="bg-gradient-to-br from-purple-50 to-pink-50 rounded-2xl p-8 max-w-md mx-auto">
+                  <Crown className="w-16 h-16 mx-auto text-purple-400 mb-4" />
+                  <h3 className="text-xl font-semibold text-gray-800 mb-2">
+                    {activeTab === "custom-ai"
+                      ? "Custom AI Builder"
+                      : "Page Builder"}
+                  </h3>
+                  <p className="text-gray-600 mb-4">
+                    {activeTab === "custom-ai"
+                      ? "Create personalized AI assistants to automate your account management, bidding, and social media promotion."
+                      : "Build custom layouts with drag-and-drop product cards, categories, and interactive elements."}
+                  </p>
+                  <p className="text-sm text-gray-500 mb-6">
+                    Available for Member and Premium users
+                  </p>
+                  <Link to="/membership">
+                    <Button className="bg-gradient-to-r from-purple-600 to-pink-600 text-white">
+                      <Crown className="w-4 h-4 mr-2" />
+                      Upgrade to Access
+                    </Button>
+                  </Link>
+                </div>
+              </div>
+            )}
+
           {activeTab === "settings" && (
             <div className="space-y-6">
               {/* Admin Settings */}
