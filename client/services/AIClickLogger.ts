@@ -61,7 +61,7 @@ export interface PageClickStats {
   }>;
 }
 
-class AIClickLogger {
+class AIClickLoggerService {
   private clickEvents: ClickEvent[] = [];
   private pageStats: Map<string, PageClickStats> = new Map();
   private analysisInterval: NodeJS.Timeout | null = null;
@@ -728,5 +728,5 @@ class AIClickLogger {
 }
 
 // Export singleton instance
-export const AIClickLogger = new AIClickLogger();
+export const AIClickLogger = new AIClickLoggerService();
 export default AIClickLogger;
