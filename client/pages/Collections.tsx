@@ -616,22 +616,12 @@ const Collections: React.FC = () => {
           {/* Create Collection Button for authenticated users */}
           {isSignedIn && activeTab === "my" && (
             <div className="p-4 bg-gray-50 border-t">
-              <Button
-                onClick={() => {
-                  // Add create collection logic
-                  const newCollectionData = {
-                    name: "New Collection",
-                    description: "Your new collection",
-                    category: "general",
-                    isPublic: true,
-                  };
-                  createNewCollection(newCollectionData);
-                }}
-                className="w-full sm:w-auto"
-              >
-                <Plus className="w-4 h-4 mr-2" />
-                Create New Collection
-              </Button>
+              <Link to="/upload-items">
+                <Button className="w-full sm:w-auto">
+                  <Plus className="w-4 h-4 mr-2" />
+                  Create New Collection
+                </Button>
+              </Link>
             </div>
           )}
         </div>
@@ -1001,10 +991,47 @@ const Collections: React.FC = () => {
                 Showcase your favorite items and share your style with the
                 community
               </p>
-              <Button variant="secondary" size="lg">
-                <Package className="w-4 h-4 mr-2" />
-                Create Collection
-              </Button>
+              <Link to="/upload-items">
+                <Button variant="secondary" size="lg">
+                  <Package className="w-4 h-4 mr-2" />
+                  Create Collection
+                </Button>
+              </Link>
+            </CardContent>
+          </Card>
+        </section>
+      )}
+
+      {/* Guest Create Collection CTA */}
+      {!user && (
+        <section className="container mx-auto px-6 pb-12">
+          <Card className="bg-gradient-to-r from-purple-600 to-pink-600 text-white">
+            <CardContent className="p-8 text-center">
+              <h2 className="text-2xl font-bold mb-4">
+                Want to Create Collections?
+              </h2>
+              <p className="text-purple-100 mb-6">
+                Sign up to create collections, upload products, and connect with
+                other sellers
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                <Link to="/auth">
+                  <Button variant="secondary" size="lg">
+                    <Package className="w-4 h-4 mr-2" />
+                    Sign Up - Full Features
+                  </Button>
+                </Link>
+                <Link to="/guest-upload">
+                  <Button
+                    variant="outline"
+                    size="lg"
+                    className="text-white border-white hover:bg-white hover:text-purple-600"
+                  >
+                    <Zap className="w-4 h-4 mr-2" />
+                    Quick Upload (Guest)
+                  </Button>
+                </Link>
+              </div>
             </CardContent>
           </Card>
         </section>
