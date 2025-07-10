@@ -572,7 +572,10 @@ const CollectionDetail: React.FC = () => {
         }
         setFavoriteStates(favStates);
       } catch (fallbackError) {
-        console.error("Fallback favorites initialization failed:", fallbackError);
+        console.error(
+          "Fallback favorites initialization failed:",
+          fallbackError,
+        );
       }
     }
   };
@@ -663,7 +666,6 @@ const CollectionDetail: React.FC = () => {
         [itemId]: !currentState,
       }));
     }
-  };
   };
 
   // Handle collection-wide favorites
