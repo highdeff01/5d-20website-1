@@ -54,6 +54,7 @@ import SourcingManager from "@/components/SourcingManager";
 import BackToTop from "@/components/BackToTop";
 import AuthGuard from "@/components/AuthGuard";
 import AIDashboard from "@/components/AIDashboard";
+import SocialMediaMonitor from "@/components/SocialMediaMonitor";
 
 function UserDashboard() {
   const navigate = useNavigate();
@@ -183,6 +184,7 @@ function UserDashboard() {
     { id: "products", label: "My Products", icon: Package },
     { id: "sales", label: "Sales", icon: DollarSign },
     { id: "sourcing", label: "Sourcing & Reselling", icon: TrendingUp },
+    { id: "social", label: "Social Media", icon: Users },
     { id: "profile", label: "Profile", icon: User },
     { id: "ai-dashboard", label: "AI Dashboard", icon: Brain },
     { id: "settings", label: "Settings", icon: Settings },
@@ -735,6 +737,12 @@ function UserDashboard() {
                   </div>
                 </CardContent>
               </Card>
+            </div>
+          )}
+
+          {activeTab === "social" && (
+            <div>
+              <SocialMediaMonitor userId={currentUser.id} />
             </div>
           )}
 
