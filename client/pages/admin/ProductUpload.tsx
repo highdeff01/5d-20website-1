@@ -156,7 +156,7 @@ export default function ProductUpload() {
   const { cartItems, updateQuantity, removeItem, handleCheckout } =
     useShoppingCart();
 
-  const { currentUser, isSignedIn, addProduct } = useUserAuth();
+  const { currentUser, isSignedIn } = useUserAuth();
 
   // Scroll to top on page load
   useEffect(() => {
@@ -279,7 +279,7 @@ export default function ProductUpload() {
           bag: "👜",
           belt: "👔",
           scarf: "🧣",
-          sunglasses: "🕶️",
+          sunglasses: "🕶���",
           wallet: "💳",
         },
       },
@@ -4667,7 +4667,7 @@ export default function ProductUpload() {
       const successDiv = document.createElement("div");
       successDiv.innerHTML = `
         <div style="position: fixed; top: 20px; right: 20px; background: #10B981; color: white; padding: 16px 24px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); z-index: 10000; max-width: 400px;">
-          <div style="font-weight: bold; margin-bottom: 8px;">✅ Product Uploaded Successfully!</div>
+          <div style="font-weight: bold; margin-bottom: 8px;">�� Product Uploaded Successfully!</div>
           <div style="font-size: 14px; opacity: 0.9;">${formData.name}</div>
           <div style="font-size: 12px; margin-top: 8px;">Your product is now live and available for purchase!</div>
         </div>
