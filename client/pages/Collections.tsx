@@ -943,44 +943,15 @@ const Collections: React.FC = () => {
                 className="transition-all hover:shadow-md"
               >
                 {category.charAt(0).toUpperCase() + category.slice(1)}
-                {category !== "all" && (
-                  <Badge variant="secondary" className="ml-2 text-xs">
-                    {sortedCollections.filter(c =>
-                      category === "all" || c.category.toLowerCase().includes(category)
-                    ).length}
-                  </Badge>
-                )}
               </Button>
             ))}
           </div>
-        </div>
 
-        {/* Quick Action Hint */}
-        <div className="text-center text-sm text-gray-500 mb-4">
-          💡 Tip: Click a category above to smoothly navigate to products
-        </div>
-      </div>
-
-      {/* Collections Content */}
-      <section className="container mx-auto px-6 pb-8">
-        <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-6">
-          <div className="flex items-center justify-between mb-6">
-            <h2 className="text-2xl font-bold text-gray-800">
-              {selectedCategory === "all"
-                ? `All Collections (${sortedCollections.length})`
-                : `${selectedCategory.charAt(0).toUpperCase() + selectedCategory.slice(1)} Collections`
-              }
-            </h2>
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={scrollToProducts}
-              className="text-purple-600 hover:text-purple-800"
-            >
-              <Package className="w-4 h-4 mr-2" />
-              View Products
-            </Button>
+          {/* Quick Action Hint */}
+          <div className="text-center text-sm text-gray-500 mt-4">
+            💡 Tip: Click a category above to smoothly navigate to products
           </div>
+        </div>
           </div>
         </div>
         {/* Featured Collection - Lilly's Fashion Couture */}
