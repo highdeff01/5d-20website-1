@@ -15,10 +15,13 @@ import {
   Star,
   Filter,
   Search,
+  Folder,
+  ChevronRight,
 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { useUserAuth } from "@/hooks/useUserAuth";
 import UserDataService from "@/services/UserDataService";
+import { CATEGORY_STRUCTURE } from "@/data/productDatabase";
 
 interface CollectionItem {
   id: string;
