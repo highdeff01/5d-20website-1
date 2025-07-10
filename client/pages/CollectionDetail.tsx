@@ -105,11 +105,16 @@ const CollectionDetail: React.FC = () => {
         // Get items for this collection based on category
         const collectionItems = getCollectionItems(foundCollection);
 
+        // Get subcategories if available in the category structure
+        const subcategories = getSubcategories(foundCollection);
+
         setCollection({
           ...foundCollection,
           items: collectionItems,
           itemCount: collectionItems.length,
           views: foundCollection.views + 1, // Increment view count
+          isHierarchical: subcategories.length > 0,
+          subcategories: subcategories,
         });
 
         // Update view count in storage
