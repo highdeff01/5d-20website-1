@@ -6,6 +6,7 @@ export interface User {
   id: string;
   name: string;
   email: string;
+  username: string;
   phone?: string;
   address?: string;
   membershipLevel: "free" | "member" | "premium";
@@ -14,6 +15,7 @@ export interface User {
   totalPurchases: number;
   salesCount: number;
   purchaseCount: number;
+  productCount: number;
   rating: number;
   favoriteProducts: string[];
   favoriteUsers: string[];
