@@ -563,14 +563,12 @@ function UserDashboard() {
               {/* Product Categories */}
               <UserProductCategories userId={currentUser.id} maxCategories={6} />
 
-          {/* AI Suggestions */}
-          <div className="mb-8">
-            <AISuggestions
-              userId={currentUser.id}
-              showInline={true}
-              maxItems={5}
-            />
-          </div>
+              {/* AI Suggestions */}
+              <AISuggestions
+                userId={currentUser.id}
+                showInline={true}
+                maxItems={5}
+              />
 
           {/* Recent Activity */}
           <Card className="bg-white/90 backdrop-blur-sm border-0 shadow-xl">
