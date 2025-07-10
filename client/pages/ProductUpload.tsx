@@ -23,6 +23,8 @@ import {
 import { Link } from "react-router-dom";
 import { useUserAuth } from "../hooks/useUserAuth";
 import AuthGuard from "../components/AuthGuard";
+import AIContentAnalyzer from "../services/AIContentAnalyzer";
+import UserNotificationService from "../services/UserNotificationService";
 
 interface ProductImage {
   id: string;
