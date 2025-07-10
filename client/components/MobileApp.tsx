@@ -170,8 +170,36 @@ export default function MobileApp({ isOpen, onClose }: MobileAppProps) {
     { id: "beauty", name: "Beauty", icon: "💄", link: "/shop/beauty" },
   ];
 
+  // Initialize favorites state
+  useState(() => {
+    const initializeFavorites = () => {
+      const userId = currentUser?.id;
+      const favorites = FavoritesService.getFavorites(userId);
+      const favStates: Record<string, boolean> = {};
+      favorites.forEach((productId) => {
+        favStates[productId] = true;
+      });
+      setFavoriteStates(favStates);
+    };
+    initializeFavorites();
+  });
+
   const handleAddToCart = (product: any) => {
     addToCart(product);
+  };
+
+  const handleToggleFavorite = (productId: string, sellerId?: string) => {
+    const userId = currentUser?.id;
+    const isNowFavorited = FavoritesService.toggleFavorite(
+      productId,
+      userId,
+      sellerId,
+    );
+
+    setFavoriteStates((prev) => ({
+      ...prev,
+      [productId]: isNowFavorited,
+    }));
   };
 
   const renderStars = (rating: number) => {
