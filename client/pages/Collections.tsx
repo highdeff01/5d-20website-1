@@ -1175,6 +1175,40 @@ const Collections: React.FC = () => {
           </div>
         )}
 
+        {/* Upload Products Section */}
+        {user && (
+          <div className="bg-gradient-to-r from-purple-50 to-blue-50 rounded-2xl p-6 mb-8 border border-purple-200">
+            <div className="text-center space-y-4">
+              <h3 className="text-xl font-bold text-gray-800">
+                🚀 Quick Actions
+              </h3>
+              <p className="text-gray-600">
+                Manage your collections and upload new products
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                <Link to="/upload-items">
+                  <Button className="bg-gradient-to-r from-purple-600 to-pink-600 text-white">
+                    <Plus className="w-4 h-4 mr-2" />
+                    Upload Products
+                  </Button>
+                </Link>
+                <Link to="/dashboard">
+                  <Button variant="outline">
+                    <Settings className="w-4 h-4 mr-2" />
+                    Go to Dashboard
+                  </Button>
+                </Link>
+                <Link to="/guest-upload">
+                  <Button variant="outline">
+                    <Zap className="w-4 h-4 mr-2" />
+                    Quick Upload
+                  </Button>
+                </Link>
+              </div>
+            </div>
+          </div>
+        )}
+
         {/* Guest Uploads Section */}
         {(activeTab === "all" || activeTab === "guests") && (
           <div className="space-y-4">
