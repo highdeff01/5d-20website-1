@@ -92,6 +92,8 @@ const App = () => (
             <Route path="/admin/database" element={<DatabaseSettings />} />
             <Route path="/admin/messages" element={<AIMessages />} />
             <Route path="/admin/ai-content" element={<AIContentManagement />} />
+            <Route path="/admin/analytics" element={<AnalyticsDashboard />} />
+            <Route path="/analytics" element={<AnalyticsDashboard />} />
             <Route path="/admin/test" element={<SystemTest />} />
             <Route path="/admin/system-tester" element={<SystemTester />} />
             <Route path="/admin/system-fixer" element={<SystemFixer />} />
