@@ -42,6 +42,7 @@ import CollectionEngagementDisplay from "../components/CollectionEngagementDispl
 import { LivePageValidationAI } from "../services/LivePageValidationAI";
 import LiveValidationStatus from "../components/LiveValidationStatus";
 import AIAutoFixService from "../services/AIAutoFixService";
+import AIAutoFixNotifications from "../components/AIAutoFixNotifications";
 
 interface Collection {
   id: string;
