@@ -662,8 +662,11 @@ export default function MobileApp({ isOpen, onClose }: MobileAppProps) {
                   size="sm"
                   variant="secondary"
                   className="absolute top-2 right-2 h-8 w-8 p-0"
+                  onClick={() => handleToggleFavorite(product.id)}
                 >
-                  <Heart className="w-4 h-4" />
+                  <Heart
+                    className={`w-4 h-4 ${favoriteStates[product.id] ? "fill-red-500 text-red-500" : "text-gray-600"}`}
+                  />
                 </Button>
               </div>
               <div className="p-3">
