@@ -74,6 +74,65 @@ export interface Sale {
   contactInfo: any;
 }
 
+// Function to ensure admin account exists
+const ensureAdminAccount = () => {
+  try {
+    const users = JSON.parse(localStorage.getItem("users") || "[]");
+    const adminExists = users.find(
+      (u: any) => u.email === "haynes.d1993@yahoo.com",
+    );
+
+    if (!adminExists) {
+      const adminUser = {
+        id: "admin_haynes_d1993",
+        name: "Daniel Haynes",
+        email: "haynes.d1993@yahoo.com",
+        username: "dan_haynes_admin",
+        phone: "",
+        address: "",
+        membershipLevel: "premium",
+        memberSince: new Date().toISOString(),
+        totalSales: 0,
+        totalPurchases: 0,
+        salesCount: 0,
+        purchaseCount: 0,
+        productCount: 0,
+        rating: 5.0,
+        favoriteProducts: [],
+        favoriteUsers: [],
+        profileImage:
+          "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face",
+        avatar:
+          "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face",
+        bio: "Head Administrator - Platform Owner and Developer",
+        joinDate: new Date().toISOString(),
+        lastActive: new Date().toISOString(),
+        status: "active",
+        verified: true,
+        isAdmin: true,
+        adminLevel: "super_admin",
+        paymentInfo: {
+          paypalEmail: "haynes.d1993@yahoo.com",
+          cashAppTag: "$DanHaynes",
+        },
+      };
+
+      users.push(adminUser);
+      localStorage.setItem("users", JSON.stringify(users));
+      console.log("Admin account created: Daniel Haynes");
+    } else {
+      // Update existing admin properties
+      adminExists.isAdmin = true;
+      adminExists.adminLevel = "super_admin";
+      adminExists.verified = true;
+      localStorage.setItem("users", JSON.stringify(users));
+      console.log("Admin account updated: Daniel Haynes");
+    }
+  } catch (error) {
+    console.error("Error ensuring admin account:", error);
+  }
+};
+
 export function useUserAuth() {
   const [currentUser, setCurrentUser] = useState<User | null>(null);
   const [isSignedIn, setIsSignedIn] = useState(false);
@@ -84,10 +143,13 @@ export function useUserAuth() {
 
   // Load data from localStorage on init
   useEffect(() => {
+    // Ensure admin account exists first
+    ensureAdminAccount();
+
     const savedUser = localStorage.getItem("currentUser");
-    const savedUsers = localStorage.getItem("allUsers");
-    const savedProducts = localStorage.getItem("allProducts");
-    const savedSales = localStorage.getItem("allSales");
+    const savedUsers = localStorage.getItem("users"); // Fixed: should be "users" not "allUsers"
+    const savedProducts = localStorage.getItem("products"); // Fixed: should be "products"
+    const savedSales = localStorage.getItem("sales"); // Fixed: should be "sales"
 
     if (savedUser) {
       const user = JSON.parse(savedUser);
@@ -96,7 +158,8 @@ export function useUserAuth() {
     }
 
     if (savedUsers) {
-      setAllUsers(JSON.parse(savedUsers));
+      const users = JSON.parse(savedUsers);
+      setAllUsers(users);
     }
 
     if (savedProducts) {
