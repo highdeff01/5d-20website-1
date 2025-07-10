@@ -72,6 +72,12 @@ const Collections: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [aiRecommendations, setAiRecommendations] = useState<string[]>([]);
   const [sessionData, setSessionData] = useState<any>(null);
+  const [selectedProduct, setSelectedProduct] = useState<any>(null);
+  const [showProductPopout, setShowProductPopout] = useState(false);
+  const [favoriteStates, setFavoriteStates] = useState<Record<string, boolean>>(
+    {},
+  );
+  const [cartNotifications, setCartNotifications] = useState<string[]>([]);
 
   const categories = [
     "all",
