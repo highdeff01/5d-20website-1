@@ -222,12 +222,37 @@ const Collections: React.FC = () => {
     try {
       setLoading(true);
 
-      // Load data with fallbacks
-      const [userCollections, defaults, guests] = await Promise.all([
-        UserDataService.loadMyCollections().catch(() => []),
-        UserDataService.loadDefaultCollections().catch(() => []),
-        UserDataService.loadGuestUploads().catch(() => []),
-      ]);
+      // Load user collections (if user exists)
+      let userCollections: Collection[] = [];
+      if (user?.id) {
+        try {
+          userCollections = await UserDataService.getUserCollections(user.id);
+        } catch (error) {
+          console.log("No user collections found, using empty array");
+          userCollections = [];
+        }
+      }
+
+      // Load default collections
+      let defaults: Collection[] = [];
+      try {
+        defaults = await UserDataService.loadDefaultCollections();
+      } catch (error) {
+        console.log(
+          "Default collections service unavailable, creating enhanced collections",
+        );
+        defaults = [];
+      }
+
+      // Load guest uploads from localStorage fallback
+      let guests: any[] = [];
+      try {
+        const storedGuests = localStorage.getItem("guestUploads");
+        guests = storedGuests ? JSON.parse(storedGuests) : [];
+      } catch (error) {
+        console.log("No guest uploads found");
+        guests = [];
+      }
 
       console.log("📊 Initial collections loaded:", {
         user: userCollections.length,
