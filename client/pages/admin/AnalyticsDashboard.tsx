@@ -606,6 +606,9 @@ const AnalyticsDashboard: React.FC = () => {
             </div>
           </div>
         )}
+
+        {/* User Analytics Tab */}
+        {activeTab === "useranalytics" && <UserAnalyticsTab />}
       </div>
     </div>
   );
