@@ -692,6 +692,20 @@ const Collections: React.FC = () => {
 
                   <p className="text-gray-600 text-sm mb-3 line-clamp-2">
                     {collection.description}
+                    {(() => {
+                      const categoryData =
+                        CATEGORY_STRUCTURE[
+                          collection.name as keyof typeof CATEGORY_STRUCTURE
+                        ];
+                      const subcategoryCount = categoryData
+                        ? Object.keys(categoryData).length
+                        : 0;
+                      return subcategoryCount > 0 ? (
+                        <span className="block text-purple-600 text-xs mt-1 font-medium">
+                          🗂️ Browse {subcategoryCount} organized categories
+                        </span>
+                      ) : null;
+                    })()}
                   </p>
 
                   {/* Creator */}
