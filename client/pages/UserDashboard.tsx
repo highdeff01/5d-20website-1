@@ -50,6 +50,7 @@ import { useUserAuth } from "@/hooks/useUserAuth";
 import AISuggestions from "@/components/AISuggestions";
 import UserNotificationService from "@/services/UserNotificationService";
 import UserProductCategories from "@/components/UserProductCategories";
+import SourcingManager from "@/components/SourcingManager";
 import BackToTop from "@/components/BackToTop";
 import AuthGuard from "@/components/AuthGuard";
 
