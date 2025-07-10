@@ -557,7 +557,7 @@ function Index() {
               <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-pink-200">
                 <div className="flex items-center space-x-4 mb-4">
                   <div className="w-12 h-12 bg-gradient-to-br from-pink-500 to-purple-500 rounded-xl flex items-center justify-center text-2xl">
-                    ����
+                    💍
                   </div>
                   <div>
                     <h3 className="text-xl font-bold text-pink-800">
