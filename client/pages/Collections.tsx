@@ -122,6 +122,8 @@ const Collections: React.FC = () => {
 
   useEffect(() => {
     loadCollections();
+    initializeAIAutoFix();
+    loadCartCount();
   }, []);
 
   useEffect(() => {
@@ -129,6 +131,28 @@ const Collections: React.FC = () => {
       initializeFavorites();
     }
   }, [user]);
+
+  // Initialize AI Auto-Fix Service
+  const initializeAIAutoFix = async () => {
+    try {
+      const autoFix = AIAutoFixService.getInstance();
+      await autoFix.initialize();
+      setAiAutoFix(autoFix);
+      console.log("✅ AI Auto-Fix Service initialized");
+    } catch (error) {
+      console.error("Error initializing AI Auto-Fix:", error);
+    }
+  };
+
+  // Load cart item count
+  const loadCartCount = async () => {
+    try {
+      const cart = await EnhancedShoppingCartService.getCart();
+      setCartItemCount(cart.items?.length || 0);
+    } catch (error) {
+      console.error("Error loading cart count:", error);
+    }
+  };
 
   useEffect(() => {
     const updateCollections = async () => {
