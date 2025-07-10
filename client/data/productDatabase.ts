@@ -149,16 +149,23 @@ export const CATEGORY_STRUCTURE = {
 
 // Template image URLs for different product categories
 export const TEMPLATE_IMAGES = {
+  // Main Collections
+  Beauty:
+    "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=600&h=400&fit=crop",
+  "Clothing, Shoes & Accessories":
+    "https://images.unsplash.com/photo-1445205170230-053b83016050?w=600&h=400&fit=crop",
+  "Home & Kitchen":
+    "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=600&h=400&fit=crop",
+  Jewelry:
+    "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=600&h=400&fit=crop",
+
+  // Legacy compatibility
   "Fashion Accessories":
     "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=600&h=400&fit=crop",
   "Body Care":
     "https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=600&h=400&fit=crop",
-  Beauty:
-    "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=600&h=400&fit=crop",
   Clothing:
     "https://images.unsplash.com/photo-1445205170230-053b83016050?w=600&h=400&fit=crop",
-  Jewelry:
-    "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=600&h=400&fit=crop",
   Bags: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&h=400&fit=crop",
   Accessories:
     "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=600&h=400&fit=crop",
