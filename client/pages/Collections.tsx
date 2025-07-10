@@ -952,8 +952,7 @@ const Collections: React.FC = () => {
             💡 Tip: Click a category above to smoothly navigate to products
           </div>
         </div>
-          </div>
-        </div>
+      </section>
         {/* Featured Collection - Lilly's Fashion Couture */}
         <div className="mb-8">
           <div className="flex items-center justify-between mb-4">
