@@ -41,6 +41,8 @@ class AIAutoFixService {
   private fixAttempts: FixAttempt[] = [];
   private isMonitoring = false;
   private adminNotifications: string[] = [];
+  private centralCommand: any = null;
+  private agentId = "auto-fix-001";
 
   static getInstance(): AIAutoFixService {
     if (!AIAutoFixService.instance) {
@@ -51,8 +53,175 @@ class AIAutoFixService {
 
   async initialize() {
     console.log("🤖 AI Auto-Fix Service: Initializing...");
+
+    // Connect to Central Command
+    await this.connectToCentralCommand();
+
     this.startMonitoring();
     await this.scanCurrentPage();
+
+    // Register with Central Command
+    await this.registerWithCentral();
+  }
+
+  private async connectToCentralCommand() {
+    try {
+      const { default: AICentralCommand } = await import("./AICentralCommand");
+      this.centralCommand = AICentralCommand.getInstance();
+      await this.centralCommand.initialize();
+
+      // Listen for messages from Central Command
+      this.centralCommand.addEventListener(
+        "ai-message",
+        (event: CustomEvent) => {
+          this.handleCentralMessage(event.detail);
+        },
+      );
+
+      // Listen for agent-specific messages
+      this.centralCommand.addEventListener(
+        `agent-${this.agentId}-message`,
+        (event: CustomEvent) => {
+          this.handleDirectMessage(event.detail);
+        },
+      );
+
+      console.log("✅ AI Auto-Fix: Connected to Central Command");
+    } catch (error) {
+      console.error("Error connecting to Central Command:", error);
+    }
+  }
+
+  private async registerWithCentral() {
+    if (!this.centralCommand) return;
+
+    await this.centralCommand.registerAgent({
+      id: this.agentId,
+      name: "Auto Fix Agent",
+      type: "auto-fix",
+      status: "active",
+      capabilities: [
+        "dom-manipulation",
+        "error-fixing",
+        "ui-enhancement",
+        "code-injection",
+        "favorites-fix",
+        "cart-integration",
+        "data-loading-fix",
+      ],
+    });
+  }
+
+  private async handleCentralMessage(message: any) {
+    console.log("📨 AI Auto-Fix: Received central message:", message.type);
+
+    if (message.content?.type === "collaboration-request") {
+      await this.handleCollaborationRequest(message);
+    }
+  }
+
+  private async handleDirectMessage(message: any) {
+    console.log(
+      "📧 AI Auto-Fix: Received direct message:",
+      message.content?.action,
+    );
+
+    switch (message.content?.action) {
+      case "execute-task":
+        await this.executeTask(message.content.task);
+        break;
+      case "collaborate":
+        await this.collaborateOnTask(message.content.taskId);
+        break;
+      case "validate-fix":
+        await this.validateFix(message.content.fixId);
+        break;
+    }
+  }
+
+  private async executeTask(task: any) {
+    console.log(`🎯 AI Auto-Fix: Executing task ${task.id}`);
+
+    try {
+      let result = false;
+
+      switch (task.type) {
+        case "fix-ui-issue":
+          result = await this.handleUIFix(task.data);
+          break;
+        case "fix-error":
+          result = await this.handleErrorFix(task.data);
+          break;
+        case "fix-favorites":
+          result = await this.fixFavoritesFunctionality();
+          break;
+        case "fix-cart":
+          result = await this.addShoppingCartComponent();
+          break;
+        case "fix-data-loading":
+          result = await this.fixCollectionsLoading();
+          break;
+      }
+
+      // Report results back to Central Command
+      await this.reportTaskResult(task.id, result);
+    } catch (error) {
+      console.error("Error executing task:", error);
+      await this.reportTaskResult(task.id, false, error.message);
+    }
+  }
+
+  private async reportTaskResult(
+    taskId: string,
+    success: boolean,
+    error?: string,
+  ) {
+    if (!this.centralCommand) return;
+
+    await this.centralCommand.logToDatabase({
+      type: "result",
+      agentId: this.agentId,
+      data: {
+        taskId,
+        success,
+        error,
+        timestamp: new Date(),
+        location: window.location.pathname,
+      },
+      metadata: {
+        page: window.location.pathname,
+      },
+    });
+
+    // Send result back to Central Command
+    await this.centralCommand.sendMessage({
+      from: this.agentId,
+      to: "central",
+      type: "response",
+      content: {
+        action: "task-completed",
+        taskId,
+        success,
+        error,
+      },
+      priority: 5,
+      requiresResponse: false,
+    });
+  }
+
+  private async collaborateOnTask(taskId: string) {
+    console.log(`🤝 AI Auto-Fix: Collaborating on task ${taskId}`);
+
+    // Request collaboration from other agents
+    const collaborators = await this.centralCommand.requestCollaboration(
+      taskId,
+      this.agentId,
+      ["validation", "monitoring", "prediction"],
+    );
+
+    console.log(
+      `🤝 Found ${collaborators.length} collaborators for task ${taskId}`,
+    );
   }
 
   private startMonitoring() {
@@ -493,7 +662,7 @@ ${issue.testResults ? `Test Results: ${issue.testResults.passed ? "✅ PASSED" :
       JSON.stringify(existingNotifications),
     );
 
-    console.log("📢 AI Auto-Fix: Admin notification sent:", notification);
+    console.log("�� AI Auto-Fix: Admin notification sent:", notification);
   }
 
   async applyFix(issueId: string): Promise<boolean> {
