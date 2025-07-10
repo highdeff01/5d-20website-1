@@ -43,9 +43,10 @@ const AICollaborationStatus: React.FC<AICollaborationStatusProps> = ({
 
   const initializeConnection = async () => {
     try {
-      const { default: AICentralCommand } = await import(
+      const AICentralCommandModule = await import(
         "../services/AICentralCommand"
       );
+      const AICentralCommand = AICentralCommandModule.default;
       const central = AICentralCommand.getInstance();
 
       // Listen for real-time updates
