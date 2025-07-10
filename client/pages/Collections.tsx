@@ -36,6 +36,7 @@ import FavoritesService from "../services/FavoritesService";
 import ProductPopout from "../components/ProductPopout";
 import { aiLikesViewsTracker } from "../services/AILikesViewsTracker";
 import { AIClickLogger } from "../services/AIClickLogger";
+import { CollectionItemCounter } from "../services/CollectionItemCounter";
 
 interface Collection {
   id: string;
@@ -332,7 +333,7 @@ const Collections: React.FC = () => {
   };
 
   // Get all collections based on active tab
-  const getAllCollections = (): Collection[] => {
+  const getAllCollections = async (): Promise<Collection[]> => {
     let collections: Collection[] = [];
 
     switch (activeTab) {
@@ -373,43 +374,60 @@ const Collections: React.FC = () => {
     }
 
     // Update item counts based on actual product data
-    return updateCollectionItemCounts(collections);
+    return await updateCollectionItemCounts(collections);
   };
 
   // Update collection item counts based on actual data
-  const updateCollectionItemCounts = (
+  const updateCollectionItemCounts = async (
     collections: Collection[],
-  ): Collection[] => {
-    if (!allProducts) return collections;
+  ): Promise<Collection[]> => {
+    const updatedCollections = await Promise.all(
+      collections.map(async (collection) => {
+        try {
+          // Get accurate count from CollectionItemCounter
+          const actualCount =
+            await CollectionItemCounter.getRealTimeCollectionCount(
+              collection.name,
+            );
 
-    return collections.map((collection) => {
-      // Category mapping for counting items
-      const categoryMap: { [key: string]: string[] } = {
-        jewelry: ["Jewelry"],
-        clothing: ["Clothing"],
-        beauty: ["Beauty"],
-        shoes: ["Shoes"],
-        accessories: ["Accessories"],
-        home: ["Home"],
-      };
+          return {
+            ...collection,
+            itemCount: actualCount,
+          };
+        } catch (error) {
+          console.error(`Error getting count for ${collection.name}:`, error);
 
-      const categories = categoryMap[collection.category?.toLowerCase()] || [
-        collection.category,
-      ];
+          // Fallback to original logic
+          const categoryMap: { [key: string]: string[] } = {
+            jewelry: ["Jewelry"],
+            clothing: ["Clothing"],
+            beauty: ["Beauty"],
+            shoes: ["Shoes"],
+            accessories: ["Accessories"],
+            home: ["Home"],
+          };
 
-      // Count items in this category
-      const itemCount = allProducts.filter(
-        (product) =>
-          categories.includes(product.category) ||
-          (collection.items &&
-            collection.items.some((item) => item.id === product.id)),
-      ).length;
+          const categories = categoryMap[
+            collection.category?.toLowerCase()
+          ] || [collection.category];
 
-      return {
-        ...collection,
-        itemCount: Math.max(itemCount, collection.items?.length || 0),
-      };
-    });
+          const itemCount =
+            allProducts?.filter(
+              (product) =>
+                categories.includes(product.category) ||
+                (collection.items &&
+                  collection.items.some((item) => item.id === product.id)),
+            ).length || 0;
+
+          return {
+            ...collection,
+            itemCount: Math.max(itemCount, collection.items?.length || 0),
+          };
+        }
+      }),
+    );
+
+    return updatedCollections;
   };
 
   // Legacy method for compatibility - now redirects to new logic
@@ -423,31 +441,58 @@ const Collections: React.FC = () => {
     setLoading(false);
   };
 
-  const filteredCollections = getAllCollections().filter((collection) => {
-    const matchesSearch = collection.name
-      .toLowerCase()
-      .includes(searchQuery.toLowerCase());
-    const matchesCategory =
-      selectedCategory === "all" || collection.category === selectedCategory;
-    return matchesSearch && matchesCategory;
-  });
+  const [sortedCollections, setSortedCollections] = useState<Collection[]>([]);
 
-  const sortedCollections = [...filteredCollections].sort((a, b) => {
-    switch (sortBy) {
-      case "newest":
-        return (
-          new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime()
-        );
-      case "popular":
-        return b.likes - a.likes;
-      case "views":
-        return b.views - a.views;
-      case "items":
-        return b.itemCount - a.itemCount;
-      default:
-        return 0;
-    }
-  });
+  // Update collections when filters change
+  useEffect(() => {
+    const updateCollections = async () => {
+      try {
+        const allCollections = await getAllCollections();
+
+        const filtered = allCollections.filter((collection) => {
+          const matchesSearch = collection.name
+            .toLowerCase()
+            .includes(searchQuery.toLowerCase());
+          const matchesCategory =
+            selectedCategory === "all" ||
+            collection.category === selectedCategory;
+          return matchesSearch && matchesCategory;
+        });
+
+        const sorted = [...filtered].sort((a, b) => {
+          switch (sortBy) {
+            case "newest":
+              return (
+                new Date(b.updatedAt).getTime() -
+                new Date(a.updatedAt).getTime()
+              );
+            case "popular":
+              return b.likes - a.likes;
+            case "views":
+              return b.views - a.views;
+            case "items":
+              return b.itemCount - a.itemCount;
+            default:
+              return 0;
+          }
+        });
+
+        setSortedCollections(sorted);
+      } catch (error) {
+        console.error("Error updating collections:", error);
+      }
+    };
+
+    updateCollections();
+  }, [
+    activeTab,
+    searchQuery,
+    selectedCategory,
+    sortBy,
+    myCollections,
+    defaultCollections,
+    guestUploads,
+  ]);
 
   if (loading) {
     return (
@@ -753,8 +798,7 @@ const Collections: React.FC = () => {
                     }}
                   />
                   <div className="absolute top-2 right-2 bg-white/90 backdrop-blur rounded-full px-2 py-1 text-xs font-medium">
-                    {collection.itemCount || Math.floor(Math.random() * 50) + 1}{" "}
-                    items
+                    {collection.itemCount} items
                   </div>
                   {(() => {
                     // Check if this collection has subcategories in CATEGORY_STRUCTURE
