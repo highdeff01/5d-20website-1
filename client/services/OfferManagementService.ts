@@ -234,9 +234,6 @@ class OfferManagementService {
       };
     }
   }
-          message: `Your offer of $${offer.offeredPrice} for ${offer.itemName} was accepted!`,
-          toUserId: offer.fromUser.id,
-        });
       } else if (response === "decline") {
         offer.status = "declined";
         offer.responseMessage =
