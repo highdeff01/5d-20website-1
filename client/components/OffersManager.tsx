@@ -1,722 +1,576 @@
-import { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { Badge } from "@/components/ui/badge";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import {
-  Eye,
-  Send,
   DollarSign,
-  Package,
-  Star,
-  Users,
-  Gift,
-  Target,
-  Search,
-  Filter,
-  Clock,
-  CheckCircle,
+  Check,
   X,
   MessageSquare,
-  Calendar,
-  RefreshCw,
-  TrendingUp,
+  Clock,
+  TrendingDown,
+  User,
+  Star,
   AlertCircle,
-  Crown,
-  Heart,
-  ArrowRight,
+  CheckCircle,
+  Bot,
+  Eye,
+  Package,
+  Send,
 } from "lucide-react";
-import { Link } from "react-router-dom";
+import { useUserAuth } from "../hooks/useUserAuth";
+import OfferManagementService from "../services/OfferManagementService";
+import LiveAIOfferMonitoring from "../services/LiveAIOfferMonitoring";
 
 interface Offer {
   id: string;
-  productId: string;
-  productName: string;
-  productImage: string;
-  buyerName: string;
-  sellerName: string;
-  offerAmount: number;
+  itemId: string;
+  itemName: string;
+  itemImage: string;
   originalPrice: number;
+  offeredPrice: number;
+  fromUser: {
+    id: string;
+    name: string;
+    email: string;
+    avatar?: string;
+    verified: boolean;
+  };
+  toUser: {
+    id: string;
+    name: string;
+    email: string;
+    avatar?: string;
+    verified: boolean;
+  };
   message: string;
   status: "pending" | "accepted" | "declined" | "countered" | "expired";
-  timestamp: string;
+  createdAt: string;
   expiresAt: string;
-  buyerType: "member" | "regular";
-  counterOffer?: number;
-  responses: number;
-}
-
-interface Product {
-  id: string;
-  name: string;
-  price: number;
-  image: string;
-  category: string;
-  seller: string;
-  totalOffers: number;
-  activeOffers: number;
-  highestOffer: number;
-  views: number;
-  likes: number;
-}
-
-export default function OffersManager() {
-  const [selectedTab, setSelectedTab] = useState<
-    "received" | "sent" | "products"
-  >("received");
-  const [searchQuery, setSearchQuery] = useState("");
-  const [statusFilter, setStatusFilter] = useState<string>("all");
-  const [showOfferModal, setShowOfferModal] = useState(false);
-  const [selectedOffer, setSelectedOffer] = useState<Offer | null>(null);
-  const [counterOfferAmount, setCounterOfferAmount] = useState("");
-
-  // Mock data for received offers
-  const receivedOffers: Offer[] = [
-    {
-      id: "1",
-      productId: "vintage-diamond-ring",
-      productName: "Vintage Diamond Ring",
-      productImage:
-        "https://images.unsplash.com/photo-1605100804763-247f67b3557e?ixlib=rb-4.0.3&w=400&h=400&fit=crop",
-      buyerName: "Emily Johnson",
-      sellerName: "You",
-      offerAmount: 450,
-      originalPrice: 599,
-      message:
-        "Beautiful piece! Would you consider this offer for my anniversary?",
-      status: "pending",
-      timestamp: "2024-01-20T10:30:00Z",
-      expiresAt: "2024-01-23T10:30:00Z",
-      buyerType: "member",
-      responses: 0,
-    },
-    {
-      id: "2",
-      productId: "luxury-handbag",
-      productName: "Designer Luxury Handbag",
-      productImage:
-        "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?ixlib=rb-4.0.3&w=400&h=400&fit=crop",
-      buyerName: "Sarah Miller",
-      sellerName: "You",
-      offerAmount: 180,
-      originalPrice: 249,
-      message: "Love this bag! Can we work out a deal?",
-      status: "countered",
-      timestamp: "2024-01-19T14:20:00Z",
-      expiresAt: "2024-01-22T14:20:00Z",
-      buyerType: "regular",
-      counterOffer: 220,
-      responses: 2,
-    },
-    {
-      id: "3",
-      productId: "silk-scarf",
-      productName: "Premium Silk Scarf",
-      productImage:
-        "https://images.unsplash.com/photo-1520903920243-00d872a2d1c9?ixlib=rb-4.0.3&w=400&h=400&fit=crop",
-      buyerName: "Michael Davis",
-      sellerName: "You",
-      offerAmount: 65,
-      originalPrice: 85,
-      message: "Perfect gift for my wife!",
-      status: "accepted",
-      timestamp: "2024-01-18T09:15:00Z",
-      expiresAt: "2024-01-21T09:15:00Z",
-      buyerType: "member",
-      responses: 1,
-    },
-  ];
-
-  // Mock data for sent offers
-  const sentOffers: Offer[] = [
-    {
-      id: "4",
-      productId: "evening-dress",
-      productName: "Black Evening Dress",
-      productImage:
-        "https://images.unsplash.com/photo-1595777457583-95e059d581b8?ixlib=rb-4.0.3&w=400&h=400&fit=crop",
-      buyerName: "You",
-      sellerName: "Lisa Brown",
-      offerAmount: 135,
-      originalPrice: 159,
-      message: "Perfect for an upcoming event!",
-      status: "pending",
-      timestamp: "2024-01-19T16:45:00Z",
-      expiresAt: "2024-01-22T16:45:00Z",
-      buyerType: "member",
-      responses: 0,
-    },
-  ];
-
-  // Mock data for products with offers
-  const productsWithOffers: Product[] = [
-    {
-      id: "vintage-diamond-ring",
-      name: "Vintage Diamond Ring",
-      price: 599,
-      image:
-        "https://images.unsplash.com/photo-1605100804763-247f67b3557e?ixlib=rb-4.0.3&w=400&h=400&fit=crop",
-      category: "Jewelry",
-      seller: "You",
-      totalOffers: 3,
-      activeOffers: 2,
-      highestOffer: 450,
-      views: 156,
-      likes: 23,
-    },
-    {
-      id: "luxury-handbag",
-      name: "Designer Luxury Handbag",
-      price: 249,
-      image:
-        "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?ixlib=rb-4.0.3&w=400&h=400&fit=crop",
-      category: "Accessories",
-      seller: "You",
-      totalOffers: 5,
-      activeOffers: 1,
-      highestOffer: 220,
-      views: 89,
-      likes: 15,
-    },
-  ];
-
-  const getStatusColor = (status: string) => {
-    switch (status) {
-      case "accepted":
-        return "bg-green-500";
-      case "declined":
-        return "bg-red-500";
-      case "countered":
-        return "bg-blue-500";
-      case "expired":
-        return "bg-gray-500";
-      default:
-        return "bg-yellow-500";
-    }
+  responseMessage?: string;
+  counterOffer?: {
+    price: number;
+    message: string;
+    createdAt: string;
   };
+  aiAnalysis?: {
+    fairnessScore: number;
+    recommendedAction: string;
+    suggestedCounterOffer?: number;
+    insights: string[];
+  };
+}
 
-  const formatTimeRemaining = (expiresAt: string) => {
-    const expiry = new Date(expiresAt);
-    const now = new Date();
-    const diffInHours = Math.floor(
-      (expiry.getTime() - now.getTime()) / (1000 * 60 * 60),
+const OffersManager: React.FC = () => {
+  const { user } = useUserAuth();
+  const [sentOffers, setSentOffers] = useState<Offer[]>([]);
+  const [receivedOffers, setReceivedOffers] = useState<Offer[]>([]);
+  const [selectedOffer, setSelectedOffer] = useState<Offer | null>(null);
+  const [showResponseDialog, setShowResponseDialog] = useState(false);
+  const [responseData, setResponseData] = useState({
+    action: "" as "accept" | "decline" | "counter",
+    message: "",
+    counterPrice: "",
+  });
+  const [loading, setLoading] = useState(false);
+  const [notifications, setNotifications] = useState<any[]>([]);
+
+  useEffect(() => {
+    if (user) {
+      loadOffers();
+      loadNotifications();
+
+      // Subscribe to live notifications
+      const unsubscribe = LiveAIOfferMonitoring.onNotification(
+        (notification) => {
+          if (notification.userId === user.id) {
+            setNotifications((prev) => [notification, ...prev.slice(0, 9)]);
+            // Reload offers when new notifications come in
+            loadOffers();
+          }
+        },
+      );
+
+      return unsubscribe;
+    }
+  }, [user]);
+
+  const loadOffers = () => {
+    if (!user) return;
+
+    const sentOffers = OfferManagementService.getUserOffers(user.id, "sent");
+    const receivedOffers = OfferManagementService.getUserOffers(
+      user.id,
+      "received",
     );
 
-    if (diffInHours <= 0) return "Expired";
-    if (diffInHours < 24) return `${diffInHours}h remaining`;
-    const days = Math.floor(diffInHours / 24);
-    return `${days}d remaining`;
+    setSentOffers(sentOffers);
+    setReceivedOffers(receivedOffers);
   };
 
-  const calculateOfferPercentage = (offer: number, price: number) => {
-    return ((offer / price) * 100).toFixed(1);
+  const loadNotifications = () => {
+    if (!user) return;
+
+    const userNotifications = LiveAIOfferMonitoring.getUserNotifications(
+      user.id,
+    );
+    setNotifications(userNotifications.slice(0, 10)); // Show last 10
   };
 
-  const handleAcceptOffer = (offer: Offer) => {
-    alert(`Offer of $${offer.offerAmount} accepted!`);
-  };
+  const handleOfferResponse = async () => {
+    if (!selectedOffer || !user) return;
 
-  const handleDeclineOffer = (offer: Offer) => {
-    alert(`Offer of $${offer.offerAmount} declined.`);
-  };
+    setLoading(true);
 
-  const handleCounterOffer = (offer: Offer) => {
-    setSelectedOffer(offer);
-    setShowOfferModal(true);
-  };
+    try {
+      let responsePayload: any = {
+        message: responseData.message,
+      };
 
-  const handleSendCounterOffer = () => {
-    if (selectedOffer && counterOfferAmount) {
-      alert(
-        `Counter offer of $${counterOfferAmount} sent to ${selectedOffer.buyerName}!`,
+      if (responseData.action === "counter" && responseData.counterPrice) {
+        responsePayload.counterPrice = parseFloat(responseData.counterPrice);
+      }
+
+      const result = await OfferManagementService.respondToOffer(
+        selectedOffer.id,
+        responseData.action,
+        user.id,
+        responsePayload,
       );
-      setShowOfferModal(false);
-      setCounterOfferAmount("");
-      setSelectedOffer(null);
+
+      if (result.success) {
+        // Show success message
+        alert(`Offer ${responseData.action}ed successfully!`);
+
+        // Reload offers
+        loadOffers();
+
+        // Close dialog
+        setShowResponseDialog(false);
+        setSelectedOffer(null);
+        setResponseData({ action: "", message: "", counterPrice: "" });
+
+        // Reload notifications
+        setTimeout(() => {
+          loadNotifications();
+        }, 1000);
+      } else {
+        alert(`Failed to ${responseData.action} offer: ${result.error}`);
+      }
+    } catch (error) {
+      console.error("Error responding to offer:", error);
+      alert("An error occurred while processing the response");
+    }
+
+    setLoading(false);
+  };
+
+  const openResponseDialog = (
+    offer: Offer,
+    action: "accept" | "decline" | "counter",
+  ) => {
+    setSelectedOffer(offer);
+    setResponseData({ action, message: "", counterPrice: "" });
+    setShowResponseDialog(true);
+  };
+
+  const calculateDiscount = (
+    originalPrice: number,
+    offeredPrice: number,
+  ): number => {
+    return Math.round(((originalPrice - offeredPrice) / originalPrice) * 100);
+  };
+
+  const getStatusColor = (status: string): string => {
+    switch (status) {
+      case "pending":
+        return "bg-yellow-100 text-yellow-800";
+      case "accepted":
+        return "bg-green-100 text-green-800";
+      case "declined":
+        return "bg-red-100 text-red-800";
+      case "countered":
+        return "bg-blue-100 text-blue-800";
+      case "expired":
+        return "bg-gray-100 text-gray-800";
+      default:
+        return "bg-gray-100 text-gray-800";
     }
   };
 
-  const filteredOffers = (offers: Offer[]) => {
-    return offers.filter((offer) => {
-      const matchesSearch =
-        offer.productName.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        offer.buyerName.toLowerCase().includes(searchQuery.toLowerCase());
-      const matchesStatus =
-        statusFilter === "all" || offer.status === statusFilter;
-      return matchesSearch && matchesStatus;
-    });
-  };
+  const renderOffer = (offer: Offer, type: "sent" | "received") => (
+    <Card key={offer.id} className="mb-4 hover:shadow-lg transition-shadow">
+      <CardContent className="p-6">
+        <div className="flex items-start space-x-4">
+          <img
+            src={offer.itemImage}
+            alt={offer.itemName}
+            className="w-20 h-20 object-cover rounded-lg"
+            onError={(e) => {
+              e.currentTarget.src =
+                "https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&w=100&h=100&fit=crop";
+            }}
+          />
+
+          <div className="flex-1">
+            <div className="flex items-start justify-between mb-2">
+              <div>
+                <h3 className="font-semibold text-lg">{offer.itemName}</h3>
+                <div className="flex items-center space-x-2 text-sm text-gray-600">
+                  <User className="w-4 h-4" />
+                  <span>
+                    {type === "sent"
+                      ? `To: ${offer.toUser.name}`
+                      : `From: ${offer.fromUser.name}`}
+                  </span>
+                  {(type === "sent"
+                    ? offer.toUser.verified
+                    : offer.fromUser.verified) && (
+                    <Star className="w-4 h-4 text-blue-500" />
+                  )}
+                </div>
+              </div>
+              <Badge className={getStatusColor(offer.status)}>
+                {offer.status}
+              </Badge>
+            </div>
+
+            <div className="grid grid-cols-2 gap-4 mb-3">
+              <div>
+                <p className="text-sm text-gray-600">Original Price</p>
+                <p className="font-semibold">${offer.originalPrice}</p>
+              </div>
+              <div>
+                <p className="text-sm text-gray-600">Offered Price</p>
+                <div className="flex items-center space-x-2">
+                  <p className="font-semibold text-green-600">
+                    ${offer.offeredPrice}
+                  </p>
+                  <Badge variant="outline" className="text-xs">
+                    <TrendingDown className="w-3 h-3 mr-1" />
+                    {calculateDiscount(offer.originalPrice, offer.offeredPrice)}
+                    % off
+                  </Badge>
+                </div>
+              </div>
+            </div>
+
+            <div className="mb-3">
+              <p className="text-sm text-gray-600 mb-1">Message:</p>
+              <p className="text-sm bg-gray-50 p-2 rounded">{offer.message}</p>
+            </div>
+
+            {offer.aiAnalysis && (
+              <div className="mb-3 p-3 bg-blue-50 border border-blue-200 rounded-lg">
+                <div className="flex items-center space-x-2 mb-2">
+                  <Bot className="w-4 h-4 text-blue-600" />
+                  <span className="text-sm font-medium text-blue-800">
+                    AI Analysis
+                  </span>
+                  <Badge className="bg-blue-100 text-blue-800 text-xs">
+                    {offer.aiAnalysis.fairnessScore}% Fair
+                  </Badge>
+                </div>
+                <p className="text-xs text-blue-700">
+                  {offer.aiAnalysis.insights[0] || "AI analysis available"}
+                </p>
+                {offer.aiAnalysis.suggestedCounterOffer && (
+                  <p className="text-xs text-blue-600 mt-1">
+                    Suggested counter: ${offer.aiAnalysis.suggestedCounterOffer}
+                  </p>
+                )}
+              </div>
+            )}
+
+            {offer.counterOffer && (
+              <div className="mb-3 p-3 bg-orange-50 border border-orange-200 rounded-lg">
+                <p className="text-sm font-medium text-orange-800">
+                  Counter Offer
+                </p>
+                <p className="text-sm text-orange-700">
+                  ${offer.counterOffer.price} - {offer.counterOffer.message}
+                </p>
+              </div>
+            )}
+
+            {offer.responseMessage && (
+              <div className="mb-3 p-3 bg-gray-50 border border-gray-200 rounded-lg">
+                <p className="text-sm font-medium text-gray-800">Response</p>
+                <p className="text-sm text-gray-700">{offer.responseMessage}</p>
+              </div>
+            )}
+
+            <div className="flex items-center justify-between">
+              <div className="text-xs text-gray-500">
+                <div>Created: {new Date(offer.createdAt).toLocaleString()}</div>
+                <div>Expires: {new Date(offer.expiresAt).toLocaleString()}</div>
+              </div>
+
+              {type === "received" && offer.status === "pending" && (
+                <div className="flex space-x-2">
+                  <Button
+                    size="sm"
+                    onClick={() => openResponseDialog(offer, "accept")}
+                    className="bg-green-600 hover:bg-green-700 text-white"
+                  >
+                    <Check className="w-4 h-4 mr-1" />
+                    Accept
+                  </Button>
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    onClick={() => openResponseDialog(offer, "counter")}
+                    className="border-blue-300 text-blue-600 hover:bg-blue-50"
+                  >
+                    <MessageSquare className="w-4 h-4 mr-1" />
+                    Counter
+                  </Button>
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    onClick={() => openResponseDialog(offer, "decline")}
+                    className="border-red-300 text-red-600 hover:bg-red-50"
+                  >
+                    <X className="w-4 h-4 mr-1" />
+                    Decline
+                  </Button>
+                </div>
+              )}
+
+              {type === "sent" && offer.status === "countered" && (
+                <Button
+                  size="sm"
+                  onClick={() => openResponseDialog(offer, "accept")}
+                  className="bg-blue-600 hover:bg-blue-700 text-white"
+                >
+                  <Check className="w-4 h-4 mr-1" />
+                  Accept Counter
+                </Button>
+              )}
+            </div>
+          </div>
+        </div>
+      </CardContent>
+    </Card>
+  );
+
+  if (!user) {
+    return (
+      <Card>
+        <CardContent className="p-8 text-center">
+          <AlertCircle className="w-12 h-12 text-gray-400 mx-auto mb-4" />
+          <h3 className="text-lg font-semibold text-gray-600 mb-2">
+            Sign In Required
+          </h3>
+          <p className="text-gray-500">
+            Please sign in to view and manage your offers.
+          </p>
+        </CardContent>
+      </Card>
+    );
+  }
 
   return (
     <div className="space-y-6">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-        <div>
-          <h2 className="text-2xl font-bold text-gray-800 flex items-center">
-            <Target className="w-6 h-6 mr-2 text-purple-600" />
-            Offers Manager
-          </h2>
-          <p className="text-gray-600">
-            Manage all your product offers in one place
-          </p>
-        </div>
-        <Link to="/send-offers">
-          <Button className="bg-gradient-to-r from-purple-600 to-pink-600 text-white">
-            <Send className="w-4 h-4 mr-2" />
-            Send New Offer
-          </Button>
-        </Link>
-      </div>
-
-      {/* Tabs */}
-      <div className="flex flex-wrap border-b border-gray-200">
-        <button
-          onClick={() => setSelectedTab("received")}
-          className={`px-6 py-3 font-medium text-sm border-b-2 transition-colors ${
-            selectedTab === "received"
-              ? "border-purple-600 text-purple-600"
-              : "border-transparent text-gray-500 hover:text-gray-700"
-          }`}
-        >
-          Received Offers ({receivedOffers.length})
-        </button>
-        <button
-          onClick={() => setSelectedTab("sent")}
-          className={`px-6 py-3 font-medium text-sm border-b-2 transition-colors ${
-            selectedTab === "sent"
-              ? "border-purple-600 text-purple-600"
-              : "border-transparent text-gray-500 hover:text-gray-700"
-          }`}
-        >
-          Sent Offers ({sentOffers.length})
-        </button>
-        <button
-          onClick={() => setSelectedTab("products")}
-          className={`px-6 py-3 font-medium text-sm border-b-2 transition-colors ${
-            selectedTab === "products"
-              ? "border-purple-600 text-purple-600"
-              : "border-transparent text-gray-500 hover:text-gray-700"
-          }`}
-        >
-          Products with Offers ({productsWithOffers.length})
-        </button>
-      </div>
-
-      {/* Filters */}
-      {(selectedTab === "received" || selectedTab === "sent") && (
-        <div className="flex flex-col sm:flex-row gap-4">
-          <div className="relative flex-1">
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
-            <Input
-              placeholder="Search offers..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="pl-10"
-            />
-          </div>
-          <Select value={statusFilter} onValueChange={setStatusFilter}>
-            <SelectTrigger className="w-48">
-              <Filter className="w-4 h-4 mr-2" />
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="all">All Status</SelectItem>
-              <SelectItem value="pending">Pending</SelectItem>
-              <SelectItem value="accepted">Accepted</SelectItem>
-              <SelectItem value="declined">Declined</SelectItem>
-              <SelectItem value="countered">Countered</SelectItem>
-              <SelectItem value="expired">Expired</SelectItem>
-            </SelectContent>
-          </Select>
-        </div>
-      )}
-
-      {/* Content */}
-      {selectedTab === "received" && (
-        <div className="space-y-4">
-          {filteredOffers(receivedOffers).map((offer) => (
-            <Card
-              key={offer.id}
-              className="shadow-lg border-0 bg-white/90 backdrop-blur-sm"
-            >
-              <CardContent className="p-6">
-                <div className="flex items-start space-x-4">
-                  <img
-                    src={offer.productImage}
-                    alt={offer.productName}
-                    className="w-20 h-20 object-cover rounded-lg"
-                  />
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-start justify-between mb-2">
-                      <div>
-                        <h3 className="font-semibold text-lg text-gray-800">
-                          {offer.productName}
-                        </h3>
-                        <p className="text-sm text-gray-600">
-                          Offer from{" "}
-                          <Link
-                            to={`/users/${offer.buyerName
-                              .toLowerCase()
-                              .replace(" ", "-")}`}
-                            className="text-purple-600 hover:underline"
-                          >
-                            {offer.buyerName}
-                          </Link>
-                          <Badge
-                            variant={
-                              offer.buyerType === "member"
-                                ? "default"
-                                : "secondary"
-                            }
-                            className="ml-2 text-xs"
-                          >
-                            {offer.buyerType === "member" ? (
-                              <Crown className="w-3 h-3 mr-1" />
-                            ) : null}
-                            {offer.buyerType}
-                          </Badge>
-                        </p>
-                      </div>
-                      <Badge
-                        className={`${getStatusColor(offer.status)} text-white`}
-                      >
-                        {offer.status}
-                      </Badge>
-                    </div>
-
-                    <div className="grid grid-cols-3 gap-4 mb-4">
-                      <div className="text-center p-3 bg-green-50 rounded-lg">
-                        <div className="text-lg font-bold text-green-600">
-                          ${offer.offerAmount}
-                        </div>
-                        <div className="text-xs text-gray-600">
-                          Offer Amount
-                        </div>
-                      </div>
-                      <div className="text-center p-3 bg-gray-50 rounded-lg">
-                        <div className="text-lg font-bold text-gray-600">
-                          ${offer.originalPrice}
-                        </div>
-                        <div className="text-xs text-gray-600">
-                          Listed Price
-                        </div>
-                      </div>
-                      <div className="text-center p-3 bg-purple-50 rounded-lg">
-                        <div className="text-lg font-bold text-purple-600">
-                          {calculateOfferPercentage(
-                            offer.offerAmount,
-                            offer.originalPrice,
-                          )}
-                          %
-                        </div>
-                        <div className="text-xs text-gray-600">
-                          Of List Price
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="text-sm text-gray-600 mb-3">
-                      <div className="flex justify-between">
-                        <span>Expires:</span>
-                        <span className="font-medium">
-                          {formatTimeRemaining(offer.expiresAt)}
-                        </span>
-                      </div>
-                    </div>
-
-                    {offer.message && (
-                      <div className="text-sm text-gray-600 bg-gray-50 p-3 rounded-lg mb-4">
-                        "{offer.message}"
-                      </div>
-                    )}
-
-                    <div className="flex flex-wrap gap-2">
-                      <Link to={`/products/${offer.productId}`}>
-                        <Button size="sm" variant="outline">
-                          <Eye className="w-4 h-4 mr-2" />
-                          View Product
-                        </Button>
-                      </Link>
-                      {offer.status === "pending" && (
-                        <>
-                          <Button
-                            size="sm"
-                            className="bg-green-600 hover:bg-green-700 text-white"
-                            onClick={() => handleAcceptOffer(offer)}
-                          >
-                            <CheckCircle className="w-4 h-4 mr-2" />
-                            Accept
-                          </Button>
-                          <Button
-                            size="sm"
-                            className="bg-blue-600 hover:bg-blue-700 text-white"
-                            onClick={() => handleCounterOffer(offer)}
-                          >
-                            <RefreshCw className="w-4 h-4 mr-2" />
-                            Counter
-                          </Button>
-                          <Button
-                            size="sm"
-                            variant="outline"
-                            className="border-red-300 text-red-600"
-                            onClick={() => handleDeclineOffer(offer)}
-                          >
-                            <X className="w-4 h-4 mr-2" />
-                            Decline
-                          </Button>
-                        </>
-                      )}
-                      <Button size="sm" variant="outline">
-                        <MessageSquare className="w-4 h-4 mr-2" />
-                        Message
-                      </Button>
-                    </div>
+      {/* Notifications */}
+      {notifications.length > 0 && (
+        <Card className="bg-blue-50 border-blue-200">
+          <CardHeader>
+            <CardTitle className="flex items-center text-blue-800">
+              <AlertCircle className="w-5 h-5 mr-2" />
+              Recent Notifications
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-2">
+              {notifications.slice(0, 3).map((notification) => (
+                <div
+                  key={notification.id}
+                  className={`p-3 rounded-lg text-sm ${
+                    notification.read
+                      ? "bg-gray-100"
+                      : "bg-white border border-blue-300"
+                  }`}
+                >
+                  <div className="flex items-center justify-between">
+                    <span>{notification.message}</span>
+                    <span className="text-xs text-gray-500">
+                      {new Date(notification.timestamp).toLocaleTimeString()}
+                    </span>
                   </div>
                 </div>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-      )}
-
-      {selectedTab === "sent" && (
-        <div className="space-y-4">
-          {filteredOffers(sentOffers).map((offer) => (
-            <Card
-              key={offer.id}
-              className="shadow-lg border-0 bg-white/90 backdrop-blur-sm"
-            >
-              <CardContent className="p-6">
-                <div className="flex items-start space-x-4">
-                  <img
-                    src={offer.productImage}
-                    alt={offer.productName}
-                    className="w-20 h-20 object-cover rounded-lg"
-                  />
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-start justify-between mb-2">
-                      <div>
-                        <h3 className="font-semibold text-lg text-gray-800">
-                          {offer.productName}
-                        </h3>
-                        <p className="text-sm text-gray-600">
-                          Offer to{" "}
-                          <Link
-                            to={`/users/${offer.sellerName
-                              .toLowerCase()
-                              .replace(" ", "-")}`}
-                            className="text-purple-600 hover:underline"
-                          >
-                            {offer.sellerName}
-                          </Link>
-                        </p>
-                      </div>
-                      <Badge
-                        className={`${getStatusColor(offer.status)} text-white`}
-                      >
-                        {offer.status}
-                      </Badge>
-                    </div>
-
-                    <div className="grid grid-cols-2 gap-4 mb-4">
-                      <div className="text-center p-3 bg-purple-50 rounded-lg">
-                        <div className="text-lg font-bold text-purple-600">
-                          ${offer.offerAmount}
-                        </div>
-                        <div className="text-xs text-gray-600">Your Offer</div>
-                      </div>
-                      <div className="text-center p-3 bg-gray-50 rounded-lg">
-                        <div className="text-lg font-bold text-gray-600">
-                          {formatTimeRemaining(offer.expiresAt)}
-                        </div>
-                        <div className="text-xs text-gray-600">Time Left</div>
-                      </div>
-                    </div>
-
-                    <div className="flex flex-wrap gap-2">
-                      <Link to={`/products/${offer.productId}`}>
-                        <Button size="sm" variant="outline">
-                          <Eye className="w-4 h-4 mr-2" />
-                          View Product
-                        </Button>
-                      </Link>
-                      {offer.status === "pending" && (
-                        <Button size="sm" variant="outline">
-                          <X className="w-4 h-4 mr-2" />
-                          Withdraw
-                        </Button>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-      )}
-
-      {selectedTab === "products" && (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {productsWithOffers.map((product) => (
-            <Card
-              key={product.id}
-              className="shadow-lg border-0 bg-white/90 backdrop-blur-sm"
-            >
-              <CardContent className="p-6">
-                <div className="flex items-start space-x-4">
-                  <img
-                    src={product.image}
-                    alt={product.name}
-                    className="w-20 h-20 object-cover rounded-lg"
-                  />
-                  <div className="flex-1 min-w-0">
-                    <h3 className="font-semibold text-lg text-gray-800 mb-2">
-                      {product.name}
-                    </h3>
-                    <div className="text-xl font-bold text-purple-600 mb-3">
-                      ${product.price}
-                    </div>
-
-                    <div className="grid grid-cols-2 gap-3 mb-4 text-sm">
-                      <div className="flex justify-between">
-                        <span className="text-gray-600">Total Offers:</span>
-                        <span className="font-medium">
-                          {product.totalOffers}
-                        </span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span className="text-gray-600">Active:</span>
-                        <span className="font-medium text-green-600">
-                          {product.activeOffers}
-                        </span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span className="text-gray-600">Highest Offer:</span>
-                        <span className="font-medium text-blue-600">
-                          ${product.highestOffer}
-                        </span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span className="text-gray-600">Views:</span>
-                        <span className="font-medium">{product.views}</span>
-                      </div>
-                    </div>
-
-                    <div className="flex flex-wrap gap-2">
-                      <Link to={`/products/${product.id}`}>
-                        <Button size="sm" variant="outline">
-                          <Eye className="w-4 h-4 mr-2" />
-                          View Product
-                        </Button>
-                      </Link>
-                      <Button
-                        size="sm"
-                        className="bg-purple-600 hover:bg-purple-700 text-white"
-                        onClick={() => setSelectedTab("received")}
-                      >
-                        <Target className="w-4 h-4 mr-2" />
-                        View Offers
-                      </Button>
-                    </div>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-      )}
-
-      {/* Counter Offer Modal */}
-      {showOfferModal && selectedOffer && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center">
-          <div
-            className="fixed inset-0 bg-black/50 backdrop-blur-sm"
-            onClick={() => setShowOfferModal(false)}
-          />
-          <div className="relative bg-white rounded-2xl p-6 m-4 max-w-md w-full shadow-2xl">
-            <div className="flex items-center justify-between mb-6">
-              <h3 className="text-2xl font-bold text-purple-600">
-                Send Counter Offer
-              </h3>
-              <Button variant="ghost" onClick={() => setShowOfferModal(false)}>
-                <X className="w-5 h-5" />
-              </Button>
+              ))}
             </div>
+          </CardContent>
+        </Card>
+      )}
 
-            <div className="space-y-4">
-              <div className="text-center p-4 bg-gray-50 rounded-lg">
-                <h4 className="font-semibold text-lg">
-                  {selectedOffer.productName}
-                </h4>
-                <p className="text-gray-600">
-                  Their offer: ${selectedOffer.offerAmount}
+      {/* Offers Tabs */}
+      <Tabs defaultValue="received" className="w-full">
+        <TabsList className="grid w-full grid-cols-2">
+          <TabsTrigger value="received" className="flex items-center space-x-2">
+            <Package className="w-4 h-4" />
+            <span>Received ({receivedOffers.length})</span>
+          </TabsTrigger>
+          <TabsTrigger value="sent" className="flex items-center space-x-2">
+            <Send className="w-4 h-4" />
+            <span>Sent ({sentOffers.length})</span>
+          </TabsTrigger>
+        </TabsList>
+
+        <TabsContent value="received" className="mt-6">
+          {receivedOffers.length === 0 ? (
+            <Card>
+              <CardContent className="p-8 text-center">
+                <Package className="w-12 h-12 text-gray-400 mx-auto mb-4" />
+                <h3 className="text-lg font-semibold text-gray-600 mb-2">
+                  No Offers Received
+                </h3>
+                <p className="text-gray-500">
+                  You haven't received any offers yet. Keep listing great
+                  products!
                 </p>
-                <p className="text-sm text-gray-500">
-                  Listed at ${selectedOffer.originalPrice}
+              </CardContent>
+            </Card>
+          ) : (
+            <div>
+              {receivedOffers.map((offer) => renderOffer(offer, "received"))}
+            </div>
+          )}
+        </TabsContent>
+
+        <TabsContent value="sent" className="mt-6">
+          {sentOffers.length === 0 ? (
+            <Card>
+              <CardContent className="p-8 text-center">
+                <Send className="w-12 h-12 text-gray-400 mx-auto mb-4" />
+                <h3 className="text-lg font-semibold text-gray-600 mb-2">
+                  No Offers Sent
+                </h3>
+                <p className="text-gray-500">
+                  You haven't sent any offers yet. Browse products and make your
+                  first offer!
+                </p>
+              </CardContent>
+            </Card>
+          ) : (
+            <div>{sentOffers.map((offer) => renderOffer(offer, "sent"))}</div>
+          )}
+        </TabsContent>
+      </Tabs>
+
+      {/* Response Dialog */}
+      <Dialog open={showResponseDialog} onOpenChange={setShowResponseDialog}>
+        <DialogContent className="max-w-md">
+          <DialogHeader>
+            <DialogTitle>
+              {responseData.action === "accept" && "Accept Offer"}
+              {responseData.action === "decline" && "Decline Offer"}
+              {responseData.action === "counter" && "Counter Offer"}
+            </DialogTitle>
+          </DialogHeader>
+
+          {selectedOffer && (
+            <div className="space-y-4">
+              <div className="bg-gray-50 p-4 rounded-lg">
+                <h4 className="font-medium">{selectedOffer.itemName}</h4>
+                <p className="text-sm text-gray-600">
+                  Original offer: ${selectedOffer.offeredPrice}
                 </p>
               </div>
 
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Counter Offer Amount *
-                </label>
-                <div className="relative">
-                  <DollarSign className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
+              {responseData.action === "counter" && (
+                <div>
+                  <label className="block text-sm font-medium mb-2">
+                    Counter Offer Price
+                  </label>
                   <Input
                     type="number"
-                    value={counterOfferAmount}
-                    onChange={(e) => setCounterOfferAmount(e.target.value)}
-                    placeholder="Enter counter offer"
-                    className="pl-10"
-                    min={selectedOffer.offerAmount}
-                    max={selectedOffer.originalPrice}
+                    step="0.01"
+                    placeholder="Enter counter offer amount"
+                    value={responseData.counterPrice}
+                    onChange={(e) =>
+                      setResponseData({
+                        ...responseData,
+                        counterPrice: e.target.value,
+                      })
+                    }
                   />
                 </div>
-                <div className="text-xs text-gray-500 mt-1">
-                  Suggested range: ${selectedOffer.offerAmount} - $
-                  {selectedOffer.originalPrice}
-                </div>
-              </div>
+              )}
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Message (Optional)
+                <label className="block text-sm font-medium mb-2">
+                  Message (optional)
                 </label>
                 <Textarea
-                  placeholder="Add a message with your counter offer..."
+                  placeholder="Add a message..."
                   rows={3}
+                  value={responseData.message}
+                  onChange={(e) =>
+                    setResponseData({
+                      ...responseData,
+                      message: e.target.value,
+                    })
+                  }
                 />
               </div>
-            </div>
 
-            <div className="flex space-x-3 mt-6">
-              <Button
-                variant="outline"
-                onClick={() => setShowOfferModal(false)}
-                className="flex-1"
-              >
-                Cancel
-              </Button>
-              <Button
-                onClick={handleSendCounterOffer}
-                disabled={!counterOfferAmount}
-                className="flex-1 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white"
-              >
-                <Send className="w-4 h-4 mr-2" />
-                Send Counter
-              </Button>
+              <div className="flex space-x-3">
+                <Button
+                  onClick={handleOfferResponse}
+                  disabled={
+                    loading ||
+                    (responseData.action === "counter" &&
+                      !responseData.counterPrice)
+                  }
+                  className="flex-1"
+                >
+                  {loading ? (
+                    <>
+                      <Clock className="w-4 h-4 mr-2 animate-spin" />
+                      Processing...
+                    </>
+                  ) : (
+                    <>
+                      {responseData.action === "accept" && (
+                        <Check className="w-4 h-4 mr-2" />
+                      )}
+                      {responseData.action === "decline" && (
+                        <X className="w-4 h-4 mr-2" />
+                      )}
+                      {responseData.action === "counter" && (
+                        <MessageSquare className="w-4 h-4 mr-2" />
+                      )}
+                      {responseData.action === "accept" && "Accept Offer"}
+                      {responseData.action === "decline" && "Decline Offer"}
+                      {responseData.action === "counter" && "Send Counter"}
+                    </>
+                  )}
+                </Button>
+                <Button
+                  variant="outline"
+                  onClick={() => setShowResponseDialog(false)}
+                  disabled={loading}
+                >
+                  Cancel
+                </Button>
+              </div>
             </div>
-          </div>
-        </div>
-      )}
+          )}
+        </DialogContent>
+      </Dialog>
     </div>
   );
-}
+};
+
+export default OffersManager;
