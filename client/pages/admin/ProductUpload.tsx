@@ -1295,7 +1295,7 @@ export default function ProductUpload() {
       );
 
       // Create collections for these products - FIXED to use correct user
-      console.log("📦 Creating collections for user:", user.id);
+      console.log("��� Creating collections for user:", user.id);
       await addProductsToUserCollections(testProducts);
 
       // Force update collections display
@@ -1386,7 +1386,7 @@ export default function ProductUpload() {
 
       // Process CSV if available
       if (csvData.length > 0 && csvData[0].type === "csv") {
-        console.log("📄 Processing CSV file...");
+        console.log("��� Processing CSV file...");
         csvItems = await parseBulkFile(csvData[0].file);
         setMappingProgress(30);
       }
@@ -2499,50 +2499,86 @@ export default function ProductUpload() {
 
     const newProducts = [];
     const updatedProducts = [];
+    let successfullyAdded = 0;
 
-    for (let i = 0; i < mappingResults.length; i++) {
-      const result = mappingResults[i];
-      setMappingProgress((i / mappingResults.length) * 100);
+    try {
+      for (let i = 0; i < mappingResults.length; i++) {
+        const result = mappingResults[i];
+        setMappingProgress((i / mappingResults.length) * 100);
 
-      if (result.userChoice === "new") {
-        // Create new product
-        const newProduct = await createProductFromCSV(result.csvItem);
-        newProducts.push(newProduct);
-      } else if (result.userChoice === "match" && result.selectedMatch) {
-        // Update existing product
-        const updatedProduct = await updateProductFromCSV(
-          result.selectedMatch,
-          result.csvItem,
-        );
-        updatedProducts.push(updatedProduct);
+        if (result.userChoice === "new") {
+          // Create new product and add to user's account
+          const newProduct = await createProductFromCSV(result.csvItem);
+
+          // Add product to user's account through useUserAuth
+          const addResult = addProduct({
+            name: newProduct.name,
+            price: parseFloat(newProduct.price.toString()),
+            description: newProduct.description,
+            category: newProduct.category,
+            images: Array.isArray(newProduct.images)
+              ? newProduct.images
+              : [newProduct.images],
+            tags: newProduct.tags || [],
+            status: "active",
+          });
+
+          if (addResult.success) {
+            newProducts.push(newProduct);
+            successfullyAdded++;
+            console.log(
+              `✅ Added product "${newProduct.name}" to user's account`,
+            );
+          } else {
+            console.error(
+              `❌ Failed to add product "${newProduct.name}":`,
+              addResult.error,
+            );
+          }
+        } else if (result.userChoice === "match" && result.selectedMatch) {
+          // Update existing product
+          const updatedProduct = await updateProductFromCSV(
+            result.selectedMatch,
+            result.csvItem,
+          );
+          updatedProducts.push(updatedProduct);
+        }
+        // Skip products with choice 'skip'
       }
-      // Skip products with choice 'skip'
+
+      // Update catalog for display purposes
+      setProducts((prev) => [
+        ...newProducts,
+        ...prev.map((p) => {
+          const updated = updatedProducts.find((up) => up.id === p.id);
+          return updated || p;
+        }),
+      ]);
+
+      // Add products to user collections based on category
+      if (user?.id && newProducts.length > 0) {
+        await addProductsToUserCollections(newProducts);
+      }
+
+      // Generate validation results
+      setValidationResults({
+        newProducts: successfullyAdded,
+        updatedProducts: updatedProducts.length,
+        skippedProducts: mappingResults.filter((r) => r.userChoice === "skip")
+          .length,
+        duplicatesFound: duplicateMatches.length,
+        missingImages: missingImages.length,
+        totalProcessed: mappingResults.length,
+        addedToUserAccount: successfullyAdded,
+      });
+
+      console.log(
+        `🎉 Successfully imported ${successfullyAdded} products to user account!`,
+      );
+    } catch (error) {
+      console.error("❌ Error during product import:", error);
+      alert(`Error importing products: ${error.message}`);
     }
-
-    // Update catalog
-    setProducts((prev) => [
-      ...newProducts,
-      ...prev.map((p) => {
-        const updated = updatedProducts.find((up) => up.id === p.id);
-        return updated || p;
-      }),
-    ]);
-
-    // Add products to user collections based on category
-    if (user?.id && newProducts.length > 0) {
-      await addProductsToUserCollections(newProducts);
-    }
-
-    // Generate validation results
-    setValidationResults({
-      newProducts: newProducts.length,
-      updatedProducts: updatedProducts.length,
-      skippedProducts: mappingResults.filter((r) => r.userChoice === "skip")
-        .length,
-      duplicatesFound: duplicateMatches.length,
-      missingImages: missingImages.length,
-      totalProcessed: mappingResults.length,
-    });
 
     setMappingStep("complete");
   };
