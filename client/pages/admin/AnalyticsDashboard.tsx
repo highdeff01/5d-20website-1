@@ -35,6 +35,7 @@ import { useUserAuth } from "@/hooks/useUserAuth";
 import AnalyticsService from "@/services/AnalyticsService";
 import TaxManagementService from "@/services/TaxManagementService";
 import SocialFeaturesService from "@/services/SocialFeaturesService";
+import UserAnalyticsTab from "@/components/admin/UserAnalyticsTab";
 
 const AnalyticsDashboard: React.FC = () => {
   const { user, isSignedIn } = useUserAuth();
