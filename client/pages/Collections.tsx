@@ -867,6 +867,80 @@ const Collections: React.FC = () => {
             </div>
           </div>
         </div>
+        {/* Featured Collection - Lilly's Fashion Couture */}
+        <div className="mb-8">
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="text-2xl font-bold text-gray-800 flex items-center">
+              <Crown className="w-6 h-6 mr-2 text-purple-600" />
+              Featured Collection
+            </h2>
+            <Badge className="bg-gradient-to-r from-purple-600 to-pink-600 text-white">
+              Exclusive
+            </Badge>
+          </div>
+
+          <Card className="group hover:shadow-xl transition-all duration-300 cursor-pointer collection-card border-2 border-purple-200 bg-gradient-to-br from-purple-50 to-pink-50">
+            <Link to="/collections/lillys-fashion-couture">
+              <div className="relative overflow-hidden h-64 md:h-80">
+                <img
+                  src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?ixlib=rb-4.0.3&w=800&h=600&fit=crop"
+                  alt="Lilly's Fashion Couture Collection"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
+                <div className="absolute top-4 left-4">
+                  <Badge className="bg-yellow-400 text-black font-semibold">
+                    ⭐ FEATURED
+                  </Badge>
+                </div>
+                <div className="absolute top-4 right-4">
+                  <Button
+                    onClick={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      handleToggleFavorite("lillys-fashion-couture");
+                    }}
+                    variant="outline"
+                    size="sm"
+                    className="h-8 w-8 p-0 bg-white/90 hover:bg-white"
+                  >
+                    <Heart
+                      className={`w-4 h-4 ${favoriteStates["lillys-fashion-couture"] ? "text-red-500 fill-current" : "text-gray-400"}`}
+                    />
+                  </Button>
+                </div>
+                <div className="absolute bottom-4 left-4 right-4">
+                  <h3 className="text-2xl font-bold text-white mb-2">
+                    Lilly's Fashion Couture
+                  </h3>
+                  <p className="text-white/90 text-sm mb-3">
+                    Exclusive haute couture pieces and luxury fashion
+                    essentials. Featuring designer collections, premium
+                    accessories, and limited edition items.
+                  </p>
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center space-x-4 text-white/80 text-sm">
+                      <div className="flex items-center">
+                        <Package className="w-4 h-4 mr-1" />
+                        <span data-count="47">47 Items</span>
+                      </div>
+                      <div className="flex items-center">
+                        <Heart className="w-4 h-4 mr-1" />
+                        <span data-likes="1,234">1.2K</span>
+                      </div>
+                      <div className="flex items-center">
+                        <Eye className="w-4 h-4 mr-1" />
+                        <span data-views="15,678">15.7K</span>
+                      </div>
+                    </div>
+                    <Badge className="bg-purple-600 text-white">Premium</Badge>
+                  </div>
+                </div>
+              </div>
+            </Link>
+          </Card>
+        </div>
+
         {/* Collections Grid/List */}
         <div
           className={
