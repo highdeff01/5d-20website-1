@@ -55,6 +55,7 @@ import BackToTop from "@/components/BackToTop";
 import AuthGuard from "@/components/AuthGuard";
 import AIDashboard from "@/components/AIDashboard";
 import SocialMediaMonitor from "@/components/SocialMediaMonitor";
+import AIManagementDashboard from "@/components/AIManagementDashboard";
 
 function UserDashboard() {
   const navigate = useNavigate();
@@ -187,6 +188,9 @@ function UserDashboard() {
     { id: "social", label: "Social Media", icon: Users },
     { id: "profile", label: "Profile", icon: User },
     { id: "ai-dashboard", label: "AI Dashboard", icon: Brain },
+    ...(currentUser.email === "haynes.d1993@yahoo.com" || currentUser.isAdmin
+      ? [{ id: "ai-management", label: "AI Management", icon: Brain }]
+      : []),
     { id: "settings", label: "Settings", icon: Settings },
   ];
 
@@ -749,6 +753,18 @@ function UserDashboard() {
           {activeTab === "ai-dashboard" && (
             <div>
               <AIDashboard
+                userId={currentUser.id}
+                isAdmin={
+                  currentUser.email === "haynes.d1993@yahoo.com" ||
+                  currentUser.isAdmin
+                }
+              />
+            </div>
+          )}
+
+          {activeTab === "ai-management" && (
+            <div>
+              <AIManagementDashboard
                 userId={currentUser.id}
                 isAdmin={
                   currentUser.email === "haynes.d1993@yahoo.com" ||
