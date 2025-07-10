@@ -20,6 +20,7 @@ import {
   MapPin,
 } from "lucide-react";
 import { useShoppingCart } from "@/hooks/useShoppingCart";
+import { useUserAuth } from "@/hooks/useUserAuth";
 import FavoritesService from "@/services/FavoritesService";
 
 interface MobileAppProps {
