@@ -192,6 +192,7 @@ const AnalyticsDashboard: React.FC = () => {
               { id: "sales", label: "Sales", icon: DollarSign },
               { id: "products", label: "Products", icon: Package },
               { id: "users", label: "Users", icon: Users },
+              { id: "useranalytics", label: "User Analytics", icon: Users },
               { id: "search", label: "Search", icon: Search },
               { id: "social", label: "Social", icon: Heart },
             ].map((tab) => {
