@@ -32,7 +32,7 @@ export interface AIResult {
   suggestions?: string[];
 }
 
-class AICentralCommand {
+class AICentralCommandService {
   private commandQueue: AICommand[] = [];
   private aiServices: Map<string, AIService> = new Map();
   private processingInterval: NodeJS.Timeout | null = null;
@@ -722,5 +722,5 @@ class AICentralCommand {
 }
 
 // Export singleton instance
-export const AICentralCommand = new AICentralCommand();
+export const AICentralCommand = new AICentralCommandService();
 export default AICentralCommand;
