@@ -188,6 +188,7 @@ function UserDashboard() {
     { id: "social", label: "Social Media", icon: Users },
     { id: "profile", label: "Profile", icon: User },
     { id: "ai-dashboard", label: "AI Dashboard", icon: Brain },
+    { id: "ai-insights", label: "AI Insights", icon: Zap },
     ...(currentUser.email === "haynes.d1993@yahoo.com" || currentUser.isAdmin
       ? [{ id: "ai-management", label: "AI Management", icon: Brain }]
       : []),
