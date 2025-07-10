@@ -592,8 +592,11 @@ function Index() {
                     size="sm"
                     variant="secondary"
                     className="h-10 w-10 p-0"
+                    onClick={() => handleToggleFavorite("black-elegance-dress")}
                   >
-                    <Heart className="w-5 h-5" />
+                    <Heart
+                      className={`w-5 h-5 ${favoriteStates["black-elegance-dress"] ? "fill-red-500 text-red-500" : "text-gray-600"}`}
+                    />
                   </Button>
                 </div>
               </div>
@@ -687,8 +690,11 @@ function Index() {
                     size="sm"
                     variant="secondary"
                     className="h-10 w-10 p-0"
+                    onClick={() => handleToggleFavorite("ocean-dreams-dress")}
                   >
-                    <Heart className="w-5 h-5" />
+                    <Heart
+                      className={`w-5 h-5 ${favoriteStates["ocean-dreams-dress"] ? "fill-red-500 text-red-500" : "text-gray-600"}`}
+                    />
                   </Button>
                 </div>
               </div>
