@@ -885,8 +885,13 @@ function Index() {
                     size="sm"
                     variant="secondary"
                     className="h-10 w-10 p-0"
+                    onClick={() =>
+                      handleToggleFavorite("silver-elegance-watch")
+                    }
                   >
-                    <Heart className="w-5 h-5" />
+                    <Heart
+                      className={`w-5 h-5 ${favoriteStates["silver-elegance-watch"] ? "fill-red-500 text-red-500" : "text-gray-600"}`}
+                    />
                   </Button>
                 </div>
               </div>
