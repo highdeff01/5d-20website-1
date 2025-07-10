@@ -329,16 +329,50 @@ const Collections: React.FC = () => {
     if (!user?.id) return;
 
     try {
-      const favorites = await FavoritesService.getUserFavorites(user.id);
+      // Try to load from EnhancedFavoritesManager first
+      const { default: EnhancedFavoritesManager } = await import(
+        "../services/EnhancedFavoritesManager"
+      );
+
+      const userFavorites = await EnhancedFavoritesManager.getUserFavorites(
+        user.id,
+      );
       const favoriteStates: Record<string, boolean> = {};
 
-      favorites.forEach((fav) => {
+      userFavorites.forEach((fav) => {
         favoriteStates[fav.itemId] = true;
       });
 
       setFavoriteStates(favoriteStates);
+      console.log(
+        `✅ Loaded ${Object.keys(favoriteStates).length} favorites from enhanced service`,
+      );
     } catch (error) {
-      console.error("Error loading favorites:", error);
+      console.error(
+        "Error loading enhanced favorites, trying fallback:",
+        error,
+      );
+
+      // Fallback to localStorage and basic service
+      try {
+        const storedFavorites = JSON.parse(
+          localStorage.getItem("userFavorites") || "{}",
+        );
+        setFavoriteStates(storedFavorites);
+
+        // Also try basic FavoritesService
+        const favorites = await FavoritesService.getUserFavorites(user.id);
+        const favoriteStates: Record<string, boolean> = { ...storedFavorites };
+
+        favorites.forEach((fav) => {
+          favoriteStates[fav.itemId] = true;
+        });
+
+        setFavoriteStates(favoriteStates);
+        console.log(`✅ Loaded favorites from fallback services`);
+      } catch (fallbackError) {
+        console.error("Error loading fallback favorites:", fallbackError);
+      }
     }
   };
 
