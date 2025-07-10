@@ -307,7 +307,7 @@ const AIManagementDashboard: React.FC<AIManagementDashboardProps> = ({
 
       {/* Main Dashboard */}
       <Tabs value={activeTab} onValueChange={setActiveTab}>
-        <TabsList className="grid w-full grid-cols-8">
+        <TabsList className="grid w-full grid-cols-9">
           <TabsTrigger value="overview">Overview</TabsTrigger>
           <TabsTrigger value="testing">AI Testing</TabsTrigger>
           <TabsTrigger value="chat">AI Chat</TabsTrigger>
@@ -315,6 +315,7 @@ const AIManagementDashboard: React.FC<AIManagementDashboardProps> = ({
           <TabsTrigger value="image-ai">Image AI</TabsTrigger>
           <TabsTrigger value="style-ai">Style AI</TabsTrigger>
           <TabsTrigger value="repair-ai">Site Repair</TabsTrigger>
+          <TabsTrigger value="help">Help</TabsTrigger>
           <TabsTrigger value="settings">Settings</TabsTrigger>
         </TabsList>
 
@@ -1014,6 +1015,241 @@ const AIManagementDashboard: React.FC<AIManagementDashboardProps> = ({
                         <span className="text-green-600">Ready</span>
                       </div>
                     </div>
+                  </div>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </TabsContent>
+
+        <TabsContent value="help" className="space-y-6">
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center">
+                <BookOpen className="w-5 h-5 mr-2" />
+                AI Commands & Help Guide
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                {/* AI Chat Commands */}
+                <div>
+                  <h3 className="text-lg font-semibold mb-4 flex items-center">
+                    <MessageSquare className="w-5 h-5 mr-2 text-blue-600" />
+                    AI Chat Commands
+                  </h3>
+                  <div className="space-y-4">
+                    <div className="bg-gray-50 p-4 rounded-lg">
+                      <h4 className="font-medium text-green-700 mb-2">
+                        Product Management
+                      </h4>
+                      <div className="space-y-1 text-sm text-gray-700">
+                        <p>
+                          <code className="bg-white px-2 py-1 rounded">
+                            "Fix sales count for product123"
+                          </code>
+                        </p>
+                        <p>
+                          <code className="bg-white px-2 py-1 rounded">
+                            "Update stock for item456 to 10"
+                          </code>
+                        </p>
+                        <p>
+                          <code className="bg-white px-2 py-1 rounded">
+                            "Change price to $29.99"
+                          </code>
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="bg-gray-50 p-4 rounded-lg">
+                      <h4 className="font-medium text-blue-700 mb-2">
+                        Style & Design
+                      </h4>
+                      <div className="space-y-1 text-sm text-gray-700">
+                        <p>
+                          <code className="bg-white px-2 py-1 rounded">
+                            "Change font to Arial"
+                          </code>
+                        </p>
+                        <p>
+                          <code className="bg-white px-2 py-1 rounded">
+                            "Make buttons blue"
+                          </code>
+                        </p>
+                        <p>
+                          <code className="bg-white px-2 py-1 rounded">
+                            "Show color wheel"
+                          </code>
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="bg-gray-50 p-4 rounded-lg">
+                      <h4 className="font-medium text-purple-700 mb-2">
+                        Image Processing
+                      </h4>
+                      <div className="space-y-1 text-sm text-gray-700">
+                        <p>
+                          <code className="bg-white px-2 py-1 rounded">
+                            "Extract text from my image"
+                          </code>
+                        </p>
+                        <p>
+                          <code className="bg-white px-2 py-1 rounded">
+                            "Add white background"
+                          </code>
+                        </p>
+                        <p>
+                          <code className="bg-white px-2 py-1 rounded">
+                            "Search for product photos"
+                          </code>
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="bg-gray-50 p-4 rounded-lg">
+                      <h4 className="font-medium text-red-700 mb-2">
+                        System Commands
+                      </h4>
+                      <div className="space-y-1 text-sm text-gray-700">
+                        <p>
+                          <code className="bg-white px-2 py-1 rounded">
+                            "Run AI tests"
+                          </code>
+                        </p>
+                        <p>
+                          <code className="bg-white px-2 py-1 rounded">
+                            "Validate page"
+                          </code>
+                        </p>
+                        <p>
+                          <code className="bg-white px-2 py-1 rounded">
+                            "Clear cache"
+                          </code>
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* AI Features Guide */}
+                <div>
+                  <h3 className="text-lg font-semibold mb-4 flex items-center">
+                    <Brain className="w-5 h-5 mr-2 text-purple-600" />
+                    AI Features Guide
+                  </h3>
+                  <div className="space-y-4">
+                    <div className="border border-blue-200 p-4 rounded-lg bg-blue-50">
+                      <h4 className="font-medium text-blue-800 mb-2">
+                        🤖 AI Chat System
+                      </h4>
+                      <p className="text-sm text-blue-700 mb-2">
+                        Talk to AI in natural language to fix issues, run
+                        commands, and get help.
+                      </p>
+                      <div className="text-xs text-blue-600">
+                        <p>• 100+ commands available</p>
+                        <p>• Natural language processing</p>
+                        <p>• Real-time problem solving</p>
+                      </div>
+                    </div>
+
+                    <div className="border border-green-200 p-4 rounded-lg bg-green-50">
+                      <h4 className="font-medium text-green-800 mb-2">
+                        📸 Image AI
+                      </h4>
+                      <p className="text-sm text-green-700 mb-2">
+                        Upload images for OCR text extraction, background
+                        removal, and auto-tagging.
+                      </p>
+                      <div className="text-xs text-green-600">
+                        <p>• Drag & drop processing</p>
+                        <p>• OCR text extraction</p>
+                        <p>• Background editing</p>
+                      </div>
+                    </div>
+
+                    <div className="border border-purple-200 p-4 rounded-lg bg-purple-50">
+                      <h4 className="font-medium text-purple-800 mb-2">
+                        🎨 Style AI
+                      </h4>
+                      <p className="text-sm text-purple-700 mb-2">
+                        Interactive color wheel, font management, and
+                        accessibility analysis.
+                      </p>
+                      <div className="text-xs text-purple-600">
+                        <p>• Color wheel selection</p>
+                        <p>• Font customization</p>
+                        <p>• WCAG compliance</p>
+                      </div>
+                    </div>
+
+                    <div className="border border-orange-200 p-4 rounded-lg bg-orange-50">
+                      <h4 className="font-medium text-orange-800 mb-2">
+                        🔧 Site Repair AI
+                      </h4>
+                      <p className="text-sm text-orange-700 mb-2">
+                        Automatic page validation, error detection, and
+                        real-time fixes.
+                      </p>
+                      <div className="text-xs text-orange-600">
+                        <p>• Live page validation</p>
+                        <p>• Auto error correction</p>
+                        <p>• Database consistency</p>
+                      </div>
+                    </div>
+
+                    {isAdmin && (
+                      <div className="border border-red-200 p-4 rounded-lg bg-red-50">
+                        <h4 className="font-medium text-red-800 mb-2">
+                          ⚡ Custom AI Builder
+                        </h4>
+                        <p className="text-sm text-red-700 mb-2">
+                          Create personalized AI modules with custom triggers
+                          and actions.
+                        </p>
+                        <div className="text-xs text-red-600">
+                          <p>• Custom automation</p>
+                          <p>• Friend AI access</p>
+                          <p>• Member-only features</p>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </div>
+
+              {/* Quick Tips */}
+              <div className="mt-6 border-t pt-6">
+                <h3 className="text-lg font-semibold mb-4">💡 Quick Tips</h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                  <div className="bg-yellow-50 p-3 rounded border border-yellow-200">
+                    <h4 className="font-medium text-yellow-800 mb-1">
+                      Natural Language
+                    </h4>
+                    <p className="text-xs text-yellow-700">
+                      Just type what you want to do - "fix my product count"
+                      works as well as exact commands
+                    </p>
+                  </div>
+                  <div className="bg-blue-50 p-3 rounded border border-blue-200">
+                    <h4 className="font-medium text-blue-800 mb-1">
+                      Voice Commands
+                    </h4>
+                    <p className="text-xs text-blue-700">
+                      Use voice commands like "change font color" for hands-free
+                      operation
+                    </p>
+                  </div>
+                  <div className="bg-green-50 p-3 rounded border border-green-200">
+                    <h4 className="font-medium text-green-800 mb-1">
+                      Real-time Help
+                    </h4>
+                    <p className="text-xs text-green-700">
+                      AI provides suggestions and auto-completes commands as you
+                      type
+                    </p>
                   </div>
                 </div>
               </div>
