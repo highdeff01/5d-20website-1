@@ -65,6 +65,7 @@ import UploadItems from "./pages/UploadItems";
 import MemberChat from "./pages/MemberChat";
 import Settings from "./pages/Settings";
 import LiveCommunity from "./pages/LiveCommunity";
+import AIManagementHub from "./pages/AIManagementHub";
 import LiveModeToggle from "./components/LiveModeToggle";
 import SystemStatusNotification from "./components/SystemStatusNotification";
 
@@ -137,6 +138,7 @@ const App = () => (
             <Route path="/settings" element={<Settings />} />
             <Route path="/user-settings" element={<UserSettings />} />
             <Route path="/live-community" element={<LiveCommunity />} />
+            <Route path="/ai-management" element={<AIManagementHub />} />
             <Route path="/social-accounts" element={<SocialAccounts />} />
             <Route path="/product/:productId" element={<ProductPage />} />
             <Route path="/about" element={<AboutUs />} />
