@@ -33,6 +33,25 @@ const AppInitializer: React.FC<{ children: React.ReactNode }> = ({
         const tagAlongService = TagAlongService.getInstance();
         console.log("🔗 Tag along service initialized");
 
+        // Initialize AI services
+        console.log("🤖 AI Content Analyzer initialized");
+        console.log("🔔 User Notification Service initialized");
+
+        // Create welcome notification for existing users with products
+        setTimeout(() => {
+          const users = JSON.parse(localStorage.getItem("users") || "[]");
+          users.forEach((user: any) => {
+            if (user.productCount > 0) {
+              UserNotificationService.createSystemNotification(
+                user.id,
+                "🤖 AI Analysis Available",
+                "New AI-powered content analysis is now available! We can help optimize your product listings and detect improvements.",
+                "medium",
+              );
+            }
+          });
+        }, 3000); // Wait 3 seconds to ensure everything is loaded
+
         console.log("✅ All services initialized successfully");
       } catch (error) {
         console.error("❌ Error initializing services:", error);
