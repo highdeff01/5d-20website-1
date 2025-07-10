@@ -574,6 +574,16 @@ const Collections: React.FC = () => {
         </div>
       </header>
 
+      {/* AI Auto-Fix Notifications for Admin */}
+      {user?.isAdmin && (
+        <section className="container mx-auto px-6 py-4">
+          <AIAutoFixNotifications
+            isAdmin={user?.isAdmin || user?.email === "haynes.d1993@yahoo.com"}
+            className="max-w-4xl mx-auto"
+          />
+        </section>
+      )}
+
       {/* Tabs Navigation */}
       <section className="container mx-auto px-6 py-6">
         <div className="bg-white rounded-2xl shadow-sm border border-gray-200 mb-8">
