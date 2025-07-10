@@ -74,6 +74,7 @@ interface Collection {
 const CollectionDetail: React.FC = () => {
   const { collectionId } = useParams<{ collectionId: string }>();
   const { user, allProducts } = useUserAuth();
+  const { addToCart } = useShoppingCart();
   const [collection, setCollection] = useState<Collection | null>(null);
   const [loading, setLoading] = useState(true);
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
@@ -81,6 +82,11 @@ const CollectionDetail: React.FC = () => {
   const [isLiked, setIsLiked] = useState(false);
   const [selectedSubcategory, setSelectedSubcategory] = useState<string>("all");
   const [showSubcategories, setShowSubcategories] = useState(true);
+  const [selectedProduct, setSelectedProduct] = useState<any>(null);
+  const [showProductPopout, setShowProductPopout] = useState(false);
+  const [favoriteStates, setFavoriteStates] = useState<Record<string, boolean>>(
+    {},
+  );
 
   useEffect(() => {
     loadCollection();
