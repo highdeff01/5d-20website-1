@@ -59,6 +59,7 @@ import LearnMore from "./pages/LearnMore";
 import Notifications from "./pages/Notifications";
 import SendOffers from "./pages/SendOffers";
 import Favorites from "./pages/Favorites";
+import GuestDashboard from "./pages/GuestDashboard";
 import LiveModeToggle from "./components/LiveModeToggle";
 
 const queryClient = new QueryClient();
@@ -134,6 +135,7 @@ const App = () => (
             <Route path="/notifications" element={<Notifications />} />
             <Route path="/send-offers" element={<SendOffers />} />
             <Route path="/favorites" element={<Favorites />} />
+            <Route path="/guest-dashboard" element={<GuestDashboard />} />
             <Route path="/users" element={<UserSearch />} />
             <Route path="/upload" element={<ProductUpload />} />
             <Route path="/guest-upload" element={<GuestUpload />} />
