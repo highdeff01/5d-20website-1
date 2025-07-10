@@ -41,6 +41,7 @@ import {
   AlertCircle,
   Loader,
   X,
+  Sparkles,
 } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { useUserAuth } from "@/hooks/useUserAuth";
@@ -374,6 +375,80 @@ export default function Auth() {
               <AlertCircle className="w-6 h-6 text-red-600" />
               <p className="text-red-700 font-medium">{error}</p>
             </div>
+          )}
+
+          {/* Membership Features Banner for Signup */}
+          {isSignUpMode && (
+            <Card className="mb-6 bg-gradient-to-r from-purple-50 to-pink-50 border-purple-200">
+              <CardContent className="p-6">
+                <div className="text-center">
+                  <h3 className="font-bold text-purple-800 mb-3 flex items-center justify-center">
+                    <Crown className="w-5 h-5 mr-2" />
+                    🎉 Unlock Premium Membership Features
+                  </h3>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                    <div className="space-y-2">
+                      <div className="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center mx-auto">
+                        <MessageSquare className="w-4 h-4 text-purple-600" />
+                      </div>
+                      <h4 className="font-medium text-purple-800">
+                        Messaging & Voting
+                      </h4>
+                      <p className="text-purple-600">
+                        Direct messaging with sellers, voting on products,
+                        member discussions
+                      </p>
+                    </div>
+                    <div className="space-y-2">
+                      <div className="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center mx-auto">
+                        <TrendingUp className="w-4 h-4 text-blue-600" />
+                      </div>
+                      <h4 className="font-medium text-blue-800">
+                        Advanced Dashboard
+                      </h4>
+                      <p className="text-blue-600">
+                        Analytics, sales tracking, advanced upload tools, AI
+                        features
+                      </p>
+                    </div>
+                    <div className="space-y-2">
+                      <div className="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center mx-auto">
+                        <CreditCard className="w-4 h-4 text-green-600" />
+                      </div>
+                      <h4 className="font-medium text-green-800">
+                        Cart & History
+                      </h4>
+                      <p className="text-green-600">
+                        Saved cart, purchase history, favorites sync, wishlist
+                      </p>
+                    </div>
+                  </div>
+                  <div className="mt-4 p-3 bg-yellow-50 border border-yellow-200 rounded-lg">
+                    <h4 className="font-medium text-yellow-800 mb-2 flex items-center justify-center">
+                      <Sparkles className="w-4 h-4 mr-2" />
+                      AI-Powered Features
+                    </h4>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs text-yellow-700">
+                      <p>🤖 AI helps with sales optimization</p>
+                      <p>📊 AI product upload assistance</p>
+                      <p>🎯 AI-powered recommendations</p>
+                      <p>💰 AI pricing suggestions</p>
+                    </div>
+                  </div>
+                  <div className="mt-4 p-3 bg-orange-50 border border-orange-200 rounded-lg">
+                    <h4 className="font-medium text-orange-800 mb-2">
+                      🔥 Resell & Friend Features
+                    </h4>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs text-orange-700">
+                      <p>🔄 Cross-selling with friends</p>
+                      <p>🤝 Assisted selling network</p>
+                      <p>📈 Cross-product posting</p>
+                      <p>💬 Collaborative collections</p>
+                    </div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
           )}
 
           {/* Auth Form */}
