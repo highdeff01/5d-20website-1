@@ -31,7 +31,11 @@ interface MobileAppProps {
 export default function MobileApp({ isOpen, onClose }: MobileAppProps) {
   const [currentPage, setCurrentPage] = useState("home");
   const [searchQuery, setSearchQuery] = useState("");
+  const [favoriteStates, setFavoriteStates] = useState<Record<string, boolean>>(
+    {},
+  );
   const { cartItems, addToCart } = useShoppingCart();
+  const { currentUser } = useUserAuth();
 
   const allProducts = [
     // Featured Products Section
