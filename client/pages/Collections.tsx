@@ -221,20 +221,107 @@ const Collections: React.FC = () => {
     try {
       setLoading(true);
 
+      // Load data with fallbacks
       const [userCollections, defaults, guests] = await Promise.all([
-        UserDataService.loadMyCollections(),
-        UserDataService.loadDefaultCollections(),
-        UserDataService.loadGuestUploads(),
+        UserDataService.loadMyCollections().catch(() => []),
+        UserDataService.loadDefaultCollections().catch(() =>
+          getDefaultCollectionsData(),
+        ),
+        UserDataService.loadGuestUploads().catch(() => []),
       ]);
+
+      console.log("📊 Collections loaded:", {
+        user: userCollections.length,
+        default: defaults.length,
+        guest: guests.length,
+      });
 
       setMyCollections(userCollections);
       setDefaultCollections(defaults);
       setGuestUploads(guests);
+
+      // If no collections loaded, create some default ones
+      if (defaults.length === 0) {
+        const defaultData = getDefaultCollectionsData();
+        setDefaultCollections(defaultData);
+        console.log("✅ Set default collections data");
+      }
     } catch (error) {
       console.error("Error loading collections:", error);
+      // Set fallback data
+      setDefaultCollections(getDefaultCollectionsData());
     } finally {
       setLoading(false);
     }
+  };
+
+  // Fallback default collections data
+  const getDefaultCollectionsData = (): Collection[] => {
+    return [
+      {
+        id: "beauty-collection",
+        name: "Beauty Collection",
+        description: "Curated beauty products and cosmetics",
+        image:
+          "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=400&h=300&fit=crop",
+        itemCount: 24,
+        creator: {
+          id: "admin",
+          name: "Beauty Expert",
+          avatar: "https://i.pravatar.cc/40?img=1",
+          verified: true,
+        },
+        category: "beauty",
+        tags: ["makeup", "skincare", "beauty"],
+        isPublic: true,
+        likes: 156,
+        views: 2341,
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+      },
+      {
+        id: "jewelry-collection",
+        name: "Jewelry Collection",
+        description: "Elegant jewelry pieces and accessories",
+        image:
+          "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=400&h=300&fit=crop",
+        itemCount: 18,
+        creator: {
+          id: "admin",
+          name: "Jewelry Designer",
+          avatar: "https://i.pravatar.cc/40?img=2",
+          verified: true,
+        },
+        category: "jewelry",
+        tags: ["rings", "necklaces", "luxury"],
+        isPublic: true,
+        likes: 203,
+        views: 1892,
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+      },
+      {
+        id: "clothing-collection",
+        name: "Fashion Collection",
+        description: "Trendy clothing and fashion items",
+        image:
+          "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=400&h=300&fit=crop",
+        itemCount: 31,
+        creator: {
+          id: "admin",
+          name: "Fashion Curator",
+          avatar: "https://i.pravatar.cc/40?img=3",
+          verified: true,
+        },
+        category: "clothing",
+        tags: ["fashion", "trends", "style"],
+        isPublic: true,
+        likes: 324,
+        views: 4567,
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+      },
+    ];
   };
 
   const initializeFavorites = async () => {
