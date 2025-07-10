@@ -152,35 +152,37 @@ function Index() {
 
       {/* Modern Navigation */}
       <nav className="border-b border-white/20 bg-white/80 backdrop-blur-xl fixed top-0 left-0 right-0 z-50 shadow-lg">
-        <div className="container mx-auto px-6 py-4">
+        <div className="container mx-auto px-4 py-3">
           <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-12">
-              <Link to="/" className="flex items-center space-x-3">
-                <div className="w-10 h-10 bg-gradient-to-br from-purple-600 to-pink-600 rounded-xl flex items-center justify-center">
-                  <span className="text-white font-bold text-lg">L</span>
+            <div className="flex items-center space-x-6 lg:space-x-8">
+              <Link to="/" className="flex items-center space-x-2">
+                <div className="w-8 h-8 lg:w-10 lg:h-10 bg-gradient-to-br from-purple-600 to-pink-600 rounded-xl flex items-center justify-center">
+                  <span className="text-white font-bold text-sm lg:text-lg">
+                    L
+                  </span>
                 </div>
-                <h1 className="text-2xl font-bold bg-gradient-to-r from-purple-800 to-pink-800 bg-clip-text text-transparent">
+                <h1 className="text-lg lg:text-2xl font-bold bg-gradient-to-r from-purple-800 to-pink-800 bg-clip-text text-transparent">
                   LILLY'S
                 </h1>
               </Link>
 
-              <div className="hidden lg:flex items-center space-x-8">
+              <div className="hidden lg:flex items-center space-x-6">
                 <Link
                   to="/collections"
-                  className="text-gray-700 hover:text-purple-600 font-medium transition-colors"
+                  className="text-gray-700 hover:text-purple-600 font-medium transition-colors text-sm lg:text-base"
                 >
                   Collections
                 </Link>
                 <Link
                   to="/favorites"
-                  className="text-gray-700 hover:text-red-500 font-medium transition-colors flex items-center space-x-1"
+                  className="text-gray-700 hover:text-red-500 font-medium transition-colors flex items-center space-x-1 text-sm lg:text-base"
                 >
-                  <Heart className="w-4 h-4" />
-                  <span>Favorites</span>
+                  <Heart className="w-3 h-3 lg:w-4 lg:h-4" />
+                  <span className="hidden sm:inline">Favorites</span>
                 </Link>
                 <Link
                   to="/users"
-                  className="text-gray-700 hover:text-purple-600 font-medium transition-colors"
+                  className="text-gray-700 hover:text-purple-600 font-medium transition-colors text-sm lg:text-base"
                 >
                   Users
                 </Link>
@@ -214,9 +216,10 @@ function Index() {
                 {isSignedIn && (
                   <Link
                     to="/dashboard"
-                    className="text-gray-700 hover:text-purple-600 font-medium transition-colors"
+                    className="text-gray-700 hover:text-purple-600 font-medium transition-colors text-sm lg:text-base bg-purple-50 px-3 py-1 rounded-lg hover:bg-purple-100"
                   >
-                    Dashboard
+                    <span className="hidden sm:inline">Welcome Back</span>
+                    <span className="sm:hidden">Dashboard</span>
                   </Link>
                 )}
                 <div className="relative group">
@@ -2443,7 +2446,7 @@ function Index() {
       <footer className="py-20 bg-gradient-to-br from-gray-900 via-purple-900/20 to-gray-900 text-white relative overflow-hidden">
         {/* Background pattern */}
         <div className="absolute inset-0 opacity-5">
-          <div className="absolute top-10 left-10 text-6xl">🌸</div>
+          <div className="absolute top-10 left-10 text-6xl">����</div>
           <div className="absolute top-20 right-20 text-4xl">💎</div>
           <div className="absolute bottom-20 left-20 text-5xl">🌺</div>
           <div className="absolute bottom-10 right-10 text-3xl">✨</div>
