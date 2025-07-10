@@ -32,6 +32,7 @@ import CSVFilenameProcessor from "./pages/admin/CSVFilenameProcessor";
 import AIMessages from "./pages/admin/AIMessages";
 import AIContentManagement from "./pages/admin/AIContentManagement";
 import AnalyticsDashboard from "./pages/admin/AnalyticsDashboard";
+import TestInterface from "./pages/admin/TestInterface";
 import UserProfile from "./pages/UserProfile";
 import UserDashboard from "./pages/UserDashboard";
 import UserSettings from "./pages/UserSettings";
@@ -96,6 +97,7 @@ const App = () => (
             <Route path="/admin/ai-content" element={<AIContentManagement />} />
             <Route path="/admin/analytics" element={<AnalyticsDashboard />} />
             <Route path="/analytics" element={<AnalyticsDashboard />} />
+            <Route path="/admin/test-interface" element={<TestInterface />} />
             <Route path="/admin/test" element={<SystemTest />} />
             <Route path="/admin/system-tester" element={<SystemTester />} />
             <Route path="/admin/system-fixer" element={<SystemFixer />} />
