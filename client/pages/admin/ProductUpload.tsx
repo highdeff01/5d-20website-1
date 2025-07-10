@@ -46,6 +46,7 @@ import {
   Smartphone,
   Target,
   Search,
+  User,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import ShoppingCart from "@/components/ShoppingCart";
@@ -3950,7 +3951,7 @@ export default function ProductUpload() {
             Jewelry: "💎",
             Clothing: "👗",
             Beauty: "💄",
-            Accessories: "���",
+            Accessories: "👜",
             Shoes: "👠",
             "shoes-accessories": "👠",
             Home: "🏠",
@@ -5711,7 +5712,7 @@ export default function ProductUpload() {
                                                     }`}
                                                   >
                                                     {item.confidence > 0.7
-                                                      ? "🎯"
+                                                      ? "���"
                                                       : item.confidence > 0.4
                                                         ? "⚡"
                                                         : "🤖"}{" "}
