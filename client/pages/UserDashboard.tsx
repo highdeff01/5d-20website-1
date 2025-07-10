@@ -191,6 +191,12 @@ function UserDashboard() {
     ...(currentUser.email === "haynes.d1993@yahoo.com" || currentUser.isAdmin
       ? [{ id: "ai-management", label: "AI Management", icon: Brain }]
       : []),
+    ...(currentUser.membershipLevel !== "free"
+      ? [
+          { id: "custom-ai", label: "Custom AI", icon: Settings },
+          { id: "page-builder", label: "Page Builder", icon: Plus },
+        ]
+      : []),
     { id: "settings", label: "Settings", icon: Settings },
   ];
 
