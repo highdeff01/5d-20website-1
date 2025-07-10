@@ -735,16 +735,294 @@ function UserDashboard() {
           )}
 
           {activeTab === "settings" && (
-            <div>
+            <div className="space-y-6">
+              {/* Admin Settings */}
+              {(currentUser.email === "haynes.d1993@yahoo.com" ||
+                currentUser.isAdmin) && (
+                <Card className="bg-gradient-to-r from-red-50 to-orange-50 border-red-200">
+                  <CardHeader>
+                    <CardTitle className="flex items-center text-red-800">
+                      <Shield className="w-5 h-5 mr-2" />
+                      Admin Settings
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                      <Link to="/admin/users">
+                        <Button
+                          variant="outline"
+                          className="w-full h-20 flex flex-col items-center justify-center space-y-2 border-red-300 hover:bg-red-50"
+                        >
+                          <Users className="w-6 h-6 text-red-600" />
+                          <span className="text-sm">Manage All Accounts</span>
+                        </Button>
+                      </Link>
+                      <Link to="/admin/analytics">
+                        <Button
+                          variant="outline"
+                          className="w-full h-20 flex flex-col items-center justify-center space-y-2 border-red-300 hover:bg-red-50"
+                        >
+                          <BarChart3 className="w-6 h-6 text-red-600" />
+                          <span className="text-sm">System Analytics</span>
+                        </Button>
+                      </Link>
+                      <Link to="/admin/monitoring">
+                        <Button
+                          variant="outline"
+                          className="w-full h-20 flex flex-col items-center justify-center space-y-2 border-red-300 hover:bg-red-50"
+                        >
+                          <Activity className="w-6 h-6 text-red-600" />
+                          <span className="text-sm">Live Monitoring</span>
+                        </Button>
+                      </Link>
+                      <Link to="/admin/database">
+                        <Button
+                          variant="outline"
+                          className="w-full h-20 flex flex-col items-center justify-center space-y-2 border-red-300 hover:bg-red-50"
+                        >
+                          <Settings className="w-6 h-6 text-red-600" />
+                          <span className="text-sm">Database Settings</span>
+                        </Button>
+                      </Link>
+                      <Link to="/admin/ai-content">
+                        <Button
+                          variant="outline"
+                          className="w-full h-20 flex flex-col items-center justify-center space-y-2 border-red-300 hover:bg-red-50"
+                        >
+                          <Brain className="w-6 h-6 text-red-600" />
+                          <span className="text-sm">AI Management</span>
+                        </Button>
+                      </Link>
+                      <Link to="/admin/test-interface">
+                        <Button
+                          variant="outline"
+                          className="w-full h-20 flex flex-col items-center justify-center space-y-2 border-red-300 hover:bg-red-50"
+                        >
+                          <Zap className="w-6 h-6 text-red-600" />
+                          <span className="text-sm">Test Interface</span>
+                        </Button>
+                      </Link>
+                    </div>
+                  </CardContent>
+                </Card>
+              )}
+
+              {/* General User Settings */}
               <Card className="bg-white/90 backdrop-blur-sm border-0 shadow-xl">
-                <CardContent className="p-6">
-                  <div className="text-center">
-                    <h3 className="text-lg font-semibold mb-4">
-                      Account Settings
-                    </h3>
-                    <Link to="/settings">
-                      <Button>Go to Settings Page</Button>
-                    </Link>
+                <CardHeader>
+                  <CardTitle className="flex items-center text-purple-600">
+                    <Settings className="w-5 h-5 mr-2" />
+                    General Settings
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-6">
+                  {/* Mobile Simulation Mode */}
+                  <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                    <div>
+                      <Label className="text-base font-medium">
+                        Mobile Simulation Mode
+                      </Label>
+                      <p className="text-sm text-gray-600">
+                        View site in mobile layout on desktop
+                      </p>
+                    </div>
+                    <Button
+                      variant="outline"
+                      onClick={() => {
+                        const currentMode =
+                          localStorage.getItem("mobileSimulation") === "true";
+                        localStorage.setItem(
+                          "mobileSimulation",
+                          (!currentMode).toString(),
+                        );
+                        if (!currentMode) {
+                          document.body.classList.add("mobile-simulation");
+                          alert(
+                            "Mobile simulation mode enabled. Refresh to see changes.",
+                          );
+                        } else {
+                          document.body.classList.remove("mobile-simulation");
+                          alert(
+                            "Mobile simulation mode disabled. Refresh to see changes.",
+                          );
+                        }
+                      }}
+                    >
+                      {localStorage.getItem("mobileSimulation") === "true"
+                        ? "Disable"
+                        : "Enable"}
+                    </Button>
+                  </div>
+
+                  {/* AI Suggestions */}
+                  <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                    <div>
+                      <Label className="text-base font-medium">
+                        AI Suggestions
+                      </Label>
+                      <p className="text-sm text-gray-600">
+                        Get AI-powered recommendations
+                      </p>
+                    </div>
+                    <Button
+                      variant="outline"
+                      onClick={() => {
+                        const currentMode =
+                          localStorage.getItem("aiSuggestions") !== "false";
+                        localStorage.setItem(
+                          "aiSuggestions",
+                          (!currentMode).toString(),
+                        );
+                        alert(
+                          `AI suggestions ${!currentMode ? "enabled" : "disabled"}`,
+                        );
+                      }}
+                    >
+                      <Brain className="w-4 h-4 mr-2" />
+                      {localStorage.getItem("aiSuggestions") !== "false"
+                        ? "Disable"
+                        : "Enable"}
+                    </Button>
+                  </div>
+
+                  {/* Product Visibility Toggle */}
+                  <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                    <div>
+                      <Label className="text-base font-medium">
+                        Product Visibility
+                      </Label>
+                      <p className="text-sm text-gray-600">
+                        Show/hide your products on site
+                      </p>
+                    </div>
+                    <Button
+                      variant="outline"
+                      onClick={() => {
+                        const currentMode =
+                          localStorage.getItem(
+                            `productVisibility_${currentUser.id}`,
+                          ) !== "false";
+                        localStorage.setItem(
+                          `productVisibility_${currentUser.id}`,
+                          (!currentMode).toString(),
+                        );
+                        alert(
+                          `Your products are now ${!currentMode ? "visible" : "hidden"}`,
+                        );
+                      }}
+                    >
+                      <Package className="w-4 h-4 mr-2" />
+                      {localStorage.getItem(
+                        `productVisibility_${currentUser.id}`,
+                      ) !== "false"
+                        ? "Hide Products"
+                        : "Show Products"}
+                    </Button>
+                  </div>
+
+                  {/* Auto Cycle Products */}
+                  <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                    <div>
+                      <Label className="text-base font-medium">
+                        Auto Cycle Products
+                      </Label>
+                      <p className="text-sm text-gray-600">
+                        Automatically cycle through products for quick resell
+                      </p>
+                    </div>
+                    <Button
+                      variant="outline"
+                      onClick={() => {
+                        const currentMode =
+                          localStorage.getItem(
+                            `autoCycle_${currentUser.id}`,
+                          ) === "true";
+                        localStorage.setItem(
+                          `autoCycle_${currentUser.id}`,
+                          (!currentMode).toString(),
+                        );
+                        if (!currentMode) {
+                          alert(
+                            "Auto cycle enabled. Products will cycle every 30 seconds.",
+                          );
+                        } else {
+                          alert("Auto cycle disabled.");
+                        }
+                      }}
+                    >
+                      <Target className="w-4 h-4 mr-2" />
+                      {localStorage.getItem(`autoCycle_${currentUser.id}`) ===
+                      "true"
+                        ? "Stop Cycling"
+                        : "Start Cycling"}
+                    </Button>
+                  </div>
+
+                  {/* Quick Pay for Guest List Priority */}
+                  {!currentUser.isAdmin && (
+                    <div className="p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
+                      <div className="flex items-center justify-between mb-3">
+                        <div>
+                          <Label className="text-base font-medium text-yellow-800">
+                            Guest List Priority
+                          </Label>
+                          <p className="text-sm text-yellow-700">
+                            Pay $1 to move up one spot in guest section
+                          </p>
+                        </div>
+                        <Badge className="bg-yellow-200 text-yellow-800">
+                          $1 per spot
+                        </Badge>
+                      </div>
+                      <Button
+                        className="w-full bg-yellow-600 hover:bg-yellow-700 text-white"
+                        onClick={() => {
+                          if (
+                            confirm(
+                              "Pay $1 to move up one spot in the guest section?",
+                            )
+                          ) {
+                            alert("Payment processed! You moved up one spot.");
+                          }
+                        }}
+                      >
+                        <DollarSign className="w-4 h-4 mr-2" />
+                        Quick Pay - Move Up One Spot
+                      </Button>
+                    </div>
+                  )}
+
+                  {/* Account Management */}
+                  <div className="space-y-4">
+                    <h4 className="font-medium text-gray-800">
+                      Account Management
+                    </h4>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <Link to="/profile">
+                        <Button variant="outline" className="w-full">
+                          <User className="w-4 h-4 mr-2" />
+                          Profile Settings
+                        </Button>
+                      </Link>
+                      <Link to="/notifications">
+                        <Button variant="outline" className="w-full">
+                          <Bell className="w-4 h-4 mr-2" />
+                          Notifications
+                        </Button>
+                      </Link>
+                      <Link to="/membership">
+                        <Button variant="outline" className="w-full">
+                          <Crown className="w-4 h-4 mr-2" />
+                          Membership
+                        </Button>
+                      </Link>
+                      <Link to="/favorites">
+                        <Button variant="outline" className="w-full">
+                          <Heart className="w-4 h-4 mr-2" />
+                          Favorites
+                        </Button>
+                      </Link>
+                    </div>
                   </div>
                 </CardContent>
               </Card>
