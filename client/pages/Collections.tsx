@@ -488,7 +488,7 @@ const Collections: React.FC = () => {
 
           try {
             const { AdvancedEngagementCalculator } = await import(
-              "./services/AdvancedEngagementCalculator"
+              "../services/AdvancedEngagementCalculator"
             );
             const engagement =
               await AdvancedEngagementCalculator.getCollectionEngagement(
