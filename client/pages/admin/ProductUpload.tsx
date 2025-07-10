@@ -95,7 +95,7 @@ interface ProductTemplate {
 }
 
 export default function ProductUpload() {
-  const { user, saveProduct } = useUserAuth();
+  const { user, saveProduct, addProduct } = useUserAuth();
   const [products, setProducts] = useState<Product[]>([]);
   const [showMobileMenu, setShowMobileMenu] = useState(false);
   // PRODUCTION MODE: CSV import removed
