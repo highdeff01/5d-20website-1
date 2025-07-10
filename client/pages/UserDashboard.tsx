@@ -47,6 +47,8 @@ import {
 } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { useUserAuth } from "@/hooks/useUserAuth";
+import AISuggestions from "@/components/AISuggestions";
+import UserNotificationService from "@/services/UserNotificationService";
 import BackToTop from "@/components/BackToTop";
 import AuthGuard from "@/components/AuthGuard";
 
