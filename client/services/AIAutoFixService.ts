@@ -1035,11 +1035,19 @@ ${issue.testResults ? `Test Results: ${issue.testResults.passed ? "✅ PASSED" :
   }
 
   private enhanceCartButtons() {
+    // Find cart buttons using multiple strategies
     const addToCartButtons = document.querySelectorAll(
-      'button:contains("Add"), [class*="cart"], [data-cart]',
+      'button[class*="cart"], [data-cart], button[aria-label*="cart"], button[title*="cart"]',
+    );
+    const addButtons = Array.from(document.querySelectorAll("button")).filter(
+      (btn) =>
+        btn.textContent?.toLowerCase().includes("add") ||
+        btn.textContent?.toLowerCase().includes("cart"),
     );
 
-    addToCartButtons.forEach((button) => {
+    const allCartButtons = [...addToCartButtons, ...addButtons];
+
+    allCartButtons.forEach((button) => {
       if (!button.hasAttribute("data-ai-enhanced")) {
         button.setAttribute("data-ai-enhanced", "true");
 
