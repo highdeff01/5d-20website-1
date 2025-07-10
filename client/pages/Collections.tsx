@@ -903,9 +903,50 @@ const Collections: React.FC = () => {
                           <span>{upload.views}</span>
                         </div>
                       </div>
-                      <Button className="w-full mt-4 bg-gradient-to-r from-green-600 to-emerald-600 text-white">
-                        Buy Now - 1 Click
-                      </Button>
+                      <div className="flex space-x-2 mt-4">
+                        <Button
+                          onClick={() =>
+                            handleAddToCart({
+                              id: upload.id,
+                              name: upload.productName,
+                              price: upload.price,
+                              image: upload.images[0],
+                              category: upload.category,
+                              sellerId: "guest",
+                              sellerName: "Guest Seller",
+                            })
+                          }
+                          className="flex-1 bg-gradient-to-r from-blue-600 to-purple-600 text-white"
+                        >
+                          <ShoppingCart className="w-4 h-4 mr-2" />
+                          Add to Cart
+                        </Button>
+                        <Button
+                          onClick={() =>
+                            handleQuickView({
+                              id: upload.id,
+                              name: upload.productName,
+                              price: upload.price,
+                              image: upload.images[0],
+                              category: upload.category,
+                              description: upload.description,
+                            })
+                          }
+                          variant="outline"
+                          className="px-3"
+                        >
+                          <Eye className="w-4 h-4" />
+                        </Button>
+                        <Button
+                          onClick={() => handleToggleFavorite(upload.id)}
+                          variant="outline"
+                          className="px-3"
+                        >
+                          <Heart
+                            className={`w-4 h-4 ${favoriteStates[upload.id] ? "fill-red-500 text-red-500" : "text-gray-600"}`}
+                          />
+                        </Button>
+                      </div>
                     </CardContent>
                   </Card>
                 ))}
