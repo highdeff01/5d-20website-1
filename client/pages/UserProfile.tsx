@@ -303,10 +303,19 @@ export default function UserProfile() {
                         )}
                       </div>
                     </div>
-                    <div className="mt-4 sm:mt-0">
+                    <div className="mt-4 sm:mt-0 flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-2">
+                      <Link to={`/shop/${user.username}`}>
+                        <Button
+                          variant="outline"
+                          className="w-full sm:w-auto border-purple-300 text-purple-600 hover:bg-purple-50"
+                        >
+                          <Store className="w-4 h-4 mr-2" />
+                          Visit My Shop
+                        </Button>
+                      </Link>
                       <Button
                         onClick={() => setIsEditing(!isEditing)}
-                        className={`${
+                        className={`w-full sm:w-auto ${
                           isEditing
                             ? "bg-green-600 hover:bg-green-700"
                             : "bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700"
