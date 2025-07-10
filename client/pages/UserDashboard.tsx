@@ -531,6 +531,15 @@ function UserDashboard() {
             </div>
           )}
 
+          {/* AI Suggestions */}
+          <div className="mb-8">
+            <AISuggestions
+              userId={currentUser.id}
+              showInline={true}
+              maxItems={5}
+            />
+          </div>
+
           {/* Recent Activity */}
           <Card className="bg-white/90 backdrop-blur-sm border-0 shadow-xl">
             <CardHeader>
