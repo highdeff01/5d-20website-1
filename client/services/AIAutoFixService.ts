@@ -1139,7 +1139,7 @@ ${issue.testResults ? `Test Results: ${issue.testResults.passed ? "✅ PASSED" :
 
       let fixed = 0;
 
-      favoriteButtons.forEach((button, index) => {
+      allFavoriteButtons.forEach((button, index) => {
         if (!button.hasAttribute("data-ai-enhanced")) {
           button.setAttribute("data-ai-enhanced", "true");
 
