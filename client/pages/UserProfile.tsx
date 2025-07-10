@@ -192,6 +192,7 @@ export default function UserProfile() {
   const tabs = [
     { id: "activation", label: "Account Status", icon: Activity },
     { id: "profile", label: "Profile", icon: User },
+    { id: "categories", label: "Product Categories", icon: Package },
     { id: "payment", label: "Payment", icon: CreditCard },
     { id: "security", label: "Security", icon: Shield },
     { id: "notifications", label: "Notifications", icon: Bell },
