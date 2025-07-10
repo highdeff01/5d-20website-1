@@ -53,6 +53,7 @@ import ProfilePictureUpload from "../components/ProfilePictureUpload";
 import MemberIcon from "../components/MemberIcon";
 import AIChat from "../components/AIChat";
 import BackToTop from "@/components/BackToTop";
+import UserProductCategories from "@/components/UserProductCategories";
 
 export default function UserProfile() {
   const navigate = useNavigate();
