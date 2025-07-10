@@ -3950,7 +3950,7 @@ export default function ProductUpload() {
             Jewelry: "💎",
             Clothing: "👗",
             Beauty: "💄",
-            Accessories: "👜",
+            Accessories: "���",
             Shoes: "👠",
             "shoes-accessories": "👠",
             Home: "🏠",
@@ -9124,6 +9124,48 @@ export default function ProductUpload() {
                       </div>
                     </div>
                   </div>
+
+                  {/* User Account Success */}
+                  {validationResults.addedToUserAccount > 0 && (
+                    <div className="bg-gradient-to-r from-green-50 to-emerald-50 border border-green-200 rounded-lg p-6 mb-6">
+                      <div className="flex items-center space-x-3">
+                        <div className="w-10 h-10 bg-green-600 rounded-full flex items-center justify-center">
+                          <Store className="w-5 h-5 text-white" />
+                        </div>
+                        <div className="flex-1">
+                          <h4 className="font-semibold text-green-800 mb-1">
+                            Successfully Added to Your Account!
+                          </h4>
+                          <p className="text-green-700 text-sm mb-2">
+                            {validationResults.addedToUserAccount} products have
+                            been added to your personal inventory and organized
+                            into collections.
+                          </p>
+                          <div className="flex flex-wrap gap-2">
+                            <Link to="/dashboard">
+                              <Button
+                                size="sm"
+                                className="bg-green-600 hover:bg-green-700 text-white"
+                              >
+                                <User className="w-4 h-4 mr-2" />
+                                View Dashboard
+                              </Button>
+                            </Link>
+                            <Link to={`/shop/${user?.username}`}>
+                              <Button
+                                size="sm"
+                                variant="outline"
+                                className="border-green-300 text-green-600 hover:bg-green-50"
+                              >
+                                <Store className="w-4 h-4 mr-2" />
+                                Visit Your Shop
+                              </Button>
+                            </Link>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
 
                   {/* Validation Issues */}
                   {(validationResults.duplicatesFound > 0 ||
