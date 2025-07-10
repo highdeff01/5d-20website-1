@@ -1,6 +1,8 @@
 import { useState, useCallback, useEffect } from "react";
 import AuthService from "@/services/AuthService";
 import DatabaseService from "@/services/DatabaseService";
+import EnhancedAuthService from "@/services/EnhancedAuthService";
+import GuestSalesService from "@/services/GuestSalesService";
 
 export interface User {
   id: string;
@@ -224,33 +226,75 @@ export function useUserAuth() {
   );
 
   const signIn = useCallback(
-    (emailOrPhone: string, password: string) => {
-      console.log("Attempting sign in with:", emailOrPhone);
-      console.log(
-        "Available users:",
-        allUsers.map((u) => ({ email: u.email, phone: u.phone, name: u.name })),
-      );
+    async (emailOrPhone: string, password: string) => {
+      console.log("Attempting enhanced sign in with:", emailOrPhone);
 
-      // Find user by email or phone number
-      const user = allUsers.find(
-        (u) => u.email === emailOrPhone || u.phone === emailOrPhone,
-      );
+      try {
+        // Use enhanced auth service with AI verification
+        const result = await EnhancedAuthService.verifyAndSignIn(
+          emailOrPhone,
+          password,
+          allUsers,
+          allSales,
+        );
 
-      if (user) {
-        console.log("User found:", user);
-        setCurrentUser(user);
-        setIsSignedIn(true);
-        return { success: true, user };
+        if (result.success && result.user) {
+          console.log("Enhanced verification successful:", result.user);
+
+          // Update user state
+          setCurrentUser(result.user);
+          setIsSignedIn(true);
+
+          // Force re-render by updating the users array
+          setAllUsers((prev) =>
+            prev.map((u) => (u.id === result.user!.id ? result.user! : u)),
+          );
+
+          // Migrate guest sales if any exist
+          const migratedSales = GuestSalesService.migrateGuestSales(
+            result.user,
+            allSales,
+          );
+          if (migratedSales.length > allSales.length) {
+            setAllSales(migratedSales);
+
+            // Update user's sales count
+            const guestSalesCount = migratedSales.length - allSales.length;
+            const updatedUser = {
+              ...result.user,
+              salesCount: result.user.salesCount + guestSalesCount,
+              totalSales:
+                result.user.totalSales +
+                GuestSalesService.getGuestAnalytics().totalSales,
+            };
+
+            setCurrentUser(updatedUser);
+            GuestSalesService.clearGuestData();
+          }
+
+          return {
+            success: true,
+            user: result.user,
+            verificationLevel: result.verificationLevel,
+            warnings: result.warnings,
+          };
+        } else {
+          console.log("Enhanced verification failed:", result.errors);
+          return {
+            success: false,
+            error: result.errors.join(", ") || "Authentication failed",
+            accountType: result.accountType,
+          };
+        }
+      } catch (error) {
+        console.error("Sign in error:", error);
+        return {
+          success: false,
+          error: "Sign in failed: " + error.message,
+        };
       }
-
-      console.log("User not found for:", emailOrPhone);
-      return {
-        success: false,
-        error:
-          "User not found. Please check your email/phone number or sign up for a new account.",
-      };
     },
-    [allUsers],
+    [allUsers, allSales],
   );
 
   const signOut = useCallback(() => {
