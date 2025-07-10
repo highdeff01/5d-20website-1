@@ -664,17 +664,6 @@ const CollectionDetail: React.FC = () => {
       }));
     }
   };
-        // Enhanced favorites tracking AI
-        import("@/services/FavoritesTrackingAI").then(
-          ({ favoritesTrackingAI }) =>
-            favoritesTrackingAI.trackFavoriteClick(userId, itemId, action),
-        ),
-        // Original favorites service
-        import("@/services/FavoritesService").then(
-          ({ default: FavoritesService }) =>
-            FavoritesService.toggleFavorite(itemId, userId),
-        ),
-
   };
 
   // Handle collection-wide favorites
