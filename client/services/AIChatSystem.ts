@@ -47,6 +47,7 @@ class AIChatSystemService {
   private commands: Map<string, ChatCommand> = new Map();
   private chatHistory: ChatMessage[] = [];
   private activeUsers: Set<string> = new Set();
+  private userConversationHistory: Map<string, ChatMessage[]> = new Map();
 
   constructor() {
     this.initializeCommands();
@@ -213,7 +214,7 @@ class AIChatSystemService {
           const { AdvancedEngagementCalculator } = require('./AdvancedEngagementCalculator');
           const products = JSON.parse(localStorage.getItem('products') || '[]');
           let updated = 0;
-          
+
           for (const product of products) {
             try {
               const engagement = await AdvancedEngagementCalculator.getProductEngagement(product.id, 'default');
@@ -224,7 +225,7 @@ class AIChatSystemService {
               console.error('Error updating engagement for', product.id);
             }
           }
-          
+
           localStorage.setItem('products', JSON.stringify(products));
           return { success: true, message: updated + ' products updated' };
         `,
@@ -286,7 +287,7 @@ class AIChatSystemService {
           const quantity = params.quantity || 1;
           const cart = JSON.parse(localStorage.getItem('cartItems') || '[]');
           const existingItem = cart.find(item => item.id === params.productId);
-          
+
           if (existingItem) {
             existingItem.quantity += quantity;
           } else {
@@ -298,7 +299,7 @@ class AIChatSystemService {
               return { success: false, error: 'Product not found' };
             }
           }
-          
+
           localStorage.setItem('cartItems', JSON.stringify(cart));
           return { success: true, message: 'Product added to cart' };
         `,
@@ -447,8 +448,8 @@ class AIChatSystemService {
         script: `
           const { AITestManager } = require('./AITestManager');
           const report = await AITestManager.runComprehensiveTests();
-          return { 
-            success: true, 
+          return {
+            success: true,
             message: 'AI tests completed',
             data: {
               totalAIs: report.totalAIs,
@@ -481,24 +482,24 @@ class AIChatSystemService {
         script: `
           const cacheType = params.type || 'all';
           const cacheKeys = [];
-          
+
           if (cacheType === 'all' || cacheType === 'products') {
             localStorage.removeItem('products');
             localStorage.removeItem('productCache');
             cacheKeys.push('products');
           }
-          
+
           if (cacheType === 'all' || cacheType === 'users') {
             localStorage.removeItem('userCache');
             cacheKeys.push('users');
           }
-          
+
           if (cacheType === 'all' || cacheType === 'collections') {
             localStorage.removeItem('collections');
             localStorage.removeItem('defaultCollections');
             cacheKeys.push('collections');
           }
-          
+
           return { success: true, message: 'Cache cleared: ' + cacheKeys.join(', ') };
         `,
         examples: [
@@ -517,7 +518,7 @@ class AIChatSystemService {
         parameters: [],
         script: `
           const issues = [];
-          
+
           // Check products
           const products = JSON.parse(localStorage.getItem('products') || '[]');
           products.forEach(product => {
@@ -525,16 +526,16 @@ class AIChatSystemService {
             if (!product.name) issues.push('Product missing name: ' + product.id);
             if (product.price < 0) issues.push('Invalid price: ' + product.id);
           });
-          
+
           // Check users
           const users = JSON.parse(localStorage.getItem('users') || '[]');
           users.forEach(user => {
             if (!user.id) issues.push('User missing ID');
             if (!user.email) issues.push('User missing email: ' + user.id);
           });
-          
-          return { 
-            success: true, 
+
+          return {
+            success: true,
             message: issues.length + ' data integrity issues found',
             data: { issues }
           };
@@ -612,6 +613,271 @@ class AIChatSystemService {
         adminOnly: true,
       },
 
+      // Font and Color Commands
+      {
+        id: "change_font",
+        name: "Change Font",
+        description: "Change font family for specified elements",
+        category: "Style Management",
+        parameters: [
+          {
+            name: "selector",
+            type: "string",
+            required: true,
+            description: "CSS selector for elements to change",
+          },
+          {
+            name: "fontFamily",
+            type: "string",
+            required: true,
+            description: "Font family name",
+          },
+        ],
+        script: `
+          const { fontColorAI } = await import('./FontColorAI');
+          const success = await fontColorAI.changeFont(params.selector, params.fontFamily, 'current_user');
+          return { success, message: success ? 'Font changed successfully' : 'Failed to change font' };
+        `,
+        examples: [
+          "Change font to Arial for all headings",
+          "Update body font to Roboto",
+        ],
+      },
+      {
+        id: "change_color",
+        name: "Change Color",
+        description: "Change text color with AI color wheel support",
+        category: "Style Management",
+        parameters: [
+          {
+            name: "selector",
+            type: "string",
+            required: true,
+            description: "CSS selector for elements",
+          },
+          {
+            name: "color",
+            type: "string",
+            required: true,
+            description: "Color value (hex, rgb, hsl)",
+          },
+        ],
+        script: `
+          const { fontColorAI } = await import('./FontColorAI');
+          const success = await fontColorAI.changeColor(params.selector, params.color, 'current_user');
+          return { success, message: success ? 'Color changed successfully' : 'Failed to change color' };
+        `,
+        examples: ["Change text color to blue", "Make all buttons red"],
+      },
+      {
+        id: "show_color_wheel",
+        name: "Show Color Wheel",
+        description: "Display interactive color wheel for color selection",
+        category: "Style Management",
+        parameters: [],
+        script: `
+          const { fontColorAI } = await import('./FontColorAI');
+          const colorWheel = fontColorAI.generateColorWheel();
+          return {
+            success: true,
+            message: 'Color wheel generated with ' + colorWheel.length + ' colors',
+            data: { colorCount: colorWheel.length, colors: colorWheel.slice(0, 10) }
+          };
+        `,
+        examples: ["Show color wheel", "Display color picker"],
+      },
+
+      // Image Processing Commands
+      {
+        id: "process_image",
+        name: "Process Image",
+        description: "Process uploaded images with OCR and AI analysis",
+        category: "Image Processing",
+        parameters: [
+          {
+            name: "action",
+            type: "string",
+            required: true,
+            description: "Action: upload, crop, extract_text, add_background",
+          },
+        ],
+        script: `
+          const { imageProcessingAI } = await import('./ImageProcessingAI');
+          switch(params.action) {
+            case 'extract_text':
+              return { success: true, message: 'Use the image upload interface to extract text with OCR' };
+            case 'crop':
+              return { success: true, message: 'Use the image processing interface to crop images' };
+            case 'add_background':
+              return { success: true, message: 'Use the image interface to add backgrounds to images' };
+            default:
+              return { success: true, message: 'Image processing capabilities: OCR, cropping, background addition, tag generation' };
+          }
+        `,
+        examples: [
+          "Extract text from my product image",
+          "Crop image to fit better",
+          "Add white background to product photo",
+        ],
+      },
+      {
+        id: "search_user_images",
+        name: "Search User Images",
+        description: "Search through user's uploaded images",
+        category: "Image Processing",
+        parameters: [
+          {
+            name: "query",
+            type: "string",
+            required: true,
+            description: "Search query for images",
+          },
+        ],
+        script: `
+          const { imageProcessingAI } = await import('./ImageProcessingAI');
+          const results = await imageProcessingAI.searchUserImages('current_user', params.query);
+          return {
+            success: true,
+            message: 'Found ' + results.length + ' images matching "' + params.query + '"',
+            data: { count: results.length, images: results.slice(0, 5) }
+          };
+        `,
+        examples: ["Find images with text 'sale'", "Search for product photos"],
+      },
+
+      // Site Repair Commands
+      {
+        id: "validate_page",
+        name: "Validate Page",
+        description: "Check current page against template for errors",
+        category: "Site Repair",
+        parameters: [],
+        script: `
+          const { siteRepairAI } = await import('./SiteRepairAI');
+          const currentUrl = window.location.pathname;
+          const snapshotId = await siteRepairAI.capturePageState(currentUrl, 'current_user');
+
+          let template = 'general';
+          if (currentUrl.includes('/collections')) template = 'collections';
+          else if (currentUrl.includes('/product')) template = 'product';
+
+          const results = await siteRepairAI.validatePageAgainstTemplate(currentUrl, template, snapshotId);
+          const errors = results.filter(r => r.status !== 'correct');
+
+          return {
+            success: true,
+            message: 'Page validation complete. Found ' + errors.length + ' issues.',
+            data: { totalChecks: results.length, errors: errors.length, issues: errors.slice(0, 3) }
+          };
+        `,
+        examples: [
+          "Check current page for errors",
+          "Validate page against template",
+        ],
+      },
+      {
+        id: "repair_site",
+        name: "Auto-Repair Site",
+        description: "Automatically fix detected site issues",
+        category: "Site Repair",
+        parameters: [],
+        script: `
+          const { siteRepairAI } = await import('./SiteRepairAI');
+          await siteRepairAI.performLiveValidation();
+          return {
+            success: true,
+            message: 'Site repair process initiated. Checking for issues and applying fixes...'
+          };
+        `,
+        examples: ["Fix site issues automatically", "Repair broken elements"],
+      },
+      {
+        id: "backup_account",
+        name: "Backup Account",
+        description: "Create backup of user account data",
+        category: "Site Repair",
+        parameters: [],
+        script: `
+          const backup = {
+            userId: 'current_user',
+            timestamp: new Date().toISOString(),
+            userData: JSON.parse(localStorage.getItem('currentUser') || '{}'),
+            products: JSON.parse(localStorage.getItem('products') || '[]'),
+            cart: JSON.parse(localStorage.getItem('cartItems') || '[]')
+          };
+
+          localStorage.setItem('backup-' + Date.now(), JSON.stringify(backup));
+          return {
+            success: true,
+            message: 'Account backup created successfully',
+            data: { backupSize: JSON.stringify(backup).length }
+          };
+        `,
+        examples: ["Backup my account data", "Create account backup"],
+      },
+
+      // Transaction Commands
+      {
+        id: "process_refund",
+        name: "Process Refund",
+        description: "Process refund request with AI approval",
+        category: "Transactions",
+        parameters: [
+          {
+            name: "amount",
+            type: "number",
+            required: true,
+            description: "Refund amount",
+          },
+          {
+            name: "reason",
+            type: "string",
+            required: true,
+            description: "Reason for refund",
+          },
+        ],
+        script: `
+          const { transactionManagerAI } = await import('./TransactionManagerAI');
+          const refundRequest = await transactionManagerAI.processRefundRequest(
+            'current_user',
+            'txn-' + Date.now(),
+            params.amount,
+            params.reason
+          );
+
+          return {
+            success: true,
+            message: 'Refund request ' + (refundRequest.autoApproved ? 'auto-approved' : 'pending admin approval') +
+                    '. ' + (refundRequest.autoApproved ? 'Store credit issued.' : 'Admin notification sent.'),
+            data: { requestId: refundRequest.id, autoApproved: refundRequest.autoApproved }
+          };
+        `,
+        examples: [
+          "Process refund for $25 defective item",
+          "Request refund for wrong product",
+        ],
+      },
+      {
+        id: "check_store_credit",
+        name: "Check Store Credit",
+        description: "Check available store credit balance",
+        category: "Transactions",
+        parameters: [],
+        script: `
+          const { transactionManagerAI } = await import('./TransactionManagerAI');
+          const balance = await transactionManagerAI.getAvailableStoreCredit('current_user');
+          return {
+            success: true,
+            message: 'Your store credit balance is $' + balance.toFixed(2),
+            data: { balance }
+          };
+        `,
+        examples: [
+          "Check my store credit balance",
+          "How much store credit do I have",
+        ],
+      },
+
       // Add 80+ more commands following this pattern...
     ];
 
@@ -679,8 +945,8 @@ class AIChatSystemService {
             },
           ],
           script: `
-            return { 
-              success: true, 
+            return {
+              success: true,
               message: '${category} operation ${i} completed for ' + params.target,
               data: { operation: '${category.toLowerCase()}_${i}', target: params.target }
             };
@@ -712,6 +978,11 @@ class AIChatSystemService {
 
     this.chatHistory.push(chatMessage);
     this.activeUsers.add(userId);
+
+    // Add to user-specific conversation history
+    const userHistory = this.userConversationHistory.get(userId) || [];
+    userHistory.push(chatMessage);
+    this.userConversationHistory.set(userId, userHistory);
 
     try {
       // Parse message for commands
@@ -982,6 +1253,69 @@ class AIChatSystemService {
    */
   getActiveUsers(): string[] {
     return Array.from(this.activeUsers);
+  }
+
+  /**
+   * Get user-specific conversation history
+   */
+  getUserConversationHistory(userId: string): ChatMessage[] {
+    return this.userConversationHistory.get(userId) || [];
+  }
+
+  /**
+   * Execute custom code (enhanced for new capabilities)
+   */
+  async executeCustomCode(code: string, language: string): Promise<string> {
+    try {
+      switch (language.toLowerCase()) {
+        case "javascript":
+        case "js":
+          return this.executeJavaScript(code);
+        case "python":
+          return "Python execution requires server-side support";
+        case "html":
+          return this.executeHTML(code);
+        case "css":
+          return this.executeCSS(code);
+        case "c++":
+          return "C++ execution requires compilation server";
+        default:
+          return `Language ${language} is not supported for execution`;
+      }
+    } catch (error) {
+      return `Execution error: ${error instanceof Error ? error.message : "Unknown error"}`;
+    }
+  }
+
+  private executeJavaScript(code: string): string {
+    try {
+      const result = eval(code);
+      return `JavaScript executed successfully. Result: ${JSON.stringify(result)}`;
+    } catch (error) {
+      return `JavaScript error: ${error}`;
+    }
+  }
+
+  private executeHTML(code: string): string {
+    try {
+      const tempDiv = document.createElement("div");
+      tempDiv.innerHTML = code;
+      document.body.appendChild(tempDiv);
+      return "HTML content added to page";
+    } catch (error) {
+      return `HTML error: ${error}`;
+    }
+  }
+
+  private executeCSS(code: string): string {
+    try {
+      const style = document.createElement("style");
+      style.textContent = code;
+      document.head.appendChild(style);
+      return "CSS styles applied to page";
+    } catch (error) {
+      return `CSS error: ${error}`;
+    }
   }
 }
 

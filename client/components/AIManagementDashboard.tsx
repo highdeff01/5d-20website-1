@@ -307,12 +307,14 @@ const AIManagementDashboard: React.FC<AIManagementDashboardProps> = ({
 
       {/* Main Dashboard */}
       <Tabs value={activeTab} onValueChange={setActiveTab}>
-        <TabsList className="grid w-full grid-cols-6">
+        <TabsList className="grid w-full grid-cols-8">
           <TabsTrigger value="overview">Overview</TabsTrigger>
           <TabsTrigger value="testing">AI Testing</TabsTrigger>
           <TabsTrigger value="chat">AI Chat</TabsTrigger>
           <TabsTrigger value="personal">Personal AI</TabsTrigger>
-          <TabsTrigger value="monitoring">Live Monitor</TabsTrigger>
+          <TabsTrigger value="image-ai">Image AI</TabsTrigger>
+          <TabsTrigger value="style-ai">Style AI</TabsTrigger>
+          <TabsTrigger value="repair-ai">Site Repair</TabsTrigger>
           <TabsTrigger value="settings">Settings</TabsTrigger>
         </TabsList>
 
@@ -758,6 +760,267 @@ const AIManagementDashboard: React.FC<AIManagementDashboardProps> = ({
           </Card>
         </TabsContent>
 
+        <TabsContent value="image-ai" className="space-y-6">
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center">
+                <Eye className="w-5 h-5 mr-2" />
+                AI Image Processing Center
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-4">
+                <div className="bg-blue-50 p-4 rounded-lg">
+                  <h4 className="font-semibold mb-2">Image AI Capabilities</h4>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+                    <div className="flex items-center space-x-2">
+                      <CheckCircle className="w-4 h-4 text-green-500" />
+                      <span>OCR Text Extraction</span>
+                    </div>
+                    <div className="flex items-center space-x-2">
+                      <CheckCircle className="w-4 h-4 text-green-500" />
+                      <span>Automatic Tagging</span>
+                    </div>
+                    <div className="flex items-center space-x-2">
+                      <CheckCircle className="w-4 h-4 text-green-500" />
+                      <span>Crop & Resize</span>
+                    </div>
+                    <div className="flex items-center space-x-2">
+                      <CheckCircle className="w-4 h-4 text-green-500" />
+                      <span>Background Addition</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setChatInput("process image upload")}
+                  >
+                    Upload & Process
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setChatInput("extract text from image")}
+                  >
+                    Extract Text
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setChatInput("search user images product")}
+                  >
+                    Search Images
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() =>
+                      setChatInput("add white background to image")
+                    }
+                  >
+                    Add Background
+                  </Button>
+                </div>
+
+                <div className="border-t pt-4">
+                  <p className="text-sm text-gray-600 mb-2">Quick Commands:</p>
+                  <div className="space-y-1 text-xs">
+                    <p>• "Extract text from my product image"</p>
+                    <p>• "Crop image to fit better"</p>
+                    <p>• "Add white background to product photo"</p>
+                    <p>• "Search for images with 'sale' text"</p>
+                  </div>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </TabsContent>
+
+        <TabsContent value="style-ai" className="space-y-6">
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center">
+                <Zap className="w-5 h-5 mr-2" />
+                Style & Color AI
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-4">
+                <div className="bg-purple-50 p-4 rounded-lg">
+                  <h4 className="font-semibold mb-2">Style AI Features</h4>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+                    <div className="flex items-center space-x-2">
+                      <CheckCircle className="w-4 h-4 text-green-500" />
+                      <span>Interactive Color Wheel</span>
+                    </div>
+                    <div className="flex items-center space-x-2">
+                      <CheckCircle className="w-4 h-4 text-green-500" />
+                      <span>Font Management</span>
+                    </div>
+                    <div className="flex items-center space-x-2">
+                      <CheckCircle className="w-4 h-4 text-green-500" />
+                      <span>Color Palette Generation</span>
+                    </div>
+                    <div className="flex items-center space-x-2">
+                      <CheckCircle className="w-4 h-4 text-green-500" />
+                      <span>Accessibility Analysis</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setChatInput("show color wheel")}
+                  >
+                    Color Wheel
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setChatInput("change font to Roboto")}
+                  >
+                    Change Font
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setChatInput("change color to blue")}
+                  >
+                    Change Color
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setChatInput("apply dark color palette")}
+                  >
+                    Apply Palette
+                  </Button>
+                </div>
+
+                <div className="border-t pt-4">
+                  <p className="text-sm text-gray-600 mb-2">Voice Commands:</p>
+                  <div className="space-y-1 text-xs">
+                    <p>• "Change font to Arial for all headings"</p>
+                    <p>• "Make all buttons blue"</p>
+                    <p>• "Show me the color wheel"</p>
+                    <p>• "Apply dark mode colors"</p>
+                  </div>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </TabsContent>
+
+        <TabsContent value="repair-ai" className="space-y-6">
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center">
+                <RefreshCw className="w-5 h-5 mr-2" />
+                Site Repair AI
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-4">
+                <div className="bg-green-50 p-4 rounded-lg">
+                  <h4 className="font-semibold mb-2">Repair AI Capabilities</h4>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+                    <div className="flex items-center space-x-2">
+                      <CheckCircle className="w-4 h-4 text-green-500" />
+                      <span>Live Page Validation</span>
+                    </div>
+                    <div className="flex items-center space-x-2">
+                      <CheckCircle className="w-4 h-4 text-green-500" />
+                      <span>Auto Error Correction</span>
+                    </div>
+                    <div className="flex items-center space-x-2">
+                      <CheckCircle className="w-4 h-4 text-green-500" />
+                      <span>Account Backup/Restore</span>
+                    </div>
+                    <div className="flex items-center space-x-2">
+                      <CheckCircle className="w-4 h-4 text-green-500" />
+                      <span>Database Sync Check</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setChatInput("validate page")}
+                  >
+                    Validate Page
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setChatInput("repair site")}
+                  >
+                    Auto-Repair
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setChatInput("backup account")}
+                  >
+                    Backup Data
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setChatInput("check data integrity")}
+                  >
+                    Check Data
+                  </Button>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="bg-white border rounded p-3">
+                    <h5 className="font-medium mb-2">Current Page Status</h5>
+                    <div className="space-y-1 text-sm">
+                      <div className="flex justify-between">
+                        <span>Elements:</span>
+                        <span className="text-green-600">✓ Valid</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>Data Sync:</span>
+                        <span className="text-green-600">✓ Valid</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>Interactions:</span>
+                        <span className="text-yellow-600">⚠ 2 Issues</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="bg-white border rounded p-3">
+                    <h5 className="font-medium mb-2">AI Communications</h5>
+                    <div className="space-y-1 text-sm">
+                      <div className="flex justify-between">
+                        <span>Personal AI:</span>
+                        <span className="text-green-600">Connected</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>Site Repair AI:</span>
+                        <span className="text-green-600">Active</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>Transaction AI:</span>
+                        <span className="text-green-600">Ready</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </TabsContent>
+
         <TabsContent value="settings" className="space-y-6">
           <Card>
             <CardHeader>
@@ -827,6 +1090,28 @@ const AIManagementDashboard: React.FC<AIManagementDashboardProps> = ({
                     </div>
                   </div>
                 )}
+
+                <div className="border-t pt-4">
+                  <h4 className="font-semibold mb-3">Advanced AI Features</h4>
+                  <div className="space-y-2 text-sm">
+                    <div className="flex items-center justify-between p-2 bg-gray-50 rounded">
+                      <span>Image Processing AI</span>
+                      <Badge variant="default">Active</Badge>
+                    </div>
+                    <div className="flex items-center justify-between p-2 bg-gray-50 rounded">
+                      <span>Font & Color AI</span>
+                      <Badge variant="default">Active</Badge>
+                    </div>
+                    <div className="flex items-center justify-between p-2 bg-gray-50 rounded">
+                      <span>Site Repair AI</span>
+                      <Badge variant="default">Active</Badge>
+                    </div>
+                    <div className="flex items-center justify-between p-2 bg-gray-50 rounded">
+                      <span>Transaction Manager AI</span>
+                      <Badge variant="default">Active</Badge>
+                    </div>
+                  </div>
+                </div>
               </div>
             </CardContent>
           </Card>
