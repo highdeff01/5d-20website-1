@@ -606,15 +606,81 @@ class AIAutoFixService {
 
     this.detectedIssues.set(issue.id, issue);
 
+    // Log to Central Command database
+    if (this.centralCommand) {
+      await this.centralCommand.logToDatabase({
+        type: "detection",
+        agentId: this.agentId,
+        data: {
+          issue,
+          action: "issue-detected",
+        },
+        metadata: {
+          page: window.location.pathname,
+          severity: issue.severity,
+          category: issue.type,
+        },
+      });
+    }
+
     // Run tests on the proposed fix
     if (issue.successProbability > 70) {
       issue.testResults = await this.runTestsOnProposedFix(issue);
     }
 
+    // Create task in Central Command for collaborative fixing
+    if (
+      (this.centralCommand && issue.severity === "high") ||
+      issue.severity === "critical"
+    ) {
+      await this.centralCommand.createTask({
+        type: this.getTaskTypeFromIssue(issue),
+        priority: issue.severity as any,
+        assignedTo: [],
+        data: {
+          issue,
+          requiresCollaboration: true,
+        },
+      });
+    }
+
     // Notify admin
     await this.notifyAdmin(issue);
 
+    // Ask other AIs for suggestions
+    await this.requestAISuggestions(issue);
+
     console.log("🔍 AI Auto-Fix: Registered issue:", issue);
+  }
+
+  private getTaskTypeFromIssue(issue: UIIssue): string {
+    const taskTypeMap = {
+      missing_component: "fix-ui-issue",
+      broken_functionality: "fix-error",
+      data_loading: "fix-data-loading",
+      user_experience: "fix-ui-issue",
+    };
+
+    return taskTypeMap[issue.type] || "fix-ui-issue";
+  }
+
+  private async requestAISuggestions(issue: UIIssue) {
+    if (!this.centralCommand) return;
+
+    // Broadcast request for suggestions
+    await this.centralCommand.broadcast(
+      "suggestion-request",
+      {
+        issueId: issue.id,
+        type: issue.type,
+        description: issue.description,
+        location: issue.location,
+        requestingAgent: this.agentId,
+      },
+      7,
+    );
+
+    console.log(`📢 AI Auto-Fix: Requested suggestions for issue ${issue.id}`);
   }
 
   private async runTestsOnProposedFix(issue: UIIssue): Promise<TestResult> {
@@ -662,7 +728,7 @@ ${issue.testResults ? `Test Results: ${issue.testResults.passed ? "✅ PASSED" :
       JSON.stringify(existingNotifications),
     );
 
-    console.log("�� AI Auto-Fix: Admin notification sent:", notification);
+    console.log("📢 AI Auto-Fix: Admin notification sent:", notification);
   }
 
   async applyFix(issueId: string): Promise<boolean> {
