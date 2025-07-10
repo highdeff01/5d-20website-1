@@ -301,6 +301,11 @@ function Index() {
                 <Search className="w-5 h-5" />
               </Button>
 
+              {/* AI Notification Bell */}
+              {isSignedIn && (
+                <NotificationBell className="hover:bg-purple-100 rounded-lg" />
+              )}
+
               <Button
                 onClick={() =>
                   window.open(
