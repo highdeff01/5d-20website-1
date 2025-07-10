@@ -532,6 +532,11 @@ function UserDashboard() {
             </div>
           )}
 
+          {/* Product Categories */}
+          <div className="mb-8">
+            <UserProductCategories userId={currentUser.id} maxCategories={6} />
+          </div>
+
           {/* AI Suggestions */}
           <div className="mb-8">
             <AISuggestions
