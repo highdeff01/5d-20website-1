@@ -561,7 +561,10 @@ function UserDashboard() {
           {activeTab === "overview" && (
             <div className="space-y-8">
               {/* Product Categories */}
-              <UserProductCategories userId={currentUser.id} maxCategories={6} />
+              <UserProductCategories
+                userId={currentUser.id}
+                maxCategories={6}
+              />
 
               {/* AI Suggestions */}
               <AISuggestions
@@ -570,98 +573,183 @@ function UserDashboard() {
                 maxItems={5}
               />
 
-          {/* Recent Activity */}
-          <Card className="bg-white/90 backdrop-blur-sm border-0 shadow-xl">
-            <CardHeader>
-              <CardTitle className="flex items-center text-purple-600">
-                <Activity className="w-5 h-5 mr-2" />
-                Recent Activity
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              {userSales.length === 0 && userProducts.length === 0 ? (
-                <div className="text-center py-12">
-                  <Package className="w-16 h-16 text-gray-400 mx-auto mb-4" />
-                  <h3 className="text-xl font-semibold text-gray-600 mb-2">
-                    Welcome to Lilly's!
-                  </h3>
-                  <p className="text-gray-500 mb-6">
-                    Start by uploading your first product to begin selling.
-                  </p>
-                  <Link to="/admin/product-upload">
-                    <Button className="bg-gradient-to-r from-purple-600 to-pink-600 text-white">
-                      <Upload className="w-4 h-4 mr-2" />
-                      Upload Your First Product
-                    </Button>
-                  </Link>
-                </div>
-              ) : (
-                <div className="space-y-4">
-                  {userProducts.slice(0, 3).map((product) => (
-                    <div
-                      key={product.id}
-                      className="flex items-center justify-between p-4 bg-gray-50 rounded-lg"
-                    >
-                      <div className="flex items-center space-x-3">
-                        <Package className="w-8 h-8 text-blue-600" />
-                        <div>
-                          <p className="font-medium text-gray-800">
-                            {product.name}
-                          </p>
-                          <p className="text-sm text-gray-600">
-                            Listed on{" "}
-                            {new Date(product.dateAdded).toLocaleDateString()}
-                          </p>
-                        </div>
-                      </div>
-                      <div className="text-right">
-                        <p className="font-semibold text-green-600">
-                          ${product.price}
-                        </p>
-                        <Badge
-                          className={
-                            product.status === "active"
-                              ? "bg-green-100 text-green-800"
-                              : "bg-gray-100 text-gray-600"
-                          }
+              {/* Recent Activity */}
+              <Card className="bg-white/90 backdrop-blur-sm border-0 shadow-xl">
+                <CardHeader>
+                  <CardTitle className="flex items-center text-purple-600">
+                    <Activity className="w-5 h-5 mr-2" />
+                    Recent Activity
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  {userSales.length === 0 && userProducts.length === 0 ? (
+                    <div className="text-center py-12">
+                      <Package className="w-16 h-16 text-gray-400 mx-auto mb-4" />
+                      <h3 className="text-xl font-semibold text-gray-600 mb-2">
+                        Welcome to Lilly's!
+                      </h3>
+                      <p className="text-gray-500 mb-6">
+                        Start by uploading your first product to begin selling.
+                      </p>
+                      <Link to="/admin/product-upload">
+                        <Button className="bg-gradient-to-r from-purple-600 to-pink-600 text-white">
+                          <Upload className="w-4 h-4 mr-2" />
+                          Upload Your First Product
+                        </Button>
+                      </Link>
+                    </div>
+                  ) : (
+                    <div className="space-y-4">
+                      {userProducts.slice(0, 3).map((product) => (
+                        <div
+                          key={product.id}
+                          className="flex items-center justify-between p-4 bg-gray-50 rounded-lg"
                         >
-                          {product.status}
-                        </Badge>
-                      </div>
-                    </div>
-                  ))}
-
-                  {userSales.slice(0, 2).map((sale) => (
-                    <div
-                      key={sale.id}
-                      className="flex items-center justify-between p-4 bg-green-50 rounded-lg"
-                    >
-                      <div className="flex items-center space-x-3">
-                        <DollarSign className="w-8 h-8 text-green-600" />
-                        <div>
-                          <p className="font-medium text-gray-800">
-                            Sale: {sale.productName}
-                          </p>
-                          <p className="text-sm text-gray-600">
-                            Sold to {sale.buyerName} on{" "}
-                            {new Date(sale.date).toLocaleDateString()}
-                          </p>
+                          <div className="flex items-center space-x-3">
+                            <Package className="w-8 h-8 text-blue-600" />
+                            <div>
+                              <p className="font-medium text-gray-800">
+                                {product.name}
+                              </p>
+                              <p className="text-sm text-gray-600">
+                                Listed on{" "}
+                                {new Date(
+                                  product.dateAdded,
+                                ).toLocaleDateString()}
+                              </p>
+                            </div>
+                          </div>
+                          <div className="text-right">
+                            <p className="font-semibold text-green-600">
+                              ${product.price}
+                            </p>
+                            <Badge
+                              className={
+                                product.status === "active"
+                                  ? "bg-green-100 text-green-800"
+                                  : "bg-gray-100 text-gray-600"
+                              }
+                            >
+                              {product.status}
+                            </Badge>
+                          </div>
                         </div>
-                      </div>
-                      <div className="text-right">
-                        <p className="font-semibold text-green-600">
-                          ${sale.amount}
-                        </p>
-                        <p className="text-sm text-green-500">
-                          +${sale.commission.toFixed(2)} earned
-                        </p>
-                      </div>
+                      ))}
+
+                      {userSales.slice(0, 2).map((sale) => (
+                        <div
+                          key={sale.id}
+                          className="flex items-center justify-between p-4 bg-green-50 rounded-lg"
+                        >
+                          <div className="flex items-center space-x-3">
+                            <DollarSign className="w-8 h-8 text-green-600" />
+                            <div>
+                              <p className="font-medium text-gray-800">
+                                Sale: {sale.productName}
+                              </p>
+                              <p className="text-sm text-gray-600">
+                                Sold to {sale.buyerName} on{" "}
+                                {new Date(sale.date).toLocaleDateString()}
+                              </p>
+                            </div>
+                          </div>
+                          <div className="text-right">
+                            <p className="font-semibold text-green-600">
+                              ${sale.amount}
+                            </p>
+                            <p className="text-sm text-green-500">
+                              +${sale.commission.toFixed(2)} earned
+                            </p>
+                          </div>
+                        </div>
+                      ))}
                     </div>
-                  ))}
-                </div>
-              )}
-            </CardContent>
-          </Card>
+                  )}
+                </CardContent>
+              </Card>
+            </div>
+          )}
+
+          {/* Sourcing & Reselling Tab */}
+          {activeTab === "sourcing" && (
+            <div>
+              <SourcingManager userId={currentUser.id} />
+            </div>
+          )}
+
+          {/* Products Tab */}
+          {activeTab === "products" && (
+            <div>
+              <UserProductCategories userId={currentUser.id} />
+            </div>
+          )}
+
+          {/* Sales Tab */}
+          {activeTab === "sales" && (
+            <div>
+              <Card className="bg-white/90 backdrop-blur-sm border-0 shadow-xl">
+                <CardHeader>
+                  <CardTitle className="flex items-center text-purple-600">
+                    <DollarSign className="w-5 h-5 mr-2" />
+                    Sales Analytics
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="text-center py-12">
+                    <BarChart3 className="w-16 h-16 text-gray-400 mx-auto mb-4" />
+                    <h3 className="text-xl font-semibold text-gray-600 mb-2">
+                      Sales Analytics Coming Soon
+                    </h3>
+                    <p className="text-gray-500 mb-6">
+                      Detailed sales analytics and reports will be available
+                      here.
+                    </p>
+                    <Link to="/analytics">
+                      <Button className="bg-gradient-to-r from-purple-600 to-pink-600 text-white">
+                        <BarChart3 className="w-4 h-4 mr-2" />
+                        View Analytics Dashboard
+                      </Button>
+                    </Link>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          )}
+
+          {/* Profile and Settings tabs would go here */}
+          {activeTab === "profile" && (
+            <div>
+              <Card className="bg-white/90 backdrop-blur-sm border-0 shadow-xl">
+                <CardContent className="p-6">
+                  <div className="text-center">
+                    <h3 className="text-lg font-semibold mb-4">
+                      Profile Settings
+                    </h3>
+                    <Link to="/profile">
+                      <Button>Go to Profile Page</Button>
+                    </Link>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          )}
+
+          {activeTab === "settings" && (
+            <div>
+              <Card className="bg-white/90 backdrop-blur-sm border-0 shadow-xl">
+                <CardContent className="p-6">
+                  <div className="text-center">
+                    <h3 className="text-lg font-semibold mb-4">
+                      Account Settings
+                    </h3>
+                    <Link to="/settings">
+                      <Button>Go to Settings Page</Button>
+                    </Link>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          )}
         </div>
       </main>
 
