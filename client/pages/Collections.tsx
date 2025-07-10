@@ -1167,7 +1167,7 @@ const Collections: React.FC = () => {
             <Button
               onClick={() => {
                 setSearchQuery("");
-                setSelectedCategory("all");
+                handleCategoryChange("all");
               }}
             >
               Clear Filters
