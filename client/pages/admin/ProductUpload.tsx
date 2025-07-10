@@ -303,7 +303,7 @@ export default function ProductUpload() {
         emojiMapping: {
           decor: "🏠",
           kitchen: "🍽️",
-          bedroom: "🛏️",
+          bedroom: "🛏���",
           bath: "🛁",
           candle: "🕯️",
           vase: "🏺",
@@ -2585,6 +2585,10 @@ export default function ProductUpload() {
   };
 
   const createProductFromCSV = async (csvItem: any): Promise<Product> => {
+    // Map CSV collection to proper collection name using COLLECTION_MAPPING
+    const rawCategory = csvItem.category || csvItem.collection || "Accessories";
+    const mappedCategory = COLLECTION_MAPPING[rawCategory] || rawCategory;
+
     return {
       id: `csv-${Date.now()}-${Math.random()}`,
       name: csvItem.name,
@@ -2592,12 +2596,14 @@ export default function ProductUpload() {
       originalPrice: csvItem.originalprice || csvItem.original_price || "",
       description:
         csvItem.description ||
-        `Premium ${csvItem.category} item - ${csvItem.name}`,
-      category: csvItem.category || "Accessories",
-      images: csvItem.images ? csvItem.images.split("|").filter(Boolean) : [],
+        `Premium ${mappedCategory} item - ${csvItem.name}`,
+      category: mappedCategory,
+      images: csvItem.images
+        ? csvItem.images.split("|").filter(Boolean)
+        : [TEMPLATE_IMAGES[mappedCategory] || TEMPLATE_IMAGES["Beauty"]],
       tags: csvItem.tags
         ? csvItem.tags.split("|")
-        : [csvItem.category.toLowerCase()],
+        : [mappedCategory.toLowerCase(), "csv-import"],
       rating: 5,
       condition: csvItem.condition || "new",
       brand: csvItem.brand || "",
