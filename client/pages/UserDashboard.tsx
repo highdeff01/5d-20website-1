@@ -460,17 +460,7 @@ function UserDashboard() {
                   variant="outline"
                   size="sm"
                   className="text-xs"
-                  onClick={() => {
-                    // Show AI insights
-                    const insights = [
-                      `Your ${userProducts.length} products have received ${userProducts.reduce((sum, p) => sum + (p.views || 0), 0)} total views`,
-                      `Best performing category: ${userProducts.length > 0 ? userProducts[0].category : "No products yet"}`,
-                      `Recommendation: Add more products to increase visibility`,
-                    ];
-                    alert(
-                      `AI Insights:\n\n${insights.map((insight, i) => `${i + 1}. ${insight}`).join("\n")}`,
-                    );
-                  }}
+                  onClick={() => setActiveTab("ai-insights")}
                 >
                   <Brain className="w-3 h-3 mr-1" />
                   AI Insights
