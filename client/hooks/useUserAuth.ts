@@ -3,6 +3,8 @@ import AuthService from "@/services/AuthService";
 import DatabaseService from "@/services/DatabaseService";
 import EnhancedAuthService from "@/services/EnhancedAuthService";
 import GuestSalesService from "@/services/GuestSalesService";
+import AdminAccountService from "@/services/AdminAccountService";
+import AIDataMonitoringService from "@/services/AIDataMonitoringService";
 
 export interface User {
   id: string;
@@ -104,6 +106,12 @@ export function useUserAuth() {
     if (savedSales) {
       setAllSales(JSON.parse(savedSales));
     }
+
+    // Initialize system accounts (admin and template)
+    AdminAccountService.initializeSystemAccounts();
+
+    // Start AI monitoring
+    AIDataMonitoringService.performFullDataAnalysis();
 
     // Set loading to false after all data is loaded
     setIsLoading(false);
