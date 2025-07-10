@@ -39,6 +39,8 @@ import { AIClickLogger } from "../services/AIClickLogger";
 import { CollectionItemCounter } from "../services/CollectionItemCounter";
 import { AdvancedEngagementCalculator } from "../services/AdvancedEngagementCalculator";
 import CollectionEngagementDisplay from "../components/CollectionEngagementDisplay";
+import { LivePageValidationAI } from "../services/LivePageValidationAI";
+import LiveValidationStatus from "../components/LiveValidationStatus";
 
 interface Collection {
   id: string;
@@ -103,6 +105,9 @@ const Collections: React.FC = () => {
         // Initialize AI systems
         AIClickLogger.initialize();
 
+        // Initialize Live Page Validation AI
+        console.log("🤖 Initializing Live Page Validation AI");
+
         // Load guest uploads and default collections
         loadGuestUploads();
         await loadDefaultCollections();
@@ -117,6 +122,21 @@ const Collections: React.FC = () => {
         }
 
         setLoading(false);
+
+        // Trigger live validation after page loads
+        setTimeout(() => {
+          console.log("🔍 Triggering initial page validation");
+          LivePageValidationAI.forceValidation().then(result => {
+            console.log("📊 Page validation result:", result);
+            if (result.errors.length > 0) {
+              console.warn("⚠️ Page validation found errors:", result.errors);
+            }
+            if (result.corrections.length > 0) {
+              console.log("✅ Applied corrections:", result.corrections);
+            }
+          });
+        }, 3000); // Wait 3 seconds for page to fully render
+
       } catch (error) {
         console.error("Error initializing collections:", error);
         setLoading(false);
@@ -186,11 +206,7 @@ const Collections: React.FC = () => {
   const handleQuickView = async (item: any) => {
     // Track view with Advanced Engagement Calculator
     if (user?.id) {
-      await AdvancedEngagementCalculator.trackView(
-        user.id,
-        item.id,
-        "collection_view",
-      );
+      await AdvancedEngagementCalculator.trackView(user.id, item.id, "collection_view");
     }
 
     // Track view with AI system
@@ -216,15 +232,11 @@ const Collections: React.FC = () => {
         userId,
         itemId,
         "collection_favorites",
-        "remove",
+        "remove"
       );
       aiLikesViewsTracker.trackUnlike(itemId, userId);
     } else {
-      await AdvancedEngagementCalculator.trackLike(
-        userId,
-        itemId,
-        "collection_favorites",
-      );
+      await AdvancedEngagementCalculator.trackLike(userId, itemId, "collection_favorites");
       aiLikesViewsTracker.trackLike(itemId, userId);
     }
 
@@ -407,17 +419,19 @@ const Collections: React.FC = () => {
       collections.map(async (collection) => {
         try {
           // Get accurate count from CollectionItemCounter
-          const actualCount =
-            await CollectionItemCounter.getRealTimeCollectionCount(
-              collection.name,
-            );
+          const actualCount = await CollectionItemCounter.getRealTimeCollectionCount(
+            collection.name,
+          );
 
           return {
             ...collection,
             itemCount: actualCount,
           };
         } catch (error) {
-          console.error(`Error getting count for ${collection.name}:`, error);
+          console.error(
+            `Error getting count for ${collection.name}:`,
+            error,
+          );
 
           // Fallback to original logic
           const categoryMap: { [key: string]: string[] } = {
@@ -429,17 +443,16 @@ const Collections: React.FC = () => {
             home: ["Home"],
           };
 
-          const categories = categoryMap[
-            collection.category?.toLowerCase()
-          ] || [collection.category];
+          const categories = categoryMap[collection.category?.toLowerCase()] || [
+            collection.category,
+          ];
 
-          const itemCount =
-            allProducts?.filter(
-              (product) =>
-                categories.includes(product.category) ||
-                (collection.items &&
-                  collection.items.some((item) => item.id === product.id)),
-            ).length || 0;
+          const itemCount = allProducts?.filter(
+            (product) =>
+              categories.includes(product.category) ||
+              (collection.items &&
+                collection.items.some((item) => item.id === product.id)),
+          ).length || 0;
 
           return {
             ...collection,
@@ -476,8 +489,7 @@ const Collections: React.FC = () => {
             .toLowerCase()
             .includes(searchQuery.toLowerCase());
           const matchesCategory =
-            selectedCategory === "all" ||
-            collection.category === selectedCategory;
+            selectedCategory === "all" || collection.category === selectedCategory;
           return matchesSearch && matchesCategory;
         });
 
@@ -485,8 +497,7 @@ const Collections: React.FC = () => {
           switch (sortBy) {
             case "newest":
               return (
-                new Date(b.updatedAt).getTime() -
-                new Date(a.updatedAt).getTime()
+                new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime()
               );
             case "popular":
               return b.likes - a.likes;
@@ -506,15 +517,7 @@ const Collections: React.FC = () => {
     };
 
     updateCollections();
-  }, [
-    activeTab,
-    searchQuery,
-    selectedCategory,
-    sortBy,
-    myCollections,
-    defaultCollections,
-    guestUploads,
-  ]);
+  }, [activeTab, searchQuery, selectedCategory, sortBy, myCollections, defaultCollections, guestUploads]);
 
   if (loading) {
     return (
@@ -552,7 +555,7 @@ const Collections: React.FC = () => {
               <Button
                 variant="ghost"
                 size="sm"
-                onClick={() => (window.location.href = "/")}
+                onClick={() => window.location.href = "/"}
               >
                 <ArrowLeft className="w-4 h-4 mr-2" />
                 Back to Home
@@ -611,6 +614,87 @@ const Collections: React.FC = () => {
                   </Link>
                 </div>
               )}
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {/* Live Validation Status */}
+      <section className="container mx-auto px-6 py-4">
+        <LiveValidationStatus
+          showDetails={user?.isAdmin || user?.email === "haynes.d1993@yahoo.com"}
+          className="max-w-md ml-auto"
+        />
+      </section>
+
+      {/* Search and Filters */}
+      <section className="container mx-auto px-6 py-4">
+        <div className="bg-white rounded-2xl shadow-sm border border-gray-200 mb-6">
+          <div className="border-b border-gray-200">
+            <nav className="flex overflow-x-auto">
+              {isSignedIn && (
+                <button
+                  onClick={() => setActiveTab("my")}
+                  className={`py-4 px-6 text-sm font-medium border-b-2 transition-colors whitespace-nowrap ${
+                    activeTab === "my"
+                      ? "border-purple-500 text-purple-600"
+                      : "border-transparent text-gray-500 hover:text-gray-700"
+                  }`}
+                >
+                  <User className="w-4 h-4 inline mr-2" />
+                  My Collections ({myCollections.length})
+                </button>
+              )}
+              <button
+                onClick={() => setActiveTab("default")}
+                className={`py-4 px-6 text-sm font-medium border-b-2 transition-colors whitespace-nowrap ${
+                  activeTab === "default"
+                    ? "border-purple-500 text-purple-600"
+                    : "border-transparent text-gray-500 hover:text-gray-700"
+                }`}
+              >
+                <Crown className="w-4 h-4 inline mr-2" />
+                Default Collections ({defaultCollections.length})
+              </button>
+              <button
+                onClick={() => setActiveTab("all")}
+                className={`py-4 px-6 text-sm font-medium border-b-2 transition-colors whitespace-nowrap ${
+                  activeTab === "all"
+                    ? "border-purple-500 text-purple-600"
+                    : "border-transparent text-gray-500 hover:text-gray-700"
+                }`}
+              >
+                <Package className="w-4 h-4 inline mr-2" />
+                All Collections (
+                {myCollections.length + defaultCollections.length})
+              </button>
+              <button
+                onClick={() => setActiveTab("guests")}
+                className={`py-4 px-6 text-sm font-medium border-b-2 transition-colors whitespace-nowrap ${
+                  activeTab === "guests"
+                    ? "border-purple-500 text-purple-600"
+                    : "border-transparent text-gray-500 hover:text-gray-700"
+                }`}
+              >
+                <Users className="w-4 h-4 inline mr-2" />
+                Guest Sales (
+                {guestUploads.filter((u) => u.status === "active").length})
+              </button>
+            </nav>
+          </div>
+
+          {/* Create Collection Button for authenticated users */}
+          {isSignedIn && activeTab === "my" && (
+            <div className="p-4 bg-gray-50 border-t">
+              <Link to="/upload-items">
+                <Button className="w-full sm:w-auto">
+                  <Plus className="w-4 h-4 mr-2" />
+                  Create New Collection
+                </Button>
+              </Link>
+            </div>
+              )}
+            </div>
             </div>
           </div>
         </div>
@@ -798,7 +882,12 @@ const Collections: React.FC = () => {
           {sortedCollections.map((collection) => (
             <Link to={`/collections/${collection.id}`} key={collection.id}>
               <Card
-                className={`group hover:shadow-lg transition-all duration-300 cursor-pointer ${
+                id={`collection-card-${collection.id}`}
+                data-collection-id={collection.id}
+                data-category={collection.category}
+                data-title={collection.name}
+                data-count={collection.itemCount}
+                className={`group hover:shadow-lg transition-all duration-300 cursor-pointer collection-card ${
                   viewMode === "list" ? "flex flex-row" : ""
                 }`}
               >
@@ -914,9 +1003,7 @@ const Collections: React.FC = () => {
                     <CollectionEngagementDisplay
                       collectionId={collection.id}
                       collectionName={collection.name}
-                      productIds={
-                        collection.items?.map((item) => item.id) || []
-                      }
+                      productIds={collection.items?.map(item => item.id) || []}
                       showDetails={false}
                       className="text-sm"
                     />
