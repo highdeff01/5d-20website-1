@@ -31,6 +31,7 @@ import SimpleCSVDebugger from "./pages/admin/SimpleCSVDebugger";
 import CSVFilenameProcessor from "./pages/admin/CSVFilenameProcessor";
 import AIMessages from "./pages/admin/AIMessages";
 import AIContentManagement from "./pages/admin/AIContentManagement";
+import AnalyticsDashboard from "./pages/admin/AnalyticsDashboard";
 import UserProfile from "./pages/UserProfile";
 import UserDashboard from "./pages/UserDashboard";
 import UserSettings from "./pages/UserSettings";
