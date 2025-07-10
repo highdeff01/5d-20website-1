@@ -481,68 +481,150 @@ const CollectionDetail: React.FC = () => {
             </div>
           </div>
 
-          {/* Subcategory Filter - only show for hierarchical collections */}
-          {collection.isHierarchical && collection.subcategories && (
-            <div className="mb-6 p-4 bg-gray-50 rounded-lg">
-              <div className="flex items-center justify-between mb-3">
-                <h3 className="font-semibold text-gray-800">Subcategories</h3>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => setShowSubcategories(!showSubcategories)}
-                >
-                  {showSubcategories ? "Hide" : "Show"}
-                </Button>
-              </div>
-
-              {showSubcategories && (
-                <div className="flex flex-wrap gap-2">
-                  <Button
-                    variant={
-                      selectedSubcategory === "all" ? "default" : "outline"
-                    }
-                    size="sm"
-                    onClick={() => setSelectedSubcategory("all")}
-                    className="flex items-center space-x-2"
-                  >
-                    <Package className="w-4 h-4" />
-                    <span>All Items ({collection.itemCount})</span>
-                  </Button>
-
-                  {collection.subcategories.map((subcategory) => (
+          {/* Subcategory Navigation - only show for hierarchical collections */}
+          {collection.isHierarchical &&
+            collection.subcategories &&
+            collection.subcategories.length > 0 && (
+              <div className="mb-6">
+                <div className="bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg p-4 border border-purple-200">
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="flex items-center space-x-2">
+                      <Folder className="w-5 h-5 text-purple-600" />
+                      <h3 className="font-semibold text-gray-800">
+                        Browse by Category
+                      </h3>
+                      <Badge variant="secondary" className="text-purple-700">
+                        {collection.subcategories.length} subcategories
+                      </Badge>
+                    </div>
                     <Button
-                      key={subcategory.id}
-                      variant={
-                        selectedSubcategory === subcategory.id
-                          ? "default"
-                          : "outline"
-                      }
+                      variant="ghost"
                       size="sm"
-                      onClick={() => setSelectedSubcategory(subcategory.id)}
-                      className="flex items-center space-x-2"
+                      onClick={() => setShowSubcategories(!showSubcategories)}
+                      className="text-purple-600 hover:text-purple-800"
                     >
-                      <div className="text-xs">📁</div>
-                      <span>
-                        {subcategory.name} ({subcategory.itemCount})
-                      </span>
+                      {showSubcategories
+                        ? "Hide Categories"
+                        : "Show Categories"}
                     </Button>
-                  ))}
-                </div>
-              )}
-
-              {selectedSubcategory !== "all" && (
-                <div className="mt-3 p-3 bg-white rounded border">
-                  <div className="text-sm text-gray-600">
-                    {
-                      collection.subcategories.find(
-                        (sub) => sub.id === selectedSubcategory,
-                      )?.description
-                    }
                   </div>
+
+                  {showSubcategories && (
+                    <div className="space-y-3">
+                      {/* All Items Button */}
+                      <div className="flex flex-wrap gap-2">
+                        <Button
+                          variant={
+                            selectedSubcategory === "all"
+                              ? "default"
+                              : "outline"
+                          }
+                          size="sm"
+                          onClick={() => setSelectedSubcategory("all")}
+                          className="flex items-center space-x-2 bg-white border-purple-200 hover:bg-purple-50"
+                        >
+                          <Package className="w-4 h-4" />
+                          <span>All Items</span>
+                          <Badge variant="secondary" className="ml-1">
+                            {collection.subcategories.reduce(
+                              (sum, sub) => sum + sub.itemCount,
+                              0,
+                            )}
+                          </Badge>
+                        </Button>
+                      </div>
+
+                      {/* Subcategory Grid */}
+                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                        {collection.subcategories.map((subcategory) => (
+                          <Card
+                            key={subcategory.id}
+                            className={`cursor-pointer transition-all duration-200 hover:shadow-md ${
+                              selectedSubcategory === subcategory.id
+                                ? "bg-purple-100 border-purple-300 shadow-md"
+                                : "bg-white border-gray-200 hover:bg-purple-50"
+                            }`}
+                            onClick={() =>
+                              setSelectedSubcategory(subcategory.id)
+                            }
+                          >
+                            <CardContent className="p-3">
+                              <div className="flex items-center justify-between">
+                                <div className="flex items-center space-x-2">
+                                  <Folder
+                                    className={`w-4 h-4 ${
+                                      selectedSubcategory === subcategory.id
+                                        ? "text-purple-600"
+                                        : "text-gray-500"
+                                    }`}
+                                  />
+                                  <span
+                                    className={`font-medium text-sm ${
+                                      selectedSubcategory === subcategory.id
+                                        ? "text-purple-800"
+                                        : "text-gray-700"
+                                    }`}
+                                  >
+                                    {subcategory.name}
+                                  </span>
+                                </div>
+                                <div className="flex items-center space-x-1">
+                                  <Badge
+                                    variant={
+                                      selectedSubcategory === subcategory.id
+                                        ? "default"
+                                        : "secondary"
+                                    }
+                                    className="text-xs"
+                                  >
+                                    {subcategory.itemCount}
+                                  </Badge>
+                                  <ChevronRight
+                                    className={`w-3 h-3 ${
+                                      selectedSubcategory === subcategory.id
+                                        ? "text-purple-600"
+                                        : "text-gray-400"
+                                    }`}
+                                  />
+                                </div>
+                              </div>
+                              <p className="text-xs text-gray-600 mt-1">
+                                {subcategory.description}
+                              </p>
+                            </CardContent>
+                          </Card>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Active Subcategory Info */}
+                  {selectedSubcategory !== "all" && showSubcategories && (
+                    <div className="mt-4 p-3 bg-white rounded-lg border border-purple-200">
+                      <div className="flex items-center space-x-2 text-sm">
+                        <Folder className="w-4 h-4 text-purple-600" />
+                        <span className="font-medium text-purple-800">
+                          Viewing:{" "}
+                          {
+                            collection.subcategories.find(
+                              (sub) => sub.id === selectedSubcategory,
+                            )?.name
+                          }
+                        </span>
+                        <Badge variant="outline" className="text-purple-700">
+                          {
+                            collection.subcategories.find(
+                              (sub) => sub.id === selectedSubcategory,
+                            )?.itemCount
+                          }{" "}
+                          items
+                        </Badge>
+                      </div>
+                    </div>
+                  )}
                 </div>
-              )}
-            </div>
-          )}
+              </div>
+            )}
 
           {filteredItems.length === 0 ? (
             <div className="text-center py-12">
