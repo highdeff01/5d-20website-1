@@ -739,7 +739,11 @@ const CollectionDetail: React.FC = () => {
                         size="sm"
                         variant="secondary"
                         className="h-8 w-8 p-0 bg-white/90 hover:bg-white"
-                        onClick={() => handleQuickView(item)}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          handleQuickView(item);
+                        }}
                       >
                         <Eye className="w-3 h-3" />
                       </Button>
