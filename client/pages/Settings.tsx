@@ -411,6 +411,105 @@ const Settings: React.FC = () => {
 
           {/* Overview Tab */}
           <TabsContent value="overview" className="space-y-6">
+            {/* Account Analytics */}
+            <Card className="border-2 border-blue-200 bg-blue-50">
+              <CardHeader>
+                <CardTitle className="flex items-center text-blue-800">
+                  <Eye className="w-5 h-5 mr-2" />
+                  Who Viewed Your Account
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-3">
+                  {[
+                    {
+                      name: "Sarah Johnson",
+                      avatar: "https://i.pravatar.cc/40?img=1",
+                      time: "2 hours ago",
+                      action: "Viewed your profile",
+                    },
+                    {
+                      name: "Mike Chen",
+                      avatar: "https://i.pravatar.cc/40?img=2",
+                      time: "5 hours ago",
+                      action: "Viewed your products",
+                    },
+                    {
+                      name: "Emma Wilson",
+                      avatar: "https://i.pravatar.cc/40?img=3",
+                      time: "1 day ago",
+                      action: "Viewed your profile",
+                    },
+                  ].map((viewer, index) => (
+                    <div
+                      key={index}
+                      className="flex items-center justify-between p-3 bg-white rounded-lg"
+                    >
+                      <div className="flex items-center space-x-3">
+                        <img
+                          src={viewer.avatar}
+                          alt={viewer.name}
+                          className="w-10 h-10 rounded-full"
+                        />
+                        <div>
+                          <p className="font-medium">{viewer.name}</p>
+                          <p className="text-sm text-gray-600">
+                            {viewer.action}
+                          </p>
+                        </div>
+                      </div>
+                      <div className="text-right">
+                        <p className="text-sm text-gray-500">{viewer.time}</p>
+                        <Button variant="outline" size="sm">
+                          <MessageSquare className="w-4 h-4 mr-1" />
+                          Message
+                        </Button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <Button variant="outline" className="w-full mt-4">
+                  View All Profile Visitors
+                </Button>
+              </CardContent>
+            </Card>
+
+            {/* Favorites Analytics */}
+            <Card className="border-2 border-purple-200 bg-purple-50">
+              <CardHeader>
+                <CardTitle className="flex items-center text-purple-800">
+                  <Star className="w-5 h-5 mr-2" />
+                  Favorites Management
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+                  <div className="text-center">
+                    <p className="text-2xl font-bold text-purple-600">47</p>
+                    <p className="text-sm text-gray-600">Items Favorited</p>
+                  </div>
+                  <div className="text-center">
+                    <p className="text-2xl font-bold text-purple-600">23</p>
+                    <p className="text-sm text-gray-600">Favorites Received</p>
+                  </div>
+                  <div className="text-center">
+                    <p className="text-2xl font-bold text-purple-600">15</p>
+                    <p className="text-sm text-gray-600">Mutual Favorites</p>
+                  </div>
+                </div>
+                <div className="flex space-x-2">
+                  <Button variant="outline" className="flex-1">
+                    <Star className="w-4 h-4 mr-2" />
+                    View Favorites
+                  </Button>
+                  <Button variant="outline" className="flex-1">
+                    <Settings className="w-4 h-4 mr-2" />
+                    Fix Favorites
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+
             {/* Quick Stats */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
               <Card>
