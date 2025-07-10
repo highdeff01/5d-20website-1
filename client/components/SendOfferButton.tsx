@@ -118,13 +118,23 @@ const SendOfferButton: React.FC<SendOfferButtonProps> = ({
     setError("");
 
     try {
+      // Get real seller data from database
+      const users = JSON.parse(localStorage.getItem("users") || "[]");
+      const seller = users.find((u: any) => u.id === item.sellerId);
+
+      if (!seller) {
+        setError("Seller not found");
+        setIsSubmitting(false);
+        return;
+      }
+
       const result = await OfferManagementService.sendOffer({
         itemId: item.id,
         itemName: item.name,
         itemImage: item.image,
         originalPrice: item.price,
         offeredPrice: offeredPrice,
-        sellerId: item.sellerId,
+        sellerId: seller.id,
         buyerId: user.id,
         message: offerData.message,
       });
@@ -132,10 +142,14 @@ const SendOfferButton: React.FC<SendOfferButtonProps> = ({
       if (result.success) {
         setSuccess(true);
         setOfferData({ offeredPrice: "", message: "" });
+
+        // Show success message with offer details
+        console.log("Offer sent successfully:", result.offer);
+
         setTimeout(() => {
           setIsOpen(false);
           setSuccess(false);
-        }, 2000);
+        }, 3000);
       } else {
         setError(result.error || "Failed to send offer");
       }
