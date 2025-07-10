@@ -674,63 +674,7 @@ const CollectionDetail: React.FC = () => {
           ({ default: FavoritesService }) =>
             FavoritesService.toggleFavorite(itemId, userId),
         ),
-        // Advanced engagement calculator
-        import("@/services/AdvancedEngagementCalculator").then(
-          ({ AdvancedEngagementCalculator }) =>
-            AdvancedEngagementCalculator.trackUserInteraction(
-              userId,
-              itemId,
-              action === "add" ? "like" : "unlike",
-              "collection_item",
-            ),
-        ),
-        // Social features service
-        import("@/services/SocialFeaturesService").then(
-          ({ default: SocialFeaturesService }) =>
-            SocialFeaturesService.updateItemEngagement(
-              itemId,
-              action === "add" ? "like" : "unlike",
-            ),
-        ),
-      ]);
 
-      // Update local state immediately
-      const isNowFavorited = !isCurrentlyFavorited;
-      setFavoriteStates((prev) => ({
-        ...prev,
-        [itemId]: isNowFavorited,
-      }));
-
-      // Clean URL parameter after 1 second
-      setTimeout(() => {
-        const params = new URLSearchParams(window.location.search);
-        params.delete("favoriteUpdate");
-        const newUrl = params.toString()
-          ? `${window.location.pathname}?${params.toString()}`
-          : window.location.pathname;
-        window.history.replaceState({}, "", newUrl);
-      }, 1000);
-
-      // Dispatch custom event for other components
-      window.dispatchEvent(
-        new CustomEvent("favoritesUpdated", {
-          detail: { itemId, userId, action, isNowFavorited },
-        }),
-      );
-
-      console.log(
-        `✅ Collection Favorites: ${action} ${itemId} for user ${userId}`,
-      );
-    } catch (error) {
-      console.error("Error with collection favorites tracking:", error);
-
-      // Fallback to original system
-      const isNowFavorited = FavoritesService.toggleFavorite(itemId, userId);
-      setFavoriteStates((prev) => ({
-        ...prev,
-        [itemId]: isNowFavorited,
-      }));
-    }
   };
 
   // Handle collection-wide favorites
