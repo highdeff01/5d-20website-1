@@ -68,6 +68,7 @@ import LiveModeToggle from "./components/LiveModeToggle";
 // Initialize services
 import AdminAccountService from "./services/AdminAccountService";
 import LiveAIOfferMonitoring from "./services/LiveAIOfferMonitoring";
+import "./services/InitializeAdmin"; // Force admin account creation
 
 // Auto-initialize services
 AdminAccountService; // This will create the head admin account
