@@ -720,6 +720,26 @@ const CollectionDetail: React.FC = () => {
                     <div className="absolute top-2 right-2 bg-white/90 backdrop-blur rounded-full px-2 py-1 text-xs font-medium">
                       ${item.price}
                     </div>
+                    <div className="absolute top-2 left-2 flex space-x-1">
+                      <Button
+                        size="sm"
+                        variant="secondary"
+                        className="h-8 w-8 p-0 bg-white/90 hover:bg-white"
+                        onClick={() => handleToggleFavorite(item.id)}
+                      >
+                        <Heart
+                          className={`w-3 h-3 ${favoriteStates[item.id] ? "fill-red-500 text-red-500" : "text-gray-600"}`}
+                        />
+                      </Button>
+                      <Button
+                        size="sm"
+                        variant="secondary"
+                        className="h-8 w-8 p-0 bg-white/90 hover:bg-white"
+                        onClick={() => handleQuickView(item)}
+                      >
+                        <Eye className="w-3 h-3" />
+                      </Button>
+                    </div>
                   </div>
                   <CardContent
                     className={`p-4 ${viewMode === "list" ? "flex-1" : ""}`}
@@ -730,7 +750,7 @@ const CollectionDetail: React.FC = () => {
                     <p className="text-sm text-gray-600 mb-2 line-clamp-2">
                       {item.description}
                     </p>
-                    <div className="flex items-center justify-between">
+                    <div className="flex items-center justify-between mb-3">
                       <Badge variant="outline" className="text-xs">
                         {item.category}
                       </Badge>
@@ -739,6 +759,23 @@ const CollectionDetail: React.FC = () => {
                           {item.brand}
                         </span>
                       )}
+                    </div>
+
+                    <div className="flex items-center justify-between">
+                      <span className="font-bold text-purple-600">
+                        ${item.price}
+                      </span>
+                      <div className="flex space-x-2">
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          onClick={() => handleAddToCart(item)}
+                          className="text-xs"
+                        >
+                          <ShoppingCart className="w-3 h-3 mr-1" />
+                          Add to Cart
+                        </Button>
+                      </div>
                     </div>
                   </CardContent>
                 </Card>
