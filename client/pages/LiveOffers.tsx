@@ -25,7 +25,8 @@ import {
 import { Link } from "react-router-dom";
 import { useUserAuth } from "../hooks/useUserAuth";
 import OffersManager from "../components/OffersManager";
-import OffersService, { Offer } from "../services/OffersService";
+import OfferManagementService from "../services/OfferManagementService";
+import LiveAIOfferMonitoring from "../services/LiveAIOfferMonitoring";
 import AuthGuard from "../components/AuthGuard";
 
 const LiveOffers: React.FC = () => {
@@ -44,7 +45,15 @@ const LiveOffers: React.FC = () => {
   const [showCreateOffer, setShowCreateOffer] = useState(false);
   const [loading, setLoading] = useState(false);
 
-  const offersService = OffersService.getInstance();
+  const [offerStats, setOfferStats] = useState<any>(null);
+
+  useEffect(() => {
+    // Load offer statistics
+    if (user) {
+      const stats = OfferManagementService.getOfferStats();
+      setOfferStats(stats);
+    }
+  }, [user]);
 
   const filteredProducts = allProducts.filter(
     (product) =>
@@ -63,22 +72,20 @@ const LiveOffers: React.FC = () => {
     setLoading(true);
 
     try {
-      const offerData = {
-        type: offerForm.type,
-        productId: selectedProduct.id,
-        productName: selectedProduct.name,
-        productImage: selectedProduct.images[0] || "",
+      const result = await OfferManagementService.sendOffer({
+        itemId: selectedProduct.id,
+        itemName: selectedProduct.name,
+        itemImage: selectedProduct.images?.[0] || selectedProduct.image || "",
         originalPrice: selectedProduct.price,
         offeredPrice: parseFloat(offerForm.offeredPrice),
-        fromUserId: user.id,
-        toUserId: selectedProduct.sellerId,
+        sellerId: selectedProduct.sellerId,
+        buyerId: user.id,
         message: offerForm.message,
-        paymentMethod: offerForm.paymentMethod,
-        urgency: offerForm.urgency,
-        conditions: offerForm.conditions,
-      };
+      });
 
-      await offersService.createOffer(offerData);
+      if (!result.success) {
+        throw new Error(result.error || "Failed to create offer");
+      }
 
       alert("Offer created successfully!");
       setShowCreateOffer(false);
