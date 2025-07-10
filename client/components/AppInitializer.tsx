@@ -34,6 +34,9 @@ const AppInitializer: React.FC<{ children: React.ReactNode }> = ({
         const tagAlongService = TagAlongService.getInstance();
         console.log("🔗 Tag along service initialized");
 
+        // Initialize user migration for existing users
+        initializeUserMigration();
+
         // Initialize AI services
         console.log("🤖 AI Content Analyzer initialized");
         console.log("🔔 User Notification Service initialized");
