@@ -88,10 +88,15 @@ class LivePageValidationAIService {
     this.pageObserver = new MutationObserver((mutations) => {
       const hasRelevantChanges = mutations.some((mutation) => {
         return Array.from(mutation.addedNodes).some((node) => {
+          // Only check Element nodes, not Text or Comment nodes
+          if (node.nodeType !== Node.ELEMENT_NODE) {
+            return false;
+          }
+
+          const element = node as Element;
           return (
-            (node.nodeType === Node.ELEMENT_NODE &&
-              (node as Element).classList.contains("card")) ||
-            (node as Element).querySelector(".card")
+            element.classList.contains("card") ||
+            element.querySelector(".card") !== null
           );
         });
       });
