@@ -39,6 +39,8 @@ import { useUserAuth } from "../hooks/useUserAuth";
 import AIProductValidationService from "../services/AIProductValidationService";
 import AIAccountCreationService from "../services/AIAccountCreationService";
 import CollectionManagementAI from "../services/CollectionManagementAI";
+import { UploadTrackingAI } from "../services/UploadTrackingAI";
+import { SocialProfileAI } from "../services/SocialProfileAI";
 
 interface ProductImage {
   id: string;
