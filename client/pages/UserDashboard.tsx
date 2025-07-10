@@ -53,6 +53,7 @@ import UserProductCategories from "@/components/UserProductCategories";
 import SourcingManager from "@/components/SourcingManager";
 import BackToTop from "@/components/BackToTop";
 import AuthGuard from "@/components/AuthGuard";
+import AIDashboard from "@/components/AIDashboard";
 
 function UserDashboard() {
   const navigate = useNavigate();
@@ -183,6 +184,7 @@ function UserDashboard() {
     { id: "sales", label: "Sales", icon: DollarSign },
     { id: "sourcing", label: "Sourcing & Reselling", icon: TrendingUp },
     { id: "profile", label: "Profile", icon: User },
+    { id: "ai-dashboard", label: "AI Dashboard", icon: Brain },
     { id: "settings", label: "Settings", icon: Settings },
   ];
 
@@ -733,6 +735,18 @@ function UserDashboard() {
                   </div>
                 </CardContent>
               </Card>
+            </div>
+          )}
+
+          {activeTab === "ai-dashboard" && (
+            <div>
+              <AIDashboard
+                userId={currentUser.id}
+                isAdmin={
+                  currentUser.email === "haynes.d1993@yahoo.com" ||
+                  currentUser.isAdmin
+                }
+              />
             </div>
           )}
 

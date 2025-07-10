@@ -34,6 +34,8 @@ import { CATEGORY_STRUCTURE } from "../data/productDatabase";
 import EnhancedShoppingCartService from "../services/EnhancedShoppingCartService";
 import FavoritesService from "../services/FavoritesService";
 import ProductPopout from "../components/ProductPopout";
+import { aiLikesViewsTracker } from "../services/AILikesViewsTracker";
+import { AIClickLogger } from "../services/AIClickLogger";
 
 interface Collection {
   id: string;
@@ -94,6 +96,9 @@ const Collections: React.FC = () => {
     const initializeData = async () => {
       try {
         setLoading(true);
+
+        // Initialize AI systems
+        AIClickLogger.initialize();
 
         // Load guest uploads and default collections
         loadGuestUploads();
@@ -176,12 +181,30 @@ const Collections: React.FC = () => {
   };
 
   const handleQuickView = (item: any) => {
+    // Track view with AI system
+    aiLikesViewsTracker.trackView(item.id, user?.id);
+
     setSelectedProduct(item);
     setShowProductPopout(true);
   };
 
   const handleToggleFavorite = (itemId: string) => {
     const userId = user?.id;
+
+    if (!userId) {
+      alert("Please sign in to add favorites");
+      return;
+    }
+
+    const isCurrentlyFavorited = favoriteStates[itemId];
+
+    // Track with AI system first
+    if (isCurrentlyFavorited) {
+      aiLikesViewsTracker.trackUnlike(itemId, userId);
+    } else {
+      aiLikesViewsTracker.trackLike(itemId, userId);
+    }
+
     const isNowFavorited = FavoritesService.toggleFavorite(itemId, userId);
 
     setFavoriteStates((prev) => ({

@@ -48,6 +48,8 @@ import FavoritesService from "@/services/FavoritesService";
 import GuestSalesSection from "@/components/GuestSalesSection";
 import EnhancedShoppingCartService from "@/services/EnhancedShoppingCartService";
 import CartNotification from "@/components/CartNotification";
+import { aiLikesViewsTracker } from "@/services/AILikesViewsTracker";
+import { AIClickLogger } from "@/services/AIClickLogger";
 
 function Index() {
   // COMPLETE SITE WITH ALL PRODUCTS - v2024.1209.2
@@ -76,7 +78,7 @@ function Index() {
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   }, []);
 
-  // Initialize favorites state
+  // Initialize favorites state and AI systems
   useEffect(() => {
     const initializeFavorites = () => {
       const userId = currentUser?.id;
@@ -87,6 +89,10 @@ function Index() {
       });
       setFavoriteStates(favStates);
     };
+
+    // Initialize AI systems
+    AIClickLogger.initialize();
+
     initializeFavorites();
   }, [currentUser]);
 
@@ -107,6 +113,9 @@ function Index() {
   };
 
   const handleProductView = (product: any) => {
+    // Track view with AI system
+    aiLikesViewsTracker.trackView(product.id, currentUser?.id);
+
     setSelectedProduct(product);
     setShowProductPopout(true);
   };
@@ -122,10 +131,19 @@ function Index() {
       return;
     }
 
+    const userId = currentUser?.id;
+    const isCurrentlyFavorited = favoriteStates[productId];
+
+    // Track with AI system first
+    if (isCurrentlyFavorited) {
+      aiLikesViewsTracker.trackUnlike(productId, userId);
+    } else {
+      aiLikesViewsTracker.trackLike(productId, userId);
+    }
+
     // Use both the auth system and local favorites service
     favoriteProduct(productId);
 
-    const userId = currentUser?.id;
     const isNowFavorited = FavoritesService.toggleFavorite(
       productId,
       userId,
