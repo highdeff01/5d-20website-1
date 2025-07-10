@@ -2562,6 +2562,13 @@ export default function ProductUpload() {
       // Add products to user collections based on category
       if (user?.id && newProducts.length > 0) {
         await addProductsToUserCollections(newProducts);
+
+        // Send bulk product update message to friends and followers
+        await ProductUpdateMessaging.sendBulkProductUpdate(
+          user.id,
+          newProducts,
+          `I just added ${newProducts.length} amazing new products to my shop! Check them out and let me know what you think! 🛍️✨`,
+        );
       }
 
       // Generate validation results
