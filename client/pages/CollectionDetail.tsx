@@ -162,6 +162,94 @@ const CollectionDetail: React.FC = () => {
       }));
   };
 
+  const getSubcategories = (collection: Collection): Subcategory[] => {
+    const collectionName = collection.name;
+    const categoryData =
+      CATEGORY_STRUCTURE[collectionName as keyof typeof CATEGORY_STRUCTURE];
+
+    if (!categoryData) return [];
+
+    const subcategories: Subcategory[] = [];
+
+    Object.entries(categoryData).forEach(([subcatName, subcatData]) => {
+      let itemCount = 0;
+      const items: CollectionItem[] = [];
+
+      if (typeof subcatData === "object" && subcatData !== null) {
+        // Check if this subcategory has nested items or subcategories
+        if ("subcategories" in subcatData) {
+          // Has nested subcategories
+          const nestedSubcats = subcatData.subcategories;
+          if (nestedSubcats && typeof nestedSubcats === "object") {
+            itemCount = Object.keys(nestedSubcats).length;
+          }
+        } else if ("price" in subcatData) {
+          // Single item with price
+          itemCount = 1;
+          items.push({
+            id: `${subcatName.toLowerCase().replace(/\s+/g, "-")}-1`,
+            name: subcatName,
+            price: subcatData.price,
+            image: `https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=300&h=300&fit=crop`,
+            category: subcatName,
+            description: `${subcatName} from ${collectionName} collection`,
+            dateAdded: new Date().toISOString(),
+          });
+        } else {
+          // Check for nested categories
+          Object.entries(subcatData).forEach(([itemName, itemData]) => {
+            if (typeof itemData === "object" && itemData !== null) {
+              if ("price" in itemData) {
+                itemCount++;
+                items.push({
+                  id: `${subcatName.toLowerCase().replace(/\s+/g, "-")}-${itemName.toLowerCase().replace(/\s+/g, "-")}`,
+                  name: itemName,
+                  price: itemData.price,
+                  image: `https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=300&h=300&fit=crop`,
+                  category: subcatName,
+                  description: `${itemName} from ${subcatName} subcategory`,
+                  dateAdded: new Date().toISOString(),
+                });
+              } else {
+                // Nested subcategories
+                Object.entries(itemData).forEach(([nestedName, nestedData]) => {
+                  if (
+                    typeof nestedData === "object" &&
+                    nestedData !== null &&
+                    "price" in nestedData
+                  ) {
+                    itemCount++;
+                    items.push({
+                      id: `${subcatName.toLowerCase().replace(/\s+/g, "-")}-${itemName.toLowerCase().replace(/\s+/g, "-")}-${nestedName.toLowerCase().replace(/\s+/g, "-")}`,
+                      name: nestedName,
+                      price: nestedData.price,
+                      image: `https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=300&h=300&fit=crop`,
+                      category: `${subcatName} > ${itemName}`,
+                      description: `${nestedName} from ${itemName} in ${subcatName}`,
+                      dateAdded: new Date().toISOString(),
+                    });
+                  }
+                });
+              }
+            }
+          });
+        }
+      }
+
+      if (itemCount > 0) {
+        subcategories.push({
+          id: subcatName.toLowerCase().replace(/\s+/g, "-"),
+          name: subcatName,
+          description: `Browse ${subcatName} items in this collection`,
+          itemCount,
+          items,
+        });
+      }
+    });
+
+    return subcategories;
+  };
+
   const updateViewCount = async (collection: Collection) => {
     try {
       // Update view count in localStorage for now
