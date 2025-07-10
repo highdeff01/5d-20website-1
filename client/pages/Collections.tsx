@@ -679,6 +679,12 @@ const Collections: React.FC = () => {
                       Dashboard
                     </Button>
                   </Link>
+                  <Link to="/live-community">
+                    <Button variant="outline" size="sm">
+                      <Users className="w-4 h-4 mr-2" />
+                      Community
+                    </Button>
+                  </Link>
                 </div>
               )}
             </div>
