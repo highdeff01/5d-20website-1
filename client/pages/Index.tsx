@@ -171,6 +171,13 @@ function Index() {
                   Collections
                 </Link>
                 <Link
+                  to="/favorites"
+                  className="text-gray-700 hover:text-red-500 font-medium transition-colors flex items-center space-x-1"
+                >
+                  <Heart className="w-4 h-4" />
+                  <span>Favorites</span>
+                </Link>
+                <Link
                   to="/users"
                   className="text-gray-700 hover:text-purple-600 font-medium transition-colors"
                 >
