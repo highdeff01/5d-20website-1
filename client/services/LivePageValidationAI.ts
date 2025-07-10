@@ -86,26 +86,37 @@ class LivePageValidationAIService {
     if (typeof window === "undefined" || !document || !document.body) return;
 
     this.pageObserver = new MutationObserver((mutations) => {
-      const hasRelevantChanges = mutations.some((mutation) => {
-        return Array.from(mutation.addedNodes).some((node) => {
-          // Only check Element nodes, not Text or Comment nodes
-          if (node.nodeType !== Node.ELEMENT_NODE) {
-            return false;
-          }
+      try {
+        const hasRelevantChanges = mutations.some((mutation) => {
+          return Array.from(mutation.addedNodes).some((node) => {
+            // Only check Element nodes, not Text or Comment nodes
+            if (node.nodeType !== Node.ELEMENT_NODE) {
+              return false;
+            }
 
-          const element = node as Element;
-          return (
-            element.classList.contains("card") ||
-            element.querySelector(".card") !== null
-          );
+            const element = node as Element;
+            // Ensure element has necessary methods before calling them
+            if (!element.classList || !element.querySelector) {
+              return false;
+            }
+
+            return (
+              element.classList.contains("card") ||
+              element.classList.contains("collection-card") ||
+              element.querySelector(".card") !== null ||
+              element.querySelector(".collection-card") !== null
+            );
+          });
         });
-      });
 
-      if (hasRelevantChanges) {
-        // Delay validation to allow DOM to settle
-        setTimeout(() => {
-          this.validateCurrentPage();
-        }, 1000);
+        if (hasRelevantChanges) {
+          // Delay validation to allow DOM to settle
+          setTimeout(() => {
+            this.validateCurrentPage().catch(console.error);
+          }, 1500);
+        }
+      } catch (error) {
+        console.error("Error in page observer:", error);
       }
     });
 
@@ -341,7 +352,7 @@ class LivePageValidationAIService {
   }
 
   /**
-   * Get database data for a card
+   * Get database data for a card with enhanced AI integration
    */
   private async getDatabaseDataForCard(card: CardValidationData): Promise<any> {
     try {
@@ -353,25 +364,68 @@ class LivePageValidationAIService {
         localStorage.getItem("defaultCollections") || "[]",
       );
 
-      // Find matching collection
-      const matchingCollection = collections.find(
-        (col: any) =>
-          col.name.toLowerCase().includes(card.category.toLowerCase()) ||
-          col.name.toLowerCase().includes(card.title.toLowerCase()),
+      // Get guest uploads
+      const guestUploads = JSON.parse(
+        localStorage.getItem("guestUploads") || "[]",
       );
 
-      // Get products for this category/collection
-      const categoryProducts = products.filter(
-        (product: any) =>
-          product.category?.toLowerCase() === card.category.toLowerCase() ||
-          product.name?.toLowerCase().includes(card.title.toLowerCase()),
+      // Enhanced matching for collections
+      let matchingCollection = collections.find(
+        (col: any) =>
+          col.name.toLowerCase().includes(card.category.toLowerCase()) ||
+          col.name.toLowerCase().includes(card.title.toLowerCase()) ||
+          card.title.toLowerCase().includes(col.name.toLowerCase()),
       );
+
+      // Special handling for specific collections
+      if (!matchingCollection) {
+        if (
+          card.title.toLowerCase().includes("beauty") ||
+          card.category.toLowerCase().includes("beauty")
+        ) {
+          matchingCollection = {
+            id: "beauty-collection",
+            name: "Beauty Collection",
+            category: "beauty",
+          };
+        } else if (card.title.toLowerCase().includes("jewelry")) {
+          matchingCollection = {
+            id: "jewelry-collection",
+            name: "Jewelry Collection",
+            category: "jewelry",
+          };
+        }
+      }
+
+      // Enhanced product filtering for better accuracy
+      const categoryKeywords = this.getCategoryKeywords(
+        card.category,
+        card.title,
+      );
+      const categoryProducts = products.filter((product: any) => {
+        return categoryKeywords.some(
+          (keyword) =>
+            product.category?.toLowerCase().includes(keyword) ||
+            product.name?.toLowerCase().includes(keyword),
+        );
+      });
+
+      // Include guest uploads
+      const guestCategoryProducts = guestUploads.filter((upload: any) => {
+        return categoryKeywords.some(
+          (keyword) =>
+            upload.category?.toLowerCase().includes(keyword) ||
+            upload.productName?.toLowerCase().includes(keyword),
+        );
+      });
 
       // Calculate actual engagement using Advanced Engagement Calculator
       let totalLikes = 0;
       let totalViews = 0;
 
-      for (const product of categoryProducts) {
+      // Get engagement from all products
+      const allProducts = [...categoryProducts, ...guestCategoryProducts];
+      for (const product of allProducts) {
         try {
           const engagement =
             await AdvancedEngagementCalculator.getProductEngagement(
@@ -381,17 +435,27 @@ class LivePageValidationAIService {
           totalLikes += engagement.likes;
           totalViews += engagement.views;
         } catch (error) {
-          console.error(`Error getting engagement for ${product.id}:`, error);
+          // Fallback to stored likes/views
+          totalLikes += product.likes || 0;
+          totalViews += product.views || 0;
         }
       }
 
+      // Use AI-enhanced item counting
+      const { CollectionItemCounter } = await import("./CollectionItemCounter");
+      const accurateItemCount =
+        await CollectionItemCounter.getRealTimeCollectionCount(
+          matchingCollection?.name || card.title,
+        );
+
       return {
         collection: matchingCollection,
-        products: categoryProducts,
+        products: allProducts,
         actualLikes: totalLikes,
         actualViews: totalViews,
-        actualItemCount: categoryProducts.length,
-        hasRequiredFeatures: this.checkRequiredFeatures(categoryProducts),
+        actualItemCount: Math.max(accurateItemCount, allProducts.length),
+        hasRequiredFeatures: this.checkRequiredFeatures(allProducts),
+        aiEnhanced: true,
       };
     } catch (error) {
       console.error("Error getting database data:", error);
@@ -402,8 +466,44 @@ class LivePageValidationAIService {
         actualViews: 0,
         actualItemCount: 0,
         hasRequiredFeatures: false,
+        aiEnhanced: false,
       };
     }
+  }
+
+  /**
+   * Get category keywords for better matching
+   */
+  private getCategoryKeywords(category: string, title: string): string[] {
+    const baseKeywords = [category.toLowerCase(), title.toLowerCase()];
+
+    // Add specific keywords based on category
+    const categoryMap: Record<string, string[]> = {
+      beauty: [
+        "beauty",
+        "makeup",
+        "cosmetic",
+        "skincare",
+        "fragrance",
+        "perfume",
+      ],
+      jewelry: ["jewelry", "ring", "necklace", "bracelet", "earring", "watch"],
+      clothing: ["clothing", "dress", "shirt", "pants", "top", "bottom"],
+      accessories: ["accessory", "bag", "purse", "belt", "scarf", "hat"],
+      home: ["home", "decor", "furniture", "kitchen", "bedroom", "living"],
+      vintage: ["vintage", "antique", "retro", "classic", "old"],
+    };
+
+    Object.entries(categoryMap).forEach(([key, keywords]) => {
+      if (
+        category.toLowerCase().includes(key) ||
+        title.toLowerCase().includes(key)
+      ) {
+        baseKeywords.push(...keywords);
+      }
+    });
+
+    return [...new Set(baseKeywords)]; // Remove duplicates
   }
 
   /**
