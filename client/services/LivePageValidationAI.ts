@@ -172,6 +172,12 @@ class LivePageValidationAIService {
     const cards: CardValidationData[] = [];
 
     try {
+      // Ensure document is available
+      if (!document || typeof document.querySelectorAll !== "function") {
+        console.warn("Document not available for reading cards");
+        return cards;
+      }
+
       // Find collection cards
       const cardElements = document.querySelectorAll(
         '[data-collection-id], .collection-card, [class*="card"]',
