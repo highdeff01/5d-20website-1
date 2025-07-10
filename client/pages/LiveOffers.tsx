@@ -169,6 +169,24 @@ const LiveOffers: React.FC = () => {
                   Make offers, negotiate prices, and close deals with AI
                   assistance
                 </p>
+                <div className="flex items-center space-x-4 mt-2 text-xs">
+                  <div className="flex items-center space-x-1">
+                    <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                    <span className="text-green-600">Real Database</span>
+                  </div>
+                  <div className="flex items-center space-x-1">
+                    <div className="w-2 h-2 bg-blue-500 rounded-full animate-pulse"></div>
+                    <span className="text-blue-600">AI Monitoring</span>
+                  </div>
+                  {user && (
+                    <div className="flex items-center space-x-1">
+                      <div className="w-2 h-2 bg-purple-500 rounded-full animate-pulse"></div>
+                      <span className="text-purple-600">
+                        Signed in: {user.name}
+                      </span>
+                    </div>
+                  )}
+                </div>
               </div>
             </div>
             <div className="flex items-center space-x-2">
