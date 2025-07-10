@@ -66,7 +66,8 @@ class AIAutoFixService {
 
   private async connectToCentralCommand() {
     try {
-      const { default: AICentralCommand } = await import("./AICentralCommand");
+      const AICentralCommandModule = await import("./AICentralCommand");
+      const AICentralCommand = AICentralCommandModule.default;
       this.centralCommand = AICentralCommand.getInstance();
       await this.centralCommand.initialize();
 
@@ -858,7 +859,7 @@ ${issue.testResults ? `Test Results: ${issue.testResults.passed ? "✅ PASSED" :
     const stillExists = await this.checkIfIssueStillExists(issue);
 
     if (stillExists) {
-      console.log("⚠️ AI Auto-Fix: Issue still exists after fix attempt");
+      console.log("��️ AI Auto-Fix: Issue still exists after fix attempt");
 
       // Try alternative approach
       await this.tryAlternativeFix(issue);
@@ -1026,7 +1027,7 @@ ${issue.testResults ? `Test Results: ${issue.testResults.passed ? "✅ PASSED" :
       // Add cart functionality to existing add-to-cart buttons
       this.enhanceCartButtons();
 
-      console.log("✅ AI Auto-Fix: Added enhanced floating cart component");
+      console.log("��� AI Auto-Fix: Added enhanced floating cart component");
       return true;
     } catch (error) {
       console.error("Error adding shopping cart component:", error);
