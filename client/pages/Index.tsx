@@ -46,6 +46,8 @@ import QuickPurchaseModal from "@/components/QuickPurchaseModal";
 import NotificationBell from "@/components/NotificationBell";
 import FavoritesService from "@/services/FavoritesService";
 import GuestSalesSection from "@/components/GuestSalesSection";
+import EnhancedShoppingCartService from "@/services/EnhancedShoppingCartService";
+import CartNotification from "@/components/CartNotification";
 
 function Index() {
   // COMPLETE SITE WITH ALL PRODUCTS - v2024.1209.2
@@ -88,6 +90,18 @@ function Index() {
   }, [currentUser]);
 
   const handleAddToCart = (productData: any) => {
+    // Use enhanced cart service
+    EnhancedShoppingCartService.addToCart({
+      id: productData.id,
+      name: productData.name,
+      price: productData.price,
+      image: productData.image,
+      category: productData.category,
+      sellerId: productData.sellerId || "unknown",
+      sellerName: productData.sellerName || "Unknown Seller",
+    });
+
+    // Also add to legacy cart for compatibility
     addToCart(productData);
   };
 
@@ -140,6 +154,9 @@ function Index() {
         <div className="lily-fall lily-7">🌺</div>
         <div className="lily-fall lily-8">🌻</div>
       </div>
+
+      {/* Cart Notifications */}
+      <CartNotification position="top-right" showCartSummary={false} />
 
       {/* Floating Mobile App Button */}
       <div className="fixed bottom-6 left-6 z-50 pointer-events-auto lg:hidden">
