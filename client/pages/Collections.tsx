@@ -1044,6 +1044,26 @@ const Collections: React.FC = () => {
         </section>
       )}
 
+      {/* Floating Cart Button */}
+      <div className="fixed bottom-6 right-6 z-50">
+        <Link to="/cart">
+          <Button
+            className="bg-purple-600 hover:bg-purple-700 text-white p-4 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 relative"
+            size="lg"
+          >
+            <ShoppingCart className="w-6 h-6" />
+            {cartItemCount > 0 && (
+              <Badge
+                variant="destructive"
+                className="absolute -top-2 -right-2 h-6 w-6 rounded-full p-0 flex items-center justify-center text-xs font-bold animate-bounce"
+              >
+                {cartItemCount}
+              </Badge>
+            )}
+          </Button>
+        </Link>
+      </div>
+
       {/* Product Popout */}
       {showProductPopout && selectedProduct && (
         <ProductPopout
