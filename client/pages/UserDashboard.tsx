@@ -774,6 +774,99 @@ function UserDashboard() {
             </div>
           )}
 
+          {activeTab === "ai-hub" && (
+            <div>
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center">
+                    <Zap className="w-6 h-6 mr-2 text-purple-600" />
+                    AI Management Hub
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-4">
+                    <p className="text-gray-600">
+                      Advanced AI management for error prediction, sales
+                      sharing, and system optimization.
+                    </p>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div className="p-4 border rounded-lg hover:bg-gray-50 transition-colors">
+                        <h4 className="font-medium flex items-center mb-2">
+                          <Shield className="w-5 h-5 mr-2 text-blue-500" />
+                          Error Prediction
+                        </h4>
+                        <p className="text-sm text-gray-600 mb-3">
+                          AI analyzes patterns to predict and prevent future
+                          errors
+                        </p>
+                        <ul className="text-xs text-gray-500 space-y-1">
+                          <li>• Automatic error pattern detection</li>
+                          <li>• Routine preventive checks</li>
+                          <li>• Proactive solution generation</li>
+                        </ul>
+                      </div>
+
+                      <div className="p-4 border rounded-lg hover:bg-gray-50 transition-colors">
+                        <h4 className="font-medium flex items-center mb-2">
+                          <DollarSign className="w-5 h-5 mr-2 text-green-500" />
+                          Sales Management
+                        </h4>
+                        <p className="text-sm text-gray-600 mb-3">
+                          Revenue sharing contracts with AI oversight
+                        </p>
+                        <ul className="text-xs text-gray-500 space-y-1">
+                          <li>• Automated payback agreements</li>
+                          <li>• Contract enforcement</li>
+                          <li>• AI reserve pool management</li>
+                        </ul>
+                      </div>
+
+                      <div className="p-4 border rounded-lg hover:bg-gray-50 transition-colors">
+                        <h4 className="font-medium flex items-center mb-2">
+                          <Target className="w-5 h-5 mr-2 text-orange-500" />
+                          Testing & QA
+                        </h4>
+                        <p className="text-sm text-gray-600 mb-3">
+                          Automated testing and quality assurance
+                        </p>
+                        <ul className="text-xs text-gray-500 space-y-1">
+                          <li>• Create test pages on demand</li>
+                          <li>• Reproduce functionality issues</li>
+                          <li>• Generate alternative solutions</li>
+                        </ul>
+                      </div>
+
+                      <div className="p-4 border rounded-lg hover:bg-gray-50 transition-colors">
+                        <h4 className="font-medium flex items-center mb-2">
+                          <Activity className="w-5 h-5 mr-2 text-purple-500" />
+                          System Monitoring
+                        </h4>
+                        <p className="text-sm text-gray-600 mb-3">
+                          Real-time monitoring and optimization
+                        </p>
+                        <ul className="text-xs text-gray-500 space-y-1">
+                          <li>• Performance tracking</li>
+                          <li>• Resource optimization</li>
+                          <li>• Predictive scaling</li>
+                        </ul>
+                      </div>
+                    </div>
+
+                    <div className="pt-4 border-t">
+                      <Link to="/ai-management">
+                        <Button className="w-full bg-gradient-to-r from-purple-600 to-blue-600 text-white">
+                          <Brain className="w-4 h-4 mr-2" />
+                          Open AI Management Hub
+                        </Button>
+                      </Link>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          )}
+
           {activeTab === "ai-insights" && (
             <div className="space-y-6">
               {/* AI Insights Header */}
