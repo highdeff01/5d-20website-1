@@ -291,7 +291,18 @@ export function useUserAuth() {
         favorites: 0,
       };
 
+      // Update user's product count
+      const updatedUser = {
+        ...currentUser,
+        productCount: currentUser.productCount + 1,
+      };
+
       setAllProducts((prev) => [...prev, newProduct]);
+      setCurrentUser(updatedUser);
+      setAllUsers((prev) =>
+        prev.map((u) => (u.id === currentUser.id ? updatedUser : u)),
+      );
+
       return { success: true, product: newProduct };
     },
     [currentUser],
