@@ -98,6 +98,10 @@ const Collections: React.FC = () => {
         loadGuestUploads();
         await loadDefaultCollections();
 
+        // Initialize favorites and cart
+        initializeFavorites();
+        setupCartNotifications();
+
         // Load user data if signed in
         if (user && isSignedIn) {
           await loadUserSpecificData();
