@@ -52,7 +52,8 @@ import CartNotification from "@/components/CartNotification";
 function Index() {
   // COMPLETE SITE WITH ALL PRODUCTS - v2024.1209.2
   const DEPLOYMENT_ID = "COMPLETE_PRODUCTS_SITE_v2024.1209.2";
-  const { user, isSignedIn, currentUser } = useUserAuth();
+  const { user, isSignedIn, currentUser, signOut, favoriteProduct } =
+    useUserAuth();
   const [searchQuery, setSearchQuery] = useState("");
   const [showSearchInput, setShowSearchInput] = useState(false);
   const [showSocialPopup, setShowSocialPopup] = useState(false);
