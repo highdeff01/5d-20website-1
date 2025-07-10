@@ -652,12 +652,23 @@ const Collections: React.FC = () => {
                   <div className="absolute top-2 right-2 bg-white/90 backdrop-blur rounded-full px-2 py-1 text-xs font-medium">
                     {collection.itemCount} items
                   </div>
-                  {(collection as any).isHierarchical && (
-                    <div className="absolute top-8 right-2 bg-purple-500 text-white rounded-full px-2 py-1 text-xs">
-                      📁 {(collection as any).subcategories?.length || 0}{" "}
-                      folders
-                    </div>
-                  )}
+                  {(() => {
+                    // Check if this collection has subcategories in CATEGORY_STRUCTURE
+                    const categoryData =
+                      CATEGORY_STRUCTURE[
+                        collection.name as keyof typeof CATEGORY_STRUCTURE
+                      ];
+                    const subcategoryCount = categoryData
+                      ? Object.keys(categoryData).length
+                      : 0;
+
+                    return subcategoryCount > 0 ? (
+                      <div className="absolute top-8 right-2 bg-purple-500 text-white rounded-full px-2 py-1 text-xs flex items-center space-x-1">
+                        <Folder className="w-3 h-3" />
+                        <span>{subcategoryCount} categories</span>
+                      </div>
+                    ) : null;
+                  })()}
                   {collection.creator?.verified && (
                     <div className="absolute top-2 left-2 bg-blue-500 text-white rounded-full p-1">
                       <Star className="w-3 h-3" />
