@@ -587,11 +587,20 @@ const Collections: React.FC = () => {
     try {
       console.log(`🛒 Adding to cart:`, product);
 
-      await EnhancedShoppingCartService.addToCart(product, user?.id);
+      // Use the correct method signature
+      const notification = EnhancedShoppingCartService.addToCart({
+        id: product.id,
+        name: product.name || "Unknown Item",
+        price: product.price || 0,
+        image: product.image || "",
+        category: product.category || "general",
+        sellerId: product.sellerId || user?.id,
+        sellerName: product.sellerName || user?.name || "Unknown Seller",
+      });
 
       // Update cart count
-      const cart = await EnhancedShoppingCartService.getCart();
-      setCartItemCount(cart.items?.length || 0);
+      const cartItems = EnhancedShoppingCartService.getCartItems();
+      setCartItemCount(cartItems.length);
 
       setCartNotifications((prev) => [
         ...prev,
@@ -603,16 +612,40 @@ const Collections: React.FC = () => {
       }, 3000);
 
       console.log(
-        `✅ Successfully added to cart, new count: ${cart.items?.length || 0}`,
+        `✅ Successfully added to cart, new count: ${cartItems.length}`,
       );
     } catch (error) {
       console.error("Error adding to cart:", error);
 
-      // Fallback notification
-      setCartNotifications((prev) => [
-        ...prev,
-        `⚠️ Error adding ${product.name || "item"} to cart`,
-      ]);
+      // Fallback to localStorage
+      try {
+        const storedCart = localStorage.getItem("shopping-cart");
+        const cartData = storedCart ? JSON.parse(storedCart) : { items: [] };
+
+        const newItem = {
+          id: product.id,
+          name: product.name || "Unknown Item",
+          price: product.price || 0,
+          image: product.image || "",
+          category: product.category || "general",
+          quantity: 1,
+          addedAt: new Date().toISOString(),
+        };
+
+        cartData.items.push(newItem);
+        localStorage.setItem("shopping-cart", JSON.stringify(cartData));
+        setCartItemCount(cartData.items.length);
+
+        setCartNotifications((prev) => [
+          ...prev,
+          `✅ Added ${product.name || "item"} to cart! (offline)`,
+        ]);
+      } catch (fallbackError) {
+        setCartNotifications((prev) => [
+          ...prev,
+          `⚠️ Error adding ${product.name || "item"} to cart`,
+        ]);
+      }
 
       setTimeout(() => {
         setCartNotifications((prev) => prev.slice(1));
