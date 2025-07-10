@@ -135,6 +135,56 @@ const Collections: React.FC = () => {
     }
   };
 
+  // Initialize favorites and cart functionality
+  const initializeFavorites = () => {
+    const userId = user?.id;
+    const favorites = FavoritesService.getFavorites(userId);
+    const favStates: Record<string, boolean> = {};
+    favorites.forEach((productId) => {
+      favStates[productId] = true;
+    });
+    setFavoriteStates(favStates);
+  };
+
+  const setupCartNotifications = () => {
+    const unsubscribe = EnhancedShoppingCartService.onNotification(
+      (notification) => {
+        setCartNotifications((prev) => [...prev, notification.message]);
+        setTimeout(() => {
+          setCartNotifications((prev) => prev.slice(1));
+        }, 3000);
+      },
+    );
+    return unsubscribe;
+  };
+
+  const handleAddToCart = (item: any) => {
+    EnhancedShoppingCartService.addToCart({
+      id: item.id,
+      name: item.name,
+      price: item.price,
+      image: item.image,
+      category: item.category,
+      sellerId: item.sellerId || "unknown",
+      sellerName: item.sellerName || "Unknown Seller",
+    });
+  };
+
+  const handleQuickView = (item: any) => {
+    setSelectedProduct(item);
+    setShowProductPopout(true);
+  };
+
+  const handleToggleFavorite = (itemId: string) => {
+    const userId = user?.id;
+    const isNowFavorited = FavoritesService.toggleFavorite(itemId, userId);
+
+    setFavoriteStates((prev) => ({
+      ...prev,
+      [itemId]: isNowFavorited,
+    }));
+  };
+
   // Load user-specific data through UserDataService
   const loadUserSpecificData = async () => {
     if (!user?.id) return;
