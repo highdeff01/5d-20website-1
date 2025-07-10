@@ -531,26 +531,49 @@ const CollectionDetail: React.FC = () => {
     }
   };
 
-  const initializeFavorites = () => {
+  const initializeFavorites = async () => {
     if (!user?.id || !collection) return;
 
     try {
-      const favorites = FavoritesService.getFavorites(user.id);
+      // Use Enhanced Favorites Manager
+      const { default: EnhancedFavoritesManager } = await import(
+        "../services/EnhancedFavoritesManager"
+      );
+
+      const activeFavorites = EnhancedFavoritesManager.getActiveFavorites(
+        user.id,
+      );
       const favStates: Record<string, boolean> = {};
 
       // Check collection favorite
-      favStates[collection.id] = favorites.includes(collection.id);
+      favStates[collection.id] = activeFavorites.includes(collection.id);
 
       // Check item favorites
       if (collection.items) {
         collection.items.forEach((item) => {
-          favStates[item.id] = favorites.includes(item.id);
+          favStates[item.id] = activeFavorites.includes(item.id);
         });
       }
 
       setFavoriteStates(favStates);
+      console.log("✅ Initialized favorites state:", favStates);
     } catch (error) {
       console.error("Error initializing favorites:", error);
+
+      // Fallback to original system
+      try {
+        const favorites = FavoritesService.getFavorites(user.id);
+        const favStates: Record<string, boolean> = {};
+        favStates[collection.id] = favorites.includes(collection.id);
+        if (collection.items) {
+          collection.items.forEach((item) => {
+            favStates[item.id] = favorites.includes(item.id);
+          });
+        }
+        setFavoriteStates(favStates);
+      } catch (fallbackError) {
+        console.error("Fallback favorites initialization failed:", fallbackError);
+      }
     }
   };
 
@@ -579,7 +602,7 @@ const CollectionDetail: React.FC = () => {
     setShowProductPopout(true);
   };
 
-  // Enhanced favorites function with proper event handling
+  // Enhanced favorites function with AI management
   const handleToggleFavorite = async (
     itemId: string,
     event?: React.MouseEvent,
@@ -599,24 +622,48 @@ const CollectionDetail: React.FC = () => {
     }
 
     try {
-      // Force URL parameter update for database sync
-      const currentParams = new URLSearchParams(window.location.search);
-      const timestamp = Date.now();
+      console.log(`🤖 Enhanced Favorites: Processing ${itemId} for ${userId}`);
 
-      // Add URL update for favorites tracking
-      currentParams.set("favoriteUpdate", `${itemId}-${timestamp}`);
-      window.history.replaceState(
-        {},
-        "",
-        `${window.location.pathname}?${currentParams.toString()}`,
+      // Use Enhanced Favorites Manager
+      const { default: EnhancedFavoritesManager } = await import(
+        "../services/EnhancedFavoritesManager"
       );
 
-      // Check current state
-      const isCurrentlyFavorited = favoriteStates[itemId] || false;
-      const action = isCurrentlyFavorited ? "remove" : "add";
+      const result = await EnhancedFavoritesManager.toggleFavorite(
+        userId,
+        itemId,
+        event
+          ? {
+              x: event.clientX,
+              y: event.clientY,
+              buttonElement: event.currentTarget as HTMLElement,
+              page: window.location.pathname,
+            }
+          : undefined,
+      );
 
-      // Update multiple AI systems
-      await Promise.all([
+      if (result.success) {
+        // Update local state immediately
+        setFavoriteStates((prev) => ({
+          ...prev,
+          [itemId]: result.newState,
+        }));
+
+        console.log(
+          `✅ Enhanced Favorites: ${result.newState ? "Added" : "Removed"} ${itemId}`,
+        );
+      }
+    } catch (error) {
+      console.error("Error with enhanced favorites:", error);
+
+      // Fallback to basic toggle
+      const currentState = favoriteStates[itemId] || false;
+      setFavoriteStates((prev) => ({
+        ...prev,
+        [itemId]: !currentState,
+      }));
+    }
+  };
         // Enhanced favorites tracking AI
         import("@/services/FavoritesTrackingAI").then(
           ({ favoritesTrackingAI }) =>
