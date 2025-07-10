@@ -784,13 +784,18 @@ const Collections: React.FC = () => {
                   </div>
                   <div className="absolute top-2 left-2">
                     <Button
-                      variant="ghost"
+                      variant="outline"
                       size="sm"
+                      data-item-id={collection.id}
                       onClick={(e) => handleToggleFavorite(collection.id, e)}
-                      className="opacity-0 group-hover:opacity-100 transition-opacity"
+                      className={`h-8 w-8 p-0 bg-white/90 hover:bg-white transition-all ${
+                        favoriteStates[collection.id]
+                          ? "text-red-500"
+                          : "text-gray-400 hover:text-red-400"
+                      }`}
                     >
                       <Heart
-                        className={`w-4 h-4 ${favoriteStates[collection.id] ? "text-red-500 fill-current" : "text-gray-400"}`}
+                        className={`w-4 h-4 ${favoriteStates[collection.id] ? "fill-current" : ""}`}
                       />
                     </Button>
                   </div>
