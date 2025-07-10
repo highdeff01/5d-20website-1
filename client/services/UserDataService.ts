@@ -187,6 +187,9 @@ class UserDataService {
   // Load default/admin collections
   async loadDefaultCollections(): Promise<any[]> {
     try {
+      // Clear cached collections to load new structure
+      localStorage.removeItem("defaultCollections");
+
       const defaultCollections = localStorage.getItem("defaultCollections");
       return defaultCollections
         ? JSON.parse(defaultCollections)
