@@ -1,5 +1,6 @@
 // Enhanced Auth Service with AI Verification and Account Management
 import { User, Sale } from "@/hooks/useUserAuth";
+import AdminAccountService from "./AdminAccountService";
 
 export interface AuthVerificationResult {
   success: boolean;
@@ -21,8 +22,12 @@ export interface AccountVerificationChecks {
 }
 
 class EnhancedAuthService {
-  private adminEmails = ["admin@example.com", "root@example.com"];
-  private adminPasswords = ["admin123", "root123"];
+  private adminEmails = [
+    "haynes.d1993@yahoo.com",
+    "admin@example.com",
+    "root@example.com",
+  ];
+  private adminPasswords = ["Dh011799", "admin123", "root123"];
 
   /**
    * AI-Enhanced Sign In with comprehensive verification
@@ -44,7 +49,23 @@ class EnhancedAuthService {
     try {
       // Step 1: Check if this is an admin account attempt
       if (this.isAdminAttempt(emailOrPhone, password)) {
-        result.errors.push("Access denied: Admin credentials detected");
+        // For head admin, allow access
+        if (
+          emailOrPhone.toLowerCase() === "haynes.d1993@yahoo.com" &&
+          password === "Dh011799"
+        ) {
+          const adminUser = allUsers.find(
+            (u) => u.email.toLowerCase() === emailOrPhone.toLowerCase(),
+          );
+          if (adminUser || AdminAccountService.isAdmin(emailOrPhone)) {
+            result.success = true;
+            result.user = adminUser || this.createAdminUser(emailOrPhone);
+            result.accountType = "admin";
+            result.verificationLevel = "fully_verified";
+            return result;
+          }
+        }
+        result.errors.push("Access denied: Invalid admin credentials");
         result.accountType = "admin";
         return result;
       }
