@@ -438,6 +438,21 @@ const Collections: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-pink-50 to-purple-100">
+      {/* Cart Notifications */}
+      {cartNotifications.length > 0 && (
+        <div className="fixed top-20 right-4 z-50 space-y-2">
+          {cartNotifications.map((notification, index) => (
+            <div
+              key={index}
+              className="bg-green-500 text-white px-4 py-2 rounded-lg shadow-lg flex items-center space-x-2 animate-pulse"
+            >
+              <Check className="w-4 h-4" />
+              <span className="text-sm">{notification}</span>
+            </div>
+          ))}
+        </div>
+      )}
+
       {/* Header */}
       <header className="bg-white/80 backdrop-blur-md border-b border-gray-200 sticky top-0 z-40">
         <div className="container mx-auto px-6 py-4">
@@ -993,6 +1008,16 @@ const Collections: React.FC = () => {
             </CardContent>
           </Card>
         </section>
+      )}
+
+      {/* Product Popout */}
+      {showProductPopout && selectedProduct && (
+        <ProductPopout
+          product={selectedProduct}
+          isOpen={showProductPopout}
+          onClose={() => setShowProductPopout(false)}
+          onAddToCart={handleAddToCart}
+        />
       )}
     </div>
   );
