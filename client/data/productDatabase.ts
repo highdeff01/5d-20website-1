@@ -673,50 +673,72 @@ export const PRODUCT_DATABASE: Product[] = [
   },
 ];
 
-// Expectancy Map - Product distribution across collections
+// Expectancy Map - Product distribution across collections based on Dropbox structure
 export const EXPECTANCY_MAP = {
-  Jewelry: {
-    expectedItems: 50,
-    currentItems: PRODUCT_DATABASE.filter((p) => p.collection === "Jewelry")
-      .length,
-    categories: ["Earrings", "Necklaces", "Rings", "Bracelets", "Watches"],
-    priceRange: { min: 5.99, max: 199.99 },
-    topSellers: ["Pearl Earrings"],
-  },
-  "Home and Kitchen": {
-    expectedItems: 75,
-    currentItems: PRODUCT_DATABASE.filter(
-      (p) => p.collection === "Home and Kitchen",
-    ).length,
-    categories: [
-      "Kitchen Tools",
-      "Home Decor",
-      "Storage",
-      "Cookware",
-      "Appliances",
-    ],
-    priceRange: { min: 9.99, max: 299.99 },
-    topSellers: [],
-  },
-  "Clothing, Shoes and Accessories": {
-    expectedItems: 200,
-    currentItems: PRODUCT_DATABASE.filter(
-      (p) => p.collection === "Clothing, Shoes and Accessories",
-    ).length,
-    categories: ["Clothing", "Shoes", "Bags", "Accessories", "Fashion Items"],
-    priceRange: { min: 4.99, max: 199.99 },
-    topSellers: [
-      "Classic Black Suit",
-      "High Waisted Jeans",
-      "Oversized Hoodie",
-    ],
-  },
   Beauty: {
     expectedItems: 100,
     currentItems: PRODUCT_DATABASE.filter((p) => p.collection === "Beauty")
       .length,
-    categories: ["Skincare", "Makeup", "Tools", "Fragrance", "Body Care"],
-    priceRange: { min: 3.99, max: 89.99 },
+    categories: [
+      "Body Wash ($5.99)",
+      "Combs ($3-6)",
+      "Faux Mink Fluffy Curl Lashes",
+      "Female Cologne & Body Cream ($5.99)",
+      "Lip Masks ($3.99)",
+      "Makeup Puffs ($4.99)",
+      "Male Adidas Cologne ($15)",
+    ],
+    priceRange: { min: 2.99, max: 15.0 },
+    topSellers: ["Heart Puffs", "Makeup Puffs", "Body Wash"],
+  },
+
+  "Clothing, Shoes & Accessories": {
+    expectedItems: 300,
+    currentItems: PRODUCT_DATABASE.filter(
+      (p) =>
+        p.collection === "Clothing, Shoes & Accessories" ||
+        p.collection === "Clothing, Shoes and Accessories",
+    ).length,
+    categories: [
+      "Female Dress ($12-40)",
+      "Female Pants ($8-20)",
+      "Female Tops ($8-12)",
+      "Male Boxer Briefs ($10)",
+      "Male Ties ($20)",
+      "Female Underwear ($5.99-12)",
+      "Kids Clothes ($7-12)",
+      "Men Shirts ($8.99-13)",
+    ],
+    priceRange: { min: 5.0, max: 40.0 },
+    topSellers: [
+      "Jeans ($13)",
+      "Wedding Event Dress ($40)",
+      "Casual Dress ($12)",
+    ],
+  },
+
+  "Home & Kitchen": {
+    expectedItems: 25,
+    currentItems: PRODUCT_DATABASE.filter(
+      (p) => p.collection === "Home & Kitchen",
+    ).length,
+    categories: ["Hand Soap ($2.99)"],
+    priceRange: { min: 2.99, max: 2.99 },
+    topSellers: ["Hand Soap"],
+  },
+
+  Jewelry: {
+    expectedItems: 50,
+    currentItems: PRODUCT_DATABASE.filter((p) => p.collection === "Jewelry")
+      .length,
+    categories: [
+      "Bracelets ($3-10)",
+      "Evil Eye Beaded Bracelets ($10)",
+      "Four Leaf Clover Bracelets ($10)",
+      "Glazed Tassel Bracelets ($3)",
+      "Olive Leaves Open Ring ($2)",
+    ],
+    priceRange: { min: 2.0, max: 10.0 },
     topSellers: ["Heart Powder Puff", "Bodycology Cherry Blossom Mist"],
   },
 };
