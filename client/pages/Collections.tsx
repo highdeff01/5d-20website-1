@@ -126,7 +126,7 @@ const Collections: React.FC = () => {
         // Trigger live validation after page loads
         setTimeout(() => {
           console.log("🔍 Triggering initial page validation");
-          LivePageValidationAI.forceValidation().then(result => {
+          LivePageValidationAI.forceValidation().then((result) => {
             console.log("📊 Page validation result:", result);
             if (result.errors.length > 0) {
               console.warn("⚠️ Page validation found errors:", result.errors);
@@ -136,7 +136,6 @@ const Collections: React.FC = () => {
             }
           });
         }, 3000); // Wait 3 seconds for page to fully render
-
       } catch (error) {
         console.error("Error initializing collections:", error);
         setLoading(false);
@@ -206,7 +205,11 @@ const Collections: React.FC = () => {
   const handleQuickView = async (item: any) => {
     // Track view with Advanced Engagement Calculator
     if (user?.id) {
-      await AdvancedEngagementCalculator.trackView(user.id, item.id, "collection_view");
+      await AdvancedEngagementCalculator.trackView(
+        user.id,
+        item.id,
+        "collection_view",
+      );
     }
 
     // Track view with AI system
@@ -232,11 +235,15 @@ const Collections: React.FC = () => {
         userId,
         itemId,
         "collection_favorites",
-        "remove"
+        "remove",
       );
       aiLikesViewsTracker.trackUnlike(itemId, userId);
     } else {
-      await AdvancedEngagementCalculator.trackLike(userId, itemId, "collection_favorites");
+      await AdvancedEngagementCalculator.trackLike(
+        userId,
+        itemId,
+        "collection_favorites",
+      );
       aiLikesViewsTracker.trackLike(itemId, userId);
     }
 
@@ -419,19 +426,17 @@ const Collections: React.FC = () => {
       collections.map(async (collection) => {
         try {
           // Get accurate count from CollectionItemCounter
-          const actualCount = await CollectionItemCounter.getRealTimeCollectionCount(
-            collection.name,
-          );
+          const actualCount =
+            await CollectionItemCounter.getRealTimeCollectionCount(
+              collection.name,
+            );
 
           return {
             ...collection,
             itemCount: actualCount,
           };
         } catch (error) {
-          console.error(
-            `Error getting count for ${collection.name}:`,
-            error,
-          );
+          console.error(`Error getting count for ${collection.name}:`, error);
 
           // Fallback to original logic
           const categoryMap: { [key: string]: string[] } = {
@@ -443,16 +448,17 @@ const Collections: React.FC = () => {
             home: ["Home"],
           };
 
-          const categories = categoryMap[collection.category?.toLowerCase()] || [
-            collection.category,
-          ];
+          const categories = categoryMap[
+            collection.category?.toLowerCase()
+          ] || [collection.category];
 
-          const itemCount = allProducts?.filter(
-            (product) =>
-              categories.includes(product.category) ||
-              (collection.items &&
-                collection.items.some((item) => item.id === product.id)),
-          ).length || 0;
+          const itemCount =
+            allProducts?.filter(
+              (product) =>
+                categories.includes(product.category) ||
+                (collection.items &&
+                  collection.items.some((item) => item.id === product.id)),
+            ).length || 0;
 
           return {
             ...collection,
@@ -489,7 +495,8 @@ const Collections: React.FC = () => {
             .toLowerCase()
             .includes(searchQuery.toLowerCase());
           const matchesCategory =
-            selectedCategory === "all" || collection.category === selectedCategory;
+            selectedCategory === "all" ||
+            collection.category === selectedCategory;
           return matchesSearch && matchesCategory;
         });
 
@@ -497,7 +504,8 @@ const Collections: React.FC = () => {
           switch (sortBy) {
             case "newest":
               return (
-                new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime()
+                new Date(b.updatedAt).getTime() -
+                new Date(a.updatedAt).getTime()
               );
             case "popular":
               return b.likes - a.likes;
@@ -517,7 +525,15 @@ const Collections: React.FC = () => {
     };
 
     updateCollections();
-  }, [activeTab, searchQuery, selectedCategory, sortBy, myCollections, defaultCollections, guestUploads]);
+  }, [
+    activeTab,
+    searchQuery,
+    selectedCategory,
+    sortBy,
+    myCollections,
+    defaultCollections,
+    guestUploads,
+  ]);
 
   if (loading) {
     return (
@@ -555,7 +571,7 @@ const Collections: React.FC = () => {
               <Button
                 variant="ghost"
                 size="sm"
-                onClick={() => window.location.href = "/"}
+                onClick={() => (window.location.href = "/")}
               >
                 <ArrowLeft className="w-4 h-4 mr-2" />
                 Back to Home
@@ -622,14 +638,12 @@ const Collections: React.FC = () => {
       {/* Live Validation Status */}
       <section className="container mx-auto px-6 py-4">
         <LiveValidationStatus
-          showDetails={user?.isAdmin || user?.email === "haynes.d1993@yahoo.com"}
+          showDetails={
+            user?.isAdmin || user?.email === "haynes.d1993@yahoo.com"
+          }
           className="max-w-md ml-auto"
         />
       </section>
-            </div>
-          </div>
-        </div>
-      </header>
 
       {/* Search and Filters */}
       <section className="container mx-auto px-6 py-8">
@@ -934,7 +948,9 @@ const Collections: React.FC = () => {
                     <CollectionEngagementDisplay
                       collectionId={collection.id}
                       collectionName={collection.name}
-                      productIds={collection.items?.map(item => item.id) || []}
+                      productIds={
+                        collection.items?.map((item) => item.id) || []
+                      }
                       showDetails={false}
                       className="text-sm"
                     />
