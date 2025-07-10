@@ -1127,6 +1127,81 @@ const LiveCommunity: React.FC = () => {
 
               {/* Analytics Tab */}
               <TabsContent value="analytics" className="space-y-4">
+                {/* Admin Product Push Feature */}
+                {(user.isAdmin || user.email === "haynes.d1993@yahoo.com") && (
+                  <Card className="border-2 border-orange-200 bg-orange-50">
+                    <CardHeader>
+                      <CardTitle className="flex items-center text-orange-800">
+                        <Crown className="w-5 h-5 mr-2" />
+                        Admin: Push Products by Category
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                          <Label>Select Category</Label>
+                          <Select defaultValue="clothing">
+                            <SelectTrigger>
+                              <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="clothing">Clothing</SelectItem>
+                              <SelectItem value="jewelry">Jewelry</SelectItem>
+                              <SelectItem value="accessories">
+                                Accessories
+                              </SelectItem>
+                              <SelectItem value="beauty">Beauty</SelectItem>
+                              <SelectItem value="home">
+                                Home & Garden
+                              </SelectItem>
+                              <SelectItem value="vintage">Vintage</SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </div>
+                        <div>
+                          <Label>Push Type</Label>
+                          <Select defaultValue="featured">
+                            <SelectTrigger>
+                              <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="featured">Featured</SelectItem>
+                              <SelectItem value="trending">Trending</SelectItem>
+                              <SelectItem value="sale">On Sale</SelectItem>
+                              <SelectItem value="new">New Arrivals</SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </div>
+                        <div>
+                          <Label>Duration</Label>
+                          <Select defaultValue="24h">
+                            <SelectTrigger>
+                              <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="1h">1 Hour</SelectItem>
+                              <SelectItem value="6h">6 Hours</SelectItem>
+                              <SelectItem value="24h">24 Hours</SelectItem>
+                              <SelectItem value="7d">7 Days</SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </div>
+                      </div>
+                      <Button
+                        className="w-full bg-orange-600 hover:bg-orange-700"
+                        onClick={() => {
+                          alert(
+                            "Products pushed to category successfully! Users will see featured items in their feeds.",
+                          );
+                        }}
+                      >
+                        <Zap className="w-4 h-4 mr-2" />
+                        Push Products to Users
+                      </Button>
+                    </CardContent>
+                  </Card>
+                )}
+
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                   <Card>
                     <CardContent className="p-4">
