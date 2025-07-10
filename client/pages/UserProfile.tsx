@@ -559,6 +559,61 @@ export default function UserProfile() {
                 </div>
               )}
 
+              {/* Product Categories Tab */}
+              {activeTab === "categories" && (
+                <div className="space-y-6">
+                  <div>
+                    <h3 className="text-lg font-semibold text-gray-800 mb-4 flex items-center">
+                      <Package className="w-5 h-5 mr-2" />
+                      Your Product Categories
+                    </h3>
+                    <p className="text-gray-600 mb-6">
+                      View and manage your products organized by category. Each
+                      category shows your product count, views, and performance.
+                    </p>
+                  </div>
+
+                  <UserProductCategories userId={user.id} />
+
+                  <div className="bg-purple-50 rounded-xl p-6 border border-purple-200">
+                    <div className="flex items-start space-x-4">
+                      <div className="w-10 h-10 bg-purple-600 rounded-lg flex items-center justify-center">
+                        <Store className="w-5 h-5 text-white" />
+                      </div>
+                      <div className="flex-1">
+                        <h4 className="font-semibold text-purple-800 mb-2">
+                          Share Your Shop
+                        </h4>
+                        <p className="text-purple-700 text-sm mb-3">
+                          Your shop showcases all your categories and products
+                          in a beautiful storefront.
+                        </p>
+                        <div className="flex flex-col sm:flex-row gap-3">
+                          <Link to={`/shop/${user.username}`}>
+                            <Button className="bg-purple-600 hover:bg-purple-700 text-white">
+                              <Store className="w-4 h-4 mr-2" />
+                              Visit Your Shop
+                            </Button>
+                          </Link>
+                          <Button
+                            variant="outline"
+                            className="border-purple-300 text-purple-600 hover:bg-purple-50"
+                            onClick={() => {
+                              const shopUrl = `${window.location.origin}/shop/${user.username}`;
+                              navigator.clipboard.writeText(shopUrl);
+                              alert("Shop link copied to clipboard!");
+                            }}
+                          >
+                            <Globe className="w-4 h-4 mr-2" />
+                            Copy Shop Link
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
               {/* Payment Tab */}
               {activeTab === "payment" && (
                 <div className="space-y-6">
