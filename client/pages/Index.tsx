@@ -2545,6 +2545,17 @@ function Index() {
                 </li>
                 <li>
                   <Link
+                    to="/favorites"
+                    className="text-gray-300 hover:text-red-400 transition-colors flex items-center group"
+                  >
+                    <span className="mr-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                      ❤️
+                    </span>
+                    Favorites
+                  </Link>
+                </li>
+                <li>
+                  <Link
                     to="/membership"
                     className="text-gray-300 hover:text-purple-400 transition-colors flex items-center group"
                   >
