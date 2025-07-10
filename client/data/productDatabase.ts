@@ -20,14 +20,21 @@ export interface Product {
 }
 
 // Collection Mapping - Maps CSV collections to our site collections
+// Based on Dropbox folder structure
 export const COLLECTION_MAPPING = {
-  "Fashion Accessories": "Clothing, Shoes and Accessories",
-  "Body Care": "Beauty",
+  // Main Collections
   Beauty: "Beauty",
-  Clothing: "Clothing, Shoes and Accessories",
+  "Clothing, Shoes & Accessories": "Clothing, Shoes & Accessories",
+  "Home & Kitchen": "Home & Kitchen",
   Jewelry: "Jewelry",
-  Bags: "Clothing, Shoes and Accessories",
-  Accessories: "Clothing, Shoes and Accessories",
+
+  // Legacy mappings for compatibility
+  "Fashion Accessories": "Clothing, Shoes & Accessories",
+  "Body Care": "Beauty",
+  Clothing: "Clothing, Shoes & Accessories",
+  Bags: "Clothing, Shoes & Accessories",
+  Accessories: "Clothing, Shoes & Accessories",
+  Shoes: "Clothing, Shoes & Accessories",
 };
 
 // Template image URLs for different product categories
