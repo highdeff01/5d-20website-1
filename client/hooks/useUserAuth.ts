@@ -264,7 +264,7 @@ export function useUserAuth() {
 
         // Immediately save to localStorage to ensure persistence
         const updatedUsers = [...allUsers, newUser];
-        localStorage.setItem("allUsers", JSON.stringify(updatedUsers));
+        localStorage.setItem("users", JSON.stringify(updatedUsers));
         localStorage.setItem("currentUser", JSON.stringify(newUser));
 
         // Update state
