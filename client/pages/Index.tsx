@@ -43,6 +43,7 @@ import AIChat from "@/components/AIChat";
 import AuthSection from "@/components/AuthSection";
 import QuickOfferButton from "@/components/QuickOfferButton";
 import QuickPurchaseModal from "@/components/QuickPurchaseModal";
+import NotificationBell from "@/components/NotificationBell";
 
 function Index() {
   // COMPLETE SITE WITH ALL PRODUCTS - v2024.1209.2
