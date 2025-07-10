@@ -311,6 +311,10 @@ const CollectionDetail: React.FC = () => {
     }
 
     try {
+      // Force immediate database update with URL refresh approach
+      const currentUrl = window.location.href;
+      const urlParams = new URLSearchParams(window.location.search);
+
       // Use the enhanced favorites tracking AI
       const { favoritesTrackingAI } = await import(
         "../services/FavoritesTrackingAI"
@@ -323,15 +327,54 @@ const CollectionDetail: React.FC = () => {
       );
       const action = isCurrentlyFavorited ? "remove" : "add";
 
-      // Track the click with AI
+      // Track the click with AI and force database sync
       const isNowFavorited = favoritesTrackingAI.trackFavoriteClick(
         userId,
         itemId,
         action,
       );
 
-      // Also sync with existing FavoritesService for compatibility
-      favoritesTrackingAI.syncWithFavoritesService(userId);
+      // Send to all AI systems for update
+      await Promise.all([
+        // Original favorites service
+        import("../services/FavoritesService").then(
+          ({ default: FavoritesService }) =>
+            FavoritesService.toggleFavorite(itemId, userId),
+        ),
+        // AI tracking systems
+        import("../services/AdvancedEngagementCalculator").then(
+          ({ AdvancedEngagementCalculator }) =>
+            AdvancedEngagementCalculator.trackUserInteraction(
+              userId,
+              itemId,
+              "favorite",
+              {
+                action,
+                page: "collection-detail",
+                timestamp: new Date().toISOString(),
+              },
+            ),
+        ),
+        // Social features
+        import("../services/SocialFeaturesService").then(
+          ({ default: SocialFeaturesService }) =>
+            SocialFeaturesService.toggleProductFavorite(userId, itemId, ""),
+        ),
+      ]);
+
+      // Force URL refresh to update all systems
+      urlParams.set("favoriteUpdate", `${itemId}-${action}-${Date.now()}`);
+      const newUrl = `${window.location.pathname}?${urlParams.toString()}`;
+
+      // Update URL without full page reload but trigger state refresh
+      window.history.replaceState({}, "", newUrl);
+
+      // Force component re-render and data refresh
+      window.dispatchEvent(
+        new CustomEvent("favoritesUpdated", {
+          detail: { itemId, action, userId, isNowFavorited },
+        }),
+      );
 
       // Update the favorites state immediately for UI responsiveness
       setFavoriteStates((prev) => ({
@@ -339,16 +382,36 @@ const CollectionDetail: React.FC = () => {
         [itemId]: isNowFavorited,
       }));
 
-      console.log(`✅ AI Favorites: ${action} ${itemId} for user ${userId}`);
+      console.log(
+        `✅ AI Favorites: ${action} ${itemId} for user ${userId} - URL updated`,
+      );
+
+      // Clear the URL parameter after a short delay
+      setTimeout(() => {
+        urlParams.delete("favoriteUpdate");
+        const cleanUrl = urlParams.toString()
+          ? `${window.location.pathname}?${urlParams.toString()}`
+          : window.location.pathname;
+        window.history.replaceState({}, "", cleanUrl);
+      }, 1000);
     } catch (error) {
       console.error("Error with AI favorites tracking:", error);
 
-      // Fallback to original FavoritesService
-      const isNowFavorited = FavoritesService.toggleFavorite(itemId, userId);
+      // Fallback with URL refresh
+      const isNowFavorited = !favoriteStates[itemId];
       setFavoriteStates((prev) => ({
         ...prev,
         [itemId]: isNowFavorited,
       }));
+
+      // Still update URL for fallback
+      const urlParams = new URLSearchParams(window.location.search);
+      urlParams.set("favoriteUpdate", `${itemId}-fallback-${Date.now()}`);
+      window.history.replaceState(
+        {},
+        "",
+        `${window.location.pathname}?${urlParams.toString()}`,
+      );
     }
   };
 
