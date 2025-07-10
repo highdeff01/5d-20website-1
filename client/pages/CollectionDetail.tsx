@@ -302,7 +302,14 @@ const CollectionDetail: React.FC = () => {
     setShowProductPopout(true);
   };
 
-  const handleToggleFavorite = async (itemId: string) => {
+  const handleToggleFavorite = async (itemId: string, event?: React.MouseEvent) => {
+    // Prevent event bubbling and default behavior
+    if (event) {
+      event.preventDefault();
+      event.stopPropagation();
+      event.stopImmediatePropagation();
+    }
+
     const userId = user?.id;
 
     if (!userId) {
@@ -311,9 +318,13 @@ const CollectionDetail: React.FC = () => {
     }
 
     try {
-      // Force immediate database update with URL refresh approach
-      const currentUrl = window.location.href;
-      const urlParams = new URLSearchParams(window.location.search);
+      // Force URL parameter update for database sync
+      const currentParams = new URLSearchParams(window.location.search);
+      const timestamp = Date.now();
+
+      // Add URL update for favorites tracking
+      currentParams.set('favoriteUpdate', `${itemId}-${timestamp}`);
+      window.history.replaceState({}, '', `${window.location.pathname}?${currentParams.toString()}`);
 
       // Use the enhanced favorites tracking AI
       const { favoritesTrackingAI } = await import(
@@ -334,7 +345,7 @@ const CollectionDetail: React.FC = () => {
         action,
       );
 
-      // Send to all AI systems for update
+      // Send to all AI systems for update with force flag
       await Promise.all([
         // Original favorites service
         import("../services/FavoritesService").then(
@@ -347,6 +358,85 @@ const CollectionDetail: React.FC = () => {
             AdvancedEngagementCalculator.trackUserInteraction(
               userId,
               itemId,
+              action === "add" ? "like" : "unlike",
+              "collection_item"
+            ),
+        ),
+        // Social features service
+        import("../services/SocialFeaturesService").then(
+          ({ default: SocialFeaturesService }) =>
+            SocialFeaturesService.updateItemEngagement(itemId, action === "add" ? "like" : "unlike"),
+        ),
+      ]);
+
+      // Update local state immediately for UI responsiveness
+      setFavoriteStates((prev) => ({
+        ...prev,
+        [itemId]: isNowFavorited,
+      }));
+
+      // Clean URL parameter after 1 second
+      setTimeout(() => {
+        const params = new URLSearchParams(window.location.search);
+        params.delete('favoriteUpdate');
+        const newUrl = params.toString() ?
+          `${window.location.pathname}?${params.toString()}` :
+          window.location.pathname;
+        window.history.replaceState({}, '', newUrl);
+      }, 1000);
+
+      // Dispatch custom event for other components
+      window.dispatchEvent(new CustomEvent('favoritesUpdated', {
+        detail: { itemId, userId, action, isNowFavorited }
+      }));
+
+      console.log(`✅ Collection Favorites: ${action} ${itemId} for user ${userId}`);
+    } catch (error) {
+      console.error("Error with collection favorites tracking:", error);
+
+      // Fallback to original system
+      const { default: FavoritesService } = await import("../services/FavoritesService");
+      const isNowFavorited = FavoritesService.toggleFavorite(itemId, userId);
+      setFavoriteStates((prev) => ({
+        ...prev,
+        [itemId]: isNowFavorited,
+      }));
+    }
+  };
+
+  // Handle collection-wide favorites
+  const handleToggleCollectionFavorite = async (event?: React.MouseEvent) => {
+    if (event) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+
+    if (!user?.id || !collection) {
+      alert("Please sign in to favorite collections");
+      return;
+    }
+
+    try {
+      // Toggle collection favorite
+      await handleToggleFavorite(collection.id, event);
+
+      // Also toggle all items in collection if user wants
+      if (collection.items && collection.items.length > 0) {
+        const shouldFavoriteAll = confirm(
+          `Would you like to ${favoriteStates[collection.id] ? 'unfavorite' : 'favorite'} all items in this collection too?`
+        );
+
+        if (shouldFavoriteAll) {
+          for (const item of collection.items) {
+            await handleToggleFavorite(item.id);
+            // Small delay to prevent overwhelming the system
+            await new Promise(resolve => setTimeout(resolve, 100));
+          }
+        }
+      }
+    } catch (error) {
+      console.error("Error toggling collection favorite:", error);
+    }
               "favorite",
               {
                 action,
