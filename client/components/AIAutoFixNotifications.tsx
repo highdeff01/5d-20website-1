@@ -58,7 +58,21 @@ const AIAutoFixNotifications: React.FC<AIAutoFixNotificationsProps> = ({
     if (!autoFixService) return;
 
     try {
+      console.log(`🎯 Admin approving fix for issue: ${issueId}`);
+
+      // Approve the issue
       autoFixService.approveIssue(issueId);
+
+      // Show immediate feedback
+      setNotifications((prev) =>
+        prev.map((notif) =>
+          notif.issue.id === issueId
+            ? { ...notif, status: "applying", progress: "Applying fix..." }
+            : notif,
+        ),
+      );
+
+      // Apply the fix
       const success = await autoFixService.applyFix(issueId);
 
       if (success) {
@@ -66,14 +80,70 @@ const AIAutoFixNotifications: React.FC<AIAutoFixNotificationsProps> = ({
         setNotifications((prev) =>
           prev.map((notif) =>
             notif.issue.id === issueId
-              ? { ...notif, status: "applied" }
+              ? {
+                  ...notif,
+                  status: "applied",
+                  progress: "✅ Fix applied successfully!",
+                  appliedAt: new Date().toISOString(),
+                }
               : notif,
           ),
         );
+
+        // Show success message
+        showTemporaryMessage("✅ Fix applied successfully!", "success");
+
+        // Reload notifications after a delay to show updated data
+        setTimeout(() => {
+          loadNotifications();
+        }, 2000);
+      } else {
+        setNotifications((prev) =>
+          prev.map((notif) =>
+            notif.issue.id === issueId
+              ? {
+                  ...notif,
+                  status: "failed",
+                  progress: "❌ Fix application failed",
+                }
+              : notif,
+          ),
+        );
+
+        showTemporaryMessage("❌ Fix application failed", "error");
       }
     } catch (error) {
       console.error("Error applying fix:", error);
+
+      setNotifications((prev) =>
+        prev.map((notif) =>
+          notif.issue.id === issueId
+            ? {
+                ...notif,
+                status: "error",
+                progress: "🚨 Error applying fix",
+              }
+            : notif,
+        ),
+      );
+
+      showTemporaryMessage("🚨 Error applying fix", "error");
     }
+  };
+
+  const showTemporaryMessage = (message: string, type: "success" | "error") => {
+    // Create temporary notification
+    const notification = document.createElement("div");
+    notification.className = `fixed top-4 right-4 z-50 px-4 py-2 rounded-lg shadow-lg text-white ${
+      type === "success" ? "bg-green-500" : "bg-red-500"
+    }`;
+    notification.textContent = message;
+
+    document.body.appendChild(notification);
+
+    setTimeout(() => {
+      notification.remove();
+    }, 3000);
   };
 
   if (!isAdmin || notifications.length === 0) {
