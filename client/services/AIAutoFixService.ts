@@ -1120,10 +1120,22 @@ ${issue.testResults ? `Test Results: ${issue.testResults.passed ? "✅ PASSED" :
 
   private async fixFavoritesFunctionality(): Promise<boolean> {
     try {
-      // Find all favorite buttons
+      // Find all favorite buttons using multiple strategies
       const favoriteButtons = document.querySelectorAll(
-        'button[class*="favorite"], .favorite-button, button:contains("Heart"), [data-favorite]',
+        'button[class*="favorite"], .favorite-button, [data-favorite], [data-item-id]',
       );
+
+      // Also find buttons with heart icons
+      const heartButtons = Array.from(
+        document.querySelectorAll("button"),
+      ).filter(
+        (btn) =>
+          btn.querySelector('svg[class*="heart"], .heart-icon') ||
+          btn.textContent?.toLowerCase().includes("favorite") ||
+          btn.getAttribute("aria-label")?.toLowerCase().includes("favorite"),
+      );
+
+      const allFavoriteButtons = [...favoriteButtons, ...heartButtons];
 
       let fixed = 0;
 
