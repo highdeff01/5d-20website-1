@@ -190,7 +190,10 @@ function UserDashboard() {
     { id: "ai-dashboard", label: "AI Dashboard", icon: Brain },
     { id: "ai-insights", label: "AI Insights", icon: Zap },
     ...(currentUser.email === "haynes.d1993@yahoo.com" || currentUser.isAdmin
-      ? [{ id: "ai-management", label: "AI Management", icon: Brain }]
+      ? [
+          { id: "ai-management", label: "AI Management", icon: Brain },
+          { id: "ai-hub", label: "AI Hub", icon: Zap },
+        ]
       : []),
     ...(currentUser.membershipLevel !== "free"
       ? [
