@@ -784,6 +784,16 @@ const CollectionDetail: React.FC = () => {
           )}
         </div>
       </div>
+
+      {/* Product Popout */}
+      {showProductPopout && selectedProduct && (
+        <ProductPopout
+          product={selectedProduct}
+          isOpen={showProductPopout}
+          onClose={() => setShowProductPopout(false)}
+          onAddToCart={handleAddToCart}
+        />
+      )}
     </div>
   );
 };
