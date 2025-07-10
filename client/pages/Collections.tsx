@@ -41,6 +41,7 @@ import { AdvancedEngagementCalculator } from "../services/AdvancedEngagementCalc
 import CollectionEngagementDisplay from "../components/CollectionEngagementDisplay";
 import { LivePageValidationAI } from "../services/LivePageValidationAI";
 import LiveValidationStatus from "../components/LiveValidationStatus";
+import AIAutoFixService from "../services/AIAutoFixService";
 
 interface Collection {
   id: string;
