@@ -148,10 +148,18 @@ const Collections: React.FC = () => {
   // Load cart item count
   const loadCartCount = async () => {
     try {
-      const cart = await EnhancedShoppingCartService.getCart();
-      setCartItemCount(cart.items?.length || 0);
+      const cartItems = EnhancedShoppingCartService.getCartItems();
+      setCartItemCount(cartItems.length);
     } catch (error) {
       console.error("Error loading cart count:", error);
+      // Fallback to localStorage
+      try {
+        const storedCart = localStorage.getItem("shopping-cart");
+        const cartData = storedCart ? JSON.parse(storedCart) : { items: [] };
+        setCartItemCount(cartData.items?.length || 0);
+      } catch (fallbackError) {
+        setCartItemCount(0);
+      }
     }
   };
 
