@@ -37,6 +37,8 @@ import ProductPopout from "../components/ProductPopout";
 import { aiLikesViewsTracker } from "../services/AILikesViewsTracker";
 import { AIClickLogger } from "../services/AIClickLogger";
 import { CollectionItemCounter } from "../services/CollectionItemCounter";
+import { AdvancedEngagementCalculator } from "../services/AdvancedEngagementCalculator";
+import CollectionEngagementDisplay from "../components/CollectionEngagementDisplay";
 
 interface Collection {
   id: string;
@@ -181,7 +183,16 @@ const Collections: React.FC = () => {
     });
   };
 
-  const handleQuickView = (item: any) => {
+  const handleQuickView = async (item: any) => {
+    // Track view with Advanced Engagement Calculator
+    if (user?.id) {
+      await AdvancedEngagementCalculator.trackView(
+        user.id,
+        item.id,
+        "collection_view",
+      );
+    }
+
     // Track view with AI system
     aiLikesViewsTracker.trackView(item.id, user?.id);
 
@@ -189,7 +200,7 @@ const Collections: React.FC = () => {
     setShowProductPopout(true);
   };
 
-  const handleToggleFavorite = (itemId: string) => {
+  const handleToggleFavorite = async (itemId: string) => {
     const userId = user?.id;
 
     if (!userId) {
@@ -199,10 +210,21 @@ const Collections: React.FC = () => {
 
     const isCurrentlyFavorited = favoriteStates[itemId];
 
-    // Track with AI system first
+    // Track with Advanced Engagement Calculator
     if (isCurrentlyFavorited) {
+      await AdvancedEngagementCalculator.trackClickInteraction(
+        userId,
+        itemId,
+        "collection_favorites",
+        "remove",
+      );
       aiLikesViewsTracker.trackUnlike(itemId, userId);
     } else {
+      await AdvancedEngagementCalculator.trackLike(
+        userId,
+        itemId,
+        "collection_favorites",
+      );
       aiLikesViewsTracker.trackLike(itemId, userId);
     }
 
@@ -887,18 +909,17 @@ const Collections: React.FC = () => {
                     )}
                   </div>
 
-                  {/* Stats */}
-                  <div className="flex items-center justify-between text-sm text-gray-500">
-                    <div className="flex items-center space-x-4">
-                      <div className="flex items-center space-x-1">
-                        <Heart className="w-4 h-4" />
-                        <span>{collection.likes}</span>
-                      </div>
-                      <div className="flex items-center space-x-1">
-                        <Eye className="w-4 h-4" />
-                        <span>{collection.views}</span>
-                      </div>
-                    </div>
+                  {/* Real-time Engagement Stats */}
+                  <div className="space-y-2">
+                    <CollectionEngagementDisplay
+                      collectionId={collection.id}
+                      collectionName={collection.name}
+                      productIds={
+                        collection.items?.map((item) => item.id) || []
+                      }
+                      showDetails={false}
+                      className="text-sm"
+                    />
                     <div className="text-xs text-gray-400">
                       Updated{" "}
                       {new Date(collection.updatedAt).toLocaleDateString()}
