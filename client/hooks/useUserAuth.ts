@@ -128,6 +128,18 @@ const ensureAdminAccount = () => {
       localStorage.setItem("users", JSON.stringify(users));
       console.log("Admin account updated: Daniel Haynes");
     }
+
+    // If current user is admin, update their session
+    const currentUser = localStorage.getItem("currentUser");
+    if (currentUser) {
+      const user = JSON.parse(currentUser);
+      if (user.email === "haynes.d1993@yahoo.com") {
+        user.isAdmin = true;
+        user.adminLevel = "super_admin";
+        user.verified = true;
+        localStorage.setItem("currentUser", JSON.stringify(user));
+      }
+    }
   } catch (error) {
     console.error("Error ensuring admin account:", error);
   }

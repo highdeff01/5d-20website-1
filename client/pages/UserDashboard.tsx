@@ -207,12 +207,14 @@ function UserDashboard() {
               </div>
             </div>
             <div className="flex items-center space-x-4">
-              <Link to="/settings">
-                <Button variant="outline" size="sm">
-                  <Settings className="w-4 h-4 mr-2" />
-                  Settings
-                </Button>
-              </Link>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => setActiveTab("settings")}
+              >
+                <Settings className="w-4 h-4 mr-2" />
+                Settings
+              </Button>
               <Link to="/admin/product-upload">
                 <Button variant="outline" size="sm">
                   <Upload className="w-4 h-4 mr-2" />

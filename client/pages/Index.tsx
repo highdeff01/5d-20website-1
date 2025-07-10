@@ -116,6 +116,14 @@ function Index() {
   };
 
   const handleToggleFavorite = (productId: string, sellerId?: string) => {
+    if (!currentUser) {
+      alert("Please sign in to add favorites");
+      return;
+    }
+
+    // Use both the auth system and local favorites service
+    favoriteProduct(productId);
+
     const userId = currentUser?.id;
     const isNowFavorited = FavoritesService.toggleFavorite(
       productId,
@@ -242,6 +250,17 @@ function Index() {
                     <span className="sm:hidden">Dashboard</span>
                   </Link>
                 )}
+                {isSignedIn && (
+                  <button
+                    onClick={() => {
+                      signOut();
+                      window.location.href = "/";
+                    }}
+                    className="text-gray-700 hover:text-red-600 font-medium transition-colors text-sm lg:text-base bg-red-50 px-3 py-1 rounded-lg hover:bg-red-100"
+                  >
+                    Sign Out
+                  </button>
+                )}
                 <div className="relative group">
                   <button className="text-gray-700 hover:text-purple-600 font-medium transition-colors flex items-center space-x-1">
                     <span>Shop</span>
@@ -293,10 +312,10 @@ function Index() {
                   📱 Mobile App
                 </Link>
                 <Link
-                  to="/membership"
+                  to={isSignedIn ? "/dashboard" : "/membership"}
                   className="text-purple-600 hover:text-purple-700 font-medium transition-colors flex items-center"
                 >
-                  👑 Membership
+                  👑 {isSignedIn ? "Dashboard" : "Membership"}
                 </Link>
                 {!isSignedIn && (
                   <div className="flex items-center space-x-2">
@@ -326,11 +345,9 @@ function Index() {
                 <button
                   onClick={() => {
                     if (isSignedIn) {
-                      window.location.href = "/upload";
+                      window.location.href = "/upload-items";
                     } else {
-                      document
-                        .getElementById("auth-section")
-                        ?.scrollIntoView({ behavior: "smooth" });
+                      window.location.href = "/auth";
                     }
                   }}
                   className="bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white px-4 py-2 rounded-lg font-semibold transition-colors flex items-center"
@@ -459,7 +476,11 @@ function Index() {
                 <Button
                   onClick={() => {
                     console.log("Upload Now clicked");
-                    window.location.href = "/admin/products";
+                    if (isSignedIn) {
+                      window.location.href = "/upload-items";
+                    } else {
+                      window.location.href = "/auth";
+                    }
                   }}
                   className="bg-purple-600 text-white hover:bg-purple-700 font-semibold px-6 py-2 rounded-lg shadow-lg w-full sm:w-auto cursor-pointer"
                 >
