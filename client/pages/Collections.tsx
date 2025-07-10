@@ -86,6 +86,8 @@ const Collections: React.FC = () => {
     {},
   );
   const [cartNotifications, setCartNotifications] = useState<string[]>([]);
+  const [cartItemCount, setCartItemCount] = useState(0);
+  const [aiAutoFix, setAiAutoFix] = useState<any>(null);
 
   const categories = [
     "all",
