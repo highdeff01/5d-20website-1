@@ -451,9 +451,12 @@ const Collections: React.FC = () => {
       );
       const favoriteStates: Record<string, boolean> = {};
 
-      userFavorites.forEach((fav) => {
-        favoriteStates[fav.itemId] = true;
-      });
+      // Check if userFavorites is an array
+      if (Array.isArray(userFavorites)) {
+        userFavorites.forEach((fav) => {
+          favoriteStates[fav.itemId] = true;
+        });
+      }
 
       setFavoriteStates(favoriteStates);
       console.log(
@@ -472,18 +475,33 @@ const Collections: React.FC = () => {
         );
         setFavoriteStates(storedFavorites);
 
-        // Also try basic FavoritesService
-        const favorites = await FavoritesService.getUserFavorites(user.id);
-        const favoriteStates: Record<string, boolean> = { ...storedFavorites };
+        // Try FavoritesService with different method
+        try {
+          const favoriteProductIds = FavoritesService.getUserFavoriteProducts(
+            user.id,
+          );
+          const favoriteStates: Record<string, boolean> = {
+            ...storedFavorites,
+          };
 
-        favorites.forEach((fav) => {
-          favoriteStates[fav.itemId] = true;
-        });
+          if (Array.isArray(favoriteProductIds)) {
+            favoriteProductIds.forEach((productId) => {
+              favoriteStates[productId] = true;
+            });
+          }
 
-        setFavoriteStates(favoriteStates);
-        console.log(`✅ Loaded favorites from fallback services`);
+          setFavoriteStates(favoriteStates);
+          console.log(`✅ Loaded favorites from FavoritesService`);
+        } catch (serviceError) {
+          console.log(
+            "FavoritesService not available, using localStorage only",
+          );
+          setFavoriteStates(storedFavorites);
+        }
       } catch (fallbackError) {
         console.error("Error loading fallback favorites:", fallbackError);
+        // Initialize with empty favorites
+        setFavoriteStates({});
       }
     }
   };
