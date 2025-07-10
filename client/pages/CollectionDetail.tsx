@@ -287,6 +287,42 @@ const CollectionDetail: React.FC = () => {
     }
   };
 
+  const handleAddToCart = (item: CollectionItem) => {
+    addToCart({
+      id: item.id,
+      name: item.name,
+      price: item.price,
+      image: item.image,
+      category: item.category,
+    });
+  };
+
+  const handleQuickView = (item: CollectionItem) => {
+    setSelectedProduct(item);
+    setShowProductPopout(true);
+  };
+
+  const handleToggleFavorite = (itemId: string) => {
+    const userId = user?.id;
+    const isNowFavorited = FavoritesService.toggleFavorite(itemId, userId);
+
+    setFavoriteStates((prev) => ({
+      ...prev,
+      [itemId]: isNowFavorited,
+    }));
+  };
+
+  // Initialize favorites state
+  useEffect(() => {
+    const userId = user?.id;
+    const favorites = FavoritesService.getFavorites(userId);
+    const favStates: Record<string, boolean> = {};
+    favorites.forEach((productId) => {
+      favStates[productId] = true;
+    });
+    setFavoriteStates(favStates);
+  }, [user]);
+
   // Get items based on selected subcategory
   const getDisplayItems = (): CollectionItem[] => {
     if (!collection) return [];
