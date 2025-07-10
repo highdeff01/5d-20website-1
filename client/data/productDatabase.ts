@@ -753,6 +753,62 @@ export const EXPECTANCY_MAP = {
   },
 };
 
+// Generate template products from category structure
+export const generateTemplateProducts = (): Product[] => {
+  const templates: Product[] = [];
+  let skuCounter = 1000;
+
+  Object.entries(CATEGORY_STRUCTURE).forEach(([collection, categories]) => {
+    Object.entries(categories).forEach(([categoryName, categoryData]) => {
+      const price = categoryData.price || 9.99;
+      const baseProduct: Product = {
+        id: `LFC-${skuCounter++}`,
+        name: categoryName,
+        description: `High-quality ${categoryName} from ${collection}. ${categoryData.pack ? `Available as ${categoryData.pack}` : "Perfect for any occasion."}.`,
+        price: price,
+        image:
+          TEMPLATE_IMAGES[collection] || TEMPLATE_IMAGES["Fashion Accessories"],
+        category: categoryName,
+        collection: collection,
+        sku: `LFC-${skuCounter}`,
+        brand: "Lilly's Fashion Contour",
+        inventory: 50,
+        visible: true,
+        tags: [
+          collection.toLowerCase().replace(/[^\w\s]/g, ""),
+          categoryName.toLowerCase().replace(/[^\w\s]/g, ""),
+        ],
+      };
+
+      templates.push(baseProduct);
+
+      // Add subcategories if they exist
+      if (categoryData.subcategories) {
+        Object.entries(categoryData.subcategories).forEach(
+          ([subName, subData]) => {
+            const subPrice = subData.price || price;
+            templates.push({
+              ...baseProduct,
+              id: `LFC-${skuCounter++}`,
+              name: `${categoryName} - ${subName}`,
+              description: `High-quality ${subName} ${categoryName} from ${collection}. Perfect for any occasion.`,
+              price: subPrice,
+              category: `${categoryName} - ${subName}`,
+              sku: `LFC-${skuCounter}`,
+              tags: [
+                ...baseProduct.tags,
+                subName.toLowerCase().replace(/[^\w\s]/g, ""),
+              ],
+            });
+          },
+        );
+      }
+    });
+  });
+
+  return templates;
+};
+
 // Quick access functions
 export const getProductsByCollection = (collection: string): Product[] => {
   return PRODUCT_DATABASE.filter(
