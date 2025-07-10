@@ -1435,6 +1435,18 @@ function UserDashboard() {
                           Favorites
                         </Button>
                       </Link>
+                      <Link to="/live-community">
+                        <Button variant="outline" className="w-full">
+                          <Users className="w-4 h-4 mr-2" />
+                          Live Community
+                        </Button>
+                      </Link>
+                      <Link to="/settings">
+                        <Button variant="outline" className="w-full">
+                          <Settings className="w-4 h-4 mr-2" />
+                          Settings
+                        </Button>
+                      </Link>
                     </div>
                   </div>
                 </CardContent>
