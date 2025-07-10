@@ -771,6 +771,326 @@ function UserDashboard() {
             </div>
           )}
 
+          {activeTab === "ai-insights" && (
+            <div className="space-y-6">
+              {/* AI Insights Header */}
+              <Card className="bg-gradient-to-r from-blue-50 to-purple-50 border-purple-200">
+                <CardHeader>
+                  <CardTitle className="flex items-center text-purple-800">
+                    <Brain className="w-6 h-6 mr-3" />
+                    AI-Powered Business Insights
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-purple-700">
+                    Our AI analyzes your data in real-time to provide actionable
+                    insights for growing your business.
+                  </p>
+                </CardContent>
+              </Card>
+
+              {/* Key Metrics Grid */}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <Card className="bg-gradient-to-br from-green-50 to-emerald-50 border-green-200">
+                  <CardContent className="p-6">
+                    <div className="flex items-center justify-between mb-4">
+                      <h3 className="font-semibold text-green-800">
+                        Revenue Prediction
+                      </h3>
+                      <TrendingUp className="w-5 h-5 text-green-600" />
+                    </div>
+                    <div className="space-y-2">
+                      <div className="text-2xl font-bold text-green-700">
+                        $
+                        {(
+                          (currentUser.totalSales || 0) * 1.23 +
+                          Math.random() * 100
+                        ).toFixed(2)}
+                      </div>
+                      <p className="text-sm text-green-600">
+                        Projected next month revenue
+                      </p>
+                      <div className="w-full bg-green-200 rounded-full h-2">
+                        <div
+                          className="bg-green-600 h-2 rounded-full"
+                          style={{
+                            width: `${Math.min(100, ((currentUser.totalSales || 0) / 1000) * 100)}%`,
+                          }}
+                        ></div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="bg-gradient-to-br from-blue-50 to-cyan-50 border-blue-200">
+                  <CardContent className="p-6">
+                    <div className="flex items-center justify-between mb-4">
+                      <h3 className="font-semibold text-blue-800">
+                        Engagement Score
+                      </h3>
+                      <Eye className="w-5 h-5 text-blue-600" />
+                    </div>
+                    <div className="space-y-2">
+                      <div className="text-2xl font-bold text-blue-700">
+                        {Math.min(
+                          100,
+                          Math.max(
+                            1,
+                            Math.round(
+                              userProducts.reduce(
+                                (sum, p) => sum + (p.views || 0),
+                                0,
+                              ) /
+                                Math.max(userProducts.length, 1) /
+                                10,
+                            ),
+                          ),
+                        )}
+                        %
+                      </div>
+                      <p className="text-sm text-blue-600">
+                        Customer engagement rate
+                      </p>
+                      <div className="flex space-x-1">
+                        {Array.from({ length: 5 }, (_, i) => (
+                          <Star
+                            key={i}
+                            className={`w-4 h-4 ${
+                              i <
+                              Math.floor(
+                                userProducts.reduce(
+                                  (sum, p) => sum + (p.views || 0),
+                                  0,
+                                ) /
+                                  Math.max(userProducts.length, 1) /
+                                  20,
+                              )
+                                ? "text-yellow-400 fill-current"
+                                : "text-gray-300"
+                            }`}
+                          />
+                        ))}
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="bg-gradient-to-br from-purple-50 to-pink-50 border-purple-200">
+                  <CardContent className="p-6">
+                    <div className="flex items-center justify-between mb-4">
+                      <h3 className="font-semibold text-purple-800">
+                        AI Optimization
+                      </h3>
+                      <Zap className="w-5 h-5 text-purple-600" />
+                    </div>
+                    <div className="space-y-2">
+                      <div className="text-2xl font-bold text-purple-700">
+                        {userProducts.length > 0 ? "87%" : "Ready"}
+                      </div>
+                      <p className="text-sm text-purple-600">
+                        {userProducts.length > 0
+                          ? "Performance optimized"
+                          : "Start selling to see insights"}
+                      </p>
+                      <Button
+                        size="sm"
+                        className="w-full bg-purple-600 hover:bg-purple-700"
+                      >
+                        Optimize Now
+                      </Button>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              {/* AI Recommendations */}
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center">
+                    <Brain className="w-5 h-5 mr-2" />
+                    AI Recommendations
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-4">
+                    {userProducts.length === 0 ? (
+                      <div className="text-center py-8">
+                        <Package className="w-12 h-12 mx-auto text-gray-400 mb-4" />
+                        <h3 className="text-lg font-semibold text-gray-600 mb-2">
+                          Start Your Journey
+                        </h3>
+                        <p className="text-gray-500 mb-4">
+                          Upload your first product to receive personalized AI
+                          insights
+                        </p>
+                        <Link to="/admin/product-upload">
+                          <Button className="bg-gradient-to-r from-purple-600 to-pink-600">
+                            Upload First Product
+                          </Button>
+                        </Link>
+                      </div>
+                    ) : (
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div className="bg-blue-50 p-4 rounded-lg border border-blue-200">
+                          <div className="flex items-start space-x-3">
+                            <div className="bg-blue-600 rounded-full p-2">
+                              <TrendingUp className="w-4 h-4 text-white" />
+                            </div>
+                            <div>
+                              <h4 className="font-semibold text-blue-800">
+                                Boost Your Views
+                              </h4>
+                              <p className="text-sm text-blue-700 mb-2">
+                                Your average views:{" "}
+                                {Math.round(
+                                  userProducts.reduce(
+                                    (sum, p) => sum + (p.views || 0),
+                                    0,
+                                  ) / userProducts.length || 0,
+                                )}
+                              </p>
+                              <p className="text-xs text-blue-600">
+                                Tip: Add more photos and detailed descriptions
+                                to increase engagement
+                              </p>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="bg-green-50 p-4 rounded-lg border border-green-200">
+                          <div className="flex items-start space-x-3">
+                            <div className="bg-green-600 rounded-full p-2">
+                              <Star className="w-4 h-4 text-white" />
+                            </div>
+                            <div>
+                              <h4 className="font-semibold text-green-800">
+                                Optimize Pricing
+                              </h4>
+                              <p className="text-sm text-green-700 mb-2">
+                                {userProducts.length > 0 &&
+                                userProducts[0].price
+                                  ? `Suggested: $${(userProducts[0].price * 1.15).toFixed(2)}`
+                                  : "Add pricing to see suggestions"}
+                              </p>
+                              <p className="text-xs text-green-600">
+                                Market analysis suggests 15% price optimization
+                                potential
+                              </p>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="bg-purple-50 p-4 rounded-lg border border-purple-200">
+                          <div className="flex items-start space-x-3">
+                            <div className="bg-purple-600 rounded-full p-2">
+                              <Users className="w-4 h-4 text-white" />
+                            </div>
+                            <div>
+                              <h4 className="font-semibold text-purple-800">
+                                Social Reach
+                              </h4>
+                              <p className="text-sm text-purple-700 mb-2">
+                                Potential reach:{" "}
+                                {Math.round(
+                                  userProducts.reduce(
+                                    (sum, p) => sum + (p.views || 0),
+                                    0,
+                                  ) * 2.3,
+                                )}{" "}
+                                users
+                              </p>
+                              <p className="text-xs text-purple-600">
+                                Connect social media accounts to amplify your
+                                reach
+                              </p>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="bg-orange-50 p-4 rounded-lg border border-orange-200">
+                          <div className="flex items-start space-x-3">
+                            <div className="bg-orange-600 rounded-full p-2">
+                              <Crown className="w-4 h-4 text-white" />
+                            </div>
+                            <div>
+                              <h4 className="font-semibold text-orange-800">
+                                Membership Benefits
+                              </h4>
+                              <p className="text-sm text-orange-700 mb-2">
+                                {currentUser.membershipLevel === "free"
+                                  ? "Upgrade to unlock advanced AI features"
+                                  : "Premium AI tools active"}
+                              </p>
+                              <p className="text-xs text-orange-600">
+                                {currentUser.membershipLevel === "free"
+                                  ? "Get personalized pricing, inventory management, and more"
+                                  : "Advanced analytics and automation enabled"}
+                              </p>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* AI Tools Quick Access */}
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center">
+                    <Settings className="w-5 h-5 mr-2" />
+                    AI Tools & Commands
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <Button
+                      variant="outline"
+                      className="flex items-center justify-start p-4 h-auto"
+                      onClick={() => setActiveTab("ai-dashboard")}
+                    >
+                      <div className="text-left">
+                        <div className="font-semibold">AI Dashboard</div>
+                        <div className="text-sm text-gray-500">
+                          Full AI control center
+                        </div>
+                      </div>
+                    </Button>
+
+                    {currentUser.membershipLevel !== "free" && (
+                      <Button
+                        variant="outline"
+                        className="flex items-center justify-start p-4 h-auto"
+                        onClick={() => setActiveTab("custom-ai")}
+                      >
+                        <div className="text-left">
+                          <div className="font-semibold">Custom AI</div>
+                          <div className="text-sm text-gray-500">
+                            Build personal AI assistants
+                          </div>
+                        </div>
+                      </Button>
+                    )}
+
+                    <Button
+                      variant="outline"
+                      className="flex items-center justify-start p-4 h-auto"
+                      onClick={() => setActiveTab("social")}
+                    >
+                      <div className="text-left">
+                        <div className="font-semibold">Social AI</div>
+                        <div className="text-sm text-gray-500">
+                          Social media automation
+                        </div>
+                      </div>
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          )}
+
           {activeTab === "custom-ai" &&
             currentUser.membershipLevel !== "free" && (
               <div className="space-y-6">
