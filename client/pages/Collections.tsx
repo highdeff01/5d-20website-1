@@ -438,18 +438,38 @@ const Collections: React.FC = () => {
 
   const handleAddToCart = async (product: any) => {
     try {
+      console.log(`🛒 Adding to cart:`, product);
+
       await EnhancedShoppingCartService.addToCart(product, user?.id);
+
+      // Update cart count
+      const cart = await EnhancedShoppingCartService.getCart();
+      setCartItemCount(cart.items?.length || 0);
 
       setCartNotifications((prev) => [
         ...prev,
-        `Added ${product.name} to cart!`,
+        `✅ Added ${product.name || "item"} to cart!`,
       ]);
 
       setTimeout(() => {
         setCartNotifications((prev) => prev.slice(1));
       }, 3000);
+
+      console.log(
+        `✅ Successfully added to cart, new count: ${cart.items?.length || 0}`,
+      );
     } catch (error) {
       console.error("Error adding to cart:", error);
+
+      // Fallback notification
+      setCartNotifications((prev) => [
+        ...prev,
+        `⚠️ Error adding ${product.name || "item"} to cart`,
+      ]);
+
+      setTimeout(() => {
+        setCartNotifications((prev) => prev.slice(1));
+      }, 3000);
     }
   };
 
