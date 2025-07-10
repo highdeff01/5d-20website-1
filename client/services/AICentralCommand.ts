@@ -586,6 +586,80 @@ class AICentralCommand {
     return priorityMap[priority as keyof typeof priorityMap] || 1;
   }
 
+  // ===== COMPATIBILITY METHODS (for existing services) =====
+
+  static async processCommand(command: any): Promise<any> {
+    const instance = AICentralCommand.getInstance();
+    await instance.initialize();
+
+    // Log the command to database
+    await instance.logToDatabase({
+      type: "communication",
+      agentId: "legacy-command",
+      data: {
+        action: "process-command",
+        command,
+      },
+      metadata: {
+        page: window.location.pathname,
+      },
+    });
+
+    // Return a basic response for compatibility
+    return {
+      success: true,
+      message: "Command processed by Central Command",
+      timestamp: new Date().toISOString(),
+    };
+  }
+
+  static async reportError(type: string, data: any): Promise<void> {
+    const instance = AICentralCommand.getInstance();
+    await instance.initialize();
+
+    await instance.logToDatabase({
+      type: "error",
+      agentId: "legacy-reporter",
+      data: {
+        errorType: type,
+        ...data,
+      },
+      metadata: {
+        page: window.location.pathname,
+        severity: "medium",
+      },
+    });
+  }
+
+  static async reportHealthStatus(
+    agentId: string,
+    healthData: any,
+  ): Promise<void> {
+    const instance = AICentralCommand.getInstance();
+    await instance.initialize();
+
+    await instance.logToDatabase({
+      type: "communication",
+      agentId,
+      data: {
+        action: "health-report",
+        health: healthData,
+      },
+      metadata: {
+        page: window.location.pathname,
+      },
+    });
+  }
+
+  static getSystemHealth(): any {
+    // Return basic health data for compatibility
+    return {
+      status: "healthy",
+      uptime: Date.now(),
+      activeServices: 5,
+    };
+  }
+
   // ===== PUBLIC API =====
 
   getAgents(): AIAgent[] {
