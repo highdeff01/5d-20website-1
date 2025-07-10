@@ -302,14 +302,54 @@ const CollectionDetail: React.FC = () => {
     setShowProductPopout(true);
   };
 
-  const handleToggleFavorite = (itemId: string) => {
+  const handleToggleFavorite = async (itemId: string) => {
     const userId = user?.id;
-    const isNowFavorited = FavoritesService.toggleFavorite(itemId, userId);
 
-    setFavoriteStates((prev) => ({
-      ...prev,
-      [itemId]: isNowFavorited,
-    }));
+    if (!userId) {
+      alert("Please sign in to add favorites");
+      return;
+    }
+
+    try {
+      // Use the enhanced favorites tracking AI
+      const { favoritesTrackingAI } = await import(
+        "../services/FavoritesTrackingAI"
+      );
+
+      // Check current state
+      const isCurrentlyFavorited = favoritesTrackingAI.isFavorited(
+        userId,
+        itemId,
+      );
+      const action = isCurrentlyFavorited ? "remove" : "add";
+
+      // Track the click with AI
+      const isNowFavorited = favoritesTrackingAI.trackFavoriteClick(
+        userId,
+        itemId,
+        action,
+      );
+
+      // Also sync with existing FavoritesService for compatibility
+      favoritesTrackingAI.syncWithFavoritesService(userId);
+
+      // Update the favorites state immediately for UI responsiveness
+      setFavoriteStates((prev) => ({
+        ...prev,
+        [itemId]: isNowFavorited,
+      }));
+
+      console.log(`✅ AI Favorites: ${action} ${itemId} for user ${userId}`);
+    } catch (error) {
+      console.error("Error with AI favorites tracking:", error);
+
+      // Fallback to original FavoritesService
+      const isNowFavorited = FavoritesService.toggleFavorite(itemId, userId);
+      setFavoriteStates((prev) => ({
+        ...prev,
+        [itemId]: isNowFavorited,
+      }));
+    }
   };
 
   // Initialize favorites state
