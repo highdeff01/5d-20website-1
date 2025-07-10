@@ -167,35 +167,29 @@ export function useUserAuth() {
           .substring(0, 10);
         const username = `${baseUsername}${Date.now().toString().slice(-4)}`;
 
-        const newUser: User = {
-          id: `user_${Date.now()}`,
+        // Create fresh account using enhanced service
+        const newUser = EnhancedAuthService.createFreshAccount({
           name,
           email,
-          username,
           membershipLevel,
-          memberSince: currentDate,
-          totalSales: 0,
-          totalPurchases: 0,
-          salesCount: 0,
-          purchaseCount: 0,
-          productCount: 0,
-          rating: 5.0,
-          favoriteProducts: [],
-          favoriteUsers: [],
-          joinDate: currentDate,
-          lastActive: currentDate,
-          status: "active",
-          verified: false,
-          avatar: `https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face`,
-          paymentInfo: {},
-          preferences: {
-            notifications: true,
-            marketing: false,
-            publicProfile: true,
-          },
-        };
+        });
 
         console.log("Creating new user:", newUser);
+
+        // Migrate guest sales to new user account
+        const migratedSales = EnhancedAuthService.migrateGuestSales(
+          newUser,
+          allSales,
+        );
+        if (migratedSales.length > allSales.length) {
+          setAllSales(migratedSales);
+
+          // Update user's sales count with migrated sales
+          const guestSalesCount = migratedSales.length - allSales.length;
+          newUser.salesCount += guestSalesCount;
+          newUser.totalSales +=
+            GuestSalesService.getGuestAnalytics().totalSales;
+        }
 
         // Immediately save to localStorage to ensure persistence
         const updatedUsers = [...allUsers, newUser];
