@@ -168,14 +168,35 @@ const Collections: React.FC = () => {
   };
 
   // Initialize favorites and cart functionality
-  const initializeFavorites = () => {
+  const initializeFavorites = async () => {
     const userId = user?.id;
-    const favorites = FavoritesService.getFavorites(userId);
-    const favStates: Record<string, boolean> = {};
-    favorites.forEach((productId) => {
-      favStates[productId] = true;
-    });
-    setFavoriteStates(favStates);
+    if (!userId) return;
+
+    try {
+      // Use Enhanced Favorites Manager
+      const { default: EnhancedFavoritesManager } = await import(
+        "../services/EnhancedFavoritesManager"
+      );
+
+      const activeFavorites =
+        EnhancedFavoritesManager.getActiveFavorites(userId);
+      const favStates: Record<string, boolean> = {};
+      activeFavorites.forEach((productId) => {
+        favStates[productId] = true;
+      });
+      setFavoriteStates(favStates);
+      console.log("✅ Collections: Initialized favorites state:", favStates);
+    } catch (error) {
+      console.error("Error initializing favorites:", error);
+
+      // Fallback to original system
+      const favorites = FavoritesService.getFavorites(userId);
+      const favStates: Record<string, boolean> = {};
+      favorites.forEach((productId) => {
+        favStates[productId] = true;
+      });
+      setFavoriteStates(favStates);
+    }
   };
 
   const setupCartNotifications = () => {
@@ -219,7 +240,10 @@ const Collections: React.FC = () => {
     setShowProductPopout(true);
   };
 
-  const handleToggleFavorite = async (itemId: string) => {
+  const handleToggleFavorite = async (
+    itemId: string,
+    event?: React.MouseEvent,
+  ) => {
     const userId = user?.id;
 
     if (!userId) {
@@ -227,81 +251,52 @@ const Collections: React.FC = () => {
       return;
     }
 
+    // Prevent event bubbling
+    if (event) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+
     try {
-      // Use the enhanced favorites tracking AI
-      const { favoritesTrackingAI } = await import(
-        "../services/FavoritesTrackingAI"
+      console.log(`🤖 Enhanced Favorites: Processing ${itemId} for ${userId}`);
+
+      // Use Enhanced Favorites Manager
+      const { default: EnhancedFavoritesManager } = await import(
+        "../services/EnhancedFavoritesManager"
       );
 
-      // Check current state
-      const isCurrentlyFavorited = favoritesTrackingAI.isFavorited(
+      const result = await EnhancedFavoritesManager.toggleFavorite(
         userId,
         itemId,
+        event
+          ? {
+              x: event.clientX,
+              y: event.clientY,
+              buttonElement: event.currentTarget as HTMLElement,
+              page: window.location.pathname,
+            }
+          : undefined,
       );
-      const action = isCurrentlyFavorited ? "remove" : "add";
 
-      // Track the click with AI
-      const isNowFavorited = favoritesTrackingAI.trackFavoriteClick(
-        userId,
-        itemId,
-        action,
-      );
+      if (result.success) {
+        // Update local state immediately
+        setFavoriteStates((prev) => ({
+          ...prev,
+          [itemId]: result.newState,
+        }));
 
-      // Track with Advanced Engagement Calculator
-      if (isCurrentlyFavorited) {
-        await AdvancedEngagementCalculator.trackClickInteraction(
-          userId,
-          itemId,
-          "collection_favorites",
-          "remove",
+        console.log(
+          `✅ Enhanced Favorites: ${result.newState ? "Added" : "Removed"} ${itemId}`,
         );
-        aiLikesViewsTracker.trackUnlike(itemId, userId);
-      } else {
-        await AdvancedEngagementCalculator.trackLike(
-          userId,
-          itemId,
-          "collection_favorites",
-        );
-        aiLikesViewsTracker.trackLike(itemId, userId);
       }
-
-      // Also sync with existing FavoritesService for compatibility
-      favoritesTrackingAI.syncWithFavoritesService(userId);
-
-      // Update the favorites state immediately for UI responsiveness
-      setFavoriteStates((prev) => ({
-        ...prev,
-        [itemId]: isNowFavorited,
-      }));
-
-      console.log(`✅ AI Favorites: ${action} ${itemId} for user ${userId}`);
     } catch (error) {
-      console.error("Error with AI favorites tracking:", error);
+      console.error("Error with enhanced favorites:", error);
 
-      // Fallback to original system
-      const isCurrentlyFavorited = favoriteStates[itemId];
-
-      if (isCurrentlyFavorited) {
-        await AdvancedEngagementCalculator.trackClickInteraction(
-          userId,
-          itemId,
-          "collection_favorites",
-          "remove",
-        );
-        aiLikesViewsTracker.trackUnlike(itemId, userId);
-      } else {
-        await AdvancedEngagementCalculator.trackLike(
-          userId,
-          itemId,
-          "collection_favorites",
-        );
-        aiLikesViewsTracker.trackLike(itemId, userId);
-      }
-
-      const isNowFavorited = FavoritesService.toggleFavorite(itemId, userId);
+      // Fallback to basic toggle
+      const currentState = favoriteStates[itemId] || false;
       setFavoriteStates((prev) => ({
         ...prev,
-        [itemId]: isNowFavorited,
+        [itemId]: !currentState,
       }));
     }
   };
