@@ -158,16 +158,25 @@ export function useUserAuth() {
         }
 
         const currentDate = new Date().toISOString();
+        // Generate username from name and timestamp
+        const baseUsername = name
+          .toLowerCase()
+          .replace(/[^a-z0-9]/g, "")
+          .substring(0, 10);
+        const username = `${baseUsername}${Date.now().toString().slice(-4)}`;
+
         const newUser: User = {
           id: `user_${Date.now()}`,
           name,
           email,
+          username,
           membershipLevel,
           memberSince: currentDate,
           totalSales: 0,
           totalPurchases: 0,
           salesCount: 0,
           purchaseCount: 0,
+          productCount: 0,
           rating: 5.0,
           favoriteProducts: [],
           favoriteUsers: [],
