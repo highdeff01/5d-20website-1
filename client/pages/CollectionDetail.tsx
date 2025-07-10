@@ -725,7 +725,11 @@ const CollectionDetail: React.FC = () => {
                         size="sm"
                         variant="secondary"
                         className="h-8 w-8 p-0 bg-white/90 hover:bg-white"
-                        onClick={() => handleToggleFavorite(item.id)}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          handleToggleFavorite(item.id);
+                        }}
                       >
                         <Heart
                           className={`w-3 h-3 ${favoriteStates[item.id] ? "fill-red-500 text-red-500" : "text-gray-600"}`}
