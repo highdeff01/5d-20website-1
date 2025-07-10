@@ -397,7 +397,7 @@ function UserDashboard() {
 
               {/* Analytics Action Buttons */}
               <div className="flex flex-wrap justify-center gap-3 mt-4 pt-4 border-t border-gray-100">
-                <Link to="/settings?tab=analytics">
+                <Link to="/settings">
                   <Button variant="outline" size="sm" className="text-xs">
                     <BarChart3 className="w-3 h-3 mr-1" />
                     Full Analytics
