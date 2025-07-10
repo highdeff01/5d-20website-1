@@ -26,6 +26,7 @@ import {
 import { Link } from "react-router-dom";
 import { useUserAuth } from "../hooks/useUserAuth";
 import UserDataService from "../services/UserDataService";
+import { CATEGORY_STRUCTURE } from "../data/productDatabase";
 
 interface Collection {
   id: string;
