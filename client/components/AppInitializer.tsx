@@ -6,6 +6,8 @@ import RealTimeSyncService from "../services/RealTimeSync";
 import MonitoringService from "../services/MonitoringService";
 import OffersService from "../services/OffersService";
 import TagAlongService from "../services/TagAlongService";
+import AIContentAnalyzer from "../services/AIContentAnalyzer";
+import UserNotificationService from "../services/UserNotificationService";
 
 const AppInitializer: React.FC<{ children: React.ReactNode }> = ({
   children,
