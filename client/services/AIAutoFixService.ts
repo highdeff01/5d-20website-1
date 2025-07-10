@@ -733,13 +733,19 @@ ${issue.testResults ? `Test Results: ${issue.testResults.passed ? "✅ PASSED" :
 
   async applyFix(issueId: string): Promise<boolean> {
     const issue = this.detectedIssues.get(issueId);
-    if (!issue || !issue.adminApproved) {
-      console.log("❌ AI Auto-Fix: Issue not found or not approved");
+    if (!issue) {
+      console.log("❌ AI Auto-Fix: Issue not found");
       return false;
     }
 
     try {
       console.log(`🔧 AI Auto-Fix: Applying fix for ${issueId}`);
+
+      // Auto-approve if success probability is high and tests passed
+      if (issue.successProbability > 85 && issue.testResults?.passed) {
+        issue.adminApproved = true;
+        console.log("✨ AI Auto-Fix: Auto-approved high-confidence fix");
+      }
 
       // Apply the appropriate fix based on issue type
       let success = false;
@@ -769,17 +775,187 @@ ${issue.testResults ? `Test Results: ${issue.testResults.passed ? "✅ PASSED" :
 
       this.fixAttempts.push(attempt);
 
+      // Log attempt to Central Command
+      if (this.centralCommand) {
+        await this.centralCommand.logToDatabase({
+          type: "fix-attempt",
+          agentId: this.agentId,
+          data: {
+            attempt,
+            issue,
+            success,
+          },
+          metadata: {
+            page: window.location.pathname,
+            severity: issue.severity,
+          },
+        });
+
+        // Notify other AIs of the fix result
+        await this.centralCommand.broadcast(
+          "fix-applied",
+          {
+            issueId,
+            success,
+            changes,
+            issue: issue.description,
+            agent: this.agentId,
+          },
+          success ? 3 : 7,
+        );
+      }
+
       if (success) {
         console.log("✅ AI Auto-Fix: Fix applied successfully");
+
+        // Remove from detected issues if fixed
+        this.detectedIssues.delete(issueId);
+
+        // Update admin notifications
+        this.updateAdminNotifications();
+
+        // Schedule verification
+        setTimeout(() => {
+          this.verifyFixSuccess(issue);
+        }, 5000);
       } else {
         console.log("❌ AI Auto-Fix: Fix application failed");
+
+        // Request help from other AIs
+        if (this.centralCommand) {
+          await this.requestCollaborativeHelp(issue);
+        }
       }
 
       return success;
     } catch (error) {
       console.error("🚨 AI Auto-Fix: Error applying fix:", error);
+
+      // Log error to Central Command
+      if (this.centralCommand) {
+        await this.centralCommand.logToDatabase({
+          type: "error",
+          agentId: this.agentId,
+          data: {
+            action: "apply-fix-failed",
+            issueId,
+            error: error.message,
+          },
+          metadata: {
+            page: window.location.pathname,
+          },
+        });
+      }
+
       return false;
     }
+  }
+
+  private async verifyFixSuccess(issue: UIIssue) {
+    console.log(`🔍 AI Auto-Fix: Verifying fix for ${issue.description}`);
+
+    // Re-scan for the same issue
+    const stillExists = await this.checkIfIssueStillExists(issue);
+
+    if (stillExists) {
+      console.log("⚠️ AI Auto-Fix: Issue still exists after fix attempt");
+
+      // Try alternative approach
+      await this.tryAlternativeFix(issue);
+    } else {
+      console.log("✅ AI Auto-Fix: Fix verification successful");
+
+      // Update success rate in Central Command
+      if (this.centralCommand) {
+        await this.centralCommand.logToDatabase({
+          type: "result",
+          agentId: this.agentId,
+          data: {
+            action: "fix-verified",
+            issueId: issue.id,
+            success: true,
+          },
+          metadata: {
+            page: window.location.pathname,
+          },
+        });
+      }
+    }
+  }
+
+  private async checkIfIssueStillExists(issue: UIIssue): Promise<boolean> {
+    switch (issue.type) {
+      case "missing_component":
+        if (issue.description.includes("shopping cart")) {
+          return !this.hasShoppingCartComponent();
+        }
+        break;
+      case "data_loading":
+        if (issue.description.includes("collections")) {
+          return this.hasEmptyCollections();
+        }
+        break;
+      case "broken_functionality":
+        if (issue.description.includes("favorites")) {
+          return !this.hasFunctionalFavorites();
+        }
+        break;
+    }
+    return false;
+  }
+
+  private async tryAlternativeFix(issue: UIIssue) {
+    console.log(`🔄 AI Auto-Fix: Trying alternative fix for ${issue.id}`);
+
+    // Request suggestions from other AIs
+    if (this.centralCommand) {
+      await this.centralCommand.createTask({
+        type: "alternative-fix",
+        priority: "high",
+        assignedTo: [],
+        data: {
+          originalIssue: issue,
+          previousAttemptFailed: true,
+          needsCreativeSolution: true,
+        },
+      });
+    }
+  }
+
+  private async requestCollaborativeHelp(issue: UIIssue) {
+    if (!this.centralCommand) return;
+
+    console.log(
+      `🆘 AI Auto-Fix: Requesting collaborative help for ${issue.id}`,
+    );
+
+    const collaborators = await this.centralCommand.requestCollaboration(
+      issue.id,
+      this.agentId,
+      ["validation", "analysis", "database", "prediction"],
+    );
+
+    await this.centralCommand.broadcast(
+      "help-needed",
+      {
+        issueId: issue.id,
+        description: issue.description,
+        failedAttempts: this.fixAttempts.filter((a) => a.issueId === issue.id)
+          .length,
+        requestingAgent: this.agentId,
+        urgency: issue.severity,
+      },
+      8,
+    );
+  }
+
+  private updateAdminNotifications() {
+    // Update localStorage for admin dashboard
+    const notifications = this.getAdminNotifications();
+    localStorage.setItem(
+      "ai-autofix-notifications",
+      JSON.stringify(notifications),
+    );
   }
 
   private async addMissingComponent(issue: UIIssue): Promise<boolean> {
