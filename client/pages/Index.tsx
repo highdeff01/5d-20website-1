@@ -45,6 +45,7 @@ import QuickOfferButton from "@/components/QuickOfferButton";
 import QuickPurchaseModal from "@/components/QuickPurchaseModal";
 import NotificationBell from "@/components/NotificationBell";
 import FavoritesService from "@/services/FavoritesService";
+import GuestSalesSection from "@/components/GuestSalesSection";
 
 function Index() {
   // COMPLETE SITE WITH ALL PRODUCTS - v2024.1209.2
@@ -1094,6 +1095,9 @@ function Index() {
           </div>
         </div>
       </section>
+
+      {/* Guest Sales Section */}
+      <GuestSalesSection />
 
       {/* New Arrivals Section */}
       <section className="py-20 bg-gradient-to-br from-pink-50 via-purple-50 to-pink-100">
