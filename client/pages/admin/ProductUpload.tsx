@@ -354,7 +354,7 @@ export default function ProductUpload() {
           bag: "👜",
           belt: "👔",
           accessory: "💍",
-          heel: "������",
+          heel: "👠",
           sneaker: "👟",
         },
       },
@@ -407,7 +407,7 @@ export default function ProductUpload() {
     },
     {
       name: "Shoes & Accessories",
-      icon: "����",
+      icon: "👠",
       suggested: "$30-400",
       color: "from-amber-500 to-orange-500",
     },
@@ -7837,7 +7837,7 @@ export default function ProductUpload() {
                         {duplicate.newProduct.name}
                       </h4>
                       <div className="text-sm text-gray-600">
-                        {duplicate.newProduct.category} • $
+                        {duplicate.newProduct.category} �� $
                         {duplicate.newProduct.price}
                         {duplicate.newProduct.brand &&
                           ` �� ${duplicate.newProduct.brand}`}
@@ -8551,7 +8551,7 @@ export default function ProductUpload() {
                     missingImages.length > 0) && (
                     <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4 mb-6">
                       <h4 className="font-semibold text-yellow-800 mb-3">
-                        ⚠️ Issues Found
+                        ��️ Issues Found
                       </h4>
                       {duplicateMatches.length > 0 && (
                         <div className="mb-3">
