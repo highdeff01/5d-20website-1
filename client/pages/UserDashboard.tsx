@@ -181,6 +181,7 @@ function UserDashboard() {
     { id: "overview", label: "Overview", icon: BarChart3 },
     { id: "products", label: "My Products", icon: Package },
     { id: "sales", label: "Sales", icon: DollarSign },
+    { id: "sourcing", label: "Sourcing & Reselling", icon: TrendingUp },
     { id: "profile", label: "Profile", icon: User },
     { id: "settings", label: "Settings", icon: Settings },
   ];
