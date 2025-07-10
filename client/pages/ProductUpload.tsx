@@ -210,6 +210,22 @@ const ProductUpload: React.FC = () => {
 
       if (result.success) {
         alert("Product uploaded successfully!");
+
+        // Trigger AI analysis for the new product
+        try {
+          await AIContentAnalyzer.analyzeUserContent(user.id, false);
+
+          // Create notification about AI analysis
+          UserNotificationService.createSystemNotification(
+            user.id,
+            "🤖 AI Analysis Started",
+            "Your new product is being analyzed for optimization suggestions. You'll receive recommendations shortly.",
+            "low",
+          );
+        } catch (error) {
+          console.error("AI analysis error:", error);
+        }
+
         // Reset form
         setFormData({
           name: "",
