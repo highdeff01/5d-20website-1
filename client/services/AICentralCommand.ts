@@ -633,4 +633,5 @@ class AICentralCommand {
   }
 }
 
+export { AICentralCommand };
 export default AICentralCommand;
