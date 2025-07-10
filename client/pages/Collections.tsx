@@ -78,8 +78,7 @@ const Collections: React.FC = () => {
   >(isSignedIn ? "my" : "all");
   const [sortBy, setSortBy] = useState("newest");
   const [loading, setLoading] = useState(true);
-  const [aiRecommendations, setAiRecommendations] = useState<string[]>([]);
-  const [sessionData, setSessionData] = useState<any>(null);
+  const [sortedCollections, setSortedCollections] = useState<Collection[]>([]);
   const [selectedProduct, setSelectedProduct] = useState<any>(null);
   const [showProductPopout, setShowProductPopout] = useState(false);
   const [favoriteStates, setFavoriteStates] = useState<Record<string, boolean>>(
@@ -119,486 +118,33 @@ const Collections: React.FC = () => {
   };
 
   useEffect(() => {
-    const initializeData = async () => {
-      try {
-        setLoading(true);
+    loadCollections();
+  }, []);
 
-        // Initialize AI systems
-        AIClickLogger.initialize();
-
-        // Initialize Live Page Validation AI
-        console.log("🤖 Initializing Live Page Validation AI");
-
-        // Load guest uploads and default collections
-        loadGuestUploads();
-        await loadDefaultCollections();
-
-        // Initialize favorites and cart
-        initializeFavorites();
-        setupCartNotifications();
-
-        // Load user data if signed in
-        if (user && isSignedIn) {
-          await loadUserSpecificData();
-        }
-
-        setLoading(false);
-
-        // Trigger live validation after page loads
-        setTimeout(() => {
-          console.log("🔍 Triggering initial page validation");
-          LivePageValidationAI.forceValidation().then((result) => {
-            console.log("📊 Page validation result:", result);
-            if (result.errors.length > 0) {
-              console.warn("⚠️ Page validation found errors:", result.errors);
-            }
-            if (result.corrections.length > 0) {
-              console.log("✅ Applied corrections:", result.corrections);
-            }
-          });
-        }, 3000); // Wait 3 seconds for page to fully render
-      } catch (error) {
-        console.error("Error initializing collections:", error);
-        setLoading(false);
-      }
-    };
-
-    initializeData();
-
-    // Set up authentication monitoring
-    const interval = setInterval(() => {
-      checkAuthenticationAndRoute();
-    }, 10000); // Reduced frequency to prevent excessive checking
-
-    return () => clearInterval(interval);
-  }, [user?.id, isSignedIn]); // Only re-run when user ID or sign-in status changes
-
-  // Check authentication and route appropriately
-  const checkAuthenticationAndRoute = async () => {
-    const currentUser = localStorage.getItem("currentUser");
-    const parsedUser = currentUser ? JSON.parse(currentUser) : null;
-
-    if (parsedUser && !user) {
-      // User logged in but state not updated
-      window.location.reload();
-    } else if (!parsedUser && user) {
-      // User logged out
-      setActiveTab("all");
-      setMyCollections([]);
-    }
-  };
-
-  // Initialize favorites and cart functionality
-  const initializeFavorites = async () => {
-    const userId = user?.id;
-    if (!userId) return;
-
-    try {
-      // Use Enhanced Favorites Manager
-      const { default: EnhancedFavoritesManager } = await import(
-        "../services/EnhancedFavoritesManager"
-      );
-
-      const activeFavorites =
-        EnhancedFavoritesManager.getActiveFavorites(userId);
-      const favStates: Record<string, boolean> = {};
-      activeFavorites.forEach((productId) => {
-        favStates[productId] = true;
-      });
-      setFavoriteStates(favStates);
-      console.log("✅ Collections: Initialized favorites state:", favStates);
-    } catch (error) {
-      console.error("Error initializing favorites:", error);
-
-      // Fallback to original system
-      const favorites = FavoritesService.getFavorites(userId);
-      const favStates: Record<string, boolean> = {};
-      favorites.forEach((productId) => {
-        favStates[productId] = true;
-      });
-      setFavoriteStates(favStates);
-    }
-  };
-
-  const setupCartNotifications = () => {
-    const unsubscribe = EnhancedShoppingCartService.onNotification(
-      (notification) => {
-        setCartNotifications((prev) => [...prev, notification.message]);
-        setTimeout(() => {
-          setCartNotifications((prev) => prev.slice(1));
-        }, 3000);
-      },
-    );
-    return unsubscribe;
-  };
-
-  const handleAddToCart = (item: any) => {
-    EnhancedShoppingCartService.addToCart({
-      id: item.id,
-      name: item.name,
-      price: item.price,
-      image: item.image,
-      category: item.category,
-      sellerId: item.sellerId || "unknown",
-      sellerName: item.sellerName || "Unknown Seller",
-    });
-  };
-
-  const handleQuickView = async (item: any) => {
-    // Track view with Advanced Engagement Calculator
+  useEffect(() => {
     if (user?.id) {
-      await AdvancedEngagementCalculator.trackView(
-        user.id,
-        item.id,
-        "collection_view",
-      );
+      initializeFavorites();
     }
+  }, [user]);
 
-    // Track view with AI system
-    aiLikesViewsTracker.trackView(item.id, user?.id);
-
-    setSelectedProduct(item);
-    setShowProductPopout(true);
-  };
-
-  const handleToggleFavorite = async (
-    itemId: string,
-    event?: React.MouseEvent,
-  ) => {
-    const userId = user?.id;
-
-    if (!userId) {
-      alert("Please sign in to add favorites");
-      return;
-    }
-
-    // Prevent event bubbling
-    if (event) {
-      event.preventDefault();
-      event.stopPropagation();
-    }
-
-    try {
-      console.log(`🤖 Enhanced Favorites: Processing ${itemId} for ${userId}`);
-
-      // Use Enhanced Favorites Manager
-      const { default: EnhancedFavoritesManager } = await import(
-        "../services/EnhancedFavoritesManager"
-      );
-
-      const result = await EnhancedFavoritesManager.toggleFavorite(
-        userId,
-        itemId,
-        event
-          ? {
-              x: event.clientX,
-              y: event.clientY,
-              buttonElement: event.currentTarget as HTMLElement,
-              page: window.location.pathname,
-            }
-          : undefined,
-      );
-
-      if (result.success) {
-        // Update local state immediately
-        setFavoriteStates((prev) => ({
-          ...prev,
-          [itemId]: result.newState,
-        }));
-
-        console.log(
-          `✅ Enhanced Favorites: ${result.newState ? "Added" : "Removed"} ${itemId}`,
-        );
-      }
-    } catch (error) {
-      console.error("Error with enhanced favorites:", error);
-
-      // Fallback to basic toggle
-      const currentState = favoriteStates[itemId] || false;
-      setFavoriteStates((prev) => ({
-        ...prev,
-        [itemId]: !currentState,
-      }));
-    }
-  };
-
-  // Load user-specific data through UserDataService
-  const loadUserSpecificData = async () => {
-    if (!user?.id) return;
-
-    try {
-      // Get session data
-      const session = UserDataService.getSession();
-      setSessionData(session);
-
-      // Load user collections through AI-enhanced service
-      const userCollections = await UserDataService.getUserCollections(user.id);
-      setMyCollections(userCollections.filter((c) => !c.isAdmin));
-
-      // Generate AI recommendations (simplified for demo)
-      const recommendations = [
-        `Welcome back, ${user.name}! You have ${userCollections.length} collections.`,
-        "Consider organizing your items into themed collections.",
-        "Share your collections to connect with other users.",
-      ];
-      setAiRecommendations(recommendations);
-    } catch (error) {
-      console.error("Error loading user-specific data:", error);
-    }
-  };
-
-  // Load default/admin collections
-  const loadDefaultCollections = async () => {
-    try {
-      const defaultColls = await UserDataService.loadDefaultCollections();
-      setDefaultCollections(defaultColls);
-    } catch (error) {
-      console.error("Error loading default collections:", error);
-      // Clear any corrupted cached data
-      localStorage.removeItem("defaultCollections");
-      setDefaultCollections([]);
-    }
-  };
-
-  // Clear all cached collection data if needed
-  const clearCachedData = () => {
-    localStorage.removeItem("defaultCollections");
-    localStorage.removeItem("userCollections");
-    localStorage.removeItem("guestUploads");
-    window.location.reload();
-  };
-
-  const loadGuestUploads = () => {
-    try {
-      const savedGuestUploads = localStorage.getItem("guestUploads");
-      if (savedGuestUploads) {
-        setGuestUploads(JSON.parse(savedGuestUploads));
-      }
-    } catch {
-      setGuestUploads([]);
-    }
-  };
-
-  // Create new collection for current user
-  const createNewCollection = async (collectionData: Partial<Collection>) => {
-    if (!user?.id) return;
-
-    try {
-      const newCollection: Collection = {
-        id: `user_${user.id}_${Date.now()}`,
-        name: collectionData.name || "New Collection",
-        description: collectionData.description || "",
-        image: collectionData.image || "",
-        itemCount: 0,
-        creator: {
-          id: user.id,
-          name: user.name,
-          avatar: user.avatar || "",
-          verified: user.verified || false,
-        },
-        category: collectionData.category || "general",
-        tags: collectionData.tags || [],
-        isPublic: collectionData.isPublic ?? true,
-        likes: 0,
-        views: 0,
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString(),
-      };
-
-      // Save through UserDataService with AI validation
-      await UserDataService.saveCollection(user.id, newCollection);
-
-      // Update local state
-      setMyCollections((prev) => [...prev, newCollection]);
-
-      return newCollection;
-    } catch (error) {
-      console.error("Error creating collection:", error);
-      throw error;
-    }
-  };
-
-  // Save existing collection
-  const saveCollection = async (collection: Collection) => {
-    if (!user?.id) return;
-
-    try {
-      const updatedCollection = {
-        ...collection,
-        updatedAt: new Date().toISOString(),
-      };
-
-      await UserDataService.saveCollection(user.id, updatedCollection);
-
-      // Update local state
-      setMyCollections((prev) =>
-        prev.map((c) => (c.id === collection.id ? updatedCollection : c)),
-      );
-    } catch (error) {
-      console.error("Error saving collection:", error);
-      throw error;
-    }
-  };
-
-  // Get all collections based on active tab
-  const getAllCollections = async (): Promise<Collection[]> => {
-    let collections: Collection[] = [];
-
-    switch (activeTab) {
-      case "my":
-        collections = myCollections;
-        break;
-      case "default":
-        collections = defaultCollections;
-        break;
-      case "all":
-        collections = [...myCollections, ...defaultCollections];
-        break;
-      case "guests":
-        collections = guestUploads.map((upload) => ({
-          id: upload.id,
-          name: upload.name,
-          description: upload.description || "",
-          image: upload.image || "",
-          itemCount: 1,
-          creator: {
-            id: "guest",
-            name: "Guest User",
-            avatar: "",
-            verified: false,
-          },
-          category: upload.category || "general",
-          tags: upload.tags || [],
-          isPublic: true,
-          likes: 0,
-          views: 0,
-          createdAt: upload.createdAt || new Date().toISOString(),
-          updatedAt: upload.updatedAt || new Date().toISOString(),
-        }));
-        break;
-      default:
-        collections = [];
-        break;
-    }
-
-    // Update item counts based on actual product data
-    return await updateCollectionItemCounts(collections);
-  };
-
-  // Update collection item counts based on actual data with AI enhancement
-  const updateCollectionItemCounts = async (
-    collections: Collection[],
-  ): Promise<Collection[]> => {
-    const updatedCollections = await Promise.all(
-      collections.map(async (collection) => {
-        try {
-          // Get accurate count from enhanced CollectionItemCounter
-          const actualCount =
-            await CollectionItemCounter.getRealTimeCollectionCount(
-              collection.name,
-            );
-
-          // Also get enhanced engagement data
-          let enhancedLikes = collection.likes;
-          let enhancedViews = collection.views;
-
-          try {
-            const { AdvancedEngagementCalculator } = await import(
-              "../services/AdvancedEngagementCalculator"
-            );
-            const engagement =
-              await AdvancedEngagementCalculator.getCollectionEngagement(
-                collection.id,
-              );
-            enhancedLikes = Math.max(engagement.likes, collection.likes);
-            enhancedViews = Math.max(engagement.views, collection.views);
-          } catch (engagementError) {
-            console.log("Using default engagement values");
-          }
-
-          return {
-            ...collection,
-            itemCount: actualCount,
-            likes: enhancedLikes,
-            views: enhancedViews,
-            lastUpdated: new Date().toISOString(),
-          };
-        } catch (error) {
-          console.error(`Error getting count for ${collection.name}:`, error);
-
-          // Enhanced fallback logic
-          const categoryMap: { [key: string]: string[] } = {
-            jewelry: ["Jewelry", "jewelry", "ring", "necklace", "bracelet"],
-            clothing: ["Clothing", "clothing", "dress", "shirt", "pants"],
-            beauty: ["Beauty", "beauty", "makeup", "cosmetic", "skincare"],
-            shoes: ["Shoes", "shoes", "boot", "sneaker", "heel"],
-            accessories: ["Accessories", "accessories", "bag", "purse", "belt"],
-            home: ["Home", "home", "decor", "furniture"],
-          };
-
-          const categories = categoryMap[
-            collection.category?.toLowerCase()
-          ] || [collection.category];
-
-          const itemCount =
-            allProducts?.filter(
-              (product) =>
-                categories.some(
-                  (cat) =>
-                    product.category
-                      ?.toLowerCase()
-                      .includes(cat.toLowerCase()) ||
-                    product.name?.toLowerCase().includes(cat.toLowerCase()),
-                ) ||
-                (collection.items &&
-                  collection.items.some((item) => item.id === product.id)),
-            ).length || 0;
-
-          // Ensure minimum item counts for major collections
-          let minimumCount = 0;
-          if (collection.name.toLowerCase().includes("beauty"))
-            minimumCount = 7;
-          else if (collection.name.toLowerCase().includes("jewelry"))
-            minimumCount = 5;
-          else if (collection.name.toLowerCase().includes("clothing"))
-            minimumCount = 8;
-          else if (collection.name.toLowerCase().includes("accessories"))
-            minimumCount = 6;
-
-          return {
-            ...collection,
-            itemCount: Math.max(
-              itemCount,
-              collection.items?.length || 0,
-              minimumCount,
-            ),
-            lastUpdated: new Date().toISOString(),
-          };
-        }
-      }),
-    );
-
-    return updatedCollections;
-  };
-
-  // Legacy method for compatibility - now redirects to new logic
-  const loadCollections = async () => {
-    // This method is kept for any legacy calls
-    setLoading(true);
-    await loadDefaultCollections();
-    if (user && isSignedIn) {
-      await loadUserSpecificData();
-    }
-    setLoading(false);
-  };
-
-  const [sortedCollections, setSortedCollections] = useState<Collection[]>([]);
-
-  // Update collections when filters change
   useEffect(() => {
     const updateCollections = async () => {
       try {
-        const allCollections = await getAllCollections();
+        const getAllCollections = () => {
+          const collections: Collection[] = [];
+
+          if (activeTab === "my" || activeTab === "all") {
+            collections.push(...myCollections);
+          }
+
+          if (activeTab === "default" || activeTab === "all") {
+            collections.push(...defaultCollections);
+          }
+
+          return collections;
+        };
+
+        const allCollections = getAllCollections();
 
         const filtered = allCollections.filter((collection) => {
           const matchesSearch = collection.name
@@ -642,8 +188,116 @@ const Collections: React.FC = () => {
     sortBy,
     myCollections,
     defaultCollections,
-    guestUploads,
   ]);
+
+  const loadCollections = async () => {
+    try {
+      setLoading(true);
+
+      const [userCollections, defaults, guests] = await Promise.all([
+        UserDataService.loadMyCollections(),
+        UserDataService.loadDefaultCollections(),
+        UserDataService.loadGuestUploads(),
+      ]);
+
+      setMyCollections(userCollections);
+      setDefaultCollections(defaults);
+      setGuestUploads(guests);
+    } catch (error) {
+      console.error("Error loading collections:", error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const initializeFavorites = async () => {
+    if (!user?.id) return;
+
+    try {
+      const favorites = await FavoritesService.getUserFavorites(user.id);
+      const favoriteStates: Record<string, boolean> = {};
+
+      favorites.forEach((fav) => {
+        favoriteStates[fav.itemId] = true;
+      });
+
+      setFavoriteStates(favoriteStates);
+    } catch (error) {
+      console.error("Error loading favorites:", error);
+    }
+  };
+
+  const handleToggleFavorite = async (
+    itemId: string,
+    event?: React.MouseEvent,
+  ) => {
+    if (event) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+
+    const userId = user?.id;
+    if (!userId) {
+      alert("Please sign in to add favorites");
+      return;
+    }
+
+    try {
+      const { default: EnhancedFavoritesManager } = await import(
+        "../services/EnhancedFavoritesManager"
+      );
+      const result = await EnhancedFavoritesManager.toggleFavorite(
+        userId,
+        itemId,
+        event
+          ? {
+              x: event.clientX,
+              y: event.clientY,
+              buttonElement: event.currentTarget as HTMLElement,
+              page: window.location.pathname,
+            }
+          : undefined,
+      );
+
+      if (result.success) {
+        setFavoriteStates((prev) => ({
+          ...prev,
+          [itemId]: result.newState,
+        }));
+      }
+    } catch (error) {
+      console.error("Error with enhanced favorites:", error);
+
+      // Fallback to basic toggle
+      const currentState = favoriteStates[itemId] || false;
+      setFavoriteStates((prev) => ({
+        ...prev,
+        [itemId]: !currentState,
+      }));
+    }
+  };
+
+  const handleAddToCart = async (product: any) => {
+    try {
+      await EnhancedShoppingCartService.addToCart(product, user?.id);
+
+      setCartNotifications((prev) => [
+        ...prev,
+        `Added ${product.name} to cart!`,
+      ]);
+
+      setTimeout(() => {
+        setCartNotifications((prev) => prev.slice(1));
+      }, 3000);
+    } catch (error) {
+      console.error("Error adding to cart:", error);
+    }
+  };
+
+  const handleQuickView = (product: any) => {
+    setSelectedProduct(product);
+    setShowProductPopout(true);
+  };
 
   if (loading) {
     return (
@@ -708,19 +362,6 @@ const Collections: React.FC = () => {
               <Badge variant="secondary" className="text-purple-700">
                 {sortedCollections.length} Collections
               </Badge>
-              {loading && (
-                <Badge variant="outline" className="text-blue-600">
-                  Loading...
-                </Badge>
-              )}
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => window.location.reload()}
-                className="text-gray-600 hover:text-gray-800"
-              >
-                <RefreshCw className="w-4 h-4" />
-              </Button>
               <Link to="/cart">
                 <Button variant="outline" size="sm">
                   <ShoppingCart className="w-4 h-4 mr-2" />
@@ -738,12 +379,6 @@ const Collections: React.FC = () => {
                       Dashboard
                     </Button>
                   </Link>
-                  <Link to="/live-community">
-                    <Button variant="outline" size="sm">
-                      <Users className="w-4 h-4 mr-2" />
-                      Community
-                    </Button>
-                  </Link>
                 </div>
               )}
             </div>
@@ -751,61 +386,11 @@ const Collections: React.FC = () => {
         </div>
       </header>
 
-      {/* Live Validation Status */}
-      <section className="container mx-auto px-6 py-4">
-        <LiveValidationStatus
-          showDetails={
-            user?.isAdmin || user?.email === "haynes.d1993@yahoo.com"
-          }
-          className="max-w-md ml-auto"
-        />
-      </section>
-
-      {/* Search and Filters */}
-      <section className="container mx-auto px-6 py-8">
-        {/* AI Recommendations */}
-        {aiRecommendations.length > 0 && (
-          <div className="bg-gradient-to-r from-blue-50 to-purple-50 rounded-2xl p-4 mb-6 border border-blue-200">
-            <div className="flex items-start space-x-3">
-              <div className="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
-                <BookOpen className="w-4 h-4 text-blue-600" />
-              </div>
-              <div className="flex-1">
-                <h3 className="font-semibold text-blue-900 mb-2">
-                  AI Recommendations
-                </h3>
-                <div className="space-y-1">
-                  {aiRecommendations.slice(0, 3).map((rec, index) => (
-                    <p key={index} className="text-sm text-blue-700">
-                      {rec}
-                    </p>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* Session Info */}
-        {sessionData && user && (
-          <div className="bg-green-50 rounded-lg p-3 mb-6 border border-green-200">
-            <div className="flex items-center justify-between text-sm">
-              <span className="text-green-700">
-                ✅ Session Active - {sessionData.pageHistory?.length || 0} pages
-                visited
-              </span>
-              <span className="text-green-600">
-                Last updated:{" "}
-                {new Date(sessionData.lastActivity).toLocaleTimeString()}
-              </span>
-            </div>
-          </div>
-        )}
-
-        {/* Tabs */}
-        <div className="bg-white rounded-2xl shadow-sm border border-gray-200 mb-6">
+      {/* Tabs Navigation */}
+      <section className="container mx-auto px-6 py-6">
+        <div className="bg-white rounded-2xl shadow-sm border border-gray-200 mb-8">
           <div className="border-b border-gray-200">
-            <nav className="flex overflow-x-auto">
+            <nav className="flex space-x-8 px-6 overflow-x-auto">
               {isSignedIn && (
                 <button
                   onClick={() => setActiveTab("my")}
@@ -869,6 +454,8 @@ const Collections: React.FC = () => {
             </div>
           )}
         </div>
+
+        {/* Search and Filters */}
         <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-6 mb-8">
           <div className="grid grid-cols-1 lg:grid-cols-4 gap-4">
             {/* Search */}
@@ -953,83 +540,28 @@ const Collections: React.FC = () => {
           </div>
         </div>
       </section>
-        {/* Featured Collection - Lilly's Fashion Couture */}
-        <div className="mb-8">
-          <div className="flex items-center justify-between mb-4">
-            <h2 className="text-2xl font-bold text-gray-800 flex items-center">
-              <Crown className="w-6 h-6 mr-2 text-purple-600" />
-              Featured Collection
-            </h2>
-            <Badge className="bg-gradient-to-r from-purple-600 to-pink-600 text-white">
-              Exclusive
-            </Badge>
-          </div>
 
-          <Card className="group hover:shadow-xl transition-all duration-300 cursor-pointer collection-card border-2 border-purple-200 bg-gradient-to-br from-purple-50 to-pink-50">
-            <Link to="/collections/lillys-fashion-couture">
-              <div className="relative overflow-hidden h-64 md:h-80">
-                <img
-                  src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?ixlib=rb-4.0.3&w=800&h=600&fit=crop"
-                  alt="Lilly's Fashion Couture Collection"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
-                <div className="absolute top-4 left-4">
-                  <Badge className="bg-yellow-400 text-black font-semibold">
-                    ⭐ FEATURED
-                  </Badge>
-                </div>
-                <div className="absolute top-4 right-4">
-                  <Button
-                    onClick={(e) => {
-                      e.preventDefault();
-                      e.stopPropagation();
-                      handleToggleFavorite("lillys-fashion-couture");
-                    }}
-                    variant="outline"
-                    size="sm"
-                    className="h-8 w-8 p-0 bg-white/90 hover:bg-white"
-                  >
-                    <Heart
-                      className={`w-4 h-4 ${favoriteStates["lillys-fashion-couture"] ? "text-red-500 fill-current" : "text-gray-400"}`}
-                    />
-                  </Button>
-                </div>
-                <div className="absolute bottom-4 left-4 right-4">
-                  <h3 className="text-2xl font-bold text-white mb-2">
-                    Lilly's Fashion Couture
-                  </h3>
-                  <p className="text-white/90 text-sm mb-3">
-                    Exclusive haute couture pieces and luxury fashion
-                    essentials. Featuring designer collections, premium
-                    accessories, and limited edition items.
-                  </p>
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center space-x-4 text-white/80 text-sm">
-                      <div className="flex items-center">
-                        <Package className="w-4 h-4 mr-1" />
-                        <span data-count="47">47 Items</span>
-                      </div>
-                      <div className="flex items-center">
-                        <Heart className="w-4 h-4 mr-1" />
-                        <span data-likes="1,234">1.2K</span>
-                      </div>
-                      <div className="flex items-center">
-                        <Eye className="w-4 h-4 mr-1" />
-                        <span data-views="15,678">15.7K</span>
-                      </div>
-                    </div>
-                    <Badge className="bg-purple-600 text-white">Premium</Badge>
-                  </div>
-                </div>
-              </div>
-            </Link>
-          </Card>
+      {/* Collections Grid */}
+      <section id="products-section" className="container mx-auto px-6 pb-12">
+        <div className="flex items-center justify-between mb-6">
+          <h2 className="text-2xl font-bold text-gray-800">
+            {selectedCategory === "all"
+              ? `All Collections (${sortedCollections.length})`
+              : `${selectedCategory.charAt(0).toUpperCase() + selectedCategory.slice(1)} Collections`}
+          </h2>
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={scrollToProducts}
+            className="text-purple-600 hover:text-purple-800"
+          >
+            <Package className="w-4 h-4 mr-2" />
+            View Products
+          </Button>
         </div>
 
         {/* Collections Grid/List */}
         <div
-          id="products-section"
           className={
             viewMode === "grid"
               ? "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
@@ -1039,12 +571,7 @@ const Collections: React.FC = () => {
           {sortedCollections.map((collection) => (
             <Link to={`/collections/${collection.id}`} key={collection.id}>
               <Card
-                id={`collection-card-${collection.id}`}
-                data-collection-id={collection.id}
-                data-category={collection.category}
-                data-title={collection.name}
-                data-count={collection.itemCount}
-                className={`group hover:shadow-lg transition-all duration-300 cursor-pointer collection-card ${
+                className={`group hover:shadow-lg transition-all duration-300 cursor-pointer ${
                   viewMode === "list" ? "flex flex-row" : ""
                 }`}
               >
@@ -1060,36 +587,22 @@ const Collections: React.FC = () => {
                     }
                     alt={collection.name}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                    onError={(e) => {
-                      e.currentTarget.src =
-                        "https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&w=400&h=300&fit=crop";
-                    }}
                   />
                   <div className="absolute top-2 right-2 bg-white/90 backdrop-blur rounded-full px-2 py-1 text-xs font-medium">
                     {collection.itemCount} items
                   </div>
-                  {(() => {
-                    // Check if this collection has subcategories in CATEGORY_STRUCTURE
-                    const categoryData =
-                      CATEGORY_STRUCTURE[
-                        collection.name as keyof typeof CATEGORY_STRUCTURE
-                      ];
-                    const subcategoryCount = categoryData
-                      ? Object.keys(categoryData).length
-                      : 0;
-
-                    return subcategoryCount > 0 ? (
-                      <div className="absolute top-8 right-2 bg-purple-500 text-white rounded-full px-2 py-1 text-xs flex items-center space-x-1">
-                        <Folder className="w-3 h-3" />
-                        <span>{subcategoryCount} categories</span>
-                      </div>
-                    ) : null;
-                  })()}
-                  {collection.creator?.verified && (
-                    <div className="absolute top-2 left-2 bg-blue-500 text-white rounded-full p-1">
-                      <Star className="w-3 h-3" />
-                    </div>
-                  )}
+                  <div className="absolute top-2 left-2">
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={(e) => handleToggleFavorite(collection.id, e)}
+                      className="opacity-0 group-hover:opacity-100 transition-opacity"
+                    >
+                      <Heart
+                        className={`w-4 h-4 ${favoriteStates[collection.id] ? "text-red-500 fill-current" : "text-gray-400"}`}
+                      />
+                    </Button>
+                  </div>
                 </div>
 
                 <CardContent className={`p-4 flex-1`}>
@@ -1097,31 +610,10 @@ const Collections: React.FC = () => {
                     <h3 className="font-semibold text-lg text-gray-900 group-hover:text-purple-600 transition-colors">
                       {collection.name}
                     </h3>
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      className="opacity-0 group-hover:opacity-100 transition-opacity"
-                    >
-                      <Heart className="w-4 h-4" />
-                    </Button>
                   </div>
 
                   <p className="text-gray-600 text-sm mb-3 line-clamp-2">
                     {collection.description}
-                    {(() => {
-                      const categoryData =
-                        CATEGORY_STRUCTURE[
-                          collection.name as keyof typeof CATEGORY_STRUCTURE
-                        ];
-                      const subcategoryCount = categoryData
-                        ? Object.keys(categoryData).length
-                        : 0;
-                      return subcategoryCount > 0 ? (
-                        <span className="block text-purple-600 text-xs mt-1 font-medium">
-                          🗂️ Browse {subcategoryCount} organized categories
-                        </span>
-                      ) : null;
-                    })()}
                   </p>
 
                   {/* Creator */}
@@ -1155,27 +647,28 @@ const Collections: React.FC = () => {
                     )}
                   </div>
 
-                  {/* Real-time Engagement Stats */}
-                  <div className="space-y-2">
-                    <CollectionEngagementDisplay
-                      collectionId={collection.id}
-                      collectionName={collection.name}
-                      productIds={
-                        collection.items?.map((item) => item.id) || []
-                      }
-                      showDetails={false}
-                      className="text-sm"
-                    />
-                    <div className="text-xs text-gray-400">
-                      Updated{" "}
-                      {new Date(collection.updatedAt).toLocaleDateString()}
+                  {/* Stats */}
+                  <div className="flex items-center justify-between text-xs text-gray-500">
+                    <div className="flex items-center space-x-4">
+                      <div className="flex items-center">
+                        <Heart className="w-3 h-3 mr-1" />
+                        <span>{collection.likes}</span>
+                      </div>
+                      <div className="flex items-center">
+                        <Eye className="w-3 h-3 mr-1" />
+                        <span>{collection.views}</span>
+                      </div>
                     </div>
+                    <span>
+                      {new Date(collection.updatedAt).toLocaleDateString()}
+                    </span>
                   </div>
                 </CardContent>
               </Card>
             </Link>
           ))}
         </div>
+
         {sortedCollections.length === 0 && (
           <div className="text-center py-12">
             <Package className="w-16 h-16 text-gray-400 mx-auto mb-4" />
@@ -1198,7 +691,7 @@ const Collections: React.FC = () => {
 
         {/* Upload Products Section */}
         {user && (
-          <div className="bg-gradient-to-r from-purple-50 to-blue-50 rounded-2xl p-6 mb-8 border border-purple-200">
+          <div className="bg-gradient-to-r from-purple-50 to-blue-50 rounded-2xl p-6 mt-8 mb-8 border border-purple-200">
             <div className="text-center space-y-4">
               <h3 className="text-xl font-bold text-gray-800">
                 🚀 Quick Actions
@@ -1232,7 +725,7 @@ const Collections: React.FC = () => {
 
         {/* Guest Uploads Section */}
         {(activeTab === "all" || activeTab === "guests") && (
-          <div className="space-y-4">
+          <div className="space-y-4 mt-8">
             <div className="flex items-center justify-between mb-6">
               <h2 className="text-xl font-bold text-gray-800">
                 🚀 Quick Sales - Guest Uploads
@@ -1274,111 +767,51 @@ const Collections: React.FC = () => {
                       <p className="text-2xl font-bold text-green-600 mb-2">
                         ${upload.price}
                       </p>
-                      <p className="text-sm text-gray-600 mb-3 line-clamp-2">
+                      <p className="text-gray-600 text-sm mb-3 line-clamp-2">
                         {upload.description}
                       </p>
-                      <div className="flex items-center justify-between">
-                        <Badge variant="outline" className="text-xs">
-                          {upload.category}
-                        </Badge>
-                        <div className="flex items-center space-x-2 text-xs text-gray-500">
-                          <Eye className="w-3 h-3" />
-                          <span>{upload.views}</span>
-                        </div>
-                      </div>
-                      <div className="flex space-x-2 mt-4">
+                      <div className="flex space-x-2">
                         <Button
-                          onClick={() =>
-                            handleAddToCart({
-                              id: upload.id,
-                              name: upload.productName,
-                              price: upload.price,
-                              image: upload.images[0],
-                              category: upload.category,
-                              sellerId: "guest",
-                              sellerName: "Guest Seller",
-                            })
-                          }
-                          className="flex-1 bg-gradient-to-r from-blue-600 to-purple-600 text-white"
-                        >
-                          <ShoppingCart className="w-4 h-4 mr-2" />
-                          Add to Cart
-                        </Button>
-                        <Button
-                          onClick={() =>
+                          variant="outline"
+                          size="sm"
+                          onClick={(e) => {
+                            e.stopPropagation();
                             handleQuickView({
                               id: upload.id,
                               name: upload.productName,
                               price: upload.price,
                               image: upload.images[0],
-                              category: upload.category,
                               description: upload.description,
-                            })
-                          }
-                          variant="outline"
-                          className="px-3"
+                            });
+                          }}
                         >
                           <Eye className="w-4 h-4" />
                         </Button>
                         <Button
-                          onClick={() => handleToggleFavorite(upload.id)}
-                          variant="outline"
-                          className="px-3"
+                          size="sm"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleAddToCart({
+                              id: upload.id,
+                              name: upload.productName,
+                              price: upload.price,
+                              image: upload.images[0],
+                              description: upload.description,
+                            });
+                          }}
+                          className="bg-gradient-to-r from-green-600 to-emerald-600 text-white"
                         >
-                          <Heart
-                            className={`w-4 h-4 ${favoriteStates[upload.id] ? "fill-red-500 text-red-500" : "text-gray-600"}`}
-                          />
+                          <ShoppingCart className="w-4 h-4 mr-1" />
+                          Add
                         </Button>
                       </div>
                     </CardContent>
                   </Card>
                 ))}
             </div>
-
-            {guestUploads.filter((u) => u.status === "active").length === 0 && (
-              <div className="text-center py-12">
-                <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <Package className="w-8 h-8 text-green-600" />
-                </div>
-                <h3 className="text-xl font-semibold text-gray-600 mb-2">
-                  No guest uploads yet
-                </h3>
-                <p className="text-gray-500 mb-6">
-                  Be the first to upload an item for quick sale!
-                </p>
-                <Link to="/guest-upload">
-                  <Button className="bg-gradient-to-r from-green-600 to-emerald-600 text-white">
-                    Upload Your First Item
-                  </Button>
-                </Link>
-              </div>
-            )}
           </div>
         )}
       </section>
-
-      {/* Create Collection CTA */}
-      {user && (
-        <section className="container mx-auto px-6 pb-12">
-          <Card className="bg-gradient-to-r from-purple-600 to-pink-600 text-white">
-            <CardContent className="p-8 text-center">
-              <h2 className="text-2xl font-bold mb-4">
-                Create Your Own Collection
-              </h2>
-              <p className="text-purple-100 mb-6">
-                Showcase your favorite items and share your style with the
-                community
-              </p>
-              <Link to="/upload-items">
-                <Button variant="secondary" size="lg">
-                  <Package className="w-4 h-4 mr-2" />
-                  Create Collection
-                </Button>
-              </Link>
-            </CardContent>
-          </Card>
-        </section>
-      )}
 
       {/* Guest Create Collection CTA */}
       {!user && (
