@@ -172,16 +172,13 @@ export default function MobileApp({ isOpen, onClose }: MobileAppProps) {
 
   // Initialize favorites state
   useState(() => {
-    const initializeFavorites = () => {
-      const userId = currentUser?.id;
-      const favorites = FavoritesService.getFavorites(userId);
-      const favStates: Record<string, boolean> = {};
-      favorites.forEach((productId) => {
-        favStates[productId] = true;
-      });
-      setFavoriteStates(favStates);
-    };
-    initializeFavorites();
+    const userId = currentUser?.id;
+    const favorites = FavoritesService.getFavorites(userId);
+    const favStates: Record<string, boolean> = {};
+    favorites.forEach((productId) => {
+      favStates[productId] = true;
+    });
+    setFavoriteStates(favStates);
   });
 
   const handleAddToCart = (product: any) => {
