@@ -46,6 +46,205 @@ interface FavoriteProduct {
 const Favorites: React.FC = () => {
   const { currentUser, isSignedIn, allProducts } = useUserAuth();
   const { addToCart } = useShoppingCart();
+  const [favorites, setFavorites] = useState<FavoriteProduct[]>([]);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("all");
+  const [sortBy, setSortBy] = useState("dateAdded");
+  const [selectedProduct, setSelectedProduct] = useState<any>(null);
+  const [showProductPopout, setShowProductPopout] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [notifications, setNotifications] = useState<string[]>([]);
+  const [activeTab, setActiveTab] = useState<"active" | "removed" | "all">(
+    "active",
+  );
+
+  useEffect(() => {
+    if (currentUser?.id) {
+      loadFavorites();
+    }
+  }, [currentUser]);
+
+  const loadFavorites = async () => {
+    if (!currentUser?.id) return;
+
+    setLoading(true);
+    try {
+      const { default: EnhancedFavoritesManager } = await import(
+        "@/services/EnhancedFavoritesManager"
+      );
+
+      const userFavorites = await EnhancedFavoritesManager.getUserFavorites(
+        currentUser.id,
+      );
+      const favoriteProducts: FavoriteProduct[] = [];
+
+      // Process all favorite states
+      Object.entries(userFavorites).forEach(
+        ([status, items]: [string, any[]]) => {
+          if (Array.isArray(items)) {
+            items.forEach((item) => {
+              // Find product data
+              const productData =
+                allProducts.find((p) => p.id === item.itemId) || item;
+
+              favoriteProducts.push({
+                id: item.itemId || productData.id,
+                name: productData.name || item.name || "Unknown Product",
+                price: parseFloat(productData.price?.toString() || "0"),
+                image: productData.image || item.image || "/placeholder.jpg",
+                category: productData.category || item.category || "general",
+                sellerId: productData.sellerId || item.sellerId || "unknown",
+                sellerName:
+                  productData.sellerName || item.sellerName || "Unknown Seller",
+                rating: productData.rating || 4.5,
+                favorites: productData.favorites || 0,
+                views: productData.views || 0,
+                dateAdded: item.addedAt || new Date().toISOString(),
+                status: status as
+                  | "favorite"
+                  | "unfavorite"
+                  | "deleted"
+                  | "restored",
+                badge: productData.badge || "",
+              });
+            });
+          }
+        },
+      );
+
+      // Also load from localStorage fallback
+      try {
+        const storedFavorites = JSON.parse(
+          localStorage.getItem("userFavorites") || "{}",
+        );
+        Object.keys(storedFavorites).forEach((itemId) => {
+          if (!favoriteProducts.find((f) => f.id === itemId)) {
+            const productData = allProducts.find((p) => p.id === itemId);
+            if (productData) {
+              favoriteProducts.push({
+                id: itemId,
+                name: productData.name,
+                price: parseFloat(productData.price?.toString() || "0"),
+                image: productData.image || "/placeholder.jpg",
+                category: productData.category || "general",
+                sellerId: productData.sellerId || "unknown",
+                sellerName: productData.sellerName || "Unknown Seller",
+                rating: productData.rating || 4.5,
+                favorites: productData.favorites || 0,
+                views: productData.views || 0,
+                dateAdded: new Date().toISOString(),
+                status: "favorite",
+              });
+            }
+          }
+        });
+      } catch (error) {
+        console.error("Error loading localStorage favorites:", error);
+      }
+
+      setFavorites(favoriteProducts);
+      console.log(`📱 Loaded ${favoriteProducts.length} favorites`);
+    } catch (error) {
+      console.error("Error loading favorites:", error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleRemoveFavorite = async (productId: string) => {
+    try {
+      const { default: EnhancedFavoritesManager } = await import(
+        "@/services/EnhancedFavoritesManager"
+      );
+
+      const result = await EnhancedFavoritesManager.toggleFavorite(
+        currentUser!.id,
+        productId,
+      );
+
+      if (result.success) {
+        setFavorites((prev) => prev.filter((f) => f.id !== productId));
+        setNotifications((prev) => [...prev, "Removed from favorites"]);
+        setTimeout(() => setNotifications((prev) => prev.slice(1)), 3000);
+      }
+    } catch (error) {
+      console.error("Error removing favorite:", error);
+      setNotifications((prev) => [...prev, "Error removing favorite"]);
+      setTimeout(() => setNotifications((prev) => prev.slice(1)), 3000);
+    }
+  };
+
+  const handleAddToCart = (product: FavoriteProduct) => {
+    addToCart({
+      id: product.id,
+      name: product.name,
+      price: product.price,
+      image: product.image,
+      category: product.category,
+      sellerId: product.sellerId,
+      sellerName: product.sellerName,
+    });
+
+    setNotifications((prev) => [...prev, `Added ${product.name} to cart!`]);
+    setTimeout(() => setNotifications((prev) => prev.slice(1)), 3000);
+  };
+
+  const handleQuickView = (product: FavoriteProduct) => {
+    setSelectedProduct(product);
+    setShowProductPopout(true);
+  };
+
+  const getFilteredFavorites = () => {
+    let filtered = favorites;
+
+    // Filter by tab
+    if (activeTab !== "all") {
+      filtered = filtered.filter(
+        (f) =>
+          f.status === activeTab ||
+          (activeTab === "active" && f.status === "favorite"),
+      );
+    }
+
+    // Filter by category
+    if (selectedCategory !== "all") {
+      filtered = filtered.filter(
+        (f) => f.category.toLowerCase() === selectedCategory.toLowerCase(),
+      );
+    }
+
+    // Filter by search
+    if (searchQuery) {
+      filtered = filtered.filter(
+        (f) =>
+          f.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          f.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          f.sellerName.toLowerCase().includes(searchQuery.toLowerCase()),
+      );
+    }
+
+    // Sort
+    return filtered.sort((a, b) => {
+      switch (sortBy) {
+        case "dateAdded":
+          return (
+            new Date(b.dateAdded || 0).getTime() -
+            new Date(a.dateAdded || 0).getTime()
+          );
+        case "name":
+          return a.name.localeCompare(b.name);
+        case "price":
+          return a.price - b.price;
+        case "rating":
+          return (b.rating || 0) - (a.rating || 0);
+        default:
+          return 0;
+      }
+    });
+  };
+
+  const categories = ["all", ...new Set(favorites.map((f) => f.category))];
+  const filteredFavorites = getFilteredFavorites();
 
   const [favoriteProducts, setFavoriteProducts] = useState<{
     favorite: FavoriteProduct[];
