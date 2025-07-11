@@ -4,7 +4,7 @@
  * Uses coin flip mechanism with 0*probability extraction and AI weight factoring
  */
 
-import { AICentralCommand } from "./AICentralCommand";
+import AICentralCommand from "./AICentralCommand";
 
 export interface ClickHistoryEntry {
   id: string;
