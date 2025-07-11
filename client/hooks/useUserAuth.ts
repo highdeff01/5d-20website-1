@@ -230,6 +230,32 @@ export function useUserAuth() {
     }
   };
 
+  const safeSetLocalStorageItem = async (key: string, value: string) => {
+    try {
+      localStorage.setItem(key, value);
+    } catch (error) {
+      if (error.name === "QuotaExceededError") {
+        console.warn(`📦 Quota exceeded for ${key}, using storage manager...`);
+
+        try {
+          const { default: LocalStorageManager } = await import(
+            "../services/LocalStorageManager"
+          );
+          const storageManager = LocalStorageManager.getInstance();
+          const success = storageManager.safeSetItem(key, value);
+
+          if (!success) {
+            console.error(`❌ Failed to save ${key} even with storage manager`);
+          }
+        } catch (importError) {
+          console.error("Error importing storage manager:", importError);
+        }
+      } else {
+        console.error(`Error setting ${key}:`, error);
+      }
+    }
+  };
+
   const signUp = useCallback(
     (
       name: string,
