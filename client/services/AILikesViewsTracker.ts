@@ -510,12 +510,11 @@ class AILikesViewsTracker {
           interactions: this.interactions.slice(-100), // Last 100 interactions
           productStats: Array.from(this.productStats.entries()),
           timestamp: new Date().toISOString(),
-          priority: "low"
+          priority: "low",
         },
         metadata: {
-          page: window.location.pathname
-        source: "likes_views_tracker",
-        timestamp: new Date().toISOString(),
+          page: window.location.pathname,
+        },
       });
     } catch (error) {
       console.error("Error syncing with backup AIs:", error);
