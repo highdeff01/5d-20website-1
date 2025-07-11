@@ -203,15 +203,16 @@ export function useUserAuth() {
   }, [currentUser]);
 
   useEffect(() => {
-    localStorage.setItem("allUsers", JSON.stringify(allUsers));
+    // Use safe localStorage with quota management
+    safeSetLocalStorageItem("allUsers", JSON.stringify(allUsers));
   }, [allUsers]);
 
   useEffect(() => {
-    localStorage.setItem("allProducts", JSON.stringify(allProducts));
+    safeSetLocalStorageItem("allProducts", JSON.stringify(allProducts));
   }, [allProducts]);
 
   useEffect(() => {
-    localStorage.setItem("allSales", JSON.stringify(allSales));
+    safeSetLocalStorageItem("allSales", JSON.stringify(allSales));
   }, [allSales]);
 
   const initializeStorageManager = async () => {
