@@ -1408,4 +1408,182 @@ ${issue.testResults ? `Test Results: ${issue.testResults.passed ? "✅ PASSED" :
   }
 }
 
+  // Enhanced AI Methods
+  private async applyEnhancedFix(issue: UIIssue): Promise<boolean> {
+    console.log(`🚀 AI Auto-Fix: Applying enhanced fix for ${issue.type}`);
+
+    try {
+      switch (issue.type) {
+        case "missing_component":
+          return await this.addEnhancedMissingComponent(issue);
+        case "broken_functionality":
+          return await this.fixEnhancedBrokenFunctionality(issue);
+        default:
+          return await this.addMissingComponent(issue);
+      }
+    } catch (error) {
+      console.error("Enhanced fix failed:", error);
+      return false;
+    }
+  }
+
+  private async applyCollaborativeFix(issue: UIIssue): Promise<boolean> {
+    console.log(`🤝 AI Auto-Fix: Applying collaborative fix for ${issue.type}`);
+
+    try {
+      const { default: AIAutoFixBackupSystem } = await import("./AIAutoFixBackupSystem");
+      const backupSystem = AIAutoFixBackupSystem.getInstance();
+
+      await backupSystem.notifyCollaboratingAIs({
+        type: "suggestion_request",
+        issueId: issue.id,
+      });
+
+      return await this.addMissingComponent(issue);
+    } catch (error) {
+      console.error("Collaborative fix failed:", error);
+      return false;
+    }
+  }
+
+  private async addEnhancedMissingComponent(issue: UIIssue): Promise<boolean> {
+    if (issue.description.includes("favorites") || issue.description.includes("favorite")) {
+      return await this.fixEnhancedFavorites();
+    }
+
+    return await this.addMissingComponent(issue);
+  }
+
+  private async fixEnhancedBrokenFunctionality(issue: UIIssue): Promise<boolean> {
+    if (issue.description.includes("cart") || issue.description.includes("shopping")) {
+      return await this.fixEnhancedShoppingCart();
+    }
+
+    return await this.fixBrokenFunctionality(issue);
+  }
+
+  private async fixEnhancedFavorites(): Promise<boolean> {
+    try {
+      const favoriteButtons = document.querySelectorAll(
+        'button[class*="favorite"], .favorite-button, [data-favorite], [data-item-id]'
+      );
+
+      let fixed = 0;
+      favoriteButtons.forEach((button) => {
+        if (!button.hasAttribute("data-ai-enhanced")) {
+          button.setAttribute("data-ai-enhanced", "true");
+
+          button.addEventListener("click", async (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+
+            const itemId = button.getAttribute("data-item-id") || button.getAttribute("data-product-id");
+            if (itemId) {
+              try {
+                const { default: EnhancedFavoritesManager } = await import("./EnhancedFavoritesManager");
+                const currentUser = JSON.parse(localStorage.getItem("currentUser") || "null");
+
+                if (currentUser?.id) {
+                  await EnhancedFavoritesManager.toggleFavorite(currentUser.id, itemId, {
+                    x: (e as MouseEvent).clientX,
+                    y: (e as MouseEvent).clientY,
+                    buttonElement: button as HTMLElement,
+                    page: window.location.pathname,
+                  });
+
+                  console.log(`✅ AI Enhanced: Fixed favorite button for ${itemId}`);
+                  fixed++;
+                }
+              } catch (error) {
+                console.error("Enhanced favorite fix error:", error);
+              }
+            }
+          });
+        }
+      });
+
+      console.log(`✅ AI Enhanced: Fixed ${fixed} favorite buttons`);
+      return fixed > 0;
+    } catch (error) {
+      console.error("Enhanced favorites fix failed:", error);
+      return false;
+    }
+  }
+
+  private async fixEnhancedShoppingCart(): Promise<boolean> {
+    try {
+      const cartButtons = document.querySelectorAll(
+        'button[class*="cart"], .cart-button, [data-cart], button:has(.shopping-cart)'
+      );
+
+      let fixed = 0;
+      cartButtons.forEach((button) => {
+        if (!button.hasAttribute("data-ai-enhanced")) {
+          button.setAttribute("data-ai-enhanced", "true");
+
+          button.addEventListener("click", async (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+
+            const card = button.closest("[data-item-id], [data-product-id], .product-card, .collection-card");
+            if (card) {
+              const itemId = card.getAttribute("data-item-id") || card.getAttribute("data-product-id");
+              const title = card.getAttribute("data-title") || card.querySelector("h3")?.textContent;
+
+              if (itemId && title) {
+                try {
+                  const { default: EnhancedShoppingCartService } = await import("./EnhancedShoppingCartService");
+
+                  EnhancedShoppingCartService.addToCart({
+                    id: itemId,
+                    name: title,
+                    price: 19.99,
+                    image: card.querySelector("img")?.src || "",
+                    category: card.getAttribute("data-category") || "general",
+                    sellerId: "shop",
+                    sellerName: "Shop",
+                  });
+
+                  console.log(`✅ AI Enhanced: Fixed cart button for ${title}`);
+                  fixed++;
+                } catch (error) {
+                  console.error("Enhanced cart fix error:", error);
+                }
+              }
+            }
+          });
+        }
+      });
+
+      console.log(`✅ AI Enhanced: Fixed ${fixed} cart buttons`);
+      return fixed > 0;
+    } catch (error) {
+      console.error("Enhanced cart fix failed:", error);
+      return false;
+    }
+  }
+
+  private async escalateToHumanReview(issue: UIIssue): Promise<void> {
+    const escalationData = {
+      issueId: issue.id,
+      type: issue.type,
+      description: issue.description,
+      location: issue.location,
+      attempts: this.fixAttempts.filter(a => a.issueId === issue.id),
+      timestamp: new Date().toISOString(),
+      priority: "high",
+    };
+
+    const escalations = JSON.parse(localStorage.getItem("ai_escalations") || "[]");
+    escalations.push(escalationData);
+    localStorage.setItem("ai_escalations", JSON.stringify(escalations));
+
+    this.adminNotifications.push(
+      `🚨 ESCALATED: ${issue.description} - requires human review`
+    );
+
+    console.log(`🚨 AI Escalation: Issue ${issue.id} escalated to human review`);
+  }
+}
+
 export default AIAutoFixService;
