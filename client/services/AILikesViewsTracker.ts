@@ -499,14 +499,21 @@ class AILikesViewsTracker {
   private async syncWithBackupAIs(): Promise<void> {
     try {
       // Send our current state to backup AI systems
-      await AICentralCommand.processCommand({
-        type: "SYNC_BACKUP_AIS",
-        payload: {
+      const central = AICentralCommand.getInstance();
+      await central.initialize();
+
+      await central.logToDatabase({
+        type: "communication",
+        agentId: "likes_views_tracker",
+        data: {
+          action: "sync_backup_ais",
           interactions: this.interactions.slice(-100), // Last 100 interactions
           productStats: Array.from(this.productStats.entries()),
           timestamp: new Date().toISOString(),
+          priority: "low"
         },
-        priority: "low",
+        metadata: {
+          page: window.location.pathname
         source: "likes_views_tracker",
         timestamp: new Date().toISOString(),
       });
