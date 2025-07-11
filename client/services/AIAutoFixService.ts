@@ -33,6 +33,11 @@ interface FixAttempt {
   success: boolean;
   changes: string[];
   rollbackData?: any;
+  method: string;
+  backupCreated: boolean;
+  collaboratingAIs: string[];
+  retryCount: number;
+  suggestedAlternatives: string[];
 }
 
 class AIAutoFixService {
@@ -43,6 +48,11 @@ class AIAutoFixService {
   private adminNotifications: string[] = [];
   private centralCommand: any = null;
   private agentId = "auto-fix-001";
+  private backupStorage: Map<string, any> = new Map();
+  private retryQueue: Map<string, number> = new Map();
+  private collaboratingAIs: Set<string> = new Set();
+  private maxRetries = 3;
+  private retryDelay = 2000;
 
   static getInstance(): AIAutoFixService {
     if (!AIAutoFixService.instance) {
