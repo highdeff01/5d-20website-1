@@ -348,6 +348,47 @@ const AIManagementHub: React.FC = () => {
               </Card>
             </div>
 
+            {/* AI Tools Quick Access */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center">
+                  <Brain className="w-5 h-5 mr-2 text-purple-600" />
+                  AI Tools Quick Access
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                  <Link to="/admin/ai-image-recognition">
+                    <Button
+                      variant="outline"
+                      className="w-full h-20 flex flex-col items-center justify-center hover:bg-purple-50 border-purple-200"
+                    >
+                      <Eye className="w-6 h-6 mb-2 text-purple-600" />
+                      <span className="text-sm">AI Image Recognition</span>
+                    </Button>
+                  </Link>
+                  <Link to="/admin/csv-matcher">
+                    <Button
+                      variant="outline"
+                      className="w-full h-20 flex flex-col items-center justify-center hover:bg-blue-50 border-blue-200"
+                    >
+                      <FileText className="w-6 h-6 mb-2 text-blue-600" />
+                      <span className="text-sm">CSV Image Matcher</span>
+                    </Button>
+                  </Link>
+                  <Link to="/admin/ai-content">
+                    <Button
+                      variant="outline"
+                      className="w-full h-20 flex flex-col items-center justify-center hover:bg-green-50 border-green-200"
+                    >
+                      <Settings className="w-6 h-6 mb-2 text-green-600" />
+                      <span className="text-sm">AI Content Management</span>
+                    </Button>
+                  </Link>
+                </div>
+              </CardContent>
+            </Card>
+
             {/* System Health Overview */}
             <Card>
               <CardHeader>
