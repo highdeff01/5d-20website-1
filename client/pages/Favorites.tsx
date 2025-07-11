@@ -339,16 +339,6 @@ const Favorites: React.FC = () => {
     }
   };
 
-  const handleAddToCart = (product: FavoriteProduct) => {
-    addToCart({
-      id: product.id,
-      name: product.name,
-      price: product.price,
-      image: product.image,
-      category: product.category,
-    });
-  };
-
   const handleQuickView = (product: FavoriteProduct) => {
     setSelectedProduct(product);
     setShowProductPopout(true);
