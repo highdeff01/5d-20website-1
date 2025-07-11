@@ -155,6 +155,9 @@ export function useUserAuth() {
 
   // Load data from localStorage on init
   useEffect(() => {
+    // Initialize storage manager first to prevent quota issues
+    initializeStorageManager();
+
     // Ensure admin account exists first
     ensureAdminAccount();
 
