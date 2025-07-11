@@ -668,7 +668,40 @@ class AIContentAnalyzer {
       this.analysisInterval = null;
     }
   }
+
+  // Static methods for backward compatibility
+  static async analyzeUserContent(
+    userId: string,
+    forceReanalysis: boolean = false,
+  ): Promise<ContentAnalysis[]> {
+    return aiContentAnalyzerInstance.analyzeUserContent(
+      userId,
+      forceReanalysis,
+    );
+  }
+
+  static getUserSuggestions(userId: string): AISuggestion[] {
+    return aiContentAnalyzerInstance.getUserSuggestions(userId);
+  }
+
+  static async applySuggestion(
+    suggestionId: string,
+    approved: boolean,
+  ): Promise<boolean> {
+    return aiContentAnalyzerInstance.applySuggestion(suggestionId, approved);
+  }
+
+  static getAnalysisHistory(): ContentAnalysis[] {
+    return aiContentAnalyzerInstance.getAnalysisHistory();
+  }
+
+  static getAllSuggestions(): AISuggestion[] {
+    return aiContentAnalyzerInstance.getAllSuggestions();
+  }
 }
 
+// Create singleton instance
+const aiContentAnalyzerInstance = new AIContentAnalyzer();
+
 // Export singleton instance
-export default new AIContentAnalyzer();
+export default aiContentAnalyzerInstance;
