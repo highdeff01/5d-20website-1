@@ -258,15 +258,6 @@ const Favorites: React.FC = () => {
     restored: [],
   });
 
-  const [activeTab, setActiveTab] = useState("favorite");
-  const [searchQuery, setSearchQuery] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState("all");
-  const [loading, setLoading] = useState(true);
-  const [aiStatus, setAIStatus] = useState<any>({});
-  const [syncStatus, setSyncStatus] = useState<any>({});
-  const [selectedProduct, setSelectedProduct] = useState<any>(null);
-  const [showProductPopout, setShowProductPopout] = useState(false);
-
   useEffect(() => {
     if (currentUser?.id) {
       loadFavorites();
