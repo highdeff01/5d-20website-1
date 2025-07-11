@@ -385,6 +385,15 @@ const AIManagementHub: React.FC = () => {
                       <span className="text-sm">AI Content Management</span>
                     </Button>
                   </Link>
+                  <Link to="/admin/navigation-analytics">
+                    <Button
+                      variant="outline"
+                      className="w-full h-20 flex flex-col items-center justify-center hover:bg-orange-50 border-orange-200"
+                    >
+                      <Activity className="w-6 h-6 mb-2 text-orange-600" />
+                      <span className="text-sm">Navigation Analytics</span>
+                    </Button>
+                  </Link>
                 </div>
               </CardContent>
             </Card>

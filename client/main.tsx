@@ -30,6 +30,7 @@ import CSVGenerator from "./pages/admin/CSVGenerator";
 import SimpleCSVDebugger from "./pages/admin/SimpleCSVDebugger";
 import CSVFilenameProcessor from "./pages/admin/CSVFilenameProcessor";
 import AIImageRecognition from "./pages/admin/AIImageRecognition";
+import NavigationAnalytics from "./pages/admin/NavigationAnalytics";
 import AIMessages from "./pages/admin/AIMessages";
 import AIContentManagement from "./pages/admin/AIContentManagement";
 import AnalyticsDashboard from "./pages/admin/AnalyticsDashboard";
@@ -69,6 +70,7 @@ import LiveCommunity from "./pages/LiveCommunity";
 import AIManagementHub from "./pages/AIManagementHub";
 import LiveModeToggle from "./components/LiveModeToggle";
 import SystemStatusNotification from "./components/SystemStatusNotification";
+import AINavigationToggle from "./components/AINavigationToggle";
 
 // Initialize services
 import AdminAccountService from "./services/AdminAccountService";
@@ -89,6 +91,7 @@ const App = () => (
         <Sonner />
         <LiveModeToggle />
         <SystemStatusNotification />
+        <AINavigationToggle />
         <BrowserRouter>
           <Routes>
             <Route path="/" element={<Index />} />
@@ -131,6 +134,10 @@ const App = () => (
             <Route
               path="/admin/ai-image-recognition"
               element={<AIImageRecognition />}
+            />
+            <Route
+              path="/admin/navigation-analytics"
+              element={<NavigationAnalytics />}
             />
             <Route path="/admin/monitoring" element={<MonitoringDashboard />} />
             <Route
