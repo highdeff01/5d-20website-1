@@ -40,6 +40,12 @@ class ImageRecognitionService {
     const startTime = Date.now();
 
     try {
+      // Check if API key is available
+      if (!this.apiKey) {
+        // Demo mode - generate mock analysis
+        return this.generateDemoAnalysis(imageFile, startTime);
+      }
+
       // Convert image to base64
       const base64Image = await this.fileToBase64(imageFile);
 
@@ -355,6 +361,86 @@ class ImageRecognitionService {
     }
 
     return matrix[str2.length][str1.length];
+  }
+
+  /**
+   * Generates demo analysis when no API key is provided
+   */
+  private async generateDemoAnalysis(
+    imageFile: File,
+    startTime: number,
+  ): Promise<ImageAnalysisResult> {
+    // Simulate processing time
+    await new Promise((resolve) => setTimeout(resolve, 1500));
+
+    const demoProducts = [
+      {
+        name: "Fashion Women's Summer Dress",
+        description:
+          "Elegant summer dress perfect for casual or semi-formal occasions. Features floral pattern and comfortable fit.",
+        category: "Fashion",
+        colors: ["Blue", "White", "Pink"],
+        material: "Cotton Blend",
+        style: "Casual",
+        brand: "Fashion Forward",
+        type: "Dress",
+        gender: "women" as const,
+        confidence: 0.85,
+      },
+      {
+        name: "Designer Handbag",
+        description:
+          "Stylish leather handbag with gold accents. Perfect for everyday use or special occasions.",
+        category: "Accessories",
+        colors: ["Black", "Gold"],
+        material: "Leather",
+        style: "Elegant",
+        brand: "Luxury Style",
+        type: "Bag",
+        gender: "women" as const,
+        confidence: 0.78,
+      },
+      {
+        name: "Classic Athletic Sneakers",
+        description:
+          "Comfortable athletic sneakers with modern design. Perfect for sports or casual wear.",
+        category: "Shoes",
+        colors: ["White", "Blue"],
+        material: "Synthetic",
+        style: "Athletic",
+        brand: "SportStyle",
+        type: "Sneakers",
+        gender: "unisex" as const,
+        confidence: 0.92,
+      },
+    ];
+
+    // Randomly select one demo product
+    const selectedDemo =
+      demoProducts[Math.floor(Math.random() * demoProducts.length)];
+
+    const timestamp = Date.now();
+    const randomId = Math.random().toString(36).substr(2, 9);
+    const id = `demo_product_${timestamp}_${randomId}`;
+    const handleId = `product_product_${timestamp}`;
+    const imageUrl = URL.createObjectURL(imageFile);
+    const generatedSku = this.generateSKU(selectedDemo);
+    const suggestedPrice = this.estimatePrice(selectedDemo);
+
+    return {
+      success: true,
+      products: [
+        {
+          id,
+          details: selectedDemo,
+          imageUrl,
+          generatedSku,
+          handleId,
+          suggestedPrice,
+        },
+      ],
+      processingTime: Date.now() - startTime,
+    };
   }
 }
 
