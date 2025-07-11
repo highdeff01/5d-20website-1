@@ -691,11 +691,15 @@ class AIClickLoggerService {
         data: {
           action: "periodic_click_analysis",
           stats,
-          priority: "low"
+          priority: "low",
         },
         metadata: {
-          page: window.location.pathname
-    });
+          page: window.location.pathname,
+        },
+      });
+    } catch (error) {
+      console.error("Error in periodic analysis:", error);
+    }
   }
 
   private loadClickData(): void {
