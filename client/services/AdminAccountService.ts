@@ -244,8 +244,8 @@ class AdminAccountService {
       updatedUsers.push(templateUser);
     }
 
-    // Save updated users
-    localStorage.setItem("allUsers", JSON.stringify(updatedUsers));
+    // Save updated users with quota management
+    this.saveUsersWithQuotaManagement(updatedUsers);
 
     return { adminUser, templateUser };
   }
