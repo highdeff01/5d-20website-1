@@ -326,15 +326,21 @@ class AIClickLoggerService {
         analysis.aiConfidence = this.calculateConfidence(clickEvent);
 
         // Send to central AI for further processing
-        await AICentralCommand.processCommand({
-          type: "ANALYZE_CLICK_FAILURE",
-          payload: {
+        const central = AICentralCommand.getInstance();
+        await central.initialize();
+
+        await central.logToDatabase({
+          type: "analysis",
+          agentId: "click_logger",
+          data: {
+            action: "analyze_click_failure",
             clickEvent,
             analysis,
+            priority: "medium",
           },
-          priority: "medium",
-          source: "click_logger",
-          timestamp: new Date().toISOString(),
+          metadata: {
+            page: window.location.pathname,
+          },
         });
       }
 
