@@ -29,6 +29,7 @@ import CSVImageMatcher from "./pages/admin/CSVImageMatcher";
 import CSVGenerator from "./pages/admin/CSVGenerator";
 import SimpleCSVDebugger from "./pages/admin/SimpleCSVDebugger";
 import CSVFilenameProcessor from "./pages/admin/CSVFilenameProcessor";
+import AIImageRecognition from "./pages/admin/AIImageRecognition";
 import AIMessages from "./pages/admin/AIMessages";
 import AIContentManagement from "./pages/admin/AIContentManagement";
 import AnalyticsDashboard from "./pages/admin/AnalyticsDashboard";
@@ -126,6 +127,10 @@ const App = () => (
             <Route
               path="/admin/csv-filename"
               element={<CSVFilenameProcessor />}
+            />
+            <Route
+              path="/admin/ai-image-recognition"
+              element={<AIImageRecognition />}
             />
             <Route path="/admin/monitoring" element={<MonitoringDashboard />} />
             <Route
