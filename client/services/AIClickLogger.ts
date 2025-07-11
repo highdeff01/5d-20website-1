@@ -672,8 +672,8 @@ class AIClickLoggerService {
   }
 
   private startAnalysis(): void {
-    this.analysisInterval = setInterval(() => {
-      this.performPeriodicAnalysis();
+    this.analysisInterval = setInterval(async () => {
+      await this.performPeriodicAnalysis();
     }, 60000); // Every minute
   }
 
