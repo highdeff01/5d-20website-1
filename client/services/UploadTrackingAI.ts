@@ -3,7 +3,7 @@
  * Tracks all uploads, passes data to database AI, and coordinates with social profile monitoring
  */
 
-import { AICentralCommand } from "./AICentralCommand";
+import AICentralCommand from "./AICentralCommand";
 import { SocialProfileAI } from "./SocialProfileAI";
 
 export interface UploadEvent {
