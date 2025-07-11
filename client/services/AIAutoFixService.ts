@@ -742,15 +742,43 @@ ${issue.testResults ? `Test Results: ${issue.testResults.passed ? "✅ PASSED" :
     console.log("📢 AI Auto-Fix: Admin notification sent:", notification);
   }
 
-  async applyFix(issueId: string): Promise<boolean> {
+  async applyFix(
+    issueId: string,
+    method: string = "default",
+  ): Promise<boolean> {
     const issue = this.detectedIssues.get(issueId);
     if (!issue) {
       console.log("❌ AI Auto-Fix: Issue not found");
       return false;
     }
 
+    // Check retry count
+    const retryCount = this.retryQueue.get(issueId) || 0;
+    if (retryCount >= this.maxRetries) {
+      console.log(`⚠️ AI Auto-Fix: Max retries reached for issue ${issueId}`);
+      await this.escalateToHumanReview(issue);
+      return false;
+    }
+
     try {
-      console.log(`🔧 AI Auto-Fix: Applying fix for ${issueId}`);
+      console.log(
+        `🔧 AI Auto-Fix: Applying fix for ${issueId} (attempt ${retryCount + 1}/${this.maxRetries}, method: ${method})`,
+      );
+
+      // Create backup using the new backup system
+      const { default: AIAutoFixBackupSystem } = await import(
+        "./AIAutoFixBackupSystem"
+      );
+      const backupSystem = AIAutoFixBackupSystem.getInstance();
+      const backupId = await backupSystem.createBackup(issueId, method);
+
+      // Notify other AIs about backup
+      await backupSystem.notifyCollaboratingAIs({
+        type: "backup_created",
+        issueId,
+        backupId,
+        method,
+      });
 
       // Auto-approve if success probability is high and tests passed
       if (issue.successProbability > 85 && issue.testResults?.passed) {
@@ -758,23 +786,39 @@ ${issue.testResults ? `Test Results: ${issue.testResults.passed ? "✅ PASSED" :
         console.log("✨ AI Auto-Fix: Auto-approved high-confidence fix");
       }
 
-      // Apply the appropriate fix based on issue type
+      // Apply the appropriate fix based on issue type and method
       let success = false;
       const changes: string[] = [];
+      const suggestedAlternatives: string[] = [];
 
-      switch (issue.type) {
-        case "missing_component":
-          success = await this.addMissingComponent(issue);
-          changes.push("Added missing component");
-          break;
-        case "broken_functionality":
-          success = await this.fixBrokenFunctionality(issue);
-          changes.push("Fixed broken functionality");
-          break;
-        case "data_loading":
-          success = await this.fixDataLoading(issue);
-          changes.push("Fixed data loading issue");
-          break;
+      // Try enhanced methods first for higher success rate
+      if (method === "enhanced") {
+        success = await this.applyEnhancedFix(issue);
+      } else if (method === "collaborative") {
+        success = await this.applyCollaborativeFix(issue);
+      } else {
+        // Default method
+        switch (issue.type) {
+          case "missing_component":
+            success = await this.addMissingComponent(issue);
+            changes.push("Added missing component");
+            break;
+          case "broken_functionality":
+            success = await this.fixBrokenFunctionality(issue);
+            changes.push("Fixed broken functionality");
+            break;
+          case "data_loading":
+            success = await this.fixDataLoading(issue);
+            changes.push("Fixed data loading issue");
+            break;
+        }
+      }
+
+      if (!success && retryCount < this.maxRetries - 1) {
+        // Generate alternative methods for retry
+        suggestedAlternatives.push(
+          ...backupSystem.generateAlternativeMethods(issue),
+        );
       }
 
       const attempt: FixAttempt = {
