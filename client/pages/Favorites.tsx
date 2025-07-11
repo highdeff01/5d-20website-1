@@ -339,11 +339,6 @@ const Favorites: React.FC = () => {
     }
   };
 
-  const handleQuickView = (product: FavoriteProduct) => {
-    setSelectedProduct(product);
-    setShowProductPopout(true);
-  };
-
   const getFilteredProducts = (products: FavoriteProduct[]) => {
     return products.filter((product) => {
       const matchesSearch = product.name
