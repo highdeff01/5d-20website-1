@@ -79,7 +79,31 @@ const AIImageRecognition: React.FC = () => {
           </Card>
         </div>
 
-        {/* Usage Information */}
+        {/* API Key Status & Usage Information */}
+        {!process.env.NEXT_PUBLIC_OPENAI_API_KEY ? (
+          <Alert variant="destructive">
+            <Info className="h-4 w-4" />
+            <AlertDescription>
+              <strong>Demo Mode Active:</strong> OpenAI API key not configured.
+              The tool will generate sample product data for testing. To enable
+              real AI analysis, add your OpenAI API key to the{" "}
+              <code className="bg-gray-100 px-1 rounded">
+                NEXT_PUBLIC_OPENAI_API_KEY
+              </code>{" "}
+              environment variable.
+            </AlertDescription>
+          </Alert>
+        ) : (
+          <Alert>
+            <Info className="h-4 w-4" />
+            <AlertDescription>
+              <strong>AI Analysis Active:</strong> OpenAI API configured. Upload
+              product images to get real AI-powered analysis with detailed
+              product information, automatic SKU generation, and CSV export.
+            </AlertDescription>
+          </Alert>
+        )}
+
         <Alert>
           <Info className="h-4 w-4" />
           <AlertDescription>
