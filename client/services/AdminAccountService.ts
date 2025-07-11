@@ -251,6 +251,214 @@ class AdminAccountService {
   }
 
   /**
+   * Save users with localStorage quota management
+   */
+  private saveUsersWithQuotaManagement(users: any[]): void {
+    try {
+      // First, try to clean up old data
+      this.cleanupOldData();
+
+      // Try to save the users
+      const usersJson = JSON.stringify(users);
+      localStorage.setItem("allUsers", usersJson);
+
+      console.log(`✅ Saved ${users.length} users to localStorage`);
+    } catch (error) {
+      if (error.name === "QuotaExceededError") {
+        console.warn("📦 localStorage quota exceeded, implementing cleanup...");
+
+        // More aggressive cleanup
+        this.aggressiveCleanup();
+
+        try {
+          // Try saving a reduced dataset
+          const reducedUsers = this.reduceUserData(users);
+          const reducedJson = JSON.stringify(reducedUsers);
+          localStorage.setItem("allUsers", reducedJson);
+
+          console.log(
+            `✅ Saved ${reducedUsers.length} reduced users after cleanup`,
+          );
+        } catch (secondError) {
+          console.error("��� Still unable to save after cleanup:", secondError);
+
+          // Last resort: save only essential users
+          this.saveEssentialUsersOnly(users);
+        }
+      } else {
+        console.error("Error saving users:", error);
+        throw error;
+      }
+    }
+  }
+
+  /**
+   * Clean up old data from localStorage
+   */
+  private cleanupOldData(): void {
+    const keysToClean = [
+      "ai-central-database",
+      "ai-autofix-notifications",
+      "guestUploads",
+      "shopping-cart",
+      "userFavorites",
+      "products",
+      "clickEvents",
+      "aiClickEvents",
+      "interactions",
+      "productStats",
+    ];
+
+    let cleanedCount = 0;
+
+    keysToClean.forEach((key) => {
+      try {
+        const data = localStorage.getItem(key);
+        if (data) {
+          const parsed = JSON.parse(data);
+
+          // If it's an array, keep only recent items
+          if (Array.isArray(parsed)) {
+            if (parsed.length > 100) {
+              const reduced = parsed.slice(-50); // Keep last 50 items
+              localStorage.setItem(key, JSON.stringify(reduced));
+              cleanedCount += parsed.length - reduced.length;
+            }
+          }
+          // If it's an object with timestamp, check if it's old
+          else if (parsed.timestamp) {
+            const age = Date.now() - new Date(parsed.timestamp).getTime();
+            if (age > 7 * 24 * 60 * 60 * 1000) {
+              // Older than 7 days
+              localStorage.removeItem(key);
+              cleanedCount++;
+            }
+          }
+        }
+      } catch (error) {
+        // If parsing fails, remove the corrupt data
+        localStorage.removeItem(key);
+        cleanedCount++;
+      }
+    });
+
+    if (cleanedCount > 0) {
+      console.log(`🧹 Cleaned up ${cleanedCount} old localStorage items`);
+    }
+  }
+
+  /**
+   * Aggressive cleanup when quota is exceeded
+   */
+  private aggressiveCleanup(): void {
+    console.log("🔥 Performing aggressive localStorage cleanup...");
+
+    // Remove all non-essential data
+    const essentialKeys = ["user", "allUsers", "isSignedIn"];
+    const allKeys = Object.keys(localStorage);
+
+    let removedCount = 0;
+    allKeys.forEach((key) => {
+      if (!essentialKeys.includes(key)) {
+        localStorage.removeItem(key);
+        removedCount++;
+      }
+    });
+
+    console.log(`🔥 Removed ${removedCount} non-essential localStorage items`);
+  }
+
+  /**
+   * Reduce user data size by removing non-essential fields
+   */
+  private reduceUserData(users: any[]): any[] {
+    return users.map((user) => ({
+      id: user.id,
+      name: user.name,
+      email: user.email,
+      isAdmin: user.isAdmin,
+      verified: user.verified,
+      status: user.status,
+      joinDate: user.joinDate,
+      // Remove large fields like favorites, purchase history, etc.
+    }));
+  }
+
+  /**
+   * Save only essential users (admin accounts)
+   */
+  private saveEssentialUsersOnly(users: any[]): void {
+    try {
+      // Keep only admin users and essential accounts
+      const essentialUsers = users.filter(
+        (user) =>
+          user.isAdmin ||
+          user.email === "haynes.d1993@yahoo.com" ||
+          user.email === "template@example.com",
+      );
+
+      const essentialJson = JSON.stringify(essentialUsers);
+      localStorage.setItem("allUsers", essentialJson);
+
+      console.log(
+        `⚠️ Saved only ${essentialUsers.length} essential users due to quota limits`,
+      );
+    } catch (error) {
+      console.error("❌ Failed to save even essential users:", error);
+
+      // Complete fallback - create minimal admin user
+      const minimalAdmin = [
+        {
+          id: "admin-001",
+          name: "Dan Haynes",
+          email: "haynes.d1993@yahoo.com",
+          isAdmin: true,
+          verified: true,
+          status: "active",
+          joinDate: new Date().toISOString(),
+        },
+      ];
+
+      try {
+        localStorage.setItem("allUsers", JSON.stringify(minimalAdmin));
+        console.log("💾 Saved minimal admin user as fallback");
+      } catch (finalError) {
+        console.error("💥 Complete localStorage failure:", finalError);
+      }
+    }
+  }
+
+  /**
+   * Get localStorage usage statistics
+   */
+  public getStorageStats(): {
+    used: number;
+    available: number;
+    percentage: number;
+    items: number;
+  } {
+    let totalSize = 0;
+    let itemCount = 0;
+
+    for (let key in localStorage) {
+      if (localStorage.hasOwnProperty(key)) {
+        totalSize += localStorage[key].length + key.length;
+        itemCount++;
+      }
+    }
+
+    // Rough estimate of localStorage limit (5MB in most browsers)
+    const limit = 5 * 1024 * 1024;
+
+    return {
+      used: totalSize,
+      available: limit - totalSize,
+      percentage: (totalSize / limit) * 100,
+      items: itemCount,
+    };
+  }
+
+  /**
    * Validate admin login
    */
   public validateAdminLogin(
