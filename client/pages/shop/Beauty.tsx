@@ -12,14 +12,96 @@ import {
   Star,
 } from "lucide-react";
 import { Link } from "react-router-dom";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import ProductPopout from "@/components/ProductPopout";
 import { useShoppingCart } from "@/hooks/useShoppingCart";
+import { useUserAuth } from "@/hooks/useUserAuth";
+import EnhancedFavoritesManager from "@/services/EnhancedFavoritesManager";
 
 export default function Beauty() {
   const [selectedProduct, setSelectedProduct] = useState<any>(null);
   const [showProductPopout, setShowProductPopout] = useState(false);
+  const [favoriteStates, setFavoriteStates] = useState<Record<string, boolean>>(
+    {},
+  );
+  const [notifications, setNotifications] = useState<string[]>([]);
   const { addToCart } = useShoppingCart();
+  const { user } = useUserAuth();
+
+  useEffect(() => {
+    if (user?.id) {
+      initializeFavorites();
+    }
+  }, [user]);
+
+  const initializeFavorites = async () => {
+    if (!user?.id) return;
+
+    try {
+      const userFavorites = await EnhancedFavoritesManager.getUserFavorites(
+        user.id,
+      );
+      const favoriteStates: Record<string, boolean> = {};
+
+      if (Array.isArray(userFavorites)) {
+        userFavorites.forEach((fav) => {
+          favoriteStates[fav.itemId] = true;
+        });
+      }
+
+      setFavoriteStates(favoriteStates);
+    } catch (error) {
+      console.error("Error loading favorites:", error);
+    }
+  };
+
+  const handleToggleFavorite = async (
+    productId: string,
+    event?: React.MouseEvent,
+  ) => {
+    if (event) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+
+    if (!user?.id) {
+      setNotifications((prev) => [...prev, "Please sign in to add favorites!"]);
+      setTimeout(() => setNotifications((prev) => prev.slice(1)), 3000);
+      return;
+    }
+
+    try {
+      const result = await EnhancedFavoritesManager.toggleFavorite(
+        user.id,
+        productId,
+        event
+          ? {
+              x: event.clientX,
+              y: event.clientY,
+              buttonElement: event.currentTarget as HTMLElement,
+              page: window.location.pathname,
+            }
+          : undefined,
+      );
+
+      if (result.success) {
+        setFavoriteStates((prev) => ({
+          ...prev,
+          [productId]: result.newState,
+        }));
+
+        setNotifications((prev) => [
+          ...prev,
+          result.newState ? "Added to favorites! ❤️" : "Removed from favorites",
+        ]);
+        setTimeout(() => setNotifications((prev) => prev.slice(1)), 3000);
+      }
+    } catch (error) {
+      console.error("Error toggling favorite:", error);
+      setNotifications((prev) => [...prev, "Error updating favorites"]);
+      setTimeout(() => setNotifications((prev) => prev.slice(1)), 3000);
+    }
+  };
 
   const handleProductView = (product: any) => {
     const productData = {
@@ -330,14 +412,28 @@ export default function Beauty() {
                     <Button
                       size="sm"
                       variant="secondary"
-                      className="h-8 w-8 p-0"
+                      className={`h-8 w-8 p-0 transition-all ${
+                        favoriteStates[product.id]
+                          ? "bg-red-100 hover:bg-red-200"
+                          : "bg-white/90 hover:bg-white"
+                      }`}
+                      onClick={(e) => handleToggleFavorite(product.id, e)}
+                      data-item-id={product.id}
+                      data-category="beauty"
                     >
-                      <Heart className="w-4 h-4" />
+                      <Heart
+                        className={`w-4 h-4 ${
+                          favoriteStates[product.id]
+                            ? "fill-red-500 text-red-500"
+                            : "text-gray-600"
+                        }`}
+                      />
                     </Button>
                     <Button
                       size="sm"
                       variant="secondary"
                       className="h-8 w-8 p-0"
+                      onClick={() => handleProductView(product)}
                     >
                       <Eye className="w-4 h-4" />
                     </Button>
@@ -392,6 +488,20 @@ export default function Beauty() {
           </div>
         </div>
       </section>
+
+      {/* Notifications */}
+      {notifications.length > 0 && (
+        <div className="fixed top-20 right-6 z-50 space-y-2">
+          {notifications.map((notification, index) => (
+            <div
+              key={index}
+              className="bg-white border border-gray-200 rounded-lg shadow-lg p-3 text-sm animate-in slide-in-from-right"
+            >
+              {notification}
+            </div>
+          ))}
+        </div>
+      )}
 
       {/* Product Popout */}
       <ProductPopout
