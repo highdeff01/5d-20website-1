@@ -3,7 +3,7 @@
  * Each account gets its own AI to manage data and send requests to main AIs
  */
 
-import { AICentralCommand } from "./AICentralCommand";
+import AICentralCommand from "./AICentralCommand";
 
 export interface PersonalAIInstance {
   userId: string;
