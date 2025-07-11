@@ -1406,7 +1406,7 @@ ${issue.testResults ? `Test Results: ${issue.testResults.passed ? "✅ PASSED" :
       successProbability: 60,
     });
   }
-}
+  }
 
   // Enhanced AI Methods
   private async applyEnhancedFix(issue: UIIssue): Promise<boolean> {
