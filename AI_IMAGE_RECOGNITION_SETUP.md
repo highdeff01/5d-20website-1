@@ -36,7 +36,7 @@ Create or edit your `.env` file in the project root:
 
 ```env
 # Add your OpenAI API key for real AI analysis
-NEXT_PUBLIC_OPENAI_API_KEY=sk-proj-your-actual-api-key-here
+VITE_OPENAI_API_KEY=sk-proj-your-actual-api-key-here
 
 # Get your API key from: https://platform.openai.com/api-keys
 ```
