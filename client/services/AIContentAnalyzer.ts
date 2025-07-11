@@ -661,6 +661,16 @@ class AIContentAnalyzer {
     }
   }
 
+  // Get all suggestions across all users
+  getAllSuggestions(): AISuggestion[] {
+    return [...this.suggestions];
+  }
+
+  // Get analysis history
+  getAnalysisHistory(): ContentAnalysis[] {
+    return [...this.analysisHistory];
+  }
+
   // Cleanup
   destroy(): void {
     if (this.analysisInterval) {
