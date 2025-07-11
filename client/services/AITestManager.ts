@@ -4,7 +4,7 @@
  * Ensures all systems are functioning properly
  */
 
-import { AICentralCommand } from "./AICentralCommand";
+import AICentralCommand from "./AICentralCommand";
 import { aiLikesViewsTracker } from "./AILikesViewsTracker";
 import { AIClickLogger } from "./AIClickLogger";
 import { AdvancedEngagementCalculator } from "./AdvancedEngagementCalculator";
