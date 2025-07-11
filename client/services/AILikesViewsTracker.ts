@@ -454,10 +454,20 @@ class AILikesViewsTracker {
     };
 
     try {
-      await AICentralCommand.reportHealthStatus(
-        "likes_views_tracker",
-        healthData,
-      );
+      const central = AICentralCommand.getInstance();
+      await central.initialize();
+
+      await central.logToDatabase({
+        type: "communication",
+        agentId: "likes_views_tracker",
+        data: {
+          action: "health_report",
+          health: healthData,
+        },
+        metadata: {
+          page: window.location.pathname,
+        },
+      });
     } catch (error) {
       console.error("Error reporting health status:", error);
     }
