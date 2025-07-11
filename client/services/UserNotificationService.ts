@@ -454,7 +454,53 @@ class UserNotificationService {
       this.notifyListeners();
     }
   }
+
+  // Static methods for backward compatibility
+  static createSystemNotification(
+    userId: string,
+    title: string,
+    message: string,
+    priority: "low" | "medium" | "high" | "urgent" = "medium",
+    data?: any,
+    expiresAt?: string,
+  ): void {
+    userNotificationServiceInstance.createSystemNotification(
+      userId,
+      title,
+      message,
+      priority,
+      data,
+      expiresAt,
+    );
+  }
+
+  static getUserNotifications(userId: string): UserNotification[] {
+    return userNotificationServiceInstance.getUserNotifications(userId);
+  }
+
+  static handleNotificationAction(
+    notificationId: string,
+    actionId: string,
+  ): Promise<boolean> {
+    return userNotificationServiceInstance.handleNotificationAction(
+      notificationId,
+      actionId,
+    );
+  }
+
+  static markAsRead(notificationId: string): void {
+    userNotificationServiceInstance.markAsRead(notificationId);
+  }
+
+  static subscribe(
+    callback: (notifications: UserNotification[]) => void,
+  ): () => void {
+    return userNotificationServiceInstance.subscribe(callback);
+  }
 }
 
+// Create singleton instance
+const userNotificationServiceInstance = new UserNotificationService();
+
 // Export singleton instance
-export default new UserNotificationService();
+export default userNotificationServiceInstance;
