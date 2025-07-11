@@ -314,11 +314,11 @@ class AILikesViewsTracker {
         data: {
           action: "update_product_stats",
           interaction,
-          priority: "high"
+          priority: "high",
         },
         metadata: {
-          page: window.location.pathname
-        }
+          page: window.location.pathname,
+        },
       });
 
       // Also update across all similar products
@@ -330,12 +330,11 @@ class AILikesViewsTracker {
           productName: interaction.productName,
           actionType: interaction.action,
           userId: interaction.userId,
-          priority: "medium"
+          priority: "medium",
         },
         metadata: {
-          page: window.location.pathname
-        }
-        timestamp: new Date().toISOString(),
+          page: window.location.pathname,
+        },
       });
     } catch (error) {
       console.error("Error notifying AI for update:", error);
