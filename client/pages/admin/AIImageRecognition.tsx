@@ -80,7 +80,7 @@ const AIImageRecognition: React.FC = () => {
         </div>
 
         {/* API Key Status & Usage Information */}
-        {!process.env.NEXT_PUBLIC_OPENAI_API_KEY ? (
+        {!import.meta.env.VITE_OPENAI_API_KEY ? (
           <Alert variant="destructive">
             <Info className="h-4 w-4" />
             <AlertDescription>
@@ -88,7 +88,7 @@ const AIImageRecognition: React.FC = () => {
               The tool will generate sample product data for testing. To enable
               real AI analysis, add your OpenAI API key to the{" "}
               <code className="bg-gray-100 px-1 rounded">
-                NEXT_PUBLIC_OPENAI_API_KEY
+                VITE_OPENAI_API_KEY
               </code>{" "}
               environment variable.
             </AlertDescription>

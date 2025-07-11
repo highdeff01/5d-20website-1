@@ -33,7 +33,7 @@ class ImageRecognitionService {
   private baseUrl = "https://api.openai.com/v1/chat/completions";
 
   constructor() {
-    this.apiKey = process.env.NEXT_PUBLIC_OPENAI_API_KEY || "";
+    this.apiKey = import.meta.env.VITE_OPENAI_API_KEY || "";
   }
 
   async analyzeImage(imageFile: File): Promise<ImageAnalysisResult> {
