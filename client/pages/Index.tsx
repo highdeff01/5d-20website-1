@@ -121,8 +121,23 @@ function Index() {
   };
 
   const handleBuyNow = (product: any) => {
-    addToCart(product);
-    setShowPaymentModal(true);
+    // Add to cart using enhanced service
+    const productData = {
+      id: product.id,
+      name: product.name,
+      price: product.price,
+      image: product.image,
+      category: product.category || "general",
+      sellerId: product.sellerId || "shop",
+      sellerName: product.sellerName || "Shop",
+    };
+
+    handleAddToCart(productData);
+
+    // Navigate to checkout
+    setTimeout(() => {
+      window.location.href = "/cart";
+    }, 500);
   };
 
   const handleToggleFavorite = (productId: string, sellerId?: string) => {
