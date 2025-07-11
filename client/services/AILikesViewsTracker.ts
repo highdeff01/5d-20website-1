@@ -3,7 +3,7 @@
  * Handles real-time likes/views with AI database updates and cross-platform synchronization
  */
 
-import { AICentralCommand } from "./AICentralCommand";
+import AICentralCommand from "./AICentralCommand";
 import { AIClickLogger } from "./AIClickLogger";
 
 export interface ProductInteraction {
