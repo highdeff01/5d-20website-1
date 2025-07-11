@@ -429,7 +429,7 @@ class AILikesViewsTracker {
   /**
    * Perform AI health check
    */
-  private performAIHealthCheck(): void {
+  private async performAIHealthCheck(): Promise<void> {
     const healthData = {
       totalInteractions: this.interactions.length,
       totalProducts: this.productStats.size,
@@ -437,7 +437,14 @@ class AILikesViewsTracker {
       systemStatus: "active",
     };
 
-    AICentralCommand.reportHealthStatus("likes_views_tracker", healthData);
+    try {
+      await AICentralCommand.reportHealthStatus(
+        "likes_views_tracker",
+        healthData,
+      );
+    } catch (error) {
+      console.error("Error reporting health status:", error);
+    }
   }
 
   /**
