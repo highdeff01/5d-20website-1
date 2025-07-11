@@ -44,6 +44,7 @@ import LiveValidationStatus from "../components/LiveValidationStatus";
 import AIAutoFixService from "../services/AIAutoFixService";
 import AIAutoFixNotifications from "../components/AIAutoFixNotifications";
 import AICollaborationStatus from "../components/AICollaborationStatus";
+import MobilePreviewControls from "../components/MobilePreviewControls";
 
 interface Collection {
   id: string;
@@ -604,7 +605,7 @@ const Collections: React.FC = () => {
 
   const handleAddToCart = async (product: any) => {
     try {
-      console.log(`🛒 Adding to cart:`, product);
+      console.log(`���� Adding to cart:`, product);
 
       // Use the correct method signature
       const notification = EnhancedShoppingCartService.addToCart({
@@ -1290,6 +1291,9 @@ const Collections: React.FC = () => {
           </Button>
         </Link>
       </div>
+
+      {/* Mobile Preview Controls */}
+      <MobilePreviewControls />
 
       {/* Product Popout */}
       {showProductPopout && selectedProduct && (
