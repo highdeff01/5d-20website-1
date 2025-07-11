@@ -433,9 +433,14 @@ class AILikesViewsTracker {
 
         if (lastKnownPrice !== null && lastKnownPrice !== product.price) {
           // Price changed - notify AI system
-          await AICentralCommand.processCommand({
-            type: "PRICE_CHANGE_DETECTED",
-            payload: {
+          const central = AICentralCommand.getInstance();
+          await central.initialize();
+
+          await central.logToDatabase({
+            type: "detection",
+            agentId: "likes_views_tracker",
+            data: {
+              action: "price_change_detected",
               productId: product.id,
               productName: product.name,
               oldPrice: lastKnownPrice,
