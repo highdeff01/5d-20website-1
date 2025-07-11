@@ -3,7 +3,7 @@
  * Tracks user social profiles, monitors likes, votes, favorites, bids, and suspicious activity
  */
 
-import { AICentralCommand } from "./AICentralCommand";
+import AICentralCommand from "./AICentralCommand";
 
 export interface SocialProfile {
   userId: string;
