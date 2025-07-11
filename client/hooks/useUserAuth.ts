@@ -214,6 +214,21 @@ export function useUserAuth() {
     localStorage.setItem("allSales", JSON.stringify(allSales));
   }, [allSales]);
 
+  const initializeStorageManager = async () => {
+    try {
+      const { default: LocalStorageManager } = await import(
+        "../services/LocalStorageManager"
+      );
+      const storageManager = LocalStorageManager.getInstance();
+      storageManager.initialize();
+
+      // Log current usage for debugging
+      console.log(storageManager.getUsageReport());
+    } catch (error) {
+      console.error("Error initializing storage manager:", error);
+    }
+  };
+
   const signUp = useCallback(
     (
       name: string,
