@@ -303,25 +303,38 @@ class AILikesViewsTracker {
     interaction: ProductInteraction,
   ): Promise<void> {
     try {
-      // Send to central AI command system
-      await AICentralCommand.processCommand({
-        type: "UPDATE_PRODUCT_STATS",
-        payload: interaction,
-        priority: "high",
-        source: "likes_views_tracker",
-        timestamp: new Date().toISOString(),
+      // Get Central Command instance
+      const central = AICentralCommand.getInstance();
+      await central.initialize();
+
+      // Send to central AI command system via instance
+      await central.logToDatabase({
+        type: "communication",
+        agentId: "likes_views_tracker",
+        data: {
+          action: "update_product_stats",
+          interaction,
+          priority: "high"
+        },
+        metadata: {
+          page: window.location.pathname
+        }
       });
 
       // Also update across all similar products
-      await AICentralCommand.processCommand({
-        type: "UPDATE_SIMILAR_PRODUCTS",
-        payload: {
+      await central.logToDatabase({
+        type: "communication",
+        agentId: "likes_views_tracker",
+        data: {
+          action: "update_similar_products",
           productName: interaction.productName,
-          action: interaction.action,
+          actionType: interaction.action,
           userId: interaction.userId,
+          priority: "medium"
         },
-        priority: "medium",
-        source: "likes_views_tracker",
+        metadata: {
+          page: window.location.pathname
+        }
         timestamp: new Date().toISOString(),
       });
     } catch (error) {
