@@ -3,7 +3,7 @@
  * Tracks all button clicks and interactions across the site for AI analysis
  */
 
-import { AICentralCommand } from "./AICentralCommand";
+import AICentralCommand from "./AICentralCommand";
 
 export interface ClickEvent {
   id: string;
