@@ -76,6 +76,8 @@ import AINavigationToggle from "./components/AINavigationToggle";
 import AdminAccountService from "./services/AdminAccountService";
 import LiveAIOfferMonitoring from "./services/LiveAIOfferMonitoring";
 import "./services/InitializeAdmin"; // Force admin account creation
+import "./services/AIUserInputPrompt"; // Initialize AI User Input Prompt system
+import "./services/AIFixStatusManager"; // Initialize AI Fix Status Manager
 
 // Auto-initialize services
 AdminAccountService; // This will create the head admin account

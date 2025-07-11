@@ -245,6 +245,9 @@ class AINavigationWatcher {
           altKey: event.altKey,
         },
       });
+
+      // Check if this is a potentially problematic click
+      this.checkForProblematicClick(target);
     };
 
     document.addEventListener("click", clickHandler, true);
@@ -253,6 +256,44 @@ class AINavigationWatcher {
       event: "click",
       handler: clickHandler,
     });
+  }
+
+  // Check for clicks that might need user input
+  private async checkForProblematicClick(target: HTMLElement): Promise<void> {
+    const problematicSelectors = [
+      "button[disabled]",
+      ".message-button",
+      ".chat-button",
+      ".send-button",
+      ".apply-fix",
+      ".ai-chat",
+      'form button[type="submit"]',
+      '[data-action="apply-fix"]',
+    ];
+
+    const isProblematic = problematicSelectors.some((selector) => {
+      try {
+        return target.matches(selector) || target.closest(selector);
+      } catch {
+        return false;
+      }
+    });
+
+    if (isProblematic) {
+      // Import AI User Input Prompt service dynamically
+      try {
+        const { default: AIUserInputPrompt } = await import(
+          "./AIUserInputPrompt"
+        );
+
+        // Wait a moment to see if the expected action occurs
+        setTimeout(() => {
+          // The AI User Input Prompt service will handle the detection and prompting
+        }, 1500);
+      } catch (error) {
+        console.warn("Failed to load AI User Input Prompt service:", error);
+      }
+    }
   }
 
   // Track form submissions
