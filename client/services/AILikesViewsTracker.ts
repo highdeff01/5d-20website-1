@@ -104,11 +104,26 @@ class AILikesViewsTracker {
       return true;
     } catch (error) {
       console.error("Error tracking like:", error);
-      AICentralCommand.reportError("like_tracking_failed", {
-        productId,
-        userId,
-        error: error.message,
-      });
+      const central = AICentralCommand.getInstance();
+      central
+        .initialize()
+        .then(() => {
+          central.logToDatabase({
+            type: "error",
+            agentId: "likes_views_tracker",
+            data: {
+              action: "like_tracking_failed",
+              productId,
+              userId,
+              error: error.message,
+            },
+            metadata: {
+              page: window.location.pathname,
+              severity: "medium",
+            },
+          });
+        })
+        .catch(console.error);
       return false;
     }
   }
