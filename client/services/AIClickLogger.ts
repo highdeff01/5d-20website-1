@@ -677,16 +677,24 @@ class AIClickLoggerService {
     }, 60000); // Every minute
   }
 
-  private performPeriodicAnalysis(): void {
-    const stats = this.getOverallStats();
+  private async performPeriodicAnalysis(): Promise<void> {
+    try {
+      const stats = this.getOverallStats();
 
-    // Send periodic report to AI system
-    AICentralCommand.processCommand({
-      type: "PERIODIC_CLICK_ANALYSIS",
-      payload: stats,
-      priority: "low",
-      source: "click_logger",
-      timestamp: new Date().toISOString(),
+      // Send periodic report to AI system
+      const central = AICentralCommand.getInstance();
+      await central.initialize();
+
+      await central.logToDatabase({
+        type: "communication",
+        agentId: "click_logger",
+        data: {
+          action: "periodic_click_analysis",
+          stats,
+          priority: "low"
+        },
+        metadata: {
+          page: window.location.pathname
     });
   }
 
