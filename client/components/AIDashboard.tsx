@@ -29,7 +29,7 @@ import {
   Bell,
 } from "lucide-react";
 import { aiLikesViewsTracker } from "@/services/AILikesViewsTracker";
-import { AICentralCommand } from "@/services/AICentralCommand";
+import AICentralCommand from "@/services/AICentralCommand";
 import { AIClickLogger } from "@/services/AIClickLogger";
 
 interface AIDashboardProps {
