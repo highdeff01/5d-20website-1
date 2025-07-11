@@ -374,9 +374,13 @@ class AILikesViewsTracker {
    */
   private startAIMonitoring(): void {
     // Monitor every 10 seconds
-    this.aiUpdateInterval = setInterval(() => {
-      this.performAIHealthCheck();
-      this.syncWithBackupAIs();
+    this.aiUpdateInterval = setInterval(async () => {
+      try {
+        await this.performAIHealthCheck();
+        await this.syncWithBackupAIs();
+      } catch (error) {
+        console.error("Error in AI monitoring cycle:", error);
+      }
     }, 10000);
   }
 
