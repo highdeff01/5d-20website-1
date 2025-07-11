@@ -4,7 +4,7 @@
  * Supports custom code input in multiple languages
  */
 
-import { AICentralCommand } from "./AICentralCommand";
+import AICentralCommand from "./AICentralCommand";
 import { AITestManager } from "./AITestManager";
 
 export interface ChatCommand {
