@@ -4,7 +4,7 @@
  * Detects wrong likes/views and corrects them automatically
  */
 
-import { AICentralCommand } from "./AICentralCommand";
+import AICentralCommand from "./AICentralCommand";
 import { AdvancedEngagementCalculator } from "./AdvancedEngagementCalculator";
 
 export interface PageValidationResult {
