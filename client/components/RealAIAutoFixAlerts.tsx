@@ -1192,14 +1192,58 @@ const RealAIAutoFixAlerts: React.FC = () => {
                 <Button
                   size="sm"
                   variant="outline"
-                  onClick={() => {
-                    console.log("🧪 Testing click monitoring system");
-                    // This should trigger click monitoring
-                    initializeSampleData();
+                  onClick={async () => {
+                    console.log("🧪 Testing comprehensive AI workflow");
+                    setIsAnalyzing(true);
+                    try {
+                      // Create a comprehensive test task
+                      await AICoordinationEngine.submitTask({
+                        title: `AI Workflow Test ${new Date().toLocaleTimeString()}`,
+                        description:
+                          "Comprehensive AI workflow test including research, strategy formation, collaboration, execution, and loop variations",
+                        type: "major",
+                        category: "analysis",
+                        priority: "high",
+                        targetPage: window.location.pathname,
+                        requirements: [
+                          "Test AI response time",
+                          "Demonstrate research phase",
+                          "Show strategy formation",
+                          "Execute with other AIs",
+                          "Test loop variations",
+                          "Save best strategies",
+                        ],
+                        successCriteria: [
+                          "AI responds within 5s",
+                          "Research completed",
+                          "Strategy formed",
+                          "Execution attempted",
+                          "Loop variations tested",
+                          "Best strategy saved",
+                        ],
+                        requesterId: "comprehensive-test",
+                        metadata: {
+                          testType: "comprehensive_workflow",
+                          enableLooping: true,
+                          strategyVariations: 3,
+                          saveSuccessfulStrategies: true,
+                        },
+                      });
+                      loadData();
+                    } catch (error) {
+                      console.error("Test failed:", error);
+                    } finally {
+                      setIsAnalyzing(false);
+                    }
                   }}
                   className="w-full text-xs"
+                  disabled={isAnalyzing}
                 >
-                  <Zap className="h-3 w-3 mr-1" />
+                  {isAnalyzing ? (
+                    <RefreshCw className="h-3 w-3 mr-1 animate-spin" />
+                  ) : (
+                    <Zap className="h-3 w-3 mr-1" />
+                  )}
                   Test AI Response
                 </Button>
                 <Button
