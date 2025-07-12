@@ -83,6 +83,8 @@ import "./services/AICoordinationEngine"; // Initialize AI Coordination Engine
 import "./services/AICentralCommand"; // Initialize AI Central Command with main AI controller
 import "./services/UserInteractionTracker"; // Initialize User Interaction Tracker
 import "./services/AccountFeaturesMapper"; // Initialize Account Features Mapper
+import "./services/StrategyExecutionMonitor"; // Initialize Strategy Execution Monitor AI
+import "./services/PatternRecognitionAI"; // Initialize Pattern Recognition AI
 
 // Auto-initialize services
 AdminAccountService; // This will create the head admin account
