@@ -133,7 +133,7 @@ class AICentralCommand {
 
     this.screenshotInterval = setInterval(async () => {
       await this.captureAndAnalyzeScreen();
-    }, 30000); // Reduced frequency: Screenshot every 30 seconds
+    }, 10000); // Increased frequency: Screenshot every 10 seconds for better monitoring
 
     console.log(
       "📸 Screenshot Monitor: Started continuous visual monitoring (30s intervals)",
@@ -168,10 +168,18 @@ class AICentralCommand {
         const analysis = await this.analyzeScreenshot(imageData);
         this.screenshotQueue.push(analysis);
 
-        // Keep only last 5 screenshots to save memory
-        if (this.screenshotQueue.length > 5) {
-          this.screenshotQueue = this.screenshotQueue.slice(-5);
+        // Keep more screenshots for better analysis (increased from 5 to 20)
+        if (this.screenshotQueue.length > 20) {
+          this.screenshotQueue = this.screenshotQueue.slice(-20);
         }
+
+        // Log screenshot count for debugging
+        console.log(
+          `📸 Screenshot ${this.screenshotQueue.length}/20 stored, OCR: ${this.ocrEnabled ? "ON" : "OFF"}`,
+        );
+
+        // Store screenshot data for other AIs to access
+        this.saveScreenshotToDatabase(analysis);
 
         // Only process critical issues to prevent task spam
         const criticalIssues = analysis.detectedIssues.filter(
