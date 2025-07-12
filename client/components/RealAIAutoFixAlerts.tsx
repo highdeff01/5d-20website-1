@@ -1411,7 +1411,7 @@ const RealAIAutoFixAlerts: React.FC = () => {
       ...suggestion,
       id:
         suggestion.id ||
-        `user_suggestion_${index}_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
+        `user_suggestion_${index}_${performance.now()}_${Math.random().toString(36).substr(2, 9)}`,
       type: "user_suggestion",
       source: "user",
     }));
