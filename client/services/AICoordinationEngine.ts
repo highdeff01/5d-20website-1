@@ -580,8 +580,24 @@ class AICoordinationEngine {
 
   // Phase 5: Execution
   private queueForExecution(taskId: string): void {
+    // Prevent queue overflow
+    if (this.executionQueue.length >= 10) {
+      console.warn(
+        `⚠️ Execution queue full (${this.executionQueue.length} tasks), completing task immediately`,
+      );
+      // Complete the task immediately to prevent queue buildup
+      this.taskDatabase.completeTask(taskId, "Queue was full, task skipped", {
+        duration: 0,
+        stepsCompleted: 0,
+        stepsTotal: 0,
+      });
+      return;
+    }
+
     this.executionQueue.push(taskId);
-    console.log(`📤 AICoordinator: Queued task ${taskId} for execution`);
+    console.log(
+      `📤 AICoordinator: Queued task ${taskId} for execution (${this.executionQueue.length} in queue)`,
+    );
   }
 
   private startExecutionLoop(): void {
