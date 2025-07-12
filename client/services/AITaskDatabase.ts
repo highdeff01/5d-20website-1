@@ -490,7 +490,7 @@ class AITaskDatabase {
     };
 
     this.methods.set(methodId, methodData);
-    this.saveDatabase();
+    this.scheduleSave();
 
     console.log(`📚 AITaskDB: Added method ${methodData.name} to library`);
     return methodId;
@@ -533,7 +533,7 @@ class AITaskDatabase {
     method.successRate = totalSuccesses / method.usageCount;
     method.updatedAt = new Date().toISOString();
 
-    this.saveDatabase();
+    this.scheduleSave();
   }
 
   // Code Snippets Management
@@ -550,7 +550,7 @@ class AITaskDatabase {
     };
 
     this.codeSnippets.set(snippetId, codeSnippet);
-    this.saveDatabase();
+    this.scheduleSave();
 
     return snippetId;
   }
@@ -1035,10 +1035,10 @@ class AITaskDatabase {
   }
 
   private startPeriodicSave(): void {
-    // Save every 30 seconds
+    // Save every 2 minutes (reduced frequency)
     setInterval(() => {
-      this.saveDatabase();
-    }, 30000);
+      this.scheduleSave();
+    }, 120000);
 
     // Also save on page visibility change and beforeunload
     document.addEventListener("visibilitychange", () => {
