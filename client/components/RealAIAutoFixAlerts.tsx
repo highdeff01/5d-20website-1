@@ -545,14 +545,56 @@ const RealAIAutoFixAlerts: React.FC = () => {
       case "failed":
         return "bg-red-100 text-red-800";
       case "in_progress":
+      case "researching":
+      case "strategizing":
+      case "executing":
         return "bg-blue-100 text-blue-800";
       case "assigned":
         return "bg-purple-100 text-purple-800";
+      case "testing":
+        return "bg-orange-100 text-orange-800";
+      case "retrying":
+        return "bg-yellow-100 text-yellow-800";
       case "pending":
         return "bg-yellow-100 text-yellow-800";
       default:
         return "bg-gray-100 text-gray-800";
     }
+  };
+
+  const getTaskStatusDisplay = (status: string) => {
+    switch (status) {
+      case "in_progress":
+        return "In Progress";
+      case "researching":
+        return "Researching";
+      case "strategizing":
+        return "Strategizing";
+      case "executing":
+        return "Executing";
+      case "testing":
+        return "Testing";
+      case "retrying":
+        return "Retrying";
+      default:
+        return status.charAt(0).toUpperCase() + status.slice(1);
+    }
+  };
+
+  const getCurrentWorkflowStage = (task: any) => {
+    // Determine current workflow stage based on task data
+    if (task.strategies.length === 0) return "Initial Analysis";
+    if (task.strategies.length > 0 && task.executionPlan.length === 0)
+      return "Strategy Formation";
+    if (
+      task.executionPlan.length > 0 &&
+      !task.executionPlan.some((step: any) => step.status === "executing")
+    )
+      return "Preparing Execution";
+    if (task.executionPlan.some((step: any) => step.status === "executing"))
+      return "Executing Solution";
+    if (task.attempts.length > 0) return "Testing & Validation";
+    return "Processing";
   };
 
   const getTaskStatusIcon = (status: string) => {
