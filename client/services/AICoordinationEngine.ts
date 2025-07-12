@@ -1023,7 +1023,7 @@ class AICoordinationEngine {
     }
 
     if (criteria.includes("element enabled") && task.targetElement) {
-      const elements = document.querySelectorAll(task.targetElement);
+      const elements = safeQuerySelectorAll(task.targetElement);
       return Array.from(elements).every(
         (el) => !(el as HTMLButtonElement).disabled,
       );
