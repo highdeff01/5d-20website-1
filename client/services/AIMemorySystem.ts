@@ -345,16 +345,38 @@ class AIMemorySystemService {
 
       request.onupgradeneeded = () => {
         const db = request.result;
-        if (!db.objectStoreNames.contains(storeName)) {
-          db.createObjectStore(storeName);
+        // Create both object stores during upgrade
+        if (!db.objectStoreNames.contains("ai_memory_contexts")) {
+          db.createObjectStore("ai_memory_contexts");
+        }
+        if (!db.objectStoreNames.contains("ai_conversation_history")) {
+          db.createObjectStore("ai_conversation_history");
         }
       };
 
       request.onsuccess = () => {
         const db = request.result;
-        const transaction = db.transaction([storeName], "readwrite");
-        const store = transaction.objectStore(storeName);
-        store.put(data, "data");
+
+        // Check if the store exists before creating transaction
+        if (!db.objectStoreNames.contains(storeName)) {
+          console.warn(`Object store ${storeName} does not exist`);
+          return;
+        }
+
+        try {
+          const transaction = db.transaction([storeName], "readwrite");
+          const store = transaction.objectStore(storeName);
+          store.put(data, "data");
+        } catch (transactionError) {
+          console.error(
+            `Failed to create transaction for ${storeName}:`,
+            transactionError,
+          );
+        }
+      };
+
+      request.onerror = () => {
+        console.error("Failed to open IndexedDB:", request.error);
       };
     } catch (error) {
       console.error("IndexedDB save failed:", error);
