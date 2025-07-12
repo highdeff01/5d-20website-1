@@ -632,11 +632,16 @@ class PatternRecognitionAIService {
 
       // Text similarity
       if (pattern.features.text && imageData.text) {
-        const textSimilarity = this.calculateTextSimilarity(
-          imageData.text,
-          pattern.features.text,
-        );
-        similarity += textSimilarity * 0.3;
+        try {
+          const textSimilarity = this.calculateTextSimilarity(
+            imageData.text,
+            pattern.features.text,
+          );
+          similarity += textSimilarity * 0.3;
+        } catch (error) {
+          console.warn("Text similarity calculation failed:", error);
+          // Skip text similarity if it fails
+        }
       }
 
       resolve(Math.min(similarity, 1.0));
