@@ -1458,7 +1458,7 @@ const RealAIAutoFixAlerts: React.FC = () => {
     emptyButtons.forEach((button, index) => {
       if (!button.textContent?.trim() && !button.querySelector("svg, img")) {
         alerts.push({
-          id: `empty_button_${index}`,
+          id: `empty_button_${index}_${performance.now()}`,
           type: "missing_element",
           severity: "high",
           title: "Empty Button Detected",
