@@ -1095,6 +1095,101 @@ class AICentralCommand {
       console.error("Legacy database logging error:", error);
     }
   }
+
+  // Legacy compatibility method for creating tasks
+  async createTask(taskData: any): Promise<string> {
+    try {
+      console.log(
+        `🔄 AICentralCommand: Creating legacy task ${taskData.title || "Untitled"}`,
+      );
+
+      // Convert legacy task data to new format
+      const taskRequest = {
+        title: taskData.title || taskData.description || "Legacy Task",
+        description: taskData.description || taskData.title || "",
+        type:
+          taskData.severity === "critical"
+            ? ("major" as const)
+            : ("minor" as const),
+        category: this.inferCategoryFromLegacyTask(taskData),
+        priority: taskData.severity || ("medium" as const),
+        targetPage: window.location.pathname,
+        targetElement: taskData.element || taskData.selector,
+        requirements: taskData.requirements || [
+          taskData.suggestedFix || "Fix the detected issue",
+        ],
+        successCriteria: taskData.successCriteria || [
+          "Issue resolved",
+          "Element functioning correctly",
+        ],
+        requesterId: "legacy-service",
+      };
+
+      // Use coordination engine to submit the task
+      const taskId = await this.coordinationEngine.submitTask(taskRequest);
+
+      this.sendMainAIUpdate({
+        type: "task-assignment",
+        message: `Legacy task created: ${taskRequest.title}`,
+        priority: taskRequest.priority,
+        data: { taskId, originalData: taskData },
+        source: "legacy-compatibility",
+      });
+
+      return taskId;
+    } catch (error) {
+      console.error("Legacy task creation error:", error);
+      throw new Error(`Failed to create legacy task: ${error.message}`);
+    }
+  }
+
+  private inferCategoryFromLegacyTask(
+    taskData: any,
+  ):
+    | "fix"
+    | "enhancement"
+    | "monitoring"
+    | "analysis"
+    | "research"
+    | "optimization" {
+    const description = (
+      taskData.description ||
+      taskData.title ||
+      ""
+    ).toLowerCase();
+
+    if (
+      description.includes("fix") ||
+      description.includes("error") ||
+      description.includes("broken")
+    ) {
+      return "fix";
+    }
+    if (description.includes("enhance") || description.includes("improve")) {
+      return "enhancement";
+    }
+    if (description.includes("monitor") || description.includes("watch")) {
+      return "monitoring";
+    }
+    if (description.includes("analyze") || description.includes("check")) {
+      return "analysis";
+    }
+    if (
+      description.includes("research") ||
+      description.includes("investigate")
+    ) {
+      return "research";
+    }
+    if (
+      description.includes("optimize") ||
+      description.includes("performance")
+    ) {
+      return "optimization";
+    }
+
+    // Default to fix for most legacy tasks
+    return "fix";
+  }
 }
 
 // Export both instance and class for compatibility
