@@ -3336,15 +3336,17 @@ const RealAIAutoFixAlerts: React.FC = () => {
                 <div className="mt-2 pt-2 border-t">
                   <p className="text-xs text-gray-600 mb-1">Specialties:</p>
                   <div className="flex flex-wrap gap-1">
-                    {agent.specialties.slice(0, 3).map((specialty) => (
-                      <Badge
-                        key={specialty}
-                        variant="outline"
-                        className="text-xs"
-                      >
-                        {specialty}
-                      </Badge>
-                    ))}
+                    {agent.specialties
+                      .slice(0, 3)
+                      .map((specialty, specialtyIndex) => (
+                        <Badge
+                          key={`${agent.id}-specialty-${specialtyIndex}-${specialty}`}
+                          variant="outline"
+                          className="text-xs"
+                        >
+                          {specialty}
+                        </Badge>
+                      ))}
                   </div>
                 </div>
               </Card>
