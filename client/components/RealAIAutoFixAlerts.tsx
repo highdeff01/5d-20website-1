@@ -1213,6 +1213,85 @@ const RealAIAutoFixAlerts: React.FC = () => {
               </Card>
             )}
 
+            {/* All Detected Issues */}
+            {latestScreenshot && latestScreenshot.detectedIssues.length > 0 && (
+              <Card>
+                <CardHeader className="pb-2">
+                  <CardTitle className="text-sm flex items-center justify-between">
+                    All Detected Issues
+                    <Badge variant="outline" className="text-xs">
+                      {latestScreenshot.detectedIssues.length} Total
+                    </Badge>
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="max-h-64 overflow-y-auto space-y-3">
+                  {latestScreenshot.detectedIssues.map((issue, index) => (
+                    <div key={index} className="border rounded p-3 space-y-2">
+                      <div className="flex items-center justify-between">
+                        <span className="font-medium text-xs text-gray-900">
+                          {issue.type.replace(/-/g, " ").toUpperCase()}
+                        </span>
+                        <Badge
+                          variant={
+                            issue.severity === "critical"
+                              ? "destructive"
+                              : issue.severity === "high"
+                                ? "destructive"
+                                : issue.severity === "medium"
+                                  ? "default"
+                                  : "secondary"
+                          }
+                          className="text-xs"
+                        >
+                          {issue.severity}
+                        </Badge>
+                      </div>
+                      <p className="text-xs text-gray-600">
+                        {issue.description}
+                      </p>
+                      <div className="text-xs">
+                        <span className="text-gray-500">Element:</span>
+                        <code className="ml-1 bg-gray-100 px-1 rounded">
+                          {issue.element}
+                        </code>
+                      </div>
+                      <div className="text-xs">
+                        <span className="text-gray-500">Fix:</span>
+                        <span className="ml-1">{issue.suggestedFix}</span>
+                      </div>
+                      {issue.autoFixable && (
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          className="text-xs w-full"
+                          onClick={() => {
+                            // Create auto-fix task
+                            setNewTaskData({
+                              title: `Auto-fix: ${issue.type}`,
+                              description: issue.description,
+                              type: "minor",
+                              category: "fix",
+                              priority:
+                                issue.severity === "critical"
+                                  ? "critical"
+                                  : "high",
+                              requirements: `Fix ${issue.type}: ${issue.description}`,
+                              successCriteria: `${issue.suggestedFix} completed successfully`,
+                              targetElement: issue.element,
+                            });
+                            setActiveTab("create");
+                          }}
+                        >
+                          <Zap className="h-3 w-3 mr-1" />
+                          Auto-Fix This Issue
+                        </Button>
+                      )}
+                    </div>
+                  ))}
+                </CardContent>
+              </Card>
+            )}
+
             {/* Screenshot History */}
             <Card>
               <CardHeader className="pb-2">
