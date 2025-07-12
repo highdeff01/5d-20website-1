@@ -83,6 +83,11 @@ const RealAIAutoFixAlerts: React.FC = () => {
     loadCentralData();
     loadEnhancedData();
 
+    // Initialize with sample data if empty
+    setTimeout(() => {
+      initializeSampleData();
+    }, 2000);
+
     // Faster updates for better real-time feel (respect pin state)
     const interval = setInterval(() => {
       if (!isPinned) {
@@ -150,6 +155,44 @@ const RealAIAutoFixAlerts: React.FC = () => {
       setSolutionPreviews(previews);
     } catch (error) {
       console.error("Failed to load enhanced screenshot data:", error);
+    }
+  };
+
+  const initializeSampleData = async () => {
+    try {
+      // Check if we need to initialize with sample data
+      if (tasks.length === 0 && agents.length === 0) {
+        console.log("🚀 Initializing AI system with sample data...");
+
+        // Create a sample task to show system is working
+        await AICoordinationEngine.submitTask({
+          title: "System Health Check",
+          description: "Verify all AI systems are functioning correctly",
+          type: "minor",
+          category: "monitoring",
+          priority: "medium",
+          targetPage: window.location.pathname,
+          requirements: [
+            "Check system status",
+            "Verify AI agents",
+            "Monitor performance",
+          ],
+          successCriteria: [
+            "All systems operational",
+            "Agents responsive",
+            "No critical errors",
+          ],
+          requesterId: "system-init",
+        });
+
+        // Force refresh to show the new data
+        setTimeout(() => {
+          loadData();
+          loadCentralData();
+        }, 1000);
+      }
+    } catch (error) {
+      console.error("Failed to initialize sample data:", error);
     }
   };
 
