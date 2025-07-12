@@ -1715,35 +1715,21 @@ const RealAIAutoFixAlerts: React.FC = () => {
       <div className="fixed bottom-20 left-4 z-50">
         <Button
           onClick={() => setIsVisible(true)}
-          className={`shadow-lg transition-all ${
-            criticalUpdatesCount > 0
-              ? "bg-red-600 hover:bg-red-700 animate-pulse"
-              : activeTasksCount > 0 || detectedIssuesCount > 0
-                ? "bg-blue-600 hover:bg-blue-700"
-                : "bg-purple-600 hover:bg-purple-700"
-          } text-white`}
+          className="shadow-lg transition-all bg-green-600 hover:bg-green-700 text-white border-2 border-green-400"
         >
-          <Bot className="h-4 w-4 mr-2" />
-          AI Control
+          <div className="w-3 h-3 rounded-full bg-green-300 animate-pulse shadow-lg mr-2"></div>
+          AI Control Center
           <div className="flex gap-1 ml-2">
-            <Badge
-              className={`text-white text-xs ${isSystemActive ? "bg-green-500" : "bg-red-500"}`}
-            >
-              {isSystemActive ? "Live" : "Offline"}
+            <Badge className="bg-green-500 text-white text-xs">✅ Live</Badge>
+            <Badge className="bg-blue-500 text-white text-xs">
+              🤖 {activeAIsCount} AIs
             </Badge>
-            {tasks.length > 0 && (
-              <Badge className="bg-purple-500 text-white text-xs">
-                {tasks.length} tasks
-              </Badge>
-            )}
-            {activeTasksCount > 0 && (
-              <Badge className="bg-blue-500 text-white text-xs">
-                {activeTasksCount} active
-              </Badge>
-            )}
+            <Badge className="bg-purple-500 text-white text-xs">
+              📋 {activeTasksCount} Tasks
+            </Badge>
             {criticalUpdatesCount > 0 && (
               <Badge className="bg-red-500 text-white text-xs animate-pulse">
-                {criticalUpdatesCount}!
+                🚨 {criticalUpdatesCount}!
               </Badge>
             )}
             {detectedIssuesCount > 0 && (
