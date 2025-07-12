@@ -443,7 +443,7 @@ class AITaskDatabase {
     this.logTaskAction(taskId, "strategy_added", "Strategy proposed", {
       strategy: taskStrategy,
     });
-    this.saveDatabase();
+    this.scheduleSave();
 
     return true;
   }
@@ -468,7 +468,7 @@ class AITaskDatabase {
     strategy.score =
       (approvals - rejections) / Math.max(strategy.votes.length, 1);
 
-    this.saveDatabase();
+    this.scheduleSave();
     return true;
   }
 
