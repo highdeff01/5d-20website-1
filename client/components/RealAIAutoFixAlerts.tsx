@@ -1934,197 +1934,223 @@ const RealAIAutoFixAlerts: React.FC = () => {
                 <p className="text-sm">No tasks yet</p>
               </div>
             ) : (
-              tasks.map((task) => (
-                <Card
-                  key={task.id}
-                  className={`p-3 transition-all hover:shadow-md ${
-                    task.status === "failed"
-                      ? "border-red-200 bg-red-50"
-                      : task.status === "completed"
-                        ? "border-green-200 bg-green-50"
-                        : task.status === "in_progress"
-                          ? "border-blue-200 bg-blue-50"
-                          : ""
-                  }`}
-                >
-                  <div className="flex items-start justify-between mb-2">
-                    <div className="flex-1">
-                      <div className="flex items-center gap-2 mb-1">
-                        <h4 className="font-medium text-sm truncate">
-                          {task.title}
-                        </h4>
-                        <Badge
-                          className={`text-xs ${getPriorityColor(task.priority)}`}
-                        >
-                          {task.priority}
-                        </Badge>
-                      </div>
-                      <p className="text-xs text-gray-600 line-clamp-2">
-                        {task.description}
-                      </p>
-
-                      {/* Visual Preview */}
-                      {(() => {
-                        const preview = solutionPreviews.find(
-                          (p) => p.taskId === task.id,
-                        );
-                        const errorShot = errorScreenshots.find(
-                          (e) =>
-                            e.errorDescription.includes(task.title) ||
-                            e.errorType === task.category,
-                        );
-
-                        if (preview || errorShot) {
-                          return (
-                            <div className="mt-2 flex gap-2">
-                              {errorShot && (
-                                <div className="relative">
-                                  <img
-                                    src={errorShot.croppedImage}
-                                    alt="Error screenshot"
-                                    className="w-16 h-12 object-cover rounded border border-red-200"
-                                    title={`Error: ${errorShot.errorDescription}`}
-                                  />
-                                  <div className="absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full text-xs flex items-center justify-center text-white">
-                                    !
-                                  </div>
-                                </div>
-                              )}
-                              {preview && (
-                                <div className="relative">
-                                  <img
-                                    src={preview.mockupImage}
-                                    alt="Solution preview"
-                                    className="w-16 h-12 object-cover rounded border border-green-200"
-                                    title={`Solution: ${preview.description}`}
-                                  />
-                                  <div className="absolute -top-1 -right-1 w-3 h-3 bg-green-500 rounded-full text-xs flex items-center justify-center text-white">
-                                    ✓
-                                  </div>
-                                </div>
-                              )}
-                            </div>
-                          );
-                        }
-                        return null;
-                      })()}
-                    </div>
-                    <div className="flex items-center gap-1 ml-2">
-                      <Badge
-                        className={`text-xs ${getTaskStatusColor(task.status)}`}
-                      >
-                        {getTaskStatusIcon(task.status)}
-                        <span className="ml-1">
-                          {getTaskStatusDisplay(task.status)}
-                        </span>
-                      </Badge>
-                      {task.status === "in_progress" && (
-                        <div className="text-xs text-blue-600 mt-1">
-                          Stage: {getCurrentWorkflowStage(task)}
-                        </div>
-                      )}
-                      {task.status === "in_progress" && (
-                        <Button
-                          size="sm"
-                          variant="ghost"
-                          onClick={() => handleCancelTask(task.id)}
-                          className="h-6 w-6 p-0"
-                          title="Cancel Task"
-                        >
-                          <X className="h-3 w-3" />
-                        </Button>
-                      )}
-                      {task.status === "failed" && (
-                        <Button
-                          size="sm"
-                          variant="ghost"
-                          onClick={() => handleRetryTask(task.id)}
-                          className="h-6 w-6 p-0 text-blue-600 hover:text-blue-800"
-                          title="Retry Task"
-                        >
-                          <RefreshCw className="h-3 w-3" />
-                        </Button>
-                      )}
-                    </div>
-                  </div>
-
-                  <div className="flex items-center justify-between text-xs text-gray-500">
-                    <span>
-                      {task.category} • {task.type}
-                    </span>
-                    <span>
-                      {task.assignedTo.length} AI
-                      {task.assignedTo.length !== 1 ? "s" : ""}
-                    </span>
-                    <div className="flex gap-1">
-                      <select
-                        value={taskPriorities[task.id] || 5}
-                        onChange={(e) =>
-                          updateTaskPriority(task.id, parseInt(e.target.value))
-                        }
-                        className="h-6 text-xs border rounded px-1"
-                        title="Task Priority"
-                      >
-                        <option value={1}>P1 Critical</option>
-                        <option value={2}>P2 High</option>
-                        <option value={3}>P3 Medium</option>
-                        <option value={4}>P4 Low</option>
-                        <option value={5}>P5 Lowest</option>
-                      </select>
-                      <Button
-                        size="sm"
-                        variant="ghost"
-                        onClick={() => reanalyzeTask(task.id)}
-                        className="h-6 w-6 p-0 text-purple-600 hover:text-purple-800"
-                        title="Reanalyze & Continue Task"
-                        disabled={isAnalyzing}
-                      >
-                        {isAnalyzing ? (
-                          <RefreshCw className="h-3 w-3 animate-spin" />
-                        ) : (
-                          <Brain className="h-3 w-3" />
-                        )}
-                      </Button>
-                      <Button
-                        size="sm"
-                        variant="ghost"
-                        onClick={() => setSelectedTask(task)}
-                        className="h-6 w-6 p-0"
-                        title="View Details"
-                      >
-                        <Eye className="h-3 w-3" />
-                      </Button>
-                    </div>
-                  </div>
-
-                  {task.executionPlan.length > 0 && (
-                    <div className="mt-2 pt-2 border-t">
-                      <div className="text-xs font-medium mb-1">Progress:</div>
-                      <div className="space-y-1">
-                        {task.executionPlan.map((step, index) => (
-                          <div
-                            key={step.id}
-                            className="flex items-center gap-2 text-xs"
+              tasks
+                .filter((task) => {
+                  if (activeTab === "tasks-progress") {
+                    return [
+                      "in_progress",
+                      "assigned",
+                      "researching",
+                      "strategizing",
+                      "executing",
+                      "testing",
+                      "retrying",
+                    ].includes(task.status);
+                  } else if (activeTab === "tasks-completed") {
+                    return task.status === "completed";
+                  } else if (activeTab === "tasks-failed") {
+                    return task.status === "failed";
+                  }
+                  return true; // Show all for default "tasks" tab
+                })
+                .map((task) => (
+                  <Card
+                    key={task.id}
+                    className={`p-3 transition-all hover:shadow-md ${
+                      task.status === "failed"
+                        ? "border-red-200 bg-red-50"
+                        : task.status === "completed"
+                          ? "border-green-200 bg-green-50"
+                          : task.status === "in_progress"
+                            ? "border-blue-200 bg-blue-50"
+                            : ""
+                    }`}
+                  >
+                    <div className="flex items-start justify-between mb-2">
+                      <div className="flex-1">
+                        <div className="flex items-center gap-2 mb-1">
+                          <h4 className="font-medium text-sm truncate">
+                            {task.title}
+                          </h4>
+                          <Badge
+                            className={`text-xs ${getPriorityColor(task.priority)}`}
                           >
-                            <div
-                              className={`w-2 h-2 rounded-full ${
-                                step.status === "completed"
-                                  ? "bg-green-500"
-                                  : step.status === "executing"
-                                    ? "bg-blue-500"
-                                    : step.status === "failed"
-                                      ? "bg-red-500"
-                                      : "bg-gray-300"
-                              }`}
-                            />
-                            <span className="truncate">{step.description}</span>
+                            {task.priority}
+                          </Badge>
+                        </div>
+                        <p className="text-xs text-gray-600 line-clamp-2">
+                          {task.description}
+                        </p>
+
+                        {/* Visual Preview */}
+                        {(() => {
+                          const preview = solutionPreviews.find(
+                            (p) => p.taskId === task.id,
+                          );
+                          const errorShot = errorScreenshots.find(
+                            (e) =>
+                              e.errorDescription.includes(task.title) ||
+                              e.errorType === task.category,
+                          );
+
+                          if (preview || errorShot) {
+                            return (
+                              <div className="mt-2 flex gap-2">
+                                {errorShot && (
+                                  <div className="relative">
+                                    <img
+                                      src={errorShot.croppedImage}
+                                      alt="Error screenshot"
+                                      className="w-16 h-12 object-cover rounded border border-red-200"
+                                      title={`Error: ${errorShot.errorDescription}`}
+                                    />
+                                    <div className="absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full text-xs flex items-center justify-center text-white">
+                                      !
+                                    </div>
+                                  </div>
+                                )}
+                                {preview && (
+                                  <div className="relative">
+                                    <img
+                                      src={preview.mockupImage}
+                                      alt="Solution preview"
+                                      className="w-16 h-12 object-cover rounded border border-green-200"
+                                      title={`Solution: ${preview.description}`}
+                                    />
+                                    <div className="absolute -top-1 -right-1 w-3 h-3 bg-green-500 rounded-full text-xs flex items-center justify-center text-white">
+                                      ✓
+                                    </div>
+                                  </div>
+                                )}
+                              </div>
+                            );
+                          }
+                          return null;
+                        })()}
+                      </div>
+                      <div className="flex items-center gap-1 ml-2">
+                        <Badge
+                          className={`text-xs ${getTaskStatusColor(task.status)}`}
+                        >
+                          {getTaskStatusIcon(task.status)}
+                          <span className="ml-1">
+                            {getTaskStatusDisplay(task.status)}
+                          </span>
+                        </Badge>
+                        {task.status === "in_progress" && (
+                          <div className="text-xs text-blue-600 mt-1">
+                            Stage: {getCurrentWorkflowStage(task)}
                           </div>
-                        ))}
+                        )}
+                        {task.status === "in_progress" && (
+                          <Button
+                            size="sm"
+                            variant="ghost"
+                            onClick={() => handleCancelTask(task.id)}
+                            className="h-6 w-6 p-0"
+                            title="Cancel Task"
+                          >
+                            <X className="h-3 w-3" />
+                          </Button>
+                        )}
+                        {task.status === "failed" && (
+                          <Button
+                            size="sm"
+                            variant="ghost"
+                            onClick={() => handleRetryTask(task.id)}
+                            className="h-6 w-6 p-0 text-blue-600 hover:text-blue-800"
+                            title="Retry Task"
+                          >
+                            <RefreshCw className="h-3 w-3" />
+                          </Button>
+                        )}
                       </div>
                     </div>
-                  )}
-                </Card>
-              ))
+
+                    <div className="flex items-center justify-between text-xs text-gray-500">
+                      <span>
+                        {task.category} • {task.type}
+                      </span>
+                      <span>
+                        {task.assignedTo.length} AI
+                        {task.assignedTo.length !== 1 ? "s" : ""}
+                      </span>
+                      <div className="flex gap-1">
+                        <select
+                          value={taskPriorities[task.id] || 5}
+                          onChange={(e) =>
+                            updateTaskPriority(
+                              task.id,
+                              parseInt(e.target.value),
+                            )
+                          }
+                          className="h-6 text-xs border rounded px-1"
+                          title="Task Priority"
+                        >
+                          <option value={1}>P1 Critical</option>
+                          <option value={2}>P2 High</option>
+                          <option value={3}>P3 Medium</option>
+                          <option value={4}>P4 Low</option>
+                          <option value={5}>P5 Lowest</option>
+                        </select>
+                        <Button
+                          size="sm"
+                          variant="ghost"
+                          onClick={() => reanalyzeTask(task.id)}
+                          className="h-6 w-6 p-0 text-purple-600 hover:text-purple-800"
+                          title="Reanalyze & Continue Task"
+                          disabled={isAnalyzing}
+                        >
+                          {isAnalyzing ? (
+                            <RefreshCw className="h-3 w-3 animate-spin" />
+                          ) : (
+                            <Brain className="h-3 w-3" />
+                          )}
+                        </Button>
+                        <Button
+                          size="sm"
+                          variant="ghost"
+                          onClick={() => setSelectedTask(task)}
+                          className="h-6 w-6 p-0"
+                          title="View Details"
+                        >
+                          <Eye className="h-3 w-3" />
+                        </Button>
+                      </div>
+                    </div>
+
+                    {task.executionPlan.length > 0 && (
+                      <div className="mt-2 pt-2 border-t">
+                        <div className="text-xs font-medium mb-1">
+                          Progress:
+                        </div>
+                        <div className="space-y-1">
+                          {task.executionPlan.map((step, index) => (
+                            <div
+                              key={step.id}
+                              className="flex items-center gap-2 text-xs"
+                            >
+                              <div
+                                className={`w-2 h-2 rounded-full ${
+                                  step.status === "completed"
+                                    ? "bg-green-500"
+                                    : step.status === "executing"
+                                      ? "bg-blue-500"
+                                      : step.status === "failed"
+                                        ? "bg-red-500"
+                                        : "bg-gray-300"
+                                }`}
+                              />
+                              <span className="truncate">
+                                {step.description}
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </Card>
+                ))
             )}
           </TabsContent>
 
