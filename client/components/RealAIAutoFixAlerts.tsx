@@ -3851,7 +3851,10 @@ const RealAIAutoFixAlerts: React.FC = () => {
                 </CardHeader>
                 <CardContent className="max-h-64 overflow-y-auto space-y-3">
                   {latestScreenshot.detectedIssues.map((issue, index) => (
-                    <div key={index} className="border rounded p-3 space-y-2">
+                    <div
+                      key={`detected-issue-${index}-${issue.type}`}
+                      className="border rounded p-3 space-y-2"
+                    >
                       <div className="flex items-center justify-between">
                         <span className="font-medium text-xs text-gray-900">
                           {issue.type.replace(/-/g, " ").toUpperCase()}
