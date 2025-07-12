@@ -539,14 +539,14 @@ const RealAIAutoFixAlerts: React.FC = () => {
                   <CardHeader className="pb-2">
                     <CardTitle className="text-sm">Recent Activity</CardTitle>
                   </CardHeader>
-                  <CardContent className="space-y-2">
-                    {tasks.slice(0, 3).map((task) => (
+                  <CardContent className="space-y-2 max-h-32 overflow-y-auto">
+                    {tasks.slice(0, 10).map((task) => (
                       <div
                         key={task.id}
-                        className="flex items-center gap-2 text-xs"
+                        className="flex items-center gap-2 text-xs p-1 hover:bg-gray-50 rounded"
                       >
                         <div
-                          className={`w-2 h-2 rounded-full ${
+                          className={`w-2 h-2 rounded-full flex-shrink-0 ${
                             task.status === "completed"
                               ? "bg-green-500"
                               : task.status === "in_progress"
@@ -556,12 +556,19 @@ const RealAIAutoFixAlerts: React.FC = () => {
                                   : "bg-gray-400"
                           }`}
                         />
-                        <span className="flex-1 truncate">{task.title}</span>
-                        <span className="text-gray-500">
+                        <span className="flex-1 truncate" title={task.title}>
+                          {task.title}
+                        </span>
+                        <span className="text-gray-500 flex-shrink-0">
                           {task.actualTime || task.estimatedTime}min
                         </span>
                       </div>
                     ))}
+                    {tasks.length === 0 && (
+                      <div className="text-xs text-gray-500 text-center py-2">
+                        No recent activity
+                      </div>
+                    )}
                   </CardContent>
                 </Card>
               </>
