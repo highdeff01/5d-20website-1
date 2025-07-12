@@ -1666,33 +1666,83 @@ const RealAIAutoFixAlerts: React.FC = () => {
                         <span className="text-gray-500">Fix:</span>
                         <span className="ml-1">{issue.suggestedFix}</span>
                       </div>
-                      {issue.autoFixable && (
-                        <Button
-                          size="sm"
-                          variant="outline"
-                          className="text-xs w-full"
-                          onClick={() => {
-                            // Create auto-fix task
-                            setNewTaskData({
-                              title: `Auto-fix: ${issue.type}`,
-                              description: issue.description,
-                              type: "minor",
-                              category: "fix",
-                              priority:
-                                issue.severity === "critical"
-                                  ? "critical"
-                                  : "high",
-                              requirements: `Fix ${issue.type}: ${issue.description}`,
-                              successCriteria: `${issue.suggestedFix} completed successfully`,
-                              targetElement: issue.element,
-                            });
-                            setActiveTab("create");
-                          }}
-                        >
-                          <Zap className="h-3 w-3 mr-1" />
-                          Auto-Fix This Issue
-                        </Button>
-                      )}
+
+                      {/* AI Processing Status for this issue */}
+                      <div className="flex items-center justify-between pt-2 border-t">
+                        <div className="text-xs">
+                          <span className="text-gray-500">AI Status:</span>
+                          <span className="ml-1">
+                            {(() => {
+                              const relatedTask = tasks.find(
+                                (t) =>
+                                  t.targetElement === issue.element ||
+                                  t.title
+                                    .toLowerCase()
+                                    .includes(issue.type.toLowerCase()) ||
+                                  t.description
+                                    .toLowerCase()
+                                    .includes(issue.description.toLowerCase()),
+                              );
+                              if (relatedTask) {
+                                return (
+                                  <Badge
+                                    variant={
+                                      relatedTask.status === "completed"
+                                        ? "default"
+                                        : relatedTask.status === "in_progress"
+                                          ? "secondary"
+                                          : relatedTask.status === "failed"
+                                            ? "destructive"
+                                            : "outline"
+                                    }
+                                    className="text-xs"
+                                  >
+                                    {relatedTask.status === "in_progress"
+                                      ? "🤖 AI Working"
+                                      : relatedTask.status === "completed"
+                                        ? "✅ AI Fixed"
+                                        : relatedTask.status === "failed"
+                                          ? "❌ AI Failed"
+                                          : "⏳ Pending"}
+                                  </Badge>
+                                );
+                              }
+                              return (
+                                <span className="text-gray-400">
+                                  Not assigned to AI
+                                </span>
+                              );
+                            })()}
+                          </span>
+                        </div>
+                        {issue.autoFixable && (
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            className="text-xs"
+                            onClick={() => {
+                              // Create auto-fix task
+                              setNewTaskData({
+                                title: `Auto-fix: ${issue.type}`,
+                                description: issue.description,
+                                type: "minor",
+                                category: "fix",
+                                priority:
+                                  issue.severity === "critical"
+                                    ? "critical"
+                                    : "high",
+                                requirements: `Fix ${issue.type}: ${issue.description}`,
+                                successCriteria: `${issue.suggestedFix} completed successfully`,
+                                targetElement: issue.element,
+                              });
+                              setActiveTab("create");
+                            }}
+                          >
+                            <Zap className="h-3 w-3 mr-1" />
+                            Auto-Fix
+                          </Button>
+                        )}
+                      </div>
                     </div>
                   ))}
                 </CardContent>
