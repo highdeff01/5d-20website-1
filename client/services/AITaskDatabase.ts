@@ -943,6 +943,31 @@ class AITaskDatabase {
     });
 
     console.log(`🤖 AITaskDB: Initialized ${this.agents.size} AI agents`);
+
+    // Ensure at least one agent is available
+    this.ensureAgentAvailability();
+  }
+
+  private ensureAgentAvailability(): void {
+    const availableAgents = this.getAvailableAgents();
+
+    if (availableAgents.length === 0) {
+      console.log(
+        "⚠️ No available agents found, resetting all agents to available",
+      );
+      this.agents.forEach((agent) => {
+        agent.availability = "available";
+        agent.currentTasks = [];
+      });
+    }
+  }
+
+  // Public method to reset agent availability if needed
+  resetAgentAvailability(): void {
+    this.ensureAgentAvailability();
+    console.log(
+      `✅ Reset agent availability: ${this.getAvailableAgents().length} agents now available`,
+    );
   }
 
   private initializeMethodLibrary(): void {
