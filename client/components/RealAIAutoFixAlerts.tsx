@@ -161,6 +161,20 @@ const RealAIAutoFixAlerts: React.FC = () => {
     }
   };
 
+  const handleMarkUpdateHandled = (updateId: string) => {
+    AICentralCommand.markUpdateHandled(updateId);
+    setMainAIUpdates((prev) =>
+      prev.map((update) =>
+        update.id === updateId ? { ...update, handled: true } : update,
+      ),
+    );
+  };
+
+  const handleClearHandledUpdates = () => {
+    AICentralCommand.clearOldUpdates();
+    setMainAIUpdates((prev) => prev.filter((update) => !update.handled));
+  };
+
   const getTaskStatusColor = (status: string) => {
     switch (status) {
       case "completed":
