@@ -3305,8 +3305,11 @@ const RealAIAutoFixAlerts: React.FC = () => {
 
           {/* Agents Tab */}
           <TabsContent value="agents" className="p-4 space-y-3">
-            {agents.map((agent) => (
-              <Card key={agent.id} className="p-3">
+            {agents.map((agent, agentIndex) => (
+              <Card
+                key={`${componentId}-agent-${agent.id}-${agentIndex}`}
+                className="p-3"
+              >
                 <div className="flex items-center justify-between mb-2">
                   <div>
                     <h4 className="font-medium text-sm">{agent.name}</h4>
@@ -3466,7 +3469,7 @@ const RealAIAutoFixAlerts: React.FC = () => {
                       setTimeout(() => {
                         loadCentralData();
                         console.log(
-                          `��� OCR toggled successfully to: ${newState ? "ON" : "OFF"}`,
+                          `✅ OCR toggled successfully to: ${newState ? "ON" : "OFF"}`,
                         );
                       }, 200);
                     } catch (error) {
