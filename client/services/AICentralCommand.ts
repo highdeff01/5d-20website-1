@@ -2,6 +2,12 @@
 import AITaskDatabase, { AITask, AIAgent, TaskLog } from "./AITaskDatabase";
 import AICoordinationEngine from "./AICoordinationEngine";
 import EnhancedScreenshotService from "./EnhancedScreenshotService";
+import { recursiveMemorySystem } from "./RecursiveMemorySystem";
+import { featureValidationEngine } from "./FeatureValidationEngine";
+import { backendTestingSystem } from "./BackendTestingSystem";
+import { virtualTestCommunication } from "./VirtualTestCommunication";
+import { interactiveAIInterface } from "./InteractiveAIInterface";
+import { multiLayerCoordination } from "./MultiLayerCoordination";
 
 export interface AIKnowledgeBase {
   id: string;
