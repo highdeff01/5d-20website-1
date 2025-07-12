@@ -2996,9 +2996,9 @@ const RealAIAutoFixAlerts: React.FC = () => {
                   }
                   return true; // Show all for default "tasks" tab
                 })
-                .map((task) => (
+                .map((task, taskIndex) => (
                   <Card
-                    key={task.id}
+                    key={`${task.id}-live-${taskIndex}`}
                     className={`p-3 transition-all hover:shadow-md ${
                       task.status === "failed"
                         ? "border-red-200 bg-red-50"
