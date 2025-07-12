@@ -2364,6 +2364,22 @@ const RealAIAutoFixAlerts: React.FC = () => {
                         <Button
                           size="sm"
                           variant="ghost"
+                          onClick={() => {
+                            // Open AI chat for this task
+                            setSelectedTask(task);
+                            setCollaborationMessage(
+                              `Discuss task: ${task.title}`,
+                            );
+                            setActiveTab("dashboard"); // Switch to dashboard for AI chat
+                          }}
+                          className="h-6 w-6 p-0 text-blue-600 hover:text-blue-800"
+                          title="Chat with AI about this task"
+                        >
+                          <MessageSquare className="h-3 w-3" />
+                        </Button>
+                        <Button
+                          size="sm"
+                          variant="ghost"
                           onClick={() => setSelectedTask(task)}
                           className="h-6 w-6 p-0"
                           title="View Details"
