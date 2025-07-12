@@ -263,15 +263,52 @@ const RealAIAutoFixAlerts: React.FC = () => {
       <div className="flex items-center justify-between p-4 border-b">
         <div className="flex items-center gap-2">
           <Bot className="h-5 w-5 text-purple-600" />
-          <h3 className="font-semibold">AI Task System</h3>
-          {systemStats && (
-            <Badge variant="outline" className="text-xs">
-              {systemStats.database.tasks.total} tasks
-            </Badge>
-          )}
+          <h3 className="font-semibold">AI Control Center</h3>
+          <div className="flex gap-1">
+            {systemStats && (
+              <Badge variant="outline" className="text-xs">
+                {systemStats.database.tasks.total} tasks
+              </Badge>
+            )}
+            {centralStatus && (
+              <Badge
+                variant={centralStatus.isRunning ? "default" : "secondary"}
+                className="text-xs"
+              >
+                {centralStatus.isRunning ? "Live" : "Offline"}
+              </Badge>
+            )}
+            {mainAIUpdates.filter(
+              (u) => u.priority === "critical" && !u.handled,
+            ).length > 0 && (
+              <Badge variant="destructive" className="text-xs animate-pulse">
+                {
+                  mainAIUpdates.filter(
+                    (u) => u.priority === "critical" && !u.handled,
+                  ).length
+                }{" "}
+                Critical
+              </Badge>
+            )}
+          </div>
         </div>
         <div className="flex items-center gap-2">
-          <Button variant="ghost" size="sm" onClick={() => loadData()}>
+          {tasks.filter((t) => t.status === "in_progress").length > 0 && (
+            <div className="flex items-center gap-1 text-xs text-blue-600">
+              <Activity className="h-3 w-3 animate-pulse" />
+              <span>
+                {tasks.filter((t) => t.status === "in_progress").length} active
+              </span>
+            </div>
+          )}
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => {
+              loadData();
+              loadCentralData();
+            }}
+          >
             <RefreshCw className="h-4 w-4" />
           </Button>
           <Button variant="ghost" size="sm" onClick={() => setIsVisible(false)}>
