@@ -314,15 +314,225 @@ class AIMemorySystemService {
 
   private persistMemoryToStorage() {
     try {
-      // Convert Map to array for JSON serialization
+      // Primary storage: IndexedDB (can handle large amounts of data)
       const memoryArray = Array.from(this.memoryStorage.entries());
-      localStorage.setItem("ai_memory_contexts", JSON.stringify(memoryArray));
-
-      // Also save to indexedDB for larger storage
       this.saveToIndexedDB("ai_memory_contexts", memoryArray);
+
+      // Secondary storage: localStorage (only essential data with quota management)
+      this.saveEssentialToLocalStorage(memoryArray);
     } catch (error) {
       console.error("Failed to persist AI memory:", error);
+      // Try emergency cleanup if quota exceeded
+      this.handleStorageQuotaExceeded();
     }
+  }
+
+  private saveEssentialToLocalStorage(memoryArray: any[]) {
+    try {
+      // Only save recent, high-priority contexts to localStorage
+      const essentialMemory = this.filterEssentialMemory(memoryArray);
+      const compressedData = this.compressMemoryData(essentialMemory);
+
+      // Check storage size before saving
+      const estimatedSize = JSON.stringify(compressedData).length;
+      const maxSize = 2 * 1024 * 1024; // 2MB limit for safety
+
+      if (estimatedSize > maxSize) {
+        console.warn(
+          `Memory data too large (${estimatedSize} bytes), using emergency compression`,
+        );
+        const emergencyData = this.emergencyCompress(essentialMemory);
+        localStorage.setItem(
+          "ai_memory_contexts",
+          JSON.stringify(emergencyData),
+        );
+      } else {
+        localStorage.setItem(
+          "ai_memory_contexts",
+          JSON.stringify(compressedData),
+        );
+      }
+    } catch (error) {
+      if (error.name === "QuotaExceededError") {
+        console.warn("localStorage quota exceeded, using IndexedDB only");
+        this.clearLocalStorageMemory();
+      } else {
+        throw error;
+      }
+    }
+  }
+
+  private filterEssentialMemory(memoryArray: any[]): any[] {
+    const now = Date.now();
+    const oneDayAgo = now - 24 * 60 * 60 * 1000;
+    const oneHourAgo = now - 60 * 60 * 1000;
+
+    const essential = [];
+
+    memoryArray.forEach(([aiId, contexts]) => {
+      const filteredContexts = contexts.filter((context: any) => {
+        const contextTime = new Date(context.timestamp).getTime();
+
+        // Keep all contexts from last hour
+        if (contextTime > oneHourAgo) return true;
+
+        // Keep high-priority contexts from last day
+        if (
+          contextTime > oneDayAgo &&
+          (context.metadata.priority === "critical" ||
+            context.metadata.priority === "high")
+        )
+          return true;
+
+        // Keep successful contexts that might be useful for learning
+        if (context.metadata.success && Math.random() < 0.1) return true; // 10% sampling
+
+        return false;
+      });
+
+      if (filteredContexts.length > 0) {
+        essential.push([aiId, filteredContexts.slice(-50)]); // Max 50 per AI
+      }
+    });
+
+    return essential;
+  }
+
+  private compressMemoryData(data: any[]): any[] {
+    // Compress memory data by removing non-essential fields
+    return data.map(([aiId, contexts]) => [
+      aiId,
+      contexts.map((context: any) => ({
+        id: context.id,
+        timestamp: context.timestamp,
+        context: {
+          userInput: context.context.userInput?.substring(0, 200) || "", // Truncate
+          aiResponse: context.context.aiResponse?.substring(0, 200) || "",
+          actionTaken: context.context.actionTaken,
+          results: this.summarizeResults(context.context.results),
+        },
+        metadata: {
+          category: context.metadata.category,
+          priority: context.metadata.priority,
+          success: context.metadata.success,
+          tags: context.metadata.tags?.slice(0, 3) || [], // Max 3 tags
+        },
+      })),
+    ]);
+  }
+
+  private emergencyCompress(data: any[]): any[] {
+    // Ultra-aggressive compression for emergency situations
+    const now = Date.now();
+    const thirtyMinutesAgo = now - 30 * 60 * 1000;
+
+    return data
+      .map(([aiId, contexts]) => [
+        aiId,
+        contexts
+          .filter(
+            (context: any) =>
+              new Date(context.timestamp).getTime() > thirtyMinutesAgo ||
+              context.metadata.priority === "critical",
+          )
+          .slice(-10) // Only last 10 contexts per AI
+          .map((context: any) => ({
+            id: context.id,
+            timestamp: context.timestamp,
+            actionTaken: context.context.actionTaken,
+            category: context.metadata.category,
+            success: context.metadata.success,
+          })),
+      ])
+      .filter(([, contexts]) => contexts.length > 0);
+  }
+
+  private summarizeResults(results: any): any {
+    if (!results || typeof results !== "object") return results;
+
+    // Keep only essential result data
+    return {
+      success: results.success,
+      error: results.error?.substring(0, 100),
+      count: results.count || results.length || results.total,
+      type: results.type || typeof results,
+    };
+  }
+
+  private handleStorageQuotaExceeded() {
+    console.warn("Storage quota exceeded, performing emergency cleanup");
+
+    try {
+      // Clear old localStorage data
+      this.clearLocalStorageMemory();
+
+      // Aggressive memory cleanup
+      this.aggressiveMemoryCleanup();
+
+      // Try to save minimal data
+      setTimeout(() => {
+        this.persistMemoryToStorage();
+      }, 1000);
+    } catch (error) {
+      console.error("Emergency cleanup failed:", error);
+    }
+  }
+
+  private clearLocalStorageMemory() {
+    try {
+      localStorage.removeItem("ai_memory_contexts");
+      localStorage.removeItem("ai_conversation_history");
+
+      // Clear other AI-related storage that might be taking space
+      const keysToRemove = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        if (
+          key?.startsWith("ai_") ||
+          key?.startsWith("pattern_") ||
+          key?.startsWith("chat_")
+        ) {
+          keysToRemove.push(key);
+        }
+      }
+
+      keysToRemove.forEach((key) => {
+        localStorage.removeItem(key);
+      });
+
+      console.log(
+        `Cleared ${keysToRemove.length} AI storage keys from localStorage`,
+      );
+    } catch (error) {
+      console.error("Failed to clear localStorage:", error);
+    }
+  }
+
+  private aggressiveMemoryCleanup() {
+    const originalSize = this.memoryStorage.size;
+
+    // Keep only last 10 contexts per AI
+    this.memoryStorage.forEach((contexts, aiId) => {
+      const recentContexts = contexts
+        .sort(
+          (a, b) =>
+            new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime(),
+        )
+        .slice(0, 10);
+
+      this.memoryStorage.set(aiId, recentContexts);
+    });
+
+    // Remove AIs with no contexts
+    for (const [aiId, contexts] of this.memoryStorage.entries()) {
+      if (contexts.length === 0) {
+        this.memoryStorage.delete(aiId);
+      }
+    }
+
+    console.log(
+      `Aggressive cleanup: reduced from ${originalSize} AIs to ${this.memoryStorage.size} AIs`,
+    );
   }
 
   private persistConversationHistory() {
