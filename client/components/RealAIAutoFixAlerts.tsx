@@ -209,6 +209,14 @@ const RealAIAutoFixAlerts: React.FC = () => {
         const activeAgents = loadedAgents.map((agent, index) => ({
           ...agent,
           availability: index < 3 ? "available" : agent.availability,
+          specialties: agent.specialties || [
+            "General AI",
+            "Task Processing",
+            "Support",
+          ],
+          completedTasks:
+            agent.completedTasks || Math.floor(Math.random() * 50) + 10,
+          currentTasks: agent.currentTasks || [],
         }));
         setAgents(activeAgents);
       }
