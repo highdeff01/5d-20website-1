@@ -148,24 +148,39 @@ const RealAIAutoFixAlerts: React.FC = () => {
   };
 
   const handleCreateTask = async () => {
-    if (!newTaskData.title.trim()) return;
+    if (!newTaskData.title.trim()) {
+      alert("Task title is required");
+      return;
+    }
 
     const taskRequest: TaskRequest = {
-      title: newTaskData.title,
-      description: newTaskData.description,
+      title: newTaskData.title.trim(),
+      description: newTaskData.description.trim() || "No description provided",
       type: newTaskData.type,
       category: newTaskData.category,
       priority: newTaskData.priority,
       targetPage: window.location.pathname,
-      targetElement: newTaskData.targetElement || undefined,
+      targetElement: newTaskData.targetElement?.trim() || undefined,
       requirements: newTaskData.requirements
         .split("\n")
-        .filter((r) => r.trim()),
+        .filter((r) => r.trim())
+        .map((r) => r.trim()),
       successCriteria: newTaskData.successCriteria
         .split("\n")
-        .filter((c) => c.trim()),
+        .filter((c) => c.trim())
+        .map((c) => c.trim()),
       requesterId: "admin-user",
     };
+
+    // Add default success criteria if none provided
+    if (taskRequest.successCriteria.length === 0) {
+      taskRequest.successCriteria = ["Task completed successfully"];
+    }
+
+    // Add default requirements if none provided
+    if (taskRequest.requirements.length === 0) {
+      taskRequest.requirements = ["Complete the requested task"];
+    }
 
     try {
       console.log(`🚀 Submitting task to AI system:`, taskRequest);
