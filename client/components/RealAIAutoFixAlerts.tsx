@@ -1715,32 +1715,38 @@ const RealAIAutoFixAlerts: React.FC = () => {
     const isSystemActive = true; // Force always active
 
     return (
-      <div className="fixed bottom-20 left-4 z-50">
+      <div className="fixed bottom-4 left-4 z-50">
         <Button
-          onClick={() => setIsVisible(true)}
-          className="shadow-lg transition-all bg-green-600 hover:bg-green-700 text-white border-2 border-green-400"
+          onClick={() => {
+            console.log("🎛️ Opening AI Control Center...");
+            setIsVisible(true);
+          }}
+          className="shadow-2xl transition-all bg-gradient-to-r from-green-600 to-blue-600 hover:from-green-700 hover:to-blue-700 text-white border-2 border-green-400 pulse-ring"
+          size="lg"
         >
-          <div className="w-3 h-3 rounded-full bg-green-300 animate-pulse shadow-lg mr-2"></div>
-          AI Control Center
-          <div className="flex gap-1 ml-2">
-            <Badge className="bg-green-500 text-white text-xs">✅ Live</Badge>
-            <Badge className="bg-blue-500 text-white text-xs">
-              🤖 {activeAIsCount} AIs
-            </Badge>
-            <Badge className="bg-purple-500 text-white text-xs">
-              📋 {activeTasksCount} Tasks
-            </Badge>
-            {criticalUpdatesCount > 0 && (
-              <Badge className="bg-red-500 text-white text-xs animate-pulse">
-                🚨 {criticalUpdatesCount}!
+          <div className="w-4 h-4 rounded-full bg-green-300 animate-pulse shadow-lg mr-3"></div>
+          <div className="flex flex-col">
+            <span className="font-bold">🎛️ AI Control Center</span>
+            <div className="flex gap-1 text-xs">
+              <Badge className="bg-green-500 text-white">✅ Live</Badge>
+              <Badge className="bg-blue-500 text-white">
+                🤖 {activeAIsCount} AIs
               </Badge>
-            )}
-            {detectedIssuesCount > 0 && (
-              <Badge className="bg-yellow-500 text-white text-xs">
-                <AlertTriangle className="h-2 w-2 mr-1" />
-                {detectedIssuesCount}
+              <Badge className="bg-purple-500 text-white">
+                📋 {activeTasksCount} Tasks
               </Badge>
-            )}
+              {criticalUpdatesCount > 0 && (
+                <Badge className="bg-red-500 text-white animate-pulse">
+                  🚨 {criticalUpdatesCount}!
+                </Badge>
+              )}
+              {detectedIssuesCount > 0 && (
+                <Badge className="bg-yellow-500 text-white">
+                  <AlertTriangle className="h-2 w-2 mr-1" />
+                  {detectedIssuesCount}
+                </Badge>
+              )}
+            </div>
           </div>
         </Button>
       </div>
