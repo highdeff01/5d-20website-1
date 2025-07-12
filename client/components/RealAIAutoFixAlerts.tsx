@@ -1366,8 +1366,11 @@ const RealAIAutoFixAlerts: React.FC = () => {
     const userSuggestions = JSON.parse(
       localStorage.getItem("user_ai_suggestions") || "[]",
     );
-    return userSuggestions.map((suggestion: any) => ({
+    return userSuggestions.map((suggestion: any, index: number) => ({
       ...suggestion,
+      id:
+        suggestion.id ||
+        `user_suggestion_${index}_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
       type: "user_suggestion",
       source: "user",
     }));
@@ -3293,7 +3296,7 @@ const RealAIAutoFixAlerts: React.FC = () => {
                   variant={centralStatus?.isRunning ? "default" : "secondary"}
                   className="text-xs"
                 >
-                  {centralStatus?.isRunning ? "🤖 AI Active" : "⚠️ AI Offline"}
+                  {centralStatus?.isRunning ? "�� AI Active" : "⚠️ AI Offline"}
                 </Badge>
                 <Badge variant="outline" className="text-xs">
                   {tasks.filter((t) => t.status === "in_progress").length}{" "}
