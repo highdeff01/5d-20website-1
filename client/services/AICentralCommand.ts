@@ -1218,5 +1218,9 @@ const centralCommandInstance = AICentralCommand.getInstance();
 // Add getInstance method to the exported instance for legacy compatibility
 (centralCommandInstance as any).getInstance = () => centralCommandInstance;
 
+// Add legacy compatibility - export the instance as default but also provide class access
 export default centralCommandInstance;
 export { AICentralCommand };
+
+// Also export as a constructor-like function for dynamic imports
+export const AICentralCommandClass = AICentralCommand;
