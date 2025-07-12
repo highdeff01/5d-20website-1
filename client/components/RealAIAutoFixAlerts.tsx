@@ -128,6 +128,25 @@ const RealAIAutoFixAlerts: React.FC = () => {
     }
   };
 
+  const forceRefreshAllTabs = async () => {
+    try {
+      console.log("🔄 Force refreshing all tabs data...");
+      await loadData();
+      await loadCentralData();
+
+      // Trigger a custom event for other components to listen to
+      window.dispatchEvent(
+        new CustomEvent("aiSystemUpdate", {
+          detail: { timestamp: Date.now(), source: "task-creation" },
+        }),
+      );
+
+      console.log("✅ All tabs data refreshed");
+    } catch (error) {
+      console.error("❌ Failed to refresh tabs:", error);
+    }
+  };
+
   const handleCreateTask = async () => {
     if (!newTaskData.title.trim()) return;
 
