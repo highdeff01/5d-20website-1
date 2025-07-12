@@ -168,7 +168,7 @@ class AIChatSystemService {
           colorPicker.type = 'color';
           colorPicker.value = params.currentColor || '#000000';
           colorPicker.addEventListener('change', (e) => {
-            window.dispatchEvent(new CustomEvent('colorSelected', { 
+            window.dispatchEvent(new CustomEvent('colorSelected', {
               detail: { color: e.target.value, element: params.element }
             }));
           });
@@ -192,7 +192,7 @@ class AIChatSystemService {
         script: `
           const element = document.querySelector(params.element);
           if (!element) return { success: false, error: 'Element not found' };
-          
+
           const targetPosition = document.querySelector(params.position);
           if (targetPosition) {
             targetPosition.appendChild(element);
@@ -259,12 +259,12 @@ class AIChatSystemService {
           const productId = params.product;
           const realSales = this.getRealSalesFromDatabase(productId);
           const displayedSales = this.getDisplayedSales(productId);
-          
+
           if (realSales !== displayedSales) {
             this.updateDisplayedSales(productId, realSales);
             this.logSalesCorrection(productId, displayedSales, realSales);
-            return { 
-              success: true, 
+            return {
+              success: true,
               corrected: true,
               oldValue: displayedSales,
               newValue: realSales
@@ -282,19 +282,19 @@ class AIChatSystemService {
         script: `
           const productId = params.product;
           const newCount = parseInt(params.count);
-          
+
           // Update in database
           const products = JSON.parse(localStorage.getItem('products') || '[]');
           const productIndex = products.findIndex(p => p.id === productId);
-          
+
           if (productIndex !== -1) {
             products[productIndex].inventory = newCount;
             localStorage.setItem('products', JSON.stringify(products));
-            
+
             // Update UI
             const inventoryElements = document.querySelectorAll(\`[data-product-id="\${productId}"] .inventory-count\`);
             inventoryElements.forEach(el => el.textContent = newCount);
-            
+
             return { success: true, updated: true, newCount };
           }
           return { success: false, error: 'Product not found' };
@@ -310,15 +310,15 @@ class AIChatSystemService {
           const userId = params.user || this.getCurrentUserId();
           const favoritesData = this.getFavoritesFromDatabase(userId);
           const displayedFavorites = this.getDisplayedFavorites();
-          
+
           // Update favorites display
           this.updateFavoritesDisplay(favoritesData);
-          
+
           // Update counts
           this.updateFavoriteCounts(favoritesData.length);
-          
-          return { 
-            success: true, 
+
+          return {
+            success: true,
             synced: true,
             favoritesCount: favoritesData.length
           };
@@ -340,32 +340,32 @@ class AIChatSystemService {
         script: `
           const productId = params.product;
           const product = this.getProductById(productId);
-          
+
           if (!product) {
             return { success: false, error: 'Product not found' };
           }
-          
+
           // Check inventory
           if (product.inventory <= 0) {
             return { success: false, error: 'Product out of stock' };
           }
-          
+
           // Add to cart
           const cart = JSON.parse(localStorage.getItem('cart') || '[]');
           const existingItem = cart.find(item => item.id === productId);
-          
+
           if (existingItem) {
             existingItem.quantity += 1;
           } else {
             cart.push({ ...product, quantity: 1 });
           }
-          
+
           localStorage.setItem('cart', JSON.stringify(cart));
-          
+
           // Update UI
           this.updateCartUI();
           this.showNotification('Product added to cart');
-          
+
           return { success: true, added: true, cartSize: cart.length };
         `,
         successProbability: 0.95,
@@ -380,12 +380,12 @@ class AIChatSystemService {
           if (existingCart) {
             return { success: true, exists: true };
           }
-          
+
           const cartButton = document.createElement('button');
           cartButton.className = 'shopping-cart-btn';
           cartButton.innerHTML = '🛒 Cart (0)';
           cartButton.addEventListener('click', () => this.openCartModal());
-          
+
           // Find appropriate location to add cart
           const header = document.querySelector('header') || document.querySelector('nav');
           if (header) {
@@ -393,7 +393,7 @@ class AIChatSystemService {
           } else {
             document.body.appendChild(cartButton);
           }
-          
+
           return { success: true, created: true };
         `,
         successProbability: 0.9,
@@ -424,12 +424,12 @@ class AIChatSystemService {
               suggestions: true
             }
           };
-          
+
           localStorage.setItem(\`user_profile_\${username}\`, JSON.stringify(profileData));
-          
+
           // Create personal AI for this user
           this.createPersonalAI(username);
-          
+
           return { success: true, created: true, username };
         `,
         successProbability: 0.88,
@@ -448,11 +448,11 @@ class AIChatSystemService {
             newSettingsBtn.href = '/settings';
             newSettingsBtn.textContent = 'Settings';
             newSettingsBtn.className = 'settings-link';
-            
+
             const nav = document.querySelector('nav') || document.querySelector('header');
             if (nav) nav.appendChild(newSettingsBtn);
           }
-          
+
           // Fix settings page redirect
           document.addEventListener('click', (e) => {
             if (e.target.matches('[href="/settings"]')) {
@@ -460,7 +460,7 @@ class AIChatSystemService {
               window.location.href = '/user-settings'; // Correct URL
             }
           });
-          
+
           return { success: true, fixed: true };
         `,
         successProbability: 0.85,
@@ -480,24 +480,24 @@ class AIChatSystemService {
         script: `
           const brokenLinks = document.querySelectorAll('a[href="#"], a[href=""], a[href="javascript:void(0)"]');
           let fixed = 0;
-          
+
           brokenLinks.forEach(link => {
             const text = link.textContent.toLowerCase();
             let newHref = '#';
-            
+
             // Intelligent link fixing based on content
             if (text.includes('home')) newHref = '/';
             else if (text.includes('product')) newHref = '/collections';
             else if (text.includes('about')) newHref = '/about';
             else if (text.includes('contact')) newHref = '/contact';
             else if (text.includes('settings')) newHref = '/user-settings';
-            
+
             if (newHref !== '#') {
               link.href = newHref;
               fixed++;
             }
           });
-          
+
           return { success: true, fixed, total: brokenLinks.length };
         `,
         successProbability: 0.8,
@@ -510,11 +510,11 @@ class AIChatSystemService {
         script: `
           const brokenImages = document.querySelectorAll('img:not([src]), img[src=""], img[src="#"]');
           let fixed = 0;
-          
+
           brokenImages.forEach(img => {
             const alt = img.alt || '';
             let placeholderSrc = '';
-            
+
             // Generate appropriate placeholder based on context
             if (alt.includes('product') || img.closest('.product-card')) {
               placeholderSrc = 'https://via.placeholder.com/300x300/e2e8f0/64748b?text=Product+Image';
@@ -523,12 +523,12 @@ class AIChatSystemService {
             } else {
               placeholderSrc = 'https://via.placeholder.com/200x150/e2e8f0/64748b?text=Image';
             }
-            
+
             img.src = placeholderSrc;
             if (!img.alt) img.alt = 'Placeholder image';
             fixed++;
           });
-          
+
           return { success: true, fixed, total: brokenImages.length };
         `,
         successProbability: 0.92,
@@ -548,7 +548,7 @@ class AIChatSystemService {
         script: `
           let clickCount = 0;
           const clickData = [];
-          
+
           document.addEventListener('click', (e) => {
             clickCount++;
             const clickInfo = {
@@ -559,15 +559,15 @@ class AIChatSystemService {
               coordinates: { x: e.clientX, y: e.clientY },
               url: window.location.href
             };
-            
+
             clickData.push(clickInfo);
             localStorage.setItem('user_click_data', JSON.stringify(clickData));
-            
+
             // Update display
             const counter = document.querySelector('.click-counter');
             if (counter) counter.textContent = \`Clicks: \${clickCount}\`;
           });
-          
+
           return { success: true, tracking: true };
         `,
         successProbability: 0.95,
@@ -581,7 +581,7 @@ class AIChatSystemService {
           const clickData = JSON.parse(localStorage.getItem('user_click_data') || '[]');
           const favorites = JSON.parse(localStorage.getItem('user_favorites') || '[]');
           const cart = JSON.parse(localStorage.getItem('cart') || '[]');
-          
+
           const report = {
             totalClicks: clickData.length,
             favoriteItems: favorites.length,
@@ -591,10 +591,10 @@ class AIChatSystemService {
             pageViews: this.getPageViews(),
             generatedAt: new Date().toISOString()
           };
-          
+
           // Display report
           this.displayAnalyticsReport(report);
-          
+
           return { success: true, report };
         `,
         successProbability: 0.88,
@@ -614,28 +614,28 @@ class AIChatSystemService {
         script: `
           const collections = document.querySelectorAll('.collection-card');
           let updated = 0;
-          
+
           collections.forEach(card => {
             const collectionName = card.querySelector('.collection-name')?.textContent;
             if (!collectionName) return;
-            
+
             // Get real counts from database
             const realCount = this.getRealCollectionCount(collectionName);
             const realViews = this.getRealCollectionViews(collectionName);
             const realLikes = this.getRealCollectionLikes(collectionName);
-            
+
             // Update displays
             const countEl = card.querySelector('.item-count');
             const viewsEl = card.querySelector('.views-count');
             const likesEl = card.querySelector('.likes-count');
-            
+
             if (countEl) countEl.textContent = \`\${realCount} items\`;
             if (viewsEl) viewsEl.textContent = \`\${realViews} views\`;
             if (likesEl) likesEl.textContent = \`\${realLikes} likes\`;
-            
+
             updated++;
           });
-          
+
           return { success: true, updated };
         `,
         successProbability: 0.9,
@@ -662,7 +662,7 @@ class AIChatSystemService {
             aiActivity: this.getAIActivityStats(),
             systemHealth: this.getSystemHealth()
           };
-          
+
           this.generateAdminDashboard(report);
           return { success: true, report };
         `,
@@ -1028,7 +1028,7 @@ class AIChatSystemService {
         z-index: 1000;
         font-family: Arial, sans-serif;
       }
-      
+
       .chat-toggle {
         background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
         color: white;
@@ -1038,11 +1038,11 @@ class AIChatSystemService {
         box-shadow: 0 4px 15px rgba(0,0,0,0.2);
         transition: transform 0.2s;
       }
-      
+
       .chat-toggle:hover {
         transform: translateY(-2px);
       }
-      
+
       .chat-window {
         background: white;
         width: 350px;
@@ -1055,7 +1055,7 @@ class AIChatSystemService {
         bottom: 60px;
         right: 0;
       }
-      
+
       .chat-header {
         background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
         color: white;
@@ -1065,21 +1065,21 @@ class AIChatSystemService {
         justify-content: space-between;
         align-items: center;
       }
-      
+
       .chat-messages {
         flex: 1;
         padding: 15px;
         overflow-y: auto;
         max-height: 250px;
       }
-      
+
       .chat-input-container {
         padding: 15px;
         border-top: 1px solid #eee;
         display: flex;
         gap: 10px;
       }
-      
+
       #chat-input {
         flex: 1;
         padding: 8px 12px;
@@ -1087,7 +1087,7 @@ class AIChatSystemService {
         border-radius: 20px;
         outline: none;
       }
-      
+
       #chat-send {
         background: #667eea;
         color: white;
@@ -1096,20 +1096,20 @@ class AIChatSystemService {
         border-radius: 20px;
         cursor: pointer;
       }
-      
+
       .message {
         margin-bottom: 10px;
         padding: 8px 12px;
         border-radius: 15px;
         max-width: 80%;
       }
-      
+
       .user-message {
         background: #667eea;
         color: white;
         margin-left: auto;
       }
-      
+
       .ai-message {
         background: #f0f0f0;
         color: #333;
@@ -1260,4 +1260,4 @@ class AIChatSystemService {
 const AIChatSystem = new AIChatSystemService();
 
 export default AIChatSystem;
-export { AIChatSystemService };
+export { AIChatSystem, AIChatSystemService };
