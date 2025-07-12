@@ -84,7 +84,9 @@ class AIFixStatusManager {
 
   private isApplyFixButton(element: HTMLElement): boolean {
     const text = element.textContent?.toLowerCase() || "";
-    const classes = element.className.toLowerCase();
+    const classes = element.className
+      ? element.className.toString().toLowerCase()
+      : "";
     const testId = element.getAttribute("data-testid")?.toLowerCase() || "";
 
     return (
