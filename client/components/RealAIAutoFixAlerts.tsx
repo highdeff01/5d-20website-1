@@ -630,33 +630,53 @@ const RealAIAutoFixAlerts: React.FC = () => {
                     <CardTitle className="text-sm">Recent Activity</CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-2 max-h-32 overflow-y-auto">
-                    {tasks.slice(0, 10).map((task) => (
-                      <div
-                        key={task.id}
-                        className="flex items-center gap-2 text-xs p-1 hover:bg-gray-50 rounded"
-                      >
+                    {tasks
+                      .sort(
+                        (a, b) =>
+                          new Date(b.createdAt || 0).getTime() -
+                          new Date(a.createdAt || 0).getTime(),
+                      )
+                      .slice(0, 10)
+                      .map((task) => (
                         <div
-                          className={`w-2 h-2 rounded-full flex-shrink-0 ${
-                            task.status === "completed"
-                              ? "bg-green-500"
-                              : task.status === "in_progress"
-                                ? "bg-blue-500"
-                                : task.status === "failed"
-                                  ? "bg-red-500"
-                                  : "bg-gray-400"
-                          }`}
-                        />
-                        <span className="flex-1 truncate" title={task.title}>
-                          {task.title}
-                        </span>
-                        <span className="text-gray-500 flex-shrink-0">
-                          {task.actualTime || task.estimatedTime}min
-                        </span>
-                      </div>
-                    ))}
+                          key={task.id}
+                          className="flex items-center gap-2 text-xs p-1 hover:bg-gray-50 rounded"
+                        >
+                          <div
+                            className={`w-2 h-2 rounded-full flex-shrink-0 ${
+                              task.status === "completed"
+                                ? "bg-green-500"
+                                : task.status === "in_progress"
+                                  ? "bg-blue-500 animate-pulse"
+                                  : task.status === "failed"
+                                    ? "bg-red-500"
+                                    : "bg-gray-400"
+                            }`}
+                          />
+                          <span className="flex-1 truncate" title={task.title}>
+                            {task.title}
+                          </span>
+                          <span className="text-gray-500 flex-shrink-0">
+                            {(() => {
+                              const createdAt = new Date(task.createdAt);
+                              const now = new Date();
+                              const diffMs =
+                                now.getTime() - createdAt.getTime();
+                              const diffMins = Math.floor(diffMs / 60000);
+
+                              if (diffMins < 1) return "now";
+                              if (diffMins < 60) return `${diffMins}m`;
+                              return `${Math.floor(diffMins / 60)}h`;
+                            })()}
+                          </span>
+                        </div>
+                      ))}
                     {tasks.length === 0 && (
                       <div className="text-xs text-gray-500 text-center py-2">
                         No recent activity
+                        <div className="text-xs text-gray-400 mt-1">
+                          Click buttons to generate activity
+                        </div>
                       </div>
                     )}
                   </CardContent>
