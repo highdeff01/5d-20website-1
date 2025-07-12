@@ -330,8 +330,8 @@ class AIUserInputPromptService {
           <p><strong>We detected:</strong> ${prompt.context.actualResult}</p>
           <p><strong>Expected:</strong> ${prompt.context.expectedAction}</p>
           <p><strong>What happened when you clicked this?</strong></p>
-          <textarea 
-            class="ai-user-prompt-input" 
+          <textarea
+            class="ai-user-prompt-input"
             placeholder="Describe what happened or what you expected to happen...
 Examples:
 • 'Nothing happened when I clicked Send'
@@ -560,7 +560,7 @@ Examples:
     const tag = element.tagName.toLowerCase();
     const id = element.id ? `#${element.id}` : "";
     const classes = element.className
-      ? `.${element.className.split(" ").join(".")}`
+      ? `.${element.className.toString().split(" ").join(".")}`
       : "";
     const text = element.textContent?.trim()?.slice(0, 30) || "";
     return `${tag}${id}${classes} "${text}"`;

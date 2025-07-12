@@ -437,7 +437,7 @@ class UserInteractionTracker {
     const tag = element.tagName.toLowerCase();
     const id = element.id ? `#${element.id}` : "";
     const classes = element.className
-      ? `.${element.className.split(" ").join(".")}`
+      ? `.${element.className.toString().split(" ").join(".")}`
       : "";
     const text = element.textContent?.substring(0, 30) || "";
 

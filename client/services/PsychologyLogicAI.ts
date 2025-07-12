@@ -541,7 +541,10 @@ class PsychologyLogicAI {
   private generateElementSelector(element: HTMLElement): string {
     if (element.id) return `#${element.id}`;
     if (element.className) {
-      const classes = element.className.split(" ").filter((c) => c.trim());
+      const classes = element.className
+        .toString()
+        .split(" ")
+        .filter((c) => c.trim());
       if (classes.length > 0) return `.${classes[0]}`;
     }
     return element.tagName.toLowerCase();

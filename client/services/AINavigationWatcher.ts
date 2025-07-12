@@ -227,7 +227,7 @@ class AINavigationWatcher {
       // Get meaningful element descriptor
       let elementDesc = tagName;
       if (id) elementDesc += `#${id}`;
-      if (className) elementDesc += `.${className.split(" ")[0]}`;
+      if (className) elementDesc += `.${className.toString().split(" ")[0]}`;
 
       this.trackEvent({
         type: "click",
