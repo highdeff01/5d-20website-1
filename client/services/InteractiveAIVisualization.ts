@@ -2007,6 +2007,402 @@ export class InteractiveAIVisualization {
     });
   }
 
+  private render5DOverlays(): void {
+    if (!this.context3D) return;
+
+    const ctx = this.context3D;
+
+    // Only render 5D overlays if in 5D mode
+    if (this.state.view_mode !== "5d") return;
+
+    ctx.save();
+
+    // Render temporal dimension overlay
+    this.renderTemporalOverlay();
+
+    // Render consciousness dimension overlay
+    this.renderConsciousnessOverlay();
+
+    // Render 5D coordinate system
+    this.render5DCoordinateSystem();
+
+    // Render 5D AI positions with temporal/consciousness indicators
+    this.render5DAIPositions();
+
+    ctx.restore();
+  }
+
+  private renderTemporalOverlay(): void {
+    if (!this.context3D) return;
+
+    const ctx = this.context3D;
+
+    // Draw temporal grid overlay
+    ctx.strokeStyle = "rgba(255, 255, 0, 0.2)";
+    ctx.lineWidth = 1;
+    ctx.setLineDash([2, 4]);
+
+    // Vertical time lines
+    for (let i = 0; i < 8; i++) {
+      const x = (this.canvas3D.width / 8) * i;
+      ctx.beginPath();
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x, this.canvas3D.height);
+      ctx.stroke();
+    }
+
+    // Temporal flow indicators
+    const currentTime = Date.now();
+    for (let i = 0; i < 6; i++) {
+      const x = 100 + i * 150;
+      const y = 40;
+
+      // Time flow arrow
+      ctx.strokeStyle = "rgba(255, 255, 0, 0.6)";
+      ctx.lineWidth = 2;
+      ctx.setLineDash([]);
+
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(x + 20, y);
+      ctx.lineTo(x + 15, y - 5);
+      ctx.moveTo(x + 20, y);
+      ctx.lineTo(x + 15, y + 5);
+      ctx.stroke();
+
+      // Time label
+      ctx.fillStyle = "rgba(255, 255, 0, 0.8)";
+      ctx.font = "10px monospace";
+      const timeLabel = `T${i}`;
+      ctx.fillText(timeLabel, x, y - 10);
+    }
+  }
+
+  private renderConsciousnessOverlay(): void {
+    if (!this.context3D) return;
+
+    const ctx = this.context3D;
+
+    // Draw consciousness field overlay
+    const gradient = ctx.createRadialGradient(
+      this.canvas3D.width / 2,
+      this.canvas3D.height / 2,
+      0,
+      this.canvas3D.width / 2,
+      this.canvas3D.height / 2,
+      this.canvas3D.width / 2,
+    );
+    gradient.addColorStop(0, "rgba(255, 0, 255, 0.1)");
+    gradient.addColorStop(0.5, "rgba(128, 0, 255, 0.05)");
+    gradient.addColorStop(1, "rgba(0, 0, 255, 0.02)");
+
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, this.canvas3D.width, this.canvas3D.height);
+
+    // Consciousness level rings
+    for (let i = 1; i <= 5; i++) {
+      const radius = (this.canvas3D.width / 10) * i;
+      const consciousnessLevel = i / 5;
+
+      ctx.strokeStyle = `rgba(255, 0, 255, ${consciousnessLevel * 0.3})`;
+      ctx.lineWidth = 1;
+      ctx.setLineDash([5, 5]);
+
+      ctx.beginPath();
+      ctx.arc(
+        this.canvas3D.width / 2,
+        this.canvas3D.height / 2,
+        radius,
+        0,
+        2 * Math.PI,
+      );
+      ctx.stroke();
+
+      // Level label
+      ctx.fillStyle = `rgba(255, 0, 255, ${consciousnessLevel * 0.8})`;
+      ctx.font = "12px monospace";
+      ctx.fillText(
+        `C${consciousnessLevel.toFixed(1)}`,
+        this.canvas3D.width / 2 + radius - 20,
+        this.canvas3D.height / 2 - 5,
+      );
+    }
+  }
+
+  private render5DCoordinateSystem(): void {
+    if (!this.context3D) return;
+
+    const ctx = this.context3D;
+
+    const centerX = this.canvas3D.width / 2;
+    const centerY = this.canvas3D.height / 2;
+
+    // Draw 5D axes
+    const axisLength = 100;
+
+    // X axis (red)
+    ctx.strokeStyle = "rgba(255, 0, 0, 0.8)";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(centerX - axisLength, centerY);
+    ctx.lineTo(centerX + axisLength, centerY);
+    ctx.stroke();
+    ctx.fillStyle = "rgba(255, 0, 0, 0.9)";
+    ctx.font = "14px monospace";
+    ctx.fillText("X", centerX + axisLength + 5, centerY + 5);
+
+    // Y axis (green)
+    ctx.strokeStyle = "rgba(0, 255, 0, 0.8)";
+    ctx.beginPath();
+    ctx.moveTo(centerX, centerY - axisLength);
+    ctx.lineTo(centerX, centerY + axisLength);
+    ctx.stroke();
+    ctx.fillStyle = "rgba(0, 255, 0, 0.9)";
+    ctx.fillText("Y", centerX + 5, centerY - axisLength - 5);
+
+    // Z axis (blue) - diagonal to show depth
+    ctx.strokeStyle = "rgba(0, 0, 255, 0.8)";
+    ctx.beginPath();
+    ctx.moveTo(centerX - axisLength * 0.7, centerY + axisLength * 0.7);
+    ctx.lineTo(centerX + axisLength * 0.7, centerY - axisLength * 0.7);
+    ctx.stroke();
+    ctx.fillStyle = "rgba(0, 0, 255, 0.9)";
+    ctx.fillText(
+      "Z",
+      centerX + axisLength * 0.7 + 5,
+      centerY - axisLength * 0.7 - 5,
+    );
+
+    // Time axis (yellow) - curved to show temporal dimension
+    ctx.strokeStyle = "rgba(255, 255, 0, 0.8)";
+    ctx.beginPath();
+    ctx.arc(centerX, centerY, axisLength * 0.8, 0, Math.PI / 2);
+    ctx.stroke();
+    ctx.fillStyle = "rgba(255, 255, 0, 0.9)";
+    ctx.fillText("T", centerX + axisLength * 0.6, centerY + axisLength * 0.6);
+
+    // Consciousness axis (magenta) - spiral to show consciousness dimension
+    ctx.strokeStyle = "rgba(255, 0, 255, 0.8)";
+    ctx.beginPath();
+    for (let angle = 0; angle < Math.PI * 4; angle += 0.1) {
+      const radius = (angle / (Math.PI * 4)) * axisLength * 0.5;
+      const x = centerX + radius * Math.cos(angle);
+      const y = centerY + radius * Math.sin(angle);
+
+      if (angle === 0) {
+        ctx.moveTo(x, y);
+      } else {
+        ctx.lineTo(x, y);
+      }
+    }
+    ctx.stroke();
+    ctx.fillStyle = "rgba(255, 0, 255, 0.9)";
+    ctx.fillText("C", centerX + 5, centerY + 5);
+  }
+
+  private render5DAIPositions(): void {
+    if (!this.context3D) return;
+
+    const ctx = this.context3D;
+
+    // Render AIs with 5D position indicators
+    this.state.ai_entities.forEach((entity) => {
+      const screenPos = this.worldToScreen(entity.position_3d);
+
+      // Enhanced 5D visualization for each AI
+      this.render5DAIEntity(entity, screenPos);
+    });
+  }
+
+  private render5DAIEntity(
+    entity: VisualAIEntity,
+    screenPos: Position3D,
+  ): void {
+    if (!this.context3D) return;
+
+    const ctx = this.context3D;
+
+    // Render main AI entity (from parent method)
+    this.renderAIShape(entity, screenPos);
+
+    // Add 5D specific overlays
+
+    // Temporal trail
+    if (entity.position_5d.temporal_velocity !== 0) {
+      const trailLength = Math.abs(entity.position_5d.temporal_velocity) * 50;
+      ctx.strokeStyle = "rgba(255, 255, 0, 0.6)";
+      ctx.lineWidth = 2;
+      ctx.setLineDash([3, 3]);
+
+      ctx.beginPath();
+      ctx.moveTo(screenPos.x, screenPos.y);
+      ctx.lineTo(screenPos.x + trailLength, screenPos.y);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+
+    // Consciousness glow
+    const consciousnessLevel = entity.position_5d.consciousness;
+    const glowRadius = consciousnessLevel * 30;
+
+    const gradient = ctx.createRadialGradient(
+      screenPos.x,
+      screenPos.y,
+      0,
+      screenPos.x,
+      screenPos.y,
+      glowRadius,
+    );
+    gradient.addColorStop(0, `rgba(255, 0, 255, ${consciousnessLevel * 0.3})`);
+    gradient.addColorStop(1, `rgba(255, 0, 255, 0)`);
+
+    ctx.fillStyle = gradient;
+    ctx.beginPath();
+    ctx.arc(screenPos.x, screenPos.y, glowRadius, 0, 2 * Math.PI);
+    ctx.fill();
+
+    // 5D coordinates display
+    ctx.fillStyle = "rgba(255, 255, 255, 0.9)";
+    ctx.font = "9px monospace";
+    const coords5D = `(${entity.position_5d.x.toFixed(0)}, ${entity.position_5d.y.toFixed(0)}, ${entity.position_5d.z.toFixed(0)}, ${entity.position_5d.time}, ${entity.position_5d.consciousness.toFixed(2)})`;
+    ctx.fillText(coords5D, screenPos.x - 40, screenPos.y + 40);
+  }
+
+  private renderInteractiveControls(): void {
+    if (!this.context3D) return;
+
+    const ctx = this.context3D;
+
+    // Render all interactive controls
+    this.state.interactive_controls.forEach((control) => {
+      this.renderControl(control);
+    });
+  }
+
+  private renderControl(control: InteractiveControl): void {
+    if (!this.context3D) return;
+
+    const ctx = this.context3D;
+
+    ctx.save();
+
+    // Set control styles
+    const bg = control.visual_state.background;
+    ctx.fillStyle = `rgba(${bg.r}, ${bg.g}, ${bg.b}, ${bg.a})`;
+
+    if (control.visual_state.border) {
+      const border = control.visual_state.border;
+      ctx.strokeStyle = `rgba(${border.r}, ${border.g}, ${border.b}, ${border.a})`;
+      ctx.lineWidth = 2;
+    }
+
+    // Render based on control type
+    switch (control.type) {
+      case "button":
+        this.renderButtonControl(control);
+        break;
+      case "slider":
+        this.renderSliderControl(control);
+        break;
+      case "joystick":
+        this.renderJoystickControl(control);
+        break;
+      default:
+        this.renderButtonControl(control); // Default to button
+    }
+
+    ctx.restore();
+  }
+
+  private renderButtonControl(control: InteractiveControl): void {
+    if (!this.context3D) return;
+
+    const ctx = this.context3D;
+
+    const x = control.position.x;
+    const y = control.position.y;
+    const width = control.size.width;
+    const height = control.size.height;
+
+    // Button background
+    ctx.fillRect(x, y, width, height);
+
+    // Button border
+    if (control.visual_state.border) {
+      ctx.strokeRect(x, y, width, height);
+    }
+
+    // Button text
+    if (control.visual_state.text) {
+      ctx.fillStyle = "rgba(255, 255, 255, 0.9)";
+      ctx.font = `${control.visual_state.font_size || 12}px monospace`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(control.visual_state.text, x + width / 2, y + height / 2);
+    }
+
+    // Pulse animation for special buttons
+    if (control.visual_state.pulse_animation) {
+      const pulseAlpha = ((Math.sin(Date.now() / 200) + 1) / 2) * 0.3;
+      ctx.fillStyle = `rgba(255, 255, 255, ${pulseAlpha})`;
+      ctx.fillRect(x, y, width, height);
+    }
+  }
+
+  private renderSliderControl(control: InteractiveControl): void {
+    if (!this.context3D) return;
+
+    const ctx = this.context3D;
+
+    const x = control.position.x;
+    const y = control.position.y;
+    const width = control.size.width;
+    const height = control.size.height;
+
+    // Slider track
+    ctx.fillRect(x, y, width, height);
+
+    // Slider handle
+    const params = control.parameters;
+    const progress = (params.current - params.min) / (params.max - params.min);
+    const handleX = x + progress * (width - 10);
+
+    if (control.visual_state.handle_color) {
+      const handle = control.visual_state.handle_color;
+      ctx.fillStyle = `rgba(${handle.r}, ${handle.g}, ${handle.b}, ${handle.a})`;
+    }
+    ctx.fillRect(handleX, y - 2, 10, height + 4);
+
+    // Value display
+    if (control.interaction_feedback?.value_display) {
+      ctx.fillStyle = "rgba(255, 255, 255, 0.9)";
+      ctx.font = "10px monospace";
+      ctx.fillText(params.current.toFixed(2), x + width + 5, y + height / 2);
+    }
+  }
+
+  private renderJoystickControl(control: InteractiveControl): void {
+    if (!this.context3D) return;
+
+    const ctx = this.context3D;
+
+    const centerX = control.position.x + control.size.width / 2;
+    const centerY = control.position.y + control.size.height / 2;
+    const radius = Math.min(control.size.width, control.size.height) / 2;
+
+    // Joystick base
+    ctx.beginPath();
+    ctx.arc(centerX, centerY, radius, 0, 2 * Math.PI);
+    ctx.fill();
+    ctx.stroke();
+
+    // Joystick stick (center for now)
+    ctx.fillStyle = "rgba(255, 255, 255, 0.9)";
+    ctx.beginPath();
+    ctx.arc(centerX, centerY, radius * 0.3, 0, 2 * Math.PI);
+    ctx.fill();
+  }
+
   // Additional helper methods would be implemented here...
 }
 
