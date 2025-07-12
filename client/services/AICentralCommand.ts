@@ -109,6 +109,10 @@ class AICentralCommand {
     this.startMainAILoop();
     this.startScreenshotMonitoring();
     this.setupClickLogging();
+
+    // Set as running after initialization
+    this.isRunning = true;
+
     console.log("🎯 AI Central Command: Initialized with main AI controller");
   }
 
@@ -2000,7 +2004,7 @@ class AICentralCommand {
   async createTask(taskData: any): Promise<string> {
     try {
       console.log(
-        `🔄 AICentralCommand: Creating legacy task from ${taskData.data?.issue?.type || taskData.type || "unknown"}`,
+        `���� AICentralCommand: Creating legacy task from ${taskData.data?.issue?.type || taskData.type || "unknown"}`,
       );
 
       // Handle AIAutoFixService format specifically
