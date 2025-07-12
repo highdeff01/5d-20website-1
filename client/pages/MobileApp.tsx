@@ -686,21 +686,14 @@ export default function MobileApp() {
 
                     if (isMobile) {
                       // On mobile: navigate to mobile simulation
-                      window.location.href = "/?mobile=true&device=mobile&simulation=true";
+                      window.location.href =
+                        "/?mobile=true&device=mobile&simulation=true";
                     } else {
                       // On desktop: navigate to mobile simulation in new tab
-                      window.open("/?mobile=true&device=mobile&simulation=true", "_blank");
-                    }
-                      document.body.style.margin = "0 auto";
-                      document.body.style.border = "2px solid #8B5CF6";
-                      document.body.style.borderRadius = "20px";
-                      document.body.style.background = "#1a1a1a";
-                      document.body.style.padding = "8px";
-
-                      // Navigate to homepage with mobile simulation
-                      setTimeout(() => {
-                        window.location.href = "/?mobile=true";
-                      }, 300);
+                      window.open(
+                        "/?mobile=true&device=mobile&simulation=true",
+                        "_blank",
+                      );
                     }
                   }}
                 >
