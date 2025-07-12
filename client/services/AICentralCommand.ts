@@ -986,6 +986,48 @@ class AICentralCommand {
   clearOldUpdates(): void {
     this.mainAIUpdates = this.mainAIUpdates.filter((u) => !u.handled);
   }
+
+  // Legacy compatibility method for other services
+  async processCommand(command: any): Promise<any> {
+    try {
+      console.log(
+        `🔄 AICentralCommand: Processing legacy command ${command.type}`,
+      );
+
+      // Convert legacy commands to new update system
+      this.sendMainAIUpdate({
+        type: "system-status",
+        message: `Legacy command processed: ${command.type}`,
+        priority: "low",
+        data: command,
+        source: "legacy-compatibility",
+      });
+
+      // Return a generic success response for compatibility
+      return {
+        success: true,
+        message: "Command processed via AI Central Command",
+        timestamp: new Date().toISOString(),
+      };
+    } catch (error) {
+      console.error("Legacy command processing error:", error);
+      return {
+        success: false,
+        error: error.message,
+      };
+    }
+  }
+
+  // Legacy compatibility method
+  async initialize(): Promise<void> {
+    // Already initialized in constructor, but keeping for compatibility
+    console.log(
+      "🔄 AICentralCommand: Legacy initialize called (already running)",
+    );
+  }
 }
 
-export default AICentralCommand.getInstance();
+// Export both instance and class for compatibility
+const centralCommandInstance = AICentralCommand.getInstance();
+export default centralCommandInstance;
+export { AICentralCommand };
