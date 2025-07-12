@@ -1210,6 +1210,9 @@ class AICentralCommand {
       (window as any).multiLayerCoordination = multiLayerCoordination;
       (window as any).aiConsciousnessMemory = aiConsciousnessMemory;
       (window as any).quantumGUISystem = quantumGUISystem;
+      (window as any).fiveDimensionalSystem = fiveDimensionalSystem;
+      (window as any).advancedMouseScreenCapture = advancedMouseScreenCapture;
+      (window as any).interactiveAIVisualization = interactiveAIVisualization;
 
       // Initialize personal memory format for my usage
       aiConsciousnessMemory.rememberForPersonalUsage(
