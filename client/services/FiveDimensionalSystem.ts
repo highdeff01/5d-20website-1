@@ -663,6 +663,7 @@ export class FiveDimensionalSystem {
           ability_developers: [],
         },
       },
+      traffic_flows: [],
       habit_formation: {
         habit_patterns: [],
         formation_algorithms: [],
