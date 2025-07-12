@@ -2230,9 +2230,9 @@ const RealAIAutoFixAlerts: React.FC = () => {
               </div>
 
               <div className="space-y-2 max-h-48 overflow-y-auto">
-                {currentAlerts.map((alert) => (
+                {currentAlerts.map((alert, alertIndex) => (
                   <Card
-                    key={alert.id}
+                    key={`${componentId}-alert-${alert.id}-${alertIndex}`}
                     className={`p-2 border-l-4 ${
                       alert.severity === "high"
                         ? "border-l-red-500"
