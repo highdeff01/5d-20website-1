@@ -1,6 +1,7 @@
 // AI Central Command - Main AI Controller with advanced features
 import AITaskDatabase, { AITask, AIAgent, TaskLog } from "./AITaskDatabase";
 import AICoordinationEngine from "./AICoordinationEngine";
+import EnhancedScreenshotService from "./EnhancedScreenshotService";
 
 export interface AIKnowledgeBase {
   id: string;
