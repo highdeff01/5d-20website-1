@@ -283,9 +283,11 @@ class AICentralCommand {
           href?.startsWith("javascript:void")
         ) {
           const rect = link.getBoundingClientRect();
+          const selector = this.createReliableSelector(link);
+
           issues.push({
             type: "broken-link",
-            element: `a:nth-child(${index + 1})`,
+            element: selector,
             description: `Broken or placeholder link detected: "${link.textContent?.trim()}"`,
             severity: "medium",
             coordinates: {
@@ -306,9 +308,11 @@ class AICentralCommand {
       images.forEach((img, index) => {
         if (!img.src || img.src.includes("data:image/svg") === false) {
           const rect = img.getBoundingClientRect();
+          const selector = this.createReliableSelector(img);
+
           issues.push({
             type: "missing-element",
-            element: `img:nth-child(${index + 1})`,
+            element: selector,
             description: "Image with missing or invalid source",
             severity: "low",
             coordinates: {
@@ -331,9 +335,11 @@ class AICentralCommand {
           button.textContent?.toLowerCase().includes("apply")
         ) {
           const rect = button.getBoundingClientRect();
+          const selector = this.createReliableSelector(button);
+
           issues.push({
             type: "missing-element",
-            element: `button:disabled:nth-child(${index + 1})`,
+            element: selector,
             description: `Disabled fix/apply button: "${button.textContent?.trim()}"`,
             severity: "high",
             coordinates: {
