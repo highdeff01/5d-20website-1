@@ -1096,7 +1096,37 @@ class AICentralCommand {
   // Legacy compatibility method for system status (async version)
   async getSystemStatus(): Promise<any> {
     try {
-      return this.getSystemStatus();
+      // Call the synchronous version
+      const agents = this.taskDatabase.getAgents();
+      const tasks = this.taskDatabase.getTasks();
+      const availableAgents = agents.filter(
+        (a) => a.availability === "available",
+      ).length;
+      const totalAgents = agents.length;
+      const completedTasks = tasks.filter(
+        (t) => t.status === "completed",
+      ).length;
+      const totalTasks = tasks.length;
+
+      // Calculate system health based on various factors
+      const agentHealth =
+        totalAgents > 0 ? (availableAgents / totalAgents) * 100 : 100;
+      const taskHealth =
+        totalTasks > 0 ? (completedTasks / totalTasks) * 100 : 100;
+      const systemHealth = Math.round((agentHealth + taskHealth) / 2);
+
+      return {
+        isRunning: this.isRunning,
+        knowledgeBaseCount: this.knowledgeBase.size,
+        screenshotQueueLength: this.screenshotQueue.length,
+        updateCount: this.mainAIUpdates.length,
+        keywordCount: this.keywordTracker.size,
+        ocrEnabled: this.ocrEnabled,
+        systemHealth: systemHealth,
+        agentHealth: Math.round(agentHealth),
+        taskHealth: Math.round(taskHealth),
+        coordinationEngine: this.coordinationEngine.getSystemStats(),
+      };
     } catch (error) {
       console.error(
         "Error getting system status for legacy compatibility:",
