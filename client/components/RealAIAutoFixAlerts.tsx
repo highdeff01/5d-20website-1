@@ -694,6 +694,60 @@ const RealAIAutoFixAlerts: React.FC = () => {
                     )}
                   </CardContent>
                 </Card>
+
+                {/* Test Click Monitoring */}
+                <Card>
+                  <CardHeader className="pb-2">
+                    <CardTitle className="text-sm">AI System Tests</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-2">
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      onClick={() => {
+                        console.log("🧪 Testing click monitoring system");
+                        // This should trigger click monitoring
+                        initializeSampleData();
+                      }}
+                      className="w-full text-xs"
+                    >
+                      <Zap className="h-3 w-3 mr-1" />
+                      Test AI Response
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      onClick={async () => {
+                        console.log("🚀 Force system restart");
+                        // Force restart AI systems
+                        await loadData();
+                        await loadCentralData();
+                        await initializeSampleData();
+
+                        // Create immediate feedback
+                        setTimeout(async () => {
+                          await AICoordinationEngine.submitTask({
+                            title: "System Restart Complete",
+                            description:
+                              "AI systems have been restarted and are now active",
+                            type: "minor",
+                            category: "monitoring",
+                            priority: "low",
+                            targetPage: window.location.pathname,
+                            requirements: ["Confirm restart", "Verify status"],
+                            successCriteria: ["System operational"],
+                            requesterId: "system-restart",
+                          });
+                          loadData();
+                        }, 1000);
+                      }}
+                      className="w-full text-xs"
+                    >
+                      <RefreshCw className="h-3 w-3 mr-1" />
+                      Restart AI Systems
+                    </Button>
+                  </CardContent>
+                </Card>
               </>
             )}
           </TabsContent>
