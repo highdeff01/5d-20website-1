@@ -80,6 +80,7 @@ import "./services/AIUserInputPrompt"; // Initialize AI User Input Prompt system
 import "./services/AIFixStatusManager"; // Initialize AI Fix Status Manager
 import "./services/AITaskDatabase"; // Initialize AI Task Database
 import "./services/AICoordinationEngine"; // Initialize AI Coordination Engine
+import "./services/AICentralCommand"; // Initialize AI Central Command with main AI controller
 
 // Auto-initialize services
 AdminAccountService; // This will create the head admin account
