@@ -3350,16 +3350,76 @@ const RealAIAutoFixAlerts: React.FC = () => {
             <div className="space-y-3">
               <div className="flex items-center justify-between">
                 <h3 className="text-sm font-semibold text-gray-800">
-                  AI Strategy Evolution
+                  AI Strategy Evolution & Categories
                 </h3>
-                <Badge className="bg-blue-100 text-blue-800">
-                  {tasks.reduce(
-                    (total, task) => total + task.strategies.length,
-                    0,
-                  )}{" "}
-                  Active
-                </Badge>
+                <div className="flex gap-2">
+                  <Badge className="bg-blue-100 text-blue-800">
+                    {tasks.reduce(
+                      (total, task) => total + task.strategies.length,
+                      0,
+                    )}{" "}
+                    Strategies
+                  </Badge>
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    onClick={() => {
+                      const category = prompt(
+                        "Enter new strategy category (AI will use keywords to categorize errors):",
+                      );
+                      if (category) {
+                        const categories = JSON.parse(
+                          localStorage.getItem("strategy_categories") || "[]",
+                        );
+                        categories.push({
+                          name: category,
+                          keywords: [],
+                          createdAt: new Date().toISOString(),
+                          successfulStrategies: [],
+                        });
+                        localStorage.setItem(
+                          "strategy_categories",
+                          JSON.stringify(categories),
+                        );
+                        loadData();
+                      }
+                    }}
+                    className="text-xs"
+                  >
+                    <Plus className="h-3 w-3 mr-1" />
+                    Add Category
+                  </Button>
+                </div>
               </div>
+
+              {/* Strategy Categories */}
+              <Card className="p-3">
+                <h4 className="font-medium text-sm mb-2">
+                  Strategy Categories
+                </h4>
+                <div className="grid grid-cols-2 gap-2 text-xs mb-2">
+                  {JSON.parse(
+                    localStorage.getItem("strategy_categories") || "[]",
+                  ).map((category: any, index: number) => (
+                    <div
+                      key={index}
+                      className="flex items-center justify-between bg-purple-50 p-2 rounded"
+                    >
+                      <span className="font-medium">{category.name}</span>
+                      <Badge className="bg-purple-100 text-purple-800">
+                        {category.successfulStrategies?.length || 0} saved
+                      </Badge>
+                    </div>
+                  ))}
+                </div>
+                {JSON.parse(localStorage.getItem("strategy_categories") || "[]")
+                  .length === 0 && (
+                  <div className="text-gray-500 text-center py-2 text-xs">
+                    No categories yet. Create categories for AI to use when
+                    categorizing errors.
+                  </div>
+                )}
+              </Card>
 
               {/* Strategy Analytics */}
               <div className="grid grid-cols-2 gap-3 mb-4">
