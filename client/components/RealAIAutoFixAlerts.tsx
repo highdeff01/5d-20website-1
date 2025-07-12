@@ -24,6 +24,7 @@ import {
   Settings,
   RefreshCw,
   ChevronDown,
+  Pin,
   ChevronUp,
   Camera,
   Brain,
