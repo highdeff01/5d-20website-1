@@ -74,10 +74,13 @@ const RealAIAutoFixAlerts: React.FC = () => {
     loadData();
     loadCentralData();
 
-    // Faster updates for better real-time feel
+    // Faster updates for better real-time feel (respect pin state)
     const interval = setInterval(() => {
-      loadData();
-      loadCentralData();
+      if (!isPinned) {
+        // Only update if not pinned
+        loadData();
+        loadCentralData();
+      }
     }, 2000); // Update every 2 seconds
 
     // Subscribe to main AI updates
@@ -885,7 +888,7 @@ const RealAIAutoFixAlerts: React.FC = () => {
 
                   <div className="flex items-center justify-between text-xs text-gray-500">
                     <span>
-                      {task.category} • {task.type}
+                      {task.category} �� {task.type}
                     </span>
                     <span>
                       {task.assignedTo.length} AI
