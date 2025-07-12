@@ -267,10 +267,14 @@ const RealAIAutoFixAlerts: React.FC = () => {
       </div>
 
       <Tabs value={activeTab} onValueChange={setActiveTab} className="flex-1">
-        <TabsList className="grid w-full grid-cols-4 p-1">
+        <TabsList className="grid w-full grid-cols-6 p-1">
           <TabsTrigger value="dashboard" className="text-xs">
             <BarChart3 className="h-3 w-3 mr-1" />
             Dashboard
+          </TabsTrigger>
+          <TabsTrigger value="live" className="text-xs">
+            <Brain className="h-3 w-3 mr-1" />
+            Live AI
           </TabsTrigger>
           <TabsTrigger value="tasks" className="text-xs">
             <Target className="h-3 w-3 mr-1" />
@@ -279,6 +283,10 @@ const RealAIAutoFixAlerts: React.FC = () => {
           <TabsTrigger value="agents" className="text-xs">
             <Bot className="h-3 w-3 mr-1" />
             Agents
+          </TabsTrigger>
+          <TabsTrigger value="monitor" className="text-xs">
+            <Camera className="h-3 w-3 mr-1" />
+            Monitor
           </TabsTrigger>
           <TabsTrigger value="create" className="text-xs">
             <Plus className="h-3 w-3 mr-1" />
