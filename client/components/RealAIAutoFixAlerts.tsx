@@ -484,6 +484,307 @@ const RealAIAutoFixAlerts: React.FC = () => {
     }
   };
 
+  // AI Collaboration Helper Functions
+  const getInterAISuggestions = () => {
+    return tasks.flatMap((task) =>
+      task.strategies.flatMap((strategy) =>
+        strategy.votes.map((vote) => ({
+          id: `ai_suggestion_${vote.aiId}_${Date.now()}`,
+          type: "ai_suggestion",
+          source: vote.aiId,
+          message: vote.reasoning,
+          suggestions: vote.suggestions || [],
+          taskId: task.id,
+          strategyId: strategy.id,
+          priority: vote.vote === "approve" ? "high" : "medium",
+          timestamp: vote.timestamp,
+        })),
+      ),
+    );
+  };
+
+  const getUserSuggestions = () => {
+    const userSuggestions = JSON.parse(
+      localStorage.getItem("user_ai_suggestions") || "[]",
+    );
+    return userSuggestions.map((suggestion: any) => ({
+      ...suggestion,
+      type: "user_suggestion",
+      source: "user",
+    }));
+  };
+
+  const getSystemGeneratedSuggestions = () => {
+    return mainAIUpdates
+      .filter((update) => update.type === "knowledge-triggered")
+      .map((update) => ({
+        id: `system_suggestion_${update.id}`,
+        type: "system_suggestion",
+        source: "central_ai",
+        message: update.message,
+        data: update.data,
+        priority: update.priority,
+        timestamp: update.timestamp,
+      }));
+  };
+
+  const generateMissingElementAlerts = () => {
+    const alerts = [];
+
+    // Check for missing images
+    const brokenImages = document.querySelectorAll("img");
+    brokenImages.forEach((img, index) => {
+      if (!img.complete || img.naturalHeight === 0) {
+        alerts.push({
+          id: `missing_image_${index}`,
+          type: "missing_element",
+          severity: "medium",
+          title: "Missing Image Detected",
+          description: `Image not loading: ${img.src}`,
+          element: generateSelectorForElement(img),
+          suggestion: "Verify image URL and accessibility",
+          autoFixable: false,
+          timestamp: new Date().toISOString(),
+          screenshot: captureElementScreenshot(img),
+        });
+      }
+    });
+
+    // Check for empty buttons
+    const emptyButtons = document.querySelectorAll("button");
+    emptyButtons.forEach((button, index) => {
+      if (!button.textContent?.trim() && !button.querySelector("svg, img")) {
+        alerts.push({
+          id: `empty_button_${index}`,
+          type: "missing_element",
+          severity: "high",
+          title: "Empty Button Detected",
+          description: "Button has no text or icon content",
+          element: generateSelectorForElement(button),
+          suggestion: "Add text content or icon to button",
+          autoFixable: true,
+          timestamp: new Date().toISOString(),
+          screenshot: captureElementScreenshot(button),
+        });
+      }
+    });
+
+    return alerts;
+  };
+
+  const generateBrokenLinkAlerts = () => {
+    const alerts = [];
+    const links = document.querySelectorAll("a[href]");
+
+    links.forEach((link, index) => {
+      const href = link.getAttribute("href");
+      if (href === "#" || href === "" || href === "javascript:void(0)") {
+        alerts.push({
+          id: `broken_link_${index}`,
+          type: "broken_link",
+          severity: "medium",
+          title: "Broken Link Detected",
+          description: `Link has placeholder href: "${link.textContent?.trim()}"`,
+          element: generateSelectorForElement(link),
+          suggestion: "Update href to valid URL or add click handler",
+          autoFixable: false,
+          timestamp: new Date().toISOString(),
+          screenshot: captureElementScreenshot(link),
+        });
+      }
+    });
+
+    return alerts;
+  };
+
+  const generateAccessibilityAlerts = () => {
+    const alerts = [];
+
+    // Check for missing alt text
+    const images = document.querySelectorAll("img");
+    images.forEach((img, index) => {
+      if (!img.alt) {
+        alerts.push({
+          id: `missing_alt_${index}`,
+          type: "accessibility",
+          severity: "medium",
+          title: "Missing Alt Text",
+          description: "Image missing alt attribute for accessibility",
+          element: generateSelectorForElement(img),
+          suggestion: "Add descriptive alt text to image",
+          autoFixable: true,
+          timestamp: new Date().toISOString(),
+          screenshot: captureElementScreenshot(img),
+        });
+      }
+    });
+
+    return alerts;
+  };
+
+  const generatePerformanceAlerts = () => {
+    const alerts = [];
+
+    // Check for oversized elements
+    const allElements = document.querySelectorAll("*");
+    let count = 0;
+    allElements.forEach((element) => {
+      if (count > 50) return; // Limit to first 50 to avoid performance issues
+      const rect = element.getBoundingClientRect();
+      if (rect.width > window.innerWidth * 1.5) {
+        alerts.push({
+          id: `oversized_element_${count}`,
+          type: "performance",
+          severity: "low",
+          title: "Oversized Element",
+          description: "Element wider than viewport causing horizontal scroll",
+          element: generateSelectorForElement(element),
+          suggestion: "Adjust element width to fit viewport",
+          autoFixable: true,
+          timestamp: new Date().toISOString(),
+          screenshot: captureElementScreenshot(element),
+        });
+        count++;
+      }
+    });
+
+    return alerts;
+  };
+
+  const generateSelectorForElement = (element: Element): string => {
+    if (element.id) return `#${element.id}`;
+    if (element.className) return `.${element.className.split(" ")[0]}`;
+    return element.tagName.toLowerCase();
+  };
+
+  const captureElementScreenshot = (element: Element) => {
+    try {
+      const rect = element.getBoundingClientRect();
+      return {
+        coordinates: {
+          x: rect.x,
+          y: rect.y,
+          width: rect.width,
+          height: rect.height,
+        },
+        visible: isElementVisible(element),
+        timestamp: new Date().toISOString(),
+      };
+    } catch (error) {
+      return null;
+    }
+  };
+
+  const isElementVisible = (element: Element): boolean => {
+    const style = window.getComputedStyle(element);
+    return (
+      style.display !== "none" &&
+      style.visibility !== "hidden" &&
+      style.opacity !== "0"
+    );
+  };
+
+  const sendSuggestionsToAI = async () => {
+    if (selectedSuggestions.length === 0) return;
+
+    setIsAnalyzing(true);
+    try {
+      const suggestions = aiSuggestions.filter((s) =>
+        selectedSuggestions.includes(s.id),
+      );
+
+      // Create comprehensive AI task with suggestions
+      await AICoordinationEngine.submitTask({
+        title: `AI Collaboration Task - ${suggestions.length} Suggestions`,
+        description: `Processing ${suggestions.length} suggestions from multiple AIs and user input${collaborationMessage ? `: ${collaborationMessage}` : ""}`,
+        type: "major",
+        category: "analysis",
+        priority: "high",
+        targetPage: window.location.pathname,
+        requirements: [
+          "Analyze all provided suggestions",
+          "Research related solutions",
+          "Collaborate with other AIs",
+          "Form comprehensive strategy",
+          "Send out data feelers",
+          "Regular status updates",
+        ],
+        successCriteria: [
+          "All suggestions analyzed",
+          "Strategy formed",
+          "Other AIs consulted",
+          "Implementation plan created",
+        ],
+        requesterId: "ai-collaboration-system",
+        metadata: {
+          suggestions: suggestions,
+          userMessage: collaborationMessage,
+          visualVerification: visualVerification,
+          alerts: currentAlerts,
+        },
+      });
+
+      // Clear selections
+      setSelectedSuggestions([]);
+      setCollaborationMessage("");
+
+      // Refresh data
+      loadData();
+    } catch (error) {
+      console.error("Failed to send suggestions to AI:", error);
+    } finally {
+      setIsAnalyzing(false);
+    }
+  };
+
+  const updateTaskPriority = (taskId: string, priority: number) => {
+    const newPriorities = { ...taskPriorities, [taskId]: priority };
+    setTaskPriorities(newPriorities);
+    localStorage.setItem("ai_task_priorities", JSON.stringify(newPriorities));
+  };
+
+  const reanalyzeTask = async (taskId: string) => {
+    setIsAnalyzing(true);
+    try {
+      const task = tasks.find((t) => t.id === taskId);
+      if (!task) return;
+
+      // Create reanalysis task
+      await AICoordinationEngine.submitTask({
+        title: `Reanalysis: ${task.title}`,
+        description: `Comprehensive reanalysis and strategy update for: ${task.description}`,
+        type: task.type,
+        category: "analysis",
+        priority: "high",
+        targetPage: window.location.pathname,
+        requirements: [
+          "Reanalyze original task",
+          "Update strategy based on new data",
+          "Consult with other AIs",
+          "Request additional information",
+          "Form updated execution plan",
+        ],
+        successCriteria: [
+          "Analysis completed",
+          "Strategy updated",
+          "New plan formed",
+        ],
+        requesterId: "reanalysis-system",
+        metadata: {
+          originalTaskId: taskId,
+          reanalysisType: "comprehensive",
+          visualVerification: visualVerification,
+        },
+      });
+
+      loadData();
+    } catch (error) {
+      console.error("Failed to reanalyze task:", error);
+    } finally {
+      setIsAnalyzing(false);
+    }
+  };
+
   if (!isVisible) {
     const activeTasksCount = tasks.filter(
       (t) => t.status === "in_progress",
