@@ -1536,7 +1536,7 @@ const RealAIAutoFixAlerts: React.FC = () => {
       const rect = element.getBoundingClientRect();
       if (rect.width > window.innerWidth * 1.5) {
         alerts.push({
-          id: `oversized_element_${count}`,
+          id: `oversized_element_${count}_${performance.now()}`,
           type: "performance",
           severity: "low",
           title: "Oversized Element",
