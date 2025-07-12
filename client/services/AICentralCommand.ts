@@ -92,6 +92,8 @@ class AICentralCommand {
   private keywordTracker: Map<string, number> = new Map();
   private screenshotInterval: NodeJS.Timeout | null = null;
   private ocrEnabled = true;
+  private lastTaskCreation: Map<string, number> = new Map(); // Track last task creation time
+  private taskCooldownMs = 60000; // 1 minute cooldown between similar tasks
 
   static getInstance(): AICentralCommand {
     if (!AICentralCommand.instance) {
