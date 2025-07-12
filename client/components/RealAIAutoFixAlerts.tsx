@@ -1434,9 +1434,58 @@ const RealAIAutoFixAlerts: React.FC = () => {
                     <Button
                       size="sm"
                       variant="outline"
-                      onClick={generateCurrentAlerts}
+                      onClick={async () => {
+                        setIsAnalyzing(true);
+                        try {
+                          // Start comprehensive monitoring
+                          await generateCurrentAlerts();
+                          await loadVisualVerificationData();
+                          await loadAICollaborationData();
+
+                          // Create continuous monitoring task
+                          await AICoordinationEngine.submitTask({
+                            title: `Continuous Monitor Started ${new Date().toLocaleTimeString()}`,
+                            description:
+                              "Initiated continuous page monitoring with AI collaboration and real-time analysis",
+                            type: "minor",
+                            category: "monitoring",
+                            priority: "medium",
+                            targetPage: window.location.pathname,
+                            requirements: [
+                              "Monitor page changes",
+                              "Detect new issues",
+                              "Alert on problems",
+                              "Collaborate with AIs",
+                              "Suggest improvements",
+                            ],
+                            successCriteria: [
+                              "Monitoring active",
+                              "Issues detected",
+                              "AIs collaborating",
+                            ],
+                            requesterId: "continuous-monitor",
+                            metadata: {
+                              monitoringEnabled: true,
+                              continuousMode: true,
+                              collaborationActive: true,
+                            },
+                          });
+
+                          loadData();
+                        } catch (error) {
+                          console.error("Monitor start failed:", error);
+                        } finally {
+                          setIsAnalyzing(false);
+                        }
+                      }}
                       className="mt-2"
+                      disabled={isAnalyzing}
                     >
+                      {isAnalyzing ? (
+                        <RefreshCw className="h-3 w-3 mr-1 animate-spin" />
+                      ) : (
+                        <Camera className="h-3 w-3 mr-1" />
+                      )}
                       Start Monitor
                     </Button>
                   </div>
