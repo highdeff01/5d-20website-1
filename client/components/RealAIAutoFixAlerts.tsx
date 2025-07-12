@@ -2007,12 +2007,29 @@ const RealAIAutoFixAlerts: React.FC = () => {
             <div className="flex items-center justify-between mb-4">
               <h3 className="font-semibold text-sm">Main AI Controller</h3>
               <div className="flex items-center gap-2">
-                <Badge
-                  variant={liveUpdatesEnabled ? "default" : "secondary"}
-                  className="text-xs"
-                >
-                  {centralStatus?.isRunning ? "Running" : "Offline"}
-                </Badge>
+                <div className="flex items-center gap-1">
+                  <div
+                    className={`w-2 h-2 rounded-full ${centralStatus?.isRunning ? "bg-green-500 animate-pulse" : "bg-red-500"}`}
+                  ></div>
+                  <Badge
+                    variant={liveUpdatesEnabled ? "default" : "secondary"}
+                    className="text-xs"
+                  >
+                    {centralStatus?.isRunning ? "Live" : "Offline"}
+                  </Badge>
+                </div>
+                <div className="flex items-center gap-1">
+                  <div
+                    className={`w-2 h-2 rounded-full ${agents.filter((a) => a.availability === "available").length > 0 ? "bg-green-500 animate-pulse" : "bg-red-500"}`}
+                  ></div>
+                  <Badge className="text-xs bg-green-100 text-green-800">
+                    {
+                      agents.filter((a) => a.availability === "available")
+                        .length
+                    }{" "}
+                    AIs Active
+                  </Badge>
+                </div>
                 <Button
                   size="sm"
                   variant="ghost"
