@@ -5090,4 +5090,37 @@ const RealAIAutoFixAlerts: React.FC = () => {
   );
 };
 
+// Add CSS for pulse ring animation
+const style = document.createElement("style");
+style.textContent = `
+  .pulse-ring {
+    position: relative;
+  }
+  .pulse-ring::before {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: -4px;
+    right: -4px;
+    bottom: -4px;
+    border: 2px solid rgba(34, 197, 94, 0.6);
+    border-radius: inherit;
+    animation: pulse-ring 2s infinite;
+  }
+  @keyframes pulse-ring {
+    0% {
+      transform: scale(1);
+      opacity: 1;
+    }
+    100% {
+      transform: scale(1.1);
+      opacity: 0;
+    }
+  }
+`;
+if (!document.head.querySelector("[data-ai-control-styles]")) {
+  style.setAttribute("data-ai-control-styles", "true");
+  document.head.appendChild(style);
+}
+
 export default RealAIAutoFixAlerts;
