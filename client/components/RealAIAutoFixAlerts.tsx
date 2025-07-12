@@ -1232,7 +1232,82 @@ const RealAIAutoFixAlerts: React.FC = () => {
           {/* Monitor Tab */}
           <TabsContent value="monitor" className="p-4 space-y-4">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="font-semibold text-sm">Visual Monitoring</h3>
+              <h3 className="font-semibold text-sm">AI Auto-Fix Monitor</h3>
+              <div className="flex items-center gap-2">
+                <Badge
+                  variant={centralStatus?.isRunning ? "default" : "secondary"}
+                  className="text-xs"
+                >
+                  {centralStatus?.isRunning ? "🤖 AI Active" : "⚠️ AI Offline"}
+                </Badge>
+                <Badge variant="outline" className="text-xs">
+                  {tasks.filter((t) => t.status === "in_progress").length}{" "}
+                  Working
+                </Badge>
+              </div>
+            </div>
+
+            {/* Monitoring Overview */}
+            <Card>
+              <CardHeader className="pb-2">
+                <CardTitle className="text-sm">
+                  Auto-Fix System Overview
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-3">
+                <div className="grid grid-cols-4 gap-3 text-xs">
+                  <div className="text-center bg-blue-50 p-2 rounded">
+                    <div className="font-bold text-blue-600">
+                      {(() => {
+                        const buttons =
+                          document.querySelectorAll("button").length;
+                        const links = document.querySelectorAll("a").length;
+                        return buttons + links;
+                      })()}
+                    </div>
+                    <div className="text-blue-700">Elements Tracked</div>
+                  </div>
+                  <div className="text-center bg-green-50 p-2 rounded">
+                    <div className="font-bold text-green-600">
+                      {
+                        tasks.filter(
+                          (t) =>
+                            t.status === "completed" && t.category === "fix",
+                        ).length
+                      }
+                    </div>
+                    <div className="text-green-700">Auto-Fixed</div>
+                  </div>
+                  <div className="text-center bg-yellow-50 p-2 rounded">
+                    <div className="font-bold text-yellow-600">
+                      {latestScreenshot?.detectedIssues?.length || 0}
+                    </div>
+                    <div className="text-yellow-700">Issues Found</div>
+                  </div>
+                  <div className="text-center bg-purple-50 p-2 rounded">
+                    <div className="font-bold text-purple-600">
+                      {centralStatus?.screenshotQueueLength || 0}
+                    </div>
+                    <div className="text-purple-700">Screenshots</div>
+                  </div>
+                </div>
+
+                <div className="text-xs bg-gray-50 p-2 rounded">
+                  <div className="font-medium mb-1">What AI Monitors:</div>
+                  <div className="grid grid-cols-2 gap-1">
+                    <div>• Button clicks & failures</div>
+                    <div>• Form validation errors</div>
+                    <div>• Broken links & navigation</div>
+                    <div>• Layout & accessibility issues</div>
+                    <div>• Color contrast problems</div>
+                    <div>• Missing elements & images</div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="font-semibold text-sm">Real-Time Monitoring</h3>
               <div className="flex items-center gap-2">
                 <Button
                   size="sm"
