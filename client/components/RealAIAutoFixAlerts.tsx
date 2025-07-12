@@ -317,7 +317,7 @@ const RealAIAutoFixAlerts: React.FC = () => {
             ],
           },
           {
-            id: `default_${Date.now()}_2`,
+            id: `default_${performance.now()}_2`,
             type: "system_suggestion",
             source: "monitoring_ai",
             message:
@@ -1211,7 +1211,7 @@ const RealAIAutoFixAlerts: React.FC = () => {
       // Force refresh all tabs to show new task
       await forceRefreshAllTabs();
 
-      console.log(`🔄 All tabs updated with new task: ${taskId}`);
+      console.log(`��� All tabs updated with new task: ${taskId}`);
     } catch (error) {
       console.error("❌ Failed to create task:", error);
       alert(`Failed to create task: ${error.message}`);
