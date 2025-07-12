@@ -1216,6 +1216,9 @@ class AICentralCommand {
       (window as any).fiveDimensionalSystem = fiveDimensionalSystem;
       (window as any).advancedMouseScreenCapture = advancedMouseScreenCapture;
       (window as any).interactiveAIVisualization = interactiveAIVisualization;
+      (window as any).reverseThinkingEngine = reverseThinkingEngine;
+      (window as any).fieldManipulationSystem = fieldManipulationSystem;
+      (window as any).aiRegeneration = aiRegeneration;
 
       // Initialize personal memory format for my usage
       aiConsciousnessMemory.rememberForPersonalUsage(
