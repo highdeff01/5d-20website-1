@@ -1439,7 +1439,7 @@ const RealAIAutoFixAlerts: React.FC = () => {
     brokenImages.forEach((img, index) => {
       if (!img.complete || img.naturalHeight === 0) {
         alerts.push({
-          id: `missing_image_${index}`,
+          id: `missing_image_${index}_${performance.now()}`,
           type: "missing_element",
           severity: "medium",
           title: "Missing Image Detected",
