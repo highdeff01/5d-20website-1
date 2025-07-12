@@ -2406,6 +2406,338 @@ const RealAIAutoFixAlerts: React.FC = () => {
               </Button>
             </div>
           </TabsContent>
+
+          {/* Strategies Tab */}
+          <TabsContent value="strategies" className="p-4 space-y-3">
+            <div className="space-y-3">
+              <div className="flex items-center justify-between">
+                <h3 className="text-sm font-semibold text-gray-800">
+                  AI Strategy Evolution
+                </h3>
+                <Badge className="bg-blue-100 text-blue-800">
+                  {tasks.reduce(
+                    (total, task) => total + task.strategies.length,
+                    0,
+                  )}{" "}
+                  Active
+                </Badge>
+              </div>
+
+              {/* Strategy Analytics */}
+              <div className="grid grid-cols-2 gap-3 mb-4">
+                <Card className="p-3">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="text-xs text-gray-600">Success Rate</p>
+                      <p className="text-lg font-bold text-green-600">
+                        {Math.round(
+                          (tasks.filter((t) => t.status === "completed")
+                            .length /
+                            Math.max(tasks.length, 1)) *
+                            100,
+                        )}
+                        %
+                      </p>
+                    </div>
+                    <CheckCircle className="h-6 w-6 text-green-600" />
+                  </div>
+                </Card>
+
+                <Card className="p-3">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="text-xs text-gray-600">New Strategies</p>
+                      <p className="text-lg font-bold text-purple-600">
+                        {tasks
+                          .filter(
+                            (t) =>
+                              new Date(t.createdAt) >
+                              new Date(Date.now() - 24 * 60 * 60 * 1000),
+                          )
+                          .reduce(
+                            (total, task) => total + task.strategies.length,
+                            0,
+                          )}
+                      </p>
+                    </div>
+                    <Lightbulb className="h-6 w-6 text-purple-600" />
+                  </div>
+                </Card>
+              </div>
+
+              {/* Strategy List */}
+              <div className="space-y-2 max-h-64 overflow-y-auto">
+                {tasks
+                  .flatMap((task) =>
+                    task.strategies.map((strategy) => ({
+                      ...strategy,
+                      taskTitle: task.title,
+                      taskStatus: task.status,
+                      createdAt: task.createdAt,
+                    })),
+                  )
+                  .sort((a, b) => b.score - a.score)
+                  .map((strategy, index) => (
+                    <Card
+                      key={strategy.id}
+                      className="p-3 border-l-4 border-l-purple-400"
+                    >
+                      <div className="flex items-start justify-between mb-2">
+                        <div className="flex-1">
+                          <h4 className="font-medium text-sm text-gray-800">
+                            {strategy.name}
+                          </h4>
+                          <p className="text-xs text-gray-600 mb-1">
+                            Task: {strategy.taskTitle}
+                          </p>
+                          <p className="text-xs text-gray-500 line-clamp-2">
+                            {strategy.description}
+                          </p>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <Badge
+                            className={`text-xs ${
+                              strategy.score > 0.7
+                                ? "bg-green-100 text-green-800"
+                                : strategy.score > 0.3
+                                  ? "bg-yellow-100 text-yellow-800"
+                                  : "bg-red-100 text-red-800"
+                            }`}
+                          >
+                            Score: {Math.round(strategy.score * 100)}%
+                          </Badge>
+                          <Badge
+                            className={`text-xs ${
+                              strategy.riskLevel === "low"
+                                ? "bg-green-100 text-green-800"
+                                : strategy.riskLevel === "medium"
+                                  ? "bg-yellow-100 text-yellow-800"
+                                  : "bg-red-100 text-red-800"
+                            }`}
+                          >
+                            {strategy.riskLevel} risk
+                          </Badge>
+                        </div>
+                      </div>
+
+                      <div className="flex items-center justify-between text-xs text-gray-500">
+                        <span>
+                          Success:{" "}
+                          {Math.round(strategy.successProbability * 100)}%
+                        </span>
+                        <span>{strategy.votes.length} AI votes</span>
+                        <span>By: {strategy.createdBy}</span>
+                      </div>
+
+                      {strategy.votes.length > 0 && (
+                        <div className="mt-2 pt-2 border-t">
+                          <div className="flex flex-wrap gap-1">
+                            {strategy.votes.map((vote, vIndex) => (
+                              <Badge
+                                key={vIndex}
+                                className={`text-xs ${
+                                  vote.vote === "approve"
+                                    ? "bg-green-100 text-green-800"
+                                    : vote.vote === "reject"
+                                      ? "bg-red-100 text-red-800"
+                                      : "bg-yellow-100 text-yellow-800"
+                                }`}
+                              >
+                                {vote.aiId}: {vote.vote}
+                              </Badge>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                    </Card>
+                  ))}
+
+                {tasks.length === 0 && (
+                  <div className="text-center py-8 text-gray-500">
+                    <Lightbulb className="h-8 w-8 mx-auto mb-2" />
+                    <p className="text-sm">No strategies generated yet</p>
+                  </div>
+                )}
+              </div>
+            </div>
+          </TabsContent>
+
+          {/* Settings Tab */}
+          <TabsContent value="settings" className="p-4 space-y-4">
+            <div className="space-y-4">
+              <div className="flex items-center justify-between">
+                <h3 className="text-sm font-semibold text-gray-800">
+                  AI Control Settings
+                </h3>
+                <Badge className="bg-green-100 text-green-800">
+                  Enterprise
+                </Badge>
+              </div>
+
+              {/* AI System Controls */}
+              <Card className="p-3">
+                <h4 className="font-medium text-sm mb-3">System Controls</h4>
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm">Auto-Fix System</span>
+                    <Button
+                      size="sm"
+                      variant={
+                        centralStatus?.isRunning ? "destructive" : "default"
+                      }
+                      onClick={() => {
+                        if (centralStatus?.isRunning) {
+                          AICentralCommand.stopSystem();
+                          loadCentralData();
+                        } else {
+                          AICentralCommand.startSystem();
+                          loadCentralData();
+                        }
+                      }}
+                    >
+                      {centralStatus?.isRunning ? "Stop" : "Start"}
+                    </Button>
+                  </div>
+
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm">Live Updates</span>
+                    <Button
+                      size="sm"
+                      variant={liveUpdatesEnabled ? "destructive" : "default"}
+                      onClick={() => setLiveUpdatesEnabled(!liveUpdatesEnabled)}
+                    >
+                      {liveUpdatesEnabled ? "Disable" : "Enable"}
+                    </Button>
+                  </div>
+
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm">Database Size</span>
+                    <Badge className="bg-blue-100 text-blue-800">
+                      {tasks.length} tasks stored
+                    </Badge>
+                  </div>
+                </div>
+              </Card>
+
+              {/* AI Agent Settings */}
+              <Card className="p-3">
+                <h4 className="font-medium text-sm mb-3">AI Agent Settings</h4>
+                <div className="space-y-2">
+                  {agents.map((agent) => (
+                    <div
+                      key={agent.id}
+                      className="flex items-center justify-between"
+                    >
+                      <div className="flex items-center gap-2">
+                        <span className="text-sm">{agent.name}</span>
+                        <Badge
+                          className={`text-xs ${
+                            agent.availability === "available"
+                              ? "bg-green-100 text-green-800"
+                              : agent.availability === "busy"
+                                ? "bg-yellow-100 text-yellow-800"
+                                : "bg-red-100 text-red-800"
+                          }`}
+                        >
+                          {agent.availability}
+                        </Badge>
+                      </div>
+                      <div className="text-xs text-gray-500">
+                        {Math.round(agent.successRate * 100)}% success
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </Card>
+
+              {/* System Tests */}
+              <Card className="p-3">
+                <h4 className="font-medium text-sm mb-3">System Tests</h4>
+                <div className="space-y-2">
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    className="w-full"
+                    onClick={async () => {
+                      await AICoordinationEngine.submitTask({
+                        title: `System Test ${new Date().toLocaleTimeString()}`,
+                        description:
+                          "Test AI system responsiveness and capabilities",
+                        type: "minor",
+                        category: "monitoring",
+                        priority: "medium",
+                        targetPage: window.location.pathname,
+                        requirements: [
+                          "Test AI response",
+                          "Verify system health",
+                        ],
+                        successCriteria: [
+                          "AI responds within 5s",
+                          "All systems operational",
+                        ],
+                        requesterId: "settings-test",
+                      });
+                      loadData();
+                    }}
+                  >
+                    Test AI Response
+                  </Button>
+
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    className="w-full"
+                    onClick={() => {
+                      loadData();
+                      loadCentralData();
+                      loadEnhancedData();
+                    }}
+                  >
+                    Refresh All Data
+                  </Button>
+
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    className="w-full"
+                    onClick={() => {
+                      AICentralCommand.startSystem();
+                      setTimeout(() => loadCentralData(), 1000);
+                    }}
+                  >
+                    Restart AI Systems
+                  </Button>
+                </div>
+              </Card>
+
+              {/* Data Management */}
+              <Card className="p-3">
+                <h4 className="font-medium text-sm mb-3">Data Management</h4>
+                <div className="text-xs text-gray-600 space-y-1">
+                  <p>• Tasks: {tasks.length} / 1000 (Enterprise)</p>
+                  <p>
+                    • Strategies:{" "}
+                    {tasks.reduce(
+                      (total, task) => total + task.strategies.length,
+                      0,
+                    )}
+                  </p>
+                  <p>
+                    • Research:{" "}
+                    {tasks.reduce(
+                      (total, task) => total + task.researchFindings.length,
+                      0,
+                    )}{" "}
+                    findings
+                  </p>
+                  <p>• Methods: Available in library</p>
+                  <p className="text-green-600 font-medium">
+                    ✓ Enterprise unlimited storage enabled
+                  </p>
+                </div>
+              </Card>
+            </div>
+          </TabsContent>
         </div>
       </Tabs>
 
