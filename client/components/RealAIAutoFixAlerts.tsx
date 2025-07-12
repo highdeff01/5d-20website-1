@@ -2119,36 +2119,121 @@ const RealAIAutoFixAlerts: React.FC = () => {
                       </div>
                     </div>
 
-                    {task.executionPlan.length > 0 && (
-                      <div className="mt-2 pt-2 border-t">
-                        <div className="text-xs font-medium mb-1">
-                          Progress:
-                        </div>
-                        <div className="space-y-1">
-                          {task.executionPlan.map((step, index) => (
-                            <div
-                              key={step.id}
-                              className="flex items-center gap-2 text-xs"
-                            >
-                              <div
-                                className={`w-2 h-2 rounded-full ${
-                                  step.status === "completed"
-                                    ? "bg-green-500"
-                                    : step.status === "executing"
-                                      ? "bg-blue-500"
-                                      : step.status === "failed"
-                                        ? "bg-red-500"
-                                        : "bg-gray-300"
-                                }`}
-                              />
-                              <span className="truncate">
-                                {step.description}
-                              </span>
-                            </div>
-                          ))}
-                        </div>
+                    {/* Comprehensive Workflow Progress */}
+                    <div className="mt-2 pt-2 border-t">
+                      {/* AI Workflow Stages */}
+                      <div className="text-xs font-medium mb-2">
+                        AI Workflow Progress:
                       </div>
-                    )}
+                      <div className="grid grid-cols-5 gap-1 mb-3">
+                        {[
+                          {
+                            stage: "Research",
+                            completed: task.researchFindings.length > 0,
+                          },
+                          {
+                            stage: "Strategy",
+                            completed: task.strategies.length > 0,
+                          },
+                          {
+                            stage: "Planning",
+                            completed: task.executionPlan.length > 0,
+                          },
+                          {
+                            stage: "Execute",
+                            completed: task.executionPlan.some(
+                              (step: any) => step.status === "completed",
+                            ),
+                          },
+                          {
+                            stage: "Test",
+                            completed: task.attempts.length > 0,
+                          },
+                        ].map((workflow, index) => (
+                          <div key={index} className="text-center">
+                            <div
+                              className={`w-6 h-1 rounded ${workflow.completed ? "bg-green-500" : "bg-gray-300"}`}
+                            ></div>
+                            <div
+                              className={`text-xs mt-1 ${workflow.completed ? "text-green-600" : "text-gray-400"}`}
+                            >
+                              {workflow.stage}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+
+                      {/* Detailed Progress */}
+                      {task.executionPlan.length > 0 && (
+                        <div>
+                          <div className="text-xs font-medium mb-1">
+                            Execution Steps:
+                          </div>
+                          <div className="space-y-1">
+                            {task.executionPlan.map(
+                              (step: any, index: number) => (
+                                <div
+                                  key={step.id}
+                                  className="flex items-center gap-2 text-xs"
+                                >
+                                  <div
+                                    className={`w-2 h-2 rounded-full ${
+                                      step.status === "completed"
+                                        ? "bg-green-500"
+                                        : step.status === "executing"
+                                          ? "bg-blue-500 animate-pulse"
+                                          : step.status === "failed"
+                                            ? "bg-red-500"
+                                            : "bg-gray-300"
+                                    }`}
+                                  />
+                                  <span className="truncate">
+                                    {step.description}
+                                  </span>
+                                  {step.status === "executing" && (
+                                    <Badge className="bg-blue-100 text-blue-800 text-xs">
+                                      Active
+                                    </Badge>
+                                  )}
+                                </div>
+                              ),
+                            )}
+                          </div>
+                        </div>
+                      )}
+
+                      {/* AI Collaboration Status */}
+                      {(task.strategies.length > 0 ||
+                        task.researchFindings.length > 0) && (
+                        <div className="mt-2 pt-2 border-t">
+                          <div className="text-xs font-medium mb-1">
+                            AI Collaboration:
+                          </div>
+                          <div className="flex flex-wrap gap-1">
+                            {task.researchFindings.length > 0 && (
+                              <Badge className="bg-purple-100 text-purple-800 text-xs">
+                                {task.researchFindings.length} Research
+                              </Badge>
+                            )}
+                            {task.strategies.length > 0 && (
+                              <Badge className="bg-blue-100 text-blue-800 text-xs">
+                                {task.strategies.length} Strategies
+                              </Badge>
+                            )}
+                            {task.assignedTo.length > 1 && (
+                              <Badge className="bg-green-100 text-green-800 text-xs">
+                                {task.assignedTo.length} AIs Collaborating
+                              </Badge>
+                            )}
+                            {task.metadata?.loopMode && (
+                              <Badge className="bg-orange-100 text-orange-800 text-xs">
+                                Loop Mode Active
+                              </Badge>
+                            )}
+                          </div>
+                        </div>
+                      )}
+                    </div>
                   </Card>
                 ))
             )}
