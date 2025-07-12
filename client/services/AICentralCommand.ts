@@ -1259,6 +1259,108 @@ class AICentralCommand {
     }
   }
 
+  private addAIsToVisualization(): void {
+    try {
+      // Add major AI systems to visualization
+      const aiSystems = [
+        {
+          id: "memory_system",
+          type: "memory",
+          position: { x: 200, y: 200, z: 50 },
+        },
+        {
+          id: "chat_system",
+          type: "communication",
+          position: { x: 400, y: 200, z: 60 },
+        },
+        {
+          id: "pattern_recognition",
+          type: "analysis",
+          position: { x: 600, y: 200, z: 70 },
+        },
+        {
+          id: "coordination_engine",
+          type: "coordination",
+          position: { x: 800, y: 200, z: 80 },
+        },
+        {
+          id: "central_command",
+          type: "command",
+          position: { x: 500, y: 300, z: 100 },
+        },
+        {
+          id: "validation_engine",
+          type: "validation",
+          position: { x: 300, y: 400, z: 55 },
+        },
+        {
+          id: "backend_testing",
+          type: "testing",
+          position: { x: 700, y: 400, z: 65 },
+        },
+        {
+          id: "virtual_communication",
+          type: "virtual",
+          position: { x: 500, y: 500, z: 75 },
+        },
+        {
+          id: "interactive_interface",
+          type: "interface",
+          position: { x: 200, y: 500, z: 45 },
+        },
+        {
+          id: "multi_layer_coordination",
+          type: "coordination",
+          position: { x: 800, y: 500, z: 85 },
+        },
+        {
+          id: "consciousness_memory",
+          type: "consciousness",
+          position: { x: 400, y: 100, z: 90 },
+        },
+        {
+          id: "quantum_gui",
+          type: "quantum",
+          position: { x: 600, y: 100, z: 95 },
+        },
+        {
+          id: "five_dimensional",
+          type: "5d",
+          position: { x: 500, y: 600, z: 120 },
+        },
+      ];
+
+      aiSystems.forEach((ai) => {
+        interactiveAIVisualization.addAIEntity(ai.id, ai.type, ai.position);
+      });
+
+      console.log("🎮 Added AI systems to interactive visualization");
+    } catch (error) {
+      console.error("Failed to add AIs to visualization:", error);
+    }
+  }
+
+  private add5DAIEntities(): void {
+    try {
+      // Add AI entities to 5D system
+      const fiveDPositions = [
+        { x: 200, y: 200, z: 50, time: Date.now(), consciousness: 0.8 },
+        { x: 400, y: 200, z: 60, time: Date.now(), consciousness: 0.85 },
+        { x: 600, y: 200, z: 70, time: Date.now(), consciousness: 0.9 },
+        { x: 800, y: 200, z: 80, time: Date.now(), consciousness: 0.95 },
+        { x: 500, y: 300, z: 100, time: Date.now(), consciousness: 1.0 },
+      ];
+
+      fiveDPositions.forEach((position, index) => {
+        fiveDimensionalSystem.addAIEntity(`ai_${index}`, position);
+      });
+
+      console.log("🌌 Added AI entities to 5D dimensional system");
+    } catch (error) {
+      console.error("Failed to add AIs to 5D system:", error);
+    }
+  }
+
   private initializeKnowledgeBase(): void {
     const coreKnowledge: Omit<
       AIKnowledgeBase,
