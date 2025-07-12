@@ -1107,6 +1107,214 @@ const RealAIAutoFixAlerts: React.FC = () => {
             </Card>
           </TabsContent>
 
+          {/* Methods Tab */}
+          <TabsContent value="methods" className="p-4 space-y-4">
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="font-semibold text-sm">
+                AI Methods & Capabilities
+              </h3>
+              <Badge variant="outline" className="text-xs">
+                {AITaskDatabase.getStatistics().methods.total} Methods
+              </Badge>
+            </div>
+
+            {/* Method Categories */}
+            <div className="grid grid-cols-2 gap-3">
+              <Card className="p-3">
+                <h4 className="font-medium text-xs mb-2">DOM Manipulation</h4>
+                <div className="space-y-1 text-xs">
+                  <div className="flex justify-between">
+                    <span>Element Creation</span>
+                    <Badge variant="secondary" className="text-xs">
+                      Active
+                    </Badge>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Style Updates</span>
+                    <Badge variant="secondary" className="text-xs">
+                      Active
+                    </Badge>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Event Handling</span>
+                    <Badge variant="secondary" className="text-xs">
+                      Active
+                    </Badge>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="p-3">
+                <h4 className="font-medium text-xs mb-2">Visual Analysis</h4>
+                <div className="space-y-1 text-xs">
+                  <div className="flex justify-between">
+                    <span>Color Detection</span>
+                    <Badge variant="default" className="text-xs">
+                      Enhanced
+                    </Badge>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Pattern Recognition</span>
+                    <Badge variant="default" className="text-xs">
+                      New
+                    </Badge>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Screenshot Analysis</span>
+                    <Badge variant="default" className="text-xs">
+                      Enhanced
+                    </Badge>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="p-3">
+                <h4 className="font-medium text-xs mb-2">User Interaction</h4>
+                <div className="space-y-1 text-xs">
+                  <div className="flex justify-between">
+                    <span>Click Tracking</span>
+                    <Badge variant="default" className="text-xs">
+                      Live
+                    </Badge>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Scroll Monitoring</span>
+                    <Badge variant="default" className="text-xs">
+                      Live
+                    </Badge>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Element Validation</span>
+                    <Badge variant="default" className="text-xs">
+                      Active
+                    </Badge>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="p-3">
+                <h4 className="font-medium text-xs mb-2">AI Coordination</h4>
+                <div className="space-y-1 text-xs">
+                  <div className="flex justify-between">
+                    <span>Task Assignment</span>
+                    <Badge variant="default" className="text-xs">
+                      Active
+                    </Badge>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Strategy Development</span>
+                    <Badge variant="default" className="text-xs">
+                      Active
+                    </Badge>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Execution Monitoring</span>
+                    <Badge variant="default" className="text-xs">
+                      New
+                    </Badge>
+                  </div>
+                </div>
+              </Card>
+            </div>
+
+            {/* OCR Control */}
+            <Card className="p-3">
+              <h4 className="font-medium text-xs mb-2">OCR Settings</h4>
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-xs text-gray-600">
+                    Optical Character Recognition
+                  </p>
+                  <p className="text-xs text-gray-500">
+                    Extract text from screenshots for analysis
+                  </p>
+                </div>
+                <Button
+                  size="sm"
+                  variant={centralStatus?.ocrEnabled ? "default" : "outline"}
+                  onClick={() => {
+                    const newState = !centralStatus?.ocrEnabled;
+                    AICentralCommand.toggleOCR(newState);
+                    setTimeout(() => loadCentralData(), 500);
+                  }}
+                  className="text-xs"
+                >
+                  {centralStatus?.ocrEnabled ? "ON" : "OFF"}
+                </Button>
+              </div>
+            </Card>
+
+            {/* Method Performance */}
+            <Card className="p-3">
+              <h4 className="font-medium text-xs mb-2">Performance Metrics</h4>
+              <div className="grid grid-cols-3 gap-2 text-xs">
+                <div className="text-center">
+                  <div className="font-medium text-green-600">
+                    {Math.round(
+                      (agents.filter((a) => a.successRate > 0.8).length /
+                        Math.max(agents.length, 1)) *
+                        100,
+                    )}
+                    %
+                  </div>
+                  <div className="text-gray-500">Success Rate</div>
+                </div>
+                <div className="text-center">
+                  <div className="font-medium text-blue-600">
+                    {tasks.filter((t) => t.status === "completed").length}
+                  </div>
+                  <div className="text-gray-500">Completed</div>
+                </div>
+                <div className="text-center">
+                  <div className="font-medium text-purple-600">
+                    {
+                      agents.filter((a) => a.availability === "available")
+                        .length
+                    }
+                  </div>
+                  <div className="text-gray-500">Available</div>
+                </div>
+              </div>
+            </Card>
+
+            {/* Quick Actions */}
+            <div className="flex gap-2 flex-wrap">
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={async () => {
+                  await AICentralCommand.forceScreenshotAnalysis();
+                  loadCentralData();
+                }}
+                className="text-xs"
+              >
+                <Camera className="h-3 w-3 mr-1" />
+                Force Analysis
+              </Button>
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={() => {
+                  AITaskDatabase.resetAgentAvailability();
+                  loadData();
+                }}
+                className="text-xs"
+              >
+                <RefreshCw className="h-3 w-3 mr-1" />
+                Reset Agents
+              </Button>
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={() => setActiveTab("create")}
+                className="text-xs"
+              >
+                <Plus className="h-3 w-3 mr-1" />
+                New Task
+              </Button>
+            </div>
+          </TabsContent>
+
           {/* Create Task Tab */}
           <TabsContent value="create" className="p-4 space-y-3">
             <div className="space-y-3">
