@@ -1459,6 +1459,167 @@ class AICentralCommand {
     }
   }
 
+  // Enhanced Error Analysis Methods
+  private categorizeErrorMessage(errorText: string): string {
+    const text = errorText.toLowerCase();
+
+    if (
+      text.includes("validation") ||
+      text.includes("required") ||
+      text.includes("invalid")
+    ) {
+      return "Validation Error";
+    }
+    if (
+      text.includes("network") ||
+      text.includes("connection") ||
+      text.includes("timeout")
+    ) {
+      return "Network Error";
+    }
+    if (
+      text.includes("permission") ||
+      text.includes("unauthorized") ||
+      text.includes("forbidden")
+    ) {
+      return "Permission Error";
+    }
+    if (
+      text.includes("not found") ||
+      text.includes("404") ||
+      text.includes("missing")
+    ) {
+      return "Resource Error";
+    }
+    if (
+      text.includes("server") ||
+      text.includes("500") ||
+      text.includes("internal")
+    ) {
+      return "Server Error";
+    }
+    if (
+      text.includes("syntax") ||
+      text.includes("parse") ||
+      text.includes("format")
+    ) {
+      return "Format Error";
+    }
+    if (
+      text.includes("database") ||
+      text.includes("sql") ||
+      text.includes("query")
+    ) {
+      return "Database Error";
+    }
+    if (
+      text.includes("auth") ||
+      text.includes("login") ||
+      text.includes("credential")
+    ) {
+      return "Authentication Error";
+    }
+
+    return "General Error";
+  }
+
+  private extractActualError(element: Element, errorText: string): string {
+    // Try to find more specific error details
+    const parentForm = element.closest("form");
+    const relatedInput =
+      element.previousElementSibling || element.nextElementSibling;
+
+    let details = errorText;
+
+    // Add context from related form elements
+    if (parentForm) {
+      const formName =
+        parentForm.getAttribute("name") ||
+        parentForm.getAttribute("id") ||
+        "form";
+      details = `Form "${formName}": ${details}`;
+    }
+
+    // Add context from related input fields
+    if (
+      relatedInput &&
+      (relatedInput.tagName === "INPUT" || relatedInput.tagName === "SELECT")
+    ) {
+      const fieldName =
+        relatedInput.getAttribute("name") ||
+        relatedInput.getAttribute("id") ||
+        "field";
+      details = `Field "${fieldName}": ${details}`;
+    }
+
+    // Extract error codes or specific messages
+    const errorCodeMatch = errorText.match(/error\s*:?\s*(\d+|[A-Z_]+)/i);
+    if (errorCodeMatch) {
+      details = `Error ${errorCodeMatch[1]}: ${details}`;
+    }
+
+    return details;
+  }
+
+  private determineErrorSeverity(
+    errorText: string,
+  ): "low" | "medium" | "high" | "critical" {
+    const text = errorText.toLowerCase();
+
+    if (
+      text.includes("critical") ||
+      text.includes("fatal") ||
+      text.includes("crash")
+    ) {
+      return "critical";
+    }
+    if (
+      text.includes("error") ||
+      text.includes("fail") ||
+      text.includes("invalid")
+    ) {
+      return "high";
+    }
+    if (
+      text.includes("warning") ||
+      text.includes("caution") ||
+      text.includes("notice")
+    ) {
+      return "medium";
+    }
+
+    return "low";
+  }
+
+  private generateSpecificFix(errorType: string, errorText: string): string {
+    switch (errorType) {
+      case "Validation Error":
+        return `Fix validation rules and input requirements: ${errorText.substring(0, 50)}`;
+      case "Network Error":
+        return `Check network connectivity and API endpoints: ${errorText.substring(0, 50)}`;
+      case "Permission Error":
+        return `Verify user permissions and access rights: ${errorText.substring(0, 50)}`;
+      case "Resource Error":
+        return `Ensure required resources are available: ${errorText.substring(0, 50)}`;
+      case "Server Error":
+        return `Investigate server-side issues: ${errorText.substring(0, 50)}`;
+      case "Format Error":
+        return `Correct data format and syntax: ${errorText.substring(0, 50)}`;
+      case "Database Error":
+        return `Fix database query or connection: ${errorText.substring(0, 50)}`;
+      case "Authentication Error":
+        return `Resolve authentication and credential issues: ${errorText.substring(0, 50)}`;
+      default:
+        return `Investigate and resolve error: ${errorText.substring(0, 50)}`;
+    }
+  }
+
+  private isErrorAutoFixable(errorType: string): boolean {
+    // Some error types can potentially be auto-fixed
+    const autoFixableTypes = ["Validation Error", "Format Error"];
+    return autoFixableTypes.includes(errorType);
+  }
+
   private createReliableSelector(element: Element): string {
     try {
       // Try to create a reliable selector that will work when the task executes
