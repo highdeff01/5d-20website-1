@@ -78,6 +78,8 @@ import LiveAIOfferMonitoring from "./services/LiveAIOfferMonitoring";
 import "./services/InitializeAdmin"; // Force admin account creation
 import "./services/AIUserInputPrompt"; // Initialize AI User Input Prompt system
 import "./services/AIFixStatusManager"; // Initialize AI Fix Status Manager
+import "./services/AITaskDatabase"; // Initialize AI Task Database
+import "./services/AICoordinationEngine"; // Initialize AI Coordination Engine
 
 // Auto-initialize services
 AdminAccountService; // This will create the head admin account

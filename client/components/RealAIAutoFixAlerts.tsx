@@ -1,0 +1,783 @@
+import React, { useState, useEffect } from "react";
+import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
+import { Button } from "./ui/button";
+import { Badge } from "./ui/badge";
+import { Input } from "./ui/input";
+import { Textarea } from "./ui/textarea";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "./ui/tabs";
+import {
+  AlertTriangle,
+  CheckCircle,
+  Clock,
+  User,
+  Bot,
+  Search,
+  Plus,
+  Eye,
+  Play,
+  Pause,
+  X,
+  BarChart3,
+  Activity,
+  Zap,
+  Target,
+  Settings,
+  RefreshCw,
+  ChevronDown,
+  ChevronUp,
+} from "lucide-react";
+import AICoordinationEngine, {
+  TaskRequest,
+} from "../services/AICoordinationEngine";
+import AITaskDatabase, { AITask, AIAgent } from "../services/AITaskDatabase";
+
+const RealAIAutoFixAlerts: React.FC = () => {
+  const [isVisible, setIsVisible] = useState(true);
+  const [activeTab, setActiveTab] = useState("dashboard");
+  const [tasks, setTasks] = useState<AITask[]>([]);
+  const [agents, setAgents] = useState<AIAgent[]>([]);
+  const [systemStats, setSystemStats] = useState<any>(null);
+  const [selectedTask, setSelectedTask] = useState<AITask | null>(null);
+  const [isCreatingTask, setIsCreatingTask] = useState(false);
+  const [newTaskData, setNewTaskData] = useState({
+    title: "",
+    description: "",
+    type: "minor" as "major" | "minor",
+    category: "fix" as
+      | "fix"
+      | "enhancement"
+      | "monitoring"
+      | "analysis"
+      | "research"
+      | "optimization",
+    priority: "medium" as "critical" | "high" | "medium" | "low",
+    requirements: "",
+    successCriteria: "",
+    targetElement: "",
+  });
+
+  useEffect(() => {
+    loadData();
+    const interval = setInterval(loadData, 5000); // Update every 5 seconds
+    return () => clearInterval(interval);
+  }, []);
+
+  const loadData = () => {
+    try {
+      setTasks(AITaskDatabase.getTasks());
+      setAgents(AITaskDatabase.getAgents());
+      setSystemStats(AICoordinationEngine.getSystemStats());
+    } catch (error) {
+      console.error("Failed to load AI system data:", error);
+    }
+  };
+
+  const handleCreateTask = async () => {
+    if (!newTaskData.title.trim()) return;
+
+    const taskRequest: TaskRequest = {
+      title: newTaskData.title,
+      description: newTaskData.description,
+      type: newTaskData.type,
+      category: newTaskData.category,
+      priority: newTaskData.priority,
+      targetPage: window.location.pathname,
+      targetElement: newTaskData.targetElement || undefined,
+      requirements: newTaskData.requirements
+        .split("\n")
+        .filter((r) => r.trim()),
+      successCriteria: newTaskData.successCriteria
+        .split("\n")
+        .filter((c) => c.trim()),
+      requesterId: "admin-user",
+    };
+
+    try {
+      const taskId = await AICoordinationEngine.submitTask(taskRequest);
+      console.log(`✅ Created task: ${taskId}`);
+
+      // Reset form
+      setNewTaskData({
+        title: "",
+        description: "",
+        type: "minor",
+        category: "fix",
+        priority: "medium",
+        requirements: "",
+        successCriteria: "",
+        targetElement: "",
+      });
+      setIsCreatingTask(false);
+      loadData(); // Refresh data
+    } catch (error) {
+      console.error("Failed to create task:", error);
+    }
+  };
+
+  const handleCancelTask = async (taskId: string) => {
+    try {
+      await AICoordinationEngine.cancelTask(taskId);
+      loadData();
+    } catch (error) {
+      console.error("Failed to cancel task:", error);
+    }
+  };
+
+  const getTaskStatusColor = (status: string) => {
+    switch (status) {
+      case "completed":
+        return "bg-green-100 text-green-800";
+      case "failed":
+        return "bg-red-100 text-red-800";
+      case "in_progress":
+        return "bg-blue-100 text-blue-800";
+      case "assigned":
+        return "bg-purple-100 text-purple-800";
+      case "pending":
+        return "bg-yellow-100 text-yellow-800";
+      default:
+        return "bg-gray-100 text-gray-800";
+    }
+  };
+
+  const getTaskStatusIcon = (status: string) => {
+    switch (status) {
+      case "completed":
+        return <CheckCircle className="h-4 w-4" />;
+      case "failed":
+        return <AlertTriangle className="h-4 w-4" />;
+      case "in_progress":
+        return <Activity className="h-4 w-4" />;
+      case "assigned":
+        return <User className="h-4 w-4" />;
+      case "pending":
+        return <Clock className="h-4 w-4" />;
+      default:
+        return <Clock className="h-4 w-4" />;
+    }
+  };
+
+  const getPriorityColor = (priority: string) => {
+    switch (priority) {
+      case "critical":
+        return "bg-red-500 text-white";
+      case "high":
+        return "bg-orange-500 text-white";
+      case "medium":
+        return "bg-blue-500 text-white";
+      case "low":
+        return "bg-gray-500 text-white";
+      default:
+        return "bg-gray-500 text-white";
+    }
+  };
+
+  const getAgentStatusColor = (availability: string) => {
+    switch (availability) {
+      case "available":
+        return "bg-green-100 text-green-800";
+      case "busy":
+        return "bg-blue-100 text-blue-800";
+      case "offline":
+        return "bg-gray-100 text-gray-800";
+      case "maintenance":
+        return "bg-yellow-100 text-yellow-800";
+      default:
+        return "bg-gray-100 text-gray-800";
+    }
+  };
+
+  if (!isVisible) {
+    return (
+      <div className="fixed bottom-20 left-4 z-50">
+        <Button
+          onClick={() => setIsVisible(true)}
+          className="bg-purple-600 hover:bg-purple-700 text-white shadow-lg"
+        >
+          <Bot className="h-4 w-4 mr-2" />
+          AI System
+          {tasks.filter((t) => t.status === "in_progress").length > 0 && (
+            <Badge className="ml-2 bg-green-500 text-white">
+              {tasks.filter((t) => t.status === "in_progress").length}
+            </Badge>
+          )}
+        </Button>
+      </div>
+    );
+  }
+
+  return (
+    <div className="fixed bottom-4 left-4 z-50 w-96 max-h-[600px] bg-white border border-gray-200 rounded-lg shadow-2xl">
+      <div className="flex items-center justify-between p-4 border-b">
+        <div className="flex items-center gap-2">
+          <Bot className="h-5 w-5 text-purple-600" />
+          <h3 className="font-semibold">AI Task System</h3>
+          {systemStats && (
+            <Badge variant="outline" className="text-xs">
+              {systemStats.database.tasks.total} tasks
+            </Badge>
+          )}
+        </div>
+        <div className="flex items-center gap-2">
+          <Button variant="ghost" size="sm" onClick={() => loadData()}>
+            <RefreshCw className="h-4 w-4" />
+          </Button>
+          <Button variant="ghost" size="sm" onClick={() => setIsVisible(false)}>
+            <X className="h-4 w-4" />
+          </Button>
+        </div>
+      </div>
+
+      <Tabs value={activeTab} onValueChange={setActiveTab} className="flex-1">
+        <TabsList className="grid w-full grid-cols-4 p-1">
+          <TabsTrigger value="dashboard" className="text-xs">
+            <BarChart3 className="h-3 w-3 mr-1" />
+            Dashboard
+          </TabsTrigger>
+          <TabsTrigger value="tasks" className="text-xs">
+            <Target className="h-3 w-3 mr-1" />
+            Tasks
+          </TabsTrigger>
+          <TabsTrigger value="agents" className="text-xs">
+            <Bot className="h-3 w-3 mr-1" />
+            Agents
+          </TabsTrigger>
+          <TabsTrigger value="create" className="text-xs">
+            <Plus className="h-3 w-3 mr-1" />
+            Create
+          </TabsTrigger>
+        </TabsList>
+
+        <div className="max-h-[500px] overflow-y-auto">
+          {/* Dashboard Tab */}
+          <TabsContent value="dashboard" className="p-4 space-y-4">
+            {systemStats && (
+              <>
+                {/* System Stats */}
+                <div className="grid grid-cols-2 gap-3">
+                  <Card className="p-3">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <p className="text-xs text-gray-600">Active Tasks</p>
+                        <p className="text-lg font-bold text-blue-600">
+                          {systemStats.database.tasks.inProgress}
+                        </p>
+                      </div>
+                      <Activity className="h-6 w-6 text-blue-600" />
+                    </div>
+                  </Card>
+
+                  <Card className="p-3">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <p className="text-xs text-gray-600">Available AIs</p>
+                        <p className="text-lg font-bold text-green-600">
+                          {systemStats.database.agents.available}
+                        </p>
+                      </div>
+                      <Bot className="h-6 w-6 text-green-600" />
+                    </div>
+                  </Card>
+
+                  <Card className="p-3">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <p className="text-xs text-gray-600">Completed</p>
+                        <p className="text-lg font-bold text-green-600">
+                          {systemStats.database.tasks.completed}
+                        </p>
+                      </div>
+                      <CheckCircle className="h-6 w-6 text-green-600" />
+                    </div>
+                  </Card>
+
+                  <Card className="p-3">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <p className="text-xs text-gray-600">In Queue</p>
+                        <p className="text-lg font-bold text-orange-600">
+                          {systemStats.execution.queuedTasks}
+                        </p>
+                      </div>
+                      <Clock className="h-6 w-6 text-orange-600" />
+                    </div>
+                  </Card>
+                </div>
+
+                {/* Recent Activity */}
+                <Card>
+                  <CardHeader className="pb-2">
+                    <CardTitle className="text-sm">Recent Activity</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-2">
+                    {tasks.slice(0, 3).map((task) => (
+                      <div
+                        key={task.id}
+                        className="flex items-center gap-2 text-xs"
+                      >
+                        <div
+                          className={`w-2 h-2 rounded-full ${
+                            task.status === "completed"
+                              ? "bg-green-500"
+                              : task.status === "in_progress"
+                                ? "bg-blue-500"
+                                : task.status === "failed"
+                                  ? "bg-red-500"
+                                  : "bg-gray-400"
+                          }`}
+                        />
+                        <span className="flex-1 truncate">{task.title}</span>
+                        <span className="text-gray-500">
+                          {task.actualTime || task.estimatedTime}min
+                        </span>
+                      </div>
+                    ))}
+                  </CardContent>
+                </Card>
+              </>
+            )}
+          </TabsContent>
+
+          {/* Tasks Tab */}
+          <TabsContent value="tasks" className="p-4 space-y-3">
+            {tasks.length === 0 ? (
+              <div className="text-center py-8 text-gray-500">
+                <Target className="h-8 w-8 mx-auto mb-2" />
+                <p className="text-sm">No tasks yet</p>
+              </div>
+            ) : (
+              tasks.map((task) => (
+                <Card key={task.id} className="p-3">
+                  <div className="flex items-start justify-between mb-2">
+                    <div className="flex-1">
+                      <div className="flex items-center gap-2 mb-1">
+                        <h4 className="font-medium text-sm truncate">
+                          {task.title}
+                        </h4>
+                        <Badge
+                          className={`text-xs ${getPriorityColor(task.priority)}`}
+                        >
+                          {task.priority}
+                        </Badge>
+                      </div>
+                      <p className="text-xs text-gray-600 line-clamp-2">
+                        {task.description}
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-1 ml-2">
+                      <Badge
+                        className={`text-xs ${getTaskStatusColor(task.status)}`}
+                      >
+                        {getTaskStatusIcon(task.status)}
+                        <span className="ml-1">{task.status}</span>
+                      </Badge>
+                      {task.status === "in_progress" && (
+                        <Button
+                          size="sm"
+                          variant="ghost"
+                          onClick={() => handleCancelTask(task.id)}
+                          className="h-6 w-6 p-0"
+                        >
+                          <X className="h-3 w-3" />
+                        </Button>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="flex items-center justify-between text-xs text-gray-500">
+                    <span>
+                      {task.category} • {task.type}
+                    </span>
+                    <span>
+                      {task.assignedTo.length} AI
+                      {task.assignedTo.length !== 1 ? "s" : ""}
+                    </span>
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      onClick={() => setSelectedTask(task)}
+                      className="h-6 w-6 p-0"
+                    >
+                      <Eye className="h-3 w-3" />
+                    </Button>
+                  </div>
+
+                  {task.executionPlan.length > 0 && (
+                    <div className="mt-2 pt-2 border-t">
+                      <div className="text-xs font-medium mb-1">Progress:</div>
+                      <div className="space-y-1">
+                        {task.executionPlan.map((step, index) => (
+                          <div
+                            key={step.id}
+                            className="flex items-center gap-2 text-xs"
+                          >
+                            <div
+                              className={`w-2 h-2 rounded-full ${
+                                step.status === "completed"
+                                  ? "bg-green-500"
+                                  : step.status === "executing"
+                                    ? "bg-blue-500"
+                                    : step.status === "failed"
+                                      ? "bg-red-500"
+                                      : "bg-gray-300"
+                              }`}
+                            />
+                            <span className="truncate">{step.description}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </Card>
+              ))
+            )}
+          </TabsContent>
+
+          {/* Agents Tab */}
+          <TabsContent value="agents" className="p-4 space-y-3">
+            {agents.map((agent) => (
+              <Card key={agent.id} className="p-3">
+                <div className="flex items-center justify-between mb-2">
+                  <div>
+                    <h4 className="font-medium text-sm">{agent.name}</h4>
+                    <p className="text-xs text-gray-600">{agent.type}</p>
+                  </div>
+                  <Badge
+                    className={`text-xs ${getAgentStatusColor(agent.availability)}`}
+                  >
+                    {agent.availability}
+                  </Badge>
+                </div>
+
+                <div className="space-y-1">
+                  <div className="flex justify-between text-xs">
+                    <span>Success Rate:</span>
+                    <span className="font-medium">
+                      {Math.round(agent.successRate * 100)}%
+                    </span>
+                  </div>
+                  <div className="flex justify-between text-xs">
+                    <span>Completed:</span>
+                    <span className="font-medium">{agent.completedTasks}</span>
+                  </div>
+                  <div className="flex justify-between text-xs">
+                    <span>Current Tasks:</span>
+                    <span className="font-medium">
+                      {agent.currentTasks.length}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="mt-2 pt-2 border-t">
+                  <p className="text-xs text-gray-600 mb-1">Specialties:</p>
+                  <div className="flex flex-wrap gap-1">
+                    {agent.specialties.slice(0, 3).map((specialty) => (
+                      <Badge
+                        key={specialty}
+                        variant="outline"
+                        className="text-xs"
+                      >
+                        {specialty}
+                      </Badge>
+                    ))}
+                  </div>
+                </div>
+              </Card>
+            ))}
+          </TabsContent>
+
+          {/* Create Task Tab */}
+          <TabsContent value="create" className="p-4 space-y-3">
+            <div className="space-y-3">
+              <div>
+                <label className="text-xs font-medium">Title *</label>
+                <Input
+                  value={newTaskData.title}
+                  onChange={(e) =>
+                    setNewTaskData({ ...newTaskData, title: e.target.value })
+                  }
+                  placeholder="Fix broken button functionality"
+                  className="text-sm"
+                />
+              </div>
+
+              <div>
+                <label className="text-xs font-medium">Description</label>
+                <Textarea
+                  value={newTaskData.description}
+                  onChange={(e) =>
+                    setNewTaskData({
+                      ...newTaskData,
+                      description: e.target.value,
+                    })
+                  }
+                  placeholder="Detailed description of what needs to be done..."
+                  rows={2}
+                  className="text-sm"
+                />
+              </div>
+
+              <div className="grid grid-cols-2 gap-2">
+                <div>
+                  <label className="text-xs font-medium">Type</label>
+                  <select
+                    value={newTaskData.type}
+                    onChange={(e) =>
+                      setNewTaskData({
+                        ...newTaskData,
+                        type: e.target.value as "major" | "minor",
+                      })
+                    }
+                    className="w-full p-2 border rounded text-sm"
+                  >
+                    <option value="minor">Minor</option>
+                    <option value="major">Major</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="text-xs font-medium">Priority</label>
+                  <select
+                    value={newTaskData.priority}
+                    onChange={(e) =>
+                      setNewTaskData({
+                        ...newTaskData,
+                        priority: e.target.value as any,
+                      })
+                    }
+                    className="w-full p-2 border rounded text-sm"
+                  >
+                    <option value="low">Low</option>
+                    <option value="medium">Medium</option>
+                    <option value="high">High</option>
+                    <option value="critical">Critical</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label className="text-xs font-medium">Category</label>
+                <select
+                  value={newTaskData.category}
+                  onChange={(e) =>
+                    setNewTaskData({
+                      ...newTaskData,
+                      category: e.target.value as any,
+                    })
+                  }
+                  className="w-full p-2 border rounded text-sm"
+                >
+                  <option value="fix">Fix</option>
+                  <option value="enhancement">Enhancement</option>
+                  <option value="monitoring">Monitoring</option>
+                  <option value="analysis">Analysis</option>
+                  <option value="research">Research</option>
+                  <option value="optimization">Optimization</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="text-xs font-medium">
+                  Target Element (CSS Selector)
+                </label>
+                <Input
+                  value={newTaskData.targetElement}
+                  onChange={(e) =>
+                    setNewTaskData({
+                      ...newTaskData,
+                      targetElement: e.target.value,
+                    })
+                  }
+                  placeholder=".apply-fix, #submit-button"
+                  className="text-sm"
+                />
+              </div>
+
+              <div>
+                <label className="text-xs font-medium">
+                  Requirements (one per line)
+                </label>
+                <Textarea
+                  value={newTaskData.requirements}
+                  onChange={(e) =>
+                    setNewTaskData({
+                      ...newTaskData,
+                      requirements: e.target.value,
+                    })
+                  }
+                  placeholder="Element should be enabled&#10;Element should be visible&#10;Element should respond to clicks"
+                  rows={2}
+                  className="text-sm"
+                />
+              </div>
+
+              <div>
+                <label className="text-xs font-medium">
+                  Success Criteria (one per line)
+                </label>
+                <Textarea
+                  value={newTaskData.successCriteria}
+                  onChange={(e) =>
+                    setNewTaskData({
+                      ...newTaskData,
+                      successCriteria: e.target.value,
+                    })
+                  }
+                  placeholder="element enabled&#10;element visible&#10;element responds to clicks"
+                  rows={2}
+                  className="text-sm"
+                />
+              </div>
+
+              <Button
+                onClick={handleCreateTask}
+                disabled={!newTaskData.title.trim()}
+                className="w-full"
+              >
+                Create Task
+              </Button>
+            </div>
+          </TabsContent>
+        </div>
+      </Tabs>
+
+      {/* Task Detail Modal */}
+      {selectedTask && (
+        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+          <Card className="max-w-2xl w-full max-h-[80vh] overflow-y-auto">
+            <CardHeader>
+              <div className="flex items-center justify-between">
+                <CardTitle className="text-lg">{selectedTask.title}</CardTitle>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => setSelectedTask(null)}
+                >
+                  <X className="h-4 w-4" />
+                </Button>
+              </div>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <p className="text-sm font-medium">Status</p>
+                  <Badge className={getTaskStatusColor(selectedTask.status)}>
+                    {selectedTask.status}
+                  </Badge>
+                </div>
+                <div>
+                  <p className="text-sm font-medium">Priority</p>
+                  <Badge className={getPriorityColor(selectedTask.priority)}>
+                    {selectedTask.priority}
+                  </Badge>
+                </div>
+              </div>
+
+              <div>
+                <p className="text-sm font-medium mb-1">Description</p>
+                <p className="text-sm text-gray-600">
+                  {selectedTask.description}
+                </p>
+              </div>
+
+              {selectedTask.requirements.length > 0 && (
+                <div>
+                  <p className="text-sm font-medium mb-1">Requirements</p>
+                  <ul className="text-sm text-gray-600 space-y-1">
+                    {selectedTask.requirements.map((req, index) => (
+                      <li key={index} className="flex items-start gap-2">
+                        <span>•</span>
+                        <span>{req}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {selectedTask.assignedTo.length > 0 && (
+                <div>
+                  <p className="text-sm font-medium mb-1">Assigned AIs</p>
+                  <div className="flex flex-wrap gap-1">
+                    {selectedTask.assignedTo.map((agentId) => {
+                      const agent = agents.find((a) => a.id === agentId);
+                      return (
+                        <Badge
+                          key={agentId}
+                          variant="outline"
+                          className="text-xs"
+                        >
+                          {agent ? agent.name : agentId}
+                        </Badge>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              {selectedTask.executionPlan.length > 0 && (
+                <div>
+                  <p className="text-sm font-medium mb-2">Execution Plan</p>
+                  <div className="space-y-2">
+                    {selectedTask.executionPlan.map((step) => (
+                      <div
+                        key={step.id}
+                        className="flex items-start gap-3 p-2 border rounded"
+                      >
+                        <div
+                          className={`w-3 h-3 rounded-full mt-0.5 ${
+                            step.status === "completed"
+                              ? "bg-green-500"
+                              : step.status === "executing"
+                                ? "bg-blue-500"
+                                : step.status === "failed"
+                                  ? "bg-red-500"
+                                  : "bg-gray-300"
+                          }`}
+                        />
+                        <div className="flex-1">
+                          <p className="text-sm font-medium">
+                            {step.description}
+                          </p>
+                          <p className="text-xs text-gray-600">
+                            Action: {step.action}
+                          </p>
+                          {step.result && (
+                            <p className="text-xs text-green-600">
+                              Result: {step.result}
+                            </p>
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {selectedTask.logs.length > 0 && (
+                <div>
+                  <p className="text-sm font-medium mb-2">Logs</p>
+                  <div className="max-h-32 overflow-y-auto space-y-1">
+                    {selectedTask.logs.slice(-10).map((log) => (
+                      <div
+                        key={log.id}
+                        className="text-xs p-2 bg-gray-50 rounded"
+                      >
+                        <span className="font-medium">
+                          {new Date(log.timestamp).toLocaleTimeString()}
+                        </span>
+                        <span className="mx-2">•</span>
+                        <span>{log.message}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </CardContent>
+          </Card>
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default RealAIAutoFixAlerts;

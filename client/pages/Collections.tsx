@@ -45,7 +45,7 @@ import AIAutoFixService from "../services/AIAutoFixService";
 import AIAutoFixNotifications from "../components/AIAutoFixNotifications";
 import AICollaborationStatus from "../components/AICollaborationStatus";
 import MobilePreviewControls from "../components/MobilePreviewControls";
-import UpdateSummaryNotification from "../components/UpdateSummaryNotification";
+import RealAIAutoFixAlerts from "../components/RealAIAutoFixAlerts";
 
 interface Collection {
   id: string;
@@ -1296,8 +1296,8 @@ const Collections: React.FC = () => {
       {/* Mobile Preview Controls */}
       <MobilePreviewControls />
 
-      {/* Update Summary Notification */}
-      <UpdateSummaryNotification />
+      {/* Real AI Auto-Fix System */}
+      <RealAIAutoFixAlerts />
 
       {/* Product Popout */}
       {showProductPopout && selectedProduct && (
