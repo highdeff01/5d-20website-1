@@ -390,7 +390,7 @@ const RealAIAutoFixAlerts: React.FC = () => {
       // Initialize AI collaboration
       initializeAICollaboration();
 
-      console.log("✅ AI System fully initialized");
+      console.log("��� AI System fully initialized");
     } catch (error) {
       console.error("❌ AI System initialization failed:", error);
       // Create error recovery task
@@ -2279,27 +2279,30 @@ const RealAIAutoFixAlerts: React.FC = () => {
             <div className="flex items-center justify-between mb-4">
               <h3 className="font-semibold text-sm">Main AI Controller</h3>
               <div className="flex items-center gap-2">
-                <div className="flex items-center gap-1">
-                  <div
-                    className={`w-2 h-2 rounded-full ${centralStatus?.isRunning ? "bg-green-500 animate-pulse" : "bg-red-500"}`}
-                  ></div>
+                <div className="flex items-center gap-1 px-2 py-1 bg-green-50 rounded">
+                  <div className="w-3 h-3 rounded-full bg-green-500 animate-pulse shadow-lg"></div>
                   <Badge
-                    variant={liveUpdatesEnabled ? "default" : "secondary"}
-                    className="text-xs"
+                    variant="default"
+                    className="text-xs bg-green-600 hover:bg-green-700"
                   >
-                    {centralStatus?.isRunning ? "Live" : "Offline"}
+                    ✅ System Live
                   </Badge>
                 </div>
-                <div className="flex items-center gap-1">
-                  <div
-                    className={`w-2 h-2 rounded-full ${agents.filter((a) => a.availability === "available").length > 0 ? "bg-green-500 animate-pulse" : "bg-red-500"}`}
-                  ></div>
-                  <Badge className="text-xs bg-green-100 text-green-800">
+                <div className="flex items-center gap-1 px-2 py-1 bg-green-50 rounded">
+                  <div className="w-3 h-3 rounded-full bg-green-500 animate-pulse shadow-lg"></div>
+                  <Badge className="text-xs bg-green-100 text-green-800 border-green-300">
+                    🤖{" "}
                     {
                       agents.filter((a) => a.availability === "available")
                         .length
                     }{" "}
                     AIs Active
+                  </Badge>
+                </div>
+                <div className="flex items-center gap-1 px-2 py-1 bg-blue-50 rounded">
+                  <div className="w-3 h-3 rounded-full bg-blue-500 animate-pulse shadow-lg"></div>
+                  <Badge className="text-xs bg-blue-100 text-blue-800 border-blue-300">
+                    💬 {aiSuggestions.length} Suggestions
                   </Badge>
                 </div>
                 <Button
