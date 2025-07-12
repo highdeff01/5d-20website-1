@@ -580,7 +580,17 @@ const RealAIAutoFixAlerts: React.FC = () => {
                 </div>
               ) : (
                 mainAIUpdates.slice(0, 10).map((update) => (
-                  <Card key={update.id} className="p-2">
+                  <Card
+                    key={update.id}
+                    className={`p-2 cursor-pointer transition-all ${
+                      update.handled
+                        ? "opacity-50 bg-gray-50"
+                        : "hover:bg-blue-50"
+                    }`}
+                    onClick={() =>
+                      !update.handled && handleMarkUpdateHandled(update.id)
+                    }
+                  >
                     <div className="flex items-start gap-2">
                       <div className="flex-shrink-0 mt-0.5">
                         {update.type === "error-detected" && (
