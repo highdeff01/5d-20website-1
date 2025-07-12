@@ -176,8 +176,66 @@ const RealAIAutoFixAlerts: React.FC = () => {
       const previews = EnhancedScreenshotService.getSolutionPreviews();
       setErrorScreenshots(screenshots);
       setSolutionPreviews(previews);
+
+      // Load AI collaboration data
+      loadAICollaborationData();
+      loadVisualVerificationData();
+      generateCurrentAlerts();
     } catch (error) {
       console.error("Failed to load enhanced screenshot data:", error);
+    }
+  };
+
+  const loadAICollaborationData = () => {
+    try {
+      // Load AI suggestions from different sources
+      const suggestions = [
+        ...getInterAISuggestions(),
+        ...getUserSuggestions(),
+        ...getSystemGeneratedSuggestions(),
+      ];
+      setAiSuggestions(suggestions);
+
+      // Load task priorities
+      const priorities = localStorage.getItem("ai_task_priorities");
+      if (priorities) {
+        setTaskPriorities(JSON.parse(priorities));
+      }
+    } catch (error) {
+      console.error("Failed to load AI collaboration data:", error);
+    }
+  };
+
+  const loadVisualVerificationData = async () => {
+    try {
+      // Capture current visual state for AI reference
+      const visualData = await captureVisualElements();
+      setVisualVerification(visualData);
+    } catch (error) {
+      console.error("Failed to load visual verification data:", error);
+    }
+  };
+
+  const generateCurrentAlerts = () => {
+    try {
+      // Generate real-time alerts based on current page state
+      const alerts = [
+        ...generateMissingElementAlerts(),
+        ...generateBrokenLinkAlerts(),
+        ...generateAccessibilityAlerts(),
+        ...generatePerformanceAlerts(),
+      ];
+      setCurrentAlerts(alerts);
+
+      // Add to queue for processing
+      setAlertQueue((prev) => [
+        ...prev,
+        ...alerts.filter(
+          (alert) => !prev.some((existing) => existing.id === alert.id),
+        ),
+      ]);
+    } catch (error) {
+      console.error("Failed to generate current alerts:", error);
     }
   };
 
