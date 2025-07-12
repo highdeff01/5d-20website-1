@@ -206,6 +206,90 @@ const RealAIAutoFixAlerts: React.FC = () => {
     }
   };
 
+  const captureVisualElements = async () => {
+    try {
+      const elements = [];
+
+      // Capture buttons
+      const buttons = document.querySelectorAll(
+        'button, input[type="button"], input[type="submit"]',
+      );
+      buttons.forEach((button, index) => {
+        const rect = button.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0) {
+          elements.push({
+            type: "button",
+            id: `button_${index}`,
+            text: button.textContent?.trim() || "",
+            selector: generateSelectorForElement(button),
+            coordinates: {
+              x: rect.x,
+              y: rect.y,
+              width: rect.width,
+              height: rect.height,
+            },
+            visible: isElementVisible(button),
+            enabled: !button.hasAttribute("disabled"),
+            timestamp: new Date().toISOString(),
+          });
+        }
+      });
+
+      // Capture images
+      const images = document.querySelectorAll("img");
+      images.forEach((img, index) => {
+        const rect = img.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0) {
+          elements.push({
+            type: "image",
+            id: `image_${index}`,
+            src: img.src,
+            alt: img.alt || "",
+            selector: generateSelectorForElement(img),
+            coordinates: {
+              x: rect.x,
+              y: rect.y,
+              width: rect.width,
+              height: rect.height,
+            },
+            loaded: img.complete && img.naturalHeight !== 0,
+            timestamp: new Date().toISOString(),
+          });
+        }
+      });
+
+      // Capture text elements
+      const textElements = document.querySelectorAll(
+        "h1, h2, h3, h4, h5, h6, p, span",
+      );
+      textElements.forEach((element, index) => {
+        const rect = element.getBoundingClientRect();
+        const text = element.textContent?.trim();
+        if (rect.width > 0 && rect.height > 0 && text && text.length > 3) {
+          elements.push({
+            type: "text",
+            id: `text_${index}`,
+            text: text.substring(0, 100),
+            selector: generateSelectorForElement(element),
+            coordinates: {
+              x: rect.x,
+              y: rect.y,
+              width: rect.width,
+              height: rect.height,
+            },
+            visible: isElementVisible(element),
+            timestamp: new Date().toISOString(),
+          });
+        }
+      });
+
+      return elements;
+    } catch (error) {
+      console.error("Failed to capture visual elements:", error);
+      return [];
+    }
+  };
+
   const loadVisualVerificationData = async () => {
     try {
       // Capture current visual state for AI reference
