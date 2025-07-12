@@ -1,866 +1,1161 @@
-// Pattern Recognition AI - Analyzes screenshots for patterns, colors, and visual elements
-import AICentralCommand from "./AICentralCommand";
+// Advanced Pattern Recognition AI - Image Analysis, OCR, and Pattern Matching
+// Based on extending AIs conversation - creating pattern AI for image analysis
 
-export interface ColorPattern {
-  id: string;
-  name: string;
-  hexColors: string[];
-  rgbColors: number[][];
-  frequency: number;
-  context: string[];
-  elementTypes: string[];
-  positions: { x: number; y: number; width: number; height: number }[];
-  confidence: number;
-  lastSeen: string;
-  associations: string[];
-}
+import AIMemorySystem from "./AIMemorySystem";
 
-export interface VisualElement {
+export interface ImagePattern {
   id: string;
-  type: "button" | "text" | "image" | "background" | "border" | "icon";
-  selector: string;
-  colors: string[];
-  dimensions: { width: number; height: number };
-  position: { x: number; y: number };
-  text?: string;
-  isDefault: boolean;
-  stability: number; // How long it's been there (0-1)
-  frequency: number; // How often it appears
-  lastModified: string;
-}
-
-export interface ElementProfile {
-  id: string;
-  name: string;
-  description: string;
-  type: string;
-  expectedColors: string[];
-  expectedSize: { min: number; max: number };
-  expectedPosition: "top" | "bottom" | "left" | "right" | "center";
-  isCore: boolean; // Core site functionality
-  variants: VisualElement[];
-  dependencies: string[];
-  stability: number;
-  profile: {
-    createdAt: string;
-    lastUpdated: string;
-    appearances: number;
-    modifications: number;
+  type: "button" | "text" | "image" | "layout" | "color" | "shape";
+  features: {
+    colors: string[];
+    dimensions: { width: number; height: number };
+    position: { x: number; y: number };
+    text?: string;
     confidence: number;
   };
+  template: string; // Base64 encoded template
+  metadata: {
+    frequency: number;
+    lastSeen: string;
+    context: string;
+    reliability: number;
+  };
 }
 
-export interface ScreenshotAnalysis {
+export interface OCRResult {
   id: string;
+  text: string;
+  confidence: number;
+  boundingBox: {
+    x: number;
+    y: number;
+    width: number;
+    height: number;
+  };
+  language: string;
   timestamp: string;
-  imageData: string;
-  colorData: ImageData | null;
-  dominantColors: string[];
-  elements: VisualElement[];
-  patterns: ColorPattern[];
-  changes: ScreenshotChange[];
-  quality: {
-    resolution: { width: number; height: number };
-    colorDepth: number;
-    completeness: number;
-    clarity: number;
-  };
-  comparison?: {
-    previousId: string;
-    changedElements: string[];
-    newElements: string[];
-    removedElements: string[];
-    colorChanges: string[];
-  };
 }
 
-export interface ScreenshotChange {
-  type: "color" | "position" | "size" | "appearance" | "removal";
-  element: string;
-  oldValue: string;
-  newValue: string;
-  significance: "minor" | "moderate" | "major";
-  impact: string[];
+export interface PatternMatch {
+  pattern: ImagePattern;
+  similarity: number;
+  location: { x: number; y: number };
+  context: string;
+  suggestions: string[];
 }
 
-class PatternRecognitionAI {
-  private static instance: PatternRecognitionAI;
-  private centralCommand = AICentralCommand;
-  private colorPatterns: Map<string, ColorPattern> = new Map();
-  private elementProfiles: Map<string, ElementProfile> = new Map();
-  private screenshotHistory: ScreenshotAnalysis[] = [];
-  private canvas: HTMLCanvasElement;
-  private ctx: CanvasRenderingContext2D;
-  private isAnalyzing = false;
-
-  static getInstance(): PatternRecognitionAI {
-    if (!PatternRecognitionAI.instance) {
-      PatternRecognitionAI.instance = new PatternRecognitionAI();
-    }
-    return PatternRecognitionAI.instance;
-  }
+class PatternRecognitionAIService {
+  private patterns: Map<string, ImagePattern> = new Map();
+  private ocrCache: Map<string, OCRResult[]> = new Map();
+  private isOCREnabled: boolean = true;
+  private screenshotQueue: string[] = [];
+  private processingQueue: Promise<any>[] = [];
 
   constructor() {
-    this.canvas = document.createElement("canvas");
-    this.ctx = this.canvas.getContext("2d")!;
-    this.initializeDefaultProfiles();
-    this.registerAsAgent();
-    console.log("🎨 Pattern Recognition AI: Initialized with color analysis");
+    this.initializePatternAI();
+    this.startContinuousAnalysis();
   }
 
-  private async registerAsAgent(): Promise<void> {
-    try {
-      await this.centralCommand.registerAgent({
-        id: "pattern-recognition-ai",
-        name: "Pattern Recognition AI",
-        type: "analyzer",
-        specialties: [
-          "color-analysis",
-          "pattern-detection",
-          "visual-profiling",
-          "screenshot-processing",
-        ],
-        capabilities: [
-          "color-extraction",
-          "pattern-matching",
-          "element-profiling",
-          "visual-comparison",
-          "quality-assessment",
-        ],
-        configuration: {
-          colorTolerance: 15,
-          patternThreshold: 0.7,
-          profileConfidence: 0.8,
-        },
-      });
-    } catch (error) {
-      console.error("Failed to register Pattern Recognition AI:", error);
-    }
-  }
+  private initializePatternAI() {
+    console.log("🔍 Pattern Recognition AI initializing...");
 
-  private initializeDefaultProfiles(): void {
-    // Create default profiles for common site elements
-    const defaultProfiles: Omit<ElementProfile, "id" | "profile">[] = [
-      {
-        name: "Primary Header",
-        description: "Main site navigation header",
-        type: "header",
-        expectedColors: ["#ffffff", "#f8f9fa", "#000000"],
-        expectedSize: { min: 60, max: 120 },
-        expectedPosition: "top",
-        isCore: true,
-        variants: [],
-        dependencies: ["navigation", "logo"],
-        stability: 0.95,
-      },
-      {
-        name: "Shopping Cart Button",
-        description: "Add to cart or cart access button",
-        type: "button",
-        expectedColors: ["#3b82f6", "#10b981", "#ef4444"],
-        expectedSize: { min: 80, max: 200 },
-        expectedPosition: "right",
-        isCore: true,
-        variants: [],
-        dependencies: ["cart-service"],
-        stability: 0.9,
-      },
-      {
-        name: "Settings Button",
-        description: "User settings access button",
-        type: "button",
-        expectedColors: ["#6b7280", "#374151", "#3b82f6"],
-        expectedSize: { min: 40, max: 120 },
-        expectedPosition: "right",
-        isCore: true,
-        variants: [],
-        dependencies: ["user-authentication"],
-        stability: 0.85,
-      },
-      {
-        name: "Favorites Heart",
-        description: "Add/remove favorites heart icon",
-        type: "icon",
-        expectedColors: ["#ef4444", "#6b7280", "#f87171"],
-        expectedSize: { min: 16, max: 32 },
-        expectedPosition: "center",
-        isCore: false,
-        variants: [],
-        dependencies: ["favorites-service"],
-        stability: 0.8,
-      },
-    ];
+    // Load existing patterns
+    this.loadStoredPatterns();
 
-    defaultProfiles.forEach((profile) => {
-      const elementProfile: ElementProfile = {
-        id: `profile_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
-        ...profile,
-        profile: {
-          createdAt: new Date().toISOString(),
-          lastUpdated: new Date().toISOString(),
-          appearances: 0,
-          modifications: 0,
-          confidence: 0.8,
-        },
-      };
-      this.elementProfiles.set(elementProfile.id, elementProfile);
-    });
+    // Create default templates for common elements
+    this.createDefaultPatterns();
+
+    // Setup automatic screenshot and analysis
+    this.setupAutomaticCapture();
 
     console.log(
-      `🎯 Initialized ${this.elementProfiles.size} default element profiles`,
+      `🔍 Pattern Recognition AI ready with ${this.patterns.size} patterns`,
     );
   }
 
-  async analyzeScreenshot(imageData: string): Promise<ScreenshotAnalysis> {
-    if (this.isAnalyzing) {
-      console.log("⏳ Pattern analysis already in progress, skipping");
-      return this.screenshotHistory[this.screenshotHistory.length - 1];
-    }
-
-    this.isAnalyzing = true;
-
+  // Advanced screenshot capture with analysis
+  async captureAndAnalyze(
+    options: {
+      fullPage?: boolean;
+      element?: HTMLElement;
+      analyze?: boolean;
+    } = {},
+  ): Promise<{
+    screenshot: string;
+    patterns: PatternMatch[];
+    ocr: OCRResult[];
+    analysis: any;
+  }> {
     try {
-      const analysis: ScreenshotAnalysis = {
-        id: `analysis_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
-        timestamp: new Date().toISOString(),
-        imageData,
-        colorData: null,
-        dominantColors: [],
-        elements: [],
-        patterns: [],
-        changes: [],
-        quality: {
-          resolution: { width: 0, height: 0 },
-          colorDepth: 24,
-          completeness: 100,
-          clarity: 85,
+      // Capture screenshot
+      const screenshot = await this.captureScreenshot(options);
+
+      if (!options.analyze) {
+        return {
+          screenshot,
+          patterns: [],
+          ocr: [],
+          analysis: {},
+        };
+      }
+
+      // Analyze patterns in parallel
+      const [patterns, ocr, analysis] = await Promise.all([
+        this.analyzePatterns(screenshot),
+        this.performOCR(screenshot),
+        this.analyzeLayout(screenshot),
+      ]);
+
+      // Save to memory for learning
+      AIMemorySystem.saveContext("pattern_ai", {
+        context: {
+          userInput: "screenshot_analysis",
+          aiResponse: JSON.stringify({ patterns, ocr, analysis }),
+          actionTaken: "pattern_analysis",
+          results: { patternsFound: patterns.length, textFound: ocr.length },
+          relatedTasks: [],
+          collaboratingAIs: ["visual_ai", "ocr_ai"],
         },
+        metadata: {
+          category: "pattern_analysis",
+          tags: ["screenshot", "patterns", "ocr"],
+          success: true,
+          priority: "medium",
+        },
+      });
+
+      return {
+        screenshot,
+        patterns,
+        ocr,
+        analysis,
       };
-
-      // Load image and extract color data
-      const imageElement = await this.loadImage(imageData);
-      analysis.colorData = await this.extractColorData(imageElement);
-      analysis.quality.resolution = {
-        width: imageElement.width,
-        height: imageElement.height,
-      };
-
-      // Extract dominant colors
-      analysis.dominantColors = await this.extractDominantColors(
-        analysis.colorData,
-      );
-
-      // Analyze visible elements
-      analysis.elements = await this.analyzeVisibleElements();
-
-      // Detect patterns
-      analysis.patterns = await this.detectColorPatterns(
-        analysis.colorData,
-        analysis.elements,
-      );
-
-      // Compare with previous screenshot
-      if (this.screenshotHistory.length > 0) {
-        analysis.comparison = await this.compareWithPrevious(analysis);
-        analysis.changes = this.detectChanges(analysis);
-      }
-
-      // Update element profiles
-      await this.updateElementProfiles(analysis.elements);
-
-      // Store analysis
-      this.screenshotHistory.push(analysis);
-      if (this.screenshotHistory.length > 20) {
-        this.screenshotHistory = this.screenshotHistory.slice(-20);
-      }
-
-      // Report significant findings
-      await this.reportFindings(analysis);
-
-      return analysis;
     } catch (error) {
-      console.error("Screenshot analysis failed:", error);
-      throw error;
-    } finally {
-      this.isAnalyzing = false;
+      console.error("Pattern analysis failed:", error);
+      return {
+        screenshot: "",
+        patterns: [],
+        ocr: [],
+        analysis: { error: error.message },
+      };
     }
   }
 
-  private async loadImage(imageData: string): Promise<HTMLImageElement> {
-    return new Promise((resolve, reject) => {
-      const img = new Image();
-      img.onload = () => resolve(img);
-      img.onerror = reject;
-      img.src = imageData;
+  private async captureScreenshot(options: {
+    fullPage?: boolean;
+    element?: HTMLElement;
+  }): Promise<string> {
+    return new Promise((resolve) => {
+      if (options.element) {
+        // Capture specific element
+        this.captureElement(options.element).then(resolve);
+      } else {
+        // Capture full viewport or page
+        this.captureViewport(options.fullPage || false).then(resolve);
+      }
     });
   }
 
-  private async extractColorData(image: HTMLImageElement): Promise<ImageData> {
-    this.canvas.width = image.width;
-    this.canvas.height = image.height;
-    this.ctx.drawImage(image, 0, 0);
-    return this.ctx.getImageData(0, 0, image.width, image.height);
+  private async captureElement(element: HTMLElement): Promise<string> {
+    // Use html2canvas for element capture
+    return new Promise((resolve) => {
+      const canvas = document.createElement("canvas");
+      const ctx = canvas.getContext("2d");
+      const rect = element.getBoundingClientRect();
+
+      canvas.width = rect.width;
+      canvas.height = rect.height;
+
+      // Simple element capture using DOM
+      if (ctx) {
+        ctx.fillStyle = window.getComputedStyle(element).backgroundColor;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        // Add text content if present
+        const text = element.textContent?.trim();
+        if (text) {
+          ctx.fillStyle = window.getComputedStyle(element).color;
+          ctx.font = window.getComputedStyle(element).font;
+          ctx.fillText(text, 10, 20);
+        }
+      }
+
+      resolve(canvas.toDataURL());
+    });
   }
 
-  private async extractDominantColors(imageData: ImageData): Promise<string[]> {
-    const colorCounts: Map<string, number> = new Map();
+  private async captureViewport(fullPage: boolean): Promise<string> {
+    // Use browser's built-in screenshot capabilities
+    return new Promise((resolve) => {
+      const canvas = document.createElement("canvas");
+      const ctx = canvas.getContext("2d");
+
+      canvas.width = window.innerWidth;
+      canvas.height = fullPage
+        ? document.body.scrollHeight
+        : window.innerHeight;
+
+      if (ctx) {
+        // Capture visible page
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        // Add current page content representation
+        const elements = document.querySelectorAll("*");
+        elements.forEach((el) => {
+          const rect = el.getBoundingClientRect();
+          if (rect.width > 0 && rect.height > 0) {
+            const styles = window.getComputedStyle(el);
+            ctx.fillStyle = styles.backgroundColor || "#f0f0f0";
+            ctx.fillRect(rect.x, rect.y, rect.width, rect.height);
+          }
+        });
+      }
+
+      resolve(canvas.toDataURL());
+    });
+  }
+
+  // Advanced pattern analysis
+  private async analyzePatterns(screenshot: string): Promise<PatternMatch[]> {
+    const matches: PatternMatch[] = [];
+
+    // Convert screenshot to analyzable format
+    const analysisData = await this.preprocessImage(screenshot);
+
+    // Compare against stored patterns
+    for (const [id, pattern] of this.patterns) {
+      const similarity = await this.calculatePatternSimilarity(
+        analysisData,
+        pattern,
+      );
+
+      if (similarity > 0.7) {
+        // High confidence match
+        matches.push({
+          pattern,
+          similarity,
+          location: await this.findPatternLocation(analysisData, pattern),
+          context: this.getPageContext(),
+          suggestions: this.generatePatternSuggestions(pattern),
+        });
+      }
+    }
+
+    // Learn new patterns from this analysis
+    await this.learnNewPatterns(analysisData);
+
+    return matches.sort((a, b) => b.similarity - a.similarity);
+  }
+
+  private async preprocessImage(screenshot: string): Promise<any> {
+    // Convert base64 to image data for analysis
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement("canvas");
+        const ctx = canvas.getContext("2d");
+
+        canvas.width = img.width;
+        canvas.height = img.height;
+
+        if (ctx) {
+          ctx.drawImage(img, 0, 0);
+          const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+
+          // Extract features for pattern matching
+          const features = {
+            imageData,
+            colors: this.extractColors(imageData),
+            edges: this.detectEdges(imageData),
+            shapes: this.detectShapes(imageData),
+            text: this.detectTextRegions(imageData),
+          };
+
+          resolve(features);
+        }
+      };
+      img.src = screenshot;
+    });
+  }
+
+  private extractColors(imageData: ImageData): string[] {
+    const colors: Map<string, number> = new Map();
     const data = imageData.data;
 
-    // Sample every 10th pixel for performance
-    for (let i = 0; i < data.length; i += 40) {
+    for (let i = 0; i < data.length; i += 4) {
       const r = data[i];
       const g = data[i + 1];
       const b = data[i + 2];
-      const a = data[i + 3];
+      const hex = this.rgbToHex(r, g, b);
 
-      if (a > 128) {
-        // Only count non-transparent pixels
-        const hex = this.rgbToHex(r, g, b);
-        colorCounts.set(hex, (colorCounts.get(hex) || 0) + 1);
-      }
+      colors.set(hex, (colors.get(hex) || 0) + 1);
     }
 
-    // Get top 10 colors
-    return Array.from(colorCounts.entries())
-      .sort(([, a], [, b]) => b - a)
+    // Return top 10 most frequent colors
+    return Array.from(colors.entries())
+      .sort((a, b) => b[1] - a[1])
       .slice(0, 10)
-      .map(([color]) => color);
+      .map((entry) => entry[0]);
   }
 
-  private rgbToHex(r: number, g: number, b: number): string {
-    return `#${((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1)}`;
-  }
+  private detectEdges(imageData: ImageData): any[] {
+    // Simple edge detection using Sobel operator
+    const edges = [];
+    const data = imageData.data;
+    const width = imageData.width;
+    const height = imageData.height;
 
-  private async analyzeVisibleElements(): Promise<VisualElement[]> {
-    const elements: VisualElement[] = [];
+    for (let y = 1; y < height - 1; y++) {
+      for (let x = 1; x < width - 1; x++) {
+        const idx = (y * width + x) * 4;
 
-    // Analyze key element types
-    const selectors = [
-      "header",
-      "nav",
-      "button",
-      ".btn",
-      "a",
-      ".cart",
-      ".settings",
-      ".favorites",
-      ".heart",
-      "h1",
-      "h2",
-      "h3",
-      ".collection-card",
-      ".product-card",
-      "[data-testid]",
-    ];
+        // Simple gradient calculation
+        const gx =
+          data[idx + 4] -
+          data[idx - 4] +
+          2 * (data[idx + width * 4 + 4] - data[idx + width * 4 - 4]) +
+          data[idx + 2 * width * 4 + 4] -
+          data[idx + 2 * width * 4 - 4];
 
-    for (const selector of selectors) {
-      try {
-        const elementsList = document.querySelectorAll(selector);
-        for (const element of elementsList) {
-          const visualElement = await this.analyzeElement(
-            element as HTMLElement,
-            selector,
-          );
-          if (visualElement) {
-            elements.push(visualElement);
-          }
+        const gy =
+          data[idx - width * 4] -
+          data[idx + width * 4] +
+          2 * (data[idx - width * 4 + 4] - data[idx + width * 4 + 4]) +
+          data[idx - width * 4 + 8] -
+          data[idx + width * 4 + 8];
+
+        const magnitude = Math.sqrt(gx * gx + gy * gy);
+
+        if (magnitude > 50) {
+          // Threshold for edge detection
+          edges.push({ x, y, strength: magnitude });
         }
-      } catch (error) {
-        console.warn(`Error analyzing ${selector}:`, error);
       }
     }
 
-    return elements;
+    return edges;
   }
 
-  private async analyzeElement(
-    element: HTMLElement,
-    selector: string,
-  ): Promise<VisualElement | null> {
-    try {
-      const rect = element.getBoundingClientRect();
-      const style = window.getComputedStyle(element);
+  private detectShapes(imageData: ImageData): any[] {
+    // Simple shape detection
+    const shapes = [];
+    const edges = this.detectEdges(imageData);
 
-      // Skip invisible elements
-      if (
-        rect.width === 0 ||
-        rect.height === 0 ||
-        style.display === "none" ||
-        style.visibility === "hidden"
-      ) {
-        return null;
+    // Group edges into potential shapes
+    const edgeGroups = this.groupNearbyEdges(edges);
+
+    edgeGroups.forEach((group) => {
+      const shape = this.classifyShape(group);
+      if (shape) {
+        shapes.push(shape);
       }
+    });
 
-      const colors = [
-        style.color,
-        style.backgroundColor,
-        style.borderColor,
-      ].filter((color) => color && color !== "rgba(0, 0, 0, 0)");
-
-      const visualElement: VisualElement = {
-        id: `element_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
-        type: this.determineElementType(element, selector),
-        selector,
-        colors: colors.map((color) => this.normalizeColor(color)),
-        dimensions: { width: rect.width, height: rect.height },
-        position: { x: rect.x, y: rect.y },
-        text: element.textContent?.substring(0, 50) || undefined,
-        isDefault: this.isDefaultElement(element),
-        stability: this.calculateStability(element),
-        frequency: 1,
-        lastModified: new Date().toISOString(),
-      };
-
-      return visualElement;
-    } catch (error) {
-      console.warn("Error analyzing element:", error);
-      return null;
-    }
+    return shapes;
   }
 
-  private determineElementType(
-    element: HTMLElement,
-    selector: string,
-  ): VisualElement["type"] {
-    if (element.tagName === "BUTTON" || element.classList.contains("btn"))
-      return "button";
-    if (element.tagName === "IMG") return "image";
-    if (selector.includes("background")) return "background";
-    if (selector.includes("border")) return "border";
-    if (selector.includes("icon") || selector.includes("heart")) return "icon";
-    if (element.textContent?.trim()) return "text";
-    return "button"; // Default
-  }
+  private detectTextRegions(imageData: ImageData): any[] {
+    // Simple text region detection based on color and edge patterns
+    const textRegions = [];
+    const edges = this.detectEdges(imageData);
 
-  private normalizeColor(color: string): string {
-    // Convert various color formats to hex
-    if (color.startsWith("rgb")) {
-      const matches = color.match(/\d+/g);
-      if (matches && matches.length >= 3) {
-        const r = parseInt(matches[0]);
-        const g = parseInt(matches[1]);
-        const b = parseInt(matches[2]);
-        return this.rgbToHex(r, g, b);
-      }
-    }
-    return color;
-  }
-
-  private isDefaultElement(element: HTMLElement): boolean {
-    // Check if element appears to be part of default site structure
-    const defaultIndicators = [
-      "header",
-      "nav",
-      "footer",
-      "main",
-      "aside",
-      "cart",
-      "settings",
-      "logo",
-    ];
-
-    const elementClasses = element.className.toLowerCase();
-    const elementId = element.id.toLowerCase();
-
-    return defaultIndicators.some(
-      (indicator) =>
-        elementClasses.includes(indicator) || elementId.includes(indicator),
+    // Look for text-like patterns (horizontal lines, consistent spacing)
+    const horizontalEdges = edges.filter(
+      (edge) => Math.abs(edge.gx) > Math.abs(edge.gy),
     );
-  }
 
-  private calculateStability(element: HTMLElement): number {
-    // Simple stability calculation based on element characteristics
-    let stability = 0.5;
+    // Group horizontal edges that might be text
+    const textGroups = this.groupTextLikeEdges(horizontalEdges);
 
-    // Elements with IDs are more stable
-    if (element.id) stability += 0.2;
-
-    // Elements with specific classes are more stable
-    if (element.className) stability += 0.1;
-
-    // Elements in header/nav are more stable
-    if (
-      element.closest("header") ||
-      element.closest("nav") ||
-      element.closest("footer")
-    ) {
-      stability += 0.2;
-    }
-
-    return Math.min(stability, 1);
-  }
-
-  private async detectColorPatterns(
-    imageData: ImageData,
-    elements: VisualElement[],
-  ): Promise<ColorPattern[]> {
-    const patterns: ColorPattern[] = [];
-
-    // Group elements by similar colors
-    const colorGroups: Map<string, VisualElement[]> = new Map();
-
-    elements.forEach((element) => {
-      element.colors.forEach((color) => {
-        if (!colorGroups.has(color)) {
-          colorGroups.set(color, []);
-        }
-        colorGroups.get(color)!.push(element);
+    textGroups.forEach((group) => {
+      textRegions.push({
+        x: Math.min(...group.map((e) => e.x)),
+        y: Math.min(...group.map((e) => e.y)),
+        width:
+          Math.max(...group.map((e) => e.x)) -
+          Math.min(...group.map((e) => e.x)),
+        height:
+          Math.max(...group.map((e) => e.y)) -
+          Math.min(...group.map((e) => e.y)),
+        confidence: this.calculateTextConfidence(group),
       });
     });
 
-    // Create patterns for frequently used colors
-    colorGroups.forEach((elements, color) => {
-      if (elements.length >= 2) {
-        // Color used in multiple elements
-        const pattern: ColorPattern = {
-          id: `pattern_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
-          name: `${color} Pattern`,
-          hexColors: [color],
-          rgbColors: [this.hexToRgb(color)],
-          frequency: elements.length,
-          context: elements.map((e) => e.type),
-          elementTypes: [...new Set(elements.map((e) => e.type))],
-          positions: elements.map((e) => ({
-            x: e.position.x,
-            y: e.position.y,
-            width: e.dimensions.width,
-            height: e.dimensions.height,
-          })),
-          confidence: Math.min(elements.length / 5, 1),
-          lastSeen: new Date().toISOString(),
-          associations: elements.map((e) => e.selector),
-        };
+    return textRegions;
+  }
 
-        patterns.push(pattern);
+  // OCR Implementation
+  private async performOCR(screenshot: string): Promise<OCRResult[]> {
+    if (!this.isOCREnabled) return [];
+
+    try {
+      // Simple OCR implementation
+      const ocrResults = await this.extractTextFromImage(screenshot);
+
+      // Cache results
+      const cacheKey = this.generateImageHash(screenshot);
+      this.ocrCache.set(cacheKey, ocrResults);
+
+      return ocrResults;
+    } catch (error) {
+      console.error("OCR failed:", error);
+      return [];
+    }
+  }
+
+  private async extractTextFromImage(screenshot: string): Promise<OCRResult[]> {
+    // Mock OCR implementation - in real app, integrate with Tesseract.js or cloud OCR
+    const results: OCRResult[] = [];
+
+    // Extract text from visible DOM elements for demonstration
+    const textElements = document.querySelectorAll(
+      "h1, h2, h3, h4, h5, h6, p, span, div, button, a",
+    );
+
+    textElements.forEach((element, index) => {
+      const text = element.textContent?.trim();
+      if (text && text.length > 0) {
+        const rect = element.getBoundingClientRect();
+
+        results.push({
+          id: `ocr_${index}_${Date.now()}`,
+          text,
+          confidence: 0.9, // Mock confidence
+          boundingBox: {
+            x: rect.x,
+            y: rect.y,
+            width: rect.width,
+            height: rect.height,
+          },
+          language: "en",
+          timestamp: new Date().toISOString(),
+        });
       }
     });
 
-    return patterns;
+    return results;
   }
 
-  private hexToRgb(hex: string): number[] {
-    const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
-    return result
-      ? [
-          parseInt(result[1], 16),
-          parseInt(result[2], 16),
-          parseInt(result[3], 16),
-        ]
-      : [0, 0, 0];
+  // Pattern learning and adaptation
+  private async learnNewPatterns(analysisData: any) {
+    // Identify recurring visual elements
+    const elements = document.querySelectorAll("button, .card, .product-item");
+
+    elements.forEach(async (element) => {
+      const elementData = await this.analyzeElement(element as HTMLElement);
+
+      // Check if this is a new pattern
+      const existingPattern = this.findSimilarPattern(elementData);
+
+      if (!existingPattern) {
+        // Create new pattern
+        const pattern = await this.createPatternFromElement(
+          element as HTMLElement,
+          elementData,
+        );
+        this.patterns.set(pattern.id, pattern);
+      } else {
+        // Update existing pattern frequency
+        existingPattern.metadata.frequency++;
+        existingPattern.metadata.lastSeen = new Date().toISOString();
+        existingPattern.metadata.reliability = Math.min(
+          existingPattern.metadata.reliability + 0.1,
+          1.0,
+        );
+      }
+    });
+
+    // Save learned patterns
+    this.savePatterns();
   }
 
-  private async compareWithPrevious(
-    current: ScreenshotAnalysis,
-  ): Promise<ScreenshotAnalysis["comparison"]> {
-    const previous = this.screenshotHistory[this.screenshotHistory.length - 1];
-    if (!previous) return undefined;
+  private async analyzeElement(element: HTMLElement): Promise<any> {
+    const rect = element.getBoundingClientRect();
+    const styles = window.getComputedStyle(element);
 
-    const comparison: ScreenshotAnalysis["comparison"] = {
-      previousId: previous.id,
-      changedElements: [],
-      newElements: [],
-      removedElements: [],
-      colorChanges: [],
+    return {
+      dimensions: { width: rect.width, height: rect.height },
+      position: { x: rect.x, y: rect.y },
+      colors: [styles.backgroundColor, styles.color, styles.borderColor],
+      text: element.textContent?.trim(),
+      className: element.className,
+      tagName: element.tagName,
+      styles: {
+        fontSize: styles.fontSize,
+        fontFamily: styles.fontFamily,
+        padding: styles.padding,
+        margin: styles.margin,
+        borderRadius: styles.borderRadius,
+      },
+    };
+  }
+
+  private async createPatternFromElement(
+    element: HTMLElement,
+    elementData: any,
+  ): Promise<ImagePattern> {
+    const template = await this.captureElement(element);
+
+    return {
+      id: `pattern_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
+      type: this.classifyElementType(element),
+      features: {
+        colors: elementData.colors.filter((c: string) => c !== "transparent"),
+        dimensions: elementData.dimensions,
+        position: elementData.position,
+        text: elementData.text,
+        confidence: 0.8,
+      },
+      template,
+      metadata: {
+        frequency: 1,
+        lastSeen: new Date().toISOString(),
+        context: this.getPageContext(),
+        reliability: 0.8,
+      },
+    };
+  }
+
+  private classifyElementType(
+    element: HTMLElement,
+  ): "button" | "text" | "image" | "layout" | "color" | "shape" {
+    if (
+      element.tagName === "BUTTON" ||
+      element.getAttribute("role") === "button"
+    ) {
+      return "button";
+    }
+    if (element.tagName === "IMG") {
+      return "image";
+    }
+    if (
+      ["H1", "H2", "H3", "H4", "H5", "H6", "P", "SPAN"].includes(
+        element.tagName,
+      )
+    ) {
+      return "text";
+    }
+    if (
+      element.className.includes("card") ||
+      element.className.includes("container")
+    ) {
+      return "layout";
+    }
+    return "shape";
+  }
+
+  // Advanced analysis functions
+  private async analyzeLayout(screenshot: string): Promise<any> {
+    return {
+      pageStructure: this.analyzePageStructure(),
+      responsiveness: this.analyzeResponsiveness(),
+      accessibility: this.analyzeAccessibility(),
+      performance: this.analyzePerformance(),
+    };
+  }
+
+  private analyzePageStructure(): any {
+    const structure = {
+      header: !!document.querySelector("header, .header"),
+      navigation: !!document.querySelector("nav, .navigation"),
+      main: !!document.querySelector("main, .main-content"),
+      sidebar: !!document.querySelector("aside, .sidebar"),
+      footer: !!document.querySelector("footer, .footer"),
+      sections: document.querySelectorAll("section").length,
+      articles: document.querySelectorAll("article").length,
     };
 
-    // Compare elements
-    const prevElementMap = new Map(
-      previous.elements.map((e) => [e.selector, e]),
-    );
-    const currElementMap = new Map(
-      current.elements.map((e) => [e.selector, e]),
-    );
+    return structure;
+  }
 
-    // Find new elements
-    current.elements.forEach((element) => {
-      if (!prevElementMap.has(element.selector)) {
-        comparison.newElements.push(element.selector);
-      }
-    });
+  private analyzeResponsiveness(): any {
+    const viewport = {
+      width: window.innerWidth,
+      height: window.innerHeight,
+      devicePixelRatio: window.devicePixelRatio,
+    };
 
-    // Find removed elements
-    previous.elements.forEach((element) => {
-      if (!currElementMap.has(element.selector)) {
-        comparison.removedElements.push(element.selector);
-      }
-    });
+    const breakpoints = {
+      mobile: viewport.width <= 768,
+      tablet: viewport.width > 768 && viewport.width <= 1024,
+      desktop: viewport.width > 1024,
+    };
 
-    // Find changed elements
-    current.elements.forEach((element) => {
-      const prevElement = prevElementMap.get(element.selector);
-      if (prevElement) {
-        const hasColorChange = !this.arraysEqual(
-          element.colors,
-          prevElement.colors,
+    return { viewport, breakpoints };
+  }
+
+  private analyzeAccessibility(): any {
+    return {
+      altTextMissing: document.querySelectorAll("img:not([alt])").length,
+      buttonsWithoutLabels: document.querySelectorAll(
+        "button:not([aria-label]):not([title])",
+      ).length,
+      headingStructure: this.analyzeHeadingStructure(),
+      colorContrast: this.analyzeColorContrast(),
+    };
+  }
+
+  private analyzePerformance(): any {
+    return {
+      domElements: document.querySelectorAll("*").length,
+      images: document.querySelectorAll("img").length,
+      scripts: document.querySelectorAll("script").length,
+      stylesheets: document.querySelectorAll("link[rel='stylesheet']").length,
+    };
+  }
+
+  // Utility functions
+  private calculatePatternSimilarity(
+    imageData: any,
+    pattern: ImagePattern,
+  ): Promise<number> {
+    return new Promise((resolve) => {
+      // Simple similarity calculation based on colors and dimensions
+      let similarity = 0;
+
+      // Color similarity
+      const colorSimilarity = this.calculateColorSimilarity(
+        imageData.colors,
+        pattern.features.colors,
+      );
+      similarity += colorSimilarity * 0.4;
+
+      // Dimension similarity (if available)
+      if (pattern.features.dimensions) {
+        const dimSimilarity = this.calculateDimensionSimilarity(
+          imageData.dimensions || { width: 100, height: 100 },
+          pattern.features.dimensions,
         );
-        const hasPositionChange =
-          element.position.x !== prevElement.position.x ||
-          element.position.y !== prevElement.position.y;
-        const hasSizeChange =
-          element.dimensions.width !== prevElement.dimensions.width ||
-          element.dimensions.height !== prevElement.dimensions.height;
+        similarity += dimSimilarity * 0.3;
+      }
 
-        if (hasColorChange || hasPositionChange || hasSizeChange) {
-          comparison.changedElements.push(element.selector);
-          if (hasColorChange) {
-            comparison.colorChanges.push(element.selector);
-          }
+      // Text similarity
+      if (pattern.features.text && imageData.text) {
+        const textSimilarity = this.calculateTextSimilarity(
+          imageData.text,
+          pattern.features.text,
+        );
+        similarity += textSimilarity * 0.3;
+      }
+
+      resolve(Math.min(similarity, 1.0));
+    });
+  }
+
+  private calculateColorSimilarity(
+    colors1: string[],
+    colors2: string[],
+  ): number {
+    if (!colors1.length || !colors2.length) return 0;
+
+    let matches = 0;
+    colors1.forEach((color1) => {
+      colors2.forEach((color2) => {
+        if (this.colorsAreSimilar(color1, color2)) {
+          matches++;
         }
-      }
+      });
     });
 
-    return comparison;
+    return matches / Math.max(colors1.length, colors2.length);
   }
 
-  private arraysEqual(a: any[], b: any[]): boolean {
-    return a.length === b.length && a.every((val, index) => val === b[index]);
-  }
+  private colorsAreSimilar(color1: string, color2: string): boolean {
+    // Simple color similarity check
+    if (color1 === color2) return true;
 
-  private detectChanges(analysis: ScreenshotAnalysis): ScreenshotChange[] {
-    const changes: ScreenshotChange[] = [];
-
-    if (analysis.comparison) {
-      // Convert comparison data to change objects
-      analysis.comparison.newElements.forEach((selector) => {
-        changes.push({
-          type: "appearance",
-          element: selector,
-          oldValue: "not present",
-          newValue: "appeared",
-          significance: "moderate",
-          impact: ["layout-change", "functionality-addition"],
-        });
-      });
-
-      analysis.comparison.removedElements.forEach((selector) => {
-        changes.push({
-          type: "removal",
-          element: selector,
-          oldValue: "present",
-          newValue: "removed",
-          significance: "major",
-          impact: ["layout-change", "functionality-loss"],
-        });
-      });
-
-      analysis.comparison.colorChanges.forEach((selector) => {
-        changes.push({
-          type: "color",
-          element: selector,
-          oldValue: "previous colors",
-          newValue: "new colors",
-          significance: "minor",
-          impact: ["visual-change"],
-        });
-      });
-    }
-
-    return changes;
-  }
-
-  private async updateElementProfiles(
-    elements: VisualElement[],
-  ): Promise<void> {
-    for (const element of elements) {
-      await this.updateProfile(element);
-    }
-  }
-
-  private async updateProfile(element: VisualElement): Promise<void> {
-    // Find matching profile or create new one
-    let matchingProfile: ElementProfile | null = null;
-
-    for (const profile of this.elementProfiles.values()) {
-      if (this.elementMatchesProfile(element, profile)) {
-        matchingProfile = profile;
-        break;
-      }
-    }
-
-    if (matchingProfile) {
-      // Update existing profile
-      matchingProfile.variants.push(element);
-      matchingProfile.profile.appearances++;
-      matchingProfile.profile.lastUpdated = new Date().toISOString();
-
-      // Update stability based on consistency
-      const consistentColors = element.colors.some((color) =>
-        matchingProfile!.expectedColors.includes(color),
-      );
-      if (consistentColors) {
-        matchingProfile.stability = Math.min(
-          matchingProfile.stability + 0.01,
-          1,
-        );
-      }
-    } else if (element.isDefault) {
-      // Create new profile for default elements
-      const newProfile: ElementProfile = {
-        id: `profile_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
-        name: `${element.type} Profile`,
-        description: `Auto-generated profile for ${element.selector}`,
-        type: element.type,
-        expectedColors: element.colors,
-        expectedSize: {
-          min: element.dimensions.width * 0.8,
-          max: element.dimensions.width * 1.2,
-        },
-        expectedPosition: this.determinePosition(element.position),
-        isCore: element.isDefault,
-        variants: [element],
-        dependencies: [],
-        stability: element.stability,
-        profile: {
-          createdAt: new Date().toISOString(),
-          lastUpdated: new Date().toISOString(),
-          appearances: 1,
-          modifications: 0,
-          confidence: 0.6,
-        },
-      };
-
-      this.elementProfiles.set(newProfile.id, newProfile);
-    }
-  }
-
-  private elementMatchesProfile(
-    element: VisualElement,
-    profile: ElementProfile,
-  ): boolean {
-    // Check type match
-    if (element.type !== profile.type) return false;
-
-    // Check color similarity
-    const colorMatch = element.colors.some((color) =>
-      profile.expectedColors.includes(color),
-    );
-
-    // Check size range
-    const sizeMatch =
-      element.dimensions.width >= profile.expectedSize.min &&
-      element.dimensions.width <= profile.expectedSize.max;
-
-    return colorMatch && sizeMatch;
-  }
-
-  private determinePosition(position: {
-    x: number;
-    y: number;
-  }): "top" | "bottom" | "left" | "right" | "center" {
-    const viewportHeight = window.innerHeight;
-    const viewportWidth = window.innerWidth;
-
-    if (position.y < viewportHeight * 0.3) return "top";
-    if (position.y > viewportHeight * 0.7) return "bottom";
-    if (position.x < viewportWidth * 0.3) return "left";
-    if (position.x > viewportWidth * 0.7) return "right";
-    return "center";
-  }
-
-  private async reportFindings(analysis: ScreenshotAnalysis): Promise<void> {
-    // Report significant changes
-    const significantChanges = analysis.changes.filter(
-      (change) => change.significance === "major",
-    );
-
-    if (significantChanges.length > 0) {
-      await this.centralCommand.createTask({
-        title: `Visual Changes Detected`,
-        description: `Significant visual changes detected: ${significantChanges.map((c) => c.element).join(", ")}`,
-        severity: "medium",
-        data: {
-          issue: {
-            type: "visual_change",
-            severity: "medium",
-            description: `Pattern analysis detected significant visual changes`,
-            proposedFix: `Review visual changes and ensure consistency`,
-            successProbability: 80,
-          },
-        },
-      });
-    }
-
-    // Report new color patterns
-    const newPatterns = analysis.patterns.filter(
-      (pattern) => pattern.confidence > 0.8,
-    );
-
-    if (newPatterns.length > 0) {
-      console.log(
-        `🎨 Discovered ${newPatterns.length} strong color patterns`,
-        newPatterns.map((p) => p.name),
-      );
-    }
-
-    // Update central command with findings
-    await this.centralCommand.sendMainAIUpdate({
-      type: "system-status",
-      message: `Pattern analysis complete: ${analysis.elements.length} elements, ${analysis.patterns.length} patterns, ${analysis.changes.length} changes`,
-      priority: "low",
-      data: {
-        analysis: {
-          elementsAnalyzed: analysis.elements.length,
-          patternsFound: analysis.patterns.length,
-          changesDetected: analysis.changes.length,
-          dominantColors: analysis.dominantColors.slice(0, 5),
-        },
-      },
-      source: "pattern-recognition-ai",
-    });
-  }
-
-  // Public interface
-  getColorPatterns(): ColorPattern[] {
-    return Array.from(this.colorPatterns.values());
-  }
-
-  getElementProfiles(): ElementProfile[] {
-    return Array.from(this.elementProfiles.values());
-  }
-
-  getAnalysisHistory(): ScreenshotAnalysis[] {
-    return this.screenshotHistory;
-  }
-
-  async forceAnalysis(): Promise<ScreenshotAnalysis> {
-    const canvas = document.createElement("canvas");
-    const ctx = canvas.getContext("2d")!;
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-
-    // Create screenshot data
-    const imageData = canvas.toDataURL();
-    return await this.analyzeScreenshot(imageData);
-  }
-
-  findElementsByColor(color: string, tolerance: number = 15): VisualElement[] {
-    const latestAnalysis =
-      this.screenshotHistory[this.screenshotHistory.length - 1];
-    if (!latestAnalysis) return [];
-
-    return latestAnalysis.elements.filter((element) =>
-      element.colors.some((elementColor) =>
-        this.colorsAreSimilar(color, elementColor, tolerance),
-      ),
-    );
-  }
-
-  private colorsAreSimilar(
-    color1: string,
-    color2: string,
-    tolerance: number,
-  ): boolean {
+    // Convert to RGB and check difference
     const rgb1 = this.hexToRgb(color1);
     const rgb2 = this.hexToRgb(color2);
 
-    const distance = Math.sqrt(
-      Math.pow(rgb1[0] - rgb2[0], 2) +
-        Math.pow(rgb1[1] - rgb2[1], 2) +
-        Math.pow(rgb1[2] - rgb2[2], 2),
+    if (!rgb1 || !rgb2) return false;
+
+    const diff = Math.sqrt(
+      Math.pow(rgb1.r - rgb2.r, 2) +
+        Math.pow(rgb1.g - rgb2.g, 2) +
+        Math.pow(rgb1.b - rgb2.b, 2),
     );
 
-    return distance <= tolerance;
+    return diff < 50; // Threshold for similarity
+  }
+
+  private hexToRgb(hex: string): { r: number; g: number; b: number } | null {
+    const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+    return result
+      ? {
+          r: parseInt(result[1], 16),
+          g: parseInt(result[2], 16),
+          b: parseInt(result[3], 16),
+        }
+      : null;
+  }
+
+  private rgbToHex(r: number, g: number, b: number): string {
+    return "#" + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
+  }
+
+  private calculateDimensionSimilarity(
+    dim1: { width: number; height: number },
+    dim2: { width: number; height: number },
+  ): number {
+    const widthRatio =
+      Math.min(dim1.width, dim2.width) / Math.max(dim1.width, dim2.width);
+    const heightRatio =
+      Math.min(dim1.height, dim2.height) / Math.max(dim1.height, dim2.height);
+    return (widthRatio + heightRatio) / 2;
+  }
+
+  private calculateTextSimilarity(text1: string, text2: string): number {
+    if (text1 === text2) return 1;
+
+    const words1 = text1.toLowerCase().split(" ");
+    const words2 = text2.toLowerCase().split(" ");
+
+    let matches = 0;
+    words1.forEach((word1) => {
+      if (words2.includes(word1)) matches++;
+    });
+
+    return matches / Math.max(words1.length, words2.length);
+  }
+
+  private generateImageHash(image: string): string {
+    // Simple hash for caching
+    let hash = 0;
+    for (let i = 0; i < image.length; i++) {
+      const char = image.charCodeAt(i);
+      hash = (hash << 5) - hash + char;
+      hash = hash & hash; // Convert to 32-bit integer
+    }
+    return hash.toString();
+  }
+
+  private getPageContext(): string {
+    return `${window.location.pathname}_${document.title}`;
+  }
+
+  private findPatternLocation(
+    imageData: any,
+    pattern: ImagePattern,
+  ): Promise<{ x: number; y: number }> {
+    return Promise.resolve({ x: 0, y: 0 }); // Mock implementation
+  }
+
+  private generatePatternSuggestions(pattern: ImagePattern): string[] {
+    const suggestions = [];
+
+    if (pattern.type === "button") {
+      suggestions.push("This looks like a button - check if it's functional");
+      suggestions.push("Verify button accessibility");
+    } else if (pattern.type === "text") {
+      suggestions.push("Check text readability and contrast");
+      suggestions.push("Verify text content is up to date");
+    } else if (pattern.type === "image") {
+      suggestions.push("Check image loading and alt text");
+      suggestions.push("Verify image optimization");
+    }
+
+    return suggestions;
+  }
+
+  // Storage and persistence
+  private loadStoredPatterns() {
+    try {
+      const stored = localStorage.getItem("ai_patterns");
+      if (stored) {
+        const patterns = JSON.parse(stored);
+        this.patterns = new Map(patterns);
+      }
+    } catch (error) {
+      console.error("Failed to load stored patterns:", error);
+    }
+  }
+
+  private savePatterns() {
+    try {
+      const patternsArray = Array.from(this.patterns.entries());
+      localStorage.setItem("ai_patterns", JSON.stringify(patternsArray));
+    } catch (error) {
+      console.error("Failed to save patterns:", error);
+    }
+  }
+
+  private createDefaultPatterns() {
+    // Create default patterns for common elements
+    const defaultPatterns = [
+      {
+        name: "standard_button",
+        type: "button" as const,
+        features: {
+          colors: ["#3b82f6", "#ffffff"],
+          dimensions: { width: 120, height: 40 },
+          confidence: 0.8,
+        },
+      },
+      {
+        name: "product_card",
+        type: "layout" as const,
+        features: {
+          colors: ["#ffffff", "#f8fafc"],
+          dimensions: { width: 300, height: 400 },
+          confidence: 0.7,
+        },
+      },
+    ];
+
+    defaultPatterns.forEach((patternData) => {
+      const pattern: ImagePattern = {
+        id: `default_${patternData.name}`,
+        type: patternData.type,
+        features: {
+          ...patternData.features,
+          position: { x: 0, y: 0 },
+        },
+        template: "", // No template for default patterns
+        metadata: {
+          frequency: 1,
+          lastSeen: new Date().toISOString(),
+          context: "default",
+          reliability: 0.9,
+        },
+      };
+
+      this.patterns.set(pattern.id, pattern);
+    });
+  }
+
+  private setupAutomaticCapture() {
+    // Automatically capture and analyze on page changes
+    let captureTimer: NodeJS.Timeout;
+
+    const scheduleCapture = () => {
+      clearTimeout(captureTimer);
+      captureTimer = setTimeout(() => {
+        this.captureAndAnalyze({ analyze: true });
+      }, 2000); // Capture 2 seconds after last change
+    };
+
+    // Monitor for page changes
+    const observer = new MutationObserver(() => {
+      scheduleCapture();
+    });
+
+    observer.observe(document.body, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+    });
+
+    // Initial capture
+    scheduleCapture();
+  }
+
+  private startContinuousAnalysis() {
+    // Continuous analysis every 30 seconds
+    setInterval(() => {
+      this.captureAndAnalyze({ analyze: true });
+    }, 30000);
+
+    // Cleanup old patterns every 5 minutes
+    setInterval(
+      () => {
+        this.cleanupOldPatterns();
+      },
+      5 * 60 * 1000,
+    );
+  }
+
+  private cleanupOldPatterns() {
+    const cutoffTime = Date.now() - 24 * 60 * 60 * 1000; // 24 hours ago
+
+    this.patterns.forEach((pattern, id) => {
+      const lastSeen = new Date(pattern.metadata.lastSeen).getTime();
+      if (lastSeen < cutoffTime && pattern.metadata.frequency < 3) {
+        this.patterns.delete(id);
+      }
+    });
+
+    this.savePatterns();
+  }
+
+  // Helper functions for shape and text detection
+  private groupNearbyEdges(edges: any[]): any[][] {
+    const groups: any[][] = [];
+    const visited = new Set();
+
+    edges.forEach((edge, i) => {
+      if (visited.has(i)) return;
+
+      const group = [edge];
+      visited.add(i);
+
+      // Find nearby edges
+      edges.forEach((otherEdge, j) => {
+        if (visited.has(j)) return;
+
+        const distance = Math.sqrt(
+          Math.pow(edge.x - otherEdge.x, 2) + Math.pow(edge.y - otherEdge.y, 2),
+        );
+
+        if (distance < 20) {
+          // Threshold for grouping
+          group.push(otherEdge);
+          visited.add(j);
+        }
+      });
+
+      if (group.length > 5) {
+        // Minimum edges for a shape
+        groups.push(group);
+      }
+    });
+
+    return groups;
+  }
+
+  private classifyShape(edgeGroup: any[]): any | null {
+    // Simple shape classification
+    const bounds = this.calculateBounds(edgeGroup);
+    const aspectRatio = bounds.width / bounds.height;
+
+    if (aspectRatio > 0.8 && aspectRatio < 1.2) {
+      return { type: "square", bounds, confidence: 0.7 };
+    } else if (aspectRatio > 2) {
+      return { type: "rectangle", bounds, confidence: 0.6 };
+    } else if (this.looksLikeCircle(edgeGroup)) {
+      return { type: "circle", bounds, confidence: 0.8 };
+    }
+
+    return null;
+  }
+
+  private calculateBounds(points: any[]): any {
+    const xs = points.map((p) => p.x);
+    const ys = points.map((p) => p.y);
+
+    return {
+      x: Math.min(...xs),
+      y: Math.min(...ys),
+      width: Math.max(...xs) - Math.min(...xs),
+      height: Math.max(...ys) - Math.min(...ys),
+    };
+  }
+
+  private looksLikeCircle(edgeGroup: any[]): boolean {
+    // Simple circle detection based on edge distribution
+    const center = this.calculateCenter(edgeGroup);
+    const distances = edgeGroup.map((edge) =>
+      Math.sqrt(
+        Math.pow(edge.x - center.x, 2) + Math.pow(edge.y - center.y, 2),
+      ),
+    );
+
+    const avgDistance = distances.reduce((a, b) => a + b, 0) / distances.length;
+    const variance =
+      distances.reduce((a, b) => a + Math.pow(b - avgDistance, 2), 0) /
+      distances.length;
+
+    return variance < avgDistance * 0.2; // Low variance indicates circle
+  }
+
+  private calculateCenter(points: any[]): { x: number; y: number } {
+    const sumX = points.reduce((sum, point) => sum + point.x, 0);
+    const sumY = points.reduce((sum, point) => sum + point.y, 0);
+
+    return {
+      x: sumX / points.length,
+      y: sumY / points.length,
+    };
+  }
+
+  private groupTextLikeEdges(edges: any[]): any[][] {
+    // Group edges that look like text
+    const groups: any[][] = [];
+    const visited = new Set();
+
+    edges.forEach((edge, i) => {
+      if (visited.has(i)) return;
+
+      const group = [edge];
+      visited.add(i);
+
+      // Find horizontally aligned edges
+      edges.forEach((otherEdge, j) => {
+        if (visited.has(j)) return;
+
+        const verticalDistance = Math.abs(edge.y - otherEdge.y);
+        const horizontalDistance = Math.abs(edge.x - otherEdge.x);
+
+        if (verticalDistance < 5 && horizontalDistance < 100) {
+          group.push(otherEdge);
+          visited.add(j);
+        }
+      });
+
+      if (group.length > 3) {
+        groups.push(group);
+      }
+    });
+
+    return groups;
+  }
+
+  private calculateTextConfidence(edgeGroup: any[]): number {
+    // Calculate confidence that this is text based on patterns
+    const bounds = this.calculateBounds(edgeGroup);
+    const aspectRatio = bounds.width / bounds.height;
+
+    // Text typically has high width to height ratio
+    if (aspectRatio > 3) return 0.8;
+    if (aspectRatio > 2) return 0.6;
+    return 0.3;
+  }
+
+  private analyzeHeadingStructure(): any {
+    const headings = document.querySelectorAll("h1, h2, h3, h4, h5, h6");
+    const structure: any = {};
+
+    headings.forEach((heading) => {
+      const level = heading.tagName.toLowerCase();
+      structure[level] = (structure[level] || 0) + 1;
+    });
+
+    return structure;
+  }
+
+  private analyzeColorContrast(): any {
+    // Simple color contrast analysis
+    const elements = document.querySelectorAll("*");
+    let lowContrastCount = 0;
+
+    elements.forEach((element) => {
+      const styles = window.getComputedStyle(element);
+      const bgColor = styles.backgroundColor;
+      const textColor = styles.color;
+
+      if (bgColor && textColor && this.hasLowContrast(bgColor, textColor)) {
+        lowContrastCount++;
+      }
+    });
+
+    return { lowContrastElements: lowContrastCount };
+  }
+
+  private hasLowContrast(bgColor: string, textColor: string): boolean {
+    // Simple contrast check - in real implementation, use WCAG contrast ratio
+    return (
+      bgColor === textColor || (bgColor === "white" && textColor === "yellow")
+    );
+  }
+
+  private findSimilarPattern(elementData: any): ImagePattern | null {
+    for (const pattern of this.patterns.values()) {
+      const similarity = this.calculateElementSimilarity(elementData, pattern);
+      if (similarity > 0.8) {
+        return pattern;
+      }
+    }
+    return null;
+  }
+
+  private calculateElementSimilarity(
+    elementData: any,
+    pattern: ImagePattern,
+  ): number {
+    let similarity = 0;
+
+    // Compare dimensions
+    if (elementData.dimensions && pattern.features.dimensions) {
+      const dimSim = this.calculateDimensionSimilarity(
+        elementData.dimensions,
+        pattern.features.dimensions,
+      );
+      similarity += dimSim * 0.4;
+    }
+
+    // Compare colors
+    if (elementData.colors && pattern.features.colors) {
+      const colorSim = this.calculateColorSimilarity(
+        elementData.colors,
+        pattern.features.colors,
+      );
+      similarity += colorSim * 0.3;
+    }
+
+    // Compare text
+    if (elementData.text && pattern.features.text) {
+      const textSim = this.calculateTextSimilarity(
+        elementData.text,
+        pattern.features.text,
+      );
+      similarity += textSim * 0.3;
+    }
+
+    return similarity;
+  }
+
+  // Public API
+  async getScreenshotWithAnalysis(options: any = {}): Promise<any> {
+    return this.captureAndAnalyze(options);
+  }
+
+  getStoredPatterns(): ImagePattern[] {
+    return Array.from(this.patterns.values());
+  }
+
+  getOCRResults(imageHash?: string): OCRResult[] {
+    if (imageHash) {
+      return this.ocrCache.get(imageHash) || [];
+    }
+    // Return all cached OCR results
+    const allResults: OCRResult[] = [];
+    this.ocrCache.forEach((results) => {
+      allResults.push(...results);
+    });
+    return allResults;
+  }
+
+  enableOCR(enabled: boolean = true) {
+    this.isOCREnabled = enabled;
+    console.log(`🔍 OCR ${enabled ? "enabled" : "disabled"}`);
+  }
+
+  isOCRActive(): boolean {
+    return this.isOCREnabled;
+  }
+
+  clearPatterns() {
+    this.patterns.clear();
+    this.savePatterns();
+  }
+
+  getPatternStats(): any {
+    const patterns = Array.from(this.patterns.values());
+    const stats = {
+      totalPatterns: patterns.length,
+      patternTypes: {} as any,
+      averageReliability: 0,
+      totalFrequency: 0,
+    };
+
+    patterns.forEach((pattern) => {
+      stats.patternTypes[pattern.type] =
+        (stats.patternTypes[pattern.type] || 0) + 1;
+      stats.totalFrequency += pattern.metadata.frequency;
+      stats.averageReliability += pattern.metadata.reliability;
+    });
+
+    if (patterns.length > 0) {
+      stats.averageReliability /= patterns.length;
+    }
+
+    return stats;
   }
 }
 
-export default PatternRecognitionAI.getInstance();
+// Global instance
+const PatternRecognitionAI = new PatternRecognitionAIService();
+
+export default PatternRecognitionAI;
+export { PatternRecognitionAIService };
