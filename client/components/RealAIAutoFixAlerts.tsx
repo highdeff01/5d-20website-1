@@ -171,37 +171,34 @@ const RealAIAutoFixAlerts: React.FC = () => {
 
   const initializeSampleData = async () => {
     try {
-      // Check if we need to initialize with sample data
-      if (tasks.length === 0 && agents.length === 0) {
-        console.log("🚀 Initializing AI system with sample data...");
+      console.log("🚀 Initializing AI system with fresh data...");
 
-        // Create a sample task to show system is working
-        await AICoordinationEngine.submitTask({
-          title: "System Health Check",
-          description: "Verify all AI systems are functioning correctly",
-          type: "minor",
-          category: "monitoring",
-          priority: "medium",
-          targetPage: window.location.pathname,
-          requirements: [
-            "Check system status",
-            "Verify AI agents",
-            "Monitor performance",
-          ],
-          successCriteria: [
-            "All systems operational",
-            "Agents responsive",
-            "No critical errors",
-          ],
-          requesterId: "system-init",
-        });
+      // Always create a fresh system check task to show activity
+      await AICoordinationEngine.submitTask({
+        title: `System Health Check ${new Date().toLocaleTimeString()}`,
+        description: "Real-time system verification and monitoring",
+        type: "minor",
+        category: "monitoring",
+        priority: "medium",
+        targetPage: window.location.pathname,
+        requirements: [
+          "Check system status",
+          "Monitor click tracking",
+          "Verify AI responses",
+        ],
+        successCriteria: [
+          "All systems operational",
+          "Click detection active",
+          "Real-time updates working",
+        ],
+        requesterId: "live-system-check",
+      });
 
-        // Force refresh to show the new data
-        setTimeout(() => {
-          loadData();
-          loadCentralData();
-        }, 1000);
-      }
+      // Force refresh to show the new data
+      setTimeout(() => {
+        loadData();
+        loadCentralData();
+      }, 1000);
     } catch (error) {
       console.error("Failed to initialize sample data:", error);
     }
