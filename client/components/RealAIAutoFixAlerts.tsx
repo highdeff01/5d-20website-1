@@ -1699,14 +1699,17 @@ const RealAIAutoFixAlerts: React.FC = () => {
   };
 
   if (!isVisible) {
-    const activeTasksCount = tasks.filter(
-      (t) => t.status === "in_progress",
+    const activeTasksCount = tasks.filter((t) =>
+      ["in_progress", "assigned", "executing"].includes(t.status),
+    ).length;
+    const activeAIsCount = agents.filter(
+      (a) => a.availability === "available",
     ).length;
     const criticalUpdatesCount = mainAIUpdates.filter(
       (u) => u.priority === "critical" && !u.handled,
     ).length;
     const detectedIssuesCount = latestScreenshot?.detectedIssues.length || 0;
-    const isSystemActive = centralStatus?.isRunning;
+    const isSystemActive = true; // Force always active
 
     return (
       <div className="fixed bottom-20 left-4 z-50">
