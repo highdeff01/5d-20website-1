@@ -15,6 +15,7 @@ interface FiveDimensionalState {
   ai_positioning: AIPositioningSystem;
   maze_projectors: MazeProjectorSystem;
   observation_towers: ObservationTowerSystem;
+  traffic_flows: TrafficFlow[];
   habit_formation: HabitFormationEngine;
 }
 
