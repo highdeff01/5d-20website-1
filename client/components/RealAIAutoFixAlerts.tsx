@@ -1291,10 +1291,56 @@ const RealAIAutoFixAlerts: React.FC = () => {
                 <Button
                   size="sm"
                   variant="outline"
-                  onClick={generateCurrentAlerts}
+                  onClick={async () => {
+                    setIsAnalyzing(true);
+                    try {
+                      // Generate comprehensive page scan
+                      await generateCurrentAlerts();
+                      await loadVisualVerificationData();
+
+                      // Create monitoring task if alerts found
+                      if (currentAlerts.length > 0) {
+                        await AICoordinationEngine.submitTask({
+                          title: `Page Scan Results - ${currentAlerts.length} Issues Found`,
+                          description: `Comprehensive page scan detected ${currentAlerts.length} issues requiring attention`,
+                          type: "minor",
+                          category: "monitoring",
+                          priority: "medium",
+                          targetPage: window.location.pathname,
+                          requirements: [
+                            "Analyze detected issues",
+                            "Prioritize by severity",
+                            "Research solutions",
+                            "Form execution strategies",
+                          ],
+                          successCriteria: [
+                            "All issues categorized",
+                            "Solutions researched",
+                            "Strategies formed",
+                          ],
+                          requesterId: "page-scan-monitor",
+                          metadata: {
+                            detectedAlerts: currentAlerts,
+                            visualVerification: visualVerification,
+                            scanTimestamp: new Date().toISOString(),
+                          },
+                        });
+                        loadData();
+                      }
+                    } catch (error) {
+                      console.error("Scan failed:", error);
+                    } finally {
+                      setIsAnalyzing(false);
+                    }
+                  }}
                   className="text-xs"
+                  disabled={isAnalyzing}
                 >
-                  <RefreshCw className="h-3 w-3 mr-1" />
+                  {isAnalyzing ? (
+                    <RefreshCw className="h-3 w-3 mr-1 animate-spin" />
+                  ) : (
+                    <RefreshCw className="h-3 w-3 mr-1" />
+                  )}
                   Scan Page
                 </Button>
               </div>
