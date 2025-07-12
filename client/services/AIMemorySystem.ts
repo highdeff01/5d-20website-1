@@ -56,6 +56,11 @@ class AIMemorySystemService {
 
   // Save context memory like an LLM
   saveContext(aiId: string, context: Partial<AIMemoryContext>): string {
+    // Check if we should save this context (to prevent overflow)
+    if (!this.shouldSaveContext(aiId, context)) {
+      return ""; // Skip saving non-essential contexts
+    }
+
     const contextId = `context_${aiId}_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
 
     const fullContext: AIMemoryContext = {
@@ -65,19 +70,22 @@ class AIMemorySystemService {
         context.conversationId || this.getCurrentConversationId(aiId),
       timestamp: new Date().toISOString(),
       context: {
-        userInput: context.context?.userInput || "",
-        aiResponse: context.context?.aiResponse || "",
+        userInput: this.truncateText(context.context?.userInput || "", 500),
+        aiResponse: this.truncateText(context.context?.aiResponse || "", 500),
         actionTaken: context.context?.actionTaken || "",
-        results: context.context?.results || {},
-        relatedTasks: context.context?.relatedTasks || [],
-        collaboratingAIs: context.context?.collaboratingAIs || [],
+        results: this.compressResults(context.context?.results || {}),
+        relatedTasks: (context.context?.relatedTasks || []).slice(0, 5), // Max 5 related tasks
+        collaboratingAIs: (context.context?.collaboratingAIs || []).slice(0, 3), // Max 3 collaborating AIs
       },
       metadata: {
         priority: context.metadata?.priority || "medium",
         category: context.metadata?.category || "general",
-        tags: context.metadata?.tags || [],
+        tags: (context.metadata?.tags || []).slice(0, 5), // Max 5 tags
         success: context.metadata?.success ?? true,
-        errorDetails: context.metadata?.errorDetails,
+        errorDetails: this.truncateText(
+          context.metadata?.errorDetails || "",
+          200,
+        ),
       },
     };
 
@@ -85,17 +93,129 @@ class AIMemorySystemService {
     if (!this.memoryStorage.has(aiId)) {
       this.memoryStorage.set(aiId, []);
     }
-    this.memoryStorage.get(aiId)!.push(fullContext);
+
+    const contexts = this.memoryStorage.get(aiId)!;
+    contexts.push(fullContext);
+
+    // Immediate cleanup if too many contexts
+    if (contexts.length > 100) {
+      const sorted = contexts.sort((a, b) => {
+        const scoreA =
+          this.getPriorityScore(a.metadata.priority) +
+          (a.metadata.success ? 1 : 0);
+        const scoreB =
+          this.getPriorityScore(b.metadata.priority) +
+          (b.metadata.success ? 1 : 0);
+        if (scoreA !== scoreB) return scoreB - scoreA;
+        return (
+          new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime()
+        );
+      });
+      this.memoryStorage.set(aiId, sorted.slice(0, 80)); // Keep top 80
+    }
 
     // Cache for quick access
     this.contextCache.set(contextId, fullContext);
 
-    // Persist to storage
-    this.persistMemoryToStorage();
+    // Persist to storage (throttled)
+    this.throttledPersist();
 
     console.log(`🧠 Context saved for AI ${aiId}:`, contextId);
     return contextId;
   }
+
+  private shouldSaveContext(
+    aiId: string,
+    context: Partial<AIMemoryContext>,
+  ): boolean {
+    // Always save critical contexts
+    if (context.metadata?.priority === "critical") return true;
+
+    // Always save errors
+    if (context.metadata?.errorDetails) return true;
+
+    // Always save successful important actions
+    if (
+      context.metadata?.success &&
+      [
+        "add_to_favorites",
+        "remove_from_favorites",
+        "command_execution",
+      ].includes(context.context?.actionTaken || "")
+    )
+      return true;
+
+    // Check current memory usage
+    const currentContexts = this.memoryStorage.get(aiId)?.length || 0;
+    if (currentContexts > 50) {
+      // Be more selective when memory is getting full
+      return context.metadata?.priority === "high" || Math.random() < 0.3; // 30% sampling
+    }
+
+    // For routine operations, use sampling
+    if (
+      ["screenshot_analysis", "pattern_analysis"].includes(
+        context.context?.actionTaken || "",
+      )
+    ) {
+      return Math.random() < 0.2; // 20% sampling for routine operations
+    }
+
+    return true; // Save by default
+  }
+
+  private truncateText(text: string, maxLength: number): string {
+    if (text.length <= maxLength) return text;
+    return text.substring(0, maxLength - 3) + "...";
+  }
+
+  private compressResults(results: any): any {
+    if (!results || typeof results !== "object") return results;
+
+    // Keep only essential result properties
+    const compressed: any = {};
+
+    // Always keep these if they exist
+    [
+      "success",
+      "error",
+      "message",
+      "count",
+      "total",
+      "modified",
+      "created",
+    ].forEach((key) => {
+      if (results[key] !== undefined) {
+        compressed[key] = results[key];
+      }
+    });
+
+    // Truncate long strings
+    Object.keys(compressed).forEach((key) => {
+      if (typeof compressed[key] === "string" && compressed[key].length > 100) {
+        compressed[key] = compressed[key].substring(0, 97) + "...";
+      }
+    });
+
+    return compressed;
+  }
+
+  private throttledPersist = (() => {
+    let timeout: NodeJS.Timeout | null = null;
+    return () => {
+      if (timeout) return; // Already scheduled
+
+      timeout = setTimeout(() => {
+        try {
+          this.persistMemoryToStorage();
+        } catch (error) {
+          console.error("Throttled persist failed:", error);
+        } finally {
+          timeout = null;
+        }
+      }, 5000); // Persist at most every 5 seconds
+    };
+  })();
 
   // Retrieve context with full history
   getContext(aiId: string, limit: number = 50): AIMemoryContext[] {
