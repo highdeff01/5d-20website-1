@@ -248,6 +248,126 @@ class AIChatSystemService {
     layoutCommands.forEach((cmd) => this.addCommand(cmd));
   }
 
+  private createNavigationCommands() {
+    const navigationCommands: Partial<AICommand>[] = [
+      {
+        name: "navigate_to_page",
+        description: "Navigate to a specific page",
+        category: "navigation",
+        syntax: "go to [page]",
+        parameters: [
+          {
+            name: "page",
+            type: "string",
+            required: true,
+            description: "Target page URL or path",
+          },
+        ],
+        script: `
+          let targetUrl = params.page;
+
+          // Smart URL resolution
+          if (!targetUrl.startsWith('/') && !targetUrl.startsWith('http')) {
+            // Convert common page names to URLs
+            const pageMap = {
+              'home': '/',
+              'collections': '/collections',
+              'favorites': '/favorites',
+              'settings': '/user-settings',
+              'profile': '/profile',
+              'dashboard': '/dashboard',
+              'cart': '/cart',
+              'about': '/about',
+              'contact': '/contact'
+            };
+            targetUrl = pageMap[targetUrl.toLowerCase()] || '/' + targetUrl;
+          }
+
+          window.location.href = targetUrl;
+          return { success: true, navigatedTo: targetUrl };
+        `,
+        examples: ["go to collections", "navigate to settings", "go to home"],
+        requiredPermissions: ["navigation"],
+        successProbability: 0.95,
+      },
+      {
+        name: "fix_navigation",
+        description: "Fix broken navigation links",
+        category: "navigation",
+        syntax: "fix navigation",
+        script: `
+          const navLinks = document.querySelectorAll('nav a, .navigation a, .nav-link');
+          let fixed = 0;
+
+          navLinks.forEach(link => {
+            const href = link.getAttribute('href');
+            if (!href || href === '#' || href === '') {
+              const text = link.textContent.toLowerCase().trim();
+
+              // Intelligent link fixing
+              if (text.includes('home')) link.href = '/';
+              else if (text.includes('collection')) link.href = '/collections';
+              else if (text.includes('favorite')) link.href = '/favorites';
+              else if (text.includes('setting')) link.href = '/user-settings';
+              else if (text.includes('profile')) link.href = '/profile';
+              else if (text.includes('about')) link.href = '/about';
+              else if (text.includes('contact')) link.href = '/contact';
+
+              if (link.href !== location.href) fixed++;
+            }
+          });
+
+          return { success: true, fixed, total: navLinks.length };
+        `,
+        successProbability: 0.85,
+      },
+      {
+        name: "create_breadcrumbs",
+        description: "Create breadcrumb navigation",
+        category: "navigation",
+        syntax: "create breadcrumbs",
+        script: `
+          const pathSegments = window.location.pathname.split('/').filter(segment => segment);
+          const breadcrumbContainer = document.createElement('nav');
+          breadcrumbContainer.className = 'breadcrumbs';
+          breadcrumbContainer.setAttribute('aria-label', 'Breadcrumb');
+
+          let breadcrumbHTML = '<a href="/">Home</a>';
+          let currentPath = '';
+
+          pathSegments.forEach((segment, index) => {
+            currentPath += '/' + segment;
+            const isLast = index === pathSegments.length - 1;
+            const displayName = segment.charAt(0).toUpperCase() + segment.slice(1).replace('-', ' ');
+
+            if (isLast) {
+              breadcrumbHTML += \` > <span aria-current="page">\${displayName}</span>\`;
+            } else {
+              breadcrumbHTML += \` > <a href="\${currentPath}">\${displayName}</a>\`;
+            }
+          });
+
+          breadcrumbContainer.innerHTML = breadcrumbHTML;
+
+          // Insert breadcrumbs after header or at top of main content
+          const header = document.querySelector('header, .header');
+          const main = document.querySelector('main, .main-content');
+
+          if (header && header.nextSibling) {
+            header.parentNode.insertBefore(breadcrumbContainer, header.nextSibling);
+          } else if (main) {
+            main.insertBefore(breadcrumbContainer, main.firstChild);
+          }
+
+          return { success: true, created: true, segments: pathSegments.length };
+        `,
+        successProbability: 0.9,
+      },
+    ];
+
+    navigationCommands.forEach((cmd) => this.addCommand(cmd));
+  }
+
   private createDataCommands() {
     const dataCommands: Partial<AICommand>[] = [
       {
