@@ -88,6 +88,7 @@ const RealAIAutoFixAlerts: React.FC = () => {
         // Only update if not pinned
         loadData();
         loadCentralData();
+        loadEnhancedData();
       }
     }, 2000); // Update every 2 seconds
 
@@ -108,6 +109,7 @@ const RealAIAutoFixAlerts: React.FC = () => {
     const handleFocus = () => {
       loadData();
       loadCentralData();
+      loadEnhancedData();
     };
 
     window.addEventListener("focus", handleFocus);
