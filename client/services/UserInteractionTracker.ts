@@ -130,7 +130,7 @@ class UserInteractionTracker {
       },
       {
         selector:
-          "[data-testid='cart-button'], .cart-button, button:contains('Cart')",
+          "[data-testid='cart-button'], .cart-button, button[aria-label*='Cart'], button[title*='Cart']",
         name: "Shopping Cart Button",
         purpose: "Access shopping cart",
         function: "Open cart modal or navigate to cart page",
