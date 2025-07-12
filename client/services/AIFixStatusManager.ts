@@ -67,13 +67,20 @@ class AIFixStatusManager {
   }
 
   private processNewElements(element: HTMLElement): void {
+    // Safety check - ensure element is valid
+    if (!element || !element.tagName) {
+      return;
+    }
+
     // Find apply-fix buttons in the new element
     const applyFixButtons = element.querySelectorAll(
       '.apply-fix, [data-action="apply-fix"], [data-testid*="apply-fix"]',
     );
 
     applyFixButtons.forEach((button) => {
-      this.processApplyFixButton(button as HTMLElement);
+      if (button instanceof HTMLElement) {
+        this.processApplyFixButton(button);
+      }
     });
 
     // Also check the element itself
