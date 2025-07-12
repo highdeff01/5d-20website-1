@@ -910,7 +910,7 @@ class AICoordinationEngine {
     let elementsFixed = 0;
 
     if (task.targetElement) {
-      const elements = document.querySelectorAll(task.targetElement);
+      const elements = safeQuerySelectorAll(task.targetElement);
 
       if (elements.length > 0) {
         elements.forEach((element) => {
