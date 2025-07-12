@@ -87,6 +87,7 @@ import "./services/StrategyExecutionMonitor"; // Initialize Strategy Execution M
 import "./services/PatternRecognitionAI"; // Initialize Pattern Recognition AI
 import "./services/MainAIControllerMonitor"; // Initialize Main AI Controller Monitor
 import "./services/PsychologyLogicAI"; // Initialize Psychology Logic AI for predictive analysis
+import "./services/EnhancedScreenshotService"; // Initialize Enhanced Screenshot Service for error visualization
 
 // Auto-initialize services
 AdminAccountService; // This will create the head admin account
