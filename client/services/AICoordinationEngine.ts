@@ -815,7 +815,7 @@ class AICoordinationEngine {
       // Log preparation success
       return {
         success: true,
-        result: `Prepared ${methods.length} methods, target validated (${task.targetElement ? document.querySelectorAll(task.targetElement).length : 0} elements)`,
+        result: `Prepared ${methods.length} methods, target validated (${task.targetElement ? safeQuerySelectorAll(task.targetElement).length : 0} elements)`,
       };
     } catch (error) {
       return { success: false, error: error.message };
