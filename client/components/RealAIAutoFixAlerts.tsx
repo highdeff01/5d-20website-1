@@ -3574,7 +3574,7 @@ const RealAIAutoFixAlerts: React.FC = () => {
                           .slice(0, 3)
                           .map((issue, index) => (
                             <div
-                              key={index}
+                              key={`issue-preview-${index}-${performance.now()}`}
                               className="p-2 border rounded text-xs"
                             >
                               <div className="flex items-center gap-2 mb-1">
