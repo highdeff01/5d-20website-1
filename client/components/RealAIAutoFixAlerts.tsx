@@ -526,11 +526,53 @@ const RealAIAutoFixAlerts: React.FC = () => {
               </Card>
             )}
 
+            {/* Control Actions */}
+            <div className="flex gap-2 flex-wrap">
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={handleClearHandledUpdates}
+                className="text-xs"
+              >
+                <X className="h-3 w-3 mr-1" />
+                Clear Handled
+              </Button>
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={async () => {
+                  await AICentralCommand.forceScreenshotAnalysis();
+                  loadCentralData();
+                }}
+                className="text-xs"
+              >
+                <Camera className="h-3 w-3 mr-1" />
+                Force Scan
+              </Button>
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={() => {
+                  // Create a general system check task
+                  handleCreateTask();
+                }}
+                className="text-xs"
+              >
+                <Shield className="h-3 w-3 mr-1" />
+                System Check
+              </Button>
+            </div>
+
             {/* Live Updates Stream */}
             <div className="space-y-2 max-h-80 overflow-y-auto">
-              <h4 className="font-medium text-xs text-gray-700">
-                Live Updates ({mainAIUpdates.length})
-              </h4>
+              <div className="flex items-center justify-between">
+                <h4 className="font-medium text-xs text-gray-700">
+                  Live Updates ({mainAIUpdates.length})
+                </h4>
+                <Badge variant="outline" className="text-xs">
+                  {mainAIUpdates.filter((u) => !u.handled).length} unhandled
+                </Badge>
+              </div>
               {mainAIUpdates.length === 0 ? (
                 <div className="text-center py-4 text-gray-500 text-xs">
                   <MessageSquare className="h-6 w-6 mx-auto mb-2" />
