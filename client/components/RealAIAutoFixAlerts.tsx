@@ -1777,12 +1777,15 @@ const RealAIAutoFixAlerts: React.FC = () => {
                 📋 {activeTasksCount} Tasks
               </Badge>
               {criticalUpdatesCount > 0 && (
-                <Badge className="bg-red-500 text-white animate-pulse">
+                <Badge
+                  key="critical-badge"
+                  className="bg-red-500 text-white animate-pulse"
+                >
                   🚨 {criticalUpdatesCount}!
                 </Badge>
               )}
               {detectedIssuesCount > 0 && (
-                <Badge className="bg-yellow-500 text-white">
+                <Badge key="issues-badge" className="bg-yellow-500 text-white">
                   <AlertTriangle className="h-2 w-2 mr-1" />
                   {detectedIssuesCount}
                 </Badge>
