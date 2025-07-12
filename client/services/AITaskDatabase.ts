@@ -796,9 +796,15 @@ class AITaskDatabase {
       const safeAgents = Array.from(this.agents.entries());
       const safeMethods = Array.from(this.methods.entries());
 
-      localStorage.setItem(this.dbKey, JSON.stringify(safeTasks));
-      localStorage.setItem(this.agentsKey, JSON.stringify(safeAgents));
-      localStorage.setItem(this.methodsKey, JSON.stringify(safeMethods));
+      // Test serialization before saving to prevent future errors
+      const testTasks = JSON.stringify(safeTasks);
+      const testAgents = JSON.stringify(safeAgents);
+      const testMethods = JSON.stringify(safeMethods);
+
+      // If we get here, serialization worked
+      localStorage.setItem(this.dbKey, testTasks);
+      localStorage.setItem(this.agentsKey, testAgents);
+      localStorage.setItem(this.methodsKey, testMethods);
     } catch (error) {
       console.error("Failed to save AI Task Database:", error);
 
