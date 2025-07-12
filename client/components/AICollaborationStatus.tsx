@@ -174,12 +174,12 @@ const AICollaborationStatus: React.FC<AICollaborationStatusProps> = ({
                 <span className="text-xs text-green-600">Live</span>
               </div>
             </div>
-            {systemStatus && (
+            {systemStatus && systemStatus.systemHealth !== undefined && (
               <Badge
                 variant="outline"
                 className="text-xs bg-white border-blue-300"
               >
-                {systemStatus.systemHealth.toFixed(0)}% Health
+                {(systemStatus.systemHealth || 0).toFixed(0)}% Health
               </Badge>
             )}
           </div>
