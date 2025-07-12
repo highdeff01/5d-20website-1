@@ -147,7 +147,7 @@ class AICentralCommand {
       source: "AICentralCommand",
     });
 
-    console.log("���� AI Central Command: System started");
+    console.log("🎯 AI Central Command: System started");
   }
 
   public stopSystem(): void {
@@ -1247,10 +1247,13 @@ class AICentralCommand {
       this.add5DAIEntities();
 
       console.log(
-        "🚀 Advanced AI consciousness and quantum systems initialized",
+        "🚀 Advanced 5D AI consciousness and quantum systems initialized",
       );
       console.log("🧠 Personal memory format active for AI usage");
       console.log("⚡ Quantum GUI system operational");
+      console.log("🌌 5D dimensional system with infinite recursion active");
+      console.log("🖱️ Advanced mouse tracking and screen capture enabled");
+      console.log("🎮 Interactive AI visualization with user dragging enabled");
     } catch (error) {
       console.error("Failed to initialize new AI systems:", error);
     }
