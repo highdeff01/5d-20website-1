@@ -81,6 +81,7 @@ const RealAIAutoFixAlerts: React.FC = () => {
   useEffect(() => {
     loadData();
     loadCentralData();
+    loadEnhancedData();
 
     // Faster updates for better real-time feel (respect pin state)
     const interval = setInterval(() => {
