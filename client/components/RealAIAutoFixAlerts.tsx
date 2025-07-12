@@ -723,7 +723,18 @@ const RealAIAutoFixAlerts: React.FC = () => {
               </div>
             ) : (
               tasks.map((task) => (
-                <Card key={task.id} className="p-3">
+                <Card
+                  key={task.id}
+                  className={`p-3 transition-all hover:shadow-md ${
+                    task.status === "failed"
+                      ? "border-red-200 bg-red-50"
+                      : task.status === "completed"
+                        ? "border-green-200 bg-green-50"
+                        : task.status === "in_progress"
+                          ? "border-blue-200 bg-blue-50"
+                          : ""
+                  }`}
+                >
                   <div className="flex items-start justify-between mb-2">
                     <div className="flex-1">
                       <div className="flex items-center gap-2 mb-1">
