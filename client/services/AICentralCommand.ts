@@ -385,6 +385,137 @@ class AICentralCommand {
         }
       });
 
+      // Check for form validation errors
+      const invalidInputs = document.querySelectorAll(
+        "input:invalid, select:invalid, textarea:invalid",
+      );
+      invalidInputs.forEach((input) => {
+        const selector = this.createReliableSelector(input);
+        if (detectedElements.has(selector)) return;
+
+        const rect = input.getBoundingClientRect();
+        detectedElements.add(selector);
+
+        issues.push({
+          type: "form-validation",
+          element: selector,
+          description: `Form field has validation errors: ${(input as HTMLInputElement).validationMessage}`,
+          severity: "high",
+          coordinates: {
+            x: rect.x,
+            y: rect.y,
+            width: rect.width,
+            height: rect.height,
+          },
+          suggestedFix: "Fix form validation or improve error messaging",
+          autoFixable: true,
+        });
+      });
+
+      // Check for accessibility issues
+      const elementsWithoutAlt = document.querySelectorAll("img:not([alt])");
+      elementsWithoutAlt.forEach((img) => {
+        const selector = this.createReliableSelector(img);
+        if (detectedElements.has(selector)) return;
+
+        const rect = img.getBoundingClientRect();
+        detectedElements.add(selector);
+
+        issues.push({
+          type: "accessibility",
+          element: selector,
+          description: "Image missing alt text for accessibility",
+          severity: "medium",
+          coordinates: {
+            x: rect.x,
+            y: rect.y,
+            width: rect.width,
+            height: rect.height,
+          },
+          suggestedFix: "Add descriptive alt text to image",
+          autoFixable: true,
+        });
+      });
+
+      // Check for color contrast issues (simplified)
+      const smallText = document.querySelectorAll("p, span, div");
+      smallText.forEach((element, index) => {
+        if (index > 20) return; // Limit checks to prevent performance issues
+
+        const selector = this.createReliableSelector(element);
+        if (detectedElements.has(selector)) return;
+
+        const style = window.getComputedStyle(element);
+        const fontSize = parseFloat(style.fontSize);
+        const color = style.color;
+        const backgroundColor = style.backgroundColor;
+
+        // Simple contrast check (this is simplified - real contrast calculation is more complex)
+        if (
+          fontSize < 14 &&
+          (color.includes("rgb(128") || backgroundColor.includes("rgb(128"))
+        ) {
+          const rect = element.getBoundingClientRect();
+          detectedElements.add(selector);
+
+          issues.push({
+            type: "color-issue",
+            element: selector,
+            description: "Potential color contrast issue detected",
+            severity: "low",
+            coordinates: {
+              x: rect.x,
+              y: rect.y,
+              width: rect.width,
+              height: rect.height,
+            },
+            suggestedFix: "Improve color contrast for better readability",
+            autoFixable: true,
+          });
+        }
+      });
+
+      // Check for layout errors (elements outside viewport)
+      const allElements = document.querySelectorAll("*");
+      Array.from(allElements)
+        .slice(0, 50)
+        .forEach((element) => {
+          // Limit to first 50 to prevent performance issues
+          const rect = element.getBoundingClientRect();
+          const selector = this.createReliableSelector(element);
+
+          if (detectedElements.has(selector)) return;
+
+          if (
+            rect.right < 0 ||
+            rect.left > window.innerWidth ||
+            rect.bottom < 0 ||
+            rect.top > window.innerHeight
+          ) {
+            // Element is outside viewport
+            if (rect.width > 0 && rect.height > 0) {
+              // Only report if element has dimensions
+              detectedElements.add(selector);
+
+              issues.push({
+                type: "layout-error",
+                element: selector,
+                description: "Element positioned outside visible viewport",
+                severity: "medium",
+                coordinates: {
+                  x: rect.x,
+                  y: rect.y,
+                  width: rect.width,
+                  height: rect.height,
+                },
+                suggestedFix:
+                  "Adjust element positioning to be within viewport",
+                autoFixable: true,
+              });
+            }
+          }
+        });
+
       // Check for disabled buttons that might need fixing
       const disabledButtons = document.querySelectorAll("button:disabled");
       disabledButtons.forEach((button, index) => {
