@@ -376,7 +376,7 @@ const RealAIAutoFixAlerts: React.FC = () => {
           </TabsTrigger>
         </TabsList>
 
-        <div className="max-h-[500px] overflow-y-auto">
+        <div className="max-h-[380px] overflow-y-auto">
           {/* Dashboard Tab */}
           <TabsContent value="dashboard" className="p-4 space-y-4">
             {systemStats && (
