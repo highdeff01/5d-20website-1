@@ -563,6 +563,9 @@ class AITaskDatabase {
     const task = this.tasks.get(taskId);
     if (!task) return;
 
+    // Create safe details without circular references
+    const safeDetails = details ? this.createSafeDetails(details) : undefined;
+
     const log: TaskLog = {
       id: `log_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
       timestamp: new Date().toISOString(),
@@ -570,7 +573,7 @@ class AITaskDatabase {
       source: "AITaskDatabase",
       action,
       message,
-      details,
+      details: safeDetails,
       context: {
         page: window.location.pathname,
         element: task.targetElement,
@@ -582,6 +585,47 @@ class AITaskDatabase {
     // Keep only last 100 logs per task
     if (task.logs.length > 100) {
       task.logs = task.logs.slice(-100);
+    }
+  }
+
+  private createSafeDetails(details: any): any {
+    if (!details) return details;
+
+    try {
+      // Create a safe copy without circular references
+      if (typeof details === "object") {
+        const safe: any = {};
+
+        for (const [key, value] of Object.entries(details)) {
+          if (key === "task") {
+            // Replace task object with just the ID to break circular reference
+            safe[key] = {
+              id: (value as any)?.id,
+              title: (value as any)?.title,
+            };
+          } else if (typeof value === "object" && value !== null) {
+            // For other objects, create a shallow safe copy
+            if (Array.isArray(value)) {
+              safe[key] = value.slice(0, 5); // Limit arrays to first 5 items
+            } else {
+              safe[key] = { ...value };
+              // Remove potential circular references
+              delete safe[key].task;
+              delete safe[key].logs;
+              delete safe[key].parent;
+            }
+          } else {
+            safe[key] = value;
+          }
+        }
+
+        return safe;
+      }
+
+      return details;
+    } catch (error) {
+      // If we can't safely serialize, return a string representation
+      return `[Object: ${typeof details}]`;
     }
   }
 
