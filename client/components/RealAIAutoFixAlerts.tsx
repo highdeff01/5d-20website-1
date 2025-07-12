@@ -25,11 +25,20 @@ import {
   RefreshCw,
   ChevronDown,
   ChevronUp,
+  Camera,
+  Brain,
+  MessageSquare,
+  Lightbulb,
+  Shield,
 } from "lucide-react";
 import AICoordinationEngine, {
   TaskRequest,
 } from "../services/AICoordinationEngine";
 import AITaskDatabase, { AITask, AIAgent } from "../services/AITaskDatabase";
+import AICentralCommand, {
+  MainAIUpdate,
+  ScreenshotAnalysis,
+} from "../services/AICentralCommand";
 
 const RealAIAutoFixAlerts: React.FC = () => {
   const [isVisible, setIsVisible] = useState(true);
