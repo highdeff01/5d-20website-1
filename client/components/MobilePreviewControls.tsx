@@ -31,9 +31,26 @@ const MobilePreviewControls: React.FC<MobilePreviewControlsProps> = ({
     const checkMobilePreview = () => {
       const isMobile = window.innerWidth <= 768;
       const isInIframe = window !== window.parent;
-      const hasMobileParam = window.location.search.includes("mobile=true");
+      const urlParams = new URLSearchParams(window.location.search);
+      const hasMobileParam = urlParams.has("mobile");
+      const hasSimulationParam = urlParams.has("simulation");
+      const deviceParam = urlParams.get("device");
 
-      setIsMobilePreview(isMobile || isInIframe || hasMobileParam);
+      setIsMobilePreview(
+        isMobile || isInIframe || hasMobileParam || hasSimulationParam,
+      );
+
+      // Auto-set view based on URL parameters
+      if (deviceParam === "mobile") {
+        setCurrentView("mobile");
+        handleViewChange("mobile");
+      } else if (deviceParam === "tablet") {
+        setCurrentView("tablet");
+        handleViewChange("tablet");
+      } else if (hasMobileParam && !deviceParam) {
+        setCurrentView("mobile");
+        handleViewChange("mobile");
+      }
     };
 
     checkMobilePreview();
@@ -160,7 +177,13 @@ const MobilePreviewControls: React.FC<MobilePreviewControlsProps> = ({
             size="sm"
             variant={currentView === "mobile" ? "default" : "outline"}
             className="h-8 px-2"
-            onClick={() => handleViewChange("mobile")}
+            onClick={() => {
+              handleViewChange("mobile");
+              // Update URL to reflect mobile view
+              const url = new URL(window.location.href);
+              url.searchParams.set("device", "mobile");
+              window.history.replaceState({}, "", url.toString());
+            }}
           >
             <Smartphone className="w-3 h-3 mr-1" />
             Mobile
@@ -170,7 +193,13 @@ const MobilePreviewControls: React.FC<MobilePreviewControlsProps> = ({
             size="sm"
             variant={currentView === "tablet" ? "default" : "outline"}
             className="h-8 px-2"
-            onClick={() => handleViewChange("tablet")}
+            onClick={() => {
+              handleViewChange("tablet");
+              // Update URL to reflect tablet view
+              const url = new URL(window.location.href);
+              url.searchParams.set("device", "tablet");
+              window.history.replaceState({}, "", url.toString());
+            }}
           >
             <Tablet className="w-3 h-3 mr-1" />
             Tablet
@@ -180,7 +209,15 @@ const MobilePreviewControls: React.FC<MobilePreviewControlsProps> = ({
             size="sm"
             variant={currentView === "desktop" ? "default" : "outline"}
             className="h-8 px-2"
-            onClick={() => handleViewChange("desktop")}
+            onClick={() => {
+              handleViewChange("desktop");
+              // Update URL to reflect desktop view
+              const url = new URL(window.location.href);
+              url.searchParams.delete("device");
+              url.searchParams.delete("mobile");
+              url.searchParams.delete("simulation");
+              window.history.replaceState({}, "", url.toString());
+            }}
           >
             <Monitor className="w-3 h-3 mr-1" />
             Desktop
