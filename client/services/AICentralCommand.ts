@@ -1308,7 +1308,7 @@ class AICentralCommand {
     });
 
     console.log(
-      `📚 Knowledge Base: Initialized with ${this.knowledgeBase.size} knowledge bases`,
+      `���� Knowledge Base: Initialized with ${this.knowledgeBase.size} knowledge bases`,
     );
   }
 
@@ -1486,7 +1486,7 @@ class AICentralCommand {
       }
     });
 
-    console.log(`🔄 Main AI Update: ${update.type} - ${update.message}`);
+    console.log(`��� Main AI Update: ${update.type} - ${update.message}`);
   }
 
   // Public Interface
@@ -1869,23 +1869,18 @@ class AICentralCommand {
       ).length;
       const totalTasks = tasks.length;
 
-      // Calculate system health based on various factors
-      const agentHealth =
-        totalAgents > 0 ? (availableAgents / totalAgents) * 100 : 100;
-      const taskHealth =
-        totalTasks > 0 ? (completedTasks / totalTasks) * 100 : 100;
-      const systemHealth = Math.round((agentHealth + taskHealth) / 2);
-
       return {
-        isRunning: true, // Always true when service is initialized
+        isRunning: this.isRunning, // Use actual running state
         knowledgeBaseCount: this.knowledgeBase.size,
         screenshotQueueLength: this.screenshotQueue.length,
         updateCount: this.mainAIUpdates.length,
         keywordCount: this.keywordTracker.size,
         ocrEnabled: this.ocrEnabled,
-        systemHealth: systemHealth,
-        agentHealth: Math.round(agentHealth),
-        taskHealth: Math.round(taskHealth),
+        systemHealth: this.getSystemHealth(), // Use the new comprehensive health calculation
+        totalTasks: totalTasks,
+        completedTasks: completedTasks,
+        availableAgents: availableAgents,
+        totalAgents: totalAgents,
         coordinationEngine: this.coordinationEngine.getSystemStats(),
       };
     } catch (error) {
