@@ -693,26 +693,91 @@ class AITaskDatabase {
       // Load tasks
       const tasksData = localStorage.getItem(this.dbKey);
       if (tasksData) {
-        const tasksArray = JSON.parse(tasksData);
-        this.tasks = new Map(tasksArray);
+        try {
+          const tasksArray = JSON.parse(tasksData);
+          this.tasks = new Map(tasksArray);
+          console.log(`📊 Loaded ${this.tasks.size} tasks from database`);
+        } catch (parseError) {
+          console.warn("Tasks data corrupted, starting fresh:", parseError);
+          localStorage.removeItem(this.dbKey);
+        }
       }
 
       // Load agents
       const agentsData = localStorage.getItem(this.agentsKey);
       if (agentsData) {
-        const agentsArray = JSON.parse(agentsData);
-        this.agents = new Map(agentsArray);
+        try {
+          const agentsArray = JSON.parse(agentsData);
+          this.agents = new Map(agentsArray);
+          console.log(`🤖 Loaded ${this.agents.size} agents from database`);
+        } catch (parseError) {
+          console.warn("Agents data corrupted, starting fresh:", parseError);
+          localStorage.removeItem(this.agentsKey);
+        }
       }
 
       // Load methods
       const methodsData = localStorage.getItem(this.methodsKey);
       if (methodsData) {
-        const methodsArray = JSON.parse(methodsData);
-        this.methods = new Map(methodsArray);
+        try {
+          const methodsArray = JSON.parse(methodsData);
+          this.methods = new Map(methodsArray);
+          console.log(`📚 Loaded ${this.methods.size} methods from database`);
+        } catch (parseError) {
+          console.warn("Methods data corrupted, starting fresh:", parseError);
+          localStorage.removeItem(this.methodsKey);
+        }
       }
+
+      // Clean up any stuck tasks from previous sessions
+      this.cleanupStuckTasks();
     } catch (error) {
       console.error("Failed to load AI Task Database:", error);
+      // Clear all corrupted data and start fresh
+      this.clearCorruptedData();
     }
+  }
+
+  private cleanupStuckTasks(): void {
+    let cleanedCount = 0;
+
+    this.tasks.forEach((task) => {
+      // Reset any stuck "in_progress" tasks to "pending"
+      if (task.status === "in_progress" && !task.startedAt) {
+        task.status = "pending";
+        cleanedCount++;
+      }
+
+      // Clean up task logs to prevent future circular references
+      if (task.logs && task.logs.length > 0) {
+        task.logs = task.logs.map((log) => ({
+          ...log,
+          details: this.createSafeDetails(log.details),
+        }));
+      }
+    });
+
+    // Reset agent availability
+    this.agents.forEach((agent) => {
+      if (agent.availability === "busy") {
+        agent.availability = "available";
+        agent.currentTasks = [];
+      }
+    });
+
+    if (cleanedCount > 0) {
+      console.log(`🧹 Cleaned up ${cleanedCount} stuck tasks`);
+    }
+  }
+
+  private clearCorruptedData(): void {
+    console.warn("🚨 Clearing all corrupted AI database data");
+    localStorage.removeItem(this.dbKey);
+    localStorage.removeItem(this.agentsKey);
+    localStorage.removeItem(this.methodsKey);
+    this.tasks.clear();
+    this.agents.clear();
+    this.methods.clear();
   }
 
   private saveDatabase(): void {
