@@ -1019,7 +1019,7 @@ class AICoordinationEngine {
   ): Promise<boolean> {
     // Validation logic for different criteria
     if (criteria.includes("element exists") && task.targetElement) {
-      return document.querySelectorAll(task.targetElement).length > 0;
+      return safeQuerySelectorAll(task.targetElement).length > 0;
     }
 
     if (criteria.includes("element enabled") && task.targetElement) {
