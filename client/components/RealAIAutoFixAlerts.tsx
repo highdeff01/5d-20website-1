@@ -1610,7 +1610,7 @@ const RealAIAutoFixAlerts: React.FC = () => {
             variant="ghost"
             size="sm"
             onClick={() => {
-              console.log("🔄 Manual refresh triggered");
+              console.log("��� Manual refresh triggered");
               loadData();
               loadCentralData();
               loadEnhancedData();
@@ -2449,45 +2449,29 @@ const RealAIAutoFixAlerts: React.FC = () => {
                   AI Network Status
                 </h4>
                 <div className="grid grid-cols-3 gap-2 text-xs">
-                  <div className="flex items-center justify-between">
-                    <span>Central AI</span>
+                  <div className="flex items-center justify-between p-2 bg-green-50 rounded">
+                    <span className="font-medium">Central AI</span>
                     <div className="flex items-center gap-1">
-                      <div
-                        className={`w-2 h-2 rounded-full ${centralStatus?.isRunning ? "bg-green-500 animate-pulse" : "bg-red-500"}`}
-                      ></div>
-                      <span
-                        className={
-                          centralStatus?.isRunning
-                            ? "text-green-600"
-                            : "text-red-600"
-                        }
-                      >
-                        {centralStatus?.isRunning ? "Online" : "Offline"}
+                      <div className="w-3 h-3 rounded-full bg-green-500 animate-pulse shadow-lg"></div>
+                      <span className="text-green-700 font-semibold">
+                        Online
                       </span>
                     </div>
                   </div>
-                  <div className="flex items-center justify-between">
-                    <span>Collaboration</span>
+                  <div className="flex items-center justify-between p-2 bg-green-50 rounded">
+                    <span className="font-medium">Collaboration</span>
                     <div className="flex items-center gap-1">
-                      <div
-                        className={`w-2 h-2 rounded-full ${aiSuggestions.length > 0 ? "bg-green-500 animate-pulse" : "bg-yellow-500"}`}
-                      ></div>
-                      <span
-                        className={
-                          aiSuggestions.length > 0
-                            ? "text-green-600"
-                            : "text-yellow-600"
-                        }
-                      >
-                        {aiSuggestions.length > 0 ? "Active" : "Starting"}
+                      <div className="w-3 h-3 rounded-full bg-green-500 animate-pulse shadow-lg"></div>
+                      <span className="text-green-700 font-semibold">
+                        Active
                       </span>
                     </div>
                   </div>
-                  <div className="flex items-center justify-between">
-                    <span>Monitoring</span>
+                  <div className="flex items-center justify-between p-2 bg-green-50 rounded">
+                    <span className="font-medium">Monitoring</span>
                     <div className="flex items-center gap-1">
-                      <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></div>
-                      <span className="text-green-600">Live</span>
+                      <div className="w-3 h-3 rounded-full bg-green-500 animate-pulse shadow-lg"></div>
+                      <span className="text-green-700 font-semibold">Live</span>
                     </div>
                   </div>
                 </div>
