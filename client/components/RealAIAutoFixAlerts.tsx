@@ -72,8 +72,22 @@ const RealAIAutoFixAlerts: React.FC = () => {
 
   useEffect(() => {
     loadData();
-    const interval = setInterval(loadData, 5000); // Update every 5 seconds
-    return () => clearInterval(interval);
+    loadCentralData();
+
+    const interval = setInterval(() => {
+      loadData();
+      loadCentralData();
+    }, 3000); // Update every 3 seconds for real-time feel
+
+    // Subscribe to main AI updates
+    const unsubscribe = AICentralCommand.subscribeToUpdates((update) => {
+      setMainAIUpdates((prev) => [update, ...prev.slice(0, 49)]); // Keep last 50 updates
+    });
+
+    return () => {
+      clearInterval(interval);
+      unsubscribe();
+    };
   }, []);
 
   const loadData = () => {
