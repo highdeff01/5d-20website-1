@@ -1483,7 +1483,7 @@ const RealAIAutoFixAlerts: React.FC = () => {
       const href = link.getAttribute("href");
       if (href === "#" || href === "" || href === "javascript:void(0)") {
         alerts.push({
-          id: `broken_link_${index}`,
+          id: `broken_link_${index}_${performance.now()}`,
           type: "broken_link",
           severity: "medium",
           title: "Broken Link Detected",
