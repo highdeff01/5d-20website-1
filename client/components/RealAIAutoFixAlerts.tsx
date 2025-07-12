@@ -78,6 +78,18 @@ const RealAIAutoFixAlerts: React.FC = () => {
     targetElement: "",
   });
 
+  // New states for advanced AI collaboration
+  const [currentAlerts, setCurrentAlerts] = useState<any[]>([]);
+  const [alertQueue, setAlertQueue] = useState<any[]>([]);
+  const [aiSuggestions, setAiSuggestions] = useState<any[]>([]);
+  const [selectedSuggestions, setSelectedSuggestions] = useState<string[]>([]);
+  const [collaborationMessage, setCollaborationMessage] = useState("");
+  const [visualVerification, setVisualVerification] = useState<any[]>([]);
+  const [taskPriorities, setTaskPriorities] = useState<Record<string, number>>(
+    {},
+  );
+  const [isAnalyzing, setIsAnalyzing] = useState(false);
+
   useEffect(() => {
     loadData();
     loadCentralData();
