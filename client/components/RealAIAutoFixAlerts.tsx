@@ -1378,6 +1378,142 @@ const RealAIAutoFixAlerts: React.FC = () => {
               </Card>
             )}
 
+            {/* Error Screenshots Gallery */}
+            {errorScreenshots.length > 0 && (
+              <Card>
+                <CardHeader className="pb-2">
+                  <CardTitle className="text-sm flex items-center justify-between">
+                    Error Screenshots
+                    <Badge variant="outline" className="text-xs">
+                      {errorScreenshots.length} Screenshots
+                    </Badge>
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="max-h-64 overflow-y-auto space-y-3">
+                  {errorScreenshots.slice(0, 5).map((screenshot) => (
+                    <div
+                      key={screenshot.id}
+                      className="border rounded p-3 space-y-2"
+                    >
+                      <div className="flex items-start gap-3">
+                        <div className="flex-shrink-0">
+                          <img
+                            src={screenshot.croppedImage}
+                            alt={`Error: ${screenshot.errorType}`}
+                            className="w-20 h-16 object-cover rounded border border-red-200"
+                          />
+                          <div className="text-xs text-gray-500 mt-1 text-center">
+                            {new Date(
+                              screenshot.timestamp,
+                            ).toLocaleTimeString()}
+                          </div>
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-center justify-between mb-1">
+                            <span className="font-medium text-xs text-gray-900 truncate">
+                              {screenshot.errorType
+                                .replace(/-/g, " ")
+                                .toUpperCase()}
+                            </span>
+                            <Badge variant="destructive" className="text-xs">
+                              Error
+                            </Badge>
+                          </div>
+                          <p className="text-xs text-gray-600 mb-1">
+                            {screenshot.errorDescription}
+                          </p>
+                          {screenshot.ocrText && (
+                            <div className="text-xs bg-gray-50 p-1 rounded mb-1">
+                              <span className="font-medium">OCR:</span>{" "}
+                              {screenshot.ocrText.substring(0, 100)}...
+                            </div>
+                          )}
+                          <div className="text-xs text-blue-600">
+                            <span className="font-medium">Fix:</span>{" "}
+                            {screenshot.suggestedFix}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </CardContent>
+              </Card>
+            )}
+
+            {/* Solution Previews */}
+            {solutionPreviews.length > 0 && (
+              <Card>
+                <CardHeader className="pb-2">
+                  <CardTitle className="text-sm flex items-center justify-between">
+                    Solution Previews
+                    <Badge variant="outline" className="text-xs">
+                      {solutionPreviews.length} Previews
+                    </Badge>
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="max-h-64 overflow-y-auto space-y-3">
+                  {solutionPreviews.slice(0, 3).map((preview) => (
+                    <div
+                      key={preview.id}
+                      className="border rounded p-3 space-y-2"
+                    >
+                      <div className="flex items-start gap-3">
+                        <div className="flex-shrink-0 space-y-2">
+                          <div>
+                            <div className="text-xs text-gray-500 mb-1">
+                              Before
+                            </div>
+                            <img
+                              src={preview.beforeImage}
+                              alt="Before"
+                              className="w-16 h-12 object-cover rounded border"
+                            />
+                          </div>
+                          <div>
+                            <div className="text-xs text-gray-500 mb-1">
+                              After
+                            </div>
+                            <img
+                              src={preview.mockupImage}
+                              alt="Solution mockup"
+                              className="w-16 h-12 object-cover rounded border border-green-200"
+                            />
+                          </div>
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-center justify-between mb-1">
+                            <span className="font-medium text-xs text-gray-900 truncate">
+                              Task: {preview.taskId.substring(0, 8)}...
+                            </span>
+                            <Badge variant="default" className="text-xs">
+                              {preview.confidence * 100}% confidence
+                            </Badge>
+                          </div>
+                          <p className="text-xs text-gray-600 mb-2">
+                            {preview.description}
+                          </p>
+                          <div className="text-xs space-y-1">
+                            <div>
+                              <span className="font-medium">Steps:</span>{" "}
+                              {preview.steps.length}
+                            </div>
+                            <div>
+                              <span className="font-medium">Time:</span> ~
+                              {preview.implementationTime}min
+                            </div>
+                            <div>
+                              <span className="font-medium">Outcome:</span>{" "}
+                              {preview.expectedOutcome}
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </CardContent>
+              </Card>
+            )}
+
             {/* Screenshot History */}
             <Card>
               <CardHeader className="pb-2">
