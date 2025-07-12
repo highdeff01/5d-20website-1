@@ -1285,16 +1285,29 @@ compatibilityWrapper.getInstance = () => centralCommandInstance;
 Object.getOwnPropertyNames(
   Object.getPrototypeOf(centralCommandInstance),
 ).forEach((name) => {
-  if (name !== "constructor") {
-    compatibilityWrapper[name] = centralCommandInstance[name].bind(
-      centralCommandInstance,
-    );
+  if (
+    name !== "constructor" &&
+    typeof centralCommandInstance[name] === "function"
+  ) {
+    try {
+      compatibilityWrapper[name] = centralCommandInstance[name].bind(
+        centralCommandInstance,
+      );
+    } catch (error) {
+      console.warn(`Could not bind method ${name}:`, error);
+    }
   }
 });
 
 // Copy all instance properties
 Object.getOwnPropertyNames(centralCommandInstance).forEach((name) => {
-  compatibilityWrapper[name] = centralCommandInstance[name];
+  if (typeof centralCommandInstance[name] !== "function") {
+    try {
+      compatibilityWrapper[name] = centralCommandInstance[name];
+    } catch (error) {
+      console.warn(`Could not copy property ${name}:`, error);
+    }
+  }
 });
 
 export default compatibilityWrapper;
