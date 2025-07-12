@@ -988,60 +988,58 @@ const RealAIAutoFixAlerts: React.FC = () => {
         </TabsList>
 
         <div className="max-h-[380px] overflow-y-auto">
-          {/* Dashboard Tab */}
+          {/* Dashboard Tab - Advanced Alerts & AI Collaboration */}
           <TabsContent value="dashboard" className="p-4 space-y-4">
-            {systemStats && (
-              <>
-                {/* System Stats */}
-                <div className="grid grid-cols-2 gap-3">
-                  <Card className="p-3">
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <p className="text-xs text-gray-600">Active Tasks</p>
-                        <p className="text-lg font-bold text-blue-600">
-                          {systemStats.database.tasks.inProgress}
-                        </p>
-                      </div>
-                      <Activity className="h-6 w-6 text-blue-600" />
-                    </div>
-                  </Card>
-
-                  <Card className="p-3">
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <p className="text-xs text-gray-600">Available AIs</p>
-                        <p className="text-lg font-bold text-green-600">
-                          {systemStats.database.agents.available}
-                        </p>
-                      </div>
-                      <Bot className="h-6 w-6 text-green-600" />
-                    </div>
-                  </Card>
-
-                  <Card className="p-3">
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <p className="text-xs text-gray-600">Completed</p>
-                        <p className="text-lg font-bold text-green-600">
-                          {systemStats.database.tasks.completed}
-                        </p>
-                      </div>
-                      <CheckCircle className="h-6 w-6 text-green-600" />
-                    </div>
-                  </Card>
-
-                  <Card className="p-3">
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <p className="text-xs text-gray-600">In Queue</p>
-                        <p className="text-lg font-bold text-orange-600">
-                          {systemStats.execution.queuedTasks}
-                        </p>
-                      </div>
-                      <Clock className="h-6 w-6 text-orange-600" />
-                    </div>
-                  </Card>
+            {/* Alert & Collaboration Stats */}
+            <div className="grid grid-cols-2 gap-3">
+              <Card className="p-3">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-xs text-gray-600">Active Alerts</p>
+                    <p className="text-lg font-bold text-red-600">
+                      {currentAlerts.length}
+                    </p>
+                  </div>
+                  <AlertTriangle className="h-6 w-6 text-red-600" />
                 </div>
+              </Card>
+
+              <Card className="p-3">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-xs text-gray-600">AI Suggestions</p>
+                    <p className="text-lg font-bold text-purple-600">
+                      {aiSuggestions.length}
+                    </p>
+                  </div>
+                  <Brain className="h-6 w-6 text-purple-600" />
+                </div>
+              </Card>
+
+              <Card className="p-3">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-xs text-gray-600">Queue Items</p>
+                    <p className="text-lg font-bold text-orange-600">
+                      {alertQueue.length}
+                    </p>
+                  </div>
+                  <Clock className="h-6 w-6 text-orange-600" />
+                </div>
+              </Card>
+
+              <Card className="p-3">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-xs text-gray-600">Visual Elements</p>
+                    <p className="text-lg font-bold text-blue-600">
+                      {visualVerification.length}
+                    </p>
+                  </div>
+                  <Camera className="h-6 w-6 text-blue-600" />
+                </div>
+              </Card>
+            </div>
 
                 {/* Recent Activity */}
                 <Card>
@@ -1726,7 +1724,7 @@ const RealAIAutoFixAlerts: React.FC = () => {
                         );
                       }, 200);
                     } catch (error) {
-                      console.error("❌ Failed to toggle OCR:", error);
+                      console.error("�� Failed to toggle OCR:", error);
                     }
                   }}
                   className={`text-xs ${centralStatus?.ocrEnabled ? "bg-green-100 text-green-700" : "bg-gray-100 text-gray-600"}`}
