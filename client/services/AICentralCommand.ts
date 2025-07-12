@@ -1041,6 +1041,26 @@ class AICentralCommand {
     this.mainAIUpdates = this.mainAIUpdates.filter((u) => !u.handled);
   }
 
+  // Legacy compatibility method for getting agents
+  getAgents(): any[] {
+    try {
+      return this.taskDatabase.getAgents();
+    } catch (error) {
+      console.error("Error getting agents for legacy compatibility:", error);
+      return [];
+    }
+  }
+
+  // Legacy compatibility method for getting tasks
+  getTasks(): any[] {
+    try {
+      return this.taskDatabase.getTasks();
+    } catch (error) {
+      console.error("Error getting tasks for legacy compatibility:", error);
+      return [];
+    }
+  }
+
   // Legacy compatibility method for other services
   async processCommand(command: any): Promise<any> {
     try {
