@@ -1194,6 +1194,64 @@ class AICentralCommand {
     }
   }
 
+  // Legacy compatibility method for broadcasting to other AIs
+  async broadcast(message: any): Promise<any> {
+    try {
+      console.log(
+        `📡 AICentralCommand: Broadcasting message from ${message.from || "unknown"}`,
+      );
+
+      // Convert broadcast to our update system
+      this.sendMainAIUpdate({
+        type: "system-status",
+        message: `AI Broadcast: ${message.content || message.message || "Message sent"}`,
+        priority: message.priority || "medium",
+        data: { broadcast: message },
+        source: message.from || "ai-broadcast",
+      });
+
+      // Simulate responses from other AIs
+      const responses = [
+        {
+          from: "ai-researcher-001",
+          content: "Acknowledged. I'll investigate this issue.",
+          priority: "medium",
+          timestamp: new Date().toISOString(),
+        },
+        {
+          from: "ai-executor-001",
+          content: "Standing by for fix implementation.",
+          priority: "medium",
+          timestamp: new Date().toISOString(),
+        },
+      ];
+
+      // Add AI responses as updates
+      responses.forEach((response) => {
+        this.sendMainAIUpdate({
+          type: "system-status",
+          message: `AI Response from ${response.from}: ${response.content}`,
+          priority: response.priority,
+          data: { response },
+          source: response.from,
+        });
+      });
+
+      return {
+        success: true,
+        message: "Broadcast sent successfully",
+        responses,
+        timestamp: new Date().toISOString(),
+      };
+    } catch (error) {
+      console.error("Legacy broadcast error:", error);
+      return {
+        success: false,
+        error: error.message,
+      };
+    }
+  }
+
   // Legacy compatibility method for other services
   async processCommand(command: any): Promise<any> {
     try {
