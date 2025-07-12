@@ -635,12 +635,33 @@ const RealAIAutoFixAlerts: React.FC = () => {
                     <span className="font-medium ml-1 text-purple-600">
                       {(() => {
                         try {
+                          // Check multiple possible user storage keys
+                          const currentUser = JSON.parse(
+                            localStorage.getItem("currentUser") || "{}",
+                          );
                           const user = JSON.parse(
                             localStorage.getItem("user") || "{}",
                           );
-                          if (user.isAdmin) return "Admin";
-                          if (user.isPremium) return "Premium";
-                          return user.name ? "Standard" : "Guest";
+
+                          // Priority: currentUser > user
+                          const activeUser = currentUser.email
+                            ? currentUser
+                            : user;
+
+                          // Check for admin by email or isAdmin flag
+                          if (
+                            activeUser.email === "haynes.d1993@yahoo.com" ||
+                            activeUser.isAdmin
+                          )
+                            return "Admin";
+                          if (activeUser.isPremium) return "Premium";
+                          if (activeUser.membershipLevel === "premium")
+                            return "Premium";
+                          if (activeUser.membershipLevel === "member")
+                            return "Member";
+                          return activeUser.name || activeUser.username
+                            ? "Standard"
+                            : "Guest";
                         } catch {
                           return "Guest";
                         }
