@@ -112,6 +112,7 @@ class AICentralCommand {
 
   constructor() {
     this.initializeKnowledgeBase();
+    this.initializeNewAISystems();
     this.startMainAILoop();
     this.startScreenshotMonitoring();
     this.setupClickLogging();
