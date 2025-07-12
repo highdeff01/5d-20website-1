@@ -53,6 +53,9 @@ const RealAIAutoFixAlerts: React.FC = () => {
   const [latestScreenshot, setLatestScreenshot] =
     useState<ScreenshotAnalysis | null>(null);
   const [liveUpdatesEnabled, setLiveUpdatesEnabled] = useState(true);
+  const [isPinned, setIsPinned] = useState(false);
+  const [errorScreenshots, setErrorScreenshots] = useState<any[]>([]);
+  const [solutionPreviews, setSolutionPreviews] = useState<any[]>([]);
   const [newTaskData, setNewTaskData] = useState({
     title: "",
     description: "",
