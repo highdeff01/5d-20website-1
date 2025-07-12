@@ -131,8 +131,9 @@ const RealAIAutoFixAlerts: React.FC = () => {
     };
 
     try {
+      console.log(`🚀 Submitting task to AI system:`, taskRequest);
       const taskId = await AICoordinationEngine.submitTask(taskRequest);
-      console.log(`✅ Created task: ${taskId}`);
+      console.log(`✅ Task successfully created with ID: ${taskId}`);
 
       // Reset form
       setNewTaskData({
@@ -146,9 +147,18 @@ const RealAIAutoFixAlerts: React.FC = () => {
         targetElement: "",
       });
       setIsCreatingTask(false);
-      loadData(); // Refresh data
+
+      // Switch to dashboard tab to see the task
+      setActiveTab("dashboard");
+
+      // Refresh all data to show new task across tabs
+      await loadData();
+      await loadCentralData();
+
+      console.log(`🔄 All tabs updated with new task: ${taskId}`);
     } catch (error) {
-      console.error("Failed to create task:", error);
+      console.error("❌ Failed to create task:", error);
+      alert(`Failed to create task: ${error.message}`);
     }
   };
 
@@ -196,8 +206,16 @@ const RealAIAutoFixAlerts: React.FC = () => {
         requesterId: "retry-user",
       };
 
-      await AICoordinationEngine.submitTask(retryTaskRequest);
-      loadData(); // Refresh the data
+      const retryTaskId =
+        await AICoordinationEngine.submitTask(retryTaskRequest);
+      console.log(`✅ Retry task created with ID: ${retryTaskId}`);
+
+      // Refresh all data and switch to dashboard
+      setActiveTab("dashboard");
+      await loadData();
+      await loadCentralData();
+
+      console.log(`🔄 All tabs updated with retry task: ${retryTaskId}`);
 
       console.log(`✅ Task retry submitted successfully`);
     } catch (error) {
@@ -910,10 +928,24 @@ const RealAIAutoFixAlerts: React.FC = () => {
                 <Button
                   size="sm"
                   variant="outline"
-                  onClick={() => {
-                    const newState = !centralStatus?.ocrEnabled;
-                    AICentralCommand.toggleOCR(newState);
-                    loadCentralData();
+                  onClick={async () => {
+                    try {
+                      const newState = !centralStatus?.ocrEnabled;
+                      console.log(
+                        `🔄 Toggling OCR to: ${newState ? "ON" : "OFF"}`,
+                      );
+                      AICentralCommand.toggleOCR(newState);
+
+                      // Force immediate reload of central data
+                      setTimeout(() => {
+                        loadCentralData();
+                        console.log(
+                          `✅ OCR toggled successfully to: ${newState ? "ON" : "OFF"}`,
+                        );
+                      }, 200);
+                    } catch (error) {
+                      console.error("❌ Failed to toggle OCR:", error);
+                    }
                   }}
                   className={`text-xs ${centralStatus?.ocrEnabled ? "bg-green-100 text-green-700" : "bg-gray-100 text-gray-600"}`}
                 >
@@ -1232,10 +1264,27 @@ const RealAIAutoFixAlerts: React.FC = () => {
                 <Button
                   size="sm"
                   variant={centralStatus?.ocrEnabled ? "default" : "outline"}
-                  onClick={() => {
-                    const newState = !centralStatus?.ocrEnabled;
-                    AICentralCommand.toggleOCR(newState);
-                    setTimeout(() => loadCentralData(), 500);
+                  onClick={async () => {
+                    try {
+                      const newState = !centralStatus?.ocrEnabled;
+                      console.log(
+                        `🔄 Methods Tab: Toggling OCR to: ${newState ? "ON" : "OFF"}`,
+                      );
+                      AICentralCommand.toggleOCR(newState);
+
+                      // Immediate feedback and reload
+                      setTimeout(() => {
+                        loadCentralData();
+                        console.log(
+                          `✅ Methods Tab: OCR toggled successfully to: ${newState ? "ON" : "OFF"}`,
+                        );
+                      }, 200);
+                    } catch (error) {
+                      console.error(
+                        "❌ Methods Tab: Failed to toggle OCR:",
+                        error,
+                      );
+                    }
                   }}
                   className="text-xs"
                 >
