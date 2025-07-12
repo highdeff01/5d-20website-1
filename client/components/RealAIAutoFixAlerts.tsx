@@ -290,7 +290,7 @@ const RealAIAutoFixAlerts: React.FC = () => {
   }
 
   return (
-    <div className="fixed bottom-4 left-4 z-50 w-96 max-h-[600px] bg-white border border-gray-200 rounded-lg shadow-2xl">
+    <div className="fixed bottom-4 left-4 z-50 w-96 max-h-[500px] bg-white border border-gray-200 rounded-lg shadow-2xl">
       <div className="flex items-center justify-between p-4 border-b">
         <div className="flex items-center gap-2">
           <Bot className="h-5 w-5 text-purple-600" />
