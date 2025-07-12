@@ -1172,6 +1172,28 @@ class AICentralCommand {
     });
   }
 
+  // Legacy compatibility method for database queries
+  async queryDatabase(query: any): Promise<any[]> {
+    try {
+      // Return recent updates that match the query
+      const updates = this.getRecentUpdates(10);
+
+      if (query.metadata?.page) {
+        return updates.filter(
+          (update) =>
+            update.data?.context?.page === query.metadata.page ||
+            update.source.includes("page") ||
+            update.message.includes(query.metadata.page),
+        );
+      }
+
+      return updates;
+    } catch (error) {
+      console.error("Error querying database for legacy compatibility:", error);
+      return [];
+    }
+  }
+
   // Legacy compatibility method for other services
   async processCommand(command: any): Promise<any> {
     try {
