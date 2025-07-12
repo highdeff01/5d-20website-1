@@ -439,9 +439,23 @@ const RealAIAutoFixAlerts: React.FC = () => {
           <Button
             variant="ghost"
             size="sm"
+            onClick={() => setIsPinned(!isPinned)}
+            className={isPinned ? "text-blue-600 bg-blue-50" : ""}
+            title={
+              isPinned ? "Unpin updates" : "Pin updates (pause auto-refresh)"
+            }
+          >
+            <Pin className="h-4 w-4" />
+          </Button>
+          <Button
+            variant="ghost"
+            size="sm"
             onClick={() => {
-              loadData();
-              loadCentralData();
+              if (!isPinned) {
+                // Only refresh if not pinned
+                loadData();
+                loadCentralData();
+              }
             }}
           >
             <RefreshCw className="h-4 w-4" />
