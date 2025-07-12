@@ -1096,7 +1096,7 @@ class AICentralCommand {
   // Legacy compatibility method for system status (async version)
   async getSystemStatus(): Promise<any> {
     try {
-      return this.getSystemStats();
+      return this.getSystemStatus();
     } catch (error) {
       console.error(
         "Error getting system status for legacy compatibility:",
@@ -1109,6 +1109,9 @@ class AICentralCommand {
         updateCount: 0,
         keywordCount: 0,
         ocrEnabled: false,
+        systemHealth: 0,
+        agentHealth: 0,
+        taskHealth: 0,
       };
     }
   }
