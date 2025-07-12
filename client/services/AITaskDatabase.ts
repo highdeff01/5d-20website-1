@@ -717,20 +717,41 @@ class AITaskDatabase {
 
   private saveDatabase(): void {
     try {
-      localStorage.setItem(
-        this.dbKey,
-        JSON.stringify(Array.from(this.tasks.entries())),
-      );
-      localStorage.setItem(
-        this.agentsKey,
-        JSON.stringify(Array.from(this.agents.entries())),
-      );
-      localStorage.setItem(
-        this.methodsKey,
-        JSON.stringify(Array.from(this.methods.entries())),
-      );
+      // Create safe copies without circular references before saving
+      const safeTasks = Array.from(this.tasks.entries()).map(([key, task]) => {
+        const safeTask = { ...task };
+        // Clean logs to prevent circular references
+        safeTask.logs = task.logs.map((log) => ({
+          ...log,
+          details: this.createSafeDetails(log.details),
+        }));
+        return [key, safeTask];
+      });
+
+      const safeAgents = Array.from(this.agents.entries());
+      const safeMethods = Array.from(this.methods.entries());
+
+      localStorage.setItem(this.dbKey, JSON.stringify(safeTasks));
+      localStorage.setItem(this.agentsKey, JSON.stringify(safeAgents));
+      localStorage.setItem(this.methodsKey, JSON.stringify(safeMethods));
     } catch (error) {
       console.error("Failed to save AI Task Database:", error);
+
+      // Try to save a minimal version as fallback
+      try {
+        const minimalData = {
+          tasksCount: this.tasks.size,
+          agentsCount: this.agents.size,
+          methodsCount: this.methods.size,
+          lastSave: new Date().toISOString(),
+        };
+        localStorage.setItem(
+          this.dbKey + "_minimal",
+          JSON.stringify(minimalData),
+        );
+      } catch (fallbackError) {
+        console.error("Even minimal save failed:", fallbackError);
+      }
     }
   }
 
