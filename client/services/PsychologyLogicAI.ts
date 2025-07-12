@@ -566,6 +566,31 @@ class PsychologyLogicAI {
     return "low";
   }
 
+  private logBehaviorPattern(pattern: any): void {
+    try {
+      // Store behavior pattern for analysis
+      const patterns = JSON.parse(
+        localStorage.getItem("psychology_behavior_patterns") || "[]",
+      );
+      patterns.push(pattern);
+
+      // Keep only last 200 patterns
+      if (patterns.length > 200) {
+        patterns.splice(0, patterns.length - 200);
+      }
+
+      localStorage.setItem(
+        "psychology_behavior_patterns",
+        JSON.stringify(patterns),
+      );
+      console.log(
+        `🧠 Behavior pattern logged: ${pattern.action} on ${pattern.element}`,
+      );
+    } catch (error) {
+      console.warn("Failed to log behavior pattern:", error);
+    }
+  }
+
   private recordPotentialIssue(issue: any): void {
     // Store in a queue for pattern analysis
     const issues = JSON.parse(
