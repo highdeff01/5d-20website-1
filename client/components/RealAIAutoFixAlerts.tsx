@@ -1379,8 +1379,8 @@ const RealAIAutoFixAlerts: React.FC = () => {
   const getSystemGeneratedSuggestions = () => {
     return mainAIUpdates
       .filter((update) => update.type === "knowledge-triggered")
-      .map((update) => ({
-        id: `system_suggestion_${update.id}`,
+      .map((update, index) => ({
+        id: `system_suggestion_${update.id}_${index}_${performance.now()}`,
         type: "system_suggestion",
         source: "central_ai",
         message: update.message,
@@ -3296,7 +3296,7 @@ const RealAIAutoFixAlerts: React.FC = () => {
                   variant={centralStatus?.isRunning ? "default" : "secondary"}
                   className="text-xs"
                 >
-                  {centralStatus?.isRunning ? "�� AI Active" : "⚠️ AI Offline"}
+                  {centralStatus?.isRunning ? "🤖 AI Active" : "⚠️ AI Offline"}
                 </Badge>
                 <Badge variant="outline" className="text-xs">
                   {tasks.filter((t) => t.status === "in_progress").length}{" "}
