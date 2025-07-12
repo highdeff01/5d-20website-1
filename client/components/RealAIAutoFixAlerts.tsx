@@ -1345,10 +1345,10 @@ const RealAIAutoFixAlerts: React.FC = () => {
 
   // AI Collaboration Helper Functions
   const getInterAISuggestions = () => {
-    return tasks.flatMap((task) =>
-      task.strategies.flatMap((strategy) =>
-        strategy.votes.map((vote) => ({
-          id: `ai_suggestion_${vote.aiId}_${Date.now()}`,
+    return tasks.flatMap((task, taskIndex) =>
+      task.strategies.flatMap((strategy, strategyIndex) =>
+        strategy.votes.map((vote, voteIndex) => ({
+          id: `ai_suggestion_${vote.aiId}_${task.id}_${strategy.id}_${voteIndex}_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
           type: "ai_suggestion",
           source: vote.aiId,
           message: vote.reasoning,
