@@ -8,6 +8,8 @@ import { backendTestingSystem } from "./BackendTestingSystem";
 import { virtualTestCommunication } from "./VirtualTestCommunication";
 import { interactiveAIInterface } from "./InteractiveAIInterface";
 import { multiLayerCoordination } from "./MultiLayerCoordination";
+import { aiConsciousnessMemory } from "./AIConsciousnessMemory";
+import { quantumGUISystem } from "./QuantumGUISystem";
 
 export interface AIKnowledgeBase {
   id: string;
