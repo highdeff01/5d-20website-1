@@ -329,19 +329,25 @@ class AICentralCommand {
 
   private async detectVisualIssues(): Promise<DetectedIssue[]> {
     const issues: DetectedIssue[] = [];
+    const detectedElements = new Set<string>(); // For deduplication
 
     try {
       // Check for broken links
       const links = document.querySelectorAll("a[href]");
       links.forEach((link, index) => {
         const href = link.getAttribute("href");
+        const selector = this.createReliableSelector(link);
+
+        // Skip if already detected
+        if (detectedElements.has(selector)) return;
+
         if (
           href === "#" ||
           href === "" ||
           href?.startsWith("javascript:void")
         ) {
           const rect = link.getBoundingClientRect();
-          const selector = this.createReliableSelector(link);
+          detectedElements.add(selector);
 
           issues.push({
             type: "broken-link",
