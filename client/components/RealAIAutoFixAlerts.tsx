@@ -1838,6 +1838,54 @@ const RealAIAutoFixAlerts: React.FC = () => {
 
           {/* Tasks Tab */}
           <TabsContent value="tasks" className="p-4 space-y-3">
+            {/* Task Status Filter */}
+            <div className="flex gap-2 mb-4 overflow-x-auto">
+              <Button
+                size="sm"
+                variant={activeTab === "tasks" ? "default" : "outline"}
+                onClick={() => setActiveTab("tasks")}
+                className="text-xs whitespace-nowrap"
+              >
+                All ({tasks.length})
+              </Button>
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={() => setActiveTab("tasks-progress")}
+                className="text-xs whitespace-nowrap"
+              >
+                In Progress (
+                {
+                  tasks.filter(
+                    (t) =>
+                      t.status === "in_progress" ||
+                      t.status === "assigned" ||
+                      t.status === "researching" ||
+                      t.status === "strategizing" ||
+                      t.status === "executing",
+                  ).length
+                }
+                )
+              </Button>
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={() => setActiveTab("tasks-completed")}
+                className="text-xs whitespace-nowrap"
+              >
+                Completed (
+                {tasks.filter((t) => t.status === "completed").length})
+              </Button>
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={() => setActiveTab("tasks-failed")}
+                className="text-xs whitespace-nowrap"
+              >
+                Failed ({tasks.filter((t) => t.status === "failed").length})
+              </Button>
+            </div>
+
             {tasks.length === 0 ? (
               <div className="text-center py-8 text-gray-500">
                 <Target className="h-8 w-8 mx-auto mb-2" />
