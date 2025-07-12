@@ -784,11 +784,250 @@ class PatternRecognitionAIService {
 
   private savePatterns() {
     try {
+      // Primary storage: IndexedDB for larger capacity
       const patternsArray = Array.from(this.patterns.entries());
-      localStorage.setItem("ai_patterns", JSON.stringify(patternsArray));
+      this.savePatternsToIndexedDB(patternsArray);
+
+      // Secondary storage: localStorage with compression and limits
+      this.savePatternsToLocalStorage(patternsArray);
     } catch (error) {
       console.error("Failed to save patterns:", error);
+      this.handlePatternStorageQuotaExceeded();
     }
+  }
+
+  private savePatternsToLocalStorage(patternsArray: any[]) {
+    try {
+      // Compress and filter patterns for localStorage
+      const compressedPatterns = this.compressPatterns(patternsArray);
+      const patternsData = JSON.stringify(compressedPatterns);
+
+      // Check size limit (1MB for patterns)
+      const maxSize = 1024 * 1024; // 1MB
+
+      if (patternsData.length > maxSize) {
+        console.warn(
+          `Patterns data too large (${patternsData.length} bytes), using emergency compression`,
+        );
+        const emergencyPatterns = this.emergencyCompressPatterns(patternsArray);
+        localStorage.setItem("ai_patterns", JSON.stringify(emergencyPatterns));
+      } else {
+        localStorage.setItem("ai_patterns", patternsData);
+      }
+    } catch (error) {
+      if (error.name === "QuotaExceededError") {
+        console.warn(
+          "Patterns localStorage quota exceeded, using IndexedDB only",
+        );
+        this.clearPatternLocalStorage();
+      } else {
+        throw error;
+      }
+    }
+  }
+
+  private compressPatterns(patternsArray: any[]): any[] {
+    const now = Date.now();
+    const oneDayAgo = now - 24 * 60 * 60 * 1000;
+    const oneHourAgo = now - 60 * 60 * 1000;
+
+    return patternsArray
+      .filter(([id, pattern]) => {
+        const lastSeen = new Date(pattern.metadata.lastSeen).getTime();
+
+        // Keep recent patterns
+        if (lastSeen > oneHourAgo) return true;
+
+        // Keep frequently used patterns
+        if (pattern.metadata.frequency > 5) return true;
+
+        // Keep reliable patterns from last day
+        if (lastSeen > oneDayAgo && pattern.metadata.reliability > 0.8)
+          return true;
+
+        return false;
+      })
+      .slice(-50) // Max 50 patterns in localStorage
+      .map(([id, pattern]) => [
+        id,
+        {
+          id: pattern.id,
+          type: pattern.type,
+          features: {
+            colors: pattern.features.colors.slice(0, 3), // Max 3 colors
+            dimensions: pattern.features.dimensions,
+            confidence: pattern.features.confidence,
+            text: pattern.features.text?.substring(0, 50) || undefined, // Truncate text
+          },
+          template: "", // Remove template data to save space
+          metadata: {
+            frequency: pattern.metadata.frequency,
+            lastSeen: pattern.metadata.lastSeen,
+            reliability: pattern.metadata.reliability,
+            context: pattern.metadata.context?.substring(0, 50) || "",
+          },
+        },
+      ]);
+  }
+
+  private emergencyCompressPatterns(patternsArray: any[]): any[] {
+    const oneHourAgo = Date.now() - 60 * 60 * 1000;
+
+    return patternsArray
+      .filter(([id, pattern]) => {
+        const lastSeen = new Date(pattern.metadata.lastSeen).getTime();
+        return lastSeen > oneHourAgo && pattern.metadata.frequency > 2;
+      })
+      .slice(-20) // Only 20 most recent patterns
+      .map(([id, pattern]) => [
+        id,
+        {
+          id: pattern.id,
+          type: pattern.type,
+          frequency: pattern.metadata.frequency,
+          reliability: pattern.metadata.reliability,
+          lastSeen: pattern.metadata.lastSeen,
+        },
+      ]);
+  }
+
+  private async savePatternsToIndexedDB(patternsArray: any[]) {
+    try {
+      const request = indexedDB.open("PatternDB", 1);
+
+      request.onupgradeneeded = () => {
+        const db = request.result;
+        if (!db.objectStoreNames.contains("patterns")) {
+          db.createObjectStore("patterns");
+        }
+      };
+
+      request.onsuccess = () => {
+        const db = request.result;
+
+        if (!db.objectStoreNames.contains("patterns")) {
+          console.warn("Patterns object store does not exist");
+          return;
+        }
+
+        try {
+          const transaction = db.transaction(["patterns"], "readwrite");
+          const store = transaction.objectStore("patterns");
+          store.put(patternsArray, "data");
+        } catch (transactionError) {
+          console.error(
+            "Failed to save patterns to IndexedDB:",
+            transactionError,
+          );
+        }
+      };
+
+      request.onerror = () => {
+        console.error("Failed to open patterns IndexedDB:", request.error);
+      };
+    } catch (error) {
+      console.error("IndexedDB pattern save failed:", error);
+    }
+  }
+
+  private handlePatternStorageQuotaExceeded() {
+    console.warn("Pattern storage quota exceeded, performing cleanup");
+
+    try {
+      // Clear localStorage patterns
+      this.clearPatternLocalStorage();
+
+      // Aggressive pattern cleanup
+      this.aggressivePatternCleanup();
+
+      // Retry saving minimal data
+      setTimeout(() => {
+        this.savePatterns();
+      }, 1000);
+    } catch (error) {
+      console.error("Pattern storage emergency cleanup failed:", error);
+    }
+  }
+
+  private clearPatternLocalStorage() {
+    try {
+      localStorage.removeItem("ai_patterns");
+
+      // Clear other pattern-related storage
+      const keysToRemove = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        if (
+          key?.startsWith("pattern_") ||
+          key?.includes("ocr_") ||
+          key?.includes("template_")
+        ) {
+          keysToRemove.push(key);
+        }
+      }
+
+      keysToRemove.forEach((key) => {
+        localStorage.removeItem(key);
+      });
+
+      console.log(`Cleared ${keysToRemove.length} pattern storage keys`);
+    } catch (error) {
+      console.error("Failed to clear pattern localStorage:", error);
+    }
+  }
+
+  private aggressivePatternCleanup() {
+    const originalSize = this.patterns.size;
+    const newPatterns = new Map();
+
+    // Keep only the most valuable patterns
+    const sortedPatterns = Array.from(this.patterns.entries()).sort(
+      ([, a], [, b]) => {
+        const scoreA = this.calculatePatternValue(a);
+        const scoreB = this.calculatePatternValue(b);
+        return scoreB - scoreA;
+      },
+    );
+
+    // Keep top 30 patterns
+    sortedPatterns.slice(0, 30).forEach(([id, pattern]) => {
+      newPatterns.set(id, pattern);
+    });
+
+    this.patterns = newPatterns;
+
+    console.log(
+      `Aggressive pattern cleanup: ${originalSize} → ${this.patterns.size} patterns`,
+    );
+  }
+
+  private calculatePatternValue(pattern: ImagePattern): number {
+    let value = 0;
+
+    // Frequency bonus
+    value += pattern.metadata.frequency * 2;
+
+    // Reliability bonus
+    value += pattern.metadata.reliability * 10;
+
+    // Recency bonus
+    const hoursSinceLastSeen =
+      (Date.now() - new Date(pattern.metadata.lastSeen).getTime()) /
+      (1000 * 60 * 60);
+    value += Math.max(0, 10 - hoursSinceLastSeen);
+
+    // Type importance
+    const typeBonus = {
+      button: 5,
+      text: 3,
+      image: 4,
+      layout: 6,
+      color: 2,
+      shape: 1,
+    };
+    value += typeBonus[pattern.type] || 0;
+
+    return value;
   }
 
   private createDefaultPatterns() {
