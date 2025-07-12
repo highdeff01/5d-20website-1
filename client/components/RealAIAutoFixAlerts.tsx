@@ -158,6 +158,13 @@ const RealAIAutoFixAlerts: React.FC = () => {
             successRate: 0.95,
             taskCount: 5,
             lastActivity: new Date().toISOString(),
+            specialties: [
+              "System Control",
+              "Task Management",
+              "AI Coordination",
+            ],
+            completedTasks: 34,
+            currentTasks: [],
           },
           {
             id: "monitoring_ai",
@@ -167,6 +174,9 @@ const RealAIAutoFixAlerts: React.FC = () => {
             successRate: 0.88,
             taskCount: 3,
             lastActivity: new Date().toISOString(),
+            specialties: ["Real-time Monitoring", "Error Tracking", "Alerts"],
+            completedTasks: 21,
+            currentTasks: [],
           },
           {
             id: "analysis_ai",
@@ -176,6 +186,9 @@ const RealAIAutoFixAlerts: React.FC = () => {
             successRate: 0.92,
             taskCount: 8,
             lastActivity: new Date().toISOString(),
+            specialties: ["Pattern Analysis", "Data Processing", "Reporting"],
+            completedTasks: 56,
+            currentTasks: [],
           },
           {
             id: "collaboration_ai",
@@ -185,6 +198,9 @@ const RealAIAutoFixAlerts: React.FC = () => {
             successRate: 0.9,
             taskCount: 2,
             lastActivity: new Date().toISOString(),
+            specialties: ["Team Coordination", "Communication", "Consensus"],
+            completedTasks: 18,
+            currentTasks: [],
           },
         ];
         setAgents(defaultAgents);
