@@ -338,7 +338,7 @@ class AITaskDatabase {
     this.logTaskAction(taskId, "assigned", "Task assigned to agents", {
       agents: availableAgents,
     });
-    this.saveDatabase();
+    this.scheduleSave();
 
     console.log(
       `🎯 AITaskDB: Assigned task ${taskId} to agents: ${availableAgents.join(", ")}`,
@@ -354,7 +354,7 @@ class AITaskDatabase {
     task.startedAt = new Date().toISOString();
 
     this.logTaskAction(taskId, "started", "Task execution started");
-    this.saveDatabase();
+    this.scheduleSave();
 
     console.log(`🚀 AITaskDB: Started task ${taskId}`);
     return true;
