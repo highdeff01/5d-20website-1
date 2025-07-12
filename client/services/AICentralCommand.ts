@@ -906,7 +906,7 @@ class AICentralCommand {
     return this.mainAIUpdates.slice(-limit).reverse();
   }
 
-  getSystemStatus(): any {
+  getSystemStats(): any {
     const agents = this.taskDatabase.getAgents();
     const tasks = this.taskDatabase.getTasks();
     const availableAgents = agents.filter(
