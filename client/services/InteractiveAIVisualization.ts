@@ -1,0 +1,1207 @@
+interface AIVisualizationState {
+  id: string;
+  timestamp: Date;
+  view_mode: "3d" | "5d" | "overlay" | "height_perspective";
+  ai_entities: Map<string, VisualAIEntity>;
+  user_interactions: UserInteraction[];
+  drag_operations: DragOperation[];
+  observation_points: ObservationPoint[];
+  maze_visualizations: MazeVisualization[];
+  traffic_flows: TrafficFlow[];
+  positioning_grid: PositioningGrid;
+  interactive_controls: InteractiveControl[];
+}
+
+interface VisualAIEntity {
+  id: string;
+  ai_type: string;
+  visual_representation: VisualRepresentation;
+  position_3d: Position3D;
+  position_5d: Position5D;
+  movement_trail: MovementTrail;
+  interaction_radius: number;
+  drag_handle: DragHandle;
+  status_indicators: StatusIndicator[];
+  connection_lines: ConnectionLine[];
+  task_visualization: TaskVisualization;
+  reasoning_indicators: ReasoningIndicator[];
+}
+
+interface VisualRepresentation {
+  shape: "sphere" | "cube" | "pyramid" | "custom";
+  size: { width: number; height: number; depth: number };
+  color: { r: number; g: number; b: number; a: number };
+  texture: string;
+  animation: AnimationState;
+  glow_effect: GlowEffect;
+  particle_system: ParticleSystem;
+  holographic_display: HolographicDisplay;
+}
+
+interface Position3D {
+  x: number;
+  y: number;
+  z: number;
+  rotation: { x: number; y: number; z: number };
+  scale: { x: number; y: number; z: number };
+}
+
+interface Position5D {
+  x: number;
+  y: number;
+  z: number;
+  time: number;
+  consciousness: number;
+  temporal_velocity: number;
+  consciousness_gradient: number;
+}
+
+interface MovementTrail {
+  enabled: boolean;
+  trail_points: TrailPoint[];
+  max_points: number;
+  fade_duration: number;
+  color_gradient: ColorGradient;
+  particle_trail: boolean;
+}
+
+interface TrailPoint {
+  position: Position3D;
+  timestamp: Date;
+  velocity: { x: number; y: number; z: number };
+  opacity: number;
+  size: number;
+}
+
+interface DragHandle {
+  visible: boolean;
+  position: Position3D;
+  size: number;
+  color: { r: number; g: number; b: number; a: number };
+  hover_state: boolean;
+  drag_state: boolean;
+  constraints: DragConstraint[];
+}
+
+interface DragConstraint {
+  type: "boundary" | "axis" | "distance" | "collision";
+  parameters: any;
+  enforcement_level: "strict" | "soft" | "advisory";
+}
+
+interface UserInteraction {
+  id: string;
+  type: "drag" | "click" | "hover" | "gesture" | "voice";
+  timestamp: Date;
+  ai_target: string;
+  interaction_data: any;
+  success: boolean;
+  response_data: any;
+}
+
+interface DragOperation {
+  id: string;
+  ai_id: string;
+  start_position: Position3D;
+  current_position: Position3D;
+  target_position: Position3D;
+  drag_vector: { x: number; y: number; z: number };
+  drag_speed: number;
+  constraints_applied: DragConstraint[];
+  collision_detection: CollisionDetection;
+  snap_targets: SnapTarget[];
+  automatic_routing: AutomaticRouting;
+}
+
+interface ObservationPoint {
+  id: string;
+  type: "central_tower" | "observer_ai" | "watcher_ai" | "user_camera";
+  position: Position3D;
+  height: number;
+  field_of_view: FieldOfView;
+  observation_range: number;
+  observed_entities: string[];
+  analysis_data: ObservationAnalysis;
+  viewing_perspective: ViewingPerspective;
+}
+
+interface FieldOfView {
+  horizontal_angle: number;
+  vertical_angle: number;
+  near_distance: number;
+  far_distance: number;
+  focus_point: Position3D;
+}
+
+interface ViewingPerspective {
+  camera_type: "fixed" | "follow" | "orbit" | "free";
+  target: string | null;
+  zoom_level: number;
+  rotation_speed: number;
+  smooth_transitions: boolean;
+}
+
+interface MazeVisualization {
+  id: string;
+  ai_id: string;
+  maze_projection: MazeProjection;
+  obstacle_visualization: ObstacleVisualization[];
+  path_options: PathVisualization[];
+  traffic_indicators: TrafficIndicator[];
+  route_optimization: RouteOptimization;
+}
+
+interface MazeProjection {
+  projection_area: { width: number; height: number; depth: number };
+  grid_resolution: number;
+  obstacle_map: ObstacleMap3D;
+  path_grid: PathGrid3D;
+  visual_effects: VisualEffect[];
+}
+
+interface ObstacleVisualization {
+  obstacle_id: string;
+  position: Position3D;
+  shape: ObstacleShape;
+  danger_level: "low" | "medium" | "high" | "critical";
+  avoidance_radius: number;
+  visual_representation: VisualRepresentation;
+  temporal_state: "static" | "moving" | "appearing" | "disappearing";
+}
+
+interface PathVisualization {
+  path_id: string;
+  waypoints: Position3D[];
+  path_type: "optimal" | "alternative" | "emergency" | "scenic";
+  difficulty_rating: number;
+  visual_style: PathVisualStyle;
+  animation: PathAnimation;
+  traffic_density: number;
+}
+
+interface TrafficIndicator {
+  id: string;
+  position: Position3D;
+  traffic_type: "incoming" | "outgoing" | "crossing" | "congestion";
+  intensity: number;
+  direction: { x: number; y: number; z: number };
+  prediction: TrafficPrediction;
+  avoidance_suggestion: AvoidanceSuggestion;
+}
+
+interface InteractiveControl {
+  id: string;
+  type: "button" | "slider" | "joystick" | "gesture_zone" | "voice_command";
+  position: Position3D;
+  size: { width: number; height: number };
+  function: string;
+  parameters: any;
+  visual_state: ControlVisualState;
+  interaction_feedback: InteractionFeedback;
+}
+
+interface PositioningGrid {
+  enabled: boolean;
+  grid_size: { x: number; y: number; z: number };
+  snap_to_grid: boolean;
+  grid_visual: GridVisual;
+  coordinate_display: boolean;
+  measurement_tools: MeasurementTool[];
+}
+
+export class InteractiveAIVisualization {
+  private state: AIVisualizationState;
+  private canvas3D: HTMLCanvasElement;
+  private context3D: CanvasRenderingContext2D | null;
+  private isRunning: boolean = false;
+  private renderLoop: NodeJS.Timeout | null = null;
+  private dragState: DragState = { active: false, target: null };
+  private cameraControls: CameraControls;
+  private interactionHandler: InteractionHandler;
+
+  constructor() {
+    this.state = this.initializeVisualizationState();
+    this.canvas3D = this.create3DCanvas();
+    this.context3D = this.canvas3D.getContext("2d");
+    this.cameraControls = new CameraControls();
+    this.interactionHandler = new InteractionHandler();
+
+    this.initializeVisualization();
+    this.setupUserInteractions();
+    this.startRenderLoop();
+  }
+
+  private initializeVisualizationState(): AIVisualizationState {
+    return {
+      id: `ai_viz_${Date.now()}`,
+      timestamp: new Date(),
+      view_mode: "3d",
+      ai_entities: new Map(),
+      user_interactions: [],
+      drag_operations: [],
+      observation_points: [],
+      maze_visualizations: [],
+      traffic_flows: [],
+      positioning_grid: {
+        enabled: true,
+        grid_size: { x: 50, y: 50, z: 50 },
+        snap_to_grid: true,
+        grid_visual: {
+          line_color: { r: 100, g: 100, b: 100, a: 0.3 },
+          line_width: 1,
+          major_grid_interval: 5,
+          axis_colors: {
+            x: { r: 255, g: 0, b: 0, a: 0.7 },
+            y: { r: 0, g: 255, b: 0, a: 0.7 },
+            z: { r: 0, g: 0, b: 255, a: 0.7 },
+          },
+        },
+        coordinate_display: true,
+        measurement_tools: [],
+      },
+      interactive_controls: [],
+    };
+  }
+
+  private create3DCanvas(): HTMLCanvasElement {
+    const canvas = document.createElement("canvas");
+    canvas.id = "ai-visualization-canvas";
+    canvas.width = 1200;
+    canvas.height = 800;
+    canvas.style.position = "fixed";
+    canvas.style.top = "20px";
+    canvas.style.left = "20px";
+    canvas.style.zIndex = "9999";
+    canvas.style.border = "2px solid #00ffff";
+    canvas.style.borderRadius = "12px";
+    canvas.style.background = "rgba(0, 0, 20, 0.9)";
+    canvas.style.backdropFilter = "blur(10px)";
+
+    document.body.appendChild(canvas);
+    return canvas;
+  }
+
+  private initializeVisualization(): void {
+    console.log("🎮 Initializing Interactive AI Visualization System");
+
+    // Create central observation tower
+    this.createCentralObservationTower();
+
+    // Create observer cameras at different heights
+    this.createObserverCameras();
+
+    // Initialize interactive controls
+    this.createInteractiveControls();
+
+    // Setup 5D view capabilities
+    this.setup5DVisualization();
+  }
+
+  private createCentralObservationTower(): void {
+    const centralTower: ObservationPoint = {
+      id: "central_command_tower",
+      type: "central_tower",
+      position: { x: 600, y: 400, z: 200 },
+      height: 200,
+      field_of_view: {
+        horizontal_angle: 360,
+        vertical_angle: 180,
+        near_distance: 10,
+        far_distance: 2000,
+        focus_point: { x: 600, y: 400, z: 0 },
+      },
+      observation_range: 1500,
+      observed_entities: [],
+      analysis_data: {
+        total_ais_observed: 0,
+        coordination_efficiency: 0.85,
+        traffic_congestion: 0.2,
+        reasoning_quality_average: 0.88,
+        detected_issues: [],
+      },
+      viewing_perspective: {
+        camera_type: "orbit",
+        target: null,
+        zoom_level: 1.0,
+        rotation_speed: 0.01,
+        smooth_transitions: true,
+      },
+    };
+
+    this.state.observation_points.push(centralTower);
+  }
+
+  private createObserverCameras(): void {
+    const heights = [50, 100, 150, 250];
+    const positions = [
+      { x: 200, y: 200 },
+      { x: 1000, y: 200 },
+      { x: 1000, y: 600 },
+      { x: 200, y: 600 },
+    ];
+
+    heights.forEach((height, index) => {
+      const position = positions[index] || { x: 600, y: 400 };
+
+      const observer: ObservationPoint = {
+        id: `observer_${index}`,
+        type: "observer_ai",
+        position: { x: position.x, y: position.y, z: height },
+        height,
+        field_of_view: {
+          horizontal_angle: 120,
+          vertical_angle: 90,
+          near_distance: 5,
+          far_distance: 800,
+          focus_point: { x: 600, y: 400, z: 0 },
+        },
+        observation_range: 500,
+        observed_entities: [],
+        analysis_data: {
+          specialized_analysis: `height_${height}_perspective`,
+          focus_areas: this.getHeightSpecificFocus(height),
+        },
+        viewing_perspective: {
+          camera_type: "fixed",
+          target: null,
+          zoom_level: 0.8,
+          rotation_speed: 0,
+          smooth_transitions: true,
+        },
+      };
+
+      this.state.observation_points.push(observer);
+    });
+  }
+
+  private getHeightSpecificFocus(height: number): string[] {
+    if (height < 100) return ["ground_level_interactions", "detail_analysis"];
+    if (height < 200) return ["mid_level_coordination", "traffic_management"];
+    return ["strategic_overview", "pattern_recognition"];
+  }
+
+  private createInteractiveControls(): void {
+    // View mode selector
+    this.createViewModeControl();
+
+    // Zoom controls
+    this.createZoomControls();
+
+    // AI speed controls
+    this.createSpeedControls();
+
+    // Visualization options
+    this.createVisualizationOptions();
+
+    // Emergency controls
+    this.createEmergencyControls();
+  }
+
+  private createViewModeControl(): void {
+    const control: InteractiveControl = {
+      id: "view_mode_selector",
+      type: "button",
+      position: { x: 20, y: 20, z: 0 },
+      size: { width: 120, height: 40 },
+      function: "switch_view_mode",
+      parameters: { modes: ["3d", "5d", "overlay", "height_perspective"] },
+      visual_state: {
+        background: { r: 0, g: 100, b: 200, a: 0.8 },
+        border: { r: 0, g: 150, b: 255, a: 1.0 },
+        text: "3D View",
+        font_size: 14,
+        hover_effect: true,
+      },
+      interaction_feedback: {
+        hover_color: { r: 0, g: 150, b: 255, a: 1.0 },
+        click_animation: "pulse",
+        sound_feedback: false,
+      },
+    };
+
+    this.state.interactive_controls.push(control);
+  }
+
+  private createZoomControls(): void {
+    const zoomIn: InteractiveControl = {
+      id: "zoom_in",
+      type: "button",
+      position: { x: 20, y: 70, z: 0 },
+      size: { width: 40, height: 40 },
+      function: "zoom_in",
+      parameters: { zoom_factor: 1.2 },
+      visual_state: {
+        background: { r: 0, g: 150, b: 0, a: 0.8 },
+        text: "+",
+        font_size: 20,
+        hover_effect: true,
+      },
+      interaction_feedback: {
+        hover_color: { r: 0, g: 200, b: 0, a: 1.0 },
+        click_animation: "scale",
+        sound_feedback: false,
+      },
+    };
+
+    const zoomOut: InteractiveControl = {
+      id: "zoom_out",
+      type: "button",
+      position: { x: 70, y: 70, z: 0 },
+      size: { width: 40, height: 40 },
+      function: "zoom_out",
+      parameters: { zoom_factor: 0.8 },
+      visual_state: {
+        background: { r: 150, g: 0, b: 0, a: 0.8 },
+        text: "-",
+        font_size: 20,
+        hover_effect: true,
+      },
+      interaction_feedback: {
+        hover_color: { r: 200, g: 0, b: 0, a: 1.0 },
+        click_animation: "scale",
+        sound_feedback: false,
+      },
+    };
+
+    this.state.interactive_controls.push(zoomIn, zoomOut);
+  }
+
+  private createSpeedControls(): void {
+    const speedControl: InteractiveControl = {
+      id: "ai_speed_slider",
+      type: "slider",
+      position: { x: 20, y: 120, z: 0 },
+      size: { width: 150, height: 20 },
+      function: "adjust_ai_speed",
+      parameters: { min: 0.1, max: 5.0, current: 1.0 },
+      visual_state: {
+        background: { r: 50, g: 50, b: 50, a: 0.8 },
+        slider_color: { r: 0, g: 200, b: 200, a: 1.0 },
+        handle_color: { r: 255, g: 255, b: 255, a: 1.0 },
+      },
+      interaction_feedback: {
+        value_display: true,
+        real_time_update: true,
+      },
+    };
+
+    this.state.interactive_controls.push(speedControl);
+  }
+
+  private createVisualizationOptions(): void {
+    const options = [
+      { id: "show_trails", text: "Show Trails", enabled: true },
+      { id: "show_connections", text: "Show Connections", enabled: true },
+      { id: "show_reasoning", text: "Show Reasoning", enabled: false },
+      { id: "show_tasks", text: "Show Tasks", enabled: true },
+      { id: "show_maze", text: "Show Maze", enabled: false },
+    ];
+
+    options.forEach((option, index) => {
+      const control: InteractiveControl = {
+        id: option.id,
+        type: "button",
+        position: { x: 20, y: 160 + index * 30, z: 0 },
+        size: { width: 120, height: 25 },
+        function: "toggle_visualization_option",
+        parameters: { option: option.id, enabled: option.enabled },
+        visual_state: {
+          background: option.enabled
+            ? { r: 0, g: 150, b: 0, a: 0.8 }
+            : { r: 100, g: 100, b: 100, a: 0.8 },
+          text: option.text,
+          font_size: 12,
+          hover_effect: true,
+        },
+        interaction_feedback: {
+          toggle_animation: "fade",
+          state_change_duration: 300,
+        },
+      };
+
+      this.state.interactive_controls.push(control);
+    });
+  }
+
+  private createEmergencyControls(): void {
+    const emergencyStop: InteractiveControl = {
+      id: "emergency_stop",
+      type: "button",
+      position: { x: 20, y: 350, z: 0 },
+      size: { width: 100, height: 40 },
+      function: "emergency_stop_all_ais",
+      parameters: {},
+      visual_state: {
+        background: { r: 200, g: 0, b: 0, a: 0.9 },
+        border: { r: 255, g: 0, b: 0, a: 1.0 },
+        text: "STOP ALL",
+        font_size: 12,
+        hover_effect: true,
+        pulse_animation: true,
+      },
+      interaction_feedback: {
+        confirmation_required: true,
+        hover_color: { r: 255, g: 50, b: 50, a: 1.0 },
+        click_animation: "flash",
+        sound_feedback: true,
+      },
+    };
+
+    this.state.interactive_controls.push(emergencyStop);
+  }
+
+  private setup5DVisualization(): void {
+    console.log("🌌 Setting up 5D Visualization capabilities");
+
+    // Add temporal dimension visualization
+    this.add5DTemporalLayer();
+
+    // Add consciousness dimension visualization
+    this.add5DConsciousnessLayer();
+
+    // Setup multi-dimensional navigation
+    this.setup5DNavigation();
+  }
+
+  private add5DTemporalLayer(): void {
+    // Create temporal visualization layer
+    const temporalLayer = {
+      id: "temporal_dimension",
+      visualization_type: "time_stream",
+      display_mode: "overlay",
+      temporal_range: 60000, // 1 minute
+      time_markers: [],
+      future_predictions: [],
+      past_trail_length: 10,
+    };
+
+    // Add temporal indicators to canvas
+    this.renderTemporalDimension(temporalLayer);
+  }
+
+  private add5DConsciousnessLayer(): void {
+    // Create consciousness visualization layer
+    const consciousnessLayer = {
+      id: "consciousness_dimension",
+      visualization_type: "consciousness_field",
+      display_mode: "color_gradient",
+      consciousness_range: [0, 1],
+      consciousness_indicators: [],
+      thought_bubbles: [],
+      insight_visualization: [],
+    };
+
+    // Add consciousness indicators
+    this.renderConsciousnessDimension(consciousnessLayer);
+  }
+
+  private setup5DNavigation(): void {
+    // Setup navigation through 5D space
+    const navigation5D = {
+      temporal_navigation: {
+        enabled: true,
+        time_scrubbing: true,
+        future_projection: true,
+        temporal_zoom: true,
+      },
+      consciousness_navigation: {
+        enabled: true,
+        consciousness_levels: true,
+        thought_diving: true,
+        insight_exploration: true,
+      },
+      spatial_3d_navigation: {
+        enabled: true,
+        free_camera: true,
+        orbit_mode: true,
+        follow_mode: true,
+      },
+    };
+
+    this.apply5DNavigationControls(navigation5D);
+  }
+
+  private setupUserInteractions(): void {
+    console.log("🖱️ Setting up User Interaction System");
+
+    // Mouse interactions
+    this.canvas3D.addEventListener("mousedown", (event) => {
+      this.handleMouseDown(event);
+    });
+
+    this.canvas3D.addEventListener("mousemove", (event) => {
+      this.handleMouseMove(event);
+    });
+
+    this.canvas3D.addEventListener("mouseup", (event) => {
+      this.handleMouseUp(event);
+    });
+
+    this.canvas3D.addEventListener("wheel", (event) => {
+      this.handleMouseWheel(event);
+    });
+
+    // Touch interactions for mobile
+    this.canvas3D.addEventListener("touchstart", (event) => {
+      this.handleTouchStart(event);
+    });
+
+    this.canvas3D.addEventListener("touchmove", (event) => {
+      this.handleTouchMove(event);
+    });
+
+    this.canvas3D.addEventListener("touchend", (event) => {
+      this.handleTouchEnd(event);
+    });
+
+    // Keyboard shortcuts
+    document.addEventListener("keydown", (event) => {
+      this.handleKeyDown(event);
+    });
+  }
+
+  private handleMouseDown(event: MouseEvent): void {
+    const clickPosition = this.getCanvasPosition(event);
+    const hitEntity = this.detectEntityHit(clickPosition);
+
+    if (hitEntity) {
+      // Start drag operation
+      this.startDragOperation(hitEntity, clickPosition);
+    } else {
+      // Check control interactions
+      const hitControl = this.detectControlHit(clickPosition);
+      if (hitControl) {
+        this.executeControlFunction(hitControl);
+      }
+    }
+  }
+
+  private handleMouseMove(event: MouseEvent): void {
+    const currentPosition = this.getCanvasPosition(event);
+
+    if (this.dragState.active && this.dragState.target) {
+      this.updateDragOperation(currentPosition);
+    } else {
+      // Update hover states
+      this.updateHoverStates(currentPosition);
+    }
+  }
+
+  private handleMouseUp(event: MouseEvent): void {
+    if (this.dragState.active) {
+      this.completeDragOperation();
+    }
+  }
+
+  private startDragOperation(
+    entityId: string,
+    startPosition: Position3D,
+  ): void {
+    const entity = this.state.ai_entities.get(entityId);
+    if (!entity || !entity.drag_handle.visible) return;
+
+    const dragOperation: DragOperation = {
+      id: `drag_${Date.now()}`,
+      ai_id: entityId,
+      start_position: { ...entity.position_3d },
+      current_position: { ...entity.position_3d },
+      target_position: startPosition,
+      drag_vector: { x: 0, y: 0, z: 0 },
+      drag_speed: 1.0,
+      constraints_applied: entity.drag_handle.constraints,
+      collision_detection: {
+        enabled: true,
+        check_radius: 50,
+        avoidance_strength: 0.8,
+      },
+      snap_targets: this.findSnapTargets(entityId),
+      automatic_routing: {
+        enabled: false,
+        maze_avoidance: true,
+        traffic_awareness: true,
+      },
+    };
+
+    this.state.drag_operations.push(dragOperation);
+    this.dragState = { active: true, target: entityId };
+
+    // Visual feedback
+    if (entity.drag_handle) {
+      entity.drag_handle.drag_state = true;
+    }
+
+    console.log(`🎮 Started dragging AI: ${entityId}`);
+  }
+
+  private updateDragOperation(currentPosition: Position3D): void {
+    if (!this.dragState.target) return;
+
+    const entity = this.state.ai_entities.get(this.dragState.target);
+    const dragOp = this.state.drag_operations.find(
+      (op) => op.ai_id === this.dragState.target,
+    );
+
+    if (!entity || !dragOp) return;
+
+    // Apply constraints
+    const constrainedPosition = this.applyDragConstraints(
+      currentPosition,
+      dragOp.constraints_applied,
+    );
+
+    // Check collisions
+    const collisionFreePosition = this.avoidCollisions(
+      constrainedPosition,
+      dragOp.collision_detection,
+    );
+
+    // Apply snap targets
+    const snappedPosition = this.applySnapTargets(
+      collisionFreePosition,
+      dragOp.snap_targets,
+    );
+
+    // Update entity position
+    entity.position_3d = snappedPosition;
+    dragOp.current_position = snappedPosition;
+    dragOp.target_position = snappedPosition;
+
+    // Update 5D position
+    entity.position_5d.x = snappedPosition.x;
+    entity.position_5d.y = snappedPosition.y;
+    entity.position_5d.z = snappedPosition.z;
+
+    // Add to movement trail
+    this.addToMovementTrail(entity, snappedPosition);
+
+    // Trigger automatic route recalculation
+    this.recalculateAutomaticRoutes(this.dragState.target);
+  }
+
+  private completeDragOperation(): void {
+    if (!this.dragState.target) return;
+
+    const entity = this.state.ai_entities.get(this.dragState.target);
+    if (entity && entity.drag_handle) {
+      entity.drag_handle.drag_state = false;
+    }
+
+    // Log user interaction
+    const interaction: UserInteraction = {
+      id: `interaction_${Date.now()}`,
+      type: "drag",
+      timestamp: new Date(),
+      ai_target: this.dragState.target,
+      interaction_data: {
+        final_position: entity?.position_3d,
+        drag_duration: Date.now() - Date.now(), // Would calculate actual duration
+      },
+      success: true,
+      response_data: {
+        position_accepted: true,
+        route_updated: true,
+      },
+    };
+
+    this.state.user_interactions.push(interaction);
+
+    this.dragState = { active: false, target: null };
+
+    console.log(`🎮 Completed dragging AI: ${this.dragState.target}`);
+  }
+
+  private startRenderLoop(): void {
+    this.isRunning = true;
+
+    this.renderLoop = setInterval(() => {
+      this.render3DScene();
+      this.render5DOverlays();
+      this.renderInteractiveControls();
+      this.updateAnimations();
+    }, 16); // 60 FPS rendering
+
+    console.log("🎮 AI Visualization render loop started at 60 FPS");
+  }
+
+  private render3DScene(): void {
+    if (!this.context3D) return;
+
+    // Clear canvas
+    this.context3D.clearRect(0, 0, this.canvas3D.width, this.canvas3D.height);
+
+    // Render background grid
+    if (this.state.positioning_grid.enabled) {
+      this.renderPositioningGrid();
+    }
+
+    // Render observation towers
+    this.renderObservationPoints();
+
+    // Render AI entities
+    this.state.ai_entities.forEach((entity) => {
+      this.renderAIEntity(entity);
+    });
+
+    // Render connections between AIs
+    this.renderAIConnections();
+
+    // Render maze visualizations
+    this.state.maze_visualizations.forEach((maze) => {
+      this.renderMazeVisualization(maze);
+    });
+
+    // Render traffic flows
+    this.state.traffic_flows.forEach((traffic) => {
+      this.renderTrafficFlow(traffic);
+    });
+  }
+
+  private renderPositioningGrid(): void {
+    if (!this.context3D) return;
+
+    const grid = this.state.positioning_grid;
+    const ctx = this.context3D;
+
+    // Set grid line style
+    ctx.strokeStyle = `rgba(${grid.grid_visual.line_color.r}, ${grid.grid_visual.line_color.g}, ${grid.grid_visual.line_color.b}, ${grid.grid_visual.line_color.a})`;
+    ctx.lineWidth = grid.grid_visual.line_width;
+
+    // Draw vertical lines
+    for (let x = 0; x <= this.canvas3D.width; x += grid.grid_size.x) {
+      ctx.beginPath();
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x, this.canvas3D.height);
+      ctx.stroke();
+    }
+
+    // Draw horizontal lines
+    for (let y = 0; y <= this.canvas3D.height; y += grid.grid_size.y) {
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(this.canvas3D.width, y);
+      ctx.stroke();
+    }
+
+    // Draw coordinate axes
+    this.renderCoordinateAxes();
+  }
+
+  private renderCoordinateAxes(): void {
+    if (!this.context3D) return;
+
+    const ctx = this.context3D;
+    const grid = this.state.positioning_grid.grid_visual;
+
+    // X-axis (red)
+    ctx.strokeStyle = `rgba(${grid.axis_colors.x.r}, ${grid.axis_colors.x.g}, ${grid.axis_colors.x.b}, ${grid.axis_colors.x.a})`;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(0, this.canvas3D.height / 2);
+    ctx.lineTo(this.canvas3D.width, this.canvas3D.height / 2);
+    ctx.stroke();
+
+    // Y-axis (green)
+    ctx.strokeStyle = `rgba(${grid.axis_colors.y.r}, ${grid.axis_colors.y.g}, ${grid.axis_colors.y.b}, ${grid.axis_colors.y.a})`;
+    ctx.beginPath();
+    ctx.moveTo(this.canvas3D.width / 2, 0);
+    ctx.lineTo(this.canvas3D.width / 2, this.canvas3D.height);
+    ctx.stroke();
+  }
+
+  private renderObservationPoints(): void {
+    this.state.observation_points.forEach((point) => {
+      this.renderObservationPoint(point);
+    });
+  }
+
+  private renderObservationPoint(point: ObservationPoint): void {
+    if (!this.context3D) return;
+
+    const ctx = this.context3D;
+    const screenPos = this.worldToScreen(point.position);
+
+    // Render tower base
+    ctx.fillStyle = "rgba(100, 100, 100, 0.8)";
+    ctx.fillRect(screenPos.x - 10, screenPos.y - 5, 20, 10);
+
+    // Render tower height indicator
+    ctx.strokeStyle = "rgba(150, 150, 150, 1.0)";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(screenPos.x, screenPos.y);
+    ctx.lineTo(screenPos.x, screenPos.y - point.height / 2);
+    ctx.stroke();
+
+    // Render observation range
+    ctx.strokeStyle = "rgba(0, 255, 255, 0.3)";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.arc(
+      screenPos.x,
+      screenPos.y,
+      point.observation_range / 4,
+      0,
+      2 * Math.PI,
+    );
+    ctx.stroke();
+
+    // Render tower label
+    ctx.fillStyle = "rgba(255, 255, 255, 0.9)";
+    ctx.font = "12px monospace";
+    ctx.fillText(point.id, screenPos.x + 15, screenPos.y - 5);
+  }
+
+  private renderAIEntity(entity: VisualAIEntity): void {
+    if (!this.context3D) return;
+
+    const ctx = this.context3D;
+    const screenPos = this.worldToScreen(entity.position_3d);
+
+    // Render AI shape
+    this.renderAIShape(entity, screenPos);
+
+    // Render drag handle if visible
+    if (entity.drag_handle.visible) {
+      this.renderDragHandle(entity.drag_handle, screenPos);
+    }
+
+    // Render movement trail
+    if (entity.movement_trail.enabled) {
+      this.renderMovementTrail(entity.movement_trail);
+    }
+
+    // Render status indicators
+    this.renderStatusIndicators(entity.status_indicators, screenPos);
+
+    // Render task visualization
+    if (entity.task_visualization) {
+      this.renderTaskVisualization(entity.task_visualization, screenPos);
+    }
+
+    // Render reasoning indicators
+    if (entity.reasoning_indicators.length > 0) {
+      this.renderReasoningIndicators(entity.reasoning_indicators, screenPos);
+    }
+  }
+
+  private renderAIShape(entity: VisualAIEntity, screenPos: Position3D): void {
+    if (!this.context3D) return;
+
+    const ctx = this.context3D;
+    const visual = entity.visual_representation;
+    const size = visual.size;
+
+    // Set colors
+    ctx.fillStyle = `rgba(${visual.color.r}, ${visual.color.g}, ${visual.color.b}, ${visual.color.a})`;
+    ctx.strokeStyle = `rgba(${Math.min(255, visual.color.r + 50)}, ${Math.min(255, visual.color.g + 50)}, ${Math.min(255, visual.color.b + 50)}, 1.0)`;
+    ctx.lineWidth = 2;
+
+    // Render shape based on type
+    switch (visual.shape) {
+      case "sphere":
+        ctx.beginPath();
+        ctx.arc(screenPos.x, screenPos.y, size.width / 2, 0, 2 * Math.PI);
+        ctx.fill();
+        ctx.stroke();
+        break;
+
+      case "cube":
+        ctx.fillRect(
+          screenPos.x - size.width / 2,
+          screenPos.y - size.height / 2,
+          size.width,
+          size.height,
+        );
+        ctx.strokeRect(
+          screenPos.x - size.width / 2,
+          screenPos.y - size.height / 2,
+          size.width,
+          size.height,
+        );
+        break;
+
+      case "pyramid":
+        ctx.beginPath();
+        ctx.moveTo(screenPos.x, screenPos.y - size.height / 2);
+        ctx.lineTo(screenPos.x - size.width / 2, screenPos.y + size.height / 2);
+        ctx.lineTo(screenPos.x + size.width / 2, screenPos.y + size.height / 2);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        break;
+    }
+
+    // Render glow effect
+    if (visual.glow_effect && visual.glow_effect.enabled) {
+      this.renderGlowEffect(visual.glow_effect, screenPos, size);
+    }
+
+    // Render AI ID label
+    ctx.fillStyle = "rgba(255, 255, 255, 0.9)";
+    ctx.font = "10px monospace";
+    ctx.textAlign = "center";
+    ctx.fillText(entity.id, screenPos.x, screenPos.y + size.height / 2 + 15);
+  }
+
+  // Additional rendering methods would continue here...
+
+  // Public API methods
+  public addAIEntity(
+    aiId: string,
+    aiType: string,
+    initialPosition: Position3D,
+  ): void {
+    const entity: VisualAIEntity = {
+      id: aiId,
+      ai_type: aiType,
+      visual_representation: {
+        shape: "sphere",
+        size: { width: 30, height: 30, depth: 30 },
+        color: { r: 100, g: 150, b: 255, a: 0.8 },
+        texture: "default",
+        animation: { enabled: false, type: "none", speed: 1.0 },
+        glow_effect: { enabled: true, color: { r: 0, g: 150, b: 255, a: 0.5 } },
+        particle_system: { enabled: false, particles: [] },
+        holographic_display: { enabled: false, content: "" },
+      },
+      position_3d: initialPosition,
+      position_5d: {
+        x: initialPosition.x,
+        y: initialPosition.y,
+        z: initialPosition.z,
+        time: Date.now(),
+        consciousness: 0.8,
+        temporal_velocity: 0,
+        consciousness_gradient: 0,
+      },
+      movement_trail: {
+        enabled: true,
+        trail_points: [],
+        max_points: 20,
+        fade_duration: 2000,
+        color_gradient: { start: { r: 0, g: 255, b: 255, a: 1.0 } },
+        particle_trail: false,
+      },
+      interaction_radius: 50,
+      drag_handle: {
+        visible: true,
+        position: initialPosition,
+        size: 8,
+        color: { r: 255, g: 255, b: 0, a: 0.8 },
+        hover_state: false,
+        drag_state: false,
+        constraints: [],
+      },
+      status_indicators: [],
+      connection_lines: [],
+      task_visualization: {
+        enabled: true,
+        current_task: "",
+        progress: 0,
+        visual_style: "progress_bar",
+      },
+      reasoning_indicators: [],
+    };
+
+    this.state.ai_entities.set(aiId, entity);
+    console.log(`🤖 Added AI entity to visualization: ${aiId}`);
+  }
+
+  public updateAIPosition(aiId: string, newPosition: Position3D): void {
+    const entity = this.state.ai_entities.get(aiId);
+    if (entity) {
+      entity.position_3d = newPosition;
+      entity.position_5d.x = newPosition.x;
+      entity.position_5d.y = newPosition.y;
+      entity.position_5d.z = newPosition.z;
+
+      this.addToMovementTrail(entity, newPosition);
+    }
+  }
+
+  public setViewMode(
+    mode: "3d" | "5d" | "overlay" | "height_perspective",
+  ): void {
+    this.state.view_mode = mode;
+    console.log(`🎮 View mode changed to: ${mode}`);
+  }
+
+  public enableUserDragging(enabled: boolean): void {
+    this.state.ai_entities.forEach((entity) => {
+      entity.drag_handle.visible = enabled;
+    });
+    console.log(`🎮 User dragging ${enabled ? "enabled" : "disabled"}`);
+  }
+
+  public getVisualizationState(): AIVisualizationState {
+    return { ...this.state };
+  }
+
+  public stop(): void {
+    this.isRunning = false;
+
+    if (this.renderLoop) {
+      clearInterval(this.renderLoop);
+      this.renderLoop = null;
+    }
+
+    // Remove canvas
+    if (this.canvas3D.parentNode) {
+      this.canvas3D.parentNode.removeChild(this.canvas3D);
+    }
+
+    console.log("🎮 Interactive AI Visualization stopped");
+  }
+
+  // Helper methods (simplified implementations)
+  private worldToScreen(worldPos: Position3D): Position3D {
+    // Simplified 3D to 2D projection
+    return {
+      x: worldPos.x,
+      y: worldPos.y,
+      z: 0,
+    };
+  }
+
+  private getCanvasPosition(event: MouseEvent): Position3D {
+    const rect = this.canvas3D.getBoundingClientRect();
+    return {
+      x: event.clientX - rect.left,
+      y: event.clientY - rect.top,
+      z: 0,
+    };
+  }
+
+  private detectEntityHit(position: Position3D): string | null {
+    // Simplified hit detection
+    for (const [id, entity] of this.state.ai_entities) {
+      const screenPos = this.worldToScreen(entity.position_3d);
+      const distance = Math.sqrt(
+        Math.pow(position.x - screenPos.x, 2) +
+          Math.pow(position.y - screenPos.y, 2),
+      );
+
+      if (distance < entity.visual_representation.size.width / 2) {
+        return id;
+      }
+    }
+    return null;
+  }
+
+  // Additional helper methods would be implemented here...
+}
+
+// Supporting classes
+class CameraControls {
+  // Camera control implementation
+}
+
+class InteractionHandler {
+  // Interaction handling implementation
+}
+
+// Global instance
+export const interactiveAIVisualization = new InteractiveAIVisualization();
+
+// Make available globally
+(window as any).interactiveAIVisualization = interactiveAIVisualization;
