@@ -145,7 +145,7 @@ class AIFixStatusManager {
     const tag = element.tagName.toLowerCase();
     const id = element.id ? `#${element.id}` : "";
     const classes = element.className
-      ? `.${element.className.split(" ")[0]}`
+      ? `.${element.className.toString().split(" ")[0]}`
       : "";
     return `${tag}${id}${classes}`;
   }
@@ -186,7 +186,7 @@ class AIFixStatusManager {
 
       case "verified":
         button.classList.add("ai-fix-applied");
-        button.textContent = "Verified ✓✓";
+        button.textContent = "Verified ��✓";
         button.style.backgroundColor = "#059669";
         button.style.color = "white";
         button.removeAttribute("disabled");
