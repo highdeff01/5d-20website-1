@@ -203,6 +203,25 @@ class AICentralCommand {
       this.createIssueTask("User clicked broken link", target, "high");
     }
 
+    // Check for buttons that might not be working
+    if (
+      target.tagName === "BUTTON" ||
+      target.getAttribute("role") === "button"
+    ) {
+      // Check if button appears broken (no action)
+      if (
+        target.tagName === "BUTTON" &&
+        !target.getAttribute("onclick") &&
+        !target.onclick
+      ) {
+        const form = target.closest("form");
+        if (!form && target.type !== "submit") {
+          issues.push("User clicked button with no action");
+          this.createIssueTask("Non-functional button clicked", target, "high");
+        }
+      }
+    }
+
     // Check for rapid repeated clicks (potential frustration)
     if (this.isRapidRepeatedClick(clickData.element)) {
       issues.push(
@@ -213,6 +232,37 @@ class AICentralCommand {
         target,
         "medium",
       );
+    }
+
+    // Enhanced detection for any clickable element that might not work
+    const isClickable =
+      target.tagName === "A" ||
+      target.tagName === "BUTTON" ||
+      target.getAttribute("role") === "button" ||
+      target.style.cursor === "pointer" ||
+      target.classList.contains("btn") ||
+      target.classList.contains("button");
+
+    if (isClickable) {
+      // Monitor for elements that look clickable but don't do anything
+      setTimeout(() => {
+        // Check if page changed or if there was any visible response
+        const currentUrl = window.location.href;
+        if (currentUrl === clickData.pageUrl) {
+          // Check for other indicators of functionality
+          const elementStillExists = document.contains(target);
+          if (elementStillExists && !target.classList.contains("active")) {
+            console.log(
+              `⚠️ Potentially non-functional clickable element: ${clickData.element}`,
+            );
+            this.createIssueTask(
+              "Clickable element may not be working",
+              target,
+              "medium",
+            );
+          }
+        }
+      }, 1000); // Check after 1 second
     }
 
     if (issues.length > 0) {
