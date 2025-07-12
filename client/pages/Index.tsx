@@ -40,6 +40,7 @@ import { useShoppingCart } from "@/hooks/useShoppingCart";
 import { useUserAuth } from "@/hooks/useUserAuth";
 import BackToTop from "@/components/BackToTop";
 import AIChat from "@/components/AIChat";
+import RealAIAutoFixAlerts from "@/components/RealAIAutoFixAlerts";
 import AuthSection from "@/components/AuthSection";
 import QuickOfferButton from "@/components/QuickOfferButton";
 import QuickPurchaseModal from "@/components/QuickPurchaseModal";
@@ -492,7 +493,7 @@ function Index() {
           <div className="bg-gradient-to-r from-green-600 via-emerald-600 to-green-700 rounded-2xl p-4 sm:p-6 text-center text-white shadow-2xl mb-8">
             <div className="flex flex-col sm:flex-row items-center justify-between space-y-4 sm:space-y-0">
               <div className="flex items-center space-x-3">
-                <span className="text-3xl">💼</span>
+                <span className="text-3xl">��</span>
                 <div className="text-left">
                   <h3 className="text-lg sm:text-xl font-bold">
                     Ready to Start Selling?
