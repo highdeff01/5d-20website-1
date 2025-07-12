@@ -1275,12 +1275,27 @@ class AICentralCommand {
 // Export both instance and class for compatibility
 const centralCommandInstance = AICentralCommand.getInstance();
 
-// Add getInstance method to the exported instance for legacy compatibility
-(centralCommandInstance as any).getInstance = () => centralCommandInstance;
+// Create a wrapper that acts like both an instance and a class
+const compatibilityWrapper = Object.create(centralCommandInstance);
 
-// Add legacy compatibility - export the instance as default but also provide class access
-export default centralCommandInstance;
+// Add getInstance method that returns the same instance
+compatibilityWrapper.getInstance = () => centralCommandInstance;
+
+// Add all instance methods to the wrapper
+Object.getOwnPropertyNames(
+  Object.getPrototypeOf(centralCommandInstance),
+).forEach((name) => {
+  if (name !== "constructor") {
+    compatibilityWrapper[name] = centralCommandInstance[name].bind(
+      centralCommandInstance,
+    );
+  }
+});
+
+// Copy all instance properties
+Object.getOwnPropertyNames(centralCommandInstance).forEach((name) => {
+  compatibilityWrapper[name] = centralCommandInstance[name];
+});
+
+export default compatibilityWrapper;
 export { AICentralCommand };
-
-// Also export as a constructor-like function for dynamic imports
-export const AICentralCommandClass = AICentralCommand;
