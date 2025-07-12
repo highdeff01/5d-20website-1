@@ -673,19 +673,98 @@ class AIMemorySystemService {
   }
 
   private startMemoryPersistence() {
-    // Auto-save every 30 seconds
+    // Auto-save every 30 seconds (but check storage size first)
     setInterval(() => {
-      this.persistMemoryToStorage();
-      this.persistConversationHistory();
+      this.checkStorageAndPersist();
     }, 30000);
 
-    // Clean up old contexts (keep last 1000 per AI)
+    // More frequent cleanup to prevent overflow
     setInterval(
       () => {
         this.cleanupOldContexts();
       },
-      5 * 60 * 1000,
-    ); // Every 5 minutes
+      2 * 60 * 1000,
+    ); // Every 2 minutes
+
+    // Aggressive cleanup every 15 minutes
+    setInterval(
+      () => {
+        this.performMaintenanceCleanup();
+      },
+      15 * 60 * 1000,
+    );
+  }
+
+  private checkStorageAndPersist() {
+    try {
+      // Check if we're approaching storage limits
+      const memorySize = this.calculateMemoryUsage();
+      const maxSize = 5 * 1024 * 1024; // 5MB threshold
+
+      if (memorySize > maxSize) {
+        console.warn(
+          `Memory usage (${memorySize} bytes) approaching limit, performing cleanup`,
+        );
+        this.aggressiveMemoryCleanup();
+      }
+
+      this.persistMemoryToStorage();
+      this.persistConversationHistory();
+    } catch (error) {
+      console.error("Storage persistence failed:", error);
+      this.handleStorageQuotaExceeded();
+    }
+  }
+
+  private performMaintenanceCleanup() {
+    const beforeContexts = Array.from(this.memoryStorage.values()).reduce(
+      (sum, contexts) => sum + contexts.length,
+      0,
+    );
+
+    // Remove contexts older than 1 hour for non-critical AIs
+    const oneHourAgo = Date.now() - 60 * 60 * 1000;
+
+    this.memoryStorage.forEach((contexts, aiId) => {
+      const importantAIs = [
+        "chat_ai",
+        "favorites_ai",
+        "pattern_ai",
+        "central_ai",
+      ];
+      const isImportant = importantAIs.includes(aiId);
+
+      const filtered = contexts.filter((context) => {
+        const contextTime = new Date(context.timestamp).getTime();
+
+        if (isImportant) {
+          // Keep more data for important AIs
+          return (
+            contextTime > oneHourAgo ||
+            context.metadata.priority === "critical" ||
+            context.metadata.success
+          );
+        } else {
+          // More aggressive cleanup for less important AIs
+          return (
+            contextTime > oneHourAgo &&
+            (context.metadata.priority === "critical" ||
+              context.metadata.priority === "high")
+          );
+        }
+      });
+
+      this.memoryStorage.set(aiId, filtered);
+    });
+
+    const afterContexts = Array.from(this.memoryStorage.values()).reduce(
+      (sum, contexts) => sum + contexts.length,
+      0,
+    );
+
+    console.log(
+      `Maintenance cleanup: ${beforeContexts} → ${afterContexts} contexts`,
+    );
   }
 
   private cleanupOldContexts() {
