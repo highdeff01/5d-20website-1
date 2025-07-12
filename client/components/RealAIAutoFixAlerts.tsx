@@ -91,14 +91,8 @@ const RealAIAutoFixAlerts: React.FC = () => {
   const [isAnalyzing, setIsAnalyzing] = useState(false);
 
   useEffect(() => {
-    loadData();
-    loadCentralData();
-    loadEnhancedData();
-
-    // Initialize with sample data if empty
-    setTimeout(() => {
-      initializeSampleData();
-    }, 2000);
+    // Initialize comprehensive AI monitoring
+    initializeAISystem();
 
     // Faster updates for better real-time feel (respect pin state)
     const interval = setInterval(() => {
@@ -107,6 +101,9 @@ const RealAIAutoFixAlerts: React.FC = () => {
         loadData();
         loadCentralData();
         loadEnhancedData();
+
+        // Continuous GUI monitoring
+        performGUIHealthCheck();
       }
     }, 2000); // Update every 2 seconds
 
