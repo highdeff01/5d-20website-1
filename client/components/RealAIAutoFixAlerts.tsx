@@ -2830,9 +2830,9 @@ const RealAIAutoFixAlerts: React.FC = () => {
                   </p>
                 </div>
               ) : (
-                mainAIUpdates.slice(0, 10).map((update) => (
+                mainAIUpdates.slice(0, 10).map((update, updateIndex) => (
                   <Card
-                    key={update.id}
+                    key={`${componentId}-update-${update.id}-${updateIndex}`}
                     className={`p-2 cursor-pointer transition-all ${
                       update.handled
                         ? "opacity-50 bg-gray-50"
@@ -3540,7 +3540,7 @@ const RealAIAutoFixAlerts: React.FC = () => {
                         <p className="text-xs font-medium">Extracted Text:</p>
                         {centralStatus?.ocrEnabled && (
                           <span className="px-2 py-1 bg-green-100 text-green-700 rounded text-xs">
-                            ✓ OCR Active
+                            �� OCR Active
                           </span>
                         )}
                       </div>
