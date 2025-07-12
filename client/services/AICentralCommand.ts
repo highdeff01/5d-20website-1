@@ -442,15 +442,34 @@ class AICentralCommand {
         // Store screenshot data for other AIs to access
         this.saveScreenshotToDatabase(analysis);
 
-        // Only process critical issues to prevent task spam
+        // Process critical issues and capture error screenshots
         const criticalIssues = analysis.detectedIssues.filter(
-          (issue) => issue.severity === "critical",
+          (issue) => issue.severity === "critical" || issue.severity === "high",
         );
 
         if (criticalIssues.length > 0) {
           console.log(
-            `🚨 Found ${criticalIssues.length} critical issues, processing...`,
+            `🚨 Found ${criticalIssues.length} critical/high issues, processing...`,
           );
+
+          // Capture error screenshots for visual analysis
+          for (const issue of criticalIssues.slice(0, 3)) {
+            // Limit to 3 to prevent performance issues
+            try {
+              await this.enhancedScreenshotService.captureErrorScreenshot(
+                issue.element,
+                issue.type,
+                issue.description,
+              );
+              console.log(`📸 Captured error screenshot for: ${issue.type}`);
+            } catch (error) {
+              console.warn(
+                `Failed to capture error screenshot for ${issue.type}:`,
+                error,
+              );
+            }
+          }
+
           analysis.detectedIssues = criticalIssues; // Only process critical ones
           await this.handleDetectedIssues(analysis);
         } else if (analysis.detectedIssues.length > 0) {
