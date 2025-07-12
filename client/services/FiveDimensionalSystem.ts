@@ -249,6 +249,206 @@ interface FeatureAnalyzer {
   habit_formation_triggers: HabitFormationTrigger[];
 }
 
+// Missing type definitions
+interface ReasoningPattern {
+  pattern_type: string;
+  confidence: number;
+  frequency: number;
+  impact: "positive" | "negative" | "neutral";
+}
+
+interface ImprovementSuggestion {
+  suggestion_id: string;
+  analyzer_id: string;
+  suggestion_type: string;
+  description: string;
+  expected_impact: "low" | "medium" | "high";
+  implementation_effort: "low" | "medium" | "high";
+}
+
+interface HabitFormationTrigger {
+  trigger_condition: string;
+  improvement_action: string;
+  habit_type: string;
+}
+
+interface PathOption {
+  id: string;
+  waypoints: Position3D[];
+  total_distance: number;
+  estimated_time: number;
+  obstacle_count: number;
+  traffic_density: number;
+  safety_rating: number;
+}
+
+interface CurrentPath {
+  path_id: string;
+  waypoints: Position3D[];
+  current_waypoint_index: number;
+  progress: number;
+  estimated_completion: Date;
+}
+
+interface Position3D {
+  x: number;
+  y: number;
+  z: number;
+}
+
+interface PulseSensor {
+  id: string;
+  detection_frequency: number;
+  pulse_patterns: any[];
+  bounce_triggers: any[];
+  energy_measurements: any[];
+}
+
+interface BounceCalculator {
+  id: string;
+  calculation_algorithms: string[];
+  prediction_accuracy: number;
+  bounce_simulations: any[];
+}
+
+interface BouncePrediction {
+  bounce_number: number;
+  predicted_position: FiveDimensionalState["dimensions"];
+  energy_level: number;
+  reflection_angle: number;
+  interference_pattern: string;
+}
+
+interface WaveLog {
+  wave_id: string;
+  timestamp: Date;
+  bounces: BouncePrediction[];
+  total_energy: number;
+  pattern_signature: string;
+  insights: string[];
+}
+
+interface SnapTarget {
+  target_id: string;
+  position: Position3D;
+  snap_distance: number;
+  snap_strength: number;
+}
+
+interface AutomaticRoute {
+  route_id: string;
+  waypoints: Position3D[];
+  efficiency: number;
+  usage_count: number;
+}
+
+interface HabitPattern {
+  pattern_id: string;
+  feature_name: string;
+  trigger_condition: string;
+  improvement_action: string;
+  effectiveness: number;
+  usage_frequency: number;
+}
+
+interface ObservationAnalysis {
+  total_ais_observed?: number;
+  coordination_efficiency?: number;
+  traffic_congestion?: number;
+  reasoning_quality_average?: number;
+  detected_issues?: any[];
+  specialized_analysis?: string;
+  focus_areas?: string[];
+}
+
+// Placeholder interfaces for missing types
+interface DetectionCapability {
+  id: string;
+  type: string;
+}
+interface AnalysisFeature {
+  id: string;
+  feature: string;
+}
+interface ReasoningMonitor {
+  id: string;
+  monitor_type: string;
+}
+interface ImproperReasoningDetector {
+  detector_id: string;
+  detection_algorithms: any[];
+  threshold_values: any;
+}
+interface RepetitivePatternDetector {
+  detector_id: string;
+  pattern_types: string[];
+  detection_sensitivity: number;
+}
+interface DataCollector {
+  collector_id: string;
+  data_sources: string[];
+  collection_frequency: number;
+}
+interface HabitCreator {
+  creator_id: string;
+  creation_algorithms: any[];
+  effectiveness_metrics: any;
+}
+interface RouteBuilder {
+  builder_id: string;
+  building_algorithms: any[];
+  optimization_criteria: any[];
+}
+interface AbilityDeveloper {
+  developer_id: string;
+  development_areas: string[];
+  enhancement_methods: any[];
+}
+interface CentralAITower {
+  id: string;
+  height: number;
+  observation_capabilities: string[];
+  command_authority: boolean;
+  coordination_protocols: string[];
+}
+interface ObserverAI {
+  ai_id: string;
+  observation_focus: string[];
+  analysis_capabilities: string[];
+}
+interface WatcherAI {
+  ai_id: string;
+  watch_targets: string[];
+  alert_thresholds: any;
+}
+interface HeightPerspective {
+  height_level: number;
+  perspective_type: string;
+  observation_capabilities: string[];
+}
+interface OverlayView {
+  overlay_id: string;
+  overlay_type: string;
+  display_mode: string;
+}
+interface ResponseAnalysis {
+  analyzers: any[];
+  pattern_detectors: any[];
+  improvement_generators: any[];
+}
+interface ObstacleMap {
+  obstacles: any[];
+  grid_resolution: number;
+}
+interface BackupRoute {
+  route_id: string;
+  waypoints: Position3D[];
+}
+interface TrafficSensor {
+  sensor_id: string;
+  location: Position3D;
+}
+
 export class FiveDimensionalSystem {
   private state: FiveDimensionalState;
   private mouseTracker: AdvancedMouseTracker;
