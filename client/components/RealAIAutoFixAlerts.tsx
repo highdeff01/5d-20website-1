@@ -2170,10 +2170,120 @@ const RealAIAutoFixAlerts: React.FC = () => {
                   {mainAIUpdates.filter((u) => !u.handled).length} unhandled
                 </Badge>
               </div>
+              {/* AI Network Status */}
+              <Card className="p-3 mb-3">
+                <h4 className="font-medium text-sm mb-2 flex items-center">
+                  <Shield className="h-4 w-4 mr-2" />
+                  AI Network Status
+                </h4>
+                <div className="grid grid-cols-3 gap-2 text-xs">
+                  <div className="flex items-center justify-between">
+                    <span>Central AI</span>
+                    <div className="flex items-center gap-1">
+                      <div
+                        className={`w-2 h-2 rounded-full ${centralStatus?.isRunning ? "bg-green-500 animate-pulse" : "bg-red-500"}`}
+                      ></div>
+                      <span
+                        className={
+                          centralStatus?.isRunning
+                            ? "text-green-600"
+                            : "text-red-600"
+                        }
+                      >
+                        {centralStatus?.isRunning ? "Online" : "Offline"}
+                      </span>
+                    </div>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span>Collaboration</span>
+                    <div className="flex items-center gap-1">
+                      <div
+                        className={`w-2 h-2 rounded-full ${aiSuggestions.length > 0 ? "bg-green-500 animate-pulse" : "bg-yellow-500"}`}
+                      ></div>
+                      <span
+                        className={
+                          aiSuggestions.length > 0
+                            ? "text-green-600"
+                            : "text-yellow-600"
+                        }
+                      >
+                        {aiSuggestions.length > 0 ? "Active" : "Starting"}
+                      </span>
+                    </div>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span>Monitoring</span>
+                    <div className="flex items-center gap-1">
+                      <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></div>
+                      <span className="text-green-600">Live</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* AI Agent Status Grid */}
+                <div className="mt-3 pt-2 border-t">
+                  <div className="text-xs font-medium mb-2">
+                    AI Agents ({agents.length} active)
+                  </div>
+                  <div className="grid grid-cols-4 gap-1">
+                    {agents.map((agent, index) => (
+                      <div key={agent.id} className="flex items-center gap-1">
+                        <div
+                          className={`w-2 h-2 rounded-full ${
+                            agent.availability === "available"
+                              ? "bg-green-500 animate-pulse"
+                              : agent.availability === "busy"
+                                ? "bg-yellow-500"
+                                : "bg-red-500"
+                          }`}
+                        ></div>
+                        <span className="text-xs truncate" title={agent.name}>
+                          {agent.name.substring(0, 8)}
+                        </span>
+                      </div>
+                    ))}
+                    {agents.length === 0 && (
+                      <div className="col-span-4 text-center text-gray-500 py-2 text-xs">
+                        🤖 Starting AI agents...
+                      </div>
+                    )}
+                  </div>
+                </div>
+
+                {/* Quick AI Test */}
+                <div className="mt-3 pt-2 border-t">
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    onClick={async () => {
+                      setIsAnalyzing(true);
+                      try {
+                        await initializeAISystem();
+                        await performGUIHealthCheck();
+                      } finally {
+                        setIsAnalyzing(false);
+                      }
+                    }}
+                    className="w-full text-xs"
+                    disabled={isAnalyzing}
+                  >
+                    {isAnalyzing ? (
+                      <RefreshCw className="h-3 w-3 mr-1 animate-spin" />
+                    ) : (
+                      <Zap className="h-3 w-3 mr-1" />
+                    )}
+                    {isAnalyzing ? "Initializing..." : "Test AI Network"}
+                  </Button>
+                </div>
+              </Card>
+
               {mainAIUpdates.length === 0 ? (
                 <div className="text-center py-4 text-gray-500 text-xs">
                   <MessageSquare className="h-6 w-6 mx-auto mb-2" />
-                  <p>No recent updates</p>
+                  <p>No recent updates - AI network starting up</p>
+                  <p className="text-xs mt-1">
+                    Click "Test AI Network" above to initialize
+                  </p>
                 </div>
               ) : (
                 mainAIUpdates.slice(0, 10).map((update) => (
