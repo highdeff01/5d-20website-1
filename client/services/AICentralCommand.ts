@@ -354,9 +354,12 @@ class AICentralCommand {
       );
       errorElements.forEach((element, index) => {
         const rect = element.getBoundingClientRect();
+        // Create a more reliable selector
+        const selector = this.createReliableSelector(element);
+
         issues.push({
           type: "text-error",
-          element: `.error:nth-child(${index + 1})`,
+          element: selector,
           description: `Error message detected: "${element.textContent?.trim()}"`,
           severity: "high",
           coordinates: {
