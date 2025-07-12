@@ -237,6 +237,263 @@ const RealAIAutoFixAlerts: React.FC = () => {
     }
   };
 
+  // Comprehensive AI System Initialization
+  const initializeAISystem = async () => {
+    try {
+      console.log("🚀 Initializing comprehensive AI monitoring system...");
+
+      // Force AI system startup
+      AICentralCommand.startSystem();
+
+      // Load all data
+      await loadData();
+      await loadCentralData();
+      await loadEnhancedData();
+
+      // Create initial health check task
+      await createSystemHealthTask();
+
+      // Start GUI monitoring
+      performGUIHealthCheck();
+
+      // Initialize AI collaboration
+      initializeAICollaboration();
+
+      console.log("✅ AI System fully initialized");
+    } catch (error) {
+      console.error("❌ AI System initialization failed:", error);
+      // Create error recovery task
+      await createErrorRecoveryTask(error);
+    }
+  };
+
+  const createSystemHealthTask = async () => {
+    try {
+      await AICoordinationEngine.submitTask({
+        title: `System Health Check ${new Date().toLocaleTimeString()}`,
+        description:
+          "Comprehensive AI system health verification with GUI monitoring",
+        type: "minor",
+        category: "monitoring",
+        priority: "high",
+        targetPage: window.location.pathname,
+        requirements: [
+          "Verify AI system status",
+          "Check GUI elements functionality",
+          "Monitor user interaction responsiveness",
+          "Validate navigation systems",
+          "Test click handlers and buttons",
+          "Check for missing elements",
+          "Validate admin access",
+          "Monitor performance and loading times",
+        ],
+        successCriteria: [
+          "All AI systems operational",
+          "GUI fully responsive",
+          "No missing elements detected",
+          "Admin access verified",
+          "Navigation working properly",
+        ],
+        requesterId: "system-health-monitor",
+        metadata: {
+          healthCheck: true,
+          guiMonitoring: true,
+          timestamp: new Date().toISOString(),
+        },
+      });
+    } catch (error) {
+      console.error("Failed to create health check task:", error);
+    }
+  };
+
+  const createErrorRecoveryTask = async (error: any) => {
+    try {
+      await AICoordinationEngine.submitTask({
+        title: `Error Recovery - ${error.message || "System Error"}`,
+        description: `Critical system error detected: ${error.message || "Unknown error"}. Initiating recovery procedures.`,
+        type: "major",
+        category: "fix",
+        priority: "critical",
+        targetPage: window.location.pathname,
+        requirements: [
+          "Diagnose error cause",
+          "Implement recovery strategy",
+          "Restore system functionality",
+          "Verify all features working",
+          "Create prevention measures",
+        ],
+        successCriteria: [
+          "Error resolved",
+          "System fully operational",
+          "No regression issues",
+          "Prevention measures in place",
+        ],
+        requesterId: "error-recovery-system",
+        metadata: {
+          error: error,
+          recoveryMode: true,
+          timestamp: new Date().toISOString(),
+        },
+      });
+    } catch (recoveryError) {
+      console.error("Failed to create error recovery task:", recoveryError);
+    }
+  };
+
+  const performGUIHealthCheck = async () => {
+    try {
+      const issues = [];
+
+      // Check for non-working buttons
+      const buttons = document.querySelectorAll("button");
+      buttons.forEach((button, index) => {
+        if (
+          button.disabled ||
+          (!button.onclick && !button.getAttribute("onClick"))
+        ) {
+          issues.push({
+            type: "non_working_button",
+            element: `button_${index}`,
+            description: `Button "${button.textContent?.trim()}" appears non-functional`,
+            severity: "medium",
+          });
+        }
+      });
+
+      // Check for broken navigation
+      const navLinks = document.querySelectorAll("nav a, .nav a");
+      navLinks.forEach((link, index) => {
+        const href = link.getAttribute("href");
+        if (!href || href === "#" || href === "") {
+          issues.push({
+            type: "broken_navigation",
+            element: `nav_link_${index}`,
+            description: `Navigation link "${link.textContent?.trim()}" has no valid destination`,
+            severity: "high",
+          });
+        }
+      });
+
+      // Check for missing admin features
+      const adminElements = document.querySelectorAll(
+        "[data-admin], .admin, #admin",
+      );
+      if (adminElements.length === 0) {
+        issues.push({
+          type: "missing_admin_access",
+          element: "admin_panel",
+          description: "Admin interface elements not detected",
+          severity: "critical",
+        });
+      }
+
+      // Check for overlapped elements
+      const allElements = document.querySelectorAll("*");
+      const overlaps = [];
+      allElements.forEach((el, index) => {
+        if (index > 100) return; // Limit check for performance
+        const rect = el.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0) {
+          const style = window.getComputedStyle(el);
+          if (style.position === "fixed" || style.position === "absolute") {
+            // Check for potential overlaps
+            const zIndex = parseInt(style.zIndex) || 0;
+            if (zIndex < 0) {
+              overlaps.push({
+                type: "overlapped_element",
+                element: `element_${index}`,
+                description: "Element may be hidden behind other content",
+                severity: "low",
+              });
+            }
+          }
+        }
+      });
+
+      issues.push(...overlaps);
+
+      // Check for slow loading elements
+      const images = document.querySelectorAll("img");
+      images.forEach((img, index) => {
+        if (!img.complete || img.naturalHeight === 0) {
+          issues.push({
+            type: "slow_loading_content",
+            element: `image_${index}`,
+            description: `Image not loaded: ${img.src}`,
+            severity: "medium",
+          });
+        }
+      });
+
+      // Update current alerts with GUI issues
+      setCurrentAlerts((prev) => [...prev, ...issues]);
+
+      // If critical issues found, create fix task
+      const criticalIssues = issues.filter(
+        (issue) => issue.severity === "critical",
+      );
+      if (criticalIssues.length > 0) {
+        await AICoordinationEngine.submitTask({
+          title: `Critical GUI Issues Detected - ${criticalIssues.length} Issues`,
+          description: `Critical GUI problems found: ${criticalIssues.map((i) => i.description).join(", ")}`,
+          type: "major",
+          category: "fix",
+          priority: "critical",
+          targetPage: window.location.pathname,
+          requirements: [
+            "Fix critical GUI issues",
+            "Restore admin access",
+            "Repair navigation",
+            "Test all functionality",
+          ],
+          successCriteria: [
+            "All critical issues resolved",
+            "GUI fully functional",
+            "Admin access restored",
+          ],
+          requesterId: "gui-health-monitor",
+          metadata: {
+            issues: criticalIssues,
+            guiHealthCheck: true,
+          },
+        });
+      }
+    } catch (error) {
+      console.error("GUI health check failed:", error);
+    }
+  };
+
+  const initializeAICollaboration = () => {
+    // Ensure AI suggestions are populated
+    setTimeout(() => {
+      loadAICollaborationData();
+
+      // Create initial AI suggestions if empty
+      if (aiSuggestions.length === 0) {
+        setAiSuggestions([
+          {
+            id: "init_suggestion_1",
+            type: "system_suggestion",
+            source: "initialization_ai",
+            message:
+              "System initialized. Monitoring for GUI issues and user interaction problems.",
+            priority: "medium",
+            timestamp: new Date().toISOString(),
+          },
+          {
+            id: "init_suggestion_2",
+            type: "system_suggestion",
+            source: "monitoring_ai",
+            message:
+              "Continuous monitoring active. Will detect and report functionality issues.",
+            priority: "medium",
+            timestamp: new Date().toISOString(),
+          },
+        ]);
+      }
+    }, 1000);
+  };
+
   const captureVisualElements = async () => {
     try {
       const elements = [];
