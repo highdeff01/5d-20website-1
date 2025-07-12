@@ -303,7 +303,7 @@ const RealAIAutoFixAlerts: React.FC = () => {
       if (suggestions.length === 0) {
         const defaultSuggestions = [
           {
-            id: `default_${Date.now()}_1`,
+            id: `default_${performance.now()}_1`,
             type: "ai_suggestion",
             source: "collaboration_ai",
             message:
