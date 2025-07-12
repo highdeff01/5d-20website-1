@@ -439,36 +439,133 @@ class PatternRecognitionAIService {
 
   // Pattern learning and adaptation
   private async learnNewPatterns(analysisData: any) {
-    // Identify recurring visual elements
-    const elements = document.querySelectorAll("button, .card, .product-item");
+    // Don't learn new patterns if we have too many already
+    if (this.patterns.size > 100) {
+      console.log("Pattern limit reached, skipping new pattern learning");
+      return;
+    }
 
-    elements.forEach(async (element) => {
-      const elementData = await this.analyzeElement(element as HTMLElement);
+    // Selective element learning - only important elements
+    const elements = document.querySelectorAll(
+      "button:not([data-pattern-analyzed]), .card:not([data-pattern-analyzed]), .product-item:not([data-pattern-analyzed])",
+    );
 
-      // Check if this is a new pattern
-      const existingPattern = this.findSimilarPattern(elementData);
+    // Limit to 5 new elements per analysis to prevent overflow
+    const elementsToAnalyze = Array.from(elements).slice(0, 5);
 
-      if (!existingPattern) {
-        // Create new pattern
-        const pattern = await this.createPatternFromElement(
-          element as HTMLElement,
-          elementData,
-        );
-        this.patterns.set(pattern.id, pattern);
-      } else {
-        // Update existing pattern frequency
-        existingPattern.metadata.frequency++;
-        existingPattern.metadata.lastSeen = new Date().toISOString();
-        existingPattern.metadata.reliability = Math.min(
-          existingPattern.metadata.reliability + 0.1,
-          1.0,
-        );
+    for (const element of elementsToAnalyze) {
+      try {
+        // Mark as analyzed to avoid re-processing
+        (element as HTMLElement).setAttribute("data-pattern-analyzed", "true");
+
+        const elementData = await this.analyzeElement(element as HTMLElement);
+
+        // Skip if element is too simple (not worth learning)
+        if (!this.isElementWorthLearning(elementData)) {
+          continue;
+        }
+
+        // Check if this is a new pattern (with stricter similarity threshold)
+        const existingPattern = this.findSimilarPattern(elementData, 0.9); // Higher threshold
+
+        if (!existingPattern) {
+          // Only create new pattern if we have space and it's valuable
+          if (
+            this.patterns.size < 80 &&
+            this.shouldCreatePattern(elementData)
+          ) {
+            const pattern = await this.createPatternFromElement(
+              element as HTMLElement,
+              elementData,
+            );
+            this.patterns.set(pattern.id, pattern);
+          }
+        } else {
+          // Update existing pattern frequency
+          existingPattern.metadata.frequency++;
+          existingPattern.metadata.lastSeen = new Date().toISOString();
+          existingPattern.metadata.reliability = Math.min(
+            existingPattern.metadata.reliability + 0.05, // Smaller increments
+            1.0,
+          );
+        }
+      } catch (error) {
+        console.warn("Failed to analyze element for pattern learning:", error);
       }
-    });
+    }
 
-    // Save learned patterns
-    this.savePatterns();
+    // Only save if we actually learned something new
+    if (elementsToAnalyze.length > 0) {
+      this.throttledSavePatterns();
+    }
   }
+
+  private isElementWorthLearning(elementData: any): boolean {
+    // Skip elements that are too simple or generic
+    if (!elementData.text && !elementData.className) return false;
+
+    // Skip very small elements
+    if (elementData.dimensions.width < 20 || elementData.dimensions.height < 20)
+      return false;
+
+    // Skip elements with generic classes
+    const genericClasses = ["div", "span", "p", "a", "img"];
+    if (genericClasses.includes(elementData.tagName?.toLowerCase()))
+      return false;
+
+    return true;
+  }
+
+  private shouldCreatePattern(elementData: any): boolean {
+    // Only create patterns for elements that appear valuable
+
+    // Interactive elements are valuable
+    if (["button", "a", "input"].includes(elementData.tagName?.toLowerCase()))
+      return true;
+
+    // Elements with meaningful classes
+    if (
+      elementData.className?.includes("card") ||
+      elementData.className?.includes("product") ||
+      elementData.className?.includes("btn")
+    )
+      return true;
+
+    // Elements with significant text content
+    if (elementData.text && elementData.text.length > 5) return true;
+
+    return false;
+  }
+
+  private findSimilarPattern(
+    elementData: any,
+    threshold: number = 0.8,
+  ): ImagePattern | null {
+    for (const pattern of this.patterns.values()) {
+      const similarity = this.calculateElementSimilarity(elementData, pattern);
+      if (similarity > threshold) {
+        return pattern;
+      }
+    }
+    return null;
+  }
+
+  private throttledSavePatterns = (() => {
+    let timeout: NodeJS.Timeout | null = null;
+    return () => {
+      if (timeout) return; // Already scheduled
+
+      timeout = setTimeout(() => {
+        try {
+          this.savePatterns();
+        } catch (error) {
+          console.error("Throttled pattern save failed:", error);
+        } finally {
+          timeout = null;
+        }
+      }, 10000); // Save at most every 10 seconds
+    };
+  })();
 
   private async analyzeElement(element: HTMLElement): Promise<any> {
     const rect = element.getBoundingClientRect();
