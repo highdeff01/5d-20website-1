@@ -1240,6 +1240,12 @@ class AICentralCommand {
           "Privatized space for unlimited exploration",
           "Field shifts with timers and wave detection",
           "Security and integrity with collaborative testing",
+          "Reverse thinking/backthinking for new strategy generation",
+          "Field piercing and sensing for hidden information access",
+          "Gesture-based field manipulation and guessing",
+          "AI reset, refresh, restart, and recreate functionality",
+          "Connection methods for AI regeneration enhancement",
+          "AI creation at specific positions with advanced capabilities",
         ],
       );
 
