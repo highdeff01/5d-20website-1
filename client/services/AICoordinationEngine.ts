@@ -828,7 +828,7 @@ class AICoordinationEngine {
     if (originalSelector.includes(":nth-child")) {
       // Try without nth-child
       const baseSelector = originalSelector.replace(/:nth-child\(\d+\)/, "");
-      if (document.querySelectorAll(baseSelector).length > 0) {
+      if (safeQuerySelectorAll(baseSelector).length > 0) {
         return baseSelector;
       }
     }
@@ -844,7 +844,7 @@ class AICoordinationEngine {
       ];
 
       for (const alt of alternatives) {
-        if (document.querySelectorAll(alt).length > 0) {
+        if (safeQuerySelectorAll(alt).length > 0) {
           return alt;
         }
       }
@@ -860,7 +860,7 @@ class AICoordinationEngine {
       ];
 
       for (const alt of alternatives) {
-        if (document.querySelectorAll(alt).length > 0) {
+        if (safeQuerySelectorAll(alt).length > 0) {
           return alt;
         }
       }
