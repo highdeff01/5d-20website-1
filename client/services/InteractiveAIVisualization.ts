@@ -1563,6 +1563,450 @@ export class InteractiveAIVisualization {
     return null;
   }
 
+  private applyDragConstraints(
+    position: Position3D,
+    constraints: DragConstraint[],
+  ): Position3D {
+    let constrainedPosition = { ...position };
+
+    constraints.forEach((constraint) => {
+      switch (constraint.type) {
+        case "boundary":
+          // Keep within canvas boundaries
+          constrainedPosition.x = Math.max(
+            0,
+            Math.min(this.canvas3D.width, constrainedPosition.x),
+          );
+          constrainedPosition.y = Math.max(
+            0,
+            Math.min(this.canvas3D.height, constrainedPosition.y),
+          );
+          break;
+        case "axis":
+          // Lock to specific axis if needed
+          if (constraint.parameters?.lock_x) constrainedPosition.x = position.x;
+          if (constraint.parameters?.lock_y) constrainedPosition.y = position.y;
+          break;
+      }
+    });
+
+    return constrainedPosition;
+  }
+
+  private avoidCollisions(
+    position: Position3D,
+    collisionDetection: any,
+  ): Position3D {
+    if (!collisionDetection.enabled) return position;
+
+    let safePosition = { ...position };
+    const checkRadius = collisionDetection.check_radius || 50;
+
+    // Check collision with other AIs
+    for (const [otherId, otherEntity] of this.state.ai_entities) {
+      const otherPos = this.worldToScreen(otherEntity.position_3d);
+      const distance = Math.sqrt(
+        Math.pow(safePosition.x - otherPos.x, 2) +
+          Math.pow(safePosition.y - otherPos.y, 2),
+      );
+
+      if (distance < checkRadius) {
+        // Move away from collision
+        const dx = safePosition.x - otherPos.x;
+        const dy = safePosition.y - otherPos.y;
+        const pushDistance = checkRadius - distance;
+
+        if (distance > 0) {
+          safePosition.x += (dx / distance) * pushDistance;
+          safePosition.y += (dy / distance) * pushDistance;
+        }
+      }
+    }
+
+    return safePosition;
+  }
+
+  private applySnapTargets(
+    position: Position3D,
+    snapTargets: SnapTarget[],
+  ): Position3D {
+    let snappedPosition = { ...position };
+
+    snapTargets.forEach((target) => {
+      const distance = Math.sqrt(
+        Math.pow(position.x - target.position.x, 2) +
+          Math.pow(position.y - target.position.y, 2),
+      );
+
+      if (distance < target.snap_distance) {
+        // Apply snap with strength
+        const snapStrength = target.snap_strength;
+        snappedPosition.x =
+          position.x + (target.position.x - position.x) * snapStrength;
+        snappedPosition.y =
+          position.y + (target.position.y - position.y) * snapStrength;
+      }
+    });
+
+    return snappedPosition;
+  }
+
+  private addToMovementTrail(
+    entity: VisualAIEntity,
+    position: Position3D,
+  ): void {
+    if (!entity.movement_trail.enabled) return;
+
+    const trailPoint: TrailPoint = {
+      position: { ...position },
+      timestamp: new Date(),
+      velocity: { x: 0, y: 0, z: 0 }, // Would calculate from previous positions
+      opacity: 1.0,
+      size: 1.0,
+    };
+
+    entity.movement_trail.trail_points.push(trailPoint);
+
+    // Keep only max points
+    if (
+      entity.movement_trail.trail_points.length >
+      entity.movement_trail.max_points
+    ) {
+      entity.movement_trail.trail_points.shift();
+    }
+  }
+
+  private detectControlHit(position: Position3D): InteractiveControl | null {
+    return (
+      this.state.interactive_controls.find((control) => {
+        return (
+          position.x >= control.position.x &&
+          position.x <= control.position.x + control.size.width &&
+          position.y >= control.position.y &&
+          position.y <= control.position.y + control.size.height
+        );
+      }) || null
+    );
+  }
+
+  private executeControlFunction(control: InteractiveControl): void {
+    console.log(`🎮 Executing control function: ${control.function}`);
+
+    switch (control.function) {
+      case "switch_view_mode":
+        this.switchViewMode();
+        break;
+      case "zoom_in":
+        this.adjustZoom(1.2);
+        break;
+      case "zoom_out":
+        this.adjustZoom(0.8);
+        break;
+      case "adjust_ai_speed":
+        this.adjustAISpeed(control.parameters.current);
+        break;
+      case "toggle_visualization_option":
+        this.toggleVisualizationOption(control.parameters.option);
+        break;
+      case "emergency_stop_all_ais":
+        this.emergencyStopAllAIs();
+        break;
+    }
+  }
+
+  private switchViewMode(): void {
+    const modes: ("3d" | "5d" | "overlay" | "height_perspective")[] = [
+      "3d",
+      "5d",
+      "overlay",
+      "height_perspective",
+    ];
+    const currentIndex = modes.indexOf(this.state.view_mode);
+    const nextIndex = (currentIndex + 1) % modes.length;
+    this.state.view_mode = modes[nextIndex];
+
+    // Update control text
+    const control = this.state.interactive_controls.find(
+      (c) => c.id === "view_mode_selector",
+    );
+    if (control) {
+      control.visual_state.text = `${this.state.view_mode.toUpperCase()} View`;
+    }
+
+    console.log(`🎮 Switched to ${this.state.view_mode} view mode`);
+  }
+
+  private adjustZoom(factor: number): void {
+    // Zoom adjustment implementation
+    console.log(`🔍 Zoom adjusted by factor: ${factor}`);
+  }
+
+  private adjustAISpeed(speed: number): void {
+    // AI speed adjustment implementation
+    console.log(`⚡ AI speed adjusted to: ${speed}`);
+  }
+
+  private toggleVisualizationOption(option: string): void {
+    const control = this.state.interactive_controls.find(
+      (c) => c.id === option,
+    );
+    if (control) {
+      const enabled = !control.parameters.enabled;
+      control.parameters.enabled = enabled;
+      control.visual_state.background = enabled
+        ? { r: 0, g: 150, b: 0, a: 0.8 }
+        : { r: 100, g: 100, b: 100, a: 0.8 };
+
+      console.log(`🔧 ${option} ${enabled ? "enabled" : "disabled"}`);
+    }
+  }
+
+  private emergencyStopAllAIs(): void {
+    if (confirm("Are you sure you want to stop all AIs?")) {
+      this.state.ai_entities.forEach((entity) => {
+        entity.status_indicators.push({
+          status: "STOPPED",
+          color: "rgba(255, 0, 0, 1.0)",
+          icon_color: "rgba(255, 0, 0, 1.0)",
+        });
+      });
+      console.log("🚨 Emergency stop activated for all AIs");
+    }
+  }
+
+  private updateHoverStates(position: Position3D): void {
+    // Update hover states for entities and controls
+    this.state.ai_entities.forEach((entity) => {
+      const screenPos = this.worldToScreen(entity.position_3d);
+      const distance = Math.sqrt(
+        Math.pow(position.x - screenPos.x, 2) +
+          Math.pow(position.y - screenPos.y, 2),
+      );
+
+      entity.drag_handle.hover_state = distance < entity.interaction_radius;
+    });
+
+    // Update control hover states
+    this.state.interactive_controls.forEach((control) => {
+      const isHovered =
+        position.x >= control.position.x &&
+        position.x <= control.position.x + control.size.width &&
+        position.y >= control.position.y &&
+        position.y <= control.position.y + control.size.height;
+
+      // Update hover visual state if needed
+      if (isHovered && control.visual_state.hover_effect) {
+        // Apply hover effect
+      }
+    });
+  }
+
+  private handleTouchStart(event: TouchEvent): void {
+    event.preventDefault();
+    if (event.touches.length === 1) {
+      const touch = event.touches[0];
+      const mouseEvent = new MouseEvent("mousedown", {
+        clientX: touch.clientX,
+        clientY: touch.clientY,
+      });
+      this.handleMouseDown(mouseEvent);
+    }
+  }
+
+  private handleTouchMove(event: TouchEvent): void {
+    event.preventDefault();
+    if (event.touches.length === 1) {
+      const touch = event.touches[0];
+      const mouseEvent = new MouseEvent("mousemove", {
+        clientX: touch.clientX,
+        clientY: touch.clientY,
+      });
+      this.handleMouseMove(mouseEvent);
+    }
+  }
+
+  private handleTouchEnd(event: TouchEvent): void {
+    event.preventDefault();
+    const mouseEvent = new MouseEvent("mouseup", {
+      clientX: 0,
+      clientY: 0,
+    });
+    this.handleMouseUp(mouseEvent);
+  }
+
+  private handleKeyDown(event: KeyboardEvent): void {
+    switch (event.key) {
+      case "Escape":
+        if (this.dragState.active) {
+          this.dragState = { active: false, target: null };
+        }
+        break;
+      case "1":
+        this.setViewMode("3d");
+        break;
+      case "2":
+        this.setViewMode("5d");
+        break;
+      case "3":
+        this.setViewMode("overlay");
+        break;
+      case "4":
+        this.setViewMode("height_perspective");
+        break;
+    }
+  }
+
+  private handleMouseWheel(event: WheelEvent): void {
+    event.preventDefault();
+    const zoomFactor = event.deltaY > 0 ? 0.9 : 1.1;
+    this.adjustZoom(zoomFactor);
+  }
+
+  private renderAIConnections(): void {
+    if (!this.context3D) return;
+
+    const ctx = this.context3D;
+
+    // Render connections between AIs
+    this.state.ai_entities.forEach((entity) => {
+      entity.connection_lines.forEach((connection) => {
+        const targetEntity = this.state.ai_entities.get(connection.target_id);
+        if (targetEntity) {
+          const startPos = this.worldToScreen(entity.position_3d);
+          const endPos = this.worldToScreen(targetEntity.position_3d);
+
+          ctx.strokeStyle = `rgba(${connection.color.r}, ${connection.color.g}, ${connection.color.b}, ${connection.opacity})`;
+          ctx.lineWidth = connection.width || 2;
+
+          ctx.beginPath();
+          ctx.moveTo(startPos.x, startPos.y);
+          ctx.lineTo(endPos.x, endPos.y);
+          ctx.stroke();
+        }
+      });
+    });
+  }
+
+  private renderMazeVisualization(maze: MazeVisualization): void {
+    if (!this.context3D) return;
+
+    const ctx = this.context3D;
+
+    // Render maze projection for AI
+    const entity = this.state.ai_entities.get(maze.ai_id);
+    if (!entity) return;
+
+    const centerPos = this.worldToScreen(entity.position_3d);
+
+    // Draw projection area
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.3)";
+    ctx.lineWidth = 1;
+    ctx.strokeRect(
+      centerPos.x - maze.maze_projection.projection_area.width / 2,
+      centerPos.y - maze.maze_projection.projection_area.height / 2,
+      maze.maze_projection.projection_area.width,
+      maze.maze_projection.projection_area.height,
+    );
+
+    // Render obstacles
+    maze.obstacle_visualization.forEach((obstacle) => {
+      const obstaclePos = this.worldToScreen(obstacle.position);
+      const dangerColor =
+        obstacle.danger_level === "critical"
+          ? "rgba(255, 0, 0, 0.8)"
+          : obstacle.danger_level === "high"
+            ? "rgba(255, 100, 0, 0.6)"
+            : obstacle.danger_level === "medium"
+              ? "rgba(255, 255, 0, 0.4)"
+              : "rgba(100, 255, 100, 0.3)";
+
+      ctx.fillStyle = dangerColor;
+      ctx.fillRect(obstaclePos.x - 5, obstaclePos.y - 5, 10, 10);
+    });
+
+    // Render path options
+    maze.path_options.forEach((path) => {
+      ctx.strokeStyle =
+        path.path_type === "optimal"
+          ? "rgba(0, 255, 0, 0.8)"
+          : path.path_type === "alternative"
+            ? "rgba(0, 0, 255, 0.6)"
+            : "rgba(255, 255, 0, 0.4)";
+      ctx.lineWidth = 2;
+
+      if (path.waypoints.length > 1) {
+        ctx.beginPath();
+        const firstWaypoint = this.worldToScreen(path.waypoints[0]);
+        ctx.moveTo(firstWaypoint.x, firstWaypoint.y);
+
+        for (let i = 1; i < path.waypoints.length; i++) {
+          const waypoint = this.worldToScreen(path.waypoints[i]);
+          ctx.lineTo(waypoint.x, waypoint.y);
+        }
+        ctx.stroke();
+      }
+    });
+  }
+
+  private renderTrafficFlow(traffic: TrafficFlow): void {
+    if (!this.context3D) return;
+
+    const ctx = this.context3D;
+
+    // Render traffic flow visualization
+    const entity = this.state.ai_entities.get(traffic.ai_id);
+    if (!entity) return;
+
+    const startPos = this.worldToScreen(entity.position_3d);
+
+    // Draw traffic flow indicator
+    const flowLength = 50 * traffic.intensity;
+    const endX = startPos.x + traffic.direction.x * flowLength;
+    const endY = startPos.y + traffic.direction.y * flowLength;
+
+    const flowColor =
+      traffic.flow_type === "incoming"
+        ? "rgba(255, 0, 0, 0.6)"
+        : traffic.flow_type === "outgoing"
+          ? "rgba(0, 255, 0, 0.6)"
+          : "rgba(0, 0, 255, 0.6)";
+
+    ctx.strokeStyle = flowColor;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(startPos.x, startPos.y);
+    ctx.lineTo(endX, endY);
+    ctx.stroke();
+
+    // Draw arrow head
+    const angle = Math.atan2(traffic.direction.y, traffic.direction.x);
+    const arrowLength = 10;
+
+    ctx.beginPath();
+    ctx.moveTo(endX, endY);
+    ctx.lineTo(
+      endX - arrowLength * Math.cos(angle - Math.PI / 6),
+      endY - arrowLength * Math.sin(angle - Math.PI / 6),
+    );
+    ctx.moveTo(endX, endY);
+    ctx.lineTo(
+      endX - arrowLength * Math.cos(angle + Math.PI / 6),
+      endY - arrowLength * Math.sin(angle + Math.PI / 6),
+    );
+    ctx.stroke();
+  }
+
+  private updateAnimations(): void {
+    // Update any running animations
+    this.state.ai_entities.forEach((entity) => {
+      if (entity.visual_representation.animation.enabled) {
+        // Update animation state
+        const animation = entity.visual_representation.animation;
+        // Animation logic would be implemented here
+      }
+    });
+  }
+
   // Additional helper methods would be implemented here...
 }
 
