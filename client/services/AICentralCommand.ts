@@ -1025,6 +1025,22 @@ class AICentralCommand {
       "🔄 AICentralCommand: Legacy initialize called (already running)",
     );
   }
+
+  // Legacy compatibility method for database logging
+  async logToDatabase(logData: any): Promise<void> {
+    try {
+      // Convert to our update system
+      this.sendMainAIUpdate({
+        type: "system-status",
+        message: `Database log from ${logData.agentId || "unknown"}: ${logData.type}`,
+        priority: "low",
+        data: logData,
+        source: logData.agentId || "legacy-service",
+      });
+    } catch (error) {
+      console.error("Legacy database logging error:", error);
+    }
+  }
 }
 
 // Export both instance and class for compatibility
