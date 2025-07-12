@@ -245,6 +245,31 @@ class AICentralCommand {
     }
   }
 
+  private saveScreenshotToDatabase(analysis: ScreenshotAnalysis): void {
+    try {
+      // Save to localStorage for persistence and other AIs to access
+      const existingScreenshots = JSON.parse(
+        localStorage.getItem("ai_screenshots") || "[]",
+      );
+      existingScreenshots.push(analysis);
+
+      // Keep only last 50 screenshots to prevent storage bloat
+      if (existingScreenshots.length > 50) {
+        existingScreenshots.splice(0, existingScreenshots.length - 50);
+      }
+
+      localStorage.setItem(
+        "ai_screenshots",
+        JSON.stringify(existingScreenshots),
+      );
+      console.log(
+        `💾 Screenshot analysis saved to database (ID: ${analysis.id})`,
+      );
+    } catch (error) {
+      console.warn("Failed to save screenshot to database:", error);
+    }
+  }
+
   private async analyzeScreenshot(
     imageData: string,
   ): Promise<ScreenshotAnalysis> {
