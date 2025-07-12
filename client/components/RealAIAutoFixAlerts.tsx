@@ -1826,7 +1826,7 @@ const RealAIAutoFixAlerts: React.FC = () => {
       </div>
 
       <Tabs value={activeTab} onValueChange={setActiveTab} className="flex-1">
-        <TabsList className="grid w-full grid-cols-7 p-1 bg-gray-50">
+        <TabsList className="grid w-full grid-cols-8 p-1 bg-gray-50">
           <TabsTrigger
             value="dashboard"
             className="text-xs data-[state=active]:bg-white"
