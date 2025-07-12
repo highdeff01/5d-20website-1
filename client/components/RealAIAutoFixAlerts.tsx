@@ -700,8 +700,20 @@ const RealAIAutoFixAlerts: React.FC = () => {
                           variant="ghost"
                           onClick={() => handleCancelTask(task.id)}
                           className="h-6 w-6 p-0"
+                          title="Cancel Task"
                         >
                           <X className="h-3 w-3" />
+                        </Button>
+                      )}
+                      {task.status === "failed" && (
+                        <Button
+                          size="sm"
+                          variant="ghost"
+                          onClick={() => handleRetryTask(task.id)}
+                          className="h-6 w-6 p-0 text-blue-600 hover:text-blue-800"
+                          title="Retry Task"
+                        >
+                          <RefreshCw className="h-3 w-3" />
                         </Button>
                       )}
                     </div>
