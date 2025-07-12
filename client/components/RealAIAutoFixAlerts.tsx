@@ -1972,8 +1972,15 @@ const RealAIAutoFixAlerts: React.FC = () => {
                         className={`text-xs ${getTaskStatusColor(task.status)}`}
                       >
                         {getTaskStatusIcon(task.status)}
-                        <span className="ml-1">{task.status}</span>
+                        <span className="ml-1">
+                          {getTaskStatusDisplay(task.status)}
+                        </span>
                       </Badge>
+                      {task.status === "in_progress" && (
+                        <div className="text-xs text-blue-600 mt-1">
+                          Stage: {getCurrentWorkflowStage(task)}
+                        </div>
+                      )}
                       {task.status === "in_progress" && (
                         <Button
                           size="sm"
