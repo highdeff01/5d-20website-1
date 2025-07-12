@@ -707,10 +707,15 @@ class PatternRecognitionAIService {
   }
 
   private calculateTextSimilarity(text1: string, text2: string): number {
-    if (text1 === text2) return 1;
+    // Ensure both parameters are strings
+    const str1 = typeof text1 === "string" ? text1 : String(text1 || "");
+    const str2 = typeof text2 === "string" ? text2 : String(text2 || "");
 
-    const words1 = text1.toLowerCase().split(" ");
-    const words2 = text2.toLowerCase().split(" ");
+    if (str1 === str2) return 1;
+    if (!str1 || !str2) return 0;
+
+    const words1 = str1.toLowerCase().split(" ");
+    const words2 = str2.toLowerCase().split(" ");
 
     let matches = 0;
     words1.forEach((word1) => {
