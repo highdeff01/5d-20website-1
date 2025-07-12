@@ -1757,20 +1757,58 @@ const RealAIAutoFixAlerts: React.FC = () => {
                           size="sm"
                           variant="outline"
                           onClick={async () => {
+                            // Capture screenshot and OCR for AI analysis
+                            const screenshot = await capturePageScreenshot();
+                            const ocrData = await performPageOCR();
+
                             await AICoordinationEngine.submitTask({
                               title: `Fix: ${alert.title}`,
-                              description: alert.description,
+                              description: `${alert.description}\n\nVisual Context: Screenshot captured\nOCR Analysis: ${ocrData.slice(0, 200)}...`,
                               type: "minor",
                               category: "fix",
                               priority:
                                 alert.severity === "high" ? "high" : "medium",
                               targetPage: window.location.pathname,
                               targetElement: alert.element,
-                              requirements: [alert.suggestion],
-                              successCriteria: [`${alert.title} resolved`],
-                              requesterId: "alert-auto-fix",
-                              metadata: { alert: alert },
+                              requirements: [
+                                alert.suggestion,
+                                "Analyze screenshot for visual context",
+                                "Use OCR data for text verification",
+                                "Collaborate with other AIs for comprehensive solution",
+                                "Return visual analysis and suggestions",
+                              ],
+                              successCriteria: [
+                                `${alert.title} resolved`,
+                                "Visual verification completed",
+                                "Solution tested and confirmed",
+                                "Other AIs notified of fix",
+                              ],
+                              requesterId: "alert-auto-fix-enhanced",
+                              metadata: {
+                                alert: alert,
+                                screenshot: screenshot,
+                                ocrData: ocrData,
+                                visualAnalysis: true,
+                                enhancedMode: true,
+                                timestamp: new Date().toISOString(),
+                              },
                             });
+
+                            // Notify other AIs about the screenshot and analysis
+                            setAiSuggestions((prev) => [
+                              ...prev,
+                              {
+                                id: `visual_fix_${Date.now()}`,
+                                type: "system_suggestion",
+                                source: "visual_analysis_ai",
+                                message: `Visual fix initiated for "${alert.title}". Screenshot and OCR data available for AI collaboration.`,
+                                data: { screenshot, ocrData, alert },
+                                priority:
+                                  alert.severity === "high" ? "high" : "medium",
+                                timestamp: new Date().toISOString(),
+                              },
+                            ]);
+
                             loadData();
                           }}
                           className="h-6 w-6 p-0"
