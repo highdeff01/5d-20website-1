@@ -197,4 +197,12 @@ const App = () => (
   </QueryClientProvider>
 );
 
-createRoot(document.getElementById("root")!).render(<App />);
+// Prevent duplicate createRoot calls in development mode
+const container = document.getElementById("root")!;
+const rootElement = container as any;
+
+if (!rootElement._reactRoot) {
+  rootElement._reactRoot = createRoot(container);
+}
+
+rootElement._reactRoot.render(<App />);
