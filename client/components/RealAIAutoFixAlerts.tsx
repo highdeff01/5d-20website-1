@@ -1508,7 +1508,7 @@ const RealAIAutoFixAlerts: React.FC = () => {
     images.forEach((img, index) => {
       if (!img.alt) {
         alerts.push({
-          id: `missing_alt_${index}`,
+          id: `missing_alt_${index}_${performance.now()}`,
           type: "accessibility",
           severity: "medium",
           title: "Missing Alt Text",
