@@ -40,6 +40,10 @@ import AICentralCommand, {
   MainAIUpdate,
   ScreenshotAnalysis,
 } from "../services/AICentralCommand";
+import EnhancedScreenshotService, {
+  ErrorScreenshot,
+  SolutionPreview,
+} from "../services/EnhancedScreenshotService";
 
 const RealAIAutoFixAlerts: React.FC = () => {
   const [isVisible, setIsVisible] = useState(true);
