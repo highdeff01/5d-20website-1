@@ -1095,11 +1095,16 @@ class PatternRecognitionAIService {
 
     // Compare text
     if (elementData.text && pattern.features.text) {
-      const textSim = this.calculateTextSimilarity(
-        elementData.text,
-        pattern.features.text,
-      );
-      similarity += textSim * 0.3;
+      try {
+        const textSim = this.calculateTextSimilarity(
+          elementData.text,
+          pattern.features.text,
+        );
+        similarity += textSim * 0.3;
+      } catch (error) {
+        console.warn("Element text similarity calculation failed:", error);
+        // Skip text similarity if it fails
+      }
     }
 
     return similarity;
