@@ -356,7 +356,7 @@ class AITaskDatabase {
     this.logTaskAction(taskId, "started", "Task execution started");
     this.scheduleSave();
 
-    console.log(`🚀 AITaskDB: Started task ${taskId}`);
+    console.log(`��� AITaskDB: Started task ${taskId}`);
     return true;
   }
 
@@ -981,7 +981,7 @@ class AITaskDatabase {
           tags: [],
         };
 
-        this.tasks.set(key, minimalTask as any);
+        this.tasks.set(key, enterpriseTask as any);
       });
 
       // Keep only 5 essential methods
