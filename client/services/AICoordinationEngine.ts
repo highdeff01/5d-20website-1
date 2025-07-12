@@ -27,6 +27,26 @@ export interface TaskRequest {
   requesterId?: string;
 }
 
+// Utility function to safely handle querySelectorAll with invalid selectors
+function safeQuerySelectorAll(selector: string): NodeListOf<Element> {
+  try {
+    return document.querySelectorAll(selector);
+  } catch (error) {
+    console.warn(`Invalid CSS selector: ${selector}`, error);
+    // Try to escape colons in ID selectors
+    if (selector.includes(":") && selector.startsWith("#")) {
+      try {
+        const escapedSelector = selector.replace(/:/g, "\\:");
+        return document.querySelectorAll(escapedSelector);
+      } catch (escapeError) {
+        console.warn(`Failed to escape selector: ${selector}`, escapeError);
+      }
+    }
+    // Return empty NodeList for invalid selectors
+    return document.querySelectorAll("non-existent-element-12345");
+  }
+}
+
 export interface ExecutionResult {
   success: boolean;
   result?: string;
