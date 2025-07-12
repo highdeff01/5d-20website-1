@@ -139,11 +139,23 @@ const RealAIAutoFixAlerts: React.FC = () => {
     }
   };
 
+  const loadEnhancedData = () => {
+    try {
+      const screenshots = EnhancedScreenshotService.getErrorScreenshots();
+      const previews = EnhancedScreenshotService.getSolutionPreviews();
+      setErrorScreenshots(screenshots);
+      setSolutionPreviews(previews);
+    } catch (error) {
+      console.error("Failed to load enhanced screenshot data:", error);
+    }
+  };
+
   const forceRefreshAllTabs = async () => {
     try {
       console.log("🔄 Force refreshing all tabs data...");
       await loadData();
       await loadCentralData();
+      loadEnhancedData();
 
       // Trigger a custom event for other components to listen to
       window.dispatchEvent(
