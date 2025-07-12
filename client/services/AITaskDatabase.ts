@@ -868,8 +868,9 @@ class AITaskDatabase {
 
   private cleanupOldData(): void {
     try {
-      // Keep only last 15 tasks
-      if (this.tasks.size > 15) {
+      // Enterprise-level data management - only cleanup if absolutely necessary
+      // Keep up to 1000 tasks for AI learning and strategy formation
+      if (this.tasks.size > 1000) {
         const taskArray = Array.from(this.tasks.entries());
         const sortedTasks = taskArray.sort(
           ([, a], [, b]) =>
@@ -877,24 +878,17 @@ class AITaskDatabase {
         );
 
         this.tasks.clear();
-        sortedTasks.slice(0, 15).forEach(([key, task]) => {
-          // Clean up task data
-          task.researchFindings = task.researchFindings.slice(0, 3);
-          task.strategies = task.strategies.slice(0, 2);
-          task.logs = task.logs.slice(-5);
-          task.executionPlan = task.executionPlan.slice(0, 3);
-          task.codeSnippets = task.codeSnippets.slice(0, 2);
-          task.attempts = task.attempts.slice(-2);
-
+        sortedTasks.slice(0, 1000).forEach(([key, task]) => {
+          // Keep all data for AI learning - no cleanup
           this.tasks.set(key, task);
         });
       }
 
-      // Limit methods
-      if (this.methods.size > 30) {
+      // Keep up to 500 methods for comprehensive AI knowledge base
+      if (this.methods.size > 500) {
         const methodArray = Array.from(this.methods.entries());
         this.methods.clear();
-        methodArray.slice(0, 30).forEach(([key, method]) => {
+        methodArray.slice(0, 500).forEach(([key, method]) => {
           this.methods.set(key, method);
         });
       }
@@ -905,7 +899,7 @@ class AITaskDatabase {
 
   private aggressiveCleanup(): void {
     try {
-      // Keep only last 5 tasks
+      // Enterprise mode: Keep last 100 tasks with reduced data
       const taskArray = Array.from(this.tasks.entries());
       const sortedTasks = taskArray.sort(
         ([, a], [, b]) =>
@@ -913,27 +907,28 @@ class AITaskDatabase {
       );
 
       this.tasks.clear();
-      sortedTasks.slice(0, 5).forEach(([key, task]) => {
-        // Strip down to minimal data
-        task.researchFindings = [];
-        task.strategies = task.strategies.slice(0, 1);
-        task.logs = task.logs.slice(-2);
-        task.executionPlan = task.executionPlan.slice(0, 1);
-        task.codeSnippets = [];
-        task.attempts = task.attempts.slice(-1);
-        task.metadata = {};
+      sortedTasks.slice(0, 100).forEach(([key, task]) => {
+        // Keep essential data for AI learning
+        task.researchFindings = task.researchFindings.slice(0, 10);
+        task.strategies = task.strategies.slice(0, 5);
+        task.logs = task.logs.slice(-20);
+        task.executionPlan = task.executionPlan.slice(0, 10);
+        task.codeSnippets = task.codeSnippets.slice(0, 5);
+        task.attempts = task.attempts.slice(-5);
 
         this.tasks.set(key, task);
       });
 
-      // Keep only 10 methods
-      const methodArray = Array.from(this.methods.entries());
+      // Keep 100 most used methods
+      const methodArray = Array.from(this.methods.values()).sort(
+        (a, b) => b.usageCount - a.usageCount,
+      );
       this.methods.clear();
-      methodArray.slice(0, 10).forEach(([key, method]) => {
-        this.methods.set(key, method);
+      methodArray.slice(0, 100).forEach((method) => {
+        this.methods.set(method.id, method);
       });
 
-      console.log("🧹 Aggressive cleanup completed");
+      console.log("🧹 Aggressive cleanup completed - Enterprise mode");
 
       // Try to save again
       setTimeout(() => this.saveDatabase(), 1000);
@@ -944,7 +939,7 @@ class AITaskDatabase {
 
   private emergencyCleanup(): void {
     try {
-      // Keep only last 3 tasks with minimal data
+      // Keep last 50 tasks with core data for enterprise continuity
       const taskArray = Array.from(this.tasks.entries());
       const sortedTasks = taskArray.sort(
         ([, a], [, b]) =>
@@ -952,8 +947,8 @@ class AITaskDatabase {
       );
 
       this.tasks.clear();
-      sortedTasks.slice(0, 3).forEach(([key, task]) => {
-        const minimalTask = {
+      sortedTasks.slice(0, 50).forEach(([key, task]) => {
+        const enterpriseTask = {
           id: task.id,
           title: task.title,
           status: task.status,
@@ -961,18 +956,18 @@ class AITaskDatabase {
           category: task.category,
           createdAt: task.createdAt,
           completedAt: task.completedAt,
-          // Remove all heavy data
-          researchFindings: [],
-          strategies: [],
-          logs: [],
-          executionPlan: [],
-          codeSnippets: [],
-          attempts: [],
-          metadata: {},
-          // Keep essential fields
-          description: task.description.substring(0, 100),
-          requirements: task.requirements.slice(0, 2),
-          successCriteria: task.successCriteria.slice(0, 2),
+          // Keep essential data for AI learning
+          researchFindings: task.researchFindings.slice(0, 3),
+          strategies: task.strategies.slice(0, 2),
+          logs: task.logs.slice(-10),
+          executionPlan: task.executionPlan.slice(0, 5),
+          codeSnippets: task.codeSnippets.slice(0, 2),
+          attempts: task.attempts.slice(-3),
+          metadata: task.metadata,
+          // Keep full essential fields
+          description: task.description,
+          requirements: task.requirements,
+          successCriteria: task.successCriteria,
           assignedTo: task.assignedTo,
           type: task.type,
           targetPage: task.targetPage,
