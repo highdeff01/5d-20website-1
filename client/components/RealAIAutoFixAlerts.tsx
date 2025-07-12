@@ -675,6 +675,195 @@ const RealAIAutoFixAlerts: React.FC = () => {
             ))}
           </TabsContent>
 
+          {/* Monitor Tab */}
+          <TabsContent value="monitor" className="p-4 space-y-4">
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="font-semibold text-sm">Visual Monitoring</h3>
+              <div className="flex items-center gap-2">
+                <Button
+                  size="sm"
+                  variant="outline"
+                  onClick={async () => {
+                    const screenshot =
+                      await AICentralCommand.forceScreenshotAnalysis();
+                    setLatestScreenshot(screenshot);
+                  }}
+                  className="text-xs"
+                >
+                  <Camera className="h-3 w-3 mr-1" />
+                  Capture
+                </Button>
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  onClick={() =>
+                    AICentralCommand.toggleOCR(!centralStatus?.ocrEnabled)
+                  }
+                  className="text-xs"
+                >
+                  OCR: {centralStatus?.ocrEnabled ? "ON" : "OFF"}
+                </Button>
+              </div>
+            </div>
+
+            {/* Latest Screenshot Analysis */}
+            {latestScreenshot && (
+              <Card>
+                <CardHeader className="pb-2">
+                  <CardTitle className="text-sm flex items-center gap-2">
+                    <Camera className="h-4 w-4" />
+                    Latest Analysis
+                    <Badge variant="outline" className="text-xs">
+                      {new Date(
+                        latestScreenshot.timestamp,
+                      ).toLocaleTimeString()}
+                    </Badge>
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-3">
+                  {/* Screenshot thumbnail */}
+                  {latestScreenshot.imageData && (
+                    <div className="text-center">
+                      <img
+                        src={latestScreenshot.imageData}
+                        alt="Page screenshot"
+                        className="max-w-full h-20 object-contain border rounded"
+                      />
+                    </div>
+                  )}
+
+                  {/* OCR Text */}
+                  {latestScreenshot.ocrText && (
+                    <div>
+                      <p className="text-xs font-medium mb-1">
+                        Extracted Text:
+                      </p>
+                      <div className="text-xs bg-gray-50 p-2 rounded max-h-16 overflow-y-auto">
+                        {latestScreenshot.ocrText.substring(0, 200)}
+                        {latestScreenshot.ocrText.length > 200 && "..."}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Detected Issues */}
+                  <div>
+                    <p className="text-xs font-medium mb-2">
+                      Detected Issues ({latestScreenshot.detectedIssues.length})
+                    </p>
+                    {latestScreenshot.detectedIssues.length === 0 ? (
+                      <div className="text-xs text-green-600 flex items-center gap-1">
+                        <CheckCircle className="h-3 w-3" />
+                        No issues detected
+                      </div>
+                    ) : (
+                      <div className="space-y-2">
+                        {latestScreenshot.detectedIssues
+                          .slice(0, 3)
+                          .map((issue, index) => (
+                            <div
+                              key={index}
+                              className="p-2 border rounded text-xs"
+                            >
+                              <div className="flex items-center gap-2 mb-1">
+                                <Badge
+                                  variant="outline"
+                                  className={`text-xs ${
+                                    issue.severity === "critical"
+                                      ? "text-red-700 border-red-300"
+                                      : issue.severity === "high"
+                                        ? "text-orange-700 border-orange-300"
+                                        : issue.severity === "medium"
+                                          ? "text-yellow-700 border-yellow-300"
+                                          : "text-gray-700 border-gray-300"
+                                  }`}
+                                >
+                                  {issue.type}
+                                </Badge>
+                                <Badge
+                                  variant={
+                                    issue.autoFixable ? "default" : "secondary"
+                                  }
+                                  className="text-xs"
+                                >
+                                  {issue.autoFixable
+                                    ? "Auto-fixable"
+                                    : "Manual"}
+                                </Badge>
+                              </div>
+                              <p className="font-medium">{issue.description}</p>
+                              <p className="text-gray-600">
+                                Element: {issue.element}
+                              </p>
+                              <p className="text-blue-600">
+                                Fix: {issue.suggestedFix}
+                              </p>
+                            </div>
+                          ))}
+                        {latestScreenshot.detectedIssues.length > 3 && (
+                          <p className="text-xs text-gray-500">
+                            +{latestScreenshot.detectedIssues.length - 3} more
+                            issues
+                          </p>
+                        )}
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Analysis Confidence */}
+                  <div className="flex items-center justify-between text-xs">
+                    <span>Analysis Confidence:</span>
+                    <div className="flex items-center gap-1">
+                      <div className="w-16 h-2 bg-gray-200 rounded">
+                        <div
+                          className="h-full bg-blue-500 rounded"
+                          style={{
+                            width: `${latestScreenshot.confidence * 100}%`,
+                          }}
+                        />
+                      </div>
+                      <span className="font-medium">
+                        {Math.round(latestScreenshot.confidence * 100)}%
+                      </span>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            )}
+
+            {/* Screenshot History */}
+            <Card>
+              <CardHeader className="pb-2">
+                <CardTitle className="text-sm">
+                  Recent Analysis History
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="text-xs text-gray-600 space-y-1">
+                  <div className="flex justify-between">
+                    <span>Total Screenshots:</span>
+                    <span>{centralStatus?.screenshotQueueLength || 0}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>OCR Processing:</span>
+                    <span
+                      className={
+                        centralStatus?.ocrEnabled
+                          ? "text-green-600"
+                          : "text-gray-500"
+                      }
+                    >
+                      {centralStatus?.ocrEnabled ? "Active" : "Disabled"}
+                    </span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Auto-Detection:</span>
+                    <span className="text-blue-600">Enabled</span>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+
           {/* Create Task Tab */}
           <TabsContent value="create" className="p-4 space-y-3">
             <div className="space-y-3">
