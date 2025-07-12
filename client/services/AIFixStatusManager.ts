@@ -40,7 +40,10 @@ class AIFixStatusManager {
         mutation.addedNodes.forEach((node) => {
           if (node.nodeType === Node.ELEMENT_NODE) {
             const element = node as HTMLElement;
-            this.processNewElements(element);
+            // Additional safety check
+            if (element && typeof element.tagName === "string") {
+              this.processNewElements(element);
+            }
           }
         });
       });
