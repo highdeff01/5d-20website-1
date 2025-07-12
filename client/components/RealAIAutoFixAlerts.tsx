@@ -100,6 +100,16 @@ const RealAIAutoFixAlerts: React.FC = () => {
     }
   };
 
+  const loadCentralData = () => {
+    try {
+      setCentralStatus(AICentralCommand.getSystemStatus());
+      setMainAIUpdates(AICentralCommand.getRecentUpdates(20));
+      setLatestScreenshot(AICentralCommand.getLatestScreenshot());
+    } catch (error) {
+      console.error("Failed to load AI Central Command data:", error);
+    }
+  };
+
   const handleCreateTask = async () => {
     if (!newTaskData.title.trim()) return;
 
