@@ -4043,9 +4043,9 @@ const RealAIAutoFixAlerts: React.FC = () => {
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="max-h-64 overflow-y-auto space-y-3">
-                  {solutionPreviews.slice(0, 3).map((preview) => (
+                  {solutionPreviews.slice(0, 3).map((preview, previewIndex) => (
                     <div
-                      key={preview.id}
+                      key={`${preview.id}-preview-${previewIndex}`}
                       className="border rounded p-3 space-y-2"
                     >
                       <div className="flex items-start gap-3">
