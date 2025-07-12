@@ -1252,6 +1252,71 @@ class AICentralCommand {
     }
   }
 
+  // Legacy compatibility method for registering AI agents
+  async registerAgent(agentData: any): Promise<any> {
+    try {
+      console.log(
+        `🤖 AICentralCommand: Registering agent ${agentData.id || agentData.name || "unknown"}`,
+      );
+
+      // Create agent in task database if it doesn't exist
+      const existingAgent = this.taskDatabase.getAgent(agentData.id);
+
+      if (!existingAgent && agentData.id) {
+        // Register as new agent in the database
+        const newAgent = {
+          id: agentData.id,
+          name: agentData.name || agentData.id,
+          type: agentData.type || "executor",
+          specialties: agentData.specialties || ["general-fixes"],
+          capabilities: agentData.capabilities || [
+            "issue-detection",
+            "auto-fix",
+          ],
+          availability: "available",
+          currentTasks: [],
+          completedTasks: 0,
+          successRate: 0.8,
+          averageTime: 15,
+          lastActive: new Date().toISOString(),
+          performance: {
+            tasksCompleted: 0,
+            tasksSuccessful: 0,
+            averageRating: 4.0,
+            totalTime: 0,
+          },
+          configuration: agentData.configuration || {},
+        };
+
+        // Add to agents map (accessing private property for legacy compatibility)
+        (this.taskDatabase as any).agents.set(agentData.id, newAgent);
+        console.log(`✅ Registered new agent: ${newAgent.name}`);
+      }
+
+      // Send registration update
+      this.sendMainAIUpdate({
+        type: "system-status",
+        message: `AI Agent registered: ${agentData.name || agentData.id}`,
+        priority: "low",
+        data: { agent: agentData },
+        source: "agent-registration",
+      });
+
+      return {
+        success: true,
+        message: "Agent registered successfully",
+        agentId: agentData.id,
+        timestamp: new Date().toISOString(),
+      };
+    } catch (error) {
+      console.error("Legacy agent registration error:", error);
+      return {
+        success: false,
+        error: error.message,
+      };
+    }
+  }
+
   // Legacy compatibility method for other services
   async processCommand(command: any): Promise<any> {
     try {
