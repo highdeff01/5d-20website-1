@@ -3979,52 +3979,54 @@ const RealAIAutoFixAlerts: React.FC = () => {
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="max-h-64 overflow-y-auto space-y-3">
-                  {errorScreenshots.slice(0, 5).map((screenshot) => (
-                    <div
-                      key={screenshot.id}
-                      className="border rounded p-3 space-y-2"
-                    >
-                      <div className="flex items-start gap-3">
-                        <div className="flex-shrink-0">
-                          <img
-                            src={screenshot.croppedImage}
-                            alt={`Error: ${screenshot.errorType}`}
-                            className="w-20 h-16 object-cover rounded border border-red-200"
-                          />
-                          <div className="text-xs text-gray-500 mt-1 text-center">
-                            {new Date(
-                              screenshot.timestamp,
-                            ).toLocaleTimeString()}
-                          </div>
-                        </div>
-                        <div className="flex-1 min-w-0">
-                          <div className="flex items-center justify-between mb-1">
-                            <span className="font-medium text-xs text-gray-900 truncate">
-                              {screenshot.errorType
-                                .replace(/-/g, " ")
-                                .toUpperCase()}
-                            </span>
-                            <Badge variant="destructive" className="text-xs">
-                              Error
-                            </Badge>
-                          </div>
-                          <p className="text-xs text-gray-600 mb-1">
-                            {screenshot.errorDescription}
-                          </p>
-                          {screenshot.ocrText && (
-                            <div className="text-xs bg-gray-50 p-1 rounded mb-1">
-                              <span className="font-medium">OCR:</span>{" "}
-                              {screenshot.ocrText.substring(0, 100)}...
+                  {errorScreenshots
+                    .slice(0, 5)
+                    .map((screenshot, screenshotIndex) => (
+                      <div
+                        key={`${screenshot.id}-error-${screenshotIndex}`}
+                        className="border rounded p-3 space-y-2"
+                      >
+                        <div className="flex items-start gap-3">
+                          <div className="flex-shrink-0">
+                            <img
+                              src={screenshot.croppedImage}
+                              alt={`Error: ${screenshot.errorType}`}
+                              className="w-20 h-16 object-cover rounded border border-red-200"
+                            />
+                            <div className="text-xs text-gray-500 mt-1 text-center">
+                              {new Date(
+                                screenshot.timestamp,
+                              ).toLocaleTimeString()}
                             </div>
-                          )}
-                          <div className="text-xs text-blue-600">
-                            <span className="font-medium">Fix:</span>{" "}
-                            {screenshot.suggestedFix}
+                          </div>
+                          <div className="flex-1 min-w-0">
+                            <div className="flex items-center justify-between mb-1">
+                              <span className="font-medium text-xs text-gray-900 truncate">
+                                {screenshot.errorType
+                                  .replace(/-/g, " ")
+                                  .toUpperCase()}
+                              </span>
+                              <Badge variant="destructive" className="text-xs">
+                                Error
+                              </Badge>
+                            </div>
+                            <p className="text-xs text-gray-600 mb-1">
+                              {screenshot.errorDescription}
+                            </p>
+                            {screenshot.ocrText && (
+                              <div className="text-xs bg-gray-50 p-1 rounded mb-1">
+                                <span className="font-medium">OCR:</span>{" "}
+                                {screenshot.ocrText.substring(0, 100)}...
+                              </div>
+                            )}
+                            <div className="text-xs text-blue-600">
+                              <span className="font-medium">Fix:</span>{" "}
+                              {screenshot.suggestedFix}
+                            </div>
                           </div>
                         </div>
                       </div>
-                    </div>
-                  ))}
+                    ))}
                 </CardContent>
               </Card>
             )}
