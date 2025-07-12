@@ -1061,6 +1061,50 @@ class AICentralCommand {
     }
   }
 
+  // Legacy compatibility method for getting active tasks
+  getActiveTasks(): any[] {
+    try {
+      return this.taskDatabase.getTasksByStatus("in_progress");
+    } catch (error) {
+      console.error(
+        "Error getting active tasks for legacy compatibility:",
+        error,
+      );
+      return [];
+    }
+  }
+
+  // Legacy compatibility method for system status (async version)
+  async getSystemStatus(): Promise<any> {
+    try {
+      return this.getSystemStats();
+    } catch (error) {
+      console.error(
+        "Error getting system status for legacy compatibility:",
+        error,
+      );
+      return {
+        isRunning: false,
+        knowledgeBaseCount: 0,
+        screenshotQueueLength: 0,
+        updateCount: 0,
+        keywordCount: 0,
+        ocrEnabled: false,
+      };
+    }
+  }
+
+  // Legacy compatibility method for event listening
+  addEventListener(
+    event: string,
+    callback: (event: CustomEvent) => void,
+  ): void {
+    // For now, just log that this was called - we can implement real event system later if needed
+    console.log(
+      `📡 AICentralCommand: Legacy event listener registered for ${event}`,
+    );
+  }
+
   // Legacy compatibility method for other services
   async processCommand(command: any): Promise<any> {
     try {
