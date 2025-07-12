@@ -1152,6 +1152,211 @@ const RealAIAutoFixAlerts: React.FC = () => {
                     </Button>
                   </CardContent>
                 </Card>
+
+                {/* Current Alerts with Visual Verification */}
+                <Card className="p-3">
+                  <div className="flex items-center justify-between mb-3">
+                    <h4 className="font-medium text-sm flex items-center">
+                      <Camera className="h-4 w-4 mr-2" />
+                      Active Alerts ({currentAlerts.length})
+                    </h4>
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      onClick={generateCurrentAlerts}
+                      className="text-xs"
+                    >
+                      <RefreshCw className="h-3 w-3 mr-1" />
+                      Scan Page
+                    </Button>
+                  </div>
+
+                  <div className="space-y-2 max-h-48 overflow-y-auto">
+                    {currentAlerts.map((alert) => (
+                      <Card
+                        key={alert.id}
+                        className={`p-2 border-l-4 ${
+                          alert.severity === 'high' ? 'border-l-red-500' :
+                          alert.severity === 'medium' ? 'border-l-yellow-500' :
+                          'border-l-blue-500'
+                        }`}
+                      >
+                        <div className="flex items-start justify-between">
+                          <div className="flex-1">
+                            <div className="flex items-center gap-2 mb-1">
+                              <h5 className="font-medium text-xs">{alert.title}</h5>
+                              <Badge
+                                className={`text-xs ${
+                                  alert.severity === 'high' ? 'bg-red-100 text-red-800' :
+                                  alert.severity === 'medium' ? 'bg-yellow-100 text-yellow-800' :
+                                  'bg-blue-100 text-blue-800'
+                                }`}
+                              >
+                                {alert.severity}
+                              </Badge>
+                              {alert.autoFixable && (
+                                <Badge className="text-xs bg-green-100 text-green-800">
+                                  Auto-fixable
+                                </Badge>
+                              )}
+                            </div>
+                            <p className="text-xs text-gray-600 mb-1">{alert.description}</p>
+                            <p className="text-xs text-blue-600">{alert.suggestion}</p>
+                          </div>
+                          <div className="flex gap-1">
+                            <Button
+                              size="sm"
+                              variant="outline"
+                              onClick={async () => {
+                                await AICoordinationEngine.submitTask({
+                                  title: `Fix: ${alert.title}`,
+                                  description: alert.description,
+                                  type: "minor",
+                                  category: "fix",
+                                  priority: alert.severity === 'high' ? 'high' : 'medium',
+                                  targetPage: window.location.pathname,
+                                  targetElement: alert.element,
+                                  requirements: [alert.suggestion],
+                                  successCriteria: [`${alert.title} resolved`],
+                                  requesterId: "alert-auto-fix",
+                                  metadata: { alert: alert }
+                                });
+                                loadData();
+                              }}
+                              className="h-6 w-6 p-0"
+                              title="Auto-Fix"
+                            >
+                              <Zap className="h-3 w-3" />
+                            </Button>
+                            <Button
+                              size="sm"
+                              variant="outline"
+                              onClick={() => {
+                                setAlertQueue(prev => [...prev, alert]);
+                              }}
+                              className="h-6 w-6 p-0 text-blue-600"
+                              title="Add to Queue"
+                            >
+                              <Plus className="h-3 w-3" />
+                            </Button>
+                          </div>
+                        </div>
+                      </Card>
+                    ))}
+
+                    {currentAlerts.length === 0 && (
+                      <div className="text-center py-6 text-gray-500">
+                        <CheckCircle className="h-8 w-8 mx-auto mb-2 text-green-500" />
+                        <p className="text-sm">No active alerts detected</p>
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          onClick={generateCurrentAlerts}
+                          className="mt-2"
+                        >
+                          Start Monitor
+                        </Button>
+                      </div>
+                    )}
+                  </div>
+                </Card>
+
+                {/* AI Collaboration Panel */}
+                <Card className="p-3">
+                  <div className="flex items-center justify-between mb-3">
+                    <h4 className="font-medium text-sm flex items-center">
+                      <MessageSquare className="h-4 w-4 mr-2" />
+                      AI Collaboration ({aiSuggestions.length} suggestions)
+                    </h4>
+                    {isAnalyzing && (
+                      <Badge className="bg-blue-100 text-blue-800 text-xs">
+                        <RefreshCw className="h-3 w-3 mr-1 animate-spin" />
+                        Analyzing...
+                      </Badge>
+                    )}
+                  </div>
+
+                  {aiSuggestions.length > 0 && (
+                    <>
+                      <div className="space-y-2 max-h-32 overflow-y-auto mb-3">
+                        {aiSuggestions.slice(0, 5).map((suggestion) => (
+                          <div
+                            key={suggestion.id}
+                            className={`text-xs p-2 rounded border cursor-pointer transition-colors ${
+                              selectedSuggestions.includes(suggestion.id)
+                                ? 'bg-blue-50 border-blue-300'
+                                : 'bg-gray-50 border-gray-200 hover:bg-gray-100'
+                            }`}
+                            onClick={() => {
+                              setSelectedSuggestions(prev =>
+                                prev.includes(suggestion.id)
+                                  ? prev.filter(id => id !== suggestion.id)
+                                  : [...prev, suggestion.id]
+                              );
+                            }}
+                          >
+                            <div className="flex items-center justify-between mb-1">
+                              <Badge
+                                className={`text-xs ${
+                                  suggestion.type === 'ai_suggestion' ? 'bg-purple-100 text-purple-800' :
+                                  suggestion.type === 'user_suggestion' ? 'bg-green-100 text-green-800' :
+                                  'bg-blue-100 text-blue-800'
+                                }`}
+                              >
+                                {suggestion.source}
+                              </Badge>
+                              <span className="text-gray-500">{formatTime(suggestion.timestamp)}</span>
+                            </div>
+                            <p className="text-gray-700">{suggestion.message}</p>
+                          </div>
+                        ))}
+                      </div>
+
+                      {selectedSuggestions.length > 0 && (
+                        <div className="space-y-2">
+                          <Input
+                            placeholder="Add your message to AIs..."
+                            value={collaborationMessage}
+                            onChange={(e) => setCollaborationMessage(e.target.value)}
+                            className="text-sm"
+                          />
+                          <div className="flex gap-2">
+                            <Button
+                              size="sm"
+                              onClick={sendSuggestionsToAI}
+                              disabled={isAnalyzing}
+                              className="flex-1"
+                            >
+                              {isAnalyzing ? (
+                                <RefreshCw className="h-3 w-3 mr-1 animate-spin" />
+                              ) : (
+                                <Brain className="h-3 w-3 mr-1" />
+                              )}
+                              Send to AI ({selectedSuggestions.length})
+                            </Button>
+                            <Button
+                              size="sm"
+                              variant="outline"
+                              onClick={() => setSelectedSuggestions([])}
+                            >
+                              Clear
+                            </Button>
+                          </div>
+                        </div>
+                      )}
+                    </>
+                  )}
+
+                  {aiSuggestions.length === 0 && (
+                    <div className="text-center py-4 text-gray-500">
+                      <MessageSquare className="h-6 w-6 mx-auto mb-2" />
+                      <p className="text-sm">No AI suggestions yet</p>
+                      <p className="text-xs text-gray-400 mt-1">
+                        AIs will suggest improvements as they analyze issues
+                      </p>
+                    </div>
+                  )}
+                </Card>
               </>
             )}
           </TabsContent>
