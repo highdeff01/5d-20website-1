@@ -1610,7 +1610,7 @@ const RealAIAutoFixAlerts: React.FC = () => {
             variant="ghost"
             size="sm"
             onClick={() => {
-              console.log("��� Manual refresh triggered");
+              console.log("🔄 Manual refresh triggered");
               loadData();
               loadCentralData();
               loadEnhancedData();
@@ -2481,26 +2481,52 @@ const RealAIAutoFixAlerts: React.FC = () => {
                   <div className="text-xs font-medium mb-2">
                     AI Agents ({agents.length} active)
                   </div>
-                  <div className="grid grid-cols-4 gap-1">
+                  <div className="grid grid-cols-2 gap-2">
                     {agents.map((agent, index) => (
-                      <div key={agent.id} className="flex items-center gap-1">
+                      <div
+                        key={agent.id}
+                        className={`flex items-center gap-2 p-2 rounded ${
+                          agent.availability === "available"
+                            ? "bg-green-50"
+                            : agent.availability === "busy"
+                              ? "bg-yellow-50"
+                              : "bg-red-50"
+                        }`}
+                      >
                         <div
-                          className={`w-2 h-2 rounded-full ${
+                          className={`w-3 h-3 rounded-full shadow-lg ${
                             agent.availability === "available"
                               ? "bg-green-500 animate-pulse"
                               : agent.availability === "busy"
-                                ? "bg-yellow-500"
+                                ? "bg-yellow-500 animate-pulse"
                                 : "bg-red-500"
                           }`}
                         ></div>
-                        <span className="text-xs truncate" title={agent.name}>
-                          {agent.name.substring(0, 8)}
-                        </span>
+                        <div className="flex-1 min-w-0">
+                          <div
+                            className="text-xs font-medium truncate"
+                            title={agent.name}
+                          >
+                            {agent.name}
+                          </div>
+                          <div
+                            className={`text-xs ${
+                              agent.availability === "available"
+                                ? "text-green-600"
+                                : agent.availability === "busy"
+                                  ? "text-yellow-600"
+                                  : "text-red-600"
+                            }`}
+                          >
+                            {agent.availability}
+                          </div>
+                        </div>
                       </div>
                     ))}
                     {agents.length === 0 && (
-                      <div className="col-span-4 text-center text-gray-500 py-2 text-xs">
-                        🤖 Starting AI agents...
+                      <div className="col-span-2 text-center text-gray-500 py-4 text-xs">
+                        <div className="w-3 h-3 bg-blue-500 animate-pulse rounded-full mx-auto mb-1"></div>
+                        🤖 Initializing AI agents...
                       </div>
                     )}
                   </div>
