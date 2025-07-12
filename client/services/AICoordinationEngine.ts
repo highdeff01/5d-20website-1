@@ -1030,7 +1030,7 @@ class AICoordinationEngine {
     }
 
     if (criteria.includes("element visible") && task.targetElement) {
-      const elements = document.querySelectorAll(task.targetElement);
+      const elements = safeQuerySelectorAll(task.targetElement);
       return Array.from(elements).every((el) => {
         const style = window.getComputedStyle(el as HTMLElement);
         return style.display !== "none" && style.visibility !== "hidden";
