@@ -833,7 +833,8 @@ class AITaskDatabase {
   }
 
   private initializeAgents(): void {
-    if (this.agents.size > 0) return; // Already initialized
+    // Always reinitialize to ensure agents are available
+    this.agents.clear();
 
     const defaultAgents: Omit<AIAgent, "lastActive" | "performance">[] = [
       {
