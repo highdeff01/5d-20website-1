@@ -533,7 +533,7 @@ class AICoordinationEngine {
     task.executionPlan = executionPlan;
 
     console.log(
-      `��� AICoordinator: Planning phase completed for task ${taskId}`,
+      `✅ AICoordinator: Planning phase completed for task ${taskId}`,
     );
   }
 
@@ -781,7 +781,7 @@ class AICoordinationEngine {
 
       // Validate target exists and update selector if needed
       if (task.targetElement) {
-        let elements = document.querySelectorAll(task.targetElement);
+        let elements = safeQuerySelectorAll(task.targetElement);
 
         if (elements.length === 0) {
           // Try to find alternative selectors
@@ -789,7 +789,7 @@ class AICoordinationEngine {
             task.targetElement,
           );
           if (alternativeSelector) {
-            elements = document.querySelectorAll(alternativeSelector);
+            elements = safeQuerySelectorAll(alternativeSelector);
             if (elements.length > 0) {
               // Update task with working selector
               task.targetElement = alternativeSelector;
