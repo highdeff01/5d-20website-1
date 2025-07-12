@@ -529,12 +529,17 @@ const RealAIAutoFixAlerts: React.FC = () => {
             variant="ghost"
             size="sm"
             onClick={() => {
-              if (!isPinned) {
-                // Only refresh if not pinned
-                loadData();
-                loadCentralData();
-              }
+              console.log("🔄 Manual refresh triggered");
+              loadData();
+              loadCentralData();
+              loadEnhancedData();
+
+              // Force new activity
+              setTimeout(() => {
+                initializeSampleData();
+              }, 500);
             }}
+            title="Force refresh all data"
           >
             <RefreshCw className="h-4 w-4" />
           </Button>
