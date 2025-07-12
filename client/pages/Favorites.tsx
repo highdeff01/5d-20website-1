@@ -57,6 +57,12 @@ const Favorites: React.FC = () => {
   const [activeTab, setActiveTab] = useState<"active" | "removed" | "all">(
     "active",
   );
+  const [aiStatus, setAiStatus] = useState({
+    processing: false,
+    queueLength: 0,
+    lastUpdate: new Date().toISOString(),
+    systemHealth: 100,
+  });
 
   useEffect(() => {
     if (currentUser?.id) {
