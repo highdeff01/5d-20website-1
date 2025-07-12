@@ -3003,7 +3003,7 @@ const RealAIAutoFixAlerts: React.FC = () => {
                 })
                 .map((task, taskIndex) => (
                   <Card
-                    key={`${task.id}-live-${taskIndex}`}
+                    key={`${componentId}-live-task-${task.id}-${taskIndex}`}
                     className={`p-3 transition-all hover:shadow-md ${
                       task.status === "failed"
                         ? "border-red-200 bg-red-50"
@@ -3466,7 +3466,7 @@ const RealAIAutoFixAlerts: React.FC = () => {
                       setTimeout(() => {
                         loadCentralData();
                         console.log(
-                          `✅ OCR toggled successfully to: ${newState ? "ON" : "OFF"}`,
+                          `��� OCR toggled successfully to: ${newState ? "ON" : "OFF"}`,
                         );
                       }, 200);
                     } catch (error) {
@@ -3540,7 +3540,7 @@ const RealAIAutoFixAlerts: React.FC = () => {
                         <p className="text-xs font-medium">Extracted Text:</p>
                         {centralStatus?.ocrEnabled && (
                           <span className="px-2 py-1 bg-green-100 text-green-700 rounded text-xs">
-                            �� OCR Active
+                            ✓ OCR Active
                           </span>
                         )}
                       </div>
