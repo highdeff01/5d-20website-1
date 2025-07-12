@@ -829,28 +829,41 @@ class AICentralCommand {
         }
       });
 
-      // Check for error messages
+      // Check for error messages with detailed analysis
       const errorElements = document.querySelectorAll(
-        ".error, .alert-error, .text-red-500, .bg-red-100",
+        ".error, .alert-error, .text-red-500, .bg-red-100, [role='alert'], .alert-danger, .text-danger, .has-error",
       );
       errorElements.forEach((element, index) => {
+        if (index > 15) return; // Limit to prevent performance issues
+
         const rect = element.getBoundingClientRect();
-        // Create a more reliable selector
         const selector = this.createReliableSelector(element);
+
+        if (detectedElements.has(selector)) return;
+        detectedElements.add(selector);
+
+        // Extract detailed error information
+        const errorText = element.textContent?.trim() || "";
+        const errorType = this.categorizeErrorMessage(errorText);
+        const actualError = this.extractActualError(element, errorText);
+        const severity = this.determineErrorSeverity(errorText);
 
         issues.push({
           type: "text-error",
           element: selector,
-          description: `Error message detected: "${element.textContent?.trim()}"`,
-          severity: "high",
+          description: actualError || `${errorType}: ${errorText}`,
+          severity: severity,
           coordinates: {
             x: rect.x,
             y: rect.y,
             width: rect.width,
             height: rect.height,
           },
-          suggestedFix: "Investigate and resolve underlying error",
-          autoFixable: false,
+          suggestedFix: this.generateSpecificFix(
+            errorType,
+            actualError || errorText,
+          ),
+          autoFixable: this.isErrorAutoFixable(errorType),
         });
       });
     } catch (error) {
