@@ -106,7 +106,266 @@ class AICentralCommand {
     this.initializeKnowledgeBase();
     this.startMainAILoop();
     this.startScreenshotMonitoring();
+    this.setupClickLogging();
     console.log("🎯 AI Central Command: Initialized with main AI controller");
+  }
+
+  private setupClickLogging(): void {
+    // Track all clicks for error prediction and user behavior analysis
+    document.addEventListener("click", (event) => {
+      this.logUserClick(event);
+    });
+
+    // Track form submissions
+    document.addEventListener("submit", (event) => {
+      this.logFormSubmission(event);
+    });
+
+    // Track keyboard interactions
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === "Tab") {
+        this.logKeyboardInteraction(event);
+      }
+    });
+
+    console.log("🎯 Click logging and behavior tracking initialized");
+  }
+
+  private logUserClick(event: MouseEvent): void {
+    const target = event.target as HTMLElement;
+    const selector = this.generateUniqueSelector(target);
+    const currentUser = this.getCurrentUser();
+
+    const clickData = {
+      timestamp: new Date().toISOString(),
+      element: selector,
+      tagName: target.tagName,
+      text: target.textContent?.substring(0, 50) || "",
+      userType:
+        currentUser?.email === "haynes.d1993@yahoo.com"
+          ? "admin"
+          : currentUser?.isPremium
+            ? "premium"
+            : currentUser?.name
+              ? "standard"
+              : "guest",
+      pageUrl: window.location.href,
+      coordinates: { x: event.clientX, y: event.clientY },
+      disabled:
+        target.hasAttribute("disabled") ||
+        target.closest("[disabled]") !== null,
+      hasError:
+        target.classList.contains("error") || target.closest(".error") !== null,
+      formField:
+        target.tagName === "INPUT" ||
+        target.tagName === "SELECT" ||
+        target.tagName === "TEXTAREA",
+    };
+
+    // Detect potential issues with this click
+    this.analyzeClickForIssues(clickData, target);
+
+    // Store click data for pattern analysis
+    this.storeClickData(clickData);
+  }
+
+  private analyzeClickForIssues(clickData: any, target: HTMLElement): void {
+    const issues: string[] = [];
+
+    // Check if user clicked on disabled element
+    if (clickData.disabled) {
+      issues.push("User attempted to interact with disabled element");
+      this.createIssueTask("User clicked disabled element", target, "high");
+    }
+
+    // Check if user clicked on element with error state
+    if (clickData.hasError) {
+      issues.push("User interacting with element in error state");
+      this.createIssueTask(
+        "User interacting with error element",
+        target,
+        "medium",
+      );
+    }
+
+    // Check if user clicked on broken link
+    if (
+      target.tagName === "A" &&
+      (!target.getAttribute("href") || target.getAttribute("href") === "#")
+    ) {
+      issues.push("User clicked on broken/placeholder link");
+      this.createIssueTask("User clicked broken link", target, "high");
+    }
+
+    // Check for rapid repeated clicks (potential frustration)
+    if (this.isRapidRepeatedClick(clickData.element)) {
+      issues.push(
+        "User exhibiting rapid repeated clicks - potential frustration",
+      );
+      this.createIssueTask(
+        "User showing frustration behavior",
+        target,
+        "medium",
+      );
+    }
+
+    if (issues.length > 0) {
+      console.log(`🚨 Click issues detected: ${issues.join(", ")}`);
+    }
+  }
+
+  private createIssueTask(
+    title: string,
+    target: HTMLElement,
+    priority: "low" | "medium" | "high" | "critical",
+  ): void {
+    // Only create task if we haven't created a similar one recently
+    const recentTasks = this.taskDatabase.getTasks().filter(
+      (task) =>
+        task.title.includes(title.split(" ")[0]) &&
+        new Date(task.createdAt).getTime() > Date.now() - 5 * 60 * 1000, // Last 5 minutes
+    );
+
+    if (recentTasks.length === 0) {
+      setTimeout(() => {
+        this.coordinationEngine.submitTask({
+          title: `User Behavior Issue: ${title}`,
+          description: `Detected user interaction issue that needs attention`,
+          type: "minor",
+          category: "fix",
+          priority: priority,
+          targetPage: window.location.pathname,
+          targetElement: this.generateUniqueSelector(target),
+          requirements: [`Investigate and fix ${title.toLowerCase()}`],
+          successCriteria: ["Issue resolved", "User interaction improved"],
+          requesterId: "behavior-analysis",
+        });
+      }, 1000); // Small delay to prevent flooding
+    }
+  }
+
+  private logFormSubmission(event: Event): void {
+    const form = event.target as HTMLFormElement;
+    const formData = new FormData(form);
+    const currentUser = this.getCurrentUser();
+
+    const submissionData = {
+      timestamp: new Date().toISOString(),
+      formId: form.id || "unknown",
+      fieldCount: formData.entries().length,
+      userType:
+        currentUser?.email === "haynes.d1993@yahoo.com"
+          ? "admin"
+          : currentUser?.isPremium
+            ? "premium"
+            : currentUser?.name
+              ? "standard"
+              : "guest",
+      pageUrl: window.location.href,
+      hasErrors: form.querySelector(":invalid") !== null,
+    };
+
+    this.storeFormData(submissionData);
+    console.log("📝 Form submission logged:", submissionData);
+  }
+
+  private logKeyboardInteraction(event: KeyboardEvent): void {
+    const target = event.target as HTMLElement;
+    const currentUser = this.getCurrentUser();
+
+    const keyData = {
+      timestamp: new Date().toISOString(),
+      key: event.key,
+      element: this.generateUniqueSelector(target),
+      userType:
+        currentUser?.email === "haynes.d1993@yahoo.com"
+          ? "admin"
+          : currentUser?.isPremium
+            ? "premium"
+            : currentUser?.name
+              ? "standard"
+              : "guest",
+      pageUrl: window.location.href,
+    };
+
+    this.storeKeyboardData(keyData);
+  }
+
+  private storeClickData(data: any): void {
+    try {
+      const clicks = JSON.parse(localStorage.getItem("ai_click_logs") || "[]");
+      clicks.push(data);
+
+      // Keep only last 200 clicks to prevent storage bloat
+      if (clicks.length > 200) {
+        clicks.splice(0, clicks.length - 200);
+      }
+
+      localStorage.setItem("ai_click_logs", JSON.stringify(clicks));
+    } catch (error) {
+      console.warn("Failed to store click data:", error);
+    }
+  }
+
+  private storeFormData(data: any): void {
+    try {
+      const forms = JSON.parse(localStorage.getItem("ai_form_logs") || "[]");
+      forms.push(data);
+
+      if (forms.length > 100) {
+        forms.splice(0, forms.length - 100);
+      }
+
+      localStorage.setItem("ai_form_logs", JSON.stringify(forms));
+    } catch (error) {
+      console.warn("Failed to store form data:", error);
+    }
+  }
+
+  private storeKeyboardData(data: any): void {
+    try {
+      const keys = JSON.parse(localStorage.getItem("ai_keyboard_logs") || "[]");
+      keys.push(data);
+
+      if (keys.length > 100) {
+        keys.splice(0, keys.length - 100);
+      }
+
+      localStorage.setItem("ai_keyboard_logs", JSON.stringify(keys));
+    } catch (error) {
+      console.warn("Failed to store keyboard data:", error);
+    }
+  }
+
+  private getCurrentUser(): any {
+    try {
+      return JSON.parse(localStorage.getItem("currentUser") || "{}");
+    } catch {
+      return null;
+    }
+  }
+
+  private generateUniqueSelector(element: HTMLElement): string {
+    if (element.id) return `#${element.id}`;
+    if (element.className) {
+      const classes = element.className.split(" ").filter((c) => c.trim());
+      if (classes.length > 0) return `.${classes[0]}`;
+    }
+    return element.tagName.toLowerCase();
+  }
+
+  private isRapidRepeatedClick(elementSelector: string): boolean {
+    try {
+      const clicks = JSON.parse(localStorage.getItem("ai_click_logs") || "[]");
+      const recentClicks = clicks.filter(
+        (click: any) =>
+          click.element === elementSelector &&
+          new Date(click.timestamp).getTime() > Date.now() - 3000, // Last 3 seconds
+      );
+      return recentClicks.length > 3; // More than 3 clicks in 3 seconds
+    } catch {
+      return false;
+    }
   }
 
   // Main AI Loop - Constantly sorts tasks and manages workflow
