@@ -1529,8 +1529,9 @@ export class FiveDimensionalSystem {
   }
 
   private calculateTrafficDensity(): number {
+    const trafficFlows = this.state.traffic_flows || [];
     return (
-      this.state.traffic_flows.length /
+      trafficFlows.length /
       Math.max(this.state.ai_positioning.ai_positions.size, 1)
     );
   }
