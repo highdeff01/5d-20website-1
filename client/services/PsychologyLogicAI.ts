@@ -293,7 +293,6 @@ class PsychologyLogicAI {
     try {
       await this.analyzeErrorPatterns();
       await this.updateUserBehaviorMaps();
-      await this.generatePreventiveStrategies();
       await this.createPredictiveTasks();
 
       // Save patterns to storage
