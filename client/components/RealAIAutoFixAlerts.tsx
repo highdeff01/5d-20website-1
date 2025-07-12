@@ -2545,7 +2545,7 @@ const RealAIAutoFixAlerts: React.FC = () => {
                 <div className="flex items-center gap-1 px-2 py-1 bg-green-50 rounded">
                   <div className="w-3 h-3 rounded-full bg-green-500 animate-pulse shadow-lg"></div>
                   <Badge className="text-xs bg-green-100 text-green-800 border-green-300">
-                    🤖{" "}
+                    ����{" "}
                     {
                       agents.filter((a) => a.availability === "available")
                         .length
@@ -3726,7 +3726,7 @@ const RealAIAutoFixAlerts: React.FC = () => {
                         ))}
                         {links.map((link, i) => (
                           <div
-                            key={`link-${i}`}
+                            key={`link-${i}-${Date.now()}`}
                             className="flex items-center justify-between bg-gray-50 p-1 rounded text-xs"
                           >
                             <span className="flex items-center">
