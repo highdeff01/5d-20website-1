@@ -244,6 +244,8 @@ class AITaskDatabase {
   private dbKey = "aiTaskDatabase";
   private methodsKey = "aiMethodLibrary";
   private agentsKey = "aiAgents";
+  private saveTimer: NodeJS.Timeout | null = null;
+  private needsSave = false;
 
   static getInstance(): AITaskDatabase {
     if (!AITaskDatabase.instance) {
