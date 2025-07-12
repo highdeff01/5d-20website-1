@@ -1729,20 +1729,51 @@ const RealAIAutoFixAlerts: React.FC = () => {
 
                   <div className="flex items-center justify-between text-xs text-gray-500">
                     <span>
-                      {task.category} �� {task.type}
+                      {task.category} • {task.type}
                     </span>
                     <span>
                       {task.assignedTo.length} AI
                       {task.assignedTo.length !== 1 ? "s" : ""}
                     </span>
-                    <Button
-                      size="sm"
-                      variant="ghost"
-                      onClick={() => setSelectedTask(task)}
-                      className="h-6 w-6 p-0"
-                    >
-                      <Eye className="h-3 w-3" />
-                    </Button>
+                    <div className="flex gap-1">
+                      <select
+                        value={taskPriorities[task.id] || 5}
+                        onChange={(e) =>
+                          updateTaskPriority(task.id, parseInt(e.target.value))
+                        }
+                        className="h-6 text-xs border rounded px-1"
+                        title="Task Priority"
+                      >
+                        <option value={1}>P1 Critical</option>
+                        <option value={2}>P2 High</option>
+                        <option value={3}>P3 Medium</option>
+                        <option value={4}>P4 Low</option>
+                        <option value={5}>P5 Lowest</option>
+                      </select>
+                      <Button
+                        size="sm"
+                        variant="ghost"
+                        onClick={() => reanalyzeTask(task.id)}
+                        className="h-6 w-6 p-0 text-purple-600 hover:text-purple-800"
+                        title="Reanalyze & Continue Task"
+                        disabled={isAnalyzing}
+                      >
+                        {isAnalyzing ? (
+                          <RefreshCw className="h-3 w-3 animate-spin" />
+                        ) : (
+                          <Brain className="h-3 w-3" />
+                        )}
+                      </Button>
+                      <Button
+                        size="sm"
+                        variant="ghost"
+                        onClick={() => setSelectedTask(task)}
+                        className="h-6 w-6 p-0"
+                        title="View Details"
+                      >
+                        <Eye className="h-3 w-3" />
+                      </Button>
+                    </div>
                   </div>
 
                   {task.executionPlan.length > 0 && (
