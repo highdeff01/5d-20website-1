@@ -2120,10 +2120,24 @@ const RealAIAutoFixAlerts: React.FC = () => {
               {aiSuggestions.length === 0 && (
                 <div className="text-center py-4 text-gray-500">
                   <MessageSquare className="h-6 w-6 mx-auto mb-2" />
-                  <p className="text-sm">No AI suggestions yet</p>
-                  <p className="text-xs text-gray-400 mt-1">
-                    AIs will suggest improvements as they analyze issues
+                  <p className="text-sm">
+                    Initializing AI Collaboration Network...
                   </p>
+                  <div className="flex justify-center items-center mt-2">
+                    <RefreshCw className="h-4 w-4 animate-spin mr-2" />
+                    <p className="text-xs text-gray-400">
+                      Connecting multiple AIs for collaborative problem solving
+                    </p>
+                  </div>
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    onClick={() => initializeAICollaboration()}
+                    className="mt-3"
+                  >
+                    <Brain className="h-3 w-3 mr-1" />
+                    Force Initialize Collaboration
+                  </Button>
                 </div>
               )}
             </Card>
