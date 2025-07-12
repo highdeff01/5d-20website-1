@@ -538,14 +538,69 @@ class AIMemorySystemService {
   private persistConversationHistory() {
     try {
       const conversationArray = Array.from(this.conversationHistory.entries());
-      localStorage.setItem(
-        "ai_conversation_history",
-        JSON.stringify(conversationArray),
-      );
 
+      // Primary storage: IndexedDB
       this.saveToIndexedDB("ai_conversation_history", conversationArray);
+
+      // Secondary storage: localStorage (compressed)
+      this.saveConversationToLocalStorage(conversationArray);
     } catch (error) {
       console.error("Failed to persist conversation history:", error);
+      this.handleStorageQuotaExceeded();
+    }
+  }
+
+  private saveConversationToLocalStorage(conversationArray: any[]) {
+    try {
+      // Keep only recent, active conversations
+      const recentConversations = conversationArray
+        .filter(([, conv]) => {
+          const lastActivity = new Date(conv.lastActivity).getTime();
+          const twelveHoursAgo = Date.now() - 12 * 60 * 60 * 1000;
+          return lastActivity > twelveHoursAgo || conv.totalInteractions > 5;
+        })
+        .slice(-20) // Max 20 conversations
+        .map(([id, conv]) => [
+          id,
+          {
+            id: conv.id,
+            participantAIs: conv.participantAIs,
+            lastActivity: conv.lastActivity,
+            totalInteractions: conv.totalInteractions,
+            summary: conv.summary?.substring(0, 200) || "",
+            context: conv.context?.slice(-5) || [], // Last 5 contexts only
+          },
+        ]);
+
+      const conversationData = JSON.stringify(recentConversations);
+
+      if (conversationData.length > 1024 * 1024) {
+        // 1MB limit
+        console.warn(
+          "Conversation data too large, using emergency compression",
+        );
+        const emergency = recentConversations.slice(-10).map(([id, conv]) => [
+          id,
+          {
+            id: conv.id,
+            lastActivity: conv.lastActivity,
+            totalInteractions: conv.totalInteractions,
+          },
+        ]);
+        localStorage.setItem(
+          "ai_conversation_history",
+          JSON.stringify(emergency),
+        );
+      } else {
+        localStorage.setItem("ai_conversation_history", conversationData);
+      }
+    } catch (error) {
+      if (error.name === "QuotaExceededError") {
+        console.warn("Conversation history localStorage quota exceeded");
+        localStorage.removeItem("ai_conversation_history");
+      } else {
+        throw error;
+      }
     }
   }
 
