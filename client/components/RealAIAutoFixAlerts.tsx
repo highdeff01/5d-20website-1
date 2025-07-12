@@ -871,13 +871,42 @@ const RealAIAutoFixAlerts: React.FC = () => {
                 </Button>
                 <Button
                   size="sm"
-                  variant="ghost"
-                  onClick={() =>
-                    AICentralCommand.toggleOCR(!centralStatus?.ocrEnabled)
-                  }
-                  className="text-xs"
+                  variant="outline"
+                  onClick={() => {
+                    const newState = !centralStatus?.ocrEnabled;
+                    AICentralCommand.toggleOCR(newState);
+                    loadCentralData();
+                  }}
+                  className={`text-xs ${centralStatus?.ocrEnabled ? "bg-green-100 text-green-700" : "bg-gray-100 text-gray-600"}`}
                 >
                   OCR: {centralStatus?.ocrEnabled ? "ON" : "OFF"}
+                </Button>
+                <Button
+                  size="sm"
+                  variant="outline"
+                  onClick={() => {
+                    const userInput = prompt(
+                      "🤖 AI Assistant: What seems to be the issue? Please describe what's not working correctly:",
+                    );
+                    if (userInput && userInput.trim()) {
+                      // Create a user-reported task
+                      setNewTaskData({
+                        title: "User Reported Issue",
+                        description: userInput.trim(),
+                        type: "minor",
+                        category: "fix",
+                        priority: "high",
+                        requirements: `User reports: ${userInput.trim()}`,
+                        successCriteria: `Issue resolved as described by user`,
+                        targetElement: "",
+                      });
+                      setActiveTab("create");
+                    }
+                  }}
+                  className="text-xs"
+                >
+                  <MessageSquare className="h-3 w-3 mr-1" />
+                  Ask User
                 </Button>
               </div>
             </div>
