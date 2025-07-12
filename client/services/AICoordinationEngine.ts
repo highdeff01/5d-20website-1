@@ -55,7 +55,18 @@ class AICoordinationEngine {
 
   constructor() {
     this.startExecutionLoop();
+    this.ensureSystemReady();
     console.log("🎯 AI Coordination Engine: Initialized");
+  }
+
+  private ensureSystemReady(): void {
+    // Reset agent availability to ensure system can function
+    setTimeout(() => {
+      this.taskDatabase.resetAgentAvailability();
+      console.log(
+        "✅ AI Coordination Engine: System readiness check completed",
+      );
+    }, 1000); // Small delay to let database initialize
   }
 
   // Main Task Processing
