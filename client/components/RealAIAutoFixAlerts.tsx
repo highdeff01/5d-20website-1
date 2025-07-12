@@ -48,6 +48,11 @@ const RealAIAutoFixAlerts: React.FC = () => {
   const [systemStats, setSystemStats] = useState<any>(null);
   const [selectedTask, setSelectedTask] = useState<AITask | null>(null);
   const [isCreatingTask, setIsCreatingTask] = useState(false);
+  const [mainAIUpdates, setMainAIUpdates] = useState<MainAIUpdate[]>([]);
+  const [centralStatus, setCentralStatus] = useState<any>(null);
+  const [latestScreenshot, setLatestScreenshot] =
+    useState<ScreenshotAnalysis | null>(null);
+  const [liveUpdatesEnabled, setLiveUpdatesEnabled] = useState(true);
   const [newTaskData, setNewTaskData] = useState({
     title: "",
     description: "",
