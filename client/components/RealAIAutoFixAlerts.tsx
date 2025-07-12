@@ -1389,7 +1389,7 @@ const RealAIAutoFixAlerts: React.FC = () => {
     return tasks.flatMap((task, taskIndex) =>
       task.strategies.flatMap((strategy, strategyIndex) =>
         strategy.votes.map((vote, voteIndex) => ({
-          id: `ai_suggestion_${vote.aiId}_${task.id}_${strategy.id}_${voteIndex}_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
+          id: `ai_suggestion_${vote.aiId}_${task.id}_${strategy.id}_${voteIndex}_${performance.now()}_${Math.random().toString(36).substr(2, 9)}`,
           type: "ai_suggestion",
           source: vote.aiId,
           message: vote.reasoning,
