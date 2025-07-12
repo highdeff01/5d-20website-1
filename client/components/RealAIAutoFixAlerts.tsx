@@ -552,6 +552,29 @@ const RealAIAutoFixAlerts: React.FC = () => {
                       {centralStatus.ocrEnabled ? "Enabled" : "Disabled"}
                     </span>
                   </div>
+                  <div>
+                    <span className="text-gray-600">User Tracking:</span>
+                    <span className="font-medium ml-1 text-blue-600">
+                      Active
+                    </span>
+                  </div>
+                  <div>
+                    <span className="text-gray-600">Account Type:</span>
+                    <span className="font-medium ml-1 text-purple-600">
+                      {(() => {
+                        try {
+                          const user = JSON.parse(
+                            localStorage.getItem("user") || "{}",
+                          );
+                          if (user.isAdmin) return "Admin";
+                          if (user.isPremium) return "Premium";
+                          return user.name ? "Standard" : "Guest";
+                        } catch {
+                          return "Guest";
+                        }
+                      })()}
+                    </span>
+                  </div>
                 </div>
               </Card>
             )}
