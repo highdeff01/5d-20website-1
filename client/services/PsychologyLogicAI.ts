@@ -1,6 +1,7 @@
 // Psychology Logic AI - Forms new maps of fixes for potential, probable, and hazardous errors
 import AITaskDatabase, { AITask, AIAgent } from "./AITaskDatabase";
 import AICentralCommand from "./AICentralCommand";
+import AICoordinationEngine from "./AICoordinationEngine";
 
 export interface ErrorPattern {
   id: string;
@@ -61,6 +62,7 @@ class PsychologyLogicAI {
   private static instance: PsychologyLogicAI;
   private taskDatabase = AITaskDatabase;
   private centralCommand = AICentralCommand;
+  private coordinationEngine = AICoordinationEngine;
   private errorPatterns: Map<string, ErrorPattern> = new Map();
   private userBehaviorMaps: Map<string, UserBehaviorMap> = new Map();
   private analysisInterval: NodeJS.Timeout | null = null;
@@ -501,7 +503,7 @@ class PsychologyLogicAI {
       );
 
       if (recentTasks.length === 0) {
-        await this.centralCommand.submitTask({
+        await this.coordinationEngine.submitTask({
           title: `Predictive Fix: ${pattern.type}`,
           description: `Psychology AI detected high-risk pattern requiring attention`,
           type: "major",
