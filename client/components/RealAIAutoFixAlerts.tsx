@@ -594,6 +594,20 @@ const RealAIAutoFixAlerts: React.FC = () => {
             Methods
           </TabsTrigger>
           <TabsTrigger
+            value="strategies"
+            className="text-xs data-[state=active]:bg-white"
+          >
+            <Lightbulb className="h-3 w-3 mr-1" />
+            Strategies
+          </TabsTrigger>
+          <TabsTrigger
+            value="settings"
+            className="text-xs data-[state=active]:bg-white"
+          >
+            <Shield className="h-3 w-3 mr-1" />
+            Settings
+          </TabsTrigger>
+          <TabsTrigger
             value="create"
             className="text-xs data-[state=active]:bg-white"
           >
