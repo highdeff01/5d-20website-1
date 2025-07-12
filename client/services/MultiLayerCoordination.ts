@@ -447,6 +447,9 @@ export class MultiLayerCoordination {
       case "system_maintenance":
         return await this.executeSystemMaintenance(task.payload);
 
+      case "coordination_improvement":
+        return await this.executeCoordinationImprovement(task.payload);
+
       default:
         throw new Error(`Unknown task type: ${task.type}`);
     }
