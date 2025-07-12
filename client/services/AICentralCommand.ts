@@ -1105,6 +1105,21 @@ class AICentralCommand {
     );
   }
 
+  // Additional compatibility methods that might be expected
+  getTaskTypeFromIssue(issue: any): string {
+    return issue.type || "general-fix";
+  }
+
+  async notifyAdmin(issue: any): Promise<void> {
+    this.sendMainAIUpdate({
+      type: "error-detected",
+      message: `Admin notification: ${issue.description || "Issue detected"}`,
+      priority: issue.severity || "medium",
+      data: { issue },
+      source: "admin-notification",
+    });
+  }
+
   // Legacy compatibility method for other services
   async processCommand(command: any): Promise<any> {
     try {
