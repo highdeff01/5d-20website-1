@@ -299,7 +299,7 @@ class AITaskDatabase {
     this.logTaskAction(task.id, "created", "Task created successfully", {
       task,
     });
-    this.saveDatabase();
+    this.scheduleSave();
 
     console.log(`📋 AITaskDB: Created task ${task.id} - ${task.title}`);
     return task;
@@ -392,7 +392,7 @@ class AITaskDatabase {
       result,
       metrics,
     });
-    this.saveDatabase();
+    this.scheduleSave();
 
     console.log(
       `✅ AITaskDB: Completed task ${taskId} in ${task.actualTime} minutes`,
@@ -418,7 +418,7 @@ class AITaskDatabase {
     this.logTaskAction(taskId, "research_added", "Research finding added", {
       finding: researchFinding,
     });
-    this.saveDatabase();
+    this.scheduleSave();
 
     return true;
   }
