@@ -3493,6 +3493,104 @@ const RealAIAutoFixAlerts: React.FC = () => {
                           </p>
                         </div>
                         <div className="flex items-center gap-2">
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            onClick={async () => {
+                              // Create loop variations of this strategy
+                              const variations = prompt(
+                                "How many strategy variations to try? (1-5):",
+                                "3",
+                              );
+                              if (variations && parseInt(variations) > 0) {
+                                setIsAnalyzing(true);
+                                try {
+                                  await AICoordinationEngine.submitTask({
+                                    title: `Strategy Loop: ${strategy.name} - ${variations} Variations`,
+                                    description: `Testing ${variations} variations of strategy "${strategy.name}" with different approaches`,
+                                    type: "major",
+                                    category: "research",
+                                    priority: "high",
+                                    targetPage: window.location.pathname,
+                                    requirements: [
+                                      `Create ${variations} strategy variations`,
+                                      "Test each variation",
+                                      "Compare results",
+                                      "Save best performing strategy",
+                                      "Document lessons learned",
+                                    ],
+                                    successCriteria: [
+                                      "All variations tested",
+                                      "Best strategy identified",
+                                      "Results documented",
+                                    ],
+                                    requesterId: "strategy-loop",
+                                    metadata: {
+                                      originalStrategy: strategy,
+                                      variationCount: parseInt(variations),
+                                      loopMode: true,
+                                      saveSuccessful: true,
+                                    },
+                                  });
+                                  loadData();
+                                } finally {
+                                  setIsAnalyzing(false);
+                                }
+                              }
+                            }}
+                            className="h-6 w-6 p-0 text-blue-600"
+                            title="Create Loop Variations"
+                            disabled={isAnalyzing}
+                          >
+                            <RefreshCw className="h-3 w-3" />
+                          </Button>
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            onClick={() => {
+                              // Save strategy to category
+                              const categories = JSON.parse(
+                                localStorage.getItem("strategy_categories") ||
+                                  "[]",
+                              );
+                              if (categories.length === 0) {
+                                alert("Please create a category first");
+                                return;
+                              }
+
+                              const categoryName = prompt(
+                                "Save to which category?\n" +
+                                  categories.map((c: any) => c.name).join(", "),
+                              );
+                              const category = categories.find(
+                                (c: any) =>
+                                  c.name.toLowerCase() ===
+                                  categoryName?.toLowerCase(),
+                              );
+
+                              if (category) {
+                                if (!category.successfulStrategies)
+                                  category.successfulStrategies = [];
+                                category.successfulStrategies.push({
+                                  ...strategy,
+                                  savedAt: new Date().toISOString(),
+                                  successRating: strategy.score,
+                                });
+                                localStorage.setItem(
+                                  "strategy_categories",
+                                  JSON.stringify(categories),
+                                );
+                                alert(
+                                  `Strategy saved to ${category.name} category`,
+                                );
+                                loadData();
+                              }
+                            }}
+                            className="h-6 w-6 p-0 text-green-600"
+                            title="Save Best Strategy"
+                          >
+                            <Plus className="h-3 w-3" />
+                          </Button>
                           <Badge
                             className={`text-xs ${
                               strategy.score > 0.7
