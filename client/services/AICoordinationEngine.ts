@@ -195,7 +195,7 @@ class AICoordinationEngine {
     targetElement: string,
   ): Promise<void> {
     try {
-      const elements = document.querySelectorAll(targetElement);
+      const elements = safeQuerySelectorAll(targetElement);
       const contextInfo = {
         elementCount: elements.length,
         elementTypes: Array.from(
@@ -533,7 +533,7 @@ class AICoordinationEngine {
     task.executionPlan = executionPlan;
 
     console.log(
-      `✅ AICoordinator: Planning phase completed for task ${taskId}`,
+      `��� AICoordinator: Planning phase completed for task ${taskId}`,
     );
   }
 
