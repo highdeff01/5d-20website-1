@@ -2018,9 +2018,9 @@ const RealAIAutoFixAlerts: React.FC = () => {
                       new Date(a.createdAt || 0).getTime(),
                   )
                   .slice(0, 10)
-                  .map((task) => (
+                  .map((task, index) => (
                     <div
-                      key={task.id}
+                      key={`${task.id}-${index}`}
                       className="flex items-center gap-2 text-xs p-1 hover:bg-gray-50 rounded"
                     >
                       <div
