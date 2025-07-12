@@ -3706,7 +3706,7 @@ const RealAIAutoFixAlerts: React.FC = () => {
                       <div className="space-y-1 max-h-32 overflow-y-auto">
                         {buttons.map((btn, i) => (
                           <div
-                            key={`btn-${i}`}
+                            key={`btn-${i}-${Date.now()}`}
                             className="flex items-center justify-between bg-gray-50 p-1 rounded text-xs"
                           >
                             <span className="flex items-center">
