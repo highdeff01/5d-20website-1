@@ -1013,6 +1013,49 @@ export class AdvancedMouseScreenCapture {
   }
 
   // Placeholder implementations for remaining methods
+  private captureButtonInteraction(
+    element: HTMLElement,
+    event: MouseEvent,
+  ): void {
+    try {
+      console.log("🔘 Button interaction captured:", {
+        tag: element.tagName,
+        id: element.id || "no-id",
+        class: element.className || "no-class",
+        text: element.textContent?.slice(0, 50) || "no-text",
+        position: { x: event.clientX, y: event.clientY },
+      });
+
+      // Store interaction data
+      const interactionData = {
+        element_tag: element.tagName,
+        element_id: element.id,
+        element_class: element.className,
+        element_text: element.textContent?.slice(0, 100),
+        mouse_position: { x: event.clientX, y: event.clientY },
+        timestamp: new Date(),
+        interaction_type: "button_interaction",
+      };
+
+      // Add to mouse tracking history
+      this.mouseTracking.push({
+        x: event.clientX,
+        y: event.clientY,
+        timestamp: Date.now(),
+        element: element,
+        interaction_data: interactionData,
+      });
+
+      // Capture screenshot of the interaction
+      this.captureInteractionScreenshot(element, event);
+
+      // Analyze button functionality
+      this.analyzeButtonClick(element, event);
+    } catch (error) {
+      console.error("Error capturing button interaction:", error);
+    }
+  }
+
   private captureInteractionScreenshot(
     element: HTMLElement,
     event: MouseEvent,
