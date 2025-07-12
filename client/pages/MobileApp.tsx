@@ -430,11 +430,11 @@ export default function MobileApp() {
                         );
 
                       if (isMobile) {
-                        // For mobile: just navigate to homepage
-                        window.location.href = "/";
+                        // For mobile: navigate to mobile simulation with params
+                        window.location.href = "/?mobile=true&simulation=true";
                       } else {
-                        // For desktop: open in new browser tab
-                        window.open("/", "_blank");
+                        // For desktop: open mobile simulation in new tab
+                        window.open("/?mobile=true&simulation=true", "_blank");
                       }
                     }}
                   >
@@ -685,23 +685,12 @@ export default function MobileApp() {
                       );
 
                     if (isMobile) {
-                      // On mobile: navigate directly to homepage
-                      window.location.href = "/";
+                      // On mobile: navigate to mobile simulation
+                      window.location.href = "/?mobile=true&device=mobile&simulation=true";
                     } else {
-                      // On desktop: simulate mobile view and navigate
-                      // Set viewport to mobile size
-                      const viewport = document.querySelector(
-                        'meta[name="viewport"]',
-                      );
-                      if (viewport) {
-                        viewport.setAttribute(
-                          "content",
-                          "width=375, initial-scale=1",
-                        );
-                      }
-
-                      // Apply mobile styling
-                      document.body.style.maxWidth = "375px";
+                      // On desktop: navigate to mobile simulation in new tab
+                      window.open("/?mobile=true&device=mobile&simulation=true", "_blank");
+                    }
                       document.body.style.margin = "0 auto";
                       document.body.style.border = "2px solid #8B5CF6";
                       document.body.style.borderRadius = "20px";
