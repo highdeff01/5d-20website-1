@@ -384,6 +384,149 @@ const RealAIAutoFixAlerts: React.FC = () => {
             )}
           </TabsContent>
 
+          {/* Live AI Updates Tab */}
+          <TabsContent value="live" className="p-4 space-y-4">
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="font-semibold text-sm">Main AI Controller</h3>
+              <div className="flex items-center gap-2">
+                <Badge
+                  variant={liveUpdatesEnabled ? "default" : "secondary"}
+                  className="text-xs"
+                >
+                  {centralStatus?.isRunning ? "Running" : "Offline"}
+                </Badge>
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  onClick={() => setLiveUpdatesEnabled(!liveUpdatesEnabled)}
+                  className="h-6 w-6 p-0"
+                >
+                  {liveUpdatesEnabled ? (
+                    <Pause className="h-3 w-3" />
+                  ) : (
+                    <Play className="h-3 w-3" />
+                  )}
+                </Button>
+              </div>
+            </div>
+
+            {/* Central Status */}
+            {centralStatus && (
+              <Card className="p-3">
+                <div className="grid grid-cols-2 gap-3 text-xs">
+                  <div>
+                    <span className="text-gray-600">Knowledge Base:</span>
+                    <span className="font-medium ml-1">
+                      {centralStatus.knowledgeBaseCount}
+                    </span>
+                  </div>
+                  <div>
+                    <span className="text-gray-600">Keywords:</span>
+                    <span className="font-medium ml-1">
+                      {centralStatus.keywordCount}
+                    </span>
+                  </div>
+                  <div>
+                    <span className="text-gray-600">Screenshots:</span>
+                    <span className="font-medium ml-1">
+                      {centralStatus.screenshotQueueLength}
+                    </span>
+                  </div>
+                  <div>
+                    <span className="text-gray-600">OCR:</span>
+                    <span
+                      className={`font-medium ml-1 ${centralStatus.ocrEnabled ? "text-green-600" : "text-gray-500"}`}
+                    >
+                      {centralStatus.ocrEnabled ? "Enabled" : "Disabled"}
+                    </span>
+                  </div>
+                </div>
+              </Card>
+            )}
+
+            {/* Live Updates Stream */}
+            <div className="space-y-2 max-h-80 overflow-y-auto">
+              <h4 className="font-medium text-xs text-gray-700">
+                Live Updates ({mainAIUpdates.length})
+              </h4>
+              {mainAIUpdates.length === 0 ? (
+                <div className="text-center py-4 text-gray-500 text-xs">
+                  <MessageSquare className="h-6 w-6 mx-auto mb-2" />
+                  <p>No recent updates</p>
+                </div>
+              ) : (
+                mainAIUpdates.slice(0, 10).map((update) => (
+                  <Card key={update.id} className="p-2">
+                    <div className="flex items-start gap-2">
+                      <div className="flex-shrink-0 mt-0.5">
+                        {update.type === "error-detected" && (
+                          <AlertTriangle className="h-3 w-3 text-red-500" />
+                        )}
+                        {update.type === "fix-completed" && (
+                          <CheckCircle className="h-3 w-3 text-green-500" />
+                        )}
+                        {update.type === "workflow-update" && (
+                          <Activity className="h-3 w-3 text-blue-500" />
+                        )}
+                        {update.type === "knowledge-triggered" && (
+                          <Lightbulb className="h-3 w-3 text-yellow-500" />
+                        )}
+                        {update.type === "system-status" && (
+                          <Shield className="h-3 w-3 text-gray-500" />
+                        )}
+                        {update.type === "task-assignment" && (
+                          <Target className="h-3 w-3 text-purple-500" />
+                        )}
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center gap-2 mb-1">
+                          <Badge
+                            variant="outline"
+                            className={`text-xs ${
+                              update.priority === "critical"
+                                ? "text-red-700 border-red-300"
+                                : update.priority === "high"
+                                  ? "text-orange-700 border-orange-300"
+                                  : update.priority === "medium"
+                                    ? "text-blue-700 border-blue-300"
+                                    : "text-gray-700 border-gray-300"
+                            }`}
+                          >
+                            {update.priority}
+                          </Badge>
+                          <span className="text-xs text-gray-500">
+                            {new Date(update.timestamp).toLocaleTimeString()}
+                          </span>
+                        </div>
+                        <p className="text-xs font-medium text-gray-900">
+                          {update.message}
+                        </p>
+                        <p className="text-xs text-gray-600">
+                          Source: {update.source}
+                        </p>
+                        {update.data && (
+                          <details className="mt-1">
+                            <summary className="text-xs text-blue-600 cursor-pointer">
+                              View details
+                            </summary>
+                            <pre className="text-xs bg-gray-50 p-1 rounded mt-1 overflow-x-auto">
+                              {JSON.stringify(update.data, null, 2).substring(
+                                0,
+                                200,
+                              )}
+                              {JSON.stringify(update.data, null, 2).length >
+                                200 && "..."}
+                            </pre>
+                          </details>
+                        )}
+                      </div>
+                    </div>
+                  </Card>
+                ))
+              )}
+            </div>
+          </TabsContent>
+
           {/* Tasks Tab */}
           <TabsContent value="tasks" className="p-4 space-y-3">
             {tasks.length === 0 ? (
