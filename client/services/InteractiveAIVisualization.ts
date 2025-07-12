@@ -1043,6 +1043,381 @@ export class InteractiveAIVisualization {
     ctx.fillText(entity.id, screenPos.x, screenPos.y + size.height / 2 + 15);
   }
 
+  private renderTemporalDimension(layer: any): void {
+    if (!this.context3D) return;
+
+    const ctx = this.context3D;
+
+    // Render temporal visualization overlay
+    ctx.save();
+
+    // Draw temporal grid
+    ctx.strokeStyle = "rgba(255, 255, 0, 0.3)";
+    ctx.lineWidth = 1;
+    ctx.setLineDash([5, 5]);
+
+    // Vertical time lines
+    for (let i = 0; i < 10; i++) {
+      const x = (this.canvas3D.width / 10) * i;
+      ctx.beginPath();
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x, this.canvas3D.height);
+      ctx.stroke();
+    }
+
+    // Add temporal markers
+    ctx.fillStyle = "rgba(255, 255, 0, 0.8)";
+    ctx.font = "12px monospace";
+    ctx.fillText("TIME →", 10, 20);
+
+    // Draw time indicators
+    const currentTime = Date.now();
+    for (let i = 0; i < 5; i++) {
+      const x = 50 + i * 100;
+      const timeOffset = (i * layer.temporal_range) / 5;
+      const timeValue = new Date(currentTime - timeOffset);
+
+      ctx.fillStyle = "rgba(255, 255, 0, 0.6)";
+      ctx.fillRect(x - 2, 30, 4, 10);
+
+      ctx.fillStyle = "rgba(255, 255, 255, 0.8)";
+      ctx.font = "10px monospace";
+      ctx.fillText(timeValue.toLocaleTimeString().substring(0, 8), x - 20, 55);
+    }
+
+    ctx.restore();
+  }
+
+  private renderConsciousnessDimension(layer: any): void {
+    if (!this.context3D) return;
+
+    const ctx = this.context3D;
+
+    // Render consciousness field visualization
+    ctx.save();
+
+    // Create consciousness gradient background
+    const gradient = ctx.createLinearGradient(0, 0, this.canvas3D.width, 0);
+    gradient.addColorStop(0, "rgba(128, 0, 255, 0.1)");
+    gradient.addColorStop(0.5, "rgba(255, 0, 128, 0.1)");
+    gradient.addColorStop(1, "rgba(0, 255, 255, 0.1)");
+
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, this.canvas3D.width, this.canvas3D.height);
+
+    // Draw consciousness level indicators
+    ctx.fillStyle = "rgba(255, 255, 255, 0.9)";
+    ctx.font = "12px monospace";
+    ctx.fillText("CONSCIOUSNESS →", 10, this.canvas3D.height - 30);
+
+    // Draw consciousness bars
+    for (let i = 0; i < 10; i++) {
+      const x = 20 + i * 80;
+      const consciousnessLevel = (i + 1) / 10;
+      const barHeight = consciousnessLevel * 50;
+
+      // Consciousness level bar
+      const barGradient = ctx.createLinearGradient(
+        0,
+        this.canvas3D.height - 60,
+        0,
+        this.canvas3D.height - 60 - barHeight,
+      );
+      barGradient.addColorStop(0, `rgba(128, 0, 255, ${consciousnessLevel})`);
+      barGradient.addColorStop(
+        1,
+        `rgba(255, 0, 255, ${consciousnessLevel * 0.5})`,
+      );
+
+      ctx.fillStyle = barGradient;
+      ctx.fillRect(x, this.canvas3D.height - 60 - barHeight, 15, barHeight);
+
+      // Level label
+      ctx.fillStyle = "rgba(255, 255, 255, 0.8)";
+      ctx.font = "10px monospace";
+      ctx.fillText(
+        `${consciousnessLevel.toFixed(1)}`,
+        x - 2,
+        this.canvas3D.height - 5,
+      );
+    }
+
+    ctx.restore();
+  }
+
+  private apply5DNavigationControls(navigation: any): void {
+    // Setup 5D navigation controls
+    if (navigation.temporal_navigation.enabled) {
+      this.setupTemporalNavigation(navigation.temporal_navigation);
+    }
+
+    if (navigation.consciousness_navigation.enabled) {
+      this.setupConsciousnessNavigation(navigation.consciousness_navigation);
+    }
+
+    if (navigation.spatial_3d_navigation.enabled) {
+      this.setupSpatialNavigation(navigation.spatial_3d_navigation);
+    }
+
+    console.log("🌌 Applied 5D navigation controls");
+  }
+
+  private setupTemporalNavigation(config: any): void {
+    // Add temporal navigation controls
+    if (config.time_scrubbing) {
+      // Add time scrubber control
+      const timeControl: InteractiveControl = {
+        id: "temporal_scrubber",
+        type: "slider",
+        position: { x: 200, y: 20, z: 0 },
+        size: { width: 200, height: 20 },
+        function: "scrub_time",
+        parameters: { range: 60000, current: 0 },
+        visual_state: {
+          background: { r: 255, g: 255, b: 0, a: 0.7 },
+          slider_color: { r: 255, g: 200, b: 0, a: 1.0 },
+          handle_color: { r: 255, g: 255, b: 255, a: 1.0 },
+        },
+        interaction_feedback: {
+          real_time_update: true,
+          value_display: true,
+        },
+      };
+
+      this.state.interactive_controls.push(timeControl);
+    }
+  }
+
+  private setupConsciousnessNavigation(config: any): void {
+    // Add consciousness navigation controls
+    if (config.consciousness_levels) {
+      const consciousnessControl: InteractiveControl = {
+        id: "consciousness_levels",
+        type: "slider",
+        position: { x: 200, y: 50, z: 0 },
+        size: { width: 200, height: 20 },
+        function: "adjust_consciousness_view",
+        parameters: { min: 0, max: 1, current: 0.8 },
+        visual_state: {
+          background: { r: 128, g: 0, b: 255, a: 0.7 },
+          slider_color: { r: 255, g: 0, b: 255, a: 1.0 },
+          handle_color: { r: 255, g: 255, b: 255, a: 1.0 },
+        },
+        interaction_feedback: {
+          real_time_update: true,
+          value_display: true,
+        },
+      };
+
+      this.state.interactive_controls.push(consciousnessControl);
+    }
+  }
+
+  private setupSpatialNavigation(config: any): void {
+    // Add spatial 3D navigation controls
+    if (config.free_camera) {
+      // Camera movement controls would be added here
+      console.log("🎥 Free camera navigation enabled");
+    }
+
+    if (config.orbit_mode) {
+      // Orbit controls would be added here
+      console.log("🔄 Orbit camera mode enabled");
+    }
+  }
+
+  private renderGlowEffect(
+    glowEffect: any,
+    screenPos: Position3D,
+    size: any,
+  ): void {
+    if (!this.context3D) return;
+
+    const ctx = this.context3D;
+
+    // Create glow effect
+    ctx.save();
+    ctx.shadowColor = `rgba(${glowEffect.color.r}, ${glowEffect.color.g}, ${glowEffect.color.b}, ${glowEffect.color.a})`;
+    ctx.shadowBlur = 15;
+    ctx.shadowOffsetX = 0;
+    ctx.shadowOffsetY = 0;
+
+    // Draw glow circle
+    ctx.beginPath();
+    ctx.arc(screenPos.x, screenPos.y, size.width / 2 + 5, 0, 2 * Math.PI);
+    ctx.fillStyle = `rgba(${glowEffect.color.r}, ${glowEffect.color.g}, ${glowEffect.color.b}, 0.1)`;
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  private renderDragHandle(dragHandle: any, screenPos: Position3D): void {
+    if (!this.context3D) return;
+
+    const ctx = this.context3D;
+
+    // Render drag handle
+    ctx.save();
+
+    if (dragHandle.hover_state) {
+      ctx.shadowColor = "rgba(255, 255, 0, 0.8)";
+      ctx.shadowBlur = 10;
+    }
+
+    if (dragHandle.drag_state) {
+      ctx.shadowColor = "rgba(0, 255, 255, 1.0)";
+      ctx.shadowBlur = 15;
+    }
+
+    ctx.fillStyle = `rgba(${dragHandle.color.r}, ${dragHandle.color.g}, ${dragHandle.color.b}, ${dragHandle.color.a})`;
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.8)";
+    ctx.lineWidth = 2;
+
+    ctx.beginPath();
+    ctx.arc(screenPos.x, screenPos.y, dragHandle.size, 0, 2 * Math.PI);
+    ctx.fill();
+    ctx.stroke();
+
+    // Draw drag indicator
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.6)";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(screenPos.x - 4, screenPos.y);
+    ctx.lineTo(screenPos.x + 4, screenPos.y);
+    ctx.moveTo(screenPos.x, screenPos.y - 4);
+    ctx.lineTo(screenPos.x, screenPos.y + 4);
+    ctx.stroke();
+
+    ctx.restore();
+  }
+
+  private renderMovementTrail(movementTrail: any): void {
+    if (!this.context3D || !movementTrail.enabled) return;
+
+    const ctx = this.context3D;
+
+    // Render movement trail
+    ctx.save();
+
+    const trailPoints = movementTrail.trail_points || [];
+    if (trailPoints.length < 2) return;
+
+    ctx.strokeStyle = `rgba(${movementTrail.color_gradient.start.r}, ${movementTrail.color_gradient.start.g}, ${movementTrail.color_gradient.start.b}, 0.8)`;
+    ctx.lineWidth = 2;
+
+    ctx.beginPath();
+    const firstPoint = this.worldToScreen(trailPoints[0].position);
+    ctx.moveTo(firstPoint.x, firstPoint.y);
+
+    for (let i = 1; i < trailPoints.length; i++) {
+      const point = this.worldToScreen(trailPoints[i].position);
+      const opacity = (i / trailPoints.length) * 0.8;
+
+      ctx.strokeStyle = `rgba(${movementTrail.color_gradient.start.r}, ${movementTrail.color_gradient.start.g}, ${movementTrail.color_gradient.start.b}, ${opacity})`;
+      ctx.lineTo(point.x, point.y);
+      ctx.stroke();
+
+      if (i < trailPoints.length - 1) {
+        ctx.beginPath();
+        ctx.moveTo(point.x, point.y);
+      }
+    }
+
+    ctx.restore();
+  }
+
+  private renderStatusIndicators(
+    statusIndicators: any[],
+    screenPos: Position3D,
+  ): void {
+    if (!this.context3D || !statusIndicators.length) return;
+
+    const ctx = this.context3D;
+
+    // Render status indicators above the AI
+    statusIndicators.forEach((indicator, index) => {
+      const indicatorY = screenPos.y - 40 - index * 15;
+
+      ctx.fillStyle = indicator.color || "rgba(255, 255, 255, 0.8)";
+      ctx.font = "10px monospace";
+      ctx.fillText(
+        indicator.text || indicator.status,
+        screenPos.x + 20,
+        indicatorY,
+      );
+
+      // Status icon
+      ctx.fillStyle = indicator.icon_color || "rgba(0, 255, 0, 0.8)";
+      ctx.fillRect(screenPos.x + 15, indicatorY - 8, 3, 8);
+    });
+  }
+
+  private renderTaskVisualization(
+    taskVisualization: any,
+    screenPos: Position3D,
+  ): void {
+    if (!this.context3D || !taskVisualization.enabled) return;
+
+    const ctx = this.context3D;
+
+    // Render task progress bar
+    const barWidth = 60;
+    const barHeight = 6;
+    const barX = screenPos.x - barWidth / 2;
+    const barY = screenPos.y + 25;
+
+    // Background bar
+    ctx.fillStyle = "rgba(100, 100, 100, 0.6)";
+    ctx.fillRect(barX, barY, barWidth, barHeight);
+
+    // Progress bar
+    const progressWidth = barWidth * (taskVisualization.progress || 0);
+    ctx.fillStyle = "rgba(0, 255, 0, 0.8)";
+    ctx.fillRect(barX, barY, progressWidth, barHeight);
+
+    // Task name
+    if (taskVisualization.current_task) {
+      ctx.fillStyle = "rgba(255, 255, 255, 0.9)";
+      ctx.font = "9px monospace";
+      ctx.fillText(
+        taskVisualization.current_task.substring(0, 12),
+        barX,
+        barY - 5,
+      );
+    }
+  }
+
+  private renderReasoningIndicators(
+    reasoningIndicators: any[],
+    screenPos: Position3D,
+  ): void {
+    if (!this.context3D || !reasoningIndicators.length) return;
+
+    const ctx = this.context3D;
+
+    // Render reasoning quality indicators
+    reasoningIndicators.forEach((indicator, index) => {
+      const angle = (index / reasoningIndicators.length) * 2 * Math.PI;
+      const radius = 35;
+      const indicatorX = screenPos.x + Math.cos(angle) * radius;
+      const indicatorY = screenPos.y + Math.sin(angle) * radius;
+
+      // Reasoning dot
+      const quality = indicator.quality || 0.5;
+      const color =
+        quality > 0.7
+          ? "rgba(0, 255, 0, 0.8)"
+          : quality > 0.4
+            ? "rgba(255, 255, 0, 0.8)"
+            : "rgba(255, 0, 0, 0.8)";
+
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.arc(indicatorX, indicatorY, 3, 0, 2 * Math.PI);
+      ctx.fill();
+    });
+  }
+
   // Additional rendering methods would continue here...
 
   // Public API methods
