@@ -13,6 +13,9 @@ import { quantumGUISystem } from "./QuantumGUISystem";
 import { fiveDimensionalSystem } from "./FiveDimensionalSystem";
 import { advancedMouseScreenCapture } from "./AdvancedMouseScreenCapture";
 import { interactiveAIVisualization } from "./InteractiveAIVisualization";
+import { reverseThinkingEngine } from "./ReverseThinkingEngine";
+import { fieldManipulationSystem } from "./FieldManipulationSystem";
+import { aiRegeneration } from "./AIRegeneration";
 
 export interface AIKnowledgeBase {
   id: string;
