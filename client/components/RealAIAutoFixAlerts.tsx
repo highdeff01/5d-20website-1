@@ -1041,324 +1041,336 @@ const RealAIAutoFixAlerts: React.FC = () => {
               </Card>
             </div>
 
-                {/* Recent Activity */}
-                <Card>
-                  <CardHeader className="pb-2">
-                    <CardTitle className="text-sm">Recent Activity</CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-2 max-h-32 overflow-y-auto">
-                    {tasks
-                      .sort(
-                        (a, b) =>
-                          new Date(b.createdAt || 0).getTime() -
-                          new Date(a.createdAt || 0).getTime(),
-                      )
-                      .slice(0, 10)
-                      .map((task) => (
-                        <div
-                          key={task.id}
-                          className="flex items-center gap-2 text-xs p-1 hover:bg-gray-50 rounded"
-                        >
-                          <div
-                            className={`w-2 h-2 rounded-full flex-shrink-0 ${
-                              task.status === "completed"
-                                ? "bg-green-500"
-                                : task.status === "in_progress"
-                                  ? "bg-blue-500 animate-pulse"
-                                  : task.status === "failed"
-                                    ? "bg-red-500"
-                                    : "bg-gray-400"
+            {/* Recent Activity */}
+            <Card>
+              <CardHeader className="pb-2">
+                <CardTitle className="text-sm">Recent Activity</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-2 max-h-32 overflow-y-auto">
+                {tasks
+                  .sort(
+                    (a, b) =>
+                      new Date(b.createdAt || 0).getTime() -
+                      new Date(a.createdAt || 0).getTime(),
+                  )
+                  .slice(0, 10)
+                  .map((task) => (
+                    <div
+                      key={task.id}
+                      className="flex items-center gap-2 text-xs p-1 hover:bg-gray-50 rounded"
+                    >
+                      <div
+                        className={`w-2 h-2 rounded-full flex-shrink-0 ${
+                          task.status === "completed"
+                            ? "bg-green-500"
+                            : task.status === "in_progress"
+                              ? "bg-blue-500 animate-pulse"
+                              : task.status === "failed"
+                                ? "bg-red-500"
+                                : "bg-gray-400"
+                        }`}
+                      />
+                      <span className="flex-1 truncate" title={task.title}>
+                        {task.title}
+                      </span>
+                      <span className="text-gray-500 flex-shrink-0">
+                        {(() => {
+                          const createdAt = new Date(task.createdAt);
+                          const now = new Date();
+                          const diffMs = now.getTime() - createdAt.getTime();
+                          const diffMins = Math.floor(diffMs / 60000);
+
+                          if (diffMins < 1) return "now";
+                          if (diffMins < 60) return `${diffMins}m`;
+                          return `${Math.floor(diffMins / 60)}h`;
+                        })()}
+                      </span>
+                    </div>
+                  ))}
+                {tasks.length === 0 && (
+                  <div className="text-xs text-gray-500 text-center py-2">
+                    No recent activity
+                    <div className="text-xs text-gray-400 mt-1">
+                      Click buttons to generate activity
+                    </div>
+                  </div>
+                )}
+              </CardContent>
+            </Card>
+
+            {/* Test Click Monitoring */}
+            <Card>
+              <CardHeader className="pb-2">
+                <CardTitle className="text-sm">AI System Tests</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-2">
+                <Button
+                  size="sm"
+                  variant="outline"
+                  onClick={() => {
+                    console.log("🧪 Testing click monitoring system");
+                    // This should trigger click monitoring
+                    initializeSampleData();
+                  }}
+                  className="w-full text-xs"
+                >
+                  <Zap className="h-3 w-3 mr-1" />
+                  Test AI Response
+                </Button>
+                <Button
+                  size="sm"
+                  variant="outline"
+                  onClick={async () => {
+                    console.log("🚀 Force system restart");
+                    // Force restart AI systems
+                    await loadData();
+                    await loadCentralData();
+                    await initializeSampleData();
+
+                    // Create immediate feedback
+                    setTimeout(async () => {
+                      await AICoordinationEngine.submitTask({
+                        title: "System Restart Complete",
+                        description:
+                          "AI systems have been restarted and are now active",
+                        type: "minor",
+                        category: "monitoring",
+                        priority: "low",
+                        targetPage: window.location.pathname,
+                        requirements: ["Confirm restart", "Verify status"],
+                        successCriteria: ["System operational"],
+                        requesterId: "system-restart",
+                      });
+                      loadData();
+                    }, 1000);
+                  }}
+                  className="w-full text-xs"
+                >
+                  <RefreshCw className="h-3 w-3 mr-1" />
+                  Restart AI Systems
+                </Button>
+              </CardContent>
+            </Card>
+
+            {/* Current Alerts with Visual Verification */}
+            <Card className="p-3">
+              <div className="flex items-center justify-between mb-3">
+                <h4 className="font-medium text-sm flex items-center">
+                  <Camera className="h-4 w-4 mr-2" />
+                  Active Alerts ({currentAlerts.length})
+                </h4>
+                <Button
+                  size="sm"
+                  variant="outline"
+                  onClick={generateCurrentAlerts}
+                  className="text-xs"
+                >
+                  <RefreshCw className="h-3 w-3 mr-1" />
+                  Scan Page
+                </Button>
+              </div>
+
+              <div className="space-y-2 max-h-48 overflow-y-auto">
+                {currentAlerts.map((alert) => (
+                  <Card
+                    key={alert.id}
+                    className={`p-2 border-l-4 ${
+                      alert.severity === "high"
+                        ? "border-l-red-500"
+                        : alert.severity === "medium"
+                          ? "border-l-yellow-500"
+                          : "border-l-blue-500"
+                    }`}
+                  >
+                    <div className="flex items-start justify-between">
+                      <div className="flex-1">
+                        <div className="flex items-center gap-2 mb-1">
+                          <h5 className="font-medium text-xs">{alert.title}</h5>
+                          <Badge
+                            className={`text-xs ${
+                              alert.severity === "high"
+                                ? "bg-red-100 text-red-800"
+                                : alert.severity === "medium"
+                                  ? "bg-yellow-100 text-yellow-800"
+                                  : "bg-blue-100 text-blue-800"
                             }`}
-                          />
-                          <span className="flex-1 truncate" title={task.title}>
-                            {task.title}
-                          </span>
-                          <span className="text-gray-500 flex-shrink-0">
-                            {(() => {
-                              const createdAt = new Date(task.createdAt);
-                              const now = new Date();
-                              const diffMs =
-                                now.getTime() - createdAt.getTime();
-                              const diffMins = Math.floor(diffMs / 60000);
-
-                              if (diffMins < 1) return "now";
-                              if (diffMins < 60) return `${diffMins}m`;
-                              return `${Math.floor(diffMins / 60)}h`;
-                            })()}
-                          </span>
+                          >
+                            {alert.severity}
+                          </Badge>
+                          {alert.autoFixable && (
+                            <Badge className="text-xs bg-green-100 text-green-800">
+                              Auto-fixable
+                            </Badge>
+                          )}
                         </div>
-                      ))}
-                    {tasks.length === 0 && (
-                      <div className="text-xs text-gray-500 text-center py-2">
-                        No recent activity
-                        <div className="text-xs text-gray-400 mt-1">
-                          Click buttons to generate activity
-                        </div>
+                        <p className="text-xs text-gray-600 mb-1">
+                          {alert.description}
+                        </p>
+                        <p className="text-xs text-blue-600">
+                          {alert.suggestion}
+                        </p>
                       </div>
-                    )}
-                  </CardContent>
-                </Card>
+                      <div className="flex gap-1">
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          onClick={async () => {
+                            await AICoordinationEngine.submitTask({
+                              title: `Fix: ${alert.title}`,
+                              description: alert.description,
+                              type: "minor",
+                              category: "fix",
+                              priority:
+                                alert.severity === "high" ? "high" : "medium",
+                              targetPage: window.location.pathname,
+                              targetElement: alert.element,
+                              requirements: [alert.suggestion],
+                              successCriteria: [`${alert.title} resolved`],
+                              requesterId: "alert-auto-fix",
+                              metadata: { alert: alert },
+                            });
+                            loadData();
+                          }}
+                          className="h-6 w-6 p-0"
+                          title="Auto-Fix"
+                        >
+                          <Zap className="h-3 w-3" />
+                        </Button>
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          onClick={() => {
+                            setAlertQueue((prev) => [...prev, alert]);
+                          }}
+                          className="h-6 w-6 p-0 text-blue-600"
+                          title="Add to Queue"
+                        >
+                          <Plus className="h-3 w-3" />
+                        </Button>
+                      </div>
+                    </div>
+                  </Card>
+                ))}
 
-                {/* Test Click Monitoring */}
-                <Card>
-                  <CardHeader className="pb-2">
-                    <CardTitle className="text-sm">AI System Tests</CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-2">
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      onClick={() => {
-                        console.log("🧪 Testing click monitoring system");
-                        // This should trigger click monitoring
-                        initializeSampleData();
-                      }}
-                      className="w-full text-xs"
-                    >
-                      <Zap className="h-3 w-3 mr-1" />
-                      Test AI Response
-                    </Button>
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      onClick={async () => {
-                        console.log("🚀 Force system restart");
-                        // Force restart AI systems
-                        await loadData();
-                        await loadCentralData();
-                        await initializeSampleData();
-
-                        // Create immediate feedback
-                        setTimeout(async () => {
-                          await AICoordinationEngine.submitTask({
-                            title: "System Restart Complete",
-                            description:
-                              "AI systems have been restarted and are now active",
-                            type: "minor",
-                            category: "monitoring",
-                            priority: "low",
-                            targetPage: window.location.pathname,
-                            requirements: ["Confirm restart", "Verify status"],
-                            successCriteria: ["System operational"],
-                            requesterId: "system-restart",
-                          });
-                          loadData();
-                        }, 1000);
-                      }}
-                      className="w-full text-xs"
-                    >
-                      <RefreshCw className="h-3 w-3 mr-1" />
-                      Restart AI Systems
-                    </Button>
-                  </CardContent>
-                </Card>
-
-                {/* Current Alerts with Visual Verification */}
-                <Card className="p-3">
-                  <div className="flex items-center justify-between mb-3">
-                    <h4 className="font-medium text-sm flex items-center">
-                      <Camera className="h-4 w-4 mr-2" />
-                      Active Alerts ({currentAlerts.length})
-                    </h4>
+                {currentAlerts.length === 0 && (
+                  <div className="text-center py-6 text-gray-500">
+                    <CheckCircle className="h-8 w-8 mx-auto mb-2 text-green-500" />
+                    <p className="text-sm">No active alerts detected</p>
                     <Button
                       size="sm"
                       variant="outline"
                       onClick={generateCurrentAlerts}
-                      className="text-xs"
+                      className="mt-2"
                     >
-                      <RefreshCw className="h-3 w-3 mr-1" />
-                      Scan Page
+                      Start Monitor
                     </Button>
                   </div>
+                )}
+              </div>
+            </Card>
 
-                  <div className="space-y-2 max-h-48 overflow-y-auto">
-                    {currentAlerts.map((alert) => (
-                      <Card
-                        key={alert.id}
-                        className={`p-2 border-l-4 ${
-                          alert.severity === 'high' ? 'border-l-red-500' :
-                          alert.severity === 'medium' ? 'border-l-yellow-500' :
-                          'border-l-blue-500'
+            {/* AI Collaboration Panel */}
+            <Card className="p-3">
+              <div className="flex items-center justify-between mb-3">
+                <h4 className="font-medium text-sm flex items-center">
+                  <MessageSquare className="h-4 w-4 mr-2" />
+                  AI Collaboration ({aiSuggestions.length} suggestions)
+                </h4>
+                {isAnalyzing && (
+                  <Badge className="bg-blue-100 text-blue-800 text-xs">
+                    <RefreshCw className="h-3 w-3 mr-1 animate-spin" />
+                    Analyzing...
+                  </Badge>
+                )}
+              </div>
+
+              {aiSuggestions.length > 0 && (
+                <>
+                  <div className="space-y-2 max-h-32 overflow-y-auto mb-3">
+                    {aiSuggestions.slice(0, 5).map((suggestion) => (
+                      <div
+                        key={suggestion.id}
+                        className={`text-xs p-2 rounded border cursor-pointer transition-colors ${
+                          selectedSuggestions.includes(suggestion.id)
+                            ? "bg-blue-50 border-blue-300"
+                            : "bg-gray-50 border-gray-200 hover:bg-gray-100"
                         }`}
+                        onClick={() => {
+                          setSelectedSuggestions((prev) =>
+                            prev.includes(suggestion.id)
+                              ? prev.filter((id) => id !== suggestion.id)
+                              : [...prev, suggestion.id],
+                          );
+                        }}
                       >
-                        <div className="flex items-start justify-between">
-                          <div className="flex-1">
-                            <div className="flex items-center gap-2 mb-1">
-                              <h5 className="font-medium text-xs">{alert.title}</h5>
-                              <Badge
-                                className={`text-xs ${
-                                  alert.severity === 'high' ? 'bg-red-100 text-red-800' :
-                                  alert.severity === 'medium' ? 'bg-yellow-100 text-yellow-800' :
-                                  'bg-blue-100 text-blue-800'
-                                }`}
-                              >
-                                {alert.severity}
-                              </Badge>
-                              {alert.autoFixable && (
-                                <Badge className="text-xs bg-green-100 text-green-800">
-                                  Auto-fixable
-                                </Badge>
-                              )}
-                            </div>
-                            <p className="text-xs text-gray-600 mb-1">{alert.description}</p>
-                            <p className="text-xs text-blue-600">{alert.suggestion}</p>
-                          </div>
-                          <div className="flex gap-1">
-                            <Button
-                              size="sm"
-                              variant="outline"
-                              onClick={async () => {
-                                await AICoordinationEngine.submitTask({
-                                  title: `Fix: ${alert.title}`,
-                                  description: alert.description,
-                                  type: "minor",
-                                  category: "fix",
-                                  priority: alert.severity === 'high' ? 'high' : 'medium',
-                                  targetPage: window.location.pathname,
-                                  targetElement: alert.element,
-                                  requirements: [alert.suggestion],
-                                  successCriteria: [`${alert.title} resolved`],
-                                  requesterId: "alert-auto-fix",
-                                  metadata: { alert: alert }
-                                });
-                                loadData();
-                              }}
-                              className="h-6 w-6 p-0"
-                              title="Auto-Fix"
-                            >
-                              <Zap className="h-3 w-3" />
-                            </Button>
-                            <Button
-                              size="sm"
-                              variant="outline"
-                              onClick={() => {
-                                setAlertQueue(prev => [...prev, alert]);
-                              }}
-                              className="h-6 w-6 p-0 text-blue-600"
-                              title="Add to Queue"
-                            >
-                              <Plus className="h-3 w-3" />
-                            </Button>
-                          </div>
+                        <div className="flex items-center justify-between mb-1">
+                          <Badge
+                            className={`text-xs ${
+                              suggestion.type === "ai_suggestion"
+                                ? "bg-purple-100 text-purple-800"
+                                : suggestion.type === "user_suggestion"
+                                  ? "bg-green-100 text-green-800"
+                                  : "bg-blue-100 text-blue-800"
+                            }`}
+                          >
+                            {suggestion.source}
+                          </Badge>
+                          <span className="text-gray-500">
+                            {formatTime(suggestion.timestamp)}
+                          </span>
                         </div>
-                      </Card>
+                        <p className="text-gray-700">{suggestion.message}</p>
+                      </div>
                     ))}
+                  </div>
 
-                    {currentAlerts.length === 0 && (
-                      <div className="text-center py-6 text-gray-500">
-                        <CheckCircle className="h-8 w-8 mx-auto mb-2 text-green-500" />
-                        <p className="text-sm">No active alerts detected</p>
+                  {selectedSuggestions.length > 0 && (
+                    <div className="space-y-2">
+                      <Input
+                        placeholder="Add your message to AIs..."
+                        value={collaborationMessage}
+                        onChange={(e) =>
+                          setCollaborationMessage(e.target.value)
+                        }
+                        className="text-sm"
+                      />
+                      <div className="flex gap-2">
+                        <Button
+                          size="sm"
+                          onClick={sendSuggestionsToAI}
+                          disabled={isAnalyzing}
+                          className="flex-1"
+                        >
+                          {isAnalyzing ? (
+                            <RefreshCw className="h-3 w-3 mr-1 animate-spin" />
+                          ) : (
+                            <Brain className="h-3 w-3 mr-1" />
+                          )}
+                          Send to AI ({selectedSuggestions.length})
+                        </Button>
                         <Button
                           size="sm"
                           variant="outline"
-                          onClick={generateCurrentAlerts}
-                          className="mt-2"
+                          onClick={() => setSelectedSuggestions([])}
                         >
-                          Start Monitor
+                          Clear
                         </Button>
                       </div>
-                    )}
-                  </div>
-                </Card>
-
-                {/* AI Collaboration Panel */}
-                <Card className="p-3">
-                  <div className="flex items-center justify-between mb-3">
-                    <h4 className="font-medium text-sm flex items-center">
-                      <MessageSquare className="h-4 w-4 mr-2" />
-                      AI Collaboration ({aiSuggestions.length} suggestions)
-                    </h4>
-                    {isAnalyzing && (
-                      <Badge className="bg-blue-100 text-blue-800 text-xs">
-                        <RefreshCw className="h-3 w-3 mr-1 animate-spin" />
-                        Analyzing...
-                      </Badge>
-                    )}
-                  </div>
-
-                  {aiSuggestions.length > 0 && (
-                    <>
-                      <div className="space-y-2 max-h-32 overflow-y-auto mb-3">
-                        {aiSuggestions.slice(0, 5).map((suggestion) => (
-                          <div
-                            key={suggestion.id}
-                            className={`text-xs p-2 rounded border cursor-pointer transition-colors ${
-                              selectedSuggestions.includes(suggestion.id)
-                                ? 'bg-blue-50 border-blue-300'
-                                : 'bg-gray-50 border-gray-200 hover:bg-gray-100'
-                            }`}
-                            onClick={() => {
-                              setSelectedSuggestions(prev =>
-                                prev.includes(suggestion.id)
-                                  ? prev.filter(id => id !== suggestion.id)
-                                  : [...prev, suggestion.id]
-                              );
-                            }}
-                          >
-                            <div className="flex items-center justify-between mb-1">
-                              <Badge
-                                className={`text-xs ${
-                                  suggestion.type === 'ai_suggestion' ? 'bg-purple-100 text-purple-800' :
-                                  suggestion.type === 'user_suggestion' ? 'bg-green-100 text-green-800' :
-                                  'bg-blue-100 text-blue-800'
-                                }`}
-                              >
-                                {suggestion.source}
-                              </Badge>
-                              <span className="text-gray-500">{formatTime(suggestion.timestamp)}</span>
-                            </div>
-                            <p className="text-gray-700">{suggestion.message}</p>
-                          </div>
-                        ))}
-                      </div>
-
-                      {selectedSuggestions.length > 0 && (
-                        <div className="space-y-2">
-                          <Input
-                            placeholder="Add your message to AIs..."
-                            value={collaborationMessage}
-                            onChange={(e) => setCollaborationMessage(e.target.value)}
-                            className="text-sm"
-                          />
-                          <div className="flex gap-2">
-                            <Button
-                              size="sm"
-                              onClick={sendSuggestionsToAI}
-                              disabled={isAnalyzing}
-                              className="flex-1"
-                            >
-                              {isAnalyzing ? (
-                                <RefreshCw className="h-3 w-3 mr-1 animate-spin" />
-                              ) : (
-                                <Brain className="h-3 w-3 mr-1" />
-                              )}
-                              Send to AI ({selectedSuggestions.length})
-                            </Button>
-                            <Button
-                              size="sm"
-                              variant="outline"
-                              onClick={() => setSelectedSuggestions([])}
-                            >
-                              Clear
-                            </Button>
-                          </div>
-                        </div>
-                      )}
-                    </>
-                  )}
-
-                  {aiSuggestions.length === 0 && (
-                    <div className="text-center py-4 text-gray-500">
-                      <MessageSquare className="h-6 w-6 mx-auto mb-2" />
-                      <p className="text-sm">No AI suggestions yet</p>
-                      <p className="text-xs text-gray-400 mt-1">
-                        AIs will suggest improvements as they analyze issues
-                      </p>
                     </div>
                   )}
-                </Card>
-              </>
-            )}
+                </>
+              )}
+
+              {aiSuggestions.length === 0 && (
+                <div className="text-center py-4 text-gray-500">
+                  <MessageSquare className="h-6 w-6 mx-auto mb-2" />
+                  <p className="text-sm">No AI suggestions yet</p>
+                  <p className="text-xs text-gray-400 mt-1">
+                    AIs will suggest improvements as they analyze issues
+                  </p>
+                </div>
+              )}
+            </Card>
           </TabsContent>
 
           {/* Live AI Updates Tab */}
