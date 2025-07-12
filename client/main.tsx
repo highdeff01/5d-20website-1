@@ -86,6 +86,7 @@ import "./services/AccountFeaturesMapper"; // Initialize Account Features Mapper
 import "./services/StrategyExecutionMonitor"; // Initialize Strategy Execution Monitor AI
 import "./services/PatternRecognitionAI"; // Initialize Pattern Recognition AI
 import "./services/MainAIControllerMonitor"; // Initialize Main AI Controller Monitor
+import "./services/PsychologyLogicAI"; // Initialize Psychology Logic AI for predictive analysis
 
 // Auto-initialize services
 AdminAccountService; // This will create the head admin account
