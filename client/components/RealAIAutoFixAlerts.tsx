@@ -417,6 +417,9 @@ const RealAIAutoFixAlerts: React.FC = () => {
         successRate: 0.96,
         taskCount: 12,
         lastActivity: new Date().toISOString(),
+        specialties: ["Task Coordination", "AI Management", "System Control"],
+        completedTasks: 45,
+        currentTasks: [],
       },
       {
         id: "monitoring_ai",
@@ -426,6 +429,9 @@ const RealAIAutoFixAlerts: React.FC = () => {
         successRate: 0.91,
         taskCount: 8,
         lastActivity: new Date().toISOString(),
+        specialties: ["Performance Monitor", "Error Detection", "Health Check"],
+        completedTasks: 32,
+        currentTasks: [],
       },
       {
         id: "analysis_ai",
@@ -435,6 +441,9 @@ const RealAIAutoFixAlerts: React.FC = () => {
         successRate: 0.94,
         taskCount: 15,
         lastActivity: new Date().toISOString(),
+        specialties: ["Data Analysis", "Pattern Recognition", "Insights"],
+        completedTasks: 67,
+        currentTasks: [],
       },
       {
         id: "collaboration_ai",
@@ -444,6 +453,9 @@ const RealAIAutoFixAlerts: React.FC = () => {
         successRate: 0.89,
         taskCount: 6,
         lastActivity: new Date().toISOString(),
+        specialties: ["Inter-AI Communication", "Collaboration", "Voting"],
+        completedTasks: 28,
+        currentTasks: [],
       },
       {
         id: "optimization_ai",
@@ -453,6 +465,9 @@ const RealAIAutoFixAlerts: React.FC = () => {
         successRate: 0.93,
         taskCount: 4,
         lastActivity: new Date().toISOString(),
+        specialties: ["Code Optimization", "Performance", "Efficiency"],
+        completedTasks: 54,
+        currentTasks: [],
       },
     ];
 
