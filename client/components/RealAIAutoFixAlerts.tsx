@@ -188,9 +188,8 @@ const RealAIAutoFixAlerts: React.FC = () => {
       // Switch to dashboard tab to see the task
       setActiveTab("dashboard");
 
-      // Refresh all data to show new task across tabs
-      await loadData();
-      await loadCentralData();
+      // Force refresh all tabs to show new task
+      await forceRefreshAllTabs();
 
       console.log(`🔄 All tabs updated with new task: ${taskId}`);
     } catch (error) {
@@ -249,8 +248,7 @@ const RealAIAutoFixAlerts: React.FC = () => {
 
       // Refresh all data and switch to dashboard
       setActiveTab("dashboard");
-      await loadData();
-      await loadCentralData();
+      await forceRefreshAllTabs();
 
       console.log(`🔄 All tabs updated with retry task: ${retryTaskId}`);
 
