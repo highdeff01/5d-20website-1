@@ -1436,6 +1436,190 @@ const RealAIAutoFixAlerts: React.FC = () => {
               </Card>
             )}
 
+            {/* Button & Element Monitoring */}
+            <Card>
+              <CardHeader className="pb-2">
+                <CardTitle className="text-sm flex items-center justify-between">
+                  Button & Element Monitoring
+                  <Badge variant="outline" className="text-xs">
+                    Live Tracking
+                  </Badge>
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-3">
+                <div className="grid grid-cols-2 gap-3 text-xs">
+                  <div className="bg-blue-50 p-2 rounded">
+                    <div className="font-medium text-blue-700">
+                      Tracked Elements
+                    </div>
+                    <div className="text-blue-600">
+                      {(() => {
+                        const buttons =
+                          document.querySelectorAll("button").length;
+                        const links = document.querySelectorAll("a").length;
+                        const inputs = document.querySelectorAll(
+                          "input, select, textarea",
+                        ).length;
+                        return `${buttons + links + inputs} elements`;
+                      })()}
+                    </div>
+                  </div>
+                  <div className="bg-green-50 p-2 rounded">
+                    <div className="font-medium text-green-700">
+                      Click Detection
+                    </div>
+                    <div className="text-green-600">Active</div>
+                  </div>
+                </div>
+
+                <div className="space-y-2">
+                  <div className="text-xs font-medium">
+                    Current Page Elements:
+                  </div>
+                  {(() => {
+                    const buttons = Array.from(
+                      document.querySelectorAll("button"),
+                    ).slice(0, 5);
+                    const links = Array.from(
+                      document.querySelectorAll("a[href]"),
+                    ).slice(0, 3);
+
+                    return (
+                      <div className="space-y-1 max-h-32 overflow-y-auto">
+                        {buttons.map((btn, i) => (
+                          <div
+                            key={`btn-${i}`}
+                            className="flex items-center justify-between bg-gray-50 p-1 rounded text-xs"
+                          >
+                            <span className="flex items-center">
+                              <span className="w-2 h-2 bg-blue-500 rounded-full mr-2"></span>
+                              Button:{" "}
+                              {btn.textContent?.substring(0, 20) || "No text"}
+                            </span>
+                            <Badge
+                              variant={
+                                btn.disabled ? "destructive" : "secondary"
+                              }
+                              className="text-xs"
+                            >
+                              {btn.disabled ? "Disabled" : "Active"}
+                            </Badge>
+                          </div>
+                        ))}
+                        {links.map((link, i) => (
+                          <div
+                            key={`link-${i}`}
+                            className="flex items-center justify-between bg-gray-50 p-1 rounded text-xs"
+                          >
+                            <span className="flex items-center">
+                              <span className="w-2 h-2 bg-purple-500 rounded-full mr-2"></span>
+                              Link:{" "}
+                              {link.textContent?.substring(0, 20) || "No text"}
+                            </span>
+                            <Badge
+                              variant={
+                                link.href === "#" ? "destructive" : "secondary"
+                              }
+                              className="text-xs"
+                            >
+                              {link.href === "#" ? "Broken" : "Working"}
+                            </Badge>
+                          </div>
+                        ))}
+                      </div>
+                    );
+                  })()}
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* AI Processing Status */}
+            <Card>
+              <CardHeader className="pb-2">
+                <CardTitle className="text-sm flex items-center justify-between">
+                  AI Processing Status
+                  <Badge
+                    variant={
+                      tasks.filter((t) => t.status === "in_progress").length > 0
+                        ? "default"
+                        : "secondary"
+                    }
+                    className="text-xs"
+                  >
+                    {tasks.filter((t) => t.status === "in_progress").length > 0
+                      ? "Working"
+                      : "Idle"}
+                  </Badge>
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-3">
+                <div className="grid grid-cols-3 gap-2 text-xs">
+                  <div className="text-center">
+                    <div className="font-medium text-blue-600">
+                      {tasks.filter((t) => t.status === "in_progress").length}
+                    </div>
+                    <div className="text-gray-500">Working</div>
+                  </div>
+                  <div className="text-center">
+                    <div className="font-medium text-green-600">
+                      {tasks.filter((t) => t.status === "completed").length}
+                    </div>
+                    <div className="text-gray-500">Completed</div>
+                  </div>
+                  <div className="text-center">
+                    <div className="font-medium text-red-600">
+                      {tasks.filter((t) => t.status === "failed").length}
+                    </div>
+                    <div className="text-gray-500">Failed</div>
+                  </div>
+                </div>
+
+                <div className="space-y-2">
+                  <div className="text-xs font-medium">Recent AI Actions:</div>
+                  <div className="max-h-24 overflow-y-auto space-y-1">
+                    {tasks
+                      .filter(
+                        (t) =>
+                          t.category === "fix" ||
+                          t.requesterId?.includes("behavior") ||
+                          t.requesterId?.includes("click"),
+                      )
+                      .slice(0, 3)
+                      .map((task, i) => (
+                        <div
+                          key={i}
+                          className="flex items-center justify-between bg-gray-50 p-1 rounded text-xs"
+                        >
+                          <span className="flex items-center">
+                            <Activity className="w-3 h-3 mr-1 text-blue-500" />
+                            {task.title.substring(0, 25)}...
+                          </span>
+                          <Badge
+                            variant={
+                              task.status === "completed"
+                                ? "default"
+                                : task.status === "in_progress"
+                                  ? "secondary"
+                                  : task.status === "failed"
+                                    ? "destructive"
+                                    : "outline"
+                            }
+                            className="text-xs"
+                          >
+                            {task.status}
+                          </Badge>
+                        </div>
+                      ))}
+                    {tasks.filter((t) => t.category === "fix").length === 0 && (
+                      <div className="text-xs text-gray-500 text-center py-2">
+                        No recent AI fix actions
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
             {/* All Detected Issues */}
             {latestScreenshot && latestScreenshot.detectedIssues.length > 0 && (
               <Card>
