@@ -3726,7 +3726,7 @@ const RealAIAutoFixAlerts: React.FC = () => {
                         ))}
                         {links.map((link, i) => (
                           <div
-                            key={`link-${i}-${Date.now()}`}
+                            key={`link-monitor-${i}-${performance.now()}`}
                             className="flex items-center justify-between bg-gray-50 p-1 rounded text-xs"
                           >
                             <span className="flex items-center">
