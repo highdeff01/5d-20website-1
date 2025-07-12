@@ -1172,10 +1172,21 @@ const RealAIAutoFixAlerts: React.FC = () => {
                             </div>
                           ))}
                         {latestScreenshot.detectedIssues.length > 3 && (
-                          <p className="text-xs text-gray-500">
-                            +{latestScreenshot.detectedIssues.length - 3} more
-                            issues
-                          </p>
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            className="text-xs mt-2 w-full"
+                            onClick={() => {
+                              // Switch to monitor tab to show all issues
+                              setActiveTab("monitor");
+                            }}
+                          >
+                            <AlertTriangle className="h-3 w-3 mr-1" />
+                            View All {
+                              latestScreenshot.detectedIssues.length
+                            }{" "}
+                            Issues
+                          </Button>
                         )}
                       </div>
                     )}
