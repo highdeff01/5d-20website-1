@@ -245,6 +245,14 @@ class FavoritesServiceClass {
     return filtered;
   }
 
+  // Get simple array of favorited product IDs (for backward compatibility)
+  getFavorites(userId: string): string[] {
+    const userFavorites = this.favorites.get(userId) || [];
+    return userFavorites
+      .filter((fav) => fav.status === "favorite")
+      .map((fav) => fav.productId);
+  }
+
   // Check if product is favorited
   isFavorited(userId: string, productId: string): boolean {
     const userFavorites = this.favorites.get(userId) || [];
@@ -616,10 +624,10 @@ class FavoritesServiceClass {
     return `
       <div class="favorite-card product-card bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow" data-product-id="${favorite.productId}">
         <div class="relative">
-          <img src="${favorite.metadata.productImage || "https://via.placeholder.com/300x300"}" 
-               alt="${favorite.metadata.productName}" 
+          <img src="${favorite.metadata.productImage || "https://via.placeholder.com/300x300"}"
+               alt="${favorite.metadata.productName}"
                class="w-full h-48 object-cover">
-          <button class="favorite-btn absolute top-2 right-2 p-2 bg-white rounded-full shadow-md favorited" 
+          <button class="favorite-btn absolute top-2 right-2 p-2 bg-white rounded-full shadow-md favorited"
                   data-product-id="${favorite.productId}">
             <span class="heart-icon favorited">❤️</span>
           </button>
@@ -632,7 +640,7 @@ class FavoritesServiceClass {
             <button class="flex-1 bg-blue-600 text-white py-2 px-4 rounded hover:bg-blue-700">
               View Product
             </button>
-            <button class="bg-gray-200 text-gray-700 py-2 px-4 rounded hover:bg-gray-300" 
+            <button class="bg-gray-200 text-gray-700 py-2 px-4 rounded hover:bg-gray-300"
                     onclick="FavoritesService.removeFromFavorites('${favorite.userId}', '${favorite.productId}')">
               Remove
             </button>
