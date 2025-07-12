@@ -769,39 +769,6 @@ const RealAIAutoFixAlerts: React.FC = () => {
     return alerts;
   };
 
-  const generateSelectorForElement = (element: Element): string => {
-    if (element.id) return `#${element.id}`;
-    if (element.className) return `.${element.className.split(" ")[0]}`;
-    return element.tagName.toLowerCase();
-  };
-
-  const captureElementScreenshot = (element: Element) => {
-    try {
-      const rect = element.getBoundingClientRect();
-      return {
-        coordinates: {
-          x: rect.x,
-          y: rect.y,
-          width: rect.width,
-          height: rect.height,
-        },
-        visible: isElementVisible(element),
-        timestamp: new Date().toISOString(),
-      };
-    } catch (error) {
-      return null;
-    }
-  };
-
-  const isElementVisible = (element: Element): boolean => {
-    const style = window.getComputedStyle(element);
-    return (
-      style.display !== "none" &&
-      style.visibility !== "hidden" &&
-      style.opacity !== "0"
-    );
-  };
-
   const sendSuggestionsToAI = async () => {
     if (selectedSuggestions.length === 0) return;
 
