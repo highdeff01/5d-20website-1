@@ -240,19 +240,50 @@ const RealAIAutoFixAlerts: React.FC = () => {
   };
 
   if (!isVisible) {
+    const activeTasksCount = tasks.filter(
+      (t) => t.status === "in_progress",
+    ).length;
+    const criticalUpdatesCount = mainAIUpdates.filter(
+      (u) => u.priority === "critical" && !u.handled,
+    ).length;
+    const detectedIssuesCount = latestScreenshot?.detectedIssues.length || 0;
+    const isSystemActive = centralStatus?.isRunning;
+
     return (
       <div className="fixed bottom-20 left-4 z-50">
         <Button
           onClick={() => setIsVisible(true)}
-          className="bg-purple-600 hover:bg-purple-700 text-white shadow-lg"
+          className={`shadow-lg transition-all ${
+            criticalUpdatesCount > 0
+              ? "bg-red-600 hover:bg-red-700 animate-pulse"
+              : activeTasksCount > 0 || detectedIssuesCount > 0
+                ? "bg-blue-600 hover:bg-blue-700"
+                : "bg-purple-600 hover:bg-purple-700"
+          } text-white`}
         >
           <Bot className="h-4 w-4 mr-2" />
-          AI System
-          {tasks.filter((t) => t.status === "in_progress").length > 0 && (
-            <Badge className="ml-2 bg-green-500 text-white">
-              {tasks.filter((t) => t.status === "in_progress").length}
-            </Badge>
-          )}
+          AI Control
+          <div className="flex gap-1 ml-2">
+            {isSystemActive && (
+              <Badge className="bg-green-500 text-white text-xs">Live</Badge>
+            )}
+            {activeTasksCount > 0 && (
+              <Badge className="bg-blue-500 text-white text-xs">
+                {activeTasksCount}
+              </Badge>
+            )}
+            {criticalUpdatesCount > 0 && (
+              <Badge className="bg-red-500 text-white text-xs animate-pulse">
+                {criticalUpdatesCount}!
+              </Badge>
+            )}
+            {detectedIssuesCount > 0 && (
+              <Badge className="bg-yellow-500 text-white text-xs">
+                <AlertTriangle className="h-2 w-2 mr-1" />
+                {detectedIssuesCount}
+              </Badge>
+            )}
+          </div>
         </Button>
       </div>
     );
