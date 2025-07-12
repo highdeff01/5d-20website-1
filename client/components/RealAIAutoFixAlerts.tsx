@@ -890,6 +890,52 @@ const RealAIAutoFixAlerts: React.FC = () => {
                       <p className="text-xs text-gray-600 line-clamp-2">
                         {task.description}
                       </p>
+
+                      {/* Visual Preview */}
+                      {(() => {
+                        const preview = solutionPreviews.find(
+                          (p) => p.taskId === task.id,
+                        );
+                        const errorShot = errorScreenshots.find(
+                          (e) =>
+                            e.errorDescription.includes(task.title) ||
+                            e.errorType === task.category,
+                        );
+
+                        if (preview || errorShot) {
+                          return (
+                            <div className="mt-2 flex gap-2">
+                              {errorShot && (
+                                <div className="relative">
+                                  <img
+                                    src={errorShot.croppedImage}
+                                    alt="Error screenshot"
+                                    className="w-16 h-12 object-cover rounded border border-red-200"
+                                    title={`Error: ${errorShot.errorDescription}`}
+                                  />
+                                  <div className="absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full text-xs flex items-center justify-center text-white">
+                                    !
+                                  </div>
+                                </div>
+                              )}
+                              {preview && (
+                                <div className="relative">
+                                  <img
+                                    src={preview.mockupImage}
+                                    alt="Solution preview"
+                                    className="w-16 h-12 object-cover rounded border border-green-200"
+                                    title={`Solution: ${preview.description}`}
+                                  />
+                                  <div className="absolute -top-1 -right-1 w-3 h-3 bg-green-500 rounded-full text-xs flex items-center justify-center text-white">
+                                    ✓
+                                  </div>
+                                </div>
+                              )}
+                            </div>
+                          );
+                        }
+                        return null;
+                      })()}
                     </div>
                     <div className="flex items-center gap-1 ml-2">
                       <Badge
