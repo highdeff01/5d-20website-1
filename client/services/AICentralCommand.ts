@@ -116,6 +116,79 @@ class AICentralCommand {
     console.log("🎯 AI Central Command: Initialized with main AI controller");
   }
 
+  // Enterprise-level system controls
+  public startSystem(): void {
+    if (this.isRunning) {
+      console.log("🎯 System already running");
+      return;
+    }
+
+    this.isRunning = true;
+    this.startMainAILoop();
+    this.startScreenshotMonitoring();
+
+    this.publishUpdate({
+      type: "system-status",
+      message: "AI Central Command system started",
+      priority: "medium",
+      data: { status: "started", timestamp: new Date().toISOString() },
+      source: "AICentralCommand",
+    });
+
+    console.log("🎯 AI Central Command: System started");
+  }
+
+  public stopSystem(): void {
+    if (!this.isRunning) {
+      console.log("🎯 System already stopped");
+      return;
+    }
+
+    this.isRunning = false;
+
+    if (this.screenshotInterval) {
+      clearInterval(this.screenshotInterval);
+      this.screenshotInterval = null;
+    }
+
+    this.publishUpdate({
+      type: "system-status",
+      message: "AI Central Command system stopped",
+      priority: "medium",
+      data: { status: "stopped", timestamp: new Date().toISOString() },
+      source: "AICentralCommand",
+    });
+
+    console.log("🎯 AI Central Command: System stopped");
+  }
+
+  public getSystemHealth(): number {
+    const totalTasks = this.taskDatabase.getTasks().length;
+    const completedTasks = this.taskDatabase
+      .getTasks()
+      .filter((t) => t.status === "completed").length;
+    const failedTasks = this.taskDatabase
+      .getTasks()
+      .filter((t) => t.status === "failed").length;
+    const agents = this.taskDatabase.getAgents();
+    const availableAgents = agents.filter(
+      (a) => a.availability === "available",
+    ).length;
+
+    // Calculate health score based on various factors
+    const successRate = totalTasks > 0 ? completedTasks / totalTasks : 1;
+    const failureRate = totalTasks > 0 ? failedTasks / totalTasks : 0;
+    const agentAvailability =
+      agents.length > 0 ? availableAgents / agents.length : 1;
+
+    const healthScore = Math.round(
+      (successRate * 0.4 + (1 - failureRate) * 0.3 + agentAvailability * 0.3) *
+        100,
+    );
+
+    return Math.max(0, Math.min(100, healthScore));
+  }
+
   private setupClickLogging(): void {
     // Track all clicks for error prediction and user behavior analysis
     document.addEventListener("click", (event) => {
@@ -2064,7 +2137,7 @@ class AICentralCommand {
   async createTask(taskData: any): Promise<string> {
     try {
       console.log(
-        `���� AICentralCommand: Creating legacy task from ${taskData.data?.issue?.type || taskData.type || "unknown"}`,
+        `������ AICentralCommand: Creating legacy task from ${taskData.data?.issue?.type || taskData.type || "unknown"}`,
       );
 
       // Handle AIAutoFixService format specifically
