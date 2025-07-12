@@ -46,6 +46,11 @@ import EnhancedScreenshotService, {
 } from "../services/EnhancedScreenshotService";
 
 const RealAIAutoFixAlerts: React.FC = () => {
+  // Generate unique component ID to ensure all keys are unique
+  const componentId = React.useRef(
+    `ai-control-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
+  ).current;
+
   const [isVisible, setIsVisible] = useState(false); // Start collapsed for better UX
   const [activeTab, setActiveTab] = useState("dashboard");
   const [tasks, setTasks] = useState<AITask[]>([]);
