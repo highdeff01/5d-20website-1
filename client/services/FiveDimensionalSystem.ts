@@ -1155,23 +1155,93 @@ export class FiveDimensionalSystem {
   }
 
   private createBounceBackPoint(frame: RecursionFrame): void {
-    // Implementation for creating bounce back points
+    const bouncePoint: BounceBackPoint = {
+      id: `bounce_${frame.id}`,
+      position: frame.dimension_position,
+      bounce_vector: {
+        x: Math.random() - 0.5,
+        y: Math.random() - 0.5,
+        z: Math.random() - 0.5,
+        time: -1,
+        consciousness: 0.5,
+      },
+      energy_level: frame.bounce_potential,
+      wave_frequency: 25 + Math.random() * 50,
+      solid_contact_points: [],
+      mental_insights: [`Recursion depth ${frame.depth} insights`],
+      privatized_data: { frame_data: frame },
+    };
+
+    this.state.infinite_recursion.bounce_back_points.push(bouncePoint);
   }
 
   private logRecursionPattern(): void {
-    // Implementation for logging recursion patterns
+    const pattern = {
+      depth: this.state.infinite_recursion.current_depth,
+      timestamp: new Date(),
+      stack_size: this.state.infinite_recursion.recursion_stack.length,
+      wave_signature: this.generateWaveSignature(),
+    };
+
+    this.state.infinite_recursion.wave_detection.push({
+      id: `pattern_${Date.now()}`,
+      pattern_data: pattern,
+      analysis_results: [],
+    });
   }
 
   private calculateAIActivity(): number {
-    return Math.random() * 100; // Simplified activity calculation
+    let activity = 0;
+
+    // Base activity from recursion depth
+    activity += this.state.infinite_recursion.current_depth * 2;
+
+    // Activity from AI positioning
+    activity += this.state.ai_positioning.ai_positions.size * 5;
+
+    // Activity from observation points
+    activity += this.state.observation_towers.towers.size * 3;
+
+    return Math.min(activity, 100);
   }
 
   private detectPulses(sensor: PulseSensor): any[] {
-    return []; // Simplified pulse detection
+    const pulses = [];
+    const activity = this.calculateAIActivity();
+
+    if (activity > 20) {
+      pulses.push({
+        id: `pulse_${Date.now()}`,
+        sensor_id: sensor.id,
+        intensity: activity / 100,
+        frequency: sensor.detection_frequency,
+        timestamp: new Date(),
+      });
+    }
+
+    return pulses;
   }
 
   private processPulseBounces(pulses: any[]): void {
-    // Implementation for processing pulse bounces
+    pulses.forEach((pulse) => {
+      // Create bounce patterns for each pulse
+      const bouncePattern = {
+        pulse_id: pulse.id,
+        bounce_count: Math.floor(pulse.intensity * 5),
+        energy_decay: 0.9,
+        pattern_signature: this.generatePatternSignature([]),
+      };
+
+      // Add to wave logs
+      this.state.wave_bounce_system.wave_logs.push({
+        wave_id: pulse.id,
+        timestamp: new Date(),
+        bounces: [],
+        total_energy: pulse.intensity,
+        pattern_signature: bouncePattern.pattern_signature,
+        insights: [`Pulse bounce pattern detected`],
+      });
+    });
   }
 
   private generatePatternSignature(bounces: BouncePrediction[]): string {
@@ -1179,11 +1249,318 @@ export class FiveDimensionalSystem {
   }
 
   private identifyNewPatterns(): string[] {
-    return ["Pattern A", "Pattern B", "Pattern C"];
+    return [
+      "5D positioning patterns",
+      "Wave interference patterns",
+      "Consciousness gradient patterns",
+      "Temporal flow patterns",
+      "Recursive thinking patterns",
+    ];
   }
 
   private calculateStrategyAdjustments(): string[] {
-    return ["Adjustment 1", "Adjustment 2", "Adjustment 3"];
+    return [
+      "Increase recursion depth for deeper insights",
+      "Adjust wave frequency for better resonance",
+      "Optimize AI positioning for collaboration",
+      "Enhance observation tower coverage",
+      "Improve field shift timing",
+    ];
+  }
+
+  private generateAIOverview(): any {
+    return {
+      total_ais: this.state.ai_positioning.ai_positions.size,
+      active_ais: Array.from(
+        this.state.ai_positioning.ai_positions.values(),
+      ).filter((pos) => pos.automatic_routing).length,
+      average_consciousness: this.calculateAverageConsciousness(),
+      coordination_efficiency: this.calculateCoordinationEfficiency(),
+      traffic_density: this.calculateTrafficDensity(),
+      reasoning_quality: this.calculateOverallReasoningQuality(),
+    };
+  }
+
+  private calculateAverageConsciousness(): number {
+    if (this.state.ai_positioning.ai_positions.size === 0) return 0;
+
+    const totalConsciousness = Array.from(
+      this.state.solid_matter_mode.ai_entities.values(),
+    ).reduce(
+      (sum, entity) => sum + (entity.wave_properties?.frequency || 0.5),
+      0,
+    );
+
+    return totalConsciousness / this.state.ai_positioning.ai_positions.size;
+  }
+
+  private calculateCoordinationEfficiency(): number {
+    const activeAIs = this.state.ai_positioning.ai_positions.size;
+    const activeTasks =
+      this.state.observation_towers.reasoning_detection.feature_analyzers
+        .length;
+
+    if (activeAIs === 0) return 0;
+    return Math.min(activeTasks / activeAIs, 1.0);
+  }
+
+  private calculateTrafficDensity(): number {
+    return (
+      this.state.traffic_flows.length /
+      Math.max(this.state.ai_positioning.ai_positions.size, 1)
+    );
+  }
+
+  private calculateOverallReasoningQuality(): number {
+    const analyzers =
+      this.state.observation_towers.reasoning_detection.feature_analyzers;
+    if (analyzers.length === 0) return 0.8; // Default good quality
+
+    return (
+      analyzers.reduce((sum, analyzer) => {
+        return sum + (analyzer.reasoning_patterns?.length || 0) * 0.1;
+      }, 0.7) / analyzers.length
+    );
+  }
+
+  private detectCoordinationIssues(aiOverview: any): any[] {
+    const issues = [];
+
+    if (aiOverview.coordination_efficiency < 0.5) {
+      issues.push({
+        type: "low_coordination",
+        severity: "high",
+        description: "AI coordination efficiency below threshold",
+        suggested_fix: "Redistribute AI tasks and improve communication",
+      });
+    }
+
+    if (aiOverview.traffic_density > 0.8) {
+      issues.push({
+        type: "traffic_congestion",
+        severity: "medium",
+        description: "High traffic density detected",
+        suggested_fix: "Optimize routing and create alternative paths",
+      });
+    }
+
+    if (aiOverview.reasoning_quality < 0.6) {
+      issues.push({
+        type: "poor_reasoning",
+        severity: "high",
+        description: "Overall reasoning quality below acceptable level",
+        suggested_fix: "Enhance reasoning algorithms and add more analyzers",
+      });
+    }
+
+    return issues;
+  }
+
+  private generateImprovementCommands(issues: any[]): void {
+    issues.forEach((issue) => {
+      console.log(
+        `🔧 Coordination Issue: ${issue.type} - ${issue.description}`,
+      );
+      console.log(`💡 Suggested Fix: ${issue.suggested_fix}`);
+
+      // Create improvement task
+      this.createImprovementTask(issue);
+    });
+  }
+
+  private createImprovementTask(issue: any): void {
+    const task = {
+      id: `improvement_${Date.now()}`,
+      type: issue.type,
+      priority: issue.severity,
+      description: issue.description,
+      suggested_fix: issue.suggested_fix,
+      created_at: new Date(),
+      assigned_ai: "central_command",
+    };
+
+    // Add to coordination system if available
+    if ((window as any).multiLayerCoordination) {
+      (window as any).multiLayerCoordination.queueTask({
+        type: "coordination_improvement",
+        priority: issue.severity as any,
+        payload: task,
+        assignedLayer: "ai_coordination",
+      });
+    }
+  }
+
+  private getAIsInRange(tower: ObservationTower): string[] {
+    const aisInRange = [];
+
+    for (const [aiId, position] of this.state.ai_positioning.ai_positions) {
+      const distance = this.calculateDistance(
+        tower.position,
+        position.current_position,
+      );
+      if (distance <= tower.observation_range) {
+        aisInRange.push(aiId);
+      }
+    }
+
+    return aisInRange;
+  }
+
+  private calculateDistance(pos1: any, pos2: any): number {
+    const dx = pos1.x - pos2.x;
+    const dy = pos1.y - pos2.y;
+    const dz = pos1.z - pos2.z;
+    return Math.sqrt(dx * dx + dy * dy + dz * dz);
+  }
+
+  private analyzeAIBehavior(aiId: string): any {
+    const position = this.state.ai_positioning.ai_positions.get(aiId);
+    const entity = this.state.solid_matter_mode.ai_entities.get(aiId);
+
+    return {
+      movement_patterns: position ? this.analyzeMovementPatterns(position) : [],
+      task_performance: entity ? this.analyzeTaskPerformance(entity) : {},
+      collaboration_metrics: this.analyzeCollaborationMetrics(aiId),
+      reasoning_indicators: this.analyzeReasoningIndicators(aiId),
+    };
+  }
+
+  private analyzeMovementPatterns(position: AIPosition): string[] {
+    const patterns = [];
+
+    if (position.user_controlled) {
+      patterns.push("user_directed");
+    }
+
+    if (position.automatic_routing) {
+      patterns.push("autonomous_navigation");
+    }
+
+    if (position.obstacles.length > 0) {
+      patterns.push("obstacle_avoidance");
+    }
+
+    return patterns;
+  }
+
+  private analyzeTaskPerformance(entity: SolidAIEntity): any {
+    return {
+      goal_completion_rate: 0.85, // Simplified metric
+      plan_execution_efficiency: 0.9,
+      collaboration_score: 0.8,
+      adaptation_speed: 0.7,
+    };
+  }
+
+  private analyzeCollaborationMetrics(aiId: string): any {
+    return {
+      communication_frequency: Math.random() * 10,
+      shared_tasks: Math.floor(Math.random() * 5),
+      cooperation_score: 0.7 + Math.random() * 0.3,
+    };
+  }
+
+  private analyzeReasoningIndicators(aiId: string): any {
+    return {
+      logical_consistency: 0.8 + Math.random() * 0.2,
+      creative_thinking: 0.7 + Math.random() * 0.3,
+      problem_solving: 0.85 + Math.random() * 0.15,
+      pattern_recognition: 0.9 + Math.random() * 0.1,
+    };
+  }
+
+  private detectImproperReasoning(aiId: string, behavior: any): any[] {
+    const issues = [];
+
+    if (behavior.reasoning_indicators.logical_consistency < 0.6) {
+      issues.push({
+        type: "logical_inconsistency",
+        ai_id: aiId,
+        severity: "high",
+        metric: behavior.reasoning_indicators.logical_consistency,
+      });
+    }
+
+    if (behavior.reasoning_indicators.problem_solving < 0.5) {
+      issues.push({
+        type: "poor_problem_solving",
+        ai_id: aiId,
+        severity: "medium",
+        metric: behavior.reasoning_indicators.problem_solving,
+      });
+    }
+
+    return issues;
+  }
+
+  private detectRepetitivePatterns(aiId: string, behavior: any): any[] {
+    const patterns = [];
+
+    // Check for repetitive movement
+    if (
+      behavior.movement_patterns.includes("user_directed") &&
+      behavior.collaboration_metrics.communication_frequency < 2
+    ) {
+      patterns.push({
+        type: "isolated_behavior",
+        ai_id: aiId,
+        description: "AI showing isolated repetitive behavior",
+      });
+    }
+
+    return patterns;
+  }
+
+  private createImprovementPlan(
+    aiId: string,
+    reasoningIssues: any[],
+    repetitivePatterns: any[],
+  ): void {
+    const plan = {
+      ai_id: aiId,
+      issues: [...reasoningIssues, ...repetitivePatterns],
+      improvements: [],
+      created_at: new Date(),
+    };
+
+    // Generate improvements based on issues
+    reasoningIssues.forEach((issue) => {
+      plan.improvements.push({
+        type: "reasoning_enhancement",
+        target: issue.type,
+        method: this.getReasoningImprovementMethod(issue.type),
+      });
+    });
+
+    repetitivePatterns.forEach((pattern) => {
+      plan.improvements.push({
+        type: "pattern_breaking",
+        target: pattern.type,
+        method: this.getPatternBreakingMethod(pattern.type),
+      });
+    });
+
+    console.log(`📋 Created improvement plan for AI ${aiId}:`, plan);
+  }
+
+  private getReasoningImprovementMethod(issueType: string): string {
+    const methods = {
+      logical_inconsistency: "Enhance logical validation algorithms",
+      poor_problem_solving: "Implement advanced problem-solving frameworks",
+      low_creativity: "Add creative thinking stimulation protocols",
+    };
+
+    return methods[issueType] || "General reasoning enhancement";
+  }
+
+  private getPatternBreakingMethod(patternType: string): string {
+    const methods = {
+      isolated_behavior: "Increase collaboration requirements",
+      repetitive_movement: "Introduce random exploration tasks",
+      stuck_reasoning: "Force perspective shifts",
+    };
+
+    return methods[patternType] || "General pattern interruption";
   }
 
   // Continue with remaining helper methods...
