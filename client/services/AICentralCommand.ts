@@ -392,6 +392,9 @@ class AICentralCommand {
   private async handleDetectedIssues(
     analysis: ScreenshotAnalysis,
   ): Promise<void> {
+    const now = Date.now();
+    let tasksCreated = 0;
+
     for (const issue of analysis.detectedIssues) {
       // Send update about detected issue
       this.sendMainAIUpdate({
@@ -402,10 +405,36 @@ class AICentralCommand {
         source: "screenshot-monitor",
       });
 
-      // Auto-create tasks for high severity or auto-fixable issues
-      if (issue.severity === "high" || issue.autoFixable) {
-        await this.createTaskFromIssue(issue);
+      // Check cooldown before creating tasks
+      const issueKey = `${issue.type}_${issue.element}`;
+      const lastCreated = this.lastTaskCreation.get(issueKey) || 0;
+
+      if (now - lastCreated < this.taskCooldownMs) {
+        console.log(
+          `⏳ Task cooldown active for ${issueKey}, skipping task creation`,
+        );
+        continue;
       }
+
+      // Limit task creation to prevent spam
+      if (tasksCreated >= 3) {
+        console.log(`⚠️ Task creation limit reached for this analysis cycle`);
+        break;
+      }
+
+      // Auto-create tasks for high severity or auto-fixable issues
+      if (
+        issue.severity === "critical" ||
+        (issue.severity === "high" && issue.autoFixable)
+      ) {
+        await this.createTaskFromIssue(issue);
+        this.lastTaskCreation.set(issueKey, now);
+        tasksCreated++;
+      }
+    }
+
+    if (tasksCreated > 0) {
+      console.log(`📋 Created ${tasksCreated} tasks from detected issues`);
     }
   }
 
