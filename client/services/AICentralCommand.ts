@@ -1029,5 +1029,9 @@ class AICentralCommand {
 
 // Export both instance and class for compatibility
 const centralCommandInstance = AICentralCommand.getInstance();
+
+// Add getInstance method to the exported instance for legacy compatibility
+(centralCommandInstance as any).getInstance = () => centralCommandInstance;
+
 export default centralCommandInstance;
 export { AICentralCommand };
