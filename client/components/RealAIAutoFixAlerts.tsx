@@ -2836,24 +2836,38 @@ const RealAIAutoFixAlerts: React.FC = () => {
                   >
                     <div className="flex items-start gap-2">
                       <div className="flex-shrink-0 mt-0.5">
-                        {update.type === "error-detected" && (
-                          <AlertTriangle className="h-3 w-3 text-red-500" />
-                        )}
-                        {update.type === "fix-completed" && (
-                          <CheckCircle className="h-3 w-3 text-green-500" />
-                        )}
-                        {update.type === "workflow-update" && (
-                          <Activity className="h-3 w-3 text-blue-500" />
-                        )}
-                        {update.type === "knowledge-triggered" && (
-                          <Lightbulb className="h-3 w-3 text-yellow-500" />
-                        )}
-                        {update.type === "system-status" && (
-                          <Shield className="h-3 w-3 text-gray-500" />
-                        )}
-                        {update.type === "task-assignment" && (
-                          <Target className="h-3 w-3 text-purple-500" />
-                        )}
+                        {(() => {
+                          switch (update.type) {
+                            case "error-detected":
+                              return (
+                                <AlertTriangle className="h-3 w-3 text-red-500" />
+                              );
+                            case "fix-completed":
+                              return (
+                                <CheckCircle className="h-3 w-3 text-green-500" />
+                              );
+                            case "workflow-update":
+                              return (
+                                <Activity className="h-3 w-3 text-blue-500" />
+                              );
+                            case "knowledge-triggered":
+                              return (
+                                <Lightbulb className="h-3 w-3 text-yellow-500" />
+                              );
+                            case "system-status":
+                              return (
+                                <Shield className="h-3 w-3 text-gray-500" />
+                              );
+                            case "task-assignment":
+                              return (
+                                <Target className="h-3 w-3 text-purple-500" />
+                              );
+                            default:
+                              return (
+                                <Activity className="h-3 w-3 text-gray-500" />
+                              );
+                          }
+                        })()}
                       </div>
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2 mb-1">
