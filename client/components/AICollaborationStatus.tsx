@@ -71,10 +71,24 @@ const AICollaborationStatus: React.FC<AICollaborationStatusProps> = ({
       const central = AICentralCommand.getInstance();
 
       const status = await central.getSystemStatus();
-      const agentList = central.getAgents();
-      const tasks = central.getActiveTasks();
+      const agentList = central.getAgents() || [];
+      const tasks = central.getActiveTasks() || [];
 
-      setSystemStatus(status);
+      // Ensure status has safe defaults
+      const safeStatus = {
+        isRunning: false,
+        systemHealth: 0,
+        agentHealth: 0,
+        taskHealth: 0,
+        knowledgeBaseCount: 0,
+        screenshotQueueLength: 0,
+        updateCount: 0,
+        keywordCount: 0,
+        ocrEnabled: false,
+        ...status,
+      };
+
+      setSystemStatus(safeStatus);
       setAgents(agentList);
 
       // Get recent activity from database
