@@ -85,6 +85,7 @@ class AICentralCommand {
   private static instance: AICentralCommand;
   private taskDatabase = AITaskDatabase;
   private coordinationEngine = AICoordinationEngine;
+  private enhancedScreenshotService = EnhancedScreenshotService;
   private knowledgeBase: Map<string, AIKnowledgeBase> = new Map();
   private screenshotQueue: ScreenshotAnalysis[] = [];
   private mainAIUpdates: MainAIUpdate[] = [];
