@@ -827,9 +827,26 @@ class AITaskDatabase {
   }
 
   private startPeriodicSave(): void {
+    // Save every 30 seconds
     setInterval(() => {
       this.saveDatabase();
-    }, 30000); // Save every 30 seconds
+    }, 30000);
+
+    // Also save on page visibility change and beforeunload
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "hidden") {
+        this.saveDatabase();
+      }
+    });
+
+    window.addEventListener("beforeunload", () => {
+      this.saveDatabase();
+    });
+
+    // Save immediately when tasks/agents are modified
+    window.addEventListener("focus", () => {
+      this.loadDatabase(); // Reload on focus to get any external changes
+    });
   }
 
   private initializeAgents(): void {
