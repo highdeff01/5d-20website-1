@@ -590,6 +590,22 @@ class AITaskDatabase {
     }
   }
 
+  private scheduleSave(): void {
+    this.needsSave = true;
+
+    if (this.saveTimer) {
+      return; // Already scheduled
+    }
+
+    this.saveTimer = setTimeout(() => {
+      if (this.needsSave) {
+        this.saveDatabase();
+        this.needsSave = false;
+      }
+      this.saveTimer = null;
+    }, 3000); // Batch saves every 3 seconds instead of immediate
+  }
+
   private createSafeDetails(details: any): any {
     if (!details) return details;
 
