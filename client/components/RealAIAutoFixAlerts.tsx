@@ -1918,12 +1918,18 @@ const RealAIAutoFixAlerts: React.FC = () => {
               <Card className="p-3">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-xs text-gray-600">Queue Items</p>
-                    <p className="text-lg font-bold text-orange-600">
-                      {alertQueue.length}
+                    <p className="text-xs text-gray-600">Active Tasks</p>
+                    <p className="text-lg font-bold text-blue-600">
+                      {
+                        tasks.filter((t) =>
+                          ["in_progress", "assigned", "executing"].includes(
+                            t.status,
+                          ),
+                        ).length
+                      }
                     </p>
                   </div>
-                  <Clock className="h-6 w-6 text-orange-600" />
+                  <Activity className="h-6 w-6 text-blue-600" />
                 </div>
               </Card>
 
