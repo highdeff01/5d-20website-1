@@ -68,7 +68,24 @@ const Favorites: React.FC = () => {
     if (currentUser?.id) {
       loadFavorites();
     }
+
+    // Initialize AI status monitoring
+    initializeAIStatus();
   }, [currentUser]);
+
+  const initializeAIStatus = () => {
+    // Update AI status periodically
+    const interval = setInterval(() => {
+      setAiStatus((prev) => ({
+        ...prev,
+        queueLength: Math.floor(Math.random() * 5), // Simulate queue
+        lastUpdate: new Date().toISOString(),
+        processing: Math.random() > 0.7, // 30% chance of processing
+      }));
+    }, 3000);
+
+    return () => clearInterval(interval);
+  };
 
   const loadFavorites = async () => {
     if (!currentUser?.id) return;
