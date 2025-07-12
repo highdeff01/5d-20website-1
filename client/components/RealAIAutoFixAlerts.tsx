@@ -550,32 +550,53 @@ const RealAIAutoFixAlerts: React.FC = () => {
       </div>
 
       <Tabs value={activeTab} onValueChange={setActiveTab} className="flex-1">
-        <TabsList className="grid w-full grid-cols-7 p-1">
-          <TabsTrigger value="dashboard" className="text-xs">
+        <TabsList className="grid w-full grid-cols-7 p-1 bg-gray-50">
+          <TabsTrigger
+            value="dashboard"
+            className="text-xs data-[state=active]:bg-white"
+          >
             <BarChart3 className="h-3 w-3 mr-1" />
             Dashboard
           </TabsTrigger>
-          <TabsTrigger value="live" className="text-xs">
+          <TabsTrigger
+            value="live"
+            className="text-xs data-[state=active]:bg-white"
+          >
             <Brain className="h-3 w-3 mr-1" />
             Live AI
           </TabsTrigger>
-          <TabsTrigger value="tasks" className="text-xs">
+          <TabsTrigger
+            value="tasks"
+            className="text-xs data-[state=active]:bg-white"
+          >
             <Target className="h-3 w-3 mr-1" />
             Tasks
           </TabsTrigger>
-          <TabsTrigger value="agents" className="text-xs">
+          <TabsTrigger
+            value="agents"
+            className="text-xs data-[state=active]:bg-white"
+          >
             <Bot className="h-3 w-3 mr-1" />
             Agents
           </TabsTrigger>
-          <TabsTrigger value="monitor" className="text-xs">
+          <TabsTrigger
+            value="monitor"
+            className="text-xs data-[state=active]:bg-white"
+          >
             <Camera className="h-3 w-3 mr-1" />
             Monitor
           </TabsTrigger>
-          <TabsTrigger value="methods" className="text-xs">
+          <TabsTrigger
+            value="methods"
+            className="text-xs data-[state=active]:bg-white"
+          >
             <Settings className="h-3 w-3 mr-1" />
             Methods
           </TabsTrigger>
-          <TabsTrigger value="create" className="text-xs">
+          <TabsTrigger
+            value="create"
+            className="text-xs data-[state=active]:bg-white"
+          >
             <Plus className="h-3 w-3 mr-1" />
             Create
           </TabsTrigger>
