@@ -474,6 +474,15 @@ interface TrafficSensor {
   location: Position3D;
 }
 
+interface TrafficFlow {
+  flow_id: string;
+  ai_id: string;
+  flow_type: "incoming" | "outgoing" | "bidirectional";
+  intensity: number;
+  direction: Position3D;
+  timestamp: Date;
+}
+
 export class FiveDimensionalSystem {
   private state: FiveDimensionalState;
   private mouseTracker: AdvancedMouseTracker;
