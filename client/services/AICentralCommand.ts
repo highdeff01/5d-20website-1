@@ -142,6 +142,15 @@ class AICentralCommand {
 
   private async captureAndAnalyzeScreen(): Promise<void> {
     try {
+      // Check if we should skip this analysis cycle
+      const activeTasks = this.coordinationEngine.getExecutionQueue().length;
+      if (activeTasks > 5) {
+        console.log(
+          `⏳ Skipping screenshot analysis - too many active tasks (${activeTasks})`,
+        );
+        return;
+      }
+
       // Capture screenshot using modern API
       const canvas = document.createElement("canvas");
       const ctx = canvas.getContext("2d");
@@ -159,14 +168,26 @@ class AICentralCommand {
         const analysis = await this.analyzeScreenshot(imageData);
         this.screenshotQueue.push(analysis);
 
-        // Keep only last 10 screenshots
-        if (this.screenshotQueue.length > 10) {
-          this.screenshotQueue = this.screenshotQueue.slice(-10);
+        // Keep only last 5 screenshots to save memory
+        if (this.screenshotQueue.length > 5) {
+          this.screenshotQueue = this.screenshotQueue.slice(-5);
         }
 
-        // Process detected issues
-        if (analysis.detectedIssues.length > 0) {
+        // Only process critical issues to prevent task spam
+        const criticalIssues = analysis.detectedIssues.filter(
+          (issue) => issue.severity === "critical",
+        );
+
+        if (criticalIssues.length > 0) {
+          console.log(
+            `🚨 Found ${criticalIssues.length} critical issues, processing...`,
+          );
+          analysis.detectedIssues = criticalIssues; // Only process critical ones
           await this.handleDetectedIssues(analysis);
+        } else if (analysis.detectedIssues.length > 0) {
+          console.log(
+            `ℹ️ Found ${analysis.detectedIssues.length} non-critical issues (ignored to prevent spam)`,
+          );
         }
       }
     } catch (error) {
