@@ -3145,6 +3145,9 @@ function Index() {
         />
       )}
 
+      {/* AI Auto-Fix Control System */}
+      <RealAIAutoFixAlerts />
+
       {/* Back to Top Component */}
       <BackToTop />
       <AIChat position="bottom-right" />
