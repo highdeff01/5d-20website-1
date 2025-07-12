@@ -3805,7 +3805,7 @@ const RealAIAutoFixAlerts: React.FC = () => {
                       .slice(0, 3)
                       .map((task, i) => (
                         <div
-                          key={i}
+                          key={`processing-task-${i}-${task.id}`}
                           className="flex items-center justify-between bg-gray-50 p-1 rounded text-xs"
                         >
                           <span className="flex items-center">
