@@ -1045,12 +1045,31 @@ const RealAIAutoFixAlerts: React.FC = () => {
                   {/* OCR Text */}
                   {latestScreenshot.ocrText && (
                     <div>
-                      <p className="text-xs font-medium mb-1">
-                        Extracted Text:
-                      </p>
+                      <div className="flex items-center justify-between mb-1">
+                        <p className="text-xs font-medium">Extracted Text:</p>
+                        {centralStatus?.ocrEnabled && (
+                          <span className="px-2 py-1 bg-green-100 text-green-700 rounded text-xs">
+                            ✓ OCR Active
+                          </span>
+                        )}
+                      </div>
                       <div className="text-xs bg-gray-50 p-2 rounded max-h-16 overflow-y-auto">
                         {latestScreenshot.ocrText.substring(0, 200)}
                         {latestScreenshot.ocrText.length > 200 && "..."}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Show OCR status even when no text */}
+                  {!latestScreenshot.ocrText && centralStatus?.ocrEnabled && (
+                    <div>
+                      <div className="flex items-center justify-between mb-1">
+                        <p className="text-xs font-medium text-gray-500">
+                          OCR Processing:
+                        </p>
+                        <span className="px-2 py-1 bg-blue-100 text-blue-700 rounded text-xs">
+                          🔄 Analyzing...
+                        </span>
                       </div>
                     </div>
                   )}
