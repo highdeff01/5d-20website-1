@@ -1903,12 +1903,15 @@ const RealAIAutoFixAlerts: React.FC = () => {
               <Card className="p-3">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-xs text-gray-600">AI Suggestions</p>
-                    <p className="text-lg font-bold text-purple-600">
-                      {aiSuggestions.length}
+                    <p className="text-xs text-gray-600">Active AIs</p>
+                    <p className="text-lg font-bold text-green-600">
+                      {
+                        agents.filter((a) => a.availability === "available")
+                          .length
+                      }
                     </p>
                   </div>
-                  <Brain className="h-6 w-6 text-purple-600" />
+                  <Brain className="h-6 w-6 text-green-600" />
                 </div>
               </Card>
 
@@ -2061,7 +2064,7 @@ const RealAIAutoFixAlerts: React.FC = () => {
                   size="sm"
                   variant="outline"
                   onClick={async () => {
-                    console.log("���� Force system restart");
+                    console.log("🚀 Force system restart");
                     // Force restart AI systems
                     await loadData();
                     await loadCentralData();
