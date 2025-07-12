@@ -388,12 +388,19 @@ const RealAIAutoFixAlerts: React.FC = () => {
           <Bot className="h-4 w-4 mr-2" />
           AI Control
           <div className="flex gap-1 ml-2">
-            {isSystemActive && (
-              <Badge className="bg-green-500 text-white text-xs">Live</Badge>
+            <Badge
+              className={`text-white text-xs ${isSystemActive ? "bg-green-500" : "bg-red-500"}`}
+            >
+              {isSystemActive ? "Live" : "Offline"}
+            </Badge>
+            {tasks.length > 0 && (
+              <Badge className="bg-purple-500 text-white text-xs">
+                {tasks.length} tasks
+              </Badge>
             )}
             {activeTasksCount > 0 && (
               <Badge className="bg-blue-500 text-white text-xs">
-                {activeTasksCount}
+                {activeTasksCount} active
               </Badge>
             )}
             {criticalUpdatesCount > 0 && (
