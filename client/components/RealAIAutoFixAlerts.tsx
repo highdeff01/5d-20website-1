@@ -1195,6 +1195,22 @@ const RealAIAutoFixAlerts: React.FC = () => {
     }
   };
 
+  const formatTime = (timestamp: string): string => {
+    try {
+      const now = new Date();
+      const time = new Date(timestamp);
+      const diffMs = now.getTime() - time.getTime();
+      const diffMinutes = Math.floor(diffMs / 60000);
+
+      if (diffMinutes < 1) return "now";
+      if (diffMinutes < 60) return `${diffMinutes}m`;
+      if (diffMinutes < 1440) return `${Math.floor(diffMinutes / 60)}h`;
+      return `${Math.floor(diffMinutes / 1440)}d`;
+    } catch (error) {
+      return "unknown";
+    }
+  };
+
   const reanalyzeTask = async (taskId: string) => {
     setIsAnalyzing(true);
     try {
