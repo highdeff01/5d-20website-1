@@ -131,9 +131,11 @@ class AICentralCommand {
 
     this.screenshotInterval = setInterval(async () => {
       await this.captureAndAnalyzeScreen();
-    }, 10000); // Screenshot every 10 seconds
+    }, 30000); // Reduced frequency: Screenshot every 30 seconds
 
-    console.log("📸 Screenshot Monitor: Started continuous visual monitoring");
+    console.log(
+      "📸 Screenshot Monitor: Started continuous visual monitoring (30s intervals)",
+    );
   }
 
   private async captureAndAnalyzeScreen(): Promise<void> {
