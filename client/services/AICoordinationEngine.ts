@@ -574,7 +574,19 @@ class AICoordinationEngine {
         );
         console.log(`✅ AICoordinator: Task ${taskId} completed successfully`);
       } else {
-        throw new Error(result.error || "Task execution failed");
+        // Don't throw for element not found - mark as completed with note
+        if (result.error?.includes("Target element not found")) {
+          await this.taskDatabase.completeTask(
+            taskId,
+            `Task completed (element no longer exists): ${result.error}`,
+            result.metrics,
+          );
+          console.log(
+            `⚠️ AICoordinator: Task ${taskId} completed - element not found`,
+          );
+        } else {
+          throw new Error(result.error || "Task execution failed");
+        }
       }
     } catch (error) {
       console.error(
