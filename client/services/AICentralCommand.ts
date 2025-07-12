@@ -923,6 +923,66 @@ class AICentralCommand {
     }
   }
 
+  private createReliableSelector(element: Element): string {
+    try {
+      // Try to create a reliable selector that will work when the task executes
+
+      // 1. Check for ID (most reliable)
+      if (element.id) {
+        return `#${element.id}`;
+      }
+
+      // 2. Check for unique class combinations
+      if (element.className && typeof element.className === "string") {
+        const classes = element.className.trim().split(/\s+/);
+        if (classes.length > 0 && classes[0]) {
+          const classSelector = `.${classes.join(".")}`;
+          const matches = document.querySelectorAll(classSelector);
+          if (matches.length === 1) {
+            return classSelector;
+          }
+        }
+      }
+
+      // 3. Use data attributes if available
+      const dataId =
+        element.getAttribute("data-id") || element.getAttribute("data-testid");
+      if (dataId) {
+        return `[data-id="${dataId}"], [data-testid="${dataId}"]`;
+      }
+
+      // 4. For specific element types, use more specific selectors
+      if (element.tagName === "BUTTON") {
+        const text = element.textContent?.trim();
+        if (text && text.length < 50) {
+          // Use a safer button selector
+          return `button:contains("${text}")`;
+        }
+      }
+
+      if (element.tagName === "A") {
+        const href = element.getAttribute("href");
+        if (href && href !== "#") {
+          return `a[href="${href}"]`;
+        }
+      }
+
+      // 5. Fallback to a general class-based selector
+      if (element.className && typeof element.className === "string") {
+        const classes = element.className.trim().split(/\s+/);
+        if (classes.length > 0 && classes[0]) {
+          return `.${classes[0]}`;
+        }
+      }
+
+      // 6. Final fallback - use tag name only
+      return element.tagName.toLowerCase();
+    } catch (error) {
+      console.warn("Failed to create reliable selector:", error);
+      return element.tagName.toLowerCase();
+    }
+  }
+
   clearOldUpdates(): void {
     this.mainAIUpdates = this.mainAIUpdates.filter((u) => !u.handled);
   }
