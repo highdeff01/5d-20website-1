@@ -91,7 +91,10 @@ const RealAIAutoFixAlerts: React.FC = () => {
   const [isAnalyzing, setIsAnalyzing] = useState(false);
 
   useEffect(() => {
-    // Initialize comprehensive AI monitoring
+    // Force immediate AI data creation FIRST
+    forceCreateAIData();
+
+    // Then initialize comprehensive AI monitoring
     initializeAISystem();
 
     // Faster updates for better real-time feel (respect pin state)
@@ -2058,7 +2061,7 @@ const RealAIAutoFixAlerts: React.FC = () => {
                   size="sm"
                   variant="outline"
                   onClick={async () => {
-                    console.log("🚀 Force system restart");
+                    console.log("���� Force system restart");
                     // Force restart AI systems
                     await loadData();
                     await loadCentralData();
