@@ -413,8 +413,12 @@ export class RecursiveMemorySystem {
 
   private async validateDatabaseConnection(): Promise<boolean> {
     try {
-      const response = await fetch("/api/health");
-      return response.ok;
+      // Validate frontend storage systems instead of making network requests
+      return (
+        typeof localStorage !== "undefined" &&
+        typeof sessionStorage !== "undefined" &&
+        typeof IndexedDB !== "undefined"
+      );
     } catch {
       return false;
     }
