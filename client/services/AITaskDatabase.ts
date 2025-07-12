@@ -782,11 +782,14 @@ class AITaskDatabase {
 
   private saveDatabase(): void {
     try {
+      // Clean up old data before saving
+      this.cleanupOldData();
+
       // Create safe copies without circular references before saving
       const safeTasks = Array.from(this.tasks.entries()).map(([key, task]) => {
         const safeTask = { ...task };
         // Clean logs to prevent circular references
-        safeTask.logs = task.logs.map((log) => ({
+        safeTask.logs = task.logs.slice(-5).map((log) => ({
           ...log,
           details: this.createSafeDetails(log.details),
         }));
@@ -794,19 +797,37 @@ class AITaskDatabase {
       });
 
       const safeAgents = Array.from(this.agents.entries());
-      const safeMethods = Array.from(this.methods.entries());
+      const safeMethods = Array.from(this.methods.entries()).slice(0, 30); // Limit methods
 
-      // Test serialization before saving to prevent future errors
+      // Test serialization and check size
       const testTasks = JSON.stringify(safeTasks);
       const testAgents = JSON.stringify(safeAgents);
       const testMethods = JSON.stringify(safeMethods);
 
-      // If we get here, serialization worked
+      const totalSize =
+        testTasks.length + testAgents.length + testMethods.length;
+
+      // If data is too large, perform aggressive cleanup
+      if (totalSize > 3 * 1024 * 1024) {
+        // 3MB limit
+        console.warn("💾 Data too large, performing cleanup");
+        this.aggressiveCleanup();
+        return; // Retry save after cleanup
+      }
+
+      // If we get here, serialization worked and size is acceptable
       localStorage.setItem(this.dbKey, testTasks);
       localStorage.setItem(this.agentsKey, testAgents);
       localStorage.setItem(this.methodsKey, testMethods);
+
+      console.log(`💾 Database saved (${Math.round(totalSize / 1024)}KB)`);
     } catch (error) {
-      console.error("Failed to save AI Task Database:", error);
+      if (error.name === "QuotaExceededError") {
+        console.warn("💾 Storage quota exceeded, performing emergency cleanup");
+        this.emergencyCleanup();
+      } else {
+        console.error("Failed to save AI Task Database:", error);
+      }
 
       // Try to save a minimal version as fallback
       try {
@@ -822,7 +843,176 @@ class AITaskDatabase {
         );
       } catch (fallbackError) {
         console.error("Even minimal save failed:", fallbackError);
+        this.clearOldStorageData();
       }
+    }
+  }
+
+  private cleanupOldData(): void {
+    try {
+      // Keep only last 15 tasks
+      if (this.tasks.size > 15) {
+        const taskArray = Array.from(this.tasks.entries());
+        const sortedTasks = taskArray.sort(
+          ([, a], [, b]) =>
+            new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
+        );
+
+        this.tasks.clear();
+        sortedTasks.slice(0, 15).forEach(([key, task]) => {
+          // Clean up task data
+          task.researchFindings = task.researchFindings.slice(0, 3);
+          task.strategies = task.strategies.slice(0, 2);
+          task.logs = task.logs.slice(-5);
+          task.executionPlan = task.executionPlan.slice(0, 3);
+          task.codeSnippets = task.codeSnippets.slice(0, 2);
+          task.attempts = task.attempts.slice(-2);
+
+          this.tasks.set(key, task);
+        });
+      }
+
+      // Limit methods
+      if (this.methods.size > 30) {
+        const methodArray = Array.from(this.methods.entries());
+        this.methods.clear();
+        methodArray.slice(0, 30).forEach(([key, method]) => {
+          this.methods.set(key, method);
+        });
+      }
+    } catch (error) {
+      console.warn("Cleanup failed:", error);
+    }
+  }
+
+  private aggressiveCleanup(): void {
+    try {
+      // Keep only last 5 tasks
+      const taskArray = Array.from(this.tasks.entries());
+      const sortedTasks = taskArray.sort(
+        ([, a], [, b]) =>
+          new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
+      );
+
+      this.tasks.clear();
+      sortedTasks.slice(0, 5).forEach(([key, task]) => {
+        // Strip down to minimal data
+        task.researchFindings = [];
+        task.strategies = task.strategies.slice(0, 1);
+        task.logs = task.logs.slice(-2);
+        task.executionPlan = task.executionPlan.slice(0, 1);
+        task.codeSnippets = [];
+        task.attempts = task.attempts.slice(-1);
+        task.metadata = {};
+
+        this.tasks.set(key, task);
+      });
+
+      // Keep only 10 methods
+      const methodArray = Array.from(this.methods.entries());
+      this.methods.clear();
+      methodArray.slice(0, 10).forEach(([key, method]) => {
+        this.methods.set(key, method);
+      });
+
+      console.log("🧹 Aggressive cleanup completed");
+
+      // Try to save again
+      setTimeout(() => this.saveDatabase(), 1000);
+    } catch (error) {
+      console.warn("Aggressive cleanup failed:", error);
+    }
+  }
+
+  private emergencyCleanup(): void {
+    try {
+      // Keep only last 3 tasks with minimal data
+      const taskArray = Array.from(this.tasks.entries());
+      const sortedTasks = taskArray.sort(
+        ([, a], [, b]) =>
+          new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
+      );
+
+      this.tasks.clear();
+      sortedTasks.slice(0, 3).forEach(([key, task]) => {
+        const minimalTask = {
+          id: task.id,
+          title: task.title,
+          status: task.status,
+          priority: task.priority,
+          category: task.category,
+          createdAt: task.createdAt,
+          completedAt: task.completedAt,
+          // Remove all heavy data
+          researchFindings: [],
+          strategies: [],
+          logs: [],
+          executionPlan: [],
+          codeSnippets: [],
+          attempts: [],
+          metadata: {},
+          // Keep essential fields
+          description: task.description.substring(0, 100),
+          requirements: task.requirements.slice(0, 2),
+          successCriteria: task.successCriteria.slice(0, 2),
+          assignedTo: task.assignedTo,
+          type: task.type,
+          targetPage: task.targetPage,
+          targetElement: task.targetElement,
+          createdBy: task.createdBy,
+          estimatedTime: task.estimatedTime,
+          actualTime: task.actualTime,
+          constraints: [],
+          dependencies: [],
+          rollbackPlan: [],
+          tags: [],
+        };
+
+        this.tasks.set(key, minimalTask as any);
+      });
+
+      // Keep only 5 essential methods
+      const methodArray = Array.from(this.methods.entries());
+      this.methods.clear();
+      methodArray.slice(0, 5).forEach(([key, method]) => {
+        this.methods.set(key, method);
+      });
+
+      console.log("🚨 Emergency cleanup completed");
+
+      // Clear other storage items to free space
+      this.clearOldStorageData();
+
+      // Try to save minimal version
+      setTimeout(() => this.saveDatabase(), 2000);
+    } catch (error) {
+      console.error("Emergency cleanup failed:", error);
+    }
+  }
+
+  private clearOldStorageData(): void {
+    try {
+      const keysToCheck = [
+        "ai_screenshots",
+        "ai_click_logs",
+        "ai_form_logs",
+        "ai_keyboard_logs",
+        "psychology_error_patterns",
+        "psychology_user_behaviors",
+        "psychology_potential_issues",
+        "psychology_behavior_patterns",
+        "enhanced_error_screenshots",
+        "enhanced_solution_previews",
+      ];
+
+      keysToCheck.forEach((key) => {
+        if (localStorage.getItem(key)) {
+          localStorage.removeItem(key);
+          console.log(`🧹 Cleared ${key} from storage`);
+        }
+      });
+    } catch (error) {
+      console.warn("Failed to clear old storage data:", error);
     }
   }
 
