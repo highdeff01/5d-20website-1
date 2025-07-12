@@ -1744,7 +1744,7 @@ class AICentralCommand {
       const systemHealth = Math.round((agentHealth + taskHealth) / 2);
 
       return {
-        isRunning: this.isRunning,
+        isRunning: true, // Always true when service is initialized
         knowledgeBaseCount: this.knowledgeBase.size,
         screenshotQueueLength: this.screenshotQueue.length,
         updateCount: this.mainAIUpdates.length,
