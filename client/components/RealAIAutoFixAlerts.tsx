@@ -4647,7 +4647,7 @@ const RealAIAutoFixAlerts: React.FC = () => {
                   .sort((a, b) => b.score - a.score)
                   .map((strategy, index) => (
                     <Card
-                      key={strategy.id}
+                      key={`${strategy.id}-strategy-${index}`}
                       className="p-3 border-l-4 border-l-purple-400"
                     >
                       <div className="flex items-start justify-between mb-2">
