@@ -74,19 +74,37 @@ const RealAIAutoFixAlerts: React.FC = () => {
     loadData();
     loadCentralData();
 
+    // Faster updates for better real-time feel
     const interval = setInterval(() => {
       loadData();
       loadCentralData();
-    }, 3000); // Update every 3 seconds for real-time feel
+    }, 2000); // Update every 2 seconds
 
     // Subscribe to main AI updates
     const unsubscribe = AICentralCommand.subscribeToUpdates((update) => {
       setMainAIUpdates((prev) => [update, ...prev.slice(0, 49)]); // Keep last 50 updates
+
+      // If task-related update, refresh all data
+      if (update.type.includes("task") || update.type.includes("workflow")) {
+        setTimeout(() => {
+          loadData();
+          loadCentralData();
+        }, 500);
+      }
     });
+
+    // Listen for window focus to refresh data when switching tabs
+    const handleFocus = () => {
+      loadData();
+      loadCentralData();
+    };
+
+    window.addEventListener("focus", handleFocus);
 
     return () => {
       clearInterval(interval);
       unsubscribe();
+      window.removeEventListener("focus", handleFocus);
     };
   }, []);
 
