@@ -768,18 +768,75 @@ class AIMemorySystemService {
   }
 
   private cleanupOldContexts() {
+    const totalContextsBefore = Array.from(this.memoryStorage.values()).reduce(
+      (sum, contexts) => sum + contexts.length,
+      0,
+    );
+
     this.memoryStorage.forEach((contexts, aiId) => {
-      if (contexts.length > 1000) {
-        // Keep most recent 1000, archive the rest
-        const recent = contexts.slice(-1000);
-        const archived = contexts.slice(0, -1000);
+      let maxContexts = 200; // Default limit
 
-        this.memoryStorage.set(aiId, recent);
+      // Adjust limits based on AI importance
+      const importantAIs = ["chat_ai", "favorites_ai", "pattern_ai"];
+      if (importantAIs.includes(aiId)) {
+        maxContexts = 500; // More contexts for important AIs
+      }
 
-        // Archive old contexts
-        this.archiveContexts(aiId, archived);
+      if (contexts.length > maxContexts) {
+        // Sort by priority and recency
+        const sorted = contexts.sort((a, b) => {
+          const priorityScore = this.getPriorityScore(a.metadata.priority);
+          const priorityScoreB = this.getPriorityScore(b.metadata.priority);
+
+          if (priorityScore !== priorityScoreB) {
+            return priorityScoreB - priorityScore; // Higher priority first
+          }
+
+          // Then by recency
+          return (
+            new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime()
+          );
+        });
+
+        // Keep the most important and recent contexts
+        const keep = sorted.slice(0, maxContexts);
+        const archive = sorted.slice(maxContexts);
+
+        this.memoryStorage.set(aiId, keep);
+
+        // Try to archive if storage permits, otherwise just discard
+        if (archive.length > 0) {
+          try {
+            this.archiveContexts(aiId, archive);
+          } catch (error) {
+            console.warn(
+              `Failed to archive ${archive.length} contexts for ${aiId}, discarding`,
+            );
+          }
+        }
       }
     });
+
+    const totalContextsAfter = Array.from(this.memoryStorage.values()).reduce(
+      (sum, contexts) => sum + contexts.length,
+      0,
+    );
+
+    if (totalContextsBefore !== totalContextsAfter) {
+      console.log(
+        `Context cleanup: ${totalContextsBefore} → ${totalContextsAfter}`,
+      );
+    }
+  }
+
+  private getPriorityScore(priority: string): number {
+    const scores = {
+      critical: 4,
+      high: 3,
+      medium: 2,
+      low: 1,
+    };
+    return scores[priority as keyof typeof scores] || 1;
   }
 
   private archiveContexts(aiId: string, contexts: AIMemoryContext[]) {
