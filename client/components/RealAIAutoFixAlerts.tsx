@@ -46,7 +46,7 @@ import EnhancedScreenshotService, {
 } from "../services/EnhancedScreenshotService";
 
 const RealAIAutoFixAlerts: React.FC = () => {
-  const [isVisible, setIsVisible] = useState(true);
+  const [isVisible, setIsVisible] = useState(false); // Start collapsed for better UX
   const [activeTab, setActiveTab] = useState("dashboard");
   const [tasks, setTasks] = useState<AITask[]>([]);
   const [agents, setAgents] = useState<AIAgent[]>([]);
