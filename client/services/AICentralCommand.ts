@@ -376,15 +376,25 @@ class AICentralCommand {
 
   // Main AI Loop - Constantly sorts tasks and manages workflow
   private startMainAILoop(): void {
-    if (this.isRunning) return;
+    console.log("🤖 Starting Main AI Controller loop...");
+
+    // Force running status
     this.isRunning = true;
 
     setInterval(() => {
-      this.processPendingTasks();
-      this.optimizeWorkflow();
-      this.checkSystemHealth();
-      this.processKnowledgeTriggers();
-      this.analyzeKeywordPatterns();
+      try {
+        this.processPendingTasks();
+        this.optimizeWorkflow();
+        this.checkSystemHealth();
+        this.processKnowledgeTriggers();
+        this.analyzeKeywordPatterns();
+
+        // Ensure we stay running
+        this.isRunning = true;
+      } catch (error) {
+        console.error("Main AI loop error:", error);
+        this.isRunning = true; // Stay running even on errors
+      }
     }, 3000); // Main AI loop every 3 seconds
 
     console.log(
