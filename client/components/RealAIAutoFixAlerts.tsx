@@ -175,6 +175,36 @@ const RealAIAutoFixAlerts: React.FC = () => {
     setMainAIUpdates((prev) => prev.filter((update) => !update.handled));
   };
 
+  const handleRetryTask = async (taskId: string) => {
+    try {
+      const task = AITaskDatabase.getTask(taskId);
+      if (!task) return;
+
+      console.log(`🔄 Retrying task: ${task.title}`);
+
+      // Create a new task based on the failed one
+      const retryTaskRequest = {
+        title: `Retry: ${task.title}`,
+        description: task.description,
+        type: task.type,
+        category: task.category,
+        priority: task.priority,
+        targetPage: window.location.pathname,
+        targetElement: task.targetElement,
+        requirements: task.requirements,
+        successCriteria: task.successCriteria,
+        requesterId: "retry-user",
+      };
+
+      await AICoordinationEngine.submitTask(retryTaskRequest);
+      loadData(); // Refresh the data
+
+      console.log(`✅ Task retry submitted successfully`);
+    } catch (error) {
+      console.error("Failed to retry task:", error);
+    }
+  };
+
   const getTaskStatusColor = (status: string) => {
     switch (status) {
       case "completed":
