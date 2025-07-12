@@ -91,6 +91,8 @@ const RealAIAutoFixAlerts: React.FC = () => {
   const [isAnalyzing, setIsAnalyzing] = useState(false);
 
   useEffect(() => {
+    console.log("🎛️ AI Control Center component mounting...");
+
     // Force immediate AI data creation FIRST
     forceCreateAIData();
 
