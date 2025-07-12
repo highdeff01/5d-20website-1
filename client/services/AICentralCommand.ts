@@ -10,6 +10,9 @@ import { interactiveAIInterface } from "./InteractiveAIInterface";
 import { multiLayerCoordination } from "./MultiLayerCoordination";
 import { aiConsciousnessMemory } from "./AIConsciousnessMemory";
 import { quantumGUISystem } from "./QuantumGUISystem";
+import { fiveDimensionalSystem } from "./FiveDimensionalSystem";
+import { advancedMouseScreenCapture } from "./AdvancedMouseScreenCapture";
+import { interactiveAIVisualization } from "./InteractiveAIVisualization";
 
 export interface AIKnowledgeBase {
   id: string;
@@ -1367,7 +1370,7 @@ class AICentralCommand {
     });
 
     console.log(
-      `������ Knowledge Base: Initialized with ${this.knowledgeBase.size} knowledge bases`,
+      `���� Knowledge Base: Initialized with ${this.knowledgeBase.size} knowledge bases`,
     );
   }
 
