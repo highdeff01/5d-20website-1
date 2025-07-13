@@ -4601,7 +4601,14 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
                 <p className="text-xs">{selectedAIData.magneticField}</p>
               </div>
             )}
+          </CardContent>
+        </Card>
 
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-sm">Debug Tools</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-2">
             <Button
               onClick={() =>
                 executeCommand("create_ai_cluster", {
