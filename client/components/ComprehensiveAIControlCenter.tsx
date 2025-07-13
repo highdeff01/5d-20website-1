@@ -124,6 +124,10 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
       if (realTimeUpdates) {
         startRealTimeUpdates();
       }
+      // Force canvas initialization regardless of active tab
+      setTimeout(() => {
+        initializeMapVisualization();
+      }, 300);
     }, 100);
 
     return () => {
@@ -480,7 +484,7 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
       const scaledX = x * scaleX;
       const scaledY = y * scaleY;
 
-      console.log("🖱️ Map clicked at:", { x: scaledX, y: scaledY });
+      console.log("🖱�� Map clicked at:", { x: scaledX, y: scaledY });
 
       // Check if click hit any AI entities
       const clickedEntity = aiEntities.find((ai) => {
