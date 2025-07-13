@@ -736,7 +736,12 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
     }, 1000);
   };
 
-  const addDiagnosticLog = (type: string, message: string, severity: 'info' | 'warning' | 'error' | 'success' = 'info', autoFixed = false) => {
+  const addDiagnosticLog = (
+    type: string,
+    message: string,
+    severity: "info" | "warning" | "error" | "success" = "info",
+    autoFixed = false,
+  ) => {
     const logEntry = {
       id: Date.now(),
       timestamp: new Date(),
@@ -746,15 +751,22 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
       autoFixed,
     };
 
-    setDiagnosticLogs(prev => [logEntry, ...prev.slice(0, 99)]); // Keep last 100 logs
+    setDiagnosticLogs((prev) => [logEntry, ...prev.slice(0, 99)]); // Keep last 100 logs
 
     if (autoFixed) {
-      setAutoRepairHistory(prev => [logEntry, ...prev.slice(0, 49)]); // Keep last 50 repairs
+      setAutoRepairHistory((prev) => [logEntry, ...prev.slice(0, 49)]); // Keep last 50 repairs
     }
 
     // Also log to console with emojis
-    const emoji = severity === 'error' ? '❌' : severity === 'warning' ? '⚠️' : severity === 'success' ? '✅' : '💡';
-    const prefix = autoFixed ? '🔧 AUTO-FIXED:' : '📊 DIAGNOSTIC:';
+    const emoji =
+      severity === "error"
+        ? "❌"
+        : severity === "warning"
+          ? "⚠️"
+          : severity === "success"
+            ? "✅"
+            : "💡";
+    const prefix = autoFixed ? "🔧 AUTO-FIXED:" : "📊 DIAGNOSTIC:";
     console.log(`${prefix} ${emoji} [${type}] ${message}`);
   };
 
@@ -764,40 +776,69 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
     // Check for canvas rendering issues
     const canvas = canvasRef.current;
     if (!canvas) {
-      addDiagnosticLog('canvas_error', 'Canvas element not available', 'error');
+      addDiagnosticLog("canvas_error", "Canvas element not available", "error");
       return;
     }
 
-    const ctx = canvas.getContext('2d');
+    const ctx = canvas.getContext("2d");
     if (!ctx) {
-      addDiagnosticLog('canvas_context_error', 'Canvas context not available', 'error');
+      addDiagnosticLog(
+        "canvas_context_error",
+        "Canvas context not available",
+        "error",
+      );
       if (autoRepairEnabled) {
         // Try to reinitialize canvas
         setTimeout(() => {
           initializeMapVisualization();
-          addDiagnosticLog('canvas_reinit', 'Auto-reinitialized canvas', 'success', true);
+          addDiagnosticLog(
+            "canvas_reinit",
+            "Auto-reinitialized canvas",
+            "success",
+            true,
+          );
         }, 1000);
       }
       return;
     }
 
     // Check for emotion detection stagnation
-    const recentEmotions = emotionDetection.filter(e => Date.now() - e.timestamp < 30000);
+    const recentEmotions = emotionDetection.filter(
+      (e) => Date.now() - e.timestamp < 30000,
+    );
     if (recentEmotions.length === 0 && aiEntities.length > 0) {
-      addDiagnosticLog('emotion_stagnation', 'No recent emotion detections despite active AIs', 'warning');
+      addDiagnosticLog(
+        "emotion_stagnation",
+        "No recent emotion detections despite active AIs",
+        "warning",
+      );
       if (autoRepairEnabled) {
-        setEmotionSensitivity(prev => Math.min(prev * 1.3, 2.0));
-        addDiagnosticLog('emotion_sensitivity_fix', 'Auto-increased emotion sensitivity', 'success', true);
+        setEmotionSensitivity((prev) => Math.min(prev * 1.3, 2.0));
+        addDiagnosticLog(
+          "emotion_sensitivity_fix",
+          "Auto-increased emotion sensitivity",
+          "success",
+          true,
+        );
       }
     }
 
     // Check for debugging overflow
-    const criticalIssues = aiDebugging.filter(d => d.severity === 'critical');
+    const criticalIssues = aiDebugging.filter((d) => d.severity === "critical");
     if (criticalIssues.length > 5) {
-      addDiagnosticLog('critical_overflow', `Too many critical issues: ${criticalIssues.length}`, 'error');
+      addDiagnosticLog(
+        "critical_overflow",
+        `Too many critical issues: ${criticalIssues.length}`,
+        "error",
+      );
       if (autoRepairEnabled) {
         autoRepairCriticalIssues();
-        addDiagnosticLog('critical_batch_fix', 'Auto-repaired critical issues batch', 'success', true);
+        addDiagnosticLog(
+          "critical_batch_fix",
+          "Auto-repaired critical issues batch",
+          "success",
+          true,
+        );
       }
     }
 
@@ -807,40 +848,69 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
     const updateTime = Date.now() - startTime;
 
     if (updateTime > 50) {
-      addDiagnosticLog('performance_degradation', `Slow update cycle: ${updateTime}ms`, 'warning');
-      setPerformanceAlerts(prev => [{
-        id: Date.now(),
-        type: 'slow_update',
-        duration: updateTime,
-        timestamp: new Date()
-      }, ...prev.slice(0, 9)]);
+      addDiagnosticLog(
+        "performance_degradation",
+        `Slow update cycle: ${updateTime}ms`,
+        "warning",
+      );
+      setPerformanceAlerts((prev) => [
+        {
+          id: Date.now(),
+          type: "slow_update",
+          duration: updateTime,
+          timestamp: new Date(),
+        },
+        ...prev.slice(0, 9),
+      ]);
 
       if (autoRepairEnabled && updateTime > 100) {
         optimizeSystemPerformance();
-        addDiagnosticLog('performance_auto_fix', 'Auto-optimized due to performance degradation', 'success', true);
+        addDiagnosticLog(
+          "performance_auto_fix",
+          "Auto-optimized due to performance degradation",
+          "success",
+          true,
+        );
       }
     }
 
     // Check for system disconnections
     const disconnectedSystems = [];
-    if (!enhanced5DSystem) disconnectedSystems.push('enhanced5DSystem');
-    if (!recursiveMemorySystem) disconnectedSystems.push('recursiveMemorySystem');
-    if (!reverseThinkingEngine) disconnectedSystems.push('reverseThinkingEngine');
+    if (!enhanced5DSystem) disconnectedSystems.push("enhanced5DSystem");
+    if (!recursiveMemorySystem)
+      disconnectedSystems.push("recursiveMemorySystem");
+    if (!reverseThinkingEngine)
+      disconnectedSystems.push("reverseThinkingEngine");
 
     if (disconnectedSystems.length > 0) {
-      addDiagnosticLog('system_disconnection', `Disconnected systems: ${disconnectedSystems.join(', ')}`, 'error');
+      addDiagnosticLog(
+        "system_disconnection",
+        `Disconnected systems: ${disconnectedSystems.join(", ")}`,
+        "error",
+      );
     }
 
     // Check for data inconsistencies
-    const emotionAIs = new Set(emotionDetection.map(e => e.aiId));
-    const actualAIs = new Set(aiEntities.map(ai => ai.id));
-    const orphanedEmotions = [...emotionAIs].filter(id => !actualAIs.has(id));
+    const emotionAIs = new Set(emotionDetection.map((e) => e.aiId));
+    const actualAIs = new Set(aiEntities.map((ai) => ai.id));
+    const orphanedEmotions = [...emotionAIs].filter((id) => !actualAIs.has(id));
 
     if (orphanedEmotions.length > 0) {
-      addDiagnosticLog('emotion_orphans', `Found ${orphanedEmotions.length} orphaned emotions`, 'warning');
+      addDiagnosticLog(
+        "emotion_orphans",
+        `Found ${orphanedEmotions.length} orphaned emotions`,
+        "warning",
+      );
       if (autoRepairEnabled) {
-        setEmotionDetection(prev => prev.filter(e => actualAIs.has(e.aiId)));
-        addDiagnosticLog('emotion_cleanup_fix', 'Auto-cleaned orphaned emotions', 'success', true);
+        setEmotionDetection((prev) =>
+          prev.filter((e) => actualAIs.has(e.aiId)),
+        );
+        addDiagnosticLog(
+          "emotion_cleanup_fix",
+          "Auto-cleaned orphaned emotions",
+          "success",
+          true,
+        );
       }
     }
   };
@@ -3997,11 +4067,19 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
             <div className="space-y-3">
               <div className="flex items-center justify-between">
                 <div className="flex items-center space-x-2">
-                  <Switch checked={autoRepairEnabled} onCheckedChange={setAutoRepairEnabled} />
-                  <span className="text-sm font-medium">Auto-Repair Enabled</span>
+                  <Switch
+                    checked={autoRepairEnabled}
+                    onCheckedChange={setAutoRepairEnabled}
+                  />
+                  <span className="text-sm font-medium">
+                    Auto-Repair Enabled
+                  </span>
                 </div>
                 <div className="flex items-center space-x-2">
-                  <Switch checked={showDiagnosticLogs} onCheckedChange={setShowDiagnosticLogs} />
+                  <Switch
+                    checked={showDiagnosticLogs}
+                    onCheckedChange={setShowDiagnosticLogs}
+                  />
                   <span className="text-sm font-medium">Show Logs</span>
                 </div>
               </div>
@@ -4009,15 +4087,27 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
               <div className="grid grid-cols-3 gap-2 text-xs">
                 <div className="p-2 bg-green-100 rounded text-center">
                   <div className="font-medium text-green-800">Auto-Repairs</div>
-                  <div className="text-green-600">{autoRepairHistory.length}</div>
+                  <div className="text-green-600">
+                    {autoRepairHistory.length}
+                  </div>
                 </div>
                 <div className="p-2 bg-yellow-100 rounded text-center">
                   <div className="font-medium text-yellow-800">Warnings</div>
-                  <div className="text-yellow-600">{diagnosticLogs.filter(l => l.severity === 'warning').length}</div>
+                  <div className="text-yellow-600">
+                    {
+                      diagnosticLogs.filter((l) => l.severity === "warning")
+                        .length
+                    }
+                  </div>
                 </div>
                 <div className="p-2 bg-red-100 rounded text-center">
                   <div className="font-medium text-red-800">Errors</div>
-                  <div className="text-red-600">{diagnosticLogs.filter(l => l.severity === 'error').length}</div>
+                  <div className="text-red-600">
+                    {
+                      diagnosticLogs.filter((l) => l.severity === "error")
+                        .length
+                    }
+                  </div>
                 </div>
               </div>
             </div>
@@ -4026,14 +4116,23 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
               <h4 className="font-medium text-sm">Recent Auto-Repairs</h4>
               <div className="space-y-1 max-h-24 overflow-y-auto">
                 {autoRepairHistory.slice(0, 3).map((repair, index) => (
-                  <div key={repair.id} className="text-xs p-2 bg-green-50 rounded">
-                    <div className="font-medium text-green-800">✅ {repair.type}</div>
+                  <div
+                    key={repair.id}
+                    className="text-xs p-2 bg-green-50 rounded"
+                  >
+                    <div className="font-medium text-green-800">
+                      ✅ {repair.type}
+                    </div>
                     <div className="text-green-600">{repair.message}</div>
-                    <div className="text-green-500">{new Date(repair.timestamp).toLocaleTimeString()}</div>
+                    <div className="text-green-500">
+                      {new Date(repair.timestamp).toLocaleTimeString()}
+                    </div>
                   </div>
                 ))}
                 {autoRepairHistory.length === 0 && (
-                  <div className="text-xs text-gray-500 p-2">No auto-repairs performed yet</div>
+                  <div className="text-xs text-gray-500 p-2">
+                    No auto-repairs performed yet
+                  </div>
                 )}
               </div>
             </div>
@@ -4041,21 +4140,38 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
 
           {showDiagnosticLogs && (
             <div className="mt-4">
-              <h4 className="font-medium text-sm mb-2">Live Diagnostic Stream</h4>
+              <h4 className="font-medium text-sm mb-2">
+                Live Diagnostic Stream
+              </h4>
               <div className="bg-black text-green-400 p-3 rounded font-mono text-xs max-h-40 overflow-y-auto">
                 {diagnosticLogs.slice(0, 20).map((log) => (
-                  <div key={log.id} className={`mb-1 ${
-                    log.severity === 'error' ? 'text-red-400' :
-                    log.severity === 'warning' ? 'text-yellow-400' :
-                    log.severity === 'success' ? 'text-green-400' : 'text-blue-400'
-                  }`}>
-                    <span className="text-gray-500">[{new Date(log.timestamp).toLocaleTimeString()}]</span>
-                    {log.autoFixed && <span className="text-green-300"> 🔧 AUTO-FIXED:</span>}
-                    <span className="ml-1">[{log.type}] {log.message}</span>
+                  <div
+                    key={log.id}
+                    className={`mb-1 ${
+                      log.severity === "error"
+                        ? "text-red-400"
+                        : log.severity === "warning"
+                          ? "text-yellow-400"
+                          : log.severity === "success"
+                            ? "text-green-400"
+                            : "text-blue-400"
+                    }`}
+                  >
+                    <span className="text-gray-500">
+                      [{new Date(log.timestamp).toLocaleTimeString()}]
+                    </span>
+                    {log.autoFixed && (
+                      <span className="text-green-300"> 🔧 AUTO-FIXED:</span>
+                    )}
+                    <span className="ml-1">
+                      [{log.type}] {log.message}
+                    </span>
                   </div>
                 ))}
                 {diagnosticLogs.length === 0 && (
-                  <div className="text-gray-500">System running normally... waiting for diagnostic events...</div>
+                  <div className="text-gray-500">
+                    System running normally... waiting for diagnostic events...
+                  </div>
                 )}
               </div>
 
@@ -4081,9 +4197,18 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
                   size="sm"
                   variant="outline"
                   onClick={() => {
-                    addDiagnosticLog('manual_test', 'Manual diagnostic test triggered', 'info');
+                    addDiagnosticLog(
+                      "manual_test",
+                      "Manual diagnostic test triggered",
+                      "info",
+                    );
                     if (autoRepairEnabled) {
-                      addDiagnosticLog('test_repair', 'Test auto-repair functionality', 'success', true);
+                      addDiagnosticLog(
+                        "test_repair",
+                        "Test auto-repair functionality",
+                        "success",
+                        true,
+                      );
                     }
                   }}
                 >
@@ -4713,135 +4838,191 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
 
   return (
     <>
-    <div className="w-full max-w-6xl mx-auto p-4">
-      <div className="flex justify-between items-center mb-6">
-        <h2 className="text-2xl font-bold flex items-center gap-2">
-          <Bot className="w-8 h-8 text-blue-600" />
-          AI Control Center
-        </h2>
-        <div className="flex items-center gap-2">
-          <Badge variant={isSystemRunning ? "default" : "secondary"}>
-            {isSystemRunning ? "Active" : "Stopped"}
-          </Badge>
-          <Button
-            onClick={() =>
-              executeCommand(
-                isSystemRunning ? "emergency_stop" : "start_processing",
-              )
-            }
-            variant={isSystemRunning ? "destructive" : "default"}
-            size="sm"
-          >
-            {isSystemRunning ? (
-              <Pause className="w-4 h-4" />
-            ) : (
-              <Play className="w-4 h-4" />
-            )}
-            {isSystemRunning ? "Stop" : "Start"}
-          </Button>
-        </div>
-      </div>
-
-      <div className="border-b mb-4">
-        <div className="flex overflow-x-auto">
-          {[
-            { id: "overview", label: "Overview", icon: Activity },
-            { id: "settings", label: "Settings", icon: Settings },
-            { id: "map", label: "AI Map", icon: MapPin },
-            { id: "goals", label: "Goals & Tasks", icon: Target },
-            { id: "detection", label: "Advanced Detection", icon: Eye },
-            { id: "commands", label: "Commands", icon: Command },
-            { id: "concurrency", label: "Concurrency", icon: Zap },
-            { id: "monitoring", label: "Monitoring", icon: BarChart3 },
-          ].map((tab) => (
-            <button
-              key={tab.id}
-              onClick={() => setActiveTab(tab.id as any)}
-              className={`flex items-center gap-2 px-4 py-2 border-b-2 transition-colors ${
-                activeTab === tab.id
-                  ? "border-blue-600 text-blue-600"
-                  : "border-transparent text-gray-500 hover:text-gray-700"
-              }`}
+      <div className="w-full max-w-6xl mx-auto p-4">
+        <div className="flex justify-between items-center mb-6">
+          <h2 className="text-2xl font-bold flex items-center gap-2">
+            <Bot className="w-8 h-8 text-blue-600" />
+            AI Control Center
+          </h2>
+          <div className="flex items-center gap-2">
+            <Badge variant={isSystemRunning ? "default" : "secondary"}>
+              {isSystemRunning ? "Active" : "Stopped"}
+            </Badge>
+            <Button
+              onClick={() =>
+                executeCommand(
+                  isSystemRunning ? "emergency_stop" : "start_processing",
+                )
+              }
+              variant={isSystemRunning ? "destructive" : "default"}
+              size="sm"
             >
-              <tab.icon className="w-4 h-4" />
-              {tab.label}
-            </button>
-          ))}
+              {isSystemRunning ? (
+                <Pause className="w-4 h-4" />
+              ) : (
+                <Play className="w-4 h-4" />
+              )}
+              {isSystemRunning ? "Stop" : "Start"}
+            </Button>
+          </div>
+        </div>
+
+        <div className="border-b mb-4">
+          <div className="flex overflow-x-auto">
+            {[
+              { id: "overview", label: "Overview", icon: Activity },
+              { id: "settings", label: "Settings", icon: Settings },
+              { id: "map", label: "AI Map", icon: MapPin },
+              { id: "goals", label: "Goals & Tasks", icon: Target },
+              { id: "detection", label: "Advanced Detection", icon: Eye },
+              { id: "commands", label: "Commands", icon: Command },
+              { id: "concurrency", label: "Concurrency", icon: Zap },
+              { id: "monitoring", label: "Monitoring", icon: BarChart3 },
+            ].map((tab) => (
+              <button
+                key={tab.id}
+                onClick={() => setActiveTab(tab.id as any)}
+                className={`flex items-center gap-2 px-4 py-2 border-b-2 transition-colors ${
+                  activeTab === tab.id
+                    ? "border-blue-600 text-blue-600"
+                    : "border-transparent text-gray-500 hover:text-gray-700"
+                }`}
+              >
+                <tab.icon className="w-4 h-4" />
+                {tab.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="space-y-4">
+          {activeTab === "overview" && renderOverviewTab()}
+          {activeTab === "settings" && renderSettingsTab()}
+          {activeTab === "map" && renderMapTab()}
+          {activeTab === "goals" && renderGoalsTasksTab()}
+          {activeTab === "detection" && renderAdvancedDetectionTab()}
+          {activeTab === "commands" && renderCommandsTab()}
+          {activeTab === "concurrency" && renderConcurrencyTab()}
+          {activeTab === "monitoring" && renderMonitoringTab()}
         </div>
       </div>
 
-      <div className="space-y-4">
-        {activeTab === "overview" && renderOverviewTab()}
-        {activeTab === "settings" && renderSettingsTab()}
-        {activeTab === "map" && renderMapTab()}
-        {activeTab === "goals" && renderGoalsTasksTab()}
-        {activeTab === "detection" && renderAdvancedDetectionTab()}
-        {activeTab === "commands" && renderCommandsTab()}
-        {activeTab === "concurrency" && renderConcurrencyTab()}
-        {activeTab === "monitoring" && renderMonitoringTab()}
-      </div>
-    </div>
+      {/* Floating Diagnostic Status Panel */}
+      {(diagnosticLogs.length > 0 || autoRepairHistory.length > 0) && (
+        <div className="fixed bottom-4 right-4 max-w-sm z-50">
+          <Card className="border-2 border-blue-500 shadow-lg">
+            <CardHeader className="pb-2">
+              <CardTitle className="text-xs flex items-center gap-2">
+                <Activity className="w-3 h-3" />
+                System Status
+                {autoRepairEnabled && (
+                  <Badge variant="secondary" className="text-xs">
+                    AUTO-REPAIR ON
+                  </Badge>
+                )}
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="pt-0">
+              <div className="space-y-2">
+                {/* Status Indicators */}
+                <div className="grid grid-cols-3 gap-1 text-xs">
+                  <div
+                    className={`p-1 rounded text-center ${
+                      diagnosticLogs.filter((l) => l.severity === "error")
+                        .length > 0
+                        ? "bg-red-100 text-red-700"
+                        : "bg-green-100 text-green-700"
+                    }`}
+                  >
+                    {diagnosticLogs.filter((l) => l.severity === "error")
+                      .length === 0
+                      ? "✅"
+                      : "❌"}{" "}
+                    System
+                  </div>
+                  <div
+                    className={`p-1 rounded text-center ${
+                      aiDebugging.filter((d) => d.severity === "critical")
+                        .length > 0
+                        ? "bg-red-100 text-red-700"
+                        : "bg-green-100 text-green-700"
+                    }`}
+                  >
+                    {aiDebugging.filter((d) => d.severity === "critical")
+                      .length === 0
+                      ? "✅"
+                      : "⚠️"}{" "}
+                    AIs
+                  </div>
+                  <div
+                    className={`p-1 rounded text-center ${
+                      performanceAlerts.length > 0
+                        ? "bg-yellow-100 text-yellow-700"
+                        : "bg-green-100 text-green-700"
+                    }`}
+                  >
+                    {performanceAlerts.length === 0 ? "⚡" : "🐌"} Speed
+                  </div>
+                </div>
 
-    {/* Floating Diagnostic Status Panel */}
-    {(diagnosticLogs.length > 0 || autoRepairHistory.length > 0) && (
-      <div className="fixed bottom-4 right-4 max-w-sm z-50">
-        <Card className="border-2 border-blue-500 shadow-lg">
-          <CardHeader className="pb-2">
-            <CardTitle className="text-xs flex items-center gap-2">
-              <Activity className="w-3 h-3" />
-              System Status
-              {autoRepairEnabled && <Badge variant="secondary" className="text-xs">AUTO-REPAIR ON</Badge>}
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="pt-0">
-            <div className="space-y-2">
-              {/* Status Indicators */}
-              <div className="grid grid-cols-3 gap-1 text-xs">
-                <div className={`p-1 rounded text-center ${
-                  diagnosticLogs.filter(l => l.severity === 'error').length > 0 ? 'bg-red-100 text-red-700' : 'bg-green-100 text-green-700'
-                }`}>
-                  {diagnosticLogs.filter(l => l.severity === 'error').length === 0 ? '✅' : '❌'} System
-                </div>
-                <div className={`p-1 rounded text-center ${
-                  aiDebugging.filter(d => d.severity === 'critical').length > 0 ? 'bg-red-100 text-red-700' : 'bg-green-100 text-green-700'
-                }`}>
-                  {aiDebugging.filter(d => d.severity === 'critical').length === 0 ? '✅' : '⚠️'} AIs
-                </div>
-                <div className={`p-1 rounded text-center ${
-                  performanceAlerts.length > 0 ? 'bg-yellow-100 text-yellow-700' : 'bg-green-100 text-green-700'
-                }`}>
-                  {performanceAlerts.length === 0 ? '⚡' : '🐌'} Speed
+                {/* Latest Auto-Repair */}
+                {autoRepairHistory.length > 0 && (
+                  <div className="p-2 bg-green-50 rounded">
+                    <div className="text-xs font-medium text-green-800">
+                      Latest Auto-Fix:
+                    </div>
+                    <div className="text-xs text-green-600">
+                      {autoRepairHistory[0].message}
+                    </div>
+                    <div className="text-xs text-green-500">
+                      {new Date(
+                        autoRepairHistory[0].timestamp,
+                      ).toLocaleTimeString()}
+                    </div>
+                  </div>
+                )}
+
+                {/* Latest Error */}
+                {diagnosticLogs.filter((l) => l.severity === "error").length >
+                  0 && (
+                  <div className="p-2 bg-red-50 rounded">
+                    <div className="text-xs font-medium text-red-800">
+                      Latest Error:
+                    </div>
+                    <div className="text-xs text-red-600">
+                      {
+                        diagnosticLogs.find((l) => l.severity === "error")
+                          ?.message
+                      }
+                    </div>
+                  </div>
+                )}
+
+                {/* System Stats */}
+                <div className="text-xs text-gray-600">
+                  <div>
+                    Entities: {aiEntities.length} | Active:{" "}
+                    {aiEntities.filter((ai) => ai.status === "active").length}
+                  </div>
+                  <div>
+                    Emotions: {emotionDetection.length} | Debug Issues:{" "}
+                    {aiDebugging.length}
+                  </div>
+                  <div>
+                    Auto-Repairs: {autoRepairHistory.length} | Uptime:{" "}
+                    {Math.floor(
+                      (Date.now() - (aiEntities[0]?.lastUpdate || Date.now())) /
+                        60000,
+                    )}
+                    m
+                  </div>
                 </div>
               </div>
-
-              {/* Latest Auto-Repair */}
-              {autoRepairHistory.length > 0 && (
-                <div className="p-2 bg-green-50 rounded">
-                  <div className="text-xs font-medium text-green-800">Latest Auto-Fix:</div>
-                  <div className="text-xs text-green-600">{autoRepairHistory[0].message}</div>
-                  <div className="text-xs text-green-500">{new Date(autoRepairHistory[0].timestamp).toLocaleTimeString()}</div>
-                </div>
-              )}
-
-              {/* Latest Error */}
-              {diagnosticLogs.filter(l => l.severity === 'error').length > 0 && (
-                <div className="p-2 bg-red-50 rounded">
-                  <div className="text-xs font-medium text-red-800">Latest Error:</div>
-                  <div className="text-xs text-red-600">{diagnosticLogs.find(l => l.severity === 'error')?.message}</div>
-                </div>
-              )}
-
-              {/* System Stats */}
-              <div className="text-xs text-gray-600">
-                <div>Entities: {aiEntities.length} | Active: {aiEntities.filter(ai => ai.status === 'active').length}</div>
-                <div>Emotions: {emotionDetection.length} | Debug Issues: {aiDebugging.length}</div>
-                <div>Auto-Repairs: {autoRepairHistory.length} | Uptime: {Math.floor((Date.now() - (aiEntities[0]?.lastUpdate || Date.now())) / 60000)}m</div>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-      </div>
-    )}
+            </CardContent>
+          </Card>
+        </div>
+      )}
+    </>
   );
 };
 
