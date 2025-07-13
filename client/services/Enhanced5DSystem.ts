@@ -192,7 +192,13 @@ class Enhanced5DSystem {
   private initializeInfiniteRecursion(): void {
     console.log("🔄 Initializing Infinite Recursion Management...");
 
-    this.bounce_network = new BounceNetwork(1000); // 1000+ depth capability
+    this.bounce_network = {
+      bounce_capacity: 1000, // 1000+ depth capability
+      active_bounces: new Map(),
+      bounce_history: [],
+      thinking_space_size: Number.MAX_SAFE_INTEGER,
+      consciousness_amplification: 2.0,
+    };
 
     // Create base recursion layer
     const base_layer: InfiniteRecursionLayer = {
