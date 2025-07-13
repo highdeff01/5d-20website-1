@@ -3217,6 +3217,346 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
     </div>
   );
 
+  const renderAdvancedDetectionTab = () => (
+    <div className="space-y-6">
+      {/* Emotion Detection Section */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <Activity className="w-5 h-5" />
+            Emotion Detection & Movement Analysis
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="space-y-3">
+              <div className="flex items-center space-x-2">
+                <Switch
+                  checked={showEmotionLayer}
+                  onCheckedChange={setShowEmotionLayer}
+                />
+                <span className="text-sm font-medium">Show Emotion Layers</span>
+              </div>
+
+              <div className="space-y-2">
+                <label className="text-sm font-medium">
+                  Emotion Sensitivity: {(emotionSensitivity * 100).toFixed(0)}%
+                </label>
+                <input
+                  type="range"
+                  min="0.1"
+                  max="2.0"
+                  step="0.1"
+                  value={emotionSensitivity}
+                  onChange={(e) =>
+                    setEmotionSensitivity(parseFloat(e.target.value))
+                  }
+                  className="w-full h-2 bg-gray-200 rounded-lg"
+                />
+              </div>
+
+              <div className="p-3 bg-blue-50 rounded-lg">
+                <h4 className="font-medium text-sm text-blue-800 mb-2">
+                  Current Emotions Detected:
+                </h4>
+                <div className="space-y-1">
+                  {emotionDetection.length === 0 ? (
+                    <p className="text-xs text-blue-700">
+                      No emotions detected yet
+                    </p>
+                  ) : (
+                    emotionDetection.slice(0, 5).map((emotion, index) => {
+                      const ai = aiEntities.find((a) => a.id === emotion.aiId);
+                      return (
+                        <div key={index} className="text-xs text-blue-700">
+                          <strong>{ai?.name || emotion.aiId}:</strong>{" "}
+                          {emotion.emotion} (
+                          {(emotion.intensity * 100).toFixed(0)}%)
+                        </div>
+                      );
+                    })
+                  )}
+                </div>
+              </div>
+            </div>
+
+            <div className="space-y-3">
+              <h4 className="font-medium text-sm">Heat Signature Analysis</h4>
+              <div className="grid grid-cols-2 gap-2 text-xs">
+                <div className="p-2 bg-orange-100 rounded">
+                  <div className="font-medium">High Activity</div>
+                  <div>
+                    {
+                      emotionDetection.filter((e) => e.heatSignature > 10)
+                        .length
+                    }{" "}
+                    AIs
+                  </div>
+                </div>
+                <div className="p-2 bg-blue-100 rounded">
+                  <div className="font-medium">Calm State</div>
+                  <div>
+                    {
+                      emotionDetection.filter((e) => e.emotion === "calm")
+                        .length
+                    }{" "}
+                    AIs
+                  </div>
+                </div>
+                <div className="p-2 bg-red-100 rounded">
+                  <div className="font-medium">Stressed</div>
+                  <div>
+                    {
+                      emotionDetection.filter((e) => e.emotion === "stressed")
+                        .length
+                    }{" "}
+                    AIs
+                  </div>
+                </div>
+                <div className="p-2 bg-green-100 rounded">
+                  <div className="font-medium">Active</div>
+                  <div>
+                    {
+                      emotionDetection.filter((e) => e.emotion === "active")
+                        .length
+                    }{" "}
+                    AIs
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Habit Pattern Analysis */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <TrendingUp className="w-5 h-5" />
+            Habit Pattern & Movement Analysis
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="space-y-3">
+              <div className="flex items-center space-x-2">
+                <Switch
+                  checked={showHabitLayer}
+                  onCheckedChange={setShowHabitLayer}
+                />
+                <span className="text-sm font-medium">Show Habit Patterns</span>
+              </div>
+
+              <div className="space-y-2">
+                <label className="text-sm font-medium">
+                  Habit Detection Threshold: {habitThreshold} movements
+                </label>
+                <input
+                  type="range"
+                  min="3"
+                  max="20"
+                  value={habitThreshold}
+                  onChange={(e) => setHabitThreshold(parseInt(e.target.value))}
+                  className="w-full h-2 bg-gray-200 rounded-lg"
+                />
+              </div>
+            </div>
+
+            <div className="space-y-3">
+              <h4 className="font-medium text-sm">Detected Patterns</h4>
+              <div className="space-y-2 max-h-32 overflow-y-auto">
+                {Array.from(habitAnalysis.entries()).map(([aiId, habits]) => {
+                  const ai = aiEntities.find((a) => a.id === aiId);
+                  return (
+                    <div
+                      key={aiId}
+                      className="p-2 bg-yellow-50 rounded text-xs"
+                    >
+                      <div className="font-medium">{ai?.name || aiId}</div>
+                      {habits.map((habit, index) => (
+                        <div key={index} className="text-yellow-700">
+                          {habit.description} (
+                          {(habit.confidence * 100).toFixed(0)}% confidence)
+                        </div>
+                      ))}
+                    </div>
+                  );
+                })}
+                {habitAnalysis.size === 0 && (
+                  <p className="text-xs text-gray-500">
+                    No habit patterns detected yet
+                  </p>
+                )}
+              </div>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* AI Debugging & Code Analysis */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <AlertTriangle className="w-5 h-5" />
+            AI Debugging & Orphaned Code Detection
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="space-y-3">
+              <div className="flex items-center space-x-2">
+                <Switch
+                  checked={showDebuggingLayer}
+                  onCheckedChange={setShowDebuggingLayer}
+                />
+                <span className="text-sm font-medium">
+                  Show Debugging Layers
+                </span>
+              </div>
+
+              <div className="p-3 bg-red-50 rounded-lg">
+                <h4 className="font-medium text-sm text-red-800 mb-2">
+                  Active Debug Issues:
+                </h4>
+                <div className="text-xs text-red-700">
+                  <div>
+                    Critical:{" "}
+                    {
+                      aiDebugging.filter((d) => d.severity === "critical")
+                        .length
+                    }
+                  </div>
+                  <div>
+                    Errors:{" "}
+                    {aiDebugging.filter((d) => d.severity === "error").length}
+                  </div>
+                  <div>
+                    Warnings:{" "}
+                    {aiDebugging.filter((d) => d.severity === "warning").length}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="space-y-3">
+              <h4 className="font-medium text-sm">Recent Issues</h4>
+              <div className="space-y-2 max-h-32 overflow-y-auto">
+                {aiDebugging.slice(0, 5).map((issue, index) => {
+                  const ai = aiEntities.find((a) => a.id === issue.aiId);
+                  return (
+                    <div
+                      key={index}
+                      className={`p-2 rounded text-xs ${
+                        issue.severity === "critical"
+                          ? "bg-red-100"
+                          : issue.severity === "error"
+                            ? "bg-orange-100"
+                            : "bg-yellow-100"
+                      }`}
+                    >
+                      <div className="font-medium">
+                        {ai?.name || issue.aiId}
+                      </div>
+                      <div className="text-gray-700">{issue.description}</div>
+                      <div className="text-xs text-gray-500">{issue.type}</div>
+                    </div>
+                  );
+                })}
+                {aiDebugging.length === 0 && (
+                  <div className="p-2 bg-green-100 rounded text-xs text-green-700">
+                    ✅ No debugging issues detected
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Measurement Tools */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <Gauge className="w-5 h-5" />
+            Advanced Measurement Tools
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="space-y-2">
+              <h4 className="font-medium text-sm">Distance Measurements</h4>
+              <div className="text-xs space-y-1">
+                <div>Active measurements: {measurements.length}</div>
+                <div>
+                  Avg distance:{" "}
+                  {measurements.length > 0
+                    ? (
+                        measurements.reduce(
+                          (sum, m) => sum + parseFloat(m.distance),
+                          0,
+                        ) / measurements.length
+                      ).toFixed(1)
+                    : "0"}
+                  px
+                </div>
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <h4 className="font-medium text-sm">Diagonal Analysis (65°)</h4>
+              <div className="text-xs space-y-1">
+                <div>Entities analyzed: {aiEntities.length}</div>
+                <div>
+                  Temporal sync:{" "}
+                  {aiEntities.filter((ai) => ai.status === "active").length}{" "}
+                  active
+                </div>
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <h4 className="font-medium text-sm">Hidden Layers</h4>
+              <div className="text-xs space-y-1">
+                <div>Pattern grid: Active</div>
+                <div>
+                  Data flow:{" "}
+                  {aiEntities.filter((ai) => ai.task_queue > 0).length} streams
+                </div>
+                <div>
+                  Anomaly field: {aiDebugging.length > 0 ? "Detected" : "Clear"}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="p-3 bg-purple-50 rounded-lg">
+            <h4 className="font-medium text-sm text-purple-800 mb-2">
+              Per-Layer Analysis:
+            </h4>
+            <div className="grid grid-cols-3 gap-2 text-xs">
+              <div className="text-purple-700">
+                <div className="font-medium">Layer 1: Patterns</div>
+                <div>Recognition grid active</div>
+              </div>
+              <div className="text-purple-700">
+                <div className="font-medium">Layer 2: Data Flow</div>
+                <div>
+                  {aiEntities.filter((ai) => ai.task_queue > 0).length} active
+                  streams
+                </div>
+              </div>
+              <div className="text-purple-700">
+                <div className="font-medium">Layer 3: Anomalies</div>
+                <div>{aiDebugging.length} issues detected</div>
+              </div>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+
   const renderMapTab = () => (
     <div className="space-y-4">
       <div className="flex justify-between items-center">
