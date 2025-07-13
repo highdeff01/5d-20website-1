@@ -98,6 +98,9 @@ import "./simple-ai-canvas.js"; // Simple AI Visualization Canvas
 import ConsoleLogMonitoringService from "./services/ConsoleLogMonitoringService";
 import "./console-monitor-globals.js";
 
+// Initialize Comprehensive AI Systems Integration
+import "./ai-systems-init.js";
+
 // Auto-initialize services
 AdminAccountService; // This will create the head admin account
 LiveAIOfferMonitoring; // This will start the live monitoring
@@ -116,6 +119,44 @@ if (typeof window !== "undefined") {
     .catch((error) => {
       console.error("❌ Failed to initialize console monitoring:", error);
     });
+
+  // Initialize Advanced AI Canvas System
+  import("./services/AdvancedAICanvasManager").then(
+    ({ advancedAICanvasManager }) => {
+      advancedAICanvasManager
+        .initialize()
+        .then(() => {
+          console.log("🚀 Advanced AI Canvas Manager initialized");
+        })
+        .catch((error) => {
+          console.error("❌ Failed to initialize AI Canvas Manager:", error);
+        });
+    },
+  );
+
+  // Initialize Canvas Error Fix AI
+  import("./services/CanvasErrorFixAI").then(({ canvasErrorFixAI }) => {
+    canvasErrorFixAI
+      .startMonitoring()
+      .then(() => {
+        console.log("🔧 Canvas Error Fix AI started");
+      })
+      .catch((error) => {
+        console.error("❌ Failed to start Canvas Error Fix AI:", error);
+      });
+  });
+
+  // Initialize User Intent Analysis AI
+  import("./services/UserIntentAnalysisAI").then(({ userIntentAnalysisAI }) => {
+    userIntentAnalysisAI
+      .startAnalysis()
+      .then(() => {
+        console.log("🧠 User Intent Analysis AI started");
+      })
+      .catch((error) => {
+        console.error("❌ Failed to start User Intent Analysis AI:", error);
+      });
+  });
 }
 
 const queryClient = new QueryClient();
