@@ -612,10 +612,6 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
     const size = Math.max(12, 20 * scale * (ai.concurrency_factor || 1));
     const isSelected = selectedAI === ai.id;
 
-    console.log(
-      `Drawing AI ${ai.name} at (${ai.position.x}, ${ai.position.y}) with size ${size}`,
-    );
-
     // Draw consciousness aura first (behind)
     const gradient = ctx.createRadialGradient(
       ai.position.x,
