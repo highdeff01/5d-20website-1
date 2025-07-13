@@ -2681,13 +2681,25 @@ export class InteractiveAIVisualization {
     );
 
     const baseColor = entity.visual_representation.color;
+
+    // Validate color values
+    const safeR = isFinite(baseColor.r)
+      ? Math.max(0, Math.min(255, baseColor.r))
+      : 100;
+    const safeG = isFinite(baseColor.g)
+      ? Math.max(0, Math.min(255, baseColor.g))
+      : 100;
+    const safeB = isFinite(baseColor.b)
+      ? Math.max(0, Math.min(255, baseColor.b))
+      : 255;
+
     gradient.addColorStop(
       0,
-      `rgba(${baseColor.r}, ${baseColor.g}, ${baseColor.b}, ${fieldAlpha})`,
+      `rgba(${safeR}, ${safeG}, ${safeB}, ${fieldAlpha})`,
     );
     gradient.addColorStop(
       0.7,
-      `rgba(${baseColor.r}, ${baseColor.g}, ${baseColor.b}, ${fieldAlpha * 0.5})`,
+      `rgba(${safeR}, ${safeG}, ${safeB}, ${fieldAlpha * 0.5})`,
     );
     gradient.addColorStop(
       1,
