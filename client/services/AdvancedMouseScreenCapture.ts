@@ -851,13 +851,21 @@ export class AdvancedMouseScreenCapture {
     x: number;
     y: number;
   } {
-    const lastTracking = this.mouseTracking[this.mouseTracking.length - 1];
-    if (!lastTracking) return { x: 0, y: 0 };
+    try {
+      const lastTracking = this.mouseTracking[this.mouseTracking.length - 1];
+      if (!lastTracking) return { x: 0, y: 0 };
 
-    return {
-      x: velocity.x - lastTracking.velocity.x,
-      y: velocity.y - lastTracking.velocity.y,
-    };
+      // Ensure velocity exists and has proper structure
+      const lastVelocity = lastTracking.velocity || { x: 0, y: 0 };
+
+      return {
+        x: velocity.x - lastVelocity.x,
+        y: velocity.y - lastVelocity.y,
+      };
+    } catch (error) {
+      console.error("Error in calculateAcceleration:", error);
+      return { x: 0, y: 0 };
+    }
   }
 
   private determineInteractionType(
