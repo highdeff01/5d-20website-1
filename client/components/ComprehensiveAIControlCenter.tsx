@@ -220,7 +220,7 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
       // Initialize 5D systems
       initialize5DSystems();
 
-      console.log("��� AI Control Center initialization complete");
+      console.log("���� AI Control Center initialization complete");
     } catch (error) {
       console.error("❌ Control Center initialization failed:", error);
     }
@@ -731,6 +731,185 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
         optimizeSystemPerformance();
       }
     }, 1000);
+  };
+
+  const addDiagnosticLog = (
+    type: string,
+    message: string,
+    severity: "info" | "warning" | "error" | "success" = "info",
+    autoFixed = false,
+  ) => {
+    const logEntry = {
+      id: Date.now(),
+      timestamp: new Date(),
+      type,
+      message,
+      severity,
+      autoFixed,
+    };
+
+    setDiagnosticLogs((prev) => [logEntry, ...prev.slice(0, 99)]); // Keep last 100 logs
+
+    if (autoFixed) {
+      setAutoRepairHistory((prev) => [logEntry, ...prev.slice(0, 49)]); // Keep last 50 repairs
+    }
+
+    // Also log to console with emojis
+    const emoji =
+      severity === "error"
+        ? "❌"
+        : severity === "warning"
+          ? "⚠️"
+          : severity === "success"
+            ? "✅"
+            : "💡";
+    const prefix = autoFixed ? "🔧 AUTO-FIXED:" : "📊 DIAGNOSTIC:";
+    console.log(`${prefix} ${emoji} [${type}] ${message}`);
+  };
+
+  const detectAdditionalErrors = () => {
+    // Advanced error detection beyond basic integrity checks
+
+    // Check for canvas rendering issues
+    const canvas = canvasRef.current;
+    if (!canvas) {
+      addDiagnosticLog("canvas_error", "Canvas element not available", "error");
+      return;
+    }
+
+    const ctx = canvas.getContext("2d");
+    if (!ctx) {
+      addDiagnosticLog(
+        "canvas_context_error",
+        "Canvas context not available",
+        "error",
+      );
+      if (autoRepairEnabled) {
+        // Try to reinitialize canvas
+        setTimeout(() => {
+          initializeMapVisualization();
+          addDiagnosticLog(
+            "canvas_reinit",
+            "Auto-reinitialized canvas",
+            "success",
+            true,
+          );
+        }, 1000);
+      }
+      return;
+    }
+
+    // Check for emotion detection stagnation
+    const recentEmotions = emotionDetection.filter(
+      (e) => Date.now() - e.timestamp < 30000,
+    );
+    if (recentEmotions.length === 0 && aiEntities.length > 0) {
+      addDiagnosticLog(
+        "emotion_stagnation",
+        "No recent emotion detections despite active AIs",
+        "warning",
+      );
+      if (autoRepairEnabled) {
+        setEmotionSensitivity((prev) => Math.min(prev * 1.3, 2.0));
+        addDiagnosticLog(
+          "emotion_sensitivity_fix",
+          "Auto-increased emotion sensitivity",
+          "success",
+          true,
+        );
+      }
+    }
+
+    // Check for debugging overflow
+    const criticalIssues = aiDebugging.filter((d) => d.severity === "critical");
+    if (criticalIssues.length > 5) {
+      addDiagnosticLog(
+        "critical_overflow",
+        `Too many critical issues: ${criticalIssues.length}`,
+        "error",
+      );
+      if (autoRepairEnabled) {
+        autoRepairCriticalIssues();
+        addDiagnosticLog(
+          "critical_batch_fix",
+          "Auto-repaired critical issues batch",
+          "success",
+          true,
+        );
+      }
+    }
+
+    // Check for performance degradation
+    const startTime = Date.now();
+    updateSystemMetrics();
+    const updateTime = Date.now() - startTime;
+
+    if (updateTime > 50) {
+      addDiagnosticLog(
+        "performance_degradation",
+        `Slow update cycle: ${updateTime}ms`,
+        "warning",
+      );
+      setPerformanceAlerts((prev) => [
+        {
+          id: Date.now(),
+          type: "slow_update",
+          duration: updateTime,
+          timestamp: new Date(),
+        },
+        ...prev.slice(0, 9),
+      ]);
+
+      if (autoRepairEnabled && updateTime > 100) {
+        optimizeSystemPerformance();
+        addDiagnosticLog(
+          "performance_auto_fix",
+          "Auto-optimized due to performance degradation",
+          "success",
+          true,
+        );
+      }
+    }
+
+    // Check for system disconnections
+    const disconnectedSystems = [];
+    if (!enhanced5DSystem) disconnectedSystems.push("enhanced5DSystem");
+    if (!recursiveMemorySystem)
+      disconnectedSystems.push("recursiveMemorySystem");
+    if (!reverseThinkingEngine)
+      disconnectedSystems.push("reverseThinkingEngine");
+
+    if (disconnectedSystems.length > 0) {
+      addDiagnosticLog(
+        "system_disconnection",
+        `Disconnected systems: ${disconnectedSystems.join(", ")}`,
+        "error",
+      );
+    }
+
+    // Check for data inconsistencies
+    const emotionAIs = new Set(emotionDetection.map((e) => e.aiId));
+    const actualAIs = new Set(aiEntities.map((ai) => ai.id));
+    const orphanedEmotions = [...emotionAIs].filter((id) => !actualAIs.has(id));
+
+    if (orphanedEmotions.length > 0) {
+      addDiagnosticLog(
+        "emotion_orphans",
+        `Found ${orphanedEmotions.length} orphaned emotions`,
+        "warning",
+      );
+      if (autoRepairEnabled) {
+        setEmotionDetection((prev) =>
+          prev.filter((e) => actualAIs.has(e.aiId)),
+        );
+        addDiagnosticLog(
+          "emotion_cleanup_fix",
+          "Auto-cleaned orphaned emotions",
+          "success",
+          true,
+        );
+      }
+    }
   };
 
   const performSystemIntegrityCheck = () => {
