@@ -918,13 +918,16 @@ export class InteractiveAIVisualization {
 
     // Add 5D dimensions to existing AI entities
     this.state.ai_entities.forEach((entity) => {
-      if (!entity.position_5d.information_dimension) {
+      if (!entity.position_5d || !entity.position_5d.consciousness) {
+        // Initialize with proper Position5D interface properties
         entity.position_5d = {
-          information_dimension: Math.random() * 0.8 + 0.2, // Information layer
-          possibility_dimension: Math.random() * 0.9 + 0.1, // Possibility space
-          consciousness_level: Math.random() * 0.8 + 0.2, // Consciousness depth
-          temporal_state: Math.random() * 1.0, // Time flow
-          quantum_coherence: Math.random() * 0.7 + 0.3, // Quantum state
+          x: entity.position_3d.x || 0,
+          y: entity.position_3d.y || 0,
+          z: entity.position_3d.z || 0,
+          time: Date.now() * 0.001,
+          consciousness: Math.random() * 0.8 + 0.2, // Consciousness level
+          temporal_velocity: (Math.random() - 0.5) * 0.1, // Temporal movement speed
+          consciousness_gradient: Math.random() * 0.7 + 0.3, // Consciousness gradient
         };
       }
     });
