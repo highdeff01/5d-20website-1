@@ -4054,6 +4054,172 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
         </CardContent>
       </Card>
 
+      {/* Real-time Diagnostic Logs */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <Activity className="w-5 h-5" />
+            Real-time Diagnostic Logs & Auto-Repair
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="space-y-3">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center space-x-2">
+                  <Switch
+                    checked={autoRepairEnabled}
+                    onCheckedChange={setAutoRepairEnabled}
+                  />
+                  <span className="text-sm font-medium">
+                    Auto-Repair Enabled
+                  </span>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <Switch
+                    checked={showDiagnosticLogs}
+                    onCheckedChange={setShowDiagnosticLogs}
+                  />
+                  <span className="text-sm font-medium">Show Logs</span>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-3 gap-2 text-xs">
+                <div className="p-2 bg-green-100 rounded text-center">
+                  <div className="font-medium text-green-800">Auto-Repairs</div>
+                  <div className="text-green-600">
+                    {autoRepairHistory.length}
+                  </div>
+                </div>
+                <div className="p-2 bg-yellow-100 rounded text-center">
+                  <div className="font-medium text-yellow-800">Warnings</div>
+                  <div className="text-yellow-600">
+                    {
+                      diagnosticLogs.filter((l) => l.severity === "warning")
+                        .length
+                    }
+                  </div>
+                </div>
+                <div className="p-2 bg-red-100 rounded text-center">
+                  <div className="font-medium text-red-800">Errors</div>
+                  <div className="text-red-600">
+                    {
+                      diagnosticLogs.filter((l) => l.severity === "error")
+                        .length
+                    }
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="space-y-3">
+              <h4 className="font-medium text-sm">Recent Auto-Repairs</h4>
+              <div className="space-y-1 max-h-24 overflow-y-auto">
+                {autoRepairHistory.slice(0, 3).map((repair, index) => (
+                  <div
+                    key={repair.id}
+                    className="text-xs p-2 bg-green-50 rounded"
+                  >
+                    <div className="font-medium text-green-800">
+                      ✅ {repair.type}
+                    </div>
+                    <div className="text-green-600">{repair.message}</div>
+                    <div className="text-green-500">
+                      {new Date(repair.timestamp).toLocaleTimeString()}
+                    </div>
+                  </div>
+                ))}
+                {autoRepairHistory.length === 0 && (
+                  <div className="text-xs text-gray-500 p-2">
+                    No auto-repairs performed yet
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+
+          {showDiagnosticLogs && (
+            <div className="mt-4">
+              <h4 className="font-medium text-sm mb-2">
+                Live Diagnostic Stream
+              </h4>
+              <div className="bg-black text-green-400 p-3 rounded font-mono text-xs max-h-40 overflow-y-auto">
+                {diagnosticLogs.slice(0, 20).map((log) => (
+                  <div
+                    key={log.id}
+                    className={`mb-1 ${
+                      log.severity === "error"
+                        ? "text-red-400"
+                        : log.severity === "warning"
+                          ? "text-yellow-400"
+                          : log.severity === "success"
+                            ? "text-green-400"
+                            : "text-blue-400"
+                    }`}
+                  >
+                    <span className="text-gray-500">
+                      [{new Date(log.timestamp).toLocaleTimeString()}]
+                    </span>
+                    {log.autoFixed && (
+                      <span className="text-green-300"> 🔧 AUTO-FIXED:</span>
+                    )}
+                    <span className="ml-1">
+                      [{log.type}] {log.message}
+                    </span>
+                  </div>
+                ))}
+                {diagnosticLogs.length === 0 && (
+                  <div className="text-gray-500">
+                    System running normally... waiting for diagnostic events...
+                  </div>
+                )}
+              </div>
+
+              <div className="mt-2 flex gap-2">
+                <Button
+                  size="sm"
+                  variant="outline"
+                  onClick={() => setDiagnosticLogs([])}
+                >
+                  Clear Logs
+                </Button>
+                <Button
+                  size="sm"
+                  variant="outline"
+                  onClick={() => {
+                    performSystemIntegrityCheck();
+                    detectAdditionalErrors();
+                  }}
+                >
+                  Run Diagnostic
+                </Button>
+                <Button
+                  size="sm"
+                  variant="outline"
+                  onClick={() => {
+                    addDiagnosticLog(
+                      "manual_test",
+                      "Manual diagnostic test triggered",
+                      "info",
+                    );
+                    if (autoRepairEnabled) {
+                      addDiagnosticLog(
+                        "test_repair",
+                        "Test auto-repair functionality",
+                        "success",
+                        true,
+                      );
+                    }
+                  }}
+                >
+                  Test System
+                </Button>
+              </div>
+            </div>
+          )}
+        </CardContent>
+      </Card>
+
       {/* Measurement Tools */}
       <Card>
         <CardHeader>
