@@ -397,14 +397,34 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
   };
 
   const initializeMapVisualization = () => {
+    console.log("🗺️ Initializing map visualization...");
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    if (!canvas) {
+      console.error("❌ Canvas ref not found");
+      return;
+    }
 
     const ctx = canvas.getContext("2d");
-    if (!ctx) return;
+    if (!ctx) {
+      console.error("❌ Canvas context not available");
+      return;
+    }
 
-    canvas.width = 800;
-    canvas.height = 600;
+    // Set canvas size with proper scaling
+    const dpr = window.devicePixelRatio || 1;
+    const rect = canvas.getBoundingClientRect();
+
+    canvas.width = 800 * dpr;
+    canvas.height = 600 * dpr;
+    canvas.style.width = "800px";
+    canvas.style.height = "600px";
+
+    ctx.scale(dpr, dpr);
+
+    console.log("✅ Map canvas initialized:", {
+      width: canvas.width,
+      height: canvas.height,
+    });
     updateMapVisualization();
   };
 
