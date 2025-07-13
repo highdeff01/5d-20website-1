@@ -1891,6 +1891,7 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
             { id: "overview", label: "Overview", icon: Activity },
             { id: "settings", label: "Settings", icon: Settings },
             { id: "map", label: "AI Map", icon: MapPin },
+            { id: "goals", label: "Goals & Tasks", icon: Target },
             { id: "commands", label: "Commands", icon: Command },
             { id: "concurrency", label: "Concurrency", icon: Zap },
             { id: "monitoring", label: "Monitoring", icon: BarChart3 },
