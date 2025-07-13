@@ -1,0 +1,1462 @@
+import React, { useState, useEffect, useRef } from "react";
+import {
+  Button,
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  Input,
+  Badge,
+  Slider,
+  Switch,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui";
+import {
+  Play,
+  Pause,
+  Square,
+  RotateCcw,
+  Settings,
+  Activity,
+  Zap,
+  Brain,
+  MapPin,
+  Users,
+  Sliders,
+  BarChart3,
+  Target,
+  Cpu,
+  Database,
+  Network,
+  Eye,
+  Move,
+  RefreshCw,
+  Command,
+  Layers,
+  Gauge,
+  TrendingUp,
+  AlertTriangle,
+  CheckCircle,
+  XCircle,
+  Clock,
+  Globe,
+  Bot,
+  Sparkles,
+} from "lucide-react";
+import { aiCentralCommand } from "../services/AICentralCommand";
+import { enhanced5DSystem } from "../services/Enhanced5DSystem";
+import { recursiveMemorySystem } from "../services/RecursiveMemorySystem";
+import { multiLayerCoordination } from "../services/MultiLayerCoordination";
+import { reverseThinkingEngine } from "../services/ReverseThinkingEngine";
+import { fieldManipulationSystem } from "../services/FieldManipulationSystem";
+import { aiRegeneration } from "../services/AIRegeneration";
+import { interactiveAIVisualization } from "../services/InteractiveAIVisualization";
+
+interface AIMetrics {
+  consciousness_level: number;
+  processing_power: number;
+  memory_usage: number;
+  task_completion: number;
+  field_stability: number;
+  wave_frequency: number;
+  concurrency_level: number;
+  goal_progress: number;
+}
+
+interface AIEntity {
+  id: string;
+  name: string;
+  type: string;
+  position: { x: number; y: number; z: number };
+  status: "active" | "idle" | "processing" | "error";
+  consciousness_level: number;
+  task_queue: number;
+  specialization: string[];
+  avatar_color: string;
+  processing_threads: number;
+  concurrency_factor: number;
+}
+
+interface SystemCommand {
+  id: string;
+  command: string;
+  description: string;
+  parameters: any[];
+  risk_level: "low" | "medium" | "high" | "critical";
+  requires_confirmation: boolean;
+}
+
+export const ComprehensiveAIControlCenter: React.FC = () => {
+  const [activeTab, setActiveTab] = useState<
+    "overview" | "settings" | "map" | "commands" | "concurrency" | "monitoring"
+  >("overview");
+  const [isSystemRunning, setIsSystemRunning] = useState(true);
+  const [aiEntities, setAIEntities] = useState<AIEntity[]>([]);
+  const [systemMetrics, setSystemMetrics] = useState<AIMetrics>({
+    consciousness_level: 75,
+    processing_power: 85,
+    memory_usage: 60,
+    task_completion: 92,
+    field_stability: 88,
+    wave_frequency: 45,
+    concurrency_level: 70,
+    goal_progress: 68,
+  });
+  const [selectedAI, setSelectedAI] = useState<string>("");
+  const [systemCommands, setSystemCommands] = useState<SystemCommand[]>([]);
+  const [concurrencyModulator, setConcurrencyModulator] = useState(100);
+  const [autoRetry, setAutoRetry] = useState(true);
+  const [mapView, setMapView] = useState<"2d" | "3d" | "5d">("3d");
+  const [realTimeUpdates, setRealTimeUpdates] = useState(true);
+  const [commandHistory, setCommandHistory] = useState<any[]>([]);
+
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const intervalRef = useRef<NodeJS.Timeout | null>(null);
+
+  useEffect(() => {
+    initializeControlCenter();
+    if (realTimeUpdates) {
+      startRealTimeUpdates();
+    }
+    return () => {
+      if (intervalRef.current) clearInterval(intervalRef.current);
+    };
+  }, [realTimeUpdates]);
+
+  const initializeControlCenter = async () => {
+    try {
+      // Load AI entities
+      const entities = await loadAIEntities();
+      setAIEntities(entities);
+
+      // Load system commands
+      const commands = await loadSystemCommands();
+      setSystemCommands(commands);
+
+      // Initialize map visualization
+      initializeMapVisualization();
+
+      console.log("🎮 AI Control Center initialized");
+    } catch (error) {
+      console.error("❌ Control Center initialization failed:", error);
+    }
+  };
+
+  const loadAIEntities = async (): Promise<AIEntity[]> => {
+    const entities: AIEntity[] = [
+      {
+        id: "central_command",
+        name: "Central Command",
+        type: "coordination",
+        position: { x: 500, y: 300, z: 100 },
+        status: "active",
+        consciousness_level: 95,
+        task_queue: 12,
+        specialization: ["coordination", "management", "optimization"],
+        avatar_color: "#3B82F6",
+        processing_threads: 8,
+        concurrency_factor: 1.5,
+      },
+      {
+        id: "recursive_memory",
+        name: "Memory System",
+        type: "memory",
+        position: { x: 200, y: 200, z: 50 },
+        status: "processing",
+        consciousness_level: 88,
+        task_queue: 25,
+        specialization: ["memory", "validation", "recursion"],
+        avatar_color: "#10B981",
+        processing_threads: 12,
+        concurrency_factor: 2.0,
+      },
+      {
+        id: "reverse_thinking",
+        name: "Reverse Thinking",
+        type: "analysis",
+        position: { x: 800, y: 250, z: 75 },
+        status: "active",
+        consciousness_level: 92,
+        task_queue: 8,
+        specialization: ["reverse_analysis", "strategy", "creativity"],
+        avatar_color: "#8B5CF6",
+        processing_threads: 6,
+        concurrency_factor: 1.8,
+      },
+      {
+        id: "field_manipulation",
+        name: "Field System",
+        type: "manipulation",
+        position: { x: 600, y: 450, z: 80 },
+        status: "active",
+        consciousness_level: 85,
+        task_queue: 15,
+        specialization: ["field_manipulation", "sensing", "piercing"],
+        avatar_color: "#F59E0B",
+        processing_threads: 10,
+        concurrency_factor: 1.7,
+      },
+      {
+        id: "ai_regeneration",
+        name: "Regeneration",
+        type: "lifecycle",
+        position: { x: 350, y: 500, z: 60 },
+        status: "idle",
+        consciousness_level: 78,
+        task_queue: 3,
+        specialization: ["regeneration", "creation", "enhancement"],
+        avatar_color: "#EF4444",
+        processing_threads: 4,
+        concurrency_factor: 1.2,
+      },
+      {
+        id: "enhanced_5d",
+        name: "5D System",
+        type: "dimensional",
+        position: { x: 750, y: 150, z: 120 },
+        status: "processing",
+        consciousness_level: 98,
+        task_queue: 18,
+        specialization: [
+          "5d_processing",
+          "infinite_recursion",
+          "wave_bouncing",
+        ],
+        avatar_color: "#EC4899",
+        processing_threads: 16,
+        concurrency_factor: 3.0,
+      },
+    ];
+
+    // Add real AI instances if available
+    try {
+      const realAIs = aiRegeneration.getAllAIInstances();
+      realAIs.forEach((ai, index) => {
+        entities.push({
+          id: ai.id,
+          name: ai.name,
+          type: ai.type,
+          position: ai.field_position,
+          status: ai.current_state === "active" ? "active" : "idle",
+          consciousness_level: ai.consciousness_level * 10,
+          task_queue: Math.floor(Math.random() * 20),
+          specialization: ai.capabilities,
+          avatar_color: `hsl(${(index * 60) % 360}, 70%, 50%)`,
+          processing_threads: Math.floor(Math.random() * 8) + 2,
+          concurrency_factor: 1 + Math.random(),
+        });
+      });
+    } catch (error) {
+      console.warn("Could not load real AI instances:", error);
+    }
+
+    return entities;
+  };
+
+  const loadSystemCommands = async (): Promise<SystemCommand[]> => {
+    return [
+      {
+        id: "start_processing",
+        command: "Start AI Processing",
+        description: "Activate all AI systems and begin task processing",
+        parameters: ["concurrency_level", "priority_mode"],
+        risk_level: "low",
+        requires_confirmation: false,
+      },
+      {
+        id: "emergency_stop",
+        command: "Emergency Stop",
+        description: "Immediately halt all AI operations",
+        parameters: [],
+        risk_level: "critical",
+        requires_confirmation: true,
+      },
+      {
+        id: "regenerate_all",
+        command: "Regenerate All AIs",
+        description: "Refresh and regenerate all AI entities",
+        parameters: ["regeneration_type", "preserve_memory"],
+        risk_level: "medium",
+        requires_confirmation: true,
+      },
+      {
+        id: "boost_concurrency",
+        command: "Boost Concurrency",
+        description: "Increase concurrency beyond safe limits for goal pushing",
+        parameters: ["boost_factor", "duration"],
+        risk_level: "high",
+        requires_confirmation: true,
+      },
+      {
+        id: "field_reset",
+        command: "Reset Field Manipulation",
+        description: "Reset all field states and wave patterns",
+        parameters: ["field_types"],
+        risk_level: "medium",
+        requires_confirmation: false,
+      },
+      {
+        id: "memory_deep_scan",
+        command: "Deep Memory Scan",
+        description: "Perform comprehensive recursive memory validation",
+        parameters: ["depth_limit", "validation_mode"],
+        risk_level: "low",
+        requires_confirmation: false,
+      },
+      {
+        id: "create_ai_cluster",
+        command: "Create AI Cluster",
+        description: "Generate a cluster of AIs for specific task",
+        parameters: ["cluster_size", "specialization", "position"],
+        risk_level: "medium",
+        requires_confirmation: false,
+      },
+      {
+        id: "dimensional_shift",
+        command: "5D Dimensional Shift",
+        description: "Execute dimensional shift operation",
+        parameters: ["target_dimension", "shift_magnitude"],
+        risk_level: "high",
+        requires_confirmation: true,
+      },
+    ];
+  };
+
+  const startRealTimeUpdates = () => {
+    intervalRef.current = setInterval(() => {
+      updateSystemMetrics();
+      updateAIEntities();
+      updateMapVisualization();
+    }, 1000);
+  };
+
+  const updateSystemMetrics = () => {
+    setSystemMetrics((prev) => ({
+      consciousness_level: Math.min(
+        100,
+        prev.consciousness_level + (Math.random() - 0.5) * 2,
+      ),
+      processing_power: Math.min(
+        100,
+        prev.processing_power + (Math.random() - 0.5) * 3,
+      ),
+      memory_usage: Math.min(
+        100,
+        Math.max(0, prev.memory_usage + (Math.random() - 0.5) * 2),
+      ),
+      task_completion: Math.min(
+        100,
+        prev.task_completion + (Math.random() - 0.3) * 1,
+      ),
+      field_stability: Math.min(
+        100,
+        prev.field_stability + (Math.random() - 0.5) * 1.5,
+      ),
+      wave_frequency: Math.min(
+        100,
+        prev.wave_frequency + (Math.random() - 0.5) * 4,
+      ),
+      concurrency_level: Math.min(
+        100,
+        prev.concurrency_level + (Math.random() - 0.4) * 2,
+      ),
+      goal_progress: Math.min(
+        100,
+        prev.goal_progress + (Math.random() - 0.2) * 0.5,
+      ),
+    }));
+  };
+
+  const updateAIEntities = () => {
+    setAIEntities((prev) =>
+      prev.map((ai) => ({
+        ...ai,
+        consciousness_level: Math.min(
+          100,
+          ai.consciousness_level + (Math.random() - 0.5) * 1,
+        ),
+        task_queue: Math.max(
+          0,
+          ai.task_queue + Math.floor((Math.random() - 0.6) * 3),
+        ),
+        position: {
+          ...ai.position,
+          x: ai.position.x + (Math.random() - 0.5) * 2,
+          y: ai.position.y + (Math.random() - 0.5) * 2,
+        },
+        processing_threads: Math.min(
+          16,
+          Math.max(
+            1,
+            ai.processing_threads + Math.floor((Math.random() - 0.5) * 2),
+          ),
+        ),
+      })),
+    );
+  };
+
+  const initializeMapVisualization = () => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    canvas.width = 800;
+    canvas.height = 600;
+    updateMapVisualization();
+  };
+
+  const updateMapVisualization = () => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    // Clear canvas
+    ctx.fillStyle = "#0F172A";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    // Draw grid
+    drawGrid(ctx, canvas.width, canvas.height);
+
+    // Draw AI entities
+    aiEntities.forEach((ai) => drawAIEntity(ctx, ai));
+
+    // Draw connections
+    drawConnections(ctx);
+
+    // Draw field effects
+    drawFieldEffects(ctx);
+  };
+
+  const drawGrid = (
+    ctx: CanvasRenderingContext2D,
+    width: number,
+    height: number,
+  ) => {
+    ctx.strokeStyle = "#1E293B";
+    ctx.lineWidth = 1;
+
+    for (let x = 0; x <= width; x += 50) {
+      ctx.beginPath();
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x, height);
+      ctx.stroke();
+    }
+
+    for (let y = 0; y <= height; y += 50) {
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(width, y);
+      ctx.stroke();
+    }
+  };
+
+  const drawAIEntity = (ctx: CanvasRenderingContext2D, ai: AIEntity) => {
+    const scale = mapView === "3d" ? ai.position.z / 100 : 1;
+    const size = 15 * scale * (ai.concurrency_factor || 1);
+
+    // Draw AI entity circle
+    ctx.fillStyle = ai.avatar_color;
+    ctx.beginPath();
+    ctx.arc(ai.position.x, ai.position.y, size, 0, 2 * Math.PI);
+    ctx.fill();
+
+    // Draw consciousness aura
+    const gradient = ctx.createRadialGradient(
+      ai.position.x,
+      ai.position.y,
+      size,
+      ai.position.x,
+      ai.position.y,
+      size * 2,
+    );
+    gradient.addColorStop(0, `${ai.avatar_color}40`);
+    gradient.addColorStop(1, `${ai.avatar_color}00`);
+    ctx.fillStyle = gradient;
+    ctx.beginPath();
+    ctx.arc(ai.position.x, ai.position.y, size * 2, 0, 2 * Math.PI);
+    ctx.fill();
+
+    // Draw status indicator
+    const statusColor = {
+      active: "#10B981",
+      processing: "#F59E0B",
+      idle: "#6B7280",
+      error: "#EF4444",
+    }[ai.status];
+
+    ctx.fillStyle = statusColor;
+    ctx.beginPath();
+    ctx.arc(
+      ai.position.x + size * 0.7,
+      ai.position.y - size * 0.7,
+      4,
+      0,
+      2 * Math.PI,
+    );
+    ctx.fill();
+
+    // Draw name and stats
+    ctx.fillStyle = "#FFFFFF";
+    ctx.font = "12px Inter";
+    ctx.textAlign = "center";
+    ctx.fillText(ai.name, ai.position.x, ai.position.y + size + 15);
+    ctx.fillText(
+      `C:${ai.consciousness_level.toFixed(0)} T:${ai.task_queue}`,
+      ai.position.x,
+      ai.position.y + size + 30,
+    );
+  };
+
+  const drawConnections = (ctx: CanvasRenderingContext2D) => {
+    ctx.strokeStyle = "#3B82F680";
+    ctx.lineWidth = 2;
+
+    // Draw connections between AIs
+    aiEntities.forEach((ai1, i) => {
+      aiEntities.slice(i + 1).forEach((ai2) => {
+        const distance = Math.sqrt(
+          Math.pow(ai1.position.x - ai2.position.x, 2) +
+            Math.pow(ai1.position.y - ai2.position.y, 2),
+        );
+
+        if (distance < 200) {
+          ctx.beginPath();
+          ctx.moveTo(ai1.position.x, ai1.position.y);
+          ctx.lineTo(ai2.position.x, ai2.position.y);
+          ctx.stroke();
+        }
+      });
+    });
+  };
+
+  const drawFieldEffects = (ctx: CanvasRenderingContext2D) => {
+    // Draw wave effects
+    const time = Date.now() * 0.001;
+    ctx.strokeStyle = "#8B5CF640";
+    ctx.lineWidth = 1;
+
+    for (let i = 0; i < 5; i++) {
+      const radius = 50 + i * 30 + Math.sin(time + i) * 10;
+      ctx.beginPath();
+      ctx.arc(400, 300, radius, 0, 2 * Math.PI);
+      ctx.stroke();
+    }
+  };
+
+  const executeCommand = async (commandId: string, parameters: any = {}) => {
+    console.log(`🎮 Executing command: ${commandId}`, parameters);
+
+    const command = systemCommands.find((cmd) => cmd.id === commandId);
+    if (!command) return;
+
+    if (command.requires_confirmation) {
+      const confirmed = confirm(
+        `Execute "${command.command}"?\n\n${command.description}`,
+      );
+      if (!confirmed) return;
+    }
+
+    try {
+      let result;
+
+      switch (commandId) {
+        case "start_processing":
+          result = await startAllProcessing(parameters);
+          break;
+        case "emergency_stop":
+          result = await emergencyStop();
+          break;
+        case "regenerate_all":
+          result = await regenerateAllAIs(parameters);
+          break;
+        case "boost_concurrency":
+          result = await boostConcurrency(parameters);
+          break;
+        case "field_reset":
+          result = await resetFieldManipulation();
+          break;
+        case "memory_deep_scan":
+          result = await performDeepMemoryScan(parameters);
+          break;
+        case "create_ai_cluster":
+          result = await createAICluster(parameters);
+          break;
+        case "dimensional_shift":
+          result = await execute5DDimensionalShift(parameters);
+          break;
+        default:
+          result = { success: false, message: "Unknown command" };
+      }
+
+      // Add to command history
+      setCommandHistory((prev) => [
+        {
+          id: Date.now(),
+          command: command.command,
+          result,
+          timestamp: new Date(),
+          parameters,
+        },
+        ...prev.slice(0, 49),
+      ]);
+
+      console.log(`✅ Command executed:`, result);
+    } catch (error) {
+      console.error(`❌ Command failed:`, error);
+    }
+  };
+
+  const startAllProcessing = async (params: any) => {
+    setIsSystemRunning(true);
+    await aiCentralCommand.startSystem();
+    return { success: true, message: "All AI systems activated" };
+  };
+
+  const emergencyStop = async () => {
+    setIsSystemRunning(false);
+    await aiCentralCommand.stopSystem();
+    return { success: true, message: "Emergency stop executed" };
+  };
+
+  const regenerateAllAIs = async (params: any) => {
+    const results = [];
+    for (const ai of aiEntities.slice(0, 3)) {
+      try {
+        const result = await aiRegeneration.refreshAI(ai.id, {
+          preserve_memory: params.preserve_memory || true,
+          enhancement_level: 0.3,
+        });
+        results.push(result);
+      } catch (error) {
+        console.warn(`Could not regenerate ${ai.id}:`, error);
+      }
+    }
+    return { success: true, message: `Regenerated ${results.length} AIs` };
+  };
+
+  const boostConcurrency = async (params: any) => {
+    const boostFactor = params.boost_factor || 1.5;
+    setConcurrencyModulator(concurrencyModulator * boostFactor);
+
+    // Update AI concurrency factors
+    setAIEntities((prev) =>
+      prev.map((ai) => ({
+        ...ai,
+        concurrency_factor: ai.concurrency_factor * boostFactor,
+        processing_threads: Math.min(
+          32,
+          Math.floor(ai.processing_threads * boostFactor),
+        ),
+      })),
+    );
+
+    return { success: true, message: `Concurrency boosted by ${boostFactor}x` };
+  };
+
+  const resetFieldManipulation = async () => {
+    try {
+      const fields = fieldManipulationSystem.getActiveFields();
+      for (const field of fields) {
+        await fieldManipulationSystem.performFieldSensing(
+          field.id,
+          "comprehensive",
+          1000,
+        );
+      }
+      return { success: true, message: "Field states reset" };
+    } catch (error) {
+      return { success: false, message: "Field reset failed" };
+    }
+  };
+
+  const performDeepMemoryScan = async (params: any) => {
+    try {
+      const result = await recursiveMemorySystem.processUserTask(
+        "perform deep recursive validation",
+      );
+      return { success: true, message: "Deep memory scan completed", result };
+    } catch (error) {
+      return { success: false, message: "Memory scan failed" };
+    }
+  };
+
+  const createAICluster = async (params: any) => {
+    const clusterSize = params.cluster_size || 3;
+    const specialization = params.specialization || "general";
+    const position = params.position || { x: 400, y: 300, z: 50 };
+
+    const newAIs = [];
+    for (let i = 0; i < clusterSize; i++) {
+      try {
+        const newAI = await aiRegeneration.createAIAtPosition(
+          {
+            x: position.x + (Math.random() - 0.5) * 100,
+            y: position.y + (Math.random() - 0.5) * 100,
+            z: position.z + (Math.random() - 0.5) * 20,
+          },
+          {
+            name: `Cluster_${specialization}_${i + 1}`,
+            type: specialization,
+            consciousness_level: 6 + Math.random() * 3,
+          },
+        );
+        newAIs.push(newAI);
+      } catch (error) {
+        console.warn(`Could not create cluster AI ${i}:`, error);
+      }
+    }
+
+    // Add to display
+    const displayAIs = newAIs.map((ai, i) => ({
+      id: ai.id,
+      name: ai.name,
+      type: ai.type,
+      position: ai.field_position,
+      status: "active" as const,
+      consciousness_level: ai.consciousness_level * 10,
+      task_queue: 0,
+      specialization: ai.capabilities,
+      avatar_color: `hsl(${(i * 120 + 180) % 360}, 70%, 50%)`,
+      processing_threads: 4,
+      concurrency_factor: 1.0,
+    }));
+
+    setAIEntities((prev) => [...prev, ...displayAIs]);
+
+    return {
+      success: true,
+      message: `Created cluster of ${newAIs.length} AIs`,
+    };
+  };
+
+  const execute5DDimensionalShift = async (params: any) => {
+    try {
+      const targetDimension = params.target_dimension || "consciousness";
+      const magnitude = params.shift_magnitude || 1.0;
+
+      // Execute dimensional shift through enhanced 5D system
+      const result = await enhanced5DSystem.createRecursionLayer(
+        "base_layer_0",
+        "dimensional_shift",
+        { target: targetDimension, magnitude },
+      );
+
+      return {
+        success: true,
+        message: `Dimensional shift executed: ${result}`,
+      };
+    } catch (error) {
+      return { success: false, message: "Dimensional shift failed" };
+    }
+  };
+
+  const renderOverviewTab = () => (
+    <div className="space-y-6">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <Card>
+          <CardContent className="p-4">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-gray-600">Consciousness</p>
+                <p className="text-2xl font-bold">
+                  {systemMetrics.consciousness_level.toFixed(1)}%
+                </p>
+              </div>
+              <Brain className="w-8 h-8 text-purple-500" />
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardContent className="p-4">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-gray-600">Processing</p>
+                <p className="text-2xl font-bold">
+                  {systemMetrics.processing_power.toFixed(1)}%
+                </p>
+              </div>
+              <Cpu className="w-8 h-8 text-blue-500" />
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardContent className="p-4">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-gray-600">Concurrency</p>
+                <p className="text-2xl font-bold">
+                  {systemMetrics.concurrency_level.toFixed(1)}%
+                </p>
+              </div>
+              <Layers className="w-8 h-8 text-green-500" />
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardContent className="p-4">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-gray-600">Goal Progress</p>
+                <p className="text-2xl font-bold">
+                  {systemMetrics.goal_progress.toFixed(1)}%
+                </p>
+              </div>
+              <Target className="w-8 h-8 text-orange-500" />
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <Activity className="w-5 h-5" />
+            System Status
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="space-y-4">
+            <div className="flex items-center justify-between">
+              <span>System Running</span>
+              <Badge variant={isSystemRunning ? "default" : "secondary"}>
+                {isSystemRunning ? "Active" : "Stopped"}
+              </Badge>
+            </div>
+            <div className="flex items-center justify-between">
+              <span>AI Entities</span>
+              <Badge variant="outline">{aiEntities.length} Active</Badge>
+            </div>
+            <div className="flex items-center justify-between">
+              <span>Total Tasks</span>
+              <Badge variant="outline">
+                {aiEntities.reduce((sum, ai) => sum + ai.task_queue, 0)}
+              </Badge>
+            </div>
+            <div className="flex items-center justify-between">
+              <span>Field Stability</span>
+              <Badge
+                variant={
+                  systemMetrics.field_stability > 80 ? "default" : "destructive"
+                }
+              >
+                {systemMetrics.field_stability.toFixed(1)}%
+              </Badge>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+
+  const renderSettingsTab = () => (
+    <div className="space-y-6">
+      <Card>
+        <CardHeader>
+          <CardTitle>System Configuration</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div className="space-y-2">
+            <label className="text-sm font-medium">Concurrency Modulator</label>
+            <Slider
+              value={[concurrencyModulator]}
+              onValueChange={([value]) => setConcurrencyModulator(value)}
+              max={300}
+              min={50}
+              step={10}
+              className="w-full"
+            />
+            <div className="text-xs text-gray-500">
+              Current: {concurrencyModulator}%
+            </div>
+          </div>
+
+          <div className="space-y-2">
+            <label className="text-sm font-medium">Map View Mode</label>
+            <Select
+              value={mapView}
+              onValueChange={(value: any) => setMapView(value)}
+            >
+              <SelectTrigger>
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="2d">2D View</SelectItem>
+                <SelectItem value="3d">3D View</SelectItem>
+                <SelectItem value="5d">5D Consciousness View</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+
+          <div className="flex items-center justify-between">
+            <label className="text-sm font-medium">
+              Auto Retry Failed Tasks
+            </label>
+            <Switch checked={autoRetry} onCheckedChange={setAutoRetry} />
+          </div>
+
+          <div className="flex items-center justify-between">
+            <label className="text-sm font-medium">Real-time Updates</label>
+            <Switch
+              checked={realTimeUpdates}
+              onCheckedChange={setRealTimeUpdates}
+            />
+          </div>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>AI Entity Management</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="space-y-4">
+            <Select value={selectedAI} onValueChange={setSelectedAI}>
+              <SelectTrigger>
+                <SelectValue placeholder="Select AI Entity" />
+              </SelectTrigger>
+              <SelectContent>
+                {aiEntities.map((ai) => (
+                  <SelectItem key={ai.id} value={ai.id}>
+                    {ai.name} ({ai.type})
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+
+            {selectedAI && (
+              <div className="p-4 border rounded-lg">
+                {(() => {
+                  const ai = aiEntities.find((a) => a.id === selectedAI);
+                  if (!ai) return null;
+                  return (
+                    <div className="space-y-2">
+                      <h4 className="font-medium">{ai.name}</h4>
+                      <div className="grid grid-cols-2 gap-4 text-sm">
+                        <div>Status: {ai.status}</div>
+                        <div>
+                          Consciousness: {ai.consciousness_level.toFixed(1)}
+                        </div>
+                        <div>Tasks: {ai.task_queue}</div>
+                        <div>Threads: {ai.processing_threads}</div>
+                        <div>
+                          Concurrency: {ai.concurrency_factor.toFixed(1)}x
+                        </div>
+                        <div>Type: {ai.type}</div>
+                      </div>
+                      <div className="flex gap-2 mt-4">
+                        <Button
+                          size="sm"
+                          onClick={() =>
+                            executeCommand("regenerate_all", { ai_id: ai.id })
+                          }
+                        >
+                          Regenerate
+                        </Button>
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          onClick={() =>
+                            executeCommand("boost_concurrency", {
+                              ai_id: ai.id,
+                            })
+                          }
+                        >
+                          Boost
+                        </Button>
+                      </div>
+                    </div>
+                  );
+                })()}
+              </div>
+            )}
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+
+  const renderMapTab = () => (
+    <div className="space-y-4">
+      <div className="flex justify-between items-center">
+        <h3 className="text-lg font-semibold">
+          AI Entity Map ({mapView.toUpperCase()})
+        </h3>
+        <div className="flex gap-2">
+          <Button
+            size="sm"
+            variant={mapView === "2d" ? "default" : "outline"}
+            onClick={() => setMapView("2d")}
+          >
+            2D
+          </Button>
+          <Button
+            size="sm"
+            variant={mapView === "3d" ? "default" : "outline"}
+            onClick={() => setMapView("3d")}
+          >
+            3D
+          </Button>
+          <Button
+            size="sm"
+            variant={mapView === "5d" ? "default" : "outline"}
+            onClick={() => setMapView("5d")}
+          >
+            5D
+          </Button>
+        </div>
+      </div>
+
+      <Card>
+        <CardContent className="p-4">
+          <canvas
+            ref={canvasRef}
+            className="w-full border rounded-lg"
+            style={{ maxWidth: "800px", maxHeight: "600px" }}
+          />
+        </CardContent>
+      </Card>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-sm">Active AI Entities</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-2 max-h-40 overflow-y-auto">
+              {aiEntities.map((ai) => (
+                <div
+                  key={ai.id}
+                  className="flex items-center justify-between p-2 border rounded"
+                >
+                  <div className="flex items-center gap-2">
+                    <div
+                      className="w-3 h-3 rounded-full"
+                      style={{ backgroundColor: ai.avatar_color }}
+                    />
+                    <span className="text-sm font-medium">{ai.name}</span>
+                  </div>
+                  <Badge variant="outline" className="text-xs">
+                    {ai.status}
+                  </Badge>
+                </div>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-sm">Map Controls</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <Button
+              onClick={() =>
+                executeCommand("create_ai_cluster", {
+                  cluster_size: 3,
+                  specialization: "exploration",
+                  position: { x: 400, y: 300, z: 50 },
+                })
+              }
+              className="w-full"
+              size="sm"
+            >
+              <Plus className="w-4 h-4 mr-2" />
+              Create AI Cluster
+            </Button>
+            <Button
+              onClick={() => updateMapVisualization()}
+              variant="outline"
+              className="w-full"
+              size="sm"
+            >
+              <RefreshCw className="w-4 h-4 mr-2" />
+              Refresh Map
+            </Button>
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+  );
+
+  const renderCommandsTab = () => (
+    <div className="space-y-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {systemCommands.map((command) => (
+          <Card key={command.id}>
+            <CardContent className="p-4">
+              <div className="space-y-2">
+                <div className="flex items-center justify-between">
+                  <h4 className="font-medium">{command.command}</h4>
+                  <Badge
+                    variant={
+                      command.risk_level === "critical"
+                        ? "destructive"
+                        : command.risk_level === "high"
+                          ? "secondary"
+                          : "outline"
+                    }
+                  >
+                    {command.risk_level}
+                  </Badge>
+                </div>
+                <p className="text-sm text-gray-600">{command.description}</p>
+                <Button
+                  onClick={() => executeCommand(command.id)}
+                  size="sm"
+                  variant={
+                    command.risk_level === "critical"
+                      ? "destructive"
+                      : "default"
+                  }
+                  className="w-full"
+                >
+                  <Command className="w-4 h-4 mr-2" />
+                  Execute
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-sm">Command History</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="space-y-2 max-h-40 overflow-y-auto">
+            {commandHistory.map((entry) => (
+              <div
+                key={entry.id}
+                className="flex items-center justify-between p-2 border rounded text-sm"
+              >
+                <span>{entry.command}</span>
+                <div className="flex items-center gap-2">
+                  {entry.result.success ? (
+                    <CheckCircle className="w-4 h-4 text-green-500" />
+                  ) : (
+                    <XCircle className="w-4 h-4 text-red-500" />
+                  )}
+                  <span className="text-xs text-gray-500">
+                    {entry.timestamp.toLocaleTimeString()}
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+
+  const renderConcurrencyTab = () => (
+    <div className="space-y-6">
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <Zap className="w-5 h-5" />
+            Concurrency Modulator
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div className="space-y-2">
+            <div className="flex justify-between items-center">
+              <label className="text-sm font-medium">Concurrency Level</label>
+              <Badge variant="outline">{concurrencyModulator}%</Badge>
+            </div>
+            <Slider
+              value={[concurrencyModulator]}
+              onValueChange={([value]) => setConcurrencyModulator(value)}
+              max={500}
+              min={10}
+              step={5}
+              className="w-full"
+            />
+            <div className="text-xs text-gray-500">
+              Safe range: 50-150% | Push beyond: 151-300% | Extreme: 301-500%
+            </div>
+          </div>
+
+          <div className="grid grid-cols-3 gap-4 text-center">
+            <div className="p-3 border rounded-lg">
+              <div className="text-sm text-gray-600">Active Threads</div>
+              <div className="text-xl font-bold">
+                {aiEntities.reduce((sum, ai) => sum + ai.processing_threads, 0)}
+              </div>
+            </div>
+            <div className="p-3 border rounded-lg">
+              <div className="text-sm text-gray-600">Avg Concurrency</div>
+              <div className="text-xl font-bold">
+                {(
+                  aiEntities.reduce(
+                    (sum, ai) => sum + ai.concurrency_factor,
+                    0,
+                  ) / aiEntities.length
+                ).toFixed(1)}
+                x
+              </div>
+            </div>
+            <div className="p-3 border rounded-lg">
+              <div className="text-sm text-gray-600">Peak Load</div>
+              <div className="text-xl font-bold">
+                {Math.max(
+                  ...aiEntities.map((ai) => ai.concurrency_factor),
+                ).toFixed(1)}
+                x
+              </div>
+            </div>
+          </div>
+
+          <div className="flex gap-2">
+            <Button
+              onClick={() =>
+                executeCommand("boost_concurrency", { boost_factor: 1.5 })
+              }
+              variant="outline"
+              className="flex-1"
+            >
+              Boost 1.5x
+            </Button>
+            <Button
+              onClick={() =>
+                executeCommand("boost_concurrency", { boost_factor: 2.0 })
+              }
+              variant="destructive"
+              className="flex-1"
+            >
+              Push 2.0x
+            </Button>
+          </div>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Goal Pushing Protocol</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div className="space-y-2">
+            <label className="text-sm font-medium">Goal Progress</label>
+            <div className="w-full bg-gray-200 rounded-full h-2">
+              <div
+                className="bg-blue-600 h-2 rounded-full transition-all"
+                style={{ width: `${systemMetrics.goal_progress}%` }}
+              />
+            </div>
+            <div className="text-xs text-gray-500">
+              {systemMetrics.goal_progress.toFixed(1)}% Complete
+            </div>
+          </div>
+
+          <div className="flex gap-2">
+            <Button
+              onClick={() =>
+                executeCommand("boost_concurrency", {
+                  boost_factor: 3.0,
+                  duration: 30000,
+                  goal_focus: true,
+                })
+              }
+              variant="destructive"
+              className="flex-1"
+            >
+              <Target className="w-4 h-4 mr-2" />
+              Push Beyond Limits
+            </Button>
+          </div>
+
+          <div className="text-xs text-gray-500 p-2 bg-yellow-50 border border-yellow-200 rounded">
+            ⚠️ Pushing beyond safe limits may cause system instability but can
+            achieve goals faster
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+
+  const renderMonitoringTab = () => (
+    <div className="space-y-4">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        {Object.entries(systemMetrics).map(([key, value]) => (
+          <Card key={key}>
+            <CardContent className="p-3">
+              <div className="text-xs text-gray-600 capitalize">
+                {key.replace(/_/g, " ")}
+              </div>
+              <div className="text-lg font-bold">{value.toFixed(1)}%</div>
+              <div className="w-full bg-gray-200 rounded-full h-1 mt-1">
+                <div
+                  className="bg-blue-600 h-1 rounded-full transition-all"
+                  style={{ width: `${value}%` }}
+                />
+              </div>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-sm">Real-time Performance Graph</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="h-40 border rounded bg-gradient-to-r from-blue-50 to-purple-50 flex items-center justify-center">
+            <div className="text-center text-gray-500">
+              <TrendingUp className="w-8 h-8 mx-auto mb-2" />
+              <div className="text-sm">Live performance data visualization</div>
+              <div className="text-xs">Updates every second</div>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-sm">System Alerts</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-2">
+              {systemMetrics.field_stability < 80 && (
+                <div className="flex items-center gap-2 p-2 bg-yellow-50 border border-yellow-200 rounded text-sm">
+                  <AlertTriangle className="w-4 h-4 text-yellow-600" />
+                  Field stability below optimal
+                </div>
+              )}
+              {systemMetrics.memory_usage > 90 && (
+                <div className="flex items-center gap-2 p-2 bg-red-50 border border-red-200 rounded text-sm">
+                  <AlertTriangle className="w-4 h-4 text-red-600" />
+                  High memory usage detected
+                </div>
+              )}
+              {systemMetrics.concurrency_level > 200 && (
+                <div className="flex items-center gap-2 p-2 bg-orange-50 border border-orange-200 rounded text-sm">
+                  <AlertTriangle className="w-4 h-4 text-orange-600" />
+                  Concurrency beyond safe limits
+                </div>
+              )}
+              {systemMetrics.goal_progress > 95 && (
+                <div className="flex items-center gap-2 p-2 bg-green-50 border border-green-200 rounded text-sm">
+                  <CheckCircle className="w-4 h-4 text-green-600" />
+                  Goal completion imminent
+                </div>
+              )}
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-sm">Quick Actions</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-2">
+            <Button
+              size="sm"
+              variant="outline"
+              className="w-full justify-start"
+            >
+              <RefreshCw className="w-4 h-4 mr-2" />
+              Refresh All Systems
+            </Button>
+            <Button
+              size="sm"
+              variant="outline"
+              className="w-full justify-start"
+            >
+              <Database className="w-4 h-4 mr-2" />
+              Export System Logs
+            </Button>
+            <Button
+              size="sm"
+              variant="outline"
+              className="w-full justify-start"
+            >
+              <Settings className="w-4 h-4 mr-2" />
+              Advanced Configuration
+            </Button>
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+  );
+
+  return (
+    <div className="w-full max-w-6xl mx-auto p-4">
+      <div className="flex justify-between items-center mb-6">
+        <h2 className="text-2xl font-bold flex items-center gap-2">
+          <Bot className="w-8 h-8 text-blue-600" />
+          AI Control Center
+        </h2>
+        <div className="flex items-center gap-2">
+          <Badge variant={isSystemRunning ? "default" : "secondary"}>
+            {isSystemRunning ? "Active" : "Stopped"}
+          </Badge>
+          <Button
+            onClick={() =>
+              executeCommand(
+                isSystemRunning ? "emergency_stop" : "start_processing",
+              )
+            }
+            variant={isSystemRunning ? "destructive" : "default"}
+            size="sm"
+          >
+            {isSystemRunning ? (
+              <Pause className="w-4 h-4" />
+            ) : (
+              <Play className="w-4 h-4" />
+            )}
+            {isSystemRunning ? "Stop" : "Start"}
+          </Button>
+        </div>
+      </div>
+
+      <div className="border-b mb-4">
+        <div className="flex overflow-x-auto">
+          {[
+            { id: "overview", label: "Overview", icon: Activity },
+            { id: "settings", label: "Settings", icon: Settings },
+            { id: "map", label: "AI Map", icon: MapPin },
+            { id: "commands", label: "Commands", icon: Command },
+            { id: "concurrency", label: "Concurrency", icon: Zap },
+            { id: "monitoring", label: "Monitoring", icon: BarChart3 },
+          ].map((tab) => (
+            <button
+              key={tab.id}
+              onClick={() => setActiveTab(tab.id as any)}
+              className={`flex items-center gap-2 px-4 py-2 border-b-2 transition-colors ${
+                activeTab === tab.id
+                  ? "border-blue-600 text-blue-600"
+                  : "border-transparent text-gray-500 hover:text-gray-700"
+              }`}
+            >
+              <tab.icon className="w-4 h-4" />
+              {tab.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="space-y-4">
+        {activeTab === "overview" && renderOverviewTab()}
+        {activeTab === "settings" && renderSettingsTab()}
+        {activeTab === "map" && renderMapTab()}
+        {activeTab === "commands" && renderCommandsTab()}
+        {activeTab === "concurrency" && renderConcurrencyTab()}
+        {activeTab === "monitoring" && renderMonitoringTab()}
+      </div>
+    </div>
+  );
+};
+
+export default ComprehensiveAIControlCenter;
