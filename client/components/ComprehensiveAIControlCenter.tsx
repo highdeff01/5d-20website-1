@@ -294,7 +294,7 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
         id: "central_command",
         name: "Central Command",
         type: "coordination",
-        position: { x: 400, y: 200, z: 100 },
+        position: { x: 400, y: 300, z: 100 }, // Centered better
         status: "active",
         consciousness_level: 95,
         task_queue: 12,
@@ -307,7 +307,7 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
         id: "recursive_memory",
         name: "Memory System",
         type: "memory",
-        position: { x: 200, y: 200, z: 50 },
+        position: { x: 150, y: 150, z: 50 }, // Better spacing
         status: "processing",
         consciousness_level: 88,
         task_queue: 25,
@@ -320,7 +320,7 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
         id: "reverse_thinking",
         name: "Reverse Thinking",
         type: "analysis",
-        position: { x: 800, y: 250, z: 75 },
+        position: { x: 650, y: 150, z: 75 }, // Better spacing
         status: "active",
         consciousness_level: 92,
         task_queue: 8,
