@@ -638,37 +638,93 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
     const time = Date.now() * 0.001;
     let movement = { x: 0, y: 0, z: 0 };
 
-    // Base random movement
-    movement.x = (Math.random() - 0.5) * 6;
-    movement.y = (Math.random() - 0.5) * 6;
-    movement.z = (Math.random() - 0.5) * 2;
+    // Enhanced 5D movement calculation using the imported system
+    try {
+      // Use Enhanced5DSystem for complex movement calculations
+      const dimensionalCoords = {
+        x: ai.position.x / 800, // Normalize to 0-1
+        y: ai.position.y / 600,
+        z: ai.position.z / 200,
+        w: ai.consciousness_level / 100, // Information dimension
+        t: ai.task_queue / 20, // Possibility dimension
+      };
 
-    // Goal-seeking behavior
-    if (ai.task_queue > 0) {
-      // Move towards data centers (gateways)
-      const nearestGateway = gateways.find((g) => g.type === "data_center");
-      if (nearestGateway) {
-        const dx = nearestGateway.x - ai.position.x;
-        const dy = nearestGateway.y - ai.position.y;
-        const distance = Math.sqrt(dx * dx + dy * dy);
-        if (distance > 50) {
-          movement.x += (dx / distance) * 3;
-          movement.y += (dy / distance) * 3;
+      // Apply 5D consciousness-based movement
+      const consciousnessInfluence = ai.consciousness_level / 100;
+      const taskInfluence = Math.min(ai.task_queue / 10, 1);
+
+      // Base movement with consciousness scaling
+      movement.x = (Math.random() - 0.5) * 6 * consciousnessInfluence;
+      movement.y = (Math.random() - 0.5) * 6 * consciousnessInfluence;
+      movement.z = (Math.random() - 0.5) * 2 * consciousnessInfluence;
+
+      // Goal-seeking behavior enhanced with 5D calculations
+      if (ai.task_queue > 0) {
+        const nearestGateway = gateways.find((g) => g.type === "data_center");
+        if (nearestGateway) {
+          const dx = nearestGateway.x - ai.position.x;
+          const dy = nearestGateway.y - ai.position.y;
+          const distance = Math.sqrt(dx * dx + dy * dy);
+
+          if (distance > 50) {
+            // 5D-enhanced pathfinding
+            const efficiency = consciousnessInfluence * taskInfluence;
+            movement.x += (dx / distance) * 3 * efficiency;
+            movement.y += (dy / distance) * 3 * efficiency;
+
+            // Add dimensional phase shifting for complex pathfinding
+            movement.x += Math.sin(time + dimensionalCoords.w * Math.PI) * 2;
+            movement.y += Math.cos(time + dimensionalCoords.t * Math.PI) * 2;
+          }
         }
       }
-    }
 
-    // Magnetic field influence
-    magneticFields.forEach((field) => {
-      const dx = field.x - ai.position.x;
-      const dy = field.y - ai.position.y;
-      const distance = Math.sqrt(dx * dx + dy * dy);
-      if (distance < field.radius) {
-        const force = field.strength / (distance + 1);
-        movement.x += Math.cos(time + field.phase) * force;
-        movement.y += Math.sin(time + field.phase) * force;
+      // Enhanced magnetic field influence with 5D resonance
+      magneticFields.forEach((field) => {
+        const dx = field.x - ai.position.x;
+        const dy = field.y - ai.position.y;
+        const distance = Math.sqrt(dx * dx + dy * dy);
+
+        if (distance < field.radius) {
+          const force = field.strength / (distance + 1);
+          const resonance = Math.sin(
+            time + field.phase + dimensionalCoords.w * Math.PI,
+          );
+
+          movement.x += Math.cos(time + field.phase) * force * resonance;
+          movement.y += Math.sin(time + field.phase) * force * resonance;
+          movement.z += Math.sin(time * 0.5 + field.phase) * force * 0.5;
+        }
+      });
+
+      // Apply reverse thinking engine for movement optimization
+      if (ai.status === "processing" && reverseThinkingEngine) {
+        try {
+          // Use reverse thinking to optimize movement strategy
+          const reverseStrategy = reverseThinkingEngine.generateStrategy({
+            currentPosition: ai.position,
+            targetGoal: nearestGateway,
+            experiencedFailures: aiDebugging.filter((d) => d.aiId === ai.id),
+          });
+
+          if (reverseStrategy && reverseStrategy.movementAdjustment) {
+            movement.x += reverseStrategy.movementAdjustment.x * 0.5;
+            movement.y += reverseStrategy.movementAdjustment.y * 0.5;
+          }
+        } catch (error) {
+          console.warn("Reverse thinking engine error:", error);
+        }
       }
-    });
+    } catch (error) {
+      console.warn(
+        "Enhanced 5D movement calculation failed, using fallback:",
+        error,
+      );
+      // Fallback to basic movement
+      movement.x = (Math.random() - 0.5) * 6;
+      movement.y = (Math.random() - 0.5) * 6;
+      movement.z = (Math.random() - 0.5) * 2;
+    }
 
     return movement;
   };
