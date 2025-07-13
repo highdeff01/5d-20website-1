@@ -110,6 +110,9 @@ import "./enhanced-ai-init.js";
 // AI System Status Checker
 import "./check-ai-status.js";
 
+// Comprehensive AI System Fixes
+import "./fixed-ai-systems-init.js";
+
 // Auto-initialize services
 AdminAccountService; // This will create the head admin account
 LiveAIOfferMonitoring; // This will start the live monitoring
