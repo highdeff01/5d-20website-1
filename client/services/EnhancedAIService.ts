@@ -144,8 +144,6 @@ export class EnhancedAIService {
     this.startSaleMonitoring();
   }
 
-
-
   // Sale Progress Management
   async createSaleProgress(saleData: {
     orderId: string;
@@ -1083,66 +1081,76 @@ export class EnhancedAIService {
   }
 
   // Error analysis for console monitoring
-  async analyzeError(logEntry: any): Promise<{ analysis: string; suggestions: any[] } | null> {
+  async analyzeError(
+    logEntry: any,
+  ): Promise<{ analysis: string; suggestions: any[] } | null> {
     try {
-      const message = logEntry.message || '';
-      const level = logEntry.level || 'info';
+      const message = logEntry.message || "";
+      const level = logEntry.level || "info";
 
       // Basic analysis for common errors
-      if (message.includes('DatabaseService.getInstance is not a function')) {
+      if (message.includes("DatabaseService.getInstance is not a function")) {
         return {
-          analysis: 'DatabaseService import error detected. The service is exported as default but being used as a static method.',
-          suggestions: [{
-            id: `fix_${Date.now()}`,
-            logId: logEntry.id,
-            title: 'Fix DatabaseService Import',
-            description: 'Update import to use default export',
-            solution: 'Change import to: import DatabaseService from "./DatabaseService"',
-            confidence: 0.95,
-            automated: true,
-            testable: true,
-          }]
+          analysis:
+            "DatabaseService import error detected. The service is exported as default but being used as a static method.",
+          suggestions: [
+            {
+              id: `fix_${Date.now()}`,
+              logId: logEntry.id,
+              title: "Fix DatabaseService Import",
+              description: "Update import to use default export",
+              solution:
+                'Change import to: import DatabaseService from "./DatabaseService"',
+              confidence: 0.95,
+              automated: true,
+              testable: true,
+            },
+          ],
         };
       }
 
-      if (message.includes('is not a function') && level === 'error') {
+      if (message.includes("is not a function") && level === "error") {
         const methodMatch = message.match(/(\w+) is not a function/);
-        const method = methodMatch ? methodMatch[1] : 'unknown';
+        const method = methodMatch ? methodMatch[1] : "unknown";
 
         return {
           analysis: `Method "${method}" is undefined. This could indicate a missing method, incorrect binding, or import issue.`,
-          suggestions: [{
-            id: `fix_${Date.now()}`,
-            logId: logEntry.id,
-            title: `Fix Missing Method: ${method}`,
-            description: 'Add the missing method or check method binding',
-            solution: `Implement the ${method} method or verify it exists`,
-            confidence: 0.8,
-            automated: false,
-            testable: true,
-          }]
+          suggestions: [
+            {
+              id: `fix_${Date.now()}`,
+              logId: logEntry.id,
+              title: `Fix Missing Method: ${method}`,
+              description: "Add the missing method or check method binding",
+              solution: `Implement the ${method} method or verify it exists`,
+              confidence: 0.8,
+              automated: false,
+              testable: true,
+            },
+          ],
         };
       }
 
       // Generic analysis
       return {
         analysis: `${level.toUpperCase()} detected: ${message.slice(0, 100)}...`,
-        suggestions: [{
-          id: `fix_${Date.now()}`,
-          logId: logEntry.id,
-          title: 'General Debug',
-          description: 'Review error details and context',
-          solution: 'Check console for full error details and stack trace',
-          confidence: 0.5,
-          automated: false,
-          testable: false,
-        }]
+        suggestions: [
+          {
+            id: `fix_${Date.now()}`,
+            logId: logEntry.id,
+            title: "General Debug",
+            description: "Review error details and context",
+            solution: "Check console for full error details and stack trace",
+            confidence: 0.5,
+            automated: false,
+            testable: false,
+          },
+        ],
       };
-
     } catch (error) {
-      console.error('Error in AI analysis:', error);
+      console.error("Error in AI analysis:", error);
       return null;
     }
   }
+}
 
 export default EnhancedAIService;
