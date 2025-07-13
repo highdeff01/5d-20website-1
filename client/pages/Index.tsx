@@ -3197,6 +3197,71 @@ function Index() {
         />
       )}
 
+      {/* Admin Panel */}
+      {currentUser?.isAdmin && (
+        <div className="fixed top-20 right-4 z-40 bg-white/95 backdrop-blur-md rounded-xl shadow-2xl border border-gray-200 p-4 max-w-sm">
+          <div className="text-center mb-3">
+            <h3 className="font-bold text-gray-900 flex items-center justify-center gap-2">
+              <Shield className="w-5 h-5 text-red-600" />
+              Admin Panel
+            </h3>
+            <p className="text-xs text-gray-600">Quick access to admin tools</p>
+          </div>
+          <div className="grid grid-cols-2 gap-2">
+            <Link to="/dashboard">
+              <Button variant="outline" size="sm" className="w-full text-xs">
+                📊 Dashboard
+              </Button>
+            </Link>
+            <Link to="/ai-management">
+              <Button
+                variant="outline"
+                size="sm"
+                className="w-full text-xs bg-blue-50 border-blue-200 text-blue-700"
+              >
+                🧠 AI Hub
+              </Button>
+            </Link>
+            <Link to="/admin/monitoring">
+              <Button
+                variant="outline"
+                size="sm"
+                className="w-full text-xs bg-green-50 border-green-200 text-green-700"
+              >
+                📊 Monitor
+              </Button>
+            </Link>
+            <Link to="/admin/live-monitoring">
+              <Button
+                variant="outline"
+                size="sm"
+                className="w-full text-xs bg-orange-50 border-orange-200 text-orange-700"
+              >
+                🔴 Live
+              </Button>
+            </Link>
+            <Link to="/admin/analytics">
+              <Button
+                variant="outline"
+                size="sm"
+                className="w-full text-xs bg-purple-50 border-purple-200 text-purple-700"
+              >
+                📈 Analytics
+              </Button>
+            </Link>
+            <Link to="/admin/database">
+              <Button
+                variant="outline"
+                size="sm"
+                className="w-full text-xs bg-gray-50 border-gray-200 text-gray-700"
+              >
+                🗄️ Database
+              </Button>
+            </Link>
+          </div>
+        </div>
+      )}
+
       {/* AI Auto-Fix Control System */}
       <RealAIAutoFixAlerts />
 
