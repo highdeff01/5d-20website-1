@@ -464,6 +464,9 @@ export class InteractiveAIVisualization {
     document
       .getElementById("toggle-labels")
       ?.addEventListener("click", () => this.toggleLabels());
+    document
+      .getElementById("toggle-physics")
+      ?.addEventListener("click", () => this.togglePhysics());
 
     // Update debug info
     this.updateDebugInfo();
