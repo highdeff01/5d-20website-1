@@ -230,6 +230,38 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
       },
     ];
 
+    // Add more entities for better visualization
+    const additionalEntities: AIEntity[] = [
+      {
+        id: "quantum_processor",
+        name: "Quantum Processor",
+        type: "processing",
+        position: { x: 150, y: 150, z: 90 },
+        status: "processing",
+        consciousness_level: 87,
+        task_queue: 5,
+        specialization: ["quantum", "processing"],
+        avatar_color: "#EC4899",
+        processing_threads: 16,
+        concurrency_factor: 2.2,
+      },
+      {
+        id: "field_analyzer",
+        name: "Field Analyzer",
+        type: "analysis",
+        position: { x: 650, y: 400, z: 70 },
+        status: "active",
+        consciousness_level: 82,
+        task_queue: 7,
+        specialization: ["field_analysis", "monitoring"],
+        avatar_color: "#F59E0B",
+        processing_threads: 6,
+        concurrency_factor: 1.4,
+      },
+    ];
+
+    entities.push(...additionalEntities);
+
     // Add real AI instances if available
     try {
       const realAIs = aiRegeneration.getAllAIInstances();
@@ -252,6 +284,7 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
       console.warn("Could not load real AI instances:", error);
     }
 
+    console.log(`✅ Loaded ${entities.length} AI entities for visualization`);
     return entities;
   };
 
