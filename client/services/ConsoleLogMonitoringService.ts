@@ -2,9 +2,7 @@
 // Captures all console logs and stores them in database for AI analysis
 // Provides real-time error monitoring and automated fix suggestions
 
-import DatabaseService, {
-  DatabaseService as DatabaseServiceType,
-} from "./DatabaseService";
+import DatabaseService from "./DatabaseService";
 import RealTimeSyncService from "./RealTimeSync";
 import EnhancedAIService from "./EnhancedAIService";
 
@@ -63,7 +61,7 @@ class ConsoleLogMonitoringService {
   private logs: ConsoleLogEntry[] = [];
   private isMonitoring = false;
   private sessionId: string;
-  private dbService: DatabaseServiceType;
+  private dbService: typeof DatabaseService;
   private syncService: RealTimeSyncService;
   private aiService: EnhancedAIService;
   private logBuffer: ConsoleLogEntry[] = [];
