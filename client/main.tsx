@@ -91,6 +91,9 @@ import "./services/MainAIControllerMonitor"; // Initialize Main AI Controller Mo
 import "./services/PsychologyLogicAI"; // Initialize Psychology Logic AI for predictive analysis
 import "./services/EnhancedScreenshotService"; // Initialize Enhanced Screenshot Service for error visualization
 
+// Load simple AI canvas
+import "./simple-ai-canvas.js"; // Simple AI Visualization Canvas
+
 // Auto-initialize services
 AdminAccountService; // This will create the head admin account
 LiveAIOfferMonitoring; // This will start the live monitoring
