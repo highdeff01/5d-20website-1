@@ -128,6 +128,7 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
     return () => {
       clearTimeout(timer);
       if (intervalRef.current) clearInterval(intervalRef.current);
+      if (clickTimeoutRef.current) clearTimeout(clickTimeoutRef.current);
     };
   }, [realTimeUpdates]);
 
