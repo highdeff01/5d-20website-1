@@ -217,6 +217,188 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
     }
   };
 
+  const performInitializationDiagnostic = async () => {
+    console.log("🔍 Performing comprehensive system diagnostic...");
+
+    const diagnosticResults = {
+      importedSystems: [],
+      missingMethods: [],
+      performanceIssues: [],
+    };
+
+    // Check all imported systems
+    const systemChecks = [
+      { name: "aiCentralCommand", system: aiCentralCommand },
+      { name: "enhanced5DSystem", system: enhanced5DSystem },
+      { name: "recursiveMemorySystem", system: recursiveMemorySystem },
+      { name: "reverseThinkingEngine", system: reverseThinkingEngine },
+      { name: "fieldManipulationSystem", system: fieldManipulationSystem },
+      { name: "aiRegeneration", system: aiRegeneration },
+    ];
+
+    for (const check of systemChecks) {
+      if (check.system) {
+        diagnosticResults.importedSystems.push(check.name);
+
+        // Check for specific methods
+        const expectedMethods = getExpectedMethods(check.name);
+        expectedMethods.forEach((method) => {
+          if (!check.system[method]) {
+            diagnosticResults.missingMethods.push(`${check.name}.${method}`);
+          }
+        });
+      } else {
+        diagnosticResults.missingMethods.push(`Missing system: ${check.name}`);
+      }
+    }
+
+    console.log("📊 Diagnostic Results:", diagnosticResults);
+
+    // Setup automatic method checking
+    setupAutomaticMethodChecking();
+
+    return diagnosticResults;
+  };
+
+  const getExpectedMethods = (systemName: string): string[] => {
+    const methodMap = {
+      enhanced5DSystem: [
+        "createRecursionLayer",
+        "processInfiniteLoop",
+        "waveBounce",
+      ],
+      recursiveMemorySystem: ["validateDatabaseConnection", "processUserTask"],
+      reverseThinkingEngine: [
+        "generateStrategy",
+        "createReverseThinkingPattern",
+      ],
+      fieldManipulationSystem: ["performFieldSensing", "detectEmotionalField"],
+      aiRegeneration: ["regenerateAI", "createPositionalAI"],
+      aiCentralCommand: ["startSystem", "processUserRequest"],
+    };
+    return methodMap[systemName] || [];
+  };
+
+  const setupAutomaticMethodChecking = () => {
+    console.log("🤖 Setting up automatic method checking...");
+
+    // Random method verification every 30 seconds
+    setInterval(() => {
+      performRandomMethodCheck();
+    }, 30000);
+
+    // Deep analysis every 5 minutes
+    setInterval(() => {
+      performDeepSystemAnalysis();
+    }, 300000);
+  };
+
+  const performRandomMethodCheck = () => {
+    const methodsToCheck = [
+      "updateAIEntities",
+      "analyzeMovementEmotion",
+      "performAIDebugging",
+      "calculateGoalBasedMovement",
+    ];
+
+    const randomMethod =
+      methodsToCheck[Math.floor(Math.random() * methodsToCheck.length)];
+    console.log(`🎲 Random method check: ${randomMethod}`);
+
+    // Verify method is still functioning correctly
+    try {
+      switch (randomMethod) {
+        case "updateAIEntities":
+          if (aiEntities.length === 0) {
+            console.warn("⚠️ No AI entities to update - potential issue");
+          }
+          break;
+        case "analyzeMovementEmotion":
+          if (emotionDetection.length === 0 && aiEntities.length > 0) {
+            console.warn("⚠️ No emotions detected despite active AIs");
+          }
+          break;
+      }
+    } catch (error) {
+      console.error(`❌ Method check failed for ${randomMethod}:`, error);
+    }
+  };
+
+  const performDeepSystemAnalysis = () => {
+    console.log("🔬 Performing deep system analysis...");
+
+    const analysis = {
+      aiEntityHealth: {
+        totalEntities: aiEntities.length,
+        activeEntities: aiEntities.filter((ai) => ai.status === "active")
+          .length,
+        averageConsciousness:
+          aiEntities.reduce((sum, ai) => sum + ai.consciousness_level, 0) /
+          (aiEntities.length || 1),
+        entitiesWithTasks: aiEntities.filter((ai) => ai.task_queue > 0).length,
+      },
+      emotionSystemHealth: {
+        totalEmotions: emotionDetection.length,
+        uniqueEmotions: new Set(emotionDetection.map((e) => e.emotion)).size,
+        recentEmotions: emotionDetection.filter(
+          (e) => Date.now() - e.timestamp < 10000,
+        ).length,
+      },
+      debuggingSystemHealth: {
+        totalIssues: aiDebugging.length,
+        criticalIssues: aiDebugging.filter((d) => d.severity === "critical")
+          .length,
+      },
+    };
+
+    console.log("📈 Deep Analysis Results:", analysis);
+
+    // Auto-implement improvements
+    if (analysis.debuggingSystemHealth.criticalIssues > 3) {
+      console.log("🆘 Auto-response: Critical issues detected");
+      autoRepairCriticalIssues();
+    }
+  };
+
+  const autoRepairCriticalIssues = () => {
+    const criticalIssues = aiDebugging.filter((d) => d.severity === "critical");
+
+    criticalIssues.forEach((issue) => {
+      const ai = aiEntities.find((a) => a.id === issue.aiId);
+      if (!ai) return;
+
+      switch (issue.type) {
+        case "potential_infinite_loop":
+          setAIEntities((prev) =>
+            prev.map((entity) =>
+              entity.id === ai.id
+                ? {
+                    ...entity,
+                    processing_threads: 4,
+                    task_queue: Math.min(entity.task_queue, 5),
+                  }
+                : entity,
+            ),
+          );
+          console.log(`🔧 Auto-repaired infinite loop for AI ${ai.id}`);
+          break;
+        case "position_anomaly":
+          setAIEntities((prev) =>
+            prev.map((entity) =>
+              entity.id === ai.id
+                ? {
+                    ...entity,
+                    position: { x: 400, y: 300, z: 50 },
+                  }
+                : entity,
+            ),
+          );
+          console.log(`🔧 Auto-repaired position anomaly for AI ${ai.id}`);
+          break;
+      }
+    });
+  };
+
   const initialize5DSystems = () => {
     // Initialize gateways (data centers, portals, etc.)
     const initialGateways = [
