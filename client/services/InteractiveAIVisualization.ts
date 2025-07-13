@@ -302,50 +302,71 @@ export class InteractiveAIVisualization {
     controlPanel.style.fontSize = "12px";
 
     controlPanel.innerHTML = `
-      <div style="margin-bottom: 8px; font-weight: bold;">🧪 AI VISUALIZATION CONTROLS</div>
+      <div style="margin-bottom: 8px; font-weight: bold; color: #00ffff;">🎮 LIVE AI VISUALIZATION SYSTEM</div>
 
       <!-- Test Controls -->
-      <div style="display: flex; gap: 5px; margin-bottom: 5px;">
-        <button id="test-canvas-viz" style="background: #ff0000; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer;">TEST CANVAS</button>
-        <button id="create-test-ais" style="background: #00ff00; color: black; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer;">CREATE AIs</button>
-        <button id="clear-canvas-viz" style="background: #ffff00; color: black; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer;">CLEAR</button>
+      <div style="display: flex; gap: 4px; margin-bottom: 6px;">
+        <button id="test-canvas-viz" style="background: #ff0000; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-size: 11px;">🧪 TEST</button>
+        <button id="create-test-ais" style="background: #00ff00; color: black; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-size: 11px;">🤖 CREATE AIs</button>
+        <button id="clear-canvas-viz" style="background: #ffff00; color: black; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-size: 11px;">🧹 CLEAR</button>
+        <button id="start-movement" style="background: #ff8800; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-size: 11px;">▶️ MOVE</button>
       </div>
 
       <!-- View Mode Controls -->
-      <div style="margin-bottom: 5px; font-size: 10px; color: #88ffff;">View Mode:</div>
-      <div style="display: flex; gap: 3px; margin-bottom: 8px;">
-        <button id="view-3d" style="background: #4444ff; color: white; border: none; padding: 3px 6px; border-radius: 3px; cursor: pointer; font-size: 10px;">3D</button>
-        <button id="view-5d" style="background: #ff4444; color: white; border: none; padding: 3px 6px; border-radius: 3px; cursor: pointer; font-size: 10px;">5D</button>
-        <button id="view-overlay" style="background: #44ff44; color: black; border: none; padding: 3px 6px; border-radius: 3px; cursor: pointer; font-size: 10px;">OVERLAY</button>
-        <button id="view-height" style="background: #ff44ff; color: white; border: none; padding: 3px 6px; border-radius: 3px; cursor: pointer; font-size: 10px;">HEIGHT</button>
+      <div style="margin-bottom: 4px; font-size: 10px; color: #88ffff;">🎥 View Mode:</div>
+      <div style="display: flex; gap: 3px; margin-bottom: 6px;">
+        <button id="view-3d" style="background: #4444ff; color: white; border: none; padding: 3px 8px; border-radius: 3px; cursor: pointer; font-size: 10px;">3D</button>
+        <button id="view-5d" style="background: #ff4444; color: white; border: none; padding: 3px 8px; border-radius: 3px; cursor: pointer; font-size: 10px;">5D</button>
+        <button id="view-overlay" style="background: #44ff44; color: black; border: none; padding: 3px 8px; border-radius: 3px; cursor: pointer; font-size: 10px;">OVERLAY</button>
+        <button id="view-height" style="background: #ff44ff; color: white; border: none; padding: 3px 8px; border-radius: 3px; cursor: pointer; font-size: 10px;">HEIGHT</button>
+      </div>
+
+      <!-- Live Sliders -->
+      <div style="margin-bottom: 4px; font-size: 10px; color: #88ffff;">🎚️ Live Controls:</div>
+      <div style="margin-bottom: 6px; background: rgba(0,0,0,0.3); padding: 4px; border-radius: 4px;">
+        <div style="margin-bottom: 3px;">
+          <label style="font-size: 9px; color: #aaffff;">Zoom: <span id="zoom-value">1.0</span></label>
+          <input type="range" id="zoom-slider" min="0.1" max="5.0" step="0.1" value="1.0" style="width: 100%; height: 15px;">
+        </div>
+        <div style="margin-bottom: 3px;">
+          <label style="font-size: 9px; color: #aaffff;">Speed: <span id="speed-value">1.0</span></label>
+          <input type="range" id="speed-slider" min="0.1" max="5.0" step="0.1" value="1.0" style="width: 100%; height: 15px;">
+        </div>
+        <div style="margin-bottom: 3px;">
+          <label style="font-size: 9px; color: #aaffff;">Rotate-X: <span id="rotx-value">0</span></label>
+          <input type="range" id="rotation-x" min="-180" max="180" step="5" value="0" style="width: 100%; height: 15px;">
+        </div>
+        <div>
+          <label style="font-size: 9px; color: #aaffff;">Rotate-Y: <span id="roty-value">0</span></label>
+          <input type="range" id="rotation-y" min="-180" max="180" step="5" value="0" style="width: 100%; height: 15px;">
+        </div>
       </div>
 
       <!-- Camera Controls -->
-      <div style="margin-bottom: 5px; font-size: 10px; color: #88ffff;">Camera:</div>
-      <div style="display: flex; gap: 3px; margin-bottom: 8px;">
-        <button id="camera-orbit" style="background: #8844ff; color: white; border: none; padding: 3px 6px; border-radius: 3px; cursor: pointer; font-size: 10px;">ORBIT</button>
-        <button id="camera-follow" style="background: #ff8844; color: white; border: none; padding: 3px 6px; border-radius: 3px; cursor: pointer; font-size: 10px;">FOLLOW</button>
-        <button id="camera-free" style="background: #44ff88; color: black; border: none; padding: 3px 6px; border-radius: 3px; cursor: pointer; font-size: 10px;">FREE</button>
-        <button id="camera-reset" style="background: #888888; color: white; border: none; padding: 3px 6px; border-radius: 3px; cursor: pointer; font-size: 10px;">RESET</button>
+      <div style="margin-bottom: 4px; font-size: 10px; color: #88ffff;">📷 Camera:</div>
+      <div style="display: flex; gap: 3px; margin-bottom: 6px;">
+        <button id="camera-orbit" style="background: #8844ff; color: white; border: none; padding: 2px 6px; border-radius: 3px; cursor: pointer; font-size: 9px;">ORBIT</button>
+        <button id="camera-follow" style="background: #ff8844; color: white; border: none; padding: 2px 6px; border-radius: 3px; cursor: pointer; font-size: 9px;">FOLLOW</button>
+        <button id="camera-free" style="background: #44ff88; color: black; border: none; padding: 2px 6px; border-radius: 3px; cursor: pointer; font-size: 9px;">FREE</button>
+        <button id="camera-reset" style="background: #888888; color: white; border: none; padding: 2px 6px; border-radius: 3px; cursor: pointer; font-size: 9px;">RESET</button>
       </div>
 
-      <!-- Toggle Controls -->
-      <div style="margin-bottom: 5px; font-size: 10px; color: #88ffff;">Features:</div>
-      <div style="display: flex; gap: 3px; margin-bottom: 8px; flex-wrap: wrap;">
-        <button id="toggle-grid" style="background: #666666; color: white; border: none; padding: 2px 4px; border-radius: 3px; cursor: pointer; font-size: 9px;">GRID</button>
-        <button id="toggle-trails" style="background: #666666; color: white; border: none; padding: 2px 4px; border-radius: 3px; cursor: pointer; font-size: 9px;">TRAILS</button>
-        <button id="toggle-glow" style="background: #666666; color: white; border: none; padding: 2px 4px; border-radius: 3px; cursor: pointer; font-size: 9px;">GLOW</button>
-        <button id="toggle-connections" style="background: #666666; color: white; border: none; padding: 2px 4px; border-radius: 3px; cursor: pointer; font-size: 9px;">CONNECT</button>
-        <button id="toggle-labels" style="background: #666666; color: white; border: none; padding: 2px 4px; border-radius: 3px; cursor: pointer; font-size: 9px;">LABELS</button>
+      <!-- Toggle Features -->
+      <div style="margin-bottom: 4px; font-size: 10px; color: #88ffff;">⚡ Features:</div>
+      <div style="display: flex; gap: 2px; margin-bottom: 6px; flex-wrap: wrap;">
+        <button id="toggle-grid" style="background: #00ff00; color: black; border: none; padding: 2px 4px; border-radius: 3px; cursor: pointer; font-size: 8px;">GRID</button>
+        <button id="toggle-trails" style="background: #00ff00; color: black; border: none; padding: 2px 4px; border-radius: 3px; cursor: pointer; font-size: 8px;">TRAILS</button>
+        <button id="toggle-glow" style="background: #00ff00; color: black; border: none; padding: 2px 4px; border-radius: 3px; cursor: pointer; font-size: 8px;">GLOW</button>
+        <button id="toggle-connections" style="background: #00ff00; color: black; border: none; padding: 2px 4px; border-radius: 3px; cursor: pointer; font-size: 8px;">CONNECT</button>
+        <button id="toggle-labels" style="background: #00ff00; color: black; border: none; padding: 2px 4px; border-radius: 3px; cursor: pointer; font-size: 8px;">LABELS</button>
+        <button id="toggle-physics" style="background: #00ff00; color: black; border: none; padding: 2px 4px; border-radius: 3px; cursor: pointer; font-size: 8px;">PHYSICS</button>
       </div>
 
-      <!-- Debug Info -->
-      <div id="viz-debug-info" style="font-size: 10px; color: #88ffff; border-top: 1px solid #004444; padding-top: 5px;">
-        Canvas: <span id="canvas-status">❌</span> |
-        AIs: <span id="ai-count">0</span> |
-        Rendering: <span id="render-status">❌</span><br>
-        View: <span id="current-view">3D</span> |
-        Camera: <span id="camera-mode">FREE</span>
+      <!-- Live Status -->
+      <div id="viz-debug-info" style="font-size: 9px; color: #88ffff; border-top: 1px solid #004444; padding-top: 4px; background: rgba(0,0,0,0.5); border-radius: 3px; padding: 4px;">
+        <div>🎯 Canvas: <span id="canvas-status">❌</span> | AIs: <span id="ai-count">0</span> | Render: <span id="render-status">❌</span></div>
+        <div>🎥 View: <span id="current-view">3D</span> | 📷 Camera: <span id="camera-mode">FREE</span> | 🔥 FPS: <span id="fps-counter">0</span></div>
+        <div>🎯 Mouse: <span id="mouse-pos">0,0</span> | 🎮 Zoom: <span id="current-zoom">1.0x</span></div>
       </div>
     `;
 
