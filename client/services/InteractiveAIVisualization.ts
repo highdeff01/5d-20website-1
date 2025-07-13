@@ -3771,6 +3771,24 @@ export class InteractiveAIVisualization {
     if (max !== undefined) result = Math.min(max, result);
     return result;
   }
+
+  // Safe canvas operation wrapper to catch non-finite value errors
+  private safeCanvasOperation(
+    operation: () => void,
+    errorMessage: string = "Canvas operation failed",
+  ): void {
+    try {
+      operation();
+    } catch (error) {
+      console.error(`${errorMessage}:`, error);
+      // Log the error to our console monitoring system
+      if (typeof window !== "undefined" && window.consoleMonitor) {
+        setTimeout(() => {
+          console.error(`AI Visualization Error: ${errorMessage}`, error);
+        }, 10);
+      }
+    }
+  }
 }
 
 // Supporting classes
