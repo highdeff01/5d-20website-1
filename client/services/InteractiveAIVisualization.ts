@@ -1079,15 +1079,26 @@ export class InteractiveAIVisualization {
 
   private startRenderLoop(): void {
     this.isRunning = true;
+    this.isRenderingActive = true;
 
     this.renderLoop = setInterval(() => {
       this.render3DScene();
       this.render5DOverlays();
       this.renderInteractiveControls();
       this.updateAnimations();
+      this.updateDebugInfo();
     }, 16); // 60 FPS rendering
 
     console.log("🎮 AI Visualization render loop started at 60 FPS");
+  }
+
+  public renderFrame(): void {
+    if (!this.context3D) return;
+    this.isRenderingActive = true;
+    this.render3DScene();
+    this.render5DOverlays();
+    this.renderInteractiveControls();
+    this.updateDebugInfo();
   }
 
   private render3DScene(): void {
