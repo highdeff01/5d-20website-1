@@ -830,7 +830,9 @@ export class AdvancedMouseScreenCapture {
   private calculateVelocity(event: MouseEvent): { x: number; y: number } {
     try {
       const lastTracking = this.mouseTracking[this.mouseTracking.length - 1];
-      if (!lastTracking) return { x: 0, y: 0 };
+      if (!lastTracking || !this.validateTrackingData(lastTracking)) {
+        return { x: 0, y: 0 };
+      }
 
       // Robust timestamp handling
       let lastTimestamp: number;
