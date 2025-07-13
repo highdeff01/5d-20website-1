@@ -2600,9 +2600,125 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
 
         <Card>
           <CardHeader>
-            <CardTitle className="text-sm">Map Controls</CardTitle>
+            <CardTitle className="text-sm">5D Visualization Controls</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
+            <div className="grid grid-cols-2 gap-2">
+              <div className="flex items-center space-x-2">
+                <Switch
+                  checked={showGateways}
+                  onCheckedChange={setShowGateways}
+                />
+                <span className="text-xs">Gateways</span>
+              </div>
+              <div className="flex items-center space-x-2">
+                <Switch
+                  checked={showPathways}
+                  onCheckedChange={setShowPathways}
+                />
+                <span className="text-xs">Pathways</span>
+              </div>
+              <div className="flex items-center space-x-2">
+                <Switch
+                  checked={showMeasurements}
+                  onCheckedChange={setShowMeasurements}
+                />
+                <span className="text-xs">Measurements</span>
+              </div>
+              <div className="flex items-center space-x-2">
+                <Switch
+                  checked={showHeatTrails}
+                  onCheckedChange={setShowHeatTrails}
+                />
+                <span className="text-xs">Heat Trails</span>
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <label className="text-xs font-medium">Camera Rotation:</label>
+              <div className="grid grid-cols-3 gap-2">
+                <div>
+                  <label className="text-xs">X: {cameraRotation.x}°</label>
+                  <input
+                    type="range"
+                    min="-180"
+                    max="180"
+                    value={cameraRotation.x}
+                    onChange={(e) =>
+                      setCameraRotation((prev) => ({
+                        ...prev,
+                        x: parseInt(e.target.value),
+                      }))
+                    }
+                    className="w-full h-2 bg-gray-200 rounded-lg"
+                  />
+                </div>
+                <div>
+                  <label className="text-xs">Y: {cameraRotation.y}°</label>
+                  <input
+                    type="range"
+                    min="-180"
+                    max="180"
+                    value={cameraRotation.y}
+                    onChange={(e) =>
+                      setCameraRotation((prev) => ({
+                        ...prev,
+                        y: parseInt(e.target.value),
+                      }))
+                    }
+                    className="w-full h-2 bg-gray-200 rounded-lg"
+                  />
+                </div>
+                <div>
+                  <label className="text-xs">Zoom: {cameraRotation.z}</label>
+                  <input
+                    type="range"
+                    min="-100"
+                    max="100"
+                    value={cameraRotation.z}
+                    onChange={(e) =>
+                      setCameraRotation((prev) => ({
+                        ...prev,
+                        z: parseInt(e.target.value),
+                      }))
+                    }
+                    className="w-full h-2 bg-gray-200 rounded-lg"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <label className="text-xs font-medium">Wave Types:</label>
+              <div className="flex flex-wrap gap-1">
+                {waveTypes.map((waveType) => (
+                  <Badge
+                    key={waveType}
+                    variant="outline"
+                    className="text-xs cursor-pointer"
+                    onClick={() => {
+                      setWaveTypes((prev) =>
+                        prev.includes(waveType)
+                          ? prev.filter((w) => w !== waveType)
+                          : [...prev, waveType],
+                      );
+                    }}
+                  >
+                    {waveType}
+                  </Badge>
+                ))}
+              </div>
+            </div>
+
+            {selectedAIData && (
+              <div className="p-2 bg-gray-100 rounded">
+                <h4 className="font-medium text-xs">Selected AI Data:</h4>
+                <p className="text-xs">{selectedAIData.dataHolding}</p>
+                <p className="text-xs">{selectedAIData.temporalStatus}</p>
+                <p className="text-xs">{selectedAIData.magneticField}</p>
+              </div>
+            )}
+
             <Button
               onClick={() =>
                 executeCommand("create_ai_cluster", {
