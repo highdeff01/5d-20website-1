@@ -192,7 +192,8 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
       const commands = await loadSystemCommands();
       setSystemCommands(commands);
 
-      // Map visualization will be initialized when map tab is accessed
+      // Initialize 5D systems
+      initialize5DSystems();
 
       console.log("��� AI Control Center initialization complete");
     } catch (error) {
