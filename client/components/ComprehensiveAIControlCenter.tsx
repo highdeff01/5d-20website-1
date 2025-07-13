@@ -4537,7 +4537,15 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
               Create AI Cluster
             </Button>
             <Button
-              onClick={() => updateMapVisualization()}
+              onClick={() => {
+                console.log("🔧 Manual map refresh triggered");
+                addDiagnosticLog(
+                  "manual_refresh",
+                  "Manual map refresh triggered",
+                  "info",
+                );
+                updateMapVisualization();
+              }}
               variant="outline"
               className="w-full"
               size="sm"
@@ -4545,6 +4553,33 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
               <RefreshCw className="w-4 h-4 mr-2" />
               Refresh Map
             </Button>
+
+            <Button
+              onClick={() => {
+                console.log("🚀 Force canvas reinitialization");
+                addDiagnosticLog(
+                  "force_reinit",
+                  "Force reinitializing canvas",
+                  "info",
+                );
+                initializeMapVisualization();
+              }}
+              variant="outline"
+              className="w-full"
+              size="sm"
+            >
+              <Settings className="w-4 h-4 mr-2" />
+              Force Init
+            </Button>
+
+            <div className="p-2 bg-gray-100 rounded text-xs">
+              <div className="font-medium">Debug Info:</div>
+              <div>Canvas: {canvasRef.current ? "✅ Found" : "❌ Missing"}</div>
+              <div>AIs: {aiEntities.length} total</div>
+              <div>Active Tab: {activeTab}</div>
+              <div>Map View: {mapView}</div>
+              <div>Real-time: {realTimeUpdates ? "✅ On" : "❌ Off"}</div>
+            </div>
           </CardContent>
         </Card>
       </div>
