@@ -1050,11 +1050,22 @@ export class AdvancedMouseScreenCapture {
 
       // Add to mouse tracking history
       this.mouseTracking.push({
-        x: event.clientX,
-        y: event.clientY,
-        timestamp: Date.now(),
-        element: element,
-        interaction_data: interactionData,
+        position: { x: event.clientX, y: event.clientY },
+        timestamp: new Date(),
+        elementUnder: element,
+        buttonStates: [
+          event.buttons & 1 ? true : false,
+          event.buttons & 2 ? true : false,
+          event.buttons & 4 ? true : false,
+        ],
+        velocity: { x: 0, y: 0 },
+        acceleration: { x: 0, y: 0 },
+        pressure: (event as any).pressure || 0.5,
+        tiltX: (event as any).tiltX || 0,
+        tiltY: (event as any).tiltY || 0,
+        twist: (event as any).twist || 0,
+        interaction_type: "button_interaction" as any,
+        element_interaction: interactionData,
       });
 
       // Capture screenshot of the interaction
