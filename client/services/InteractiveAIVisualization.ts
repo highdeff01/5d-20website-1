@@ -2588,37 +2588,25 @@ export class InteractiveAIVisualization {
   }
 
   private worldToScreen(worldPos: Position3D): Position3D {
-    // Apply rotation transformations
+    // Simplified version for debugging - just apply zoom for now
+    let x = worldPos.x;
+    let y = worldPos.y;
+    let z = worldPos.z;
+
+    // Apply simple zoom around center
     const centerX = this.canvas3D.width / 2;
     const centerY = this.canvas3D.height / 2;
 
-    // Translate to origin
-    let x = worldPos.x - centerX;
-    let y = worldPos.y - centerY;
-    let z = worldPos.z;
+    x = centerX + (x - centerX) * this.currentZoom;
+    y = centerY + (y - centerY) * this.currentZoom;
 
-    // Apply Y rotation (around vertical axis)
-    const rotYRad = (this.rotationY * Math.PI) / 180;
-    const newX = x * Math.cos(rotYRad) - z * Math.sin(rotYRad);
-    const newZ = x * Math.sin(rotYRad) + z * Math.cos(rotYRad);
-    x = newX;
-    z = newZ;
+    console.log(
+      `worldToScreen: (${worldPos.x}, ${worldPos.y}) -> (${x}, ${y}) zoom: ${this.currentZoom}`,
+    );
 
-    // Apply X rotation (around horizontal axis)
-    const rotXRad = (this.rotationX * Math.PI) / 180;
-    const newY = y * Math.cos(rotXRad) - z * Math.sin(rotXRad);
-    z = y * Math.sin(rotXRad) + z * Math.cos(rotXRad);
-    y = newY;
-
-    // Apply zoom and perspective
-    const perspective = 500 / (500 + z);
-    x *= this.currentZoom * perspective;
-    y *= this.currentZoom * perspective;
-
-    // Translate back from origin
     return {
-      x: x + centerX,
-      y: y + centerY,
+      x: x,
+      y: y,
       z: z,
     };
   }
