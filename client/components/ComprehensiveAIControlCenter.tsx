@@ -4431,6 +4431,38 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
         </div>
       </div>
 
+      {/* PROMINENT TEST BUTTON */}
+      <div className="bg-red-100 border-2 border-red-500 p-4 rounded-lg">
+        <div className="flex gap-4 items-center">
+          <Button
+            onClick={() => {
+              console.log("🧪 TESTING CANVAS RENDER");
+              testCanvasRender();
+            }}
+            variant="destructive"
+            size="lg"
+            className="text-white bg-red-600 hover:bg-red-700"
+          >
+            🧪 TEST CANVAS BUTTON
+          </Button>
+          <div className="text-sm">
+            <div>Canvas: {canvasRef.current ? "✅ FOUND" : "❌ MISSING"}</div>
+            <div>AIs: {aiEntities.length} entities</div>
+            <div>Status: {realTimeUpdates ? "✅ RUNNING" : "❌ STOPPED"}</div>
+          </div>
+          <Button
+            onClick={() => {
+              console.log("🔧 FORCE CREATE AIs");
+              initializeControlCenter();
+            }}
+            variant="outline"
+            size="lg"
+          >
+            🔧 CREATE AIs
+          </Button>
+        </div>
+      </div>
+
       <Card>
         <CardContent className="p-4">
           <div className="flex justify-center">
