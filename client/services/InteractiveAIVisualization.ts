@@ -1451,8 +1451,8 @@ export class InteractiveAIVisualization {
       this.renderDragHandle(entity.drag_handle, screenPos);
     }
 
-    // Render movement trail
-    if (entity.movement_trail.enabled) {
+    // Render movement trail (if enabled)
+    if (entity.movement_trail.enabled && this.trailsEnabled) {
       this.renderMovementTrail(entity.movement_trail);
     }
 
