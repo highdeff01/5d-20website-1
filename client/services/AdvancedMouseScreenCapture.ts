@@ -807,6 +807,26 @@ export class AdvancedMouseScreenCapture {
   }
 
   // Helper methods
+  private validateTrackingData(data: any): boolean {
+    try {
+      // Ensure basic structure exists
+      if (!data) return false;
+
+      // Validate timestamp
+      if (!data.timestamp) return false;
+
+      // Validate position (either position.x/y or x/y)
+      const hasPosition =
+        (data.position?.x !== undefined && data.position?.y !== undefined) ||
+        (data.x !== undefined && data.y !== undefined);
+
+      return hasPosition;
+    } catch (error) {
+      console.error("Error validating tracking data:", error);
+      return false;
+    }
+  }
+
   private calculateVelocity(event: MouseEvent): { x: number; y: number } {
     try {
       const lastTracking = this.mouseTracking[this.mouseTracking.length - 1];
