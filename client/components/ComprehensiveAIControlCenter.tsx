@@ -463,37 +463,151 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
   };
 
   const updateAIEntities = () => {
-    setAIEntities((prev) =>
-      prev.map((ai) => ({
-        ...ai,
-        consciousness_level: Math.min(
-          100,
-          ai.consciousness_level + (Math.random() - 0.5) * 1,
-        ),
-        task_queue: Math.max(
-          0,
-          ai.task_queue + Math.floor((Math.random() - 0.6) * 3),
-        ),
-        position: {
-          ...ai.position,
-          x: Math.max(
-            30,
-            Math.min(770, ai.position.x + (Math.random() - 0.5) * 8),
+    setAIEntities((prev) => {
+      const updatedAIs = prev.map((ai) => {
+        // Calculate goal-based movement
+        const goalMovement = calculateGoalBasedMovement(ai);
+        const newPosition = {
+          x: Math.max(30, Math.min(770, ai.position.x + goalMovement.x)),
+          y: Math.max(30, Math.min(570, ai.position.y + goalMovement.y)),
+          z: Math.max(0, Math.min(200, ai.position.z + goalMovement.z)),
+        };
+
+        // Store trail data
+        setAITrails((prevTrails) => {
+          const newTrails = new Map(prevTrails);
+          const currentTrail = newTrails.get(ai.id) || [];
+          currentTrail.push({
+            position: { ...ai.position },
+            timestamp: Date.now(),
+            status: ai.status,
+            intensity: ai.consciousness_level / 100,
+          });
+          // Keep only last 20 trail points
+          if (currentTrail.length > 20) currentTrail.shift();
+          newTrails.set(ai.id, currentTrail);
+          return newTrails;
+        });
+
+        return {
+          ...ai,
+          consciousness_level: Math.min(
+            100,
+            ai.consciousness_level + (Math.random() - 0.5) * 1,
           ),
-          y: Math.max(
-            30,
-            Math.min(570, ai.position.y + (Math.random() - 0.5) * 8),
+          task_queue: Math.max(
+            0,
+            ai.task_queue + Math.floor((Math.random() - 0.6) * 3),
           ),
-        },
-        processing_threads: Math.min(
-          16,
-          Math.max(
-            1,
-            ai.processing_threads + Math.floor((Math.random() - 0.5) * 2),
+          position: newPosition,
+          processing_threads: Math.min(
+            16,
+            Math.max(
+              1,
+              ai.processing_threads + Math.floor((Math.random() - 0.5) * 2),
+            ),
           ),
-        ),
-      })),
-    );
+          velocity: goalMovement,
+          lastUpdate: Date.now(),
+        };
+      });
+
+      // Update pathways and measurements
+      updatePathways(updatedAIs);
+      updateMeasurements(updatedAIs);
+
+      return updatedAIs;
+    });
+  };
+
+  const calculateGoalBasedMovement = (ai: any) => {
+    const time = Date.now() * 0.001;
+    let movement = { x: 0, y: 0, z: 0 };
+
+    // Base random movement
+    movement.x = (Math.random() - 0.5) * 6;
+    movement.y = (Math.random() - 0.5) * 6;
+    movement.z = (Math.random() - 0.5) * 2;
+
+    // Goal-seeking behavior
+    if (ai.task_queue > 0) {
+      // Move towards data centers (gateways)
+      const nearestGateway = gateways.find((g) => g.type === "data_center");
+      if (nearestGateway) {
+        const dx = nearestGateway.x - ai.position.x;
+        const dy = nearestGateway.y - ai.position.y;
+        const distance = Math.sqrt(dx * dx + dy * dy);
+        if (distance > 50) {
+          movement.x += (dx / distance) * 3;
+          movement.y += (dy / distance) * 3;
+        }
+      }
+    }
+
+    // Magnetic field influence
+    magneticFields.forEach((field) => {
+      const dx = field.x - ai.position.x;
+      const dy = field.y - ai.position.y;
+      const distance = Math.sqrt(dx * dx + dy * dy);
+      if (distance < field.radius) {
+        const force = field.strength / (distance + 1);
+        movement.x += Math.cos(time + field.phase) * force;
+        movement.y += Math.sin(time + field.phase) * force;
+      }
+    });
+
+    return movement;
+  };
+
+  const updatePathways = (ais: any[]) => {
+    const newPathways: any[] = [];
+    ais.forEach((ai) => {
+      if (ai.task_queue > 0) {
+        // Create pathway to nearest goal
+        const targetGateway = gateways.find((g) => g.type === "data_center");
+        if (targetGateway) {
+          newPathways.push({
+            id: `pathway_${ai.id}`,
+            from: ai.position,
+            to: targetGateway,
+            type: "goal_seeking",
+            intensity: ai.consciousness_level / 100,
+            color: ai.avatar_color,
+          });
+        }
+      }
+    });
+    setPathways(newPathways);
+  };
+
+  const updateMeasurements = (ais: any[]) => {
+    const newMeasurements: any[] = [];
+    ais.forEach((ai, index) => {
+      ais.forEach((otherAI, otherIndex) => {
+        if (index < otherIndex) {
+          const distance = Math.sqrt(
+            Math.pow(ai.position.x - otherAI.position.x, 2) +
+              Math.pow(ai.position.y - otherAI.position.y, 2),
+          );
+
+          newMeasurements.push({
+            id: `measure_${ai.id}_${otherAI.id}`,
+            from: ai.position,
+            to: otherAI.position,
+            distance: distance.toFixed(1),
+            angle:
+              (Math.atan2(
+                otherAI.position.y - ai.position.y,
+                otherAI.position.x - ai.position.x,
+              ) *
+                180) /
+              Math.PI,
+            type: "distance",
+          });
+        }
+      });
+    });
+    setMeasurements(newMeasurements.slice(0, 10)); // Limit measurements for performance
   };
 
   const handleCanvasClick = (event: React.MouseEvent<HTMLCanvasElement>) => {
