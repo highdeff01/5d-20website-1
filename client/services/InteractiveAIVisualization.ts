@@ -2737,15 +2737,35 @@ export class InteractiveAIVisualization {
 
     const ctx = this.context3D;
     const pos5d = entity.position_5d;
-    const time = Date.now() * 0.002;
+    const time = isFinite(Date.now() * 0.002) ? Date.now() * 0.002 : 0;
 
-    // Possibility dimension ring
-    const possibilityRadius = 40 + pos5d.possibility_dimension * 30;
-    ctx.strokeStyle = `rgba(255, 0, 255, ${pos5d.possibility_dimension * 0.6})`;
+    // Validate screen position
+    const validScreenX = isFinite(screenPos.x) ? screenPos.x : 0;
+    const validScreenY = isFinite(screenPos.y) ? screenPos.y : 0;
+
+    // Use available properties with fallbacks
+    const consciousness = isFinite(pos5d.consciousness)
+      ? pos5d.consciousness
+      : 0.5;
+    const consciousnessGradient = isFinite(pos5d.consciousness_gradient)
+      ? pos5d.consciousness_gradient
+      : 0.3;
+
+    // Possibility dimension ring (using consciousness as fallback)
+    const possibilityRadius = Math.max(
+      10,
+      Math.min(40 + consciousness * 30, 150),
+    );
+    const possibilityAlpha = Math.max(
+      0,
+      Math.min(consciousnessGradient * 0.6, 1),
+    );
+
+    ctx.strokeStyle = `rgba(255, 0, 255, ${possibilityAlpha})`;
     ctx.lineWidth = 2;
     ctx.setLineDash([5, 5]);
     ctx.beginPath();
-    ctx.arc(screenPos.x, screenPos.y, possibilityRadius, 0, 2 * Math.PI);
+    ctx.arc(validScreenX, validScreenY, possibilityRadius, 0, 2 * Math.PI);
     ctx.stroke();
 
     // Quantum coherence ring (rotating)
