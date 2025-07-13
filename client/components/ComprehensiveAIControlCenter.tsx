@@ -810,43 +810,78 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
     }
 
     try {
-      // Clear canvas with proper dimensions
+      // Clear canvas with dimensional background
       ctx.fillStyle = mapView === "5d" ? "#000A1A" : "#0F172A";
       ctx.fillRect(0, 0, 800, 600);
 
+      // Apply 3D rotation transformation for 3D/5D views
+      if (mapView !== "2d") {
+        ctx.save();
+        ctx.translate(400, 300);
+        ctx.rotate(cameraRotation.y * 0.01);
+        ctx.scale(1 + cameraRotation.z * 0.001, 1);
+        ctx.translate(-400, -300);
+      }
+
+      // Draw base grid/complex map
       if (mapView === "5d") {
         draw5DComplexMap(ctx, 800, 600);
+        drawDimensionalLayers(ctx);
+        drawQuantumFields(ctx);
+      } else if (mapView === "3d") {
+        draw3DGrid(ctx, 800, 600);
       } else {
         drawGrid(ctx, 800, 600);
       }
 
-      // Draw dimensional layers for 5D
-      if (mapView === "5d") {
-        drawDimensionalLayers(ctx);
+      // Draw magnetic fields
+      if (showMeasurements) {
+        drawMagneticFields(ctx);
       }
 
-      // Draw wave movements for all AIs
-      drawWaveMovements(ctx);
+      // Draw gateways and data centers
+      if (showGateways) {
+        drawGateways(ctx);
+      }
 
-      // Draw AI entities
-      aiEntities.forEach((ai) => drawAIEntity(ctx, ai));
+      // Draw AI trails
+      drawAITrails(ctx);
 
-      // Draw connections
-      drawConnections(ctx);
+      // Draw pathways
+      if (showPathways) {
+        drawPathways(ctx);
+      }
 
-      // Draw field effects
-      drawFieldEffects(ctx);
+      // Draw heat trails and bursts
+      if (showHeatTrails) {
+        drawHeatTrails(ctx);
+      }
 
-      // Add view indicator
-      ctx.fillStyle = mapView === "5d" ? "#FFD700" : "#00FF00";
-      ctx.fillRect(10, 10, 20, 20);
-      ctx.fillStyle = "#FFFFFF";
-      ctx.font = "12px Arial";
-      ctx.fillText(
-        `${mapView.toUpperCase()} • Updates: ${Date.now() % 10000}`,
-        40,
-        25,
-      );
+      // Draw wave movements with multiple types
+      drawAdvancedWaveMovements(ctx);
+
+      // Draw AI entities with face view capability
+      aiEntities.forEach((ai) => drawAdvancedAIEntity(ctx, ai));
+
+      // Draw connections with data flow
+      drawAdvancedConnections(ctx);
+
+      // Draw measurements and diagnostics
+      if (showMeasurements) {
+        drawMeasurements(ctx);
+        drawDiagonalMeasurements(ctx);
+      }
+
+      // Draw errors and status indicators
+      drawErrorsAndStatus(ctx);
+
+      // Restore transformation
+      if (mapView !== "2d") {
+        ctx.restore();
+      }
+
+      // Draw UI overlay
+      drawUIOverlay(ctx);
     } catch (error) {
       console.error("❌ Map visualization update failed:", error);
     }
