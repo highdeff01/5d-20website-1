@@ -723,6 +723,245 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
     setMeasurements(newMeasurements.slice(0, 10)); // Limit measurements for performance
   };
 
+  const analyzeMovementEmotion = (
+    aiId: string,
+    trail: any[],
+    currentMovement: any,
+  ) => {
+    if (trail.length < 3) return;
+
+    const recentMovements = trail.slice(-5);
+    const velocityChanges = recentMovements.map((point, i) => {
+      if (i === 0) return 0;
+      const prev = recentMovements[i - 1];
+      return Math.sqrt(
+        Math.pow(point.velocity?.x || 0 - (prev.velocity?.x || 0), 2) +
+          Math.pow(point.velocity?.y || 0 - (prev.velocity?.y || 0), 2),
+      );
+    });
+
+    const avgVelocityChange =
+      velocityChanges.reduce((a, b) => a + b, 0) / velocityChanges.length;
+    const movementDistance = Math.sqrt(
+      Math.pow(currentMovement.x, 2) + Math.pow(currentMovement.y, 2),
+    );
+
+    // Emotion detection based on movement patterns
+    let emotion = "neutral";
+    let intensity = 0;
+
+    if (avgVelocityChange > 8 * emotionSensitivity) {
+      emotion = "excited";
+      intensity = Math.min(1, avgVelocityChange / 15);
+    } else if (avgVelocityChange > 5 * emotionSensitivity) {
+      emotion = "active";
+      intensity = Math.min(1, avgVelocityChange / 10);
+    } else if (movementDistance < 2 && avgVelocityChange < 1) {
+      emotion = "calm";
+      intensity = Math.min(1, (2 - movementDistance) / 2);
+    } else if (
+      avgVelocityChange > 10 * emotionSensitivity &&
+      movementDistance > 6
+    ) {
+      emotion = "stressed";
+      intensity = Math.min(1, avgVelocityChange / 12);
+    } else if (movementDistance < 1) {
+      emotion = "idle";
+      intensity = Math.min(1, 1 - movementDistance);
+    }
+
+    setEmotionDetection((prev) => {
+      const newEmotions = prev.filter((e) => e.aiId !== aiId);
+      newEmotions.push({
+        aiId,
+        emotion,
+        intensity,
+        timestamp: Date.now(),
+        heatSignature: intensity * avgVelocityChange,
+        movementPattern: {
+          avgVelocityChange,
+          currentDistance: movementDistance,
+          direction: Math.atan2(currentMovement.y, currentMovement.x),
+        },
+      });
+      return newEmotions.slice(0, 50); // Keep last 50 emotion readings
+    });
+  };
+
+  const analyzeHabitPatterns = (aiId: string, position: any, movement: any) => {
+    setMovementPatterns((prev) => {
+      const newPatterns = new Map(prev);
+      const aiPatterns = newPatterns.get(aiId) || [];
+
+      aiPatterns.push({
+        position: { ...position },
+        movement: { ...movement },
+        timestamp: Date.now(),
+      });
+
+      // Keep last 30 movement patterns
+      if (aiPatterns.length > 30) aiPatterns.shift();
+
+      // Analyze for habits
+      if (aiPatterns.length >= habitThreshold) {
+        const habits = detectHabits(aiPatterns);
+        if (habits.length > 0) {
+          setHabitAnalysis((prevHabits) => {
+            const newHabits = new Map(prevHabits);
+            newHabits.set(aiId, habits);
+            return newHabits;
+          });
+        }
+      }
+
+      newPatterns.set(aiId, aiPatterns);
+      return newPatterns;
+    });
+  };
+
+  const detectHabits = (patterns: any[]) => {
+    const habits: any[] = [];
+
+    // Check for circular movement patterns
+    const positions = patterns.map((p) => p.position);
+    let circularScore = 0;
+    for (let i = 2; i < positions.length; i++) {
+      const angle1 = Math.atan2(
+        positions[i - 1].y - positions[i - 2].y,
+        positions[i - 1].x - positions[i - 2].x,
+      );
+      const angle2 = Math.atan2(
+        positions[i].y - positions[i - 1].y,
+        positions[i].x - positions[i - 1].x,
+      );
+      const angleDiff = Math.abs(angle2 - angle1);
+      if (angleDiff > Math.PI / 6 && angleDiff < Math.PI / 3) circularScore++;
+    }
+
+    if (circularScore > patterns.length * 0.6) {
+      habits.push({
+        type: "circular_movement",
+        confidence: circularScore / patterns.length,
+        description: "AI shows circular movement patterns",
+      });
+    }
+
+    // Check for repetitive positioning
+    const positionClusters = findPositionClusters(positions);
+    if (positionClusters.length > 0) {
+      habits.push({
+        type: "position_preference",
+        confidence: 0.8,
+        clusters: positionClusters,
+        description: "AI has preferred position zones",
+      });
+    }
+
+    return habits;
+  };
+
+  const findPositionClusters = (positions: any[]) => {
+    const clusters: any[] = [];
+    const clusterRadius = 50;
+
+    positions.forEach((pos) => {
+      let foundCluster = false;
+      clusters.forEach((cluster) => {
+        const distance = Math.sqrt(
+          Math.pow(pos.x - cluster.center.x, 2) +
+            Math.pow(pos.y - cluster.center.y, 2),
+        );
+        if (distance < clusterRadius) {
+          cluster.count++;
+          foundCluster = true;
+        }
+      });
+
+      if (!foundCluster) {
+        clusters.push({
+          center: { ...pos },
+          count: 1,
+        });
+      }
+    });
+
+    return clusters.filter((c) => c.count > 3);
+  };
+
+  const performAIDebugging = (ai: any) => {
+    const debugIssues: any[] = [];
+
+    // Check for orphaned states
+    if (ai.status === "processing" && ai.task_queue === 0) {
+      debugIssues.push({
+        type: "orphaned_processing_state",
+        severity: "warning",
+        description: "AI is in processing state but has no tasks",
+        aiId: ai.id,
+        timestamp: Date.now(),
+      });
+    }
+
+    // Check for memory leaks (high consciousness but low activity)
+    if (
+      ai.consciousness_level > 90 &&
+      ai.processing_threads < 3 &&
+      ai.task_queue < 2
+    ) {
+      debugIssues.push({
+        type: "potential_memory_leak",
+        severity: "error",
+        description: "High consciousness but low activity suggests memory leak",
+        aiId: ai.id,
+        timestamp: Date.now(),
+      });
+    }
+
+    // Check for infinite loops (high thread count, no task completion)
+    if (ai.processing_threads > 12 && ai.task_queue > 15) {
+      debugIssues.push({
+        type: "potential_infinite_loop",
+        severity: "critical",
+        description:
+          "High thread count with excessive tasks suggests infinite loop",
+        aiId: ai.id,
+        timestamp: Date.now(),
+      });
+    }
+
+    // Check for position anomalies (NaN or extreme values)
+    if (
+      isNaN(ai.position.x) ||
+      isNaN(ai.position.y) ||
+      ai.position.x < 0 ||
+      ai.position.x > 800 ||
+      ai.position.y < 0 ||
+      ai.position.y > 600
+    ) {
+      debugIssues.push({
+        type: "position_anomaly",
+        severity: "error",
+        description: "AI position has invalid coordinates",
+        aiId: ai.id,
+        position: ai.position,
+        timestamp: Date.now(),
+      });
+    }
+
+    if (debugIssues.length > 0) {
+      setAIDebugging((prev) => {
+        const filtered = prev.filter(
+          (issue) =>
+            !(
+              issue.aiId === ai.id &&
+              debugIssues.some((newIssue) => newIssue.type === issue.type)
+            ),
+        );
+        return [...filtered, ...debugIssues].slice(-100); // Keep last 100 issues
+      });
+    }
+  };
+
   const handleCanvasClick = (event: React.MouseEvent<HTMLCanvasElement>) => {
     // Debounce rapid clicks to improve performance
     if (clickTimeoutRef.current) {
@@ -1847,7 +2086,7 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
         ctx.fillStyle = "#FF0000";
         ctx.font = "12px Arial";
         ctx.textAlign = "center";
-        ctx.fillText("⚠️", ai.position.x + 25, ai.position.y - 25);
+        ctx.fillText("⚠���", ai.position.x + 25, ai.position.y - 25);
       }
 
       // Expected vs actual position indicators
