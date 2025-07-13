@@ -690,9 +690,7 @@ class UserIntentAnalysisAI {
     return this.interactionHistory.filter(
       (interaction) =>
         interaction.elementId === elementId ||
-        (typeof interaction.elementId === "string" &&
-          typeof elementId === "string" &&
-          interaction.elementId.includes(elementId)),
+        this.safeElementIdIncludes(interaction.elementId, elementId),
     );
   }
 
