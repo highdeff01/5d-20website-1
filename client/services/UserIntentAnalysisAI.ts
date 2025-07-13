@@ -336,7 +336,9 @@ class UserIntentAnalysisAI {
     // Analyze specific context
     if (this.contextClues.some((clue) => clue.includes("Canvas elements"))) {
       const canvasClicks = recentInteractions.filter(
-        (i) => i.elementId.includes("canvas") || i.elementId.includes("ai"),
+        (i) =>
+          (typeof i.elementId === "string" && i.elementId.includes("canvas")) ||
+          (typeof i.elementId === "string" && i.elementId.includes("ai")),
       );
 
       if (canvasClicks.length > 0) {
@@ -678,7 +680,9 @@ class UserIntentAnalysisAI {
     return this.interactionHistory.filter(
       (interaction) =>
         interaction.elementId === elementId ||
-        interaction.elementId.includes(elementId),
+        (typeof interaction.elementId === "string" &&
+          typeof elementId === "string" &&
+          interaction.elementId.includes(elementId)),
     );
   }
 
@@ -780,7 +784,9 @@ class UserIntentAnalysisAI {
 
     // Update learning style based on interaction patterns
     const visualInteractions = this.interactionHistory.filter(
-      (i) => i.elementId.includes("canvas") || i.elementId.includes("visual"),
+      (i) =>
+        (typeof i.elementId === "string" && i.elementId.includes("canvas")) ||
+        (typeof i.elementId === "string" && i.elementId.includes("visual")),
     );
 
     if (visualInteractions.length > this.interactionHistory.length * 0.3) {
@@ -874,7 +880,10 @@ class UserIntentAnalysisAI {
       return "start_action";
     } else if (elementText.includes("stop") || elementText.includes("pause")) {
       return "stop_action";
-    } else if (elementId.includes("canvas") || target.tagName === "CANVAS") {
+    } else if (
+      (typeof elementId === "string" && elementId.includes("canvas")) ||
+      target.tagName === "CANVAS"
+    ) {
       return "interact_with_visualization";
     } else if (target.tagName === "INPUT") {
       return "provide_input";
