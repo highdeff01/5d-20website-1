@@ -2681,6 +2681,35 @@ export class InteractiveAIVisualization {
     ctx.fill();
   }
 
+  // Public method to ensure canvas and controls are visible
+  public showCanvas(): void {
+    if (this.canvas3D) {
+      this.canvas3D.style.display = "block";
+      console.log("✅ AI Visualization Canvas is now visible");
+    }
+
+    const controlPanel = document.getElementById("ai-viz-test-controls");
+    if (controlPanel) {
+      controlPanel.style.display = "block";
+      console.log("✅ Test controls are now visible");
+    } else {
+      this.createTestControlPanel();
+    }
+
+    this.updateDebugInfo();
+  }
+
+  public hideCanvas(): void {
+    if (this.canvas3D) {
+      this.canvas3D.style.display = "none";
+    }
+
+    const controlPanel = document.getElementById("ai-viz-test-controls");
+    if (controlPanel) {
+      controlPanel.style.display = "none";
+    }
+  }
+
   // Additional helper methods would be implemented here...
 }
 
