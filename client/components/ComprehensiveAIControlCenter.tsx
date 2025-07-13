@@ -495,32 +495,43 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
   };
 
   const drawAIEntity = (ctx: CanvasRenderingContext2D, ai: AIEntity) => {
-    const scale = mapView === "3d" ? ai.position.z / 100 : 1;
-    const size = 15 * scale * (ai.concurrency_factor || 1);
+    const scale = mapView === "3d" ? Math.max(0.5, ai.position.z / 100) : 1;
+    const size = Math.max(12, 20 * scale * (ai.concurrency_factor || 1));
 
-    // Draw AI entity circle
-    ctx.fillStyle = ai.avatar_color;
-    ctx.beginPath();
-    ctx.arc(ai.position.x, ai.position.y, size, 0, 2 * Math.PI);
-    ctx.fill();
+    console.log(
+      `Drawing AI ${ai.name} at (${ai.position.x}, ${ai.position.y}) with size ${size}`,
+    );
 
-    // Draw consciousness aura
+    // Draw consciousness aura first (behind)
     const gradient = ctx.createRadialGradient(
       ai.position.x,
       ai.position.y,
       size,
       ai.position.x,
       ai.position.y,
-      size * 2,
+      size * 2.5,
     );
-    gradient.addColorStop(0, `${ai.avatar_color}40`);
+    gradient.addColorStop(0, `${ai.avatar_color}60`);
     gradient.addColorStop(1, `${ai.avatar_color}00`);
     ctx.fillStyle = gradient;
     ctx.beginPath();
-    ctx.arc(ai.position.x, ai.position.y, size * 2, 0, 2 * Math.PI);
+    ctx.arc(ai.position.x, ai.position.y, size * 2.5, 0, 2 * Math.PI);
     ctx.fill();
 
-    // Draw status indicator
+    // Draw AI entity circle with border
+    ctx.fillStyle = ai.avatar_color;
+    ctx.beginPath();
+    ctx.arc(ai.position.x, ai.position.y, size, 0, 2 * Math.PI);
+    ctx.fill();
+
+    // Add white border
+    ctx.strokeStyle = "#FFFFFF";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(ai.position.x, ai.position.y, size, 0, 2 * Math.PI);
+    ctx.stroke();
+
+    // Draw status indicator (larger and more visible)
     const statusColor = {
       active: "#10B981",
       processing: "#F59E0B",
@@ -531,24 +542,42 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
     ctx.fillStyle = statusColor;
     ctx.beginPath();
     ctx.arc(
-      ai.position.x + size * 0.7,
-      ai.position.y - size * 0.7,
-      4,
+      ai.position.x + size * 0.6,
+      ai.position.y - size * 0.6,
+      6,
       0,
       2 * Math.PI,
     );
     ctx.fill();
 
-    // Draw name and stats
-    ctx.fillStyle = "#FFFFFF";
-    ctx.font = "12px Inter";
-    ctx.textAlign = "center";
-    ctx.fillText(ai.name, ai.position.x, ai.position.y + size + 15);
-    ctx.fillText(
-      `C:${ai.consciousness_level.toFixed(0)} T:${ai.task_queue}`,
-      ai.position.x,
-      ai.position.y + size + 30,
+    // White border for status
+    ctx.strokeStyle = "#FFFFFF";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.arc(
+      ai.position.x + size * 0.6,
+      ai.position.y - size * 0.6,
+      6,
+      0,
+      2 * Math.PI,
     );
+    ctx.stroke();
+
+    // Draw name and stats with better contrast
+    ctx.fillStyle = "#FFFFFF";
+    ctx.font = "bold 14px Arial";
+    ctx.textAlign = "center";
+    ctx.strokeStyle = "#000000";
+    ctx.lineWidth = 3;
+
+    // Text with outline
+    ctx.strokeText(ai.name, ai.position.x, ai.position.y + size + 20);
+    ctx.fillText(ai.name, ai.position.x, ai.position.y + size + 20);
+
+    ctx.font = "12px Arial";
+    const statsText = `C:${ai.consciousness_level.toFixed(0)} T:${ai.task_queue}`;
+    ctx.strokeText(statsText, ai.position.x, ai.position.y + size + 35);
+    ctx.fillText(statsText, ai.position.x, ai.position.y + size + 35);
   };
 
   const drawConnections = (ctx: CanvasRenderingContext2D) => {
