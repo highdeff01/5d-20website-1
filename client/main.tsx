@@ -101,6 +101,9 @@ import "./console-monitor-globals.js";
 // Initialize Comprehensive AI Systems Integration
 import "./ai-systems-init.js";
 
+// Force Working Canvas (Emergency)
+import "./force-canvas-movement.js";
+
 // Auto-initialize services
 AdminAccountService; // This will create the head admin account
 LiveAIOfferMonitoring; // This will start the live monitoring
@@ -155,6 +158,30 @@ if (typeof window !== "undefined") {
       })
       .catch((error) => {
         console.error("❌ Failed to start User Intent Analysis AI:", error);
+      });
+  });
+
+  // Initialize Self-Learning AI System
+  import("./services/SelfLearningAISystem").then(({ selfLearningAISystem }) => {
+    selfLearningAISystem
+      .startLearning()
+      .then(() => {
+        console.log("🧠 Self-Learning AI System started");
+      })
+      .catch((error) => {
+        console.error("❌ Failed to start Self-Learning AI:", error);
+      });
+  });
+
+  // Initialize AI Knowledge Database
+  import("./services/AIKnowledgeDatabase").then(({ aiKnowledgeDatabase }) => {
+    aiKnowledgeDatabase
+      .startSession("current_user")
+      .then(() => {
+        console.log("📚 AI Knowledge Database started");
+      })
+      .catch((error) => {
+        console.error("❌ Failed to start AI Knowledge Database:", error);
       });
   });
 }
