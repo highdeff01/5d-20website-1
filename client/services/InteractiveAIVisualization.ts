@@ -2002,7 +2002,8 @@ export class InteractiveAIVisualization {
     // Render movement trail
     ctx.save();
 
-    const trailPoints = movementTrail.trail_points || [];
+    const trailPoints =
+      movementTrail.current_points || movementTrail.trail_points || [];
     if (trailPoints.length < 2) return;
 
     ctx.strokeStyle = `rgba(${movementTrail.color_gradient.start.r}, ${movementTrail.color_gradient.start.g}, ${movementTrail.color_gradient.start.b}, 0.8)`;
