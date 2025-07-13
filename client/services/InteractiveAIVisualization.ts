@@ -444,9 +444,20 @@ export class InteractiveAIVisualization {
       }
 
       if (createButton) {
-        createButton.addEventListener("click", () =>
-          this.createTestAIEntities(),
-        );
+        createButton.addEventListener("click", () => {
+          console.log("🤖 CREATE AIs BUTTON CLICKED!");
+          alert("🤖 CREATE AIs BUTTON CLICKED! Creating test AI entities...");
+
+          // Flash the button
+          createButton.style.background = "#ffffff";
+          createButton.style.color = "#000000";
+          setTimeout(() => {
+            createButton.style.background = "#00ff00";
+            createButton.style.color = "#000000";
+          }, 200);
+
+          this.createTestAIEntities();
+        });
         console.log("✅ Create button listener attached");
       } else {
         console.warn("❌ Create button not found");
