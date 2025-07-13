@@ -143,6 +143,21 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
   const [dragStart, setDragStart] = useState<{ x: number; y: number } | null>(
     null,
   );
+  const [emotionDetection, setEmotionDetection] = useState<any[]>([]);
+  const [movementPatterns, setMovementPatterns] = useState<Map<string, any[]>>(
+    new Map(),
+  );
+  const [habitAnalysis, setHabitAnalysis] = useState<Map<string, any>>(
+    new Map(),
+  );
+  const [detectionLayers, setDetectionLayers] = useState<any[]>([]);
+  const [aiDebugging, setAIDebugging] = useState<any[]>([]);
+  const [codeAnalysis, setCodeAnalysis] = useState<any[]>([]);
+  const [showEmotionLayer, setShowEmotionLayer] = useState(true);
+  const [showHabitLayer, setShowHabitLayer] = useState(true);
+  const [showDebuggingLayer, setShowDebuggingLayer] = useState(true);
+  const [emotionSensitivity, setEmotionSensitivity] = useState(0.7);
+  const [habitThreshold, setHabitThreshold] = useState(5);
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
