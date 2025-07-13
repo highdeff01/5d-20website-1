@@ -113,6 +113,9 @@ import "./check-ai-status.js";
 // Comprehensive AI System Fixes
 import "./fixed-ai-systems-init.js";
 
+// Verify UserIntent fixes
+import "./verify-userintent-fix.js";
+
 // Auto-initialize services
 AdminAccountService; // This will create the head admin account
 LiveAIOfferMonitoring; // This will start the live monitoring
