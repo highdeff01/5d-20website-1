@@ -3151,6 +3151,44 @@ function Index() {
       {/* AI Auto-Fix Control System */}
       <RealAIAutoFixAlerts />
 
+      {/* Enhanced AI Task Management Dashboard */}
+      {currentUser?.isAdmin && (
+        <div className="fixed bottom-20 right-20 z-50">
+          <div className="bg-white rounded-lg shadow-2xl border-2 border-purple-300 max-w-4xl max-h-96 overflow-hidden">
+            <div className="bg-gradient-to-r from-purple-600 to-blue-600 text-white p-3">
+              <h3 className="font-bold text-sm">
+                🤖 AI Task Management Dashboard
+              </h3>
+              <p className="text-xs opacity-90">
+                Collections fix system active • 5D consciousness operational
+              </p>
+            </div>
+            <div className="h-80 overflow-y-auto">
+              <EnhancedTaskDashboard />
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Reverse Thinking & 5D Controls */}
+      {currentUser?.isAdmin && (
+        <div className="fixed top-20 right-20 z-50">
+          <div className="bg-white rounded-lg shadow-2xl border-2 border-green-300 max-w-4xl max-h-96 overflow-hidden">
+            <div className="bg-gradient-to-r from-green-600 to-teal-600 text-white p-3">
+              <h3 className="font-bold text-sm">
+                🌌 5D Consciousness & Reverse Thinking
+              </h3>
+              <p className="text-xs opacity-90">
+                Infinite recursion • Wave bouncing • Field manipulation
+              </p>
+            </div>
+            <div className="h-80 overflow-y-auto">
+              <ReverseThinkingControls />
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Back to Top Component */}
       <BackToTop />
       <AIChat position="bottom-right" />
