@@ -516,7 +516,8 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
     console.log("🗺️ Initializing map visualization...");
     const canvas = canvasRef.current;
     if (!canvas) {
-      console.error("❌ Canvas ref not found");
+      console.warn("⚠️ Canvas ref not found, retrying in 500ms...");
+      setTimeout(() => initializeMapVisualization(), 500);
       return;
     }
 
