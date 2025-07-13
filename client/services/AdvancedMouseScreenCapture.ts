@@ -830,6 +830,19 @@ export class AdvancedMouseScreenCapture {
     }
   }
 
+  private cleanupTrackingData(): void {
+    try {
+      // Remove any invalid tracking data
+      this.mouseTracking = this.mouseTracking.filter((data) =>
+        this.validateTrackingData(data),
+      );
+    } catch (error) {
+      console.error("Error cleaning up tracking data:", error);
+      // If cleanup fails, reset the array to prevent further errors
+      this.mouseTracking = [];
+    }
+  }
+
   private calculateVelocity(event: MouseEvent): { x: number; y: number } {
     try {
       const lastTracking = this.mouseTracking[this.mouseTracking.length - 1];
