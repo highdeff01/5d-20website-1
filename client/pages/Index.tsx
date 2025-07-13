@@ -2997,6 +2997,38 @@ function Index() {
                     📊 Dashboard
                   </Link>
                 )}
+                {currentUser?.isAdmin && (
+                  <>
+                    <Link
+                      to="/ai-management"
+                      className="block text-lg font-medium text-blue-600 hover:text-blue-700 transition-colors"
+                      onClick={() => setShowMobileMenu(false)}
+                    >
+                      🧠 AI Management Hub
+                    </Link>
+                    <Link
+                      to="/admin/monitoring"
+                      className="block text-lg font-medium text-green-600 hover:text-green-700 transition-colors"
+                      onClick={() => setShowMobileMenu(false)}
+                    >
+                      📊 Live Monitoring
+                    </Link>
+                    <Link
+                      to="/admin/live-monitoring"
+                      className="block text-lg font-medium text-orange-600 hover:text-orange-700 transition-colors"
+                      onClick={() => setShowMobileMenu(false)}
+                    >
+                      🔴 Advanced Monitoring
+                    </Link>
+                    <Link
+                      to="/admin/analytics"
+                      className="block text-lg font-medium text-purple-600 hover:text-purple-700 transition-colors"
+                      onClick={() => setShowMobileMenu(false)}
+                    >
+                      📈 System Analytics
+                    </Link>
+                  </>
+                )}
                 <Link
                   to="/about"
                   className="block text-lg font-medium text-gray-800 hover:text-purple-600 transition-colors"
