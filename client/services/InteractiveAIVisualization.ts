@@ -727,6 +727,8 @@ export class InteractiveAIVisualization {
     const canvasStatus = document.getElementById("canvas-status");
     const aiCount = document.getElementById("ai-count");
     const renderStatus = document.getElementById("render-status");
+    const currentView = document.getElementById("current-view");
+    const cameraMode = document.getElementById("camera-mode");
 
     if (canvasStatus) {
       canvasStatus.textContent = this.context3D ? "✅" : "❌";
@@ -736,6 +738,21 @@ export class InteractiveAIVisualization {
     }
     if (renderStatus) {
       renderStatus.textContent = this.isRenderingActive ? "✅" : "❌";
+    }
+    if (currentView) {
+      currentView.textContent = this.state.view_mode.toUpperCase();
+    }
+    if (cameraMode) {
+      // Get current camera mode from button opacity
+      const orbitBtn = document.getElementById("camera-orbit");
+      const followBtn = document.getElementById("camera-follow");
+      const freeBtn = document.getElementById("camera-free");
+
+      let mode = "FREE";
+      if (orbitBtn?.style.opacity === "1") mode = "ORBIT";
+      else if (followBtn?.style.opacity === "1") mode = "FOLLOW";
+
+      cameraMode.textContent = mode;
     }
   }
 
