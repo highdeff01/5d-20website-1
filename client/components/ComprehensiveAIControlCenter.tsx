@@ -48,6 +48,7 @@ import {
 import { aiCentralCommand } from "../services/AICentralCommand";
 import { enhanced5DSystem } from "../services/Enhanced5DSystem";
 import ConsoleMonitorTab from "./ConsoleMonitorTab";
+import MovableAIPanel from "./MovableAIPanel";
 import { recursiveMemorySystem } from "../services/RecursiveMemorySystem";
 import { multiLayerCoordination } from "../services/MultiLayerCoordination";
 import { reverseThinkingEngine } from "../services/ReverseThinkingEngine";
@@ -1819,7 +1820,7 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
 
     const ctx = canvas.getContext("2d");
     if (!ctx) {
-      console.warn("⚠️ Canvas context not available for map update");
+      console.warn("���️ Canvas context not available for map update");
       addDiagnosticLog(
         "map_update_no_context",
         "Canvas context not available for map update",

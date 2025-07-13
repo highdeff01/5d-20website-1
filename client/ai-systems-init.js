@@ -9,11 +9,15 @@ window.aiSystems = {
   canvasErrorFixAI: null,
   userIntentAnalysisAI: null,
   consoleMonitoring: null,
+  selfLearningAI: null,
+  knowledgeDatabase: null,
   status: {
     canvasManager: "initializing",
     errorFixAI: "initializing",
     intentAnalysis: "initializing",
     consoleMonitoring: "initializing",
+    selfLearning: "initializing",
+    knowledgeDB: "initializing",
   },
   features: {
     liveMovement: false,
@@ -21,6 +25,9 @@ window.aiSystems = {
     userProfiling: false,
     conversationTracking: false,
     autoFix: false,
+    selfLearning: false,
+    knowledgeStorage: false,
+    reverseMapping: false,
   },
 };
 
@@ -288,12 +295,22 @@ function startEmergencyMovement(canvas) {
     ai.isMoving = true;
   });
 
-  // Start animation loop
+  // Start animation loop with proper frame rate
   const ctx = canvas.getContext("2d");
   if (ctx && !window.emergencyAnimationLoop) {
-    window.emergencyAnimationLoop = setInterval(() => {
-      renderEmergencyAIs(ctx);
-    }, 1000 / 60); // 60 FPS
+    window.emergencyAnimationLoop = true;
+
+    const animate = () => {
+      if (window.emergencyAnimationLoop) {
+        renderEmergencyAIs(ctx);
+        requestAnimationFrame(animate);
+      }
+    };
+
+    requestAnimationFrame(animate);
+    console.log(
+      "🎮 Emergency animation loop started with requestAnimationFrame",
+    );
   }
 
   window.aiSystems.features.liveMovement = true;
@@ -403,13 +420,43 @@ function initializeUserIntentAI() {
   }
 }
 
-// Global AI Communication Interface
+// Enhanced global AI communication interface
 window.askAI = function (question) {
   console.log(`🤖 AI Question: ${question}`);
 
   let response = "🤖 AI Analysis: ";
 
-  // Route question to appropriate AI system
+  // Record the question in knowledge database
+  if (window.aiSystems.knowledgeDatabase) {
+    window.aiSystems.knowledgeDatabase.recordInteraction({
+      timestamp: new Date().toISOString(),
+      type: "question",
+      context: "ai_chat",
+      userInput: question,
+      outcome: "success",
+      learningValue: 0.8,
+    });
+  }
+
+  // Route question to Self-Learning AI first (most comprehensive)
+  if (window.aiSystems.selfLearningAI) {
+    response = window.aiSystems.selfLearningAI.answerQuestion(question);
+    console.log(response);
+    alert(response);
+    return response;
+  }
+
+  // Route question to Knowledge Database
+  if (window.aiSystems.knowledgeDatabase) {
+    window.aiSystems.knowledgeDatabase
+      .answerQuestion(question)
+      .then((answer) => {
+        console.log("📚 Knowledge DB Answer:", answer);
+        alert("📚 Knowledge DB: " + answer);
+      });
+  }
+
+  // Route question to appropriate AI system (fallback)
   if (
     question.toLowerCase().includes("canvas") ||
     question.toLowerCase().includes("movement")
@@ -425,7 +472,18 @@ window.askAI = function (question) {
       const movingCount = window.emergencyAIs.filter(
         (ai) => ai.isMoving,
       ).length;
-      response += `Movement: ${movingCount}/${window.emergencyAIs.length} AIs moving. `;
+      response += `Movement: ${movingCount}/${window.emergencyAIs.length} AIs moving actively with live physics. `;
+    }
+
+    // Add movement analysis from self-learning AI
+    if (window.aiSystems.selfLearningAI) {
+      const movementAnalysis =
+        window.aiSystems.selfLearningAI.getMovementAnalysis();
+      const analysisData = Array.from(movementAnalysis.values());
+      const actuallyMoving = analysisData.filter(
+        (a) => a.isActuallyMoving,
+      ).length;
+      response += `Deep Analysis: ${actuallyMoving}/${analysisData.length} entities showing genuine movement. `;
     }
   }
 
@@ -480,7 +538,7 @@ window.checkAIStatus = function () {
 
 Systems Status:
 - Canvas Manager: ${status.systems.canvasManager}
-- Error Fix AI: ${status.systems.errorFixAI}  
+- Error Fix AI: ${status.systems.errorFixAI}
 - Intent Analysis: ${status.systems.intentAnalysis}
 - Console Monitoring: ${status.systems.consoleMonitoring}
 
@@ -505,6 +563,53 @@ Available Commands:
   return status;
 };
 
+// Initialize Self-Learning AI
+function initializeSelfLearningAI() {
+  console.log("🧠 Initializing Self-Learning AI System...");
+
+  if (window.selfLearningAISystem) {
+    window.selfLearningAISystem
+      .startLearning()
+      .then(() => {
+        window.aiSystems.selfLearningAI = window.selfLearningAISystem;
+        window.aiSystems.status.selfLearning = "active";
+        window.aiSystems.features.selfLearning = true;
+        window.aiSystems.features.reverseMapping = true;
+        console.log("✅ Self-Learning AI System active");
+        updateSystemStatus();
+      })
+      .catch((error) => {
+        console.error("❌ Failed to start Self-Learning AI:", error);
+        window.aiSystems.status.selfLearning = "error";
+      });
+  } else {
+    setTimeout(initializeSelfLearningAI, 1000);
+  }
+}
+
+// Initialize Knowledge Database
+function initializeKnowledgeDatabase() {
+  console.log("📚 Initializing AI Knowledge Database...");
+
+  if (window.aiKnowledgeDatabase) {
+    window.aiKnowledgeDatabase
+      .startSession("user_" + Date.now())
+      .then(() => {
+        window.aiSystems.knowledgeDatabase = window.aiKnowledgeDatabase;
+        window.aiSystems.status.knowledgeDB = "active";
+        window.aiSystems.features.knowledgeStorage = true;
+        console.log("✅ AI Knowledge Database active");
+        updateSystemStatus();
+      })
+      .catch((error) => {
+        console.error("❌ Failed to start Knowledge Database:", error);
+        window.aiSystems.status.knowledgeDB = "error";
+      });
+  } else {
+    setTimeout(initializeKnowledgeDatabase, 1000);
+  }
+}
+
 // Auto-initialize everything
 document.addEventListener("DOMContentLoaded", () => {
   console.log("🚀 Auto-initializing AI Systems...");
@@ -513,6 +618,8 @@ document.addEventListener("DOMContentLoaded", () => {
   setTimeout(initializeAdvancedCanvas, 500);
   setTimeout(initializeErrorFixAI, 1500);
   setTimeout(initializeUserIntentAI, 2500);
+  setTimeout(initializeSelfLearningAI, 3500);
+  setTimeout(initializeKnowledgeDatabase, 4500);
 
   // Set up global status updates
   setInterval(updateSystemStatus, 5000);
@@ -529,7 +636,7 @@ Available Commands:
 The AI systems will automatically:
 1. Create live moving AI entities on canvas
 2. Monitor for errors and apply fixes
-3. Analyze your behavior and conversation style  
+3. Analyze your behavior and conversation style
 4. Provide intelligent responses and suggestions
   `);
 });
