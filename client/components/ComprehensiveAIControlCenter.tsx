@@ -4627,6 +4627,19 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
               Force Init
             </Button>
 
+            <Button
+              onClick={() => {
+                console.log("🧪 Testing canvas render");
+                testCanvasRender();
+              }}
+              variant="destructive"
+              className="w-full"
+              size="sm"
+            >
+              <Eye className="w-4 h-4 mr-2" />
+              Test Canvas
+            </Button>
+
             <div className="p-2 bg-gray-100 rounded text-xs">
               <div className="font-medium">Debug Info:</div>
               <div>Canvas: {canvasRef.current ? "✅ Found" : "❌ Missing"}</div>
