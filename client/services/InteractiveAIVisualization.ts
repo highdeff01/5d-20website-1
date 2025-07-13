@@ -265,6 +265,8 @@ export class InteractiveAIVisualization {
   }
 
   private create3DCanvas(): HTMLCanvasElement {
+    console.log("🎨 Creating AI Visualization Canvas...");
+
     const canvas = document.createElement("canvas");
     canvas.id = "ai-visualization-canvas";
     canvas.width = 1200;
@@ -273,17 +275,60 @@ export class InteractiveAIVisualization {
     canvas.style.top = "20px";
     canvas.style.left = "20px";
     canvas.style.zIndex = "9999";
-    canvas.style.border = "2px solid #00ffff";
+    canvas.style.border = "3px solid #00ffff";
     canvas.style.borderRadius = "12px";
-    canvas.style.background = "rgba(0, 0, 20, 0.9)";
+    canvas.style.background = "rgba(0, 0, 20, 0.95)";
     canvas.style.backdropFilter = "blur(10px)";
+    canvas.style.boxShadow = "0 0 20px rgba(0, 255, 255, 0.5)";
+    canvas.style.display = "block";
 
     document.body.appendChild(canvas);
+    console.log("✅ Canvas added to DOM");
 
     // Create test control panel
     this.createTestControlPanel();
 
+    // Draw immediate test pattern to show canvas is working
+    this.drawInitialTestPattern(canvas);
+
     return canvas;
+  }
+
+  private drawInitialTestPattern(canvas: HTMLCanvasElement): void {
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    console.log("🎨 Drawing initial test pattern...");
+
+    // Clear with dark background
+    ctx.fillStyle = "rgba(0, 0, 40, 1)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    // Draw border
+    ctx.strokeStyle = "#00ffff";
+    ctx.lineWidth = 4;
+    ctx.strokeRect(10, 10, canvas.width - 20, canvas.height - 20);
+
+    // Draw center text
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "36px Arial";
+    ctx.textAlign = "center";
+    ctx.fillText(
+      "AI VISUALIZATION SYSTEM",
+      canvas.width / 2,
+      canvas.height / 2,
+    );
+
+    // Draw subtitle
+    ctx.font = "18px Arial";
+    ctx.fillStyle = "#00ffff";
+    ctx.fillText(
+      "Click 'CREATE AIs' button to start",
+      canvas.width / 2,
+      canvas.height / 2 + 50,
+    );
+
+    console.log("✅ Initial test pattern drawn");
   }
 
   private createTestControlPanel(): void {
