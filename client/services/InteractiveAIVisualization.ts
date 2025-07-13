@@ -3877,7 +3877,9 @@ export const interactiveAIVisualization = new InteractiveAIVisualization();
     ctx.fillText("CANVAS TEST SUCCESS", canvas.width / 2, canvas.height / 2);
     alert("✅ Canvas test complete! Should show red background.");
   }
-})(window as any).makeAIs = function () {
+};
+
+(window as any).makeAIs = function () {
   console.log("🤖 MAKE AIs FUNCTION CALLED");
   alert("🤖 Creating AIs...");
 
