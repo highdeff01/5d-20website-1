@@ -296,7 +296,7 @@ export class ValidationService {
     const issues: ValidationIssue[] = [];
     let score = 100;
 
-    const db = DatabaseService.getInstance();
+    const db = DatabaseService; // DatabaseService is already an instance
     const user = await db.getUserById(userId);
 
     if (!user) {
@@ -592,7 +592,7 @@ export class ValidationService {
     const issues: ValidationIssue[] = [];
     let score = 100;
 
-    const db = DatabaseService.getInstance();
+    const db = DatabaseService; // DatabaseService is already an instance
 
     // Check for existing email
     const existingEmailUser = await db.getUserByEmail(userData.email);
