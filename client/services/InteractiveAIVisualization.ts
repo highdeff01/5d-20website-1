@@ -411,7 +411,7 @@ export class InteractiveAIVisualization {
       <div id="viz-debug-info" style="font-size: 9px; color: #88ffff; border-top: 1px solid #004444; padding-top: 4px; background: rgba(0,0,0,0.5); border-radius: 3px; padding: 4px;">
         <div>🎯 Canvas: <span id="canvas-status">❌</span> | AIs: <span id="ai-count">0</span> | Render: <span id="render-status">❌</span></div>
         <div>🎥 View: <span id="current-view">3D</span> | 📷 Camera: <span id="camera-mode">FREE</span> | 🔥 FPS: <span id="fps-counter">0</span></div>
-        <div>🎯 Mouse: <span id="mouse-pos">0,0</span> | 🎮 Zoom: <span id="current-zoom">1.0x</span></div>
+        <div>���� Mouse: <span id="mouse-pos">0,0</span> | 🎮 Zoom: <span id="current-zoom">1.0x</span></div>
       </div>
     `;
 
@@ -972,31 +972,62 @@ export class InteractiveAIVisualization {
   }
 
   private testCanvasRender(): void {
-    console.log("🧪 Testing AI Visualization Canvas Render");
+    console.log("🧪 TESTING AI VISUALIZATION CANVAS!");
+    alert("🧪 TEST BUTTON CLICKED! Check canvas for red background...");
+
     if (!this.context3D) {
       console.error("❌ No canvas context available");
+      alert("❌ ERROR: No canvas context available!");
       return;
     }
 
-    // Clear canvas
+    // Flash the button to show it was clicked
+    const testBtn = document.getElementById("test-canvas-viz");
+    if (testBtn) {
+      testBtn.style.background = "#ffffff";
+      testBtn.style.color = "#000000";
+      setTimeout(() => {
+        testBtn.style.background = "#ff0000";
+        testBtn.style.color = "#ffffff";
+      }, 200);
+    }
+
+    // Clear canvas with bright red
     this.context3D.fillStyle = "#ff0000";
     this.context3D.fillRect(0, 0, this.canvas3D.width, this.canvas3D.height);
 
-    // Draw test pattern
+    // Draw large test text
     this.context3D.fillStyle = "#ffffff";
     this.context3D.font = "48px Arial";
-    this.context3D.fillText("TEST RENDER - CANVAS WORKING", 200, 400);
+    this.context3D.textAlign = "center";
+    this.context3D.fillText(
+      "🧪 TEST RENDER SUCCESS",
+      this.canvas3D.width / 2,
+      this.canvas3D.height / 2,
+    );
+
+    this.context3D.font = "24px Arial";
+    this.context3D.fillText(
+      "Canvas is working properly!",
+      this.canvas3D.width / 2,
+      this.canvas3D.height / 2 + 60,
+    );
 
     // Draw test shapes
     this.context3D.fillStyle = "#00ff00";
     this.context3D.fillRect(100, 100, 100, 100);
-
     this.context3D.fillStyle = "#0000ff";
     this.context3D.beginPath();
-    this.context3D.arc(300, 300, 50, 0, 2 * Math.PI);
+    this.context3D.arc(400, 300, 50, 0, 2 * Math.PI);
+    this.context3D.fill();
+    this.context3D.fillStyle = "#ffff00";
+    this.context3D.beginPath();
+    this.context3D.arc(800, 300, 50, 0, 2 * Math.PI);
     this.context3D.fill();
 
-    console.log("✅ Test render complete");
+    console.log(
+      "✅ TEST RENDER COMPLETE - Red background with white text should be visible",
+    );
     this.updateDebugInfo();
   }
 
