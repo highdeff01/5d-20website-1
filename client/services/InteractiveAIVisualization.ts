@@ -1646,6 +1646,7 @@ export class InteractiveAIVisualization {
     this.renderObservationPoints();
 
     // Render AI entities
+    console.log(`🎨 Rendering ${this.state.ai_entities.size} AI entities`);
     this.state.ai_entities.forEach((entity) => {
       this.renderAIEntity(entity);
     });
