@@ -1443,6 +1443,202 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
     </div>
   );
 
+  const renderGoalsTasksTab = () => (
+    <div className="space-y-6">
+      {/* User Message Input */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <Bot className="w-5 h-5" />
+            AI Task Commander
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div className="flex gap-2">
+            <Input
+              value={userMessage}
+              onChange={(e) => setUserMessage(e.target.value)}
+              placeholder="Describe a task or goal for the AI network to accomplish..."
+              onKeyPress={(e) => e.key === "Enter" && sendUserMessage()}
+              className="flex-1"
+            />
+            <Button onClick={sendUserMessage} disabled={!userMessage.trim()}>
+              <Sparkles className="w-4 h-4 mr-2" />
+              Send Task
+            </Button>
+          </div>
+          <p className="text-sm text-gray-600">
+            Give commands to the AI network. They'll coordinate using 5D
+            consciousness to accomplish your goals.
+          </p>
+        </CardContent>
+      </Card>
+
+      {/* Chat History */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Activity className="w-5 h-5" />
+              AI Communication Log
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-3 max-h-60 overflow-y-auto">
+              {chatHistory.length === 0 ? (
+                <p className="text-gray-500 text-center py-4">
+                  No messages yet. Send a task to get started!
+                </p>
+              ) : (
+                chatHistory.map((msg) => (
+                  <div
+                    key={msg.id}
+                    className={`p-3 rounded-lg ${
+                      msg.type === "user"
+                        ? "bg-blue-100 border-l-4 border-blue-500"
+                        : "bg-green-100 border-l-4 border-green-500"
+                    }`}
+                  >
+                    <div className="flex justify-between items-start mb-1">
+                      <Badge
+                        variant={msg.type === "user" ? "default" : "secondary"}
+                      >
+                        {msg.type === "user" ? "You" : "AI Network"}
+                      </Badge>
+                      <span className="text-xs text-gray-500">
+                        {new Date(msg.timestamp).toLocaleTimeString()}
+                      </span>
+                    </div>
+                    <p className="text-sm">{msg.content}</p>
+                  </div>
+                ))
+              )}
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Active Tasks */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <CheckCircle className="w-5 h-5" />
+              Active AI Tasks
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-3 max-h-60 overflow-y-auto">
+              {aiTasks.length === 0 ? (
+                <p className="text-gray-500 text-center py-4">
+                  No active tasks
+                </p>
+              ) : (
+                aiTasks.slice(0, 10).map((task) => (
+                  <div key={task.id} className="border rounded-lg p-3">
+                    <div className="flex justify-between items-start mb-2">
+                      <h4 className="font-medium text-sm">{task.title}</h4>
+                      <Badge
+                        variant={
+                          task.status === "completed"
+                            ? "default"
+                            : task.status === "processing"
+                              ? "secondary"
+                              : "outline"
+                        }
+                      >
+                        {task.status}
+                      </Badge>
+                    </div>
+                    <p className="text-xs text-gray-600 mb-2">
+                      {task.description}
+                    </p>
+                    <div className="flex justify-between items-center text-xs">
+                      <span>Assigned AIs: {task.assignedAIs?.length || 0}</span>
+                      <span>Progress: {task.progress}%</span>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-1.5 mt-1">
+                      <div
+                        className="bg-blue-600 h-1.5 rounded-full transition-all duration-300"
+                        style={{ width: `${task.progress}%` }}
+                      ></div>
+                    </div>
+                  </div>
+                ))
+              )}
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+
+      {/* Goals Management */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <Target className="w-5 h-5" />
+            System Goals
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {activeGoals.length === 0 ? (
+              <div className="col-span-full text-center py-8">
+                <p className="text-gray-500 mb-4">No active goals set</p>
+                <Button
+                  onClick={() =>
+                    createNewGoal({
+                      title: "Increase Task Completion",
+                      description:
+                        "Optimize AI network for better task completion rates",
+                      metric: "task_completion",
+                      value: 95,
+                    })
+                  }
+                  variant="outline"
+                >
+                  <Plus className="w-4 h-4 mr-2" />
+                  Create Sample Goal
+                </Button>
+              </div>
+            ) : (
+              activeGoals.map((goal) => (
+                <div key={goal.id} className="border rounded-lg p-4">
+                  <h4 className="font-medium mb-2">{goal.title}</h4>
+                  <p className="text-sm text-gray-600 mb-3">
+                    {goal.description}
+                  </p>
+                  <div className="space-y-2">
+                    <div className="flex justify-between text-sm">
+                      <span>Target:</span>
+                      <span>{goal.targetValue}%</span>
+                    </div>
+                    <div className="flex justify-between text-sm">
+                      <span>Current:</span>
+                      <span>{goal.currentValue}%</span>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-2">
+                      <div
+                        className="bg-green-600 h-2 rounded-full transition-all duration-300"
+                        style={{
+                          width: `${(goal.currentValue / goal.targetValue) * 100}%`,
+                        }}
+                      ></div>
+                    </div>
+                    <Badge
+                      variant={
+                        goal.status === "active" ? "default" : "secondary"
+                      }
+                    >
+                      {goal.status}
+                    </Badge>
+                  </div>
+                </div>
+              ))
+            )}
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+
   const renderMapTab = () => (
     <div className="space-y-4">
       <div className="flex justify-between items-center">
