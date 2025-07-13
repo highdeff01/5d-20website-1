@@ -159,6 +159,12 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
   const [showDebuggingLayer, setShowDebuggingLayer] = useState(true);
   const [emotionSensitivity, setEmotionSensitivity] = useState(0.7);
   const [habitThreshold, setHabitThreshold] = useState(5);
+  const [diagnosticLogs, setDiagnosticLogs] = useState<any[]>([]);
+  const [autoRepairEnabled, setAutoRepairEnabled] = useState(true);
+  const [showDiagnosticLogs, setShowDiagnosticLogs] = useState(false);
+  const [autoRepairHistory, setAutoRepairHistory] = useState<any[]>([]);
+  const [systemErrors, setSystemErrors] = useState<any[]>([]);
+  const [performanceAlerts, setPerformanceAlerts] = useState<any[]>([]);
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
