@@ -111,6 +111,10 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
   const [mapView, setMapView] = useState<"2d" | "3d" | "5d">("3d");
   const [realTimeUpdates, setRealTimeUpdates] = useState(true);
   const [commandHistory, setCommandHistory] = useState<any[]>([]);
+  const [userMessage, setUserMessage] = useState<string>("");
+  const [activeGoals, setActiveGoals] = useState<any[]>([]);
+  const [aiTasks, setAITasks] = useState<any[]>([]);
+  const [chatHistory, setChatHistory] = useState<any[]>([]);
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
