@@ -5090,6 +5090,7 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
           {activeTab === "map" && renderMapTab()}
           {activeTab === "goals" && renderGoalsTasksTab()}
           {activeTab === "console" && <ConsoleMonitorTab />}
+          {activeTab === "diagnostics" && <AIDiagnosticConsole />}
           {activeTab === "detection" && renderAdvancedDetectionTab()}
           {activeTab === "commands" && renderCommandsTab()}
           {activeTab === "concurrency" && renderConcurrencyTab()}
