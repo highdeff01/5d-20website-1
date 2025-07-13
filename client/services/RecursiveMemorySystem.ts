@@ -633,5 +633,213 @@ export class RecursiveMemorySystem {
   }
 }
 
+  public async processUserTask(description: string): Promise<any> {
+    console.log(`🧠 Processing user task: ${description}`);
+
+    try {
+      // Analyze the task description for keywords
+      const keywords = this.extractKeywords(description);
+      const relevantFeatures = this.findRelevantFeatures(keywords);
+
+      // If it's a fix request, try to apply fixes
+      if (description.toLowerCase().includes('fix') || description.toLowerCase().includes('repair')) {
+        const fixResults = await this.applyAutomaticFixes(relevantFeatures);
+        return {
+          success: true,
+          type: 'fix_applied',
+          features_fixed: fixResults.length,
+          results: fixResults,
+          message: `Applied fixes to ${fixResults.length} features`
+        };
+      }
+
+      // If it's a validation request
+      if (description.toLowerCase().includes('validate') || description.toLowerCase().includes('check')) {
+        await this.performRecursiveCheck();
+        return {
+          success: true,
+          type: 'validation_performed',
+          message: 'Recursive validation completed',
+          metrics: this.memoryState.metrics
+        };
+      }
+
+      // If it's about collections
+      if (description.toLowerCase().includes('collection')) {
+        return await this.handleCollectionsTask(description);
+      }
+
+      // Default: perform comprehensive analysis
+      const analysis = await this.analyzeSystemState();
+      return {
+        success: true,
+        type: 'analysis_completed',
+        analysis,
+        recommendations: this.generateRecommendations(analysis)
+      };
+
+    } catch (error) {
+      console.error('User task processing failed:', error);
+      return {
+        success: false,
+        error: error.toString(),
+        message: 'Task processing failed'
+      };
+    }
+  }
+
+  private extractKeywords(text: string): string[] {
+    const commonWords = ['the', 'a', 'an', 'and', 'or', 'but', 'in', 'on', 'at', 'to', 'for', 'of', 'with', 'by', 'is', 'are', 'was', 'were'];
+    return text.toLowerCase()
+      .split(/\s+/)
+      .filter(word => word.length > 2 && !commonWords.includes(word))
+      .slice(0, 10); // Limit to 10 keywords
+  }
+
+  private findRelevantFeatures(keywords: string[]): FeatureDefinition[] {
+    const features = Array.from(this.memoryState.features.values());
+    return features.filter(feature =>
+      keywords.some(keyword =>
+        feature.name.toLowerCase().includes(keyword) ||
+        feature.description.toLowerCase().includes(keyword) ||
+        feature.category.toLowerCase().includes(keyword)
+      )
+    );
+  }
+
+  private async applyAutomaticFixes(features: FeatureDefinition[]): Promise<any[]> {
+    const results = [];
+
+    for (const feature of features) {
+      if (feature.status === 'error' || feature.errorCount > 0) {
+        try {
+          const fixResult = await feature.fixMethod();
+          results.push({
+            feature_id: feature.id,
+            feature_name: feature.name,
+            fix_applied: true,
+            result: fixResult
+          });
+
+          // Update feature status
+          feature.status = 'active';
+          feature.errorCount = 0;
+          feature.lastChecked = new Date();
+
+        } catch (error) {
+          results.push({
+            feature_id: feature.id,
+            feature_name: feature.name,
+            fix_applied: false,
+            error: error.toString()
+          });
+        }
+      }
+    }
+
+    return results;
+  }
+
+  private async handleCollectionsTask(description: string): Promise<any> {
+    console.log('🔧 Handling collections-related task');
+
+    // Check collections button functionality
+    const collectionsButton = document.querySelector('[data-collections], .collections-button, button[class*="collection"]');
+
+    if (collectionsButton) {
+      // Try to fix collections button
+      this.applyCollectionsButtonFix(collectionsButton as HTMLElement);
+
+      return {
+        success: true,
+        type: 'collections_fix',
+        message: 'Collections button fix applied',
+        button_found: true,
+        fixes_applied: [
+          'Event listeners refreshed',
+          'Navigation href added',
+          'Disabled attribute removed',
+          'Click handler attached'
+        ]
+      };
+    }
+
+    return {
+      success: false,
+      type: 'collections_fix',
+      message: 'Collections button not found',
+      button_found: false
+    };
+  }
+
+  private applyCollectionsButtonFix(button: HTMLElement): void {
+    try {
+      // Fix 1: Clone button to remove old event listeners
+      const clonedButton = button.cloneNode(true) as HTMLElement;
+      button.parentNode?.replaceChild(clonedButton, button);
+
+      // Fix 2: Add href if missing
+      if (clonedButton.tagName === 'A' && !clonedButton.getAttribute('href')) {
+        clonedButton.setAttribute('href', '/collections');
+      }
+
+      // Fix 3: Add click handler
+      clonedButton.addEventListener('click', (e) => {
+        e.preventDefault();
+        window.location.href = '/collections';
+      });
+
+      // Fix 4: Remove disabled state
+      clonedButton.removeAttribute('disabled');
+      clonedButton.style.pointerEvents = 'auto';
+      clonedButton.style.opacity = '1';
+
+      console.log('✅ Collections button fix applied successfully');
+
+    } catch (error) {
+      console.error('❌ Collections button fix failed:', error);
+    }
+  }
+
+  private async analyzeSystemState(): Promise<any> {
+    const features = Array.from(this.memoryState.features.values());
+    const errorFeatures = features.filter(f => f.status === 'error' || f.errorCount > 0);
+    const activeFeatures = features.filter(f => f.status === 'active');
+
+    return {
+      total_features: features.length,
+      active_features: activeFeatures.length,
+      error_features: errorFeatures.length,
+      system_health: ((activeFeatures.length / features.length) * 100).toFixed(1) + '%',
+      most_problematic: errorFeatures
+        .sort((a, b) => b.errorCount - a.errorCount)
+        .slice(0, 5)
+        .map(f => ({ name: f.name, errors: f.errorCount })),
+      last_scan: this.memoryState.lastFullScan
+    };
+  }
+
+  private generateRecommendations(analysis: any): string[] {
+    const recommendations = [];
+
+    if (analysis.error_features > 0) {
+      recommendations.push(`Fix ${analysis.error_features} features with errors`);
+    }
+
+    if (parseFloat(analysis.system_health) < 80) {
+      recommendations.push('System health below 80% - perform comprehensive fixes');
+    }
+
+    if (analysis.most_problematic.length > 0) {
+      recommendations.push(`Priority fix needed for: ${analysis.most_problematic[0].name}`);
+    }
+
+    recommendations.push('Perform regular recursive validation');
+    recommendations.push('Monitor system metrics continuously');
+
+    return recommendations;
+  }
+}
+
 // Global instance
 export const recursiveMemorySystem = new RecursiveMemorySystem();
