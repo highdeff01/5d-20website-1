@@ -1765,6 +1765,10 @@ export class InteractiveAIVisualization {
     const ctx = this.context3D;
     const screenPos = this.worldToScreen(entity.position_3d);
 
+    console.log(
+      `🎨 Rendering AI ${entity.id} at world(${entity.position_3d.x}, ${entity.position_3d.y}) -> screen(${screenPos.x}, ${screenPos.y})`,
+    );
+
     // Render AI shape
     this.renderAIShape(entity, screenPos);
 
