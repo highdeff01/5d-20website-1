@@ -1834,7 +1834,7 @@ export class InteractiveAIVisualization {
     this.renderObservationPoints();
 
     // Render AI entities
-    console.log(`🎨 Rendering ${this.state.ai_entities.size} AI entities`);
+    console.log(`��� Rendering ${this.state.ai_entities.size} AI entities`);
     this.state.ai_entities.forEach((entity) => {
       this.renderAIEntity(entity);
     });
@@ -3710,3 +3710,37 @@ export const interactiveAIVisualization = new InteractiveAIVisualization();
 
 // Make available globally
 (window as any).interactiveAIVisualization = interactiveAIVisualization;
+
+// Global debugging functions
+(window as any).testAICanvas = () => {
+  console.log("🧪 GLOBAL TEST FUNCTION CALLED");
+  alert("🧪 Global test function called! Checking canvas...");
+
+  const canvas = document.getElementById("ai-visualization-canvas");
+  if (canvas) {
+    console.log("✅ Canvas found in DOM");
+    alert("✅ Canvas found! It should be visible in top-left corner");
+
+    // Make it flash to show where it is
+    canvas.style.border = "5px solid #ff0000";
+    setTimeout(() => {
+      canvas.style.border = "3px solid #00ffff";
+    }, 1000);
+
+    // Test render
+    interactiveAIVisualization.testCanvasRender();
+  } else {
+    console.error("❌ Canvas not found in DOM");
+    alert("❌ Canvas not found in DOM!");
+  }
+};
+
+(window as any).createAIs = () => {
+  console.log("🤖 GLOBAL CREATE AIs FUNCTION CALLED");
+  alert("🤖 Global create AIs function called!");
+  interactiveAIVisualization.createTestAIEntities();
+};
+
+console.log("🎮 Global functions available: testAICanvas() and createAIs()");
+console.log("🎮 Type 'testAICanvas()' in console to test the canvas");
+console.log("🎮 Type 'createAIs()' in console to create AI entities");
