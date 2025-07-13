@@ -351,7 +351,7 @@ export class InteractiveAIVisualization {
 
     document.body.appendChild(controlPanel);
 
-    // Add event listeners
+    // Add event listeners for test controls
     const testButton = document.getElementById("test-canvas-viz");
     const createButton = document.getElementById("create-test-ais");
     const clearButton = document.getElementById("clear-canvas-viz");
@@ -365,6 +365,51 @@ export class InteractiveAIVisualization {
     if (clearButton) {
       clearButton.addEventListener("click", () => this.clearCanvas());
     }
+
+    // Add event listeners for view mode controls
+    document
+      .getElementById("view-3d")
+      ?.addEventListener("click", () => this.setViewMode("3d"));
+    document
+      .getElementById("view-5d")
+      ?.addEventListener("click", () => this.setViewMode("5d"));
+    document
+      .getElementById("view-overlay")
+      ?.addEventListener("click", () => this.setViewMode("overlay"));
+    document
+      .getElementById("view-height")
+      ?.addEventListener("click", () => this.setViewMode("height_perspective"));
+
+    // Add event listeners for camera controls
+    document
+      .getElementById("camera-orbit")
+      ?.addEventListener("click", () => this.setCameraMode("orbit"));
+    document
+      .getElementById("camera-follow")
+      ?.addEventListener("click", () => this.setCameraMode("follow"));
+    document
+      .getElementById("camera-free")
+      ?.addEventListener("click", () => this.setCameraMode("free"));
+    document
+      .getElementById("camera-reset")
+      ?.addEventListener("click", () => this.resetCamera());
+
+    // Add event listeners for toggle controls
+    document
+      .getElementById("toggle-grid")
+      ?.addEventListener("click", () => this.toggleGrid());
+    document
+      .getElementById("toggle-trails")
+      ?.addEventListener("click", () => this.toggleTrails());
+    document
+      .getElementById("toggle-glow")
+      ?.addEventListener("click", () => this.toggleGlow());
+    document
+      .getElementById("toggle-connections")
+      ?.addEventListener("click", () => this.toggleConnections());
+    document
+      .getElementById("toggle-labels")
+      ?.addEventListener("click", () => this.toggleLabels());
 
     // Update debug info
     this.updateDebugInfo();
