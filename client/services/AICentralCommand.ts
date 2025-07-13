@@ -156,7 +156,7 @@ class AICentralCommand {
 
   public stopSystem(): void {
     if (!this.isRunning) {
-      console.log("🎯 System already stopped");
+      console.log("��� System already stopped");
       return;
     }
 
@@ -2712,3 +2712,4 @@ Object.getOwnPropertyNames(centralCommandInstance).forEach((name) => {
 
 export default compatibilityWrapper;
 export { AICentralCommand };
+export const aiCentralCommand = centralCommandInstance;
