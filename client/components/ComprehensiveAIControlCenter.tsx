@@ -1764,18 +1764,73 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
     updateMapVisualization();
   };
 
+  const testCanvasRender = () => {
+    const canvas = canvasRef.current;
+    if (!canvas) {
+      addDiagnosticLog(
+        "test_render_fail",
+        "Canvas not found for test render",
+        "error",
+      );
+      return;
+    }
+
+    const ctx = canvas.getContext("2d");
+    if (!ctx) {
+      addDiagnosticLog(
+        "test_render_context_fail",
+        "Canvas context not found for test render",
+        "error",
+      );
+      return;
+    }
+
+    // Simple test render
+    ctx.fillStyle = "#FF0000";
+    ctx.fillRect(0, 0, 800, 600);
+
+    ctx.fillStyle = "#FFFFFF";
+    ctx.font = "24px Arial";
+    ctx.fillText("TEST RENDER - CANVAS WORKING", 200, 300);
+
+    ctx.fillStyle = "#00FF00";
+    ctx.fillRect(100, 100, 100, 100);
+
+    addDiagnosticLog(
+      "test_render_success",
+      "Test render completed - you should see red background with white text",
+      "success",
+    );
+  };
+
   const updateMapVisualization = () => {
     const canvas = canvasRef.current;
     if (!canvas) {
       console.warn("⚠️ Canvas not available for map update");
+      addDiagnosticLog(
+        "map_update_no_canvas",
+        "Canvas not available for map update",
+        "warning",
+      );
       return;
     }
 
     const ctx = canvas.getContext("2d");
     if (!ctx) {
       console.warn("⚠️ Canvas context not available for map update");
+      addDiagnosticLog(
+        "map_update_no_context",
+        "Canvas context not available for map update",
+        "warning",
+      );
       return;
     }
+
+    addDiagnosticLog(
+      "map_update_start",
+      `Starting map update with ${aiEntities.length} AIs`,
+      "info",
+    );
 
     try {
       // Clear canvas with dimensional background
