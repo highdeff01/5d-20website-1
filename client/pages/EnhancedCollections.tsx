@@ -47,6 +47,7 @@ import {
   Command,
   Globe,
   Database,
+  HardDrive,
   Cpu,
   Network,
   AlertTriangle,
