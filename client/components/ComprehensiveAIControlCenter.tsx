@@ -1916,6 +1916,7 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
         {activeTab === "overview" && renderOverviewTab()}
         {activeTab === "settings" && renderSettingsTab()}
         {activeTab === "map" && renderMapTab()}
+        {activeTab === "goals" && renderGoalsTasksTab()}
         {activeTab === "commands" && renderCommandsTab()}
         {activeTab === "concurrency" && renderConcurrencyTab()}
         {activeTab === "monitoring" && renderMonitoringTab()}
