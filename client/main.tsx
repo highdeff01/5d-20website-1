@@ -94,9 +94,29 @@ import "./services/EnhancedScreenshotService"; // Initialize Enhanced Screenshot
 // Load simple AI canvas
 import "./simple-ai-canvas.js"; // Simple AI Visualization Canvas
 
+// Initialize Console Log Monitoring
+import ConsoleLogMonitoringService from "./services/ConsoleLogMonitoringService";
+import "./console-monitor-globals.js";
+
 // Auto-initialize services
 AdminAccountService; // This will create the head admin account
 LiveAIOfferMonitoring; // This will start the live monitoring
+
+// Initialize Console Log Monitoring
+if (typeof window !== "undefined") {
+  window.ConsoleLogMonitoringService = ConsoleLogMonitoringService;
+
+  // Start console monitoring
+  const consoleMonitor = ConsoleLogMonitoringService.getInstance();
+  consoleMonitor
+    .startMonitoring()
+    .then(() => {
+      console.log("🔍 Console Log Monitoring initialized");
+    })
+    .catch((error) => {
+      console.error("❌ Failed to initialize console monitoring:", error);
+    });
+}
 
 const queryClient = new QueryClient();
 
