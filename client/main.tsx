@@ -82,6 +82,7 @@ import "./services/AIFixStatusManager"; // Initialize AI Fix Status Manager
 import "./services/AITaskDatabase"; // Initialize AI Task Database
 import "./services/AICoordinationEngine"; // Initialize AI Coordination Engine
 import "./services/AICentralCommand"; // Initialize AI Central Command with main AI controller
+import "./services/InteractiveAIVisualization"; // Initialize Interactive AI Visualization Canvas
 import "./services/UserInteractionTracker"; // Initialize User Interaction Tracker
 import "./services/AccountFeaturesMapper"; // Initialize Account Features Mapper
 import "./services/StrategyExecutionMonitor"; // Initialize Strategy Execution Monitor AI
