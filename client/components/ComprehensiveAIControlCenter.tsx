@@ -43,6 +43,7 @@ import {
   Globe,
   Bot,
   Sparkles,
+  Plus,
 } from "lucide-react";
 import { aiCentralCommand } from "../services/AICentralCommand";
 import { enhanced5DSystem } from "../services/Enhanced5DSystem";
