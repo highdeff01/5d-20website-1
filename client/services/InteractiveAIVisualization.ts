@@ -3817,7 +3817,23 @@ export const interactiveAIVisualization = new InteractiveAIVisualization();
     ctx.fillText("CANVAS TEST SUCCESS", canvas.width / 2, canvas.height / 2);
     alert("✅ Canvas test complete! Should show red background.");
   }
-};
+
+  // Validation utility to prevent non-finite values in canvas operations
+  private validatePosition(pos: any): Position3D {
+    return {
+      x: isFinite(pos.x) ? pos.x : 0,
+      y: isFinite(pos.y) ? pos.y : 0,
+      z: isFinite(pos.z) ? pos.z : 0,
+    };
+  }
+
+  private validateNumber(value: number, fallback: number = 0, min?: number, max?: number): number {
+    let result = isFinite(value) ? value : fallback;
+    if (min !== undefined) result = Math.max(min, result);
+    if (max !== undefined) result = Math.min(max, result);
+    return result;
+  }
+}
 
 (window as any).makeAIs = function () {
   console.log("🤖 MAKE AIs FUNCTION CALLED");
