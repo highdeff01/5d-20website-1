@@ -730,26 +730,131 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
 
       if (clickedEntity) {
         setSelectedAI(clickedEntity.id);
+        setSelectedAIData({
+          ...clickedEntity,
+          dataHolding: `Data Structures: ${clickedEntity.task_queue}`,
+          temporalStatus: `Active for ${Math.floor(Math.random() * 1000)}ms`,
+          magneticField: `Influenced by ${magneticFields.length} fields`,
+        });
         console.log("🎯 Selected AI:", clickedEntity.name);
       } else {
-        // Create new AI entity at click location
-        const newAI: AIEntity = {
-          id: `ai_${Date.now()}`,
-          name: `AI-${aiEntities.length + 1}`,
-          type: "assistant",
-          position: { x: scaledX, y: scaledY, z: 0 },
-          status: "active",
-          consciousness_level: Math.random() * 100,
-          task_queue: Math.floor(Math.random() * 5),
-          specialization: ["general"],
-          avatar_color: `hsl(${Math.random() * 360}, 70%, 50%)`,
-          processing_threads: Math.floor(Math.random() * 8) + 1,
-          concurrency_factor: Math.random() * 2 + 0.5,
-        };
-        setAIEntities((prev) => [...prev, newAI]);
-        console.log("✨ Created new AI at click location");
+        // Check if click hit any gateways
+        const clickedGateway = gateways.find((gateway) => {
+          const distance = Math.sqrt(
+            Math.pow(gateway.x - scaledX, 2) + Math.pow(gateway.y - scaledY, 2),
+          );
+          return distance < gateway.size;
+        });
+
+        if (clickedGateway) {
+          console.log("🌀 Gateway accessed:", clickedGateway.type);
+          // Trigger gateway dive animation
+          triggerGatewayDive(clickedGateway);
+        } else {
+          // Create new AI entity at click location
+          const newAI: AIEntity = {
+            id: `ai_${Date.now()}`,
+            name: `AI-${aiEntities.length + 1}`,
+            type: "assistant",
+            position: { x: scaledX, y: scaledY, z: 0 },
+            status: "active",
+            consciousness_level: Math.random() * 100,
+            task_queue: Math.floor(Math.random() * 5),
+            specialization: ["general"],
+            avatar_color: `hsl(${Math.random() * 360}, 70%, 50%)`,
+            processing_threads: Math.floor(Math.random() * 8) + 1,
+            concurrency_factor: Math.random() * 2 + 0.5,
+          };
+          setAIEntities((prev) => [...prev, newAI]);
+          console.log("✨ Created new AI at click location");
+        }
       }
     }, 200); // 200ms debounce
+  };
+
+  const handleCanvasMouseDown = (
+    event: React.MouseEvent<HTMLCanvasElement>,
+  ) => {
+    const rect = event.currentTarget.getBoundingClientRect();
+    setDragStart({
+      x: event.clientX - rect.left,
+      y: event.clientY - rect.top,
+    });
+  };
+
+  const handleCanvasMouseMove = (
+    event: React.MouseEvent<HTMLCanvasElement>,
+  ) => {
+    if (!dragStart) return;
+
+    const rect = event.currentTarget.getBoundingClientRect();
+    const currentX = event.clientX - rect.left;
+    const currentY = event.clientY - rect.top;
+
+    const deltaX = currentX - dragStart.x;
+    const deltaY = currentY - dragStart.y;
+
+    // Update camera rotation for 3D/5D views
+    if (mapView !== "2d") {
+      setCameraRotation((prev) => ({
+        x: Math.max(-180, Math.min(180, prev.x + deltaY * 0.5)),
+        y: Math.max(-180, Math.min(180, prev.y + deltaX * 0.5)),
+        z: prev.z,
+      }));
+    }
+
+    setDragStart({ x: currentX, y: currentY });
+  };
+
+  const handleCanvasMouseUp = () => {
+    setDragStart(null);
+  };
+
+  const handleCanvasWheel = (event: React.WheelEvent<HTMLCanvasElement>) => {
+    event.preventDefault();
+    const zoomDelta = event.deltaY > 0 ? -10 : 10;
+
+    setCameraRotation((prev) => ({
+      ...prev,
+      z: Math.max(-100, Math.min(100, prev.z + zoomDelta)),
+    }));
+  };
+
+  const triggerGatewayDive = (gateway: any) => {
+    console.log(`🏊‍♂️ Diving into ${gateway.type}...`);
+
+    // Create dive animation effect
+    const diveEffect = {
+      id: `dive_${Date.now()}`,
+      gateway: gateway,
+      startTime: Date.now(),
+      duration: 2000,
+    };
+
+    // Simulate getting commands from data center
+    if (gateway.type === "data_center") {
+      const commands = [
+        "Analyze user patterns",
+        "Optimize processing threads",
+        "Coordinate with other AIs",
+        "Update consciousness level",
+        "Process pending tasks",
+      ];
+
+      const newTask = {
+        id: `task_${Date.now()}`,
+        title: commands[Math.floor(Math.random() * commands.length)],
+        description: `Retrieved from ${gateway.id} data center`,
+        priority: "high",
+        status: "pending",
+        assignedAIs: [],
+        createdAt: new Date(),
+        progress: 0,
+      };
+
+      setAITasks((prev) => [newTask, ...prev]);
+      console.log("💾 Retrieved new task from data center:", newTask.title);
+    }
   };
 
   const initializeMapVisualization = () => {
