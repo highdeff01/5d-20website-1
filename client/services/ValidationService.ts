@@ -213,7 +213,7 @@ export class ValidationService {
     const issues: ValidationIssue[] = [];
     let score = 100;
 
-    const db = DatabaseService.getInstance();
+    const db = DatabaseService; // DatabaseService is already an instance
     const user = await db.getUserById(userId);
 
     if (!user) {
