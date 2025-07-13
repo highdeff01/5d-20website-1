@@ -387,6 +387,39 @@ export class InteractiveAIVisualization {
       clearButton.addEventListener("click", () => this.clearCanvas());
     }
 
+    // Add movement control
+    document
+      .getElementById("start-movement")
+      ?.addEventListener("click", () => this.startAIMovement());
+
+    // Add live slider controls
+    document
+      .getElementById("zoom-slider")
+      ?.addEventListener("input", (e) =>
+        this.handleZoomChange((e.target as HTMLInputElement).value),
+      );
+    document
+      .getElementById("speed-slider")
+      ?.addEventListener("input", (e) =>
+        this.handleSpeedChange((e.target as HTMLInputElement).value),
+      );
+    document
+      .getElementById("rotation-x")
+      ?.addEventListener("input", (e) =>
+        this.handleRotationX((e.target as HTMLInputElement).value),
+      );
+    document
+      .getElementById("rotation-y")
+      ?.addEventListener("input", (e) =>
+        this.handleRotationY((e.target as HTMLInputElement).value),
+      );
+
+    // Add mouse tracking for canvas
+    this.canvas3D.addEventListener("mousemove", (e) =>
+      this.updateMousePosition(e),
+    );
+    this.canvas3D.addEventListener("wheel", (e) => this.handleMouseWheel(e));
+
     // Add event listeners for view mode controls
     document
       .getElementById("view-3d")
