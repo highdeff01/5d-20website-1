@@ -3406,14 +3406,18 @@ export class InteractiveAIVisualization {
 
     const ctx = this.context3D;
 
-    // Draw consciousness field overlay
+    // Draw consciousness field overlay with validated values
+    const centerX = this.validateNumber(this.canvas3D.width / 2, 400);
+    const centerY = this.validateNumber(this.canvas3D.height / 2, 300);
+    const radius = this.validateNumber(this.canvas3D.width / 2, 200, 1, 1000);
+
     const gradient = ctx.createRadialGradient(
-      this.canvas3D.width / 2,
-      this.canvas3D.height / 2,
+      centerX,
+      centerY,
       0,
-      this.canvas3D.width / 2,
-      this.canvas3D.height / 2,
-      this.canvas3D.width / 2,
+      centerX,
+      centerY,
+      radius,
     );
     gradient.addColorStop(0, "rgba(255, 0, 255, 0.1)");
     gradient.addColorStop(0.5, "rgba(128, 0, 255, 0.05)");
@@ -3564,16 +3568,23 @@ export class InteractiveAIVisualization {
       ctx.setLineDash([]);
     }
 
-    // Consciousness glow
-    const consciousnessLevel = entity.position_5d.consciousness;
-    const glowRadius = consciousnessLevel * 30;
+    // Consciousness glow with validation
+    const consciousnessLevel = this.validateNumber(
+      entity.position_5d.consciousness,
+      0.5,
+      0,
+      1,
+    );
+    const glowRadius = this.validateNumber(consciousnessLevel * 30, 15, 1, 100);
+    const validScreenX = this.validateNumber(screenPos.x, 0);
+    const validScreenY = this.validateNumber(screenPos.y, 0);
 
     const gradient = ctx.createRadialGradient(
-      screenPos.x,
-      screenPos.y,
+      validScreenX,
+      validScreenY,
       0,
-      screenPos.x,
-      screenPos.y,
+      validScreenX,
+      validScreenY,
       glowRadius,
     );
     gradient.addColorStop(0, `rgba(255, 0, 255, ${consciousnessLevel * 0.3})`);
