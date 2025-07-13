@@ -33,6 +33,7 @@ import {
   Clock,
   BarChart3,
   BookOpen,
+  Bell,
 } from "lucide-react";
 import { AITestManager } from "@/services/AITestManager";
 import { AIChatSystem } from "@/services/AIChatSystem";
