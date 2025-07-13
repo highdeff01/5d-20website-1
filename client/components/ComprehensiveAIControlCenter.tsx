@@ -115,14 +115,29 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
 
   useEffect(() => {
-    initializeControlCenter();
-    if (realTimeUpdates) {
-      startRealTimeUpdates();
-    }
+    // Delay initialization to ensure canvas is ready
+    const timer = setTimeout(() => {
+      initializeControlCenter();
+      if (realTimeUpdates) {
+        startRealTimeUpdates();
+      }
+    }, 100);
+
     return () => {
+      clearTimeout(timer);
       if (intervalRef.current) clearInterval(intervalRef.current);
     };
   }, [realTimeUpdates]);
+
+  // Additional effect to reinitialize when map tab becomes active
+  useEffect(() => {
+    if (activeTab === "map") {
+      console.log("🗺️ Map tab activated, reinitializing...");
+      setTimeout(() => {
+        initializeMapVisualization();
+      }, 100);
+    }
+  }, [activeTab]);
 
   const initializeControlCenter = async () => {
     try {
