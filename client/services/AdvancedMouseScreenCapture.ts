@@ -808,28 +808,43 @@ export class AdvancedMouseScreenCapture {
 
   // Helper methods
   private calculateVelocity(event: MouseEvent): { x: number; y: number } {
-    const lastTracking = this.mouseTracking[this.mouseTracking.length - 1];
-    if (!lastTracking) return { x: 0, y: 0 };
+    try {
+      const lastTracking = this.mouseTracking[this.mouseTracking.length - 1];
+      if (!lastTracking) return { x: 0, y: 0 };
 
-    // Handle both Date objects and timestamp numbers
-    const lastTimestamp =
-      lastTracking.timestamp instanceof Date
-        ? lastTracking.timestamp.getTime()
-        : lastTracking.timestamp;
+      // Robust timestamp handling
+      let lastTimestamp: number;
+      if (lastTracking.timestamp instanceof Date) {
+        lastTimestamp = lastTracking.timestamp.getTime();
+      } else if (typeof lastTracking.timestamp === "number") {
+        lastTimestamp = lastTracking.timestamp;
+      } else if (typeof lastTracking.timestamp === "string") {
+        lastTimestamp = new Date(lastTracking.timestamp).getTime();
+      } else {
+        console.warn(
+          "Invalid timestamp format in mouseTracking:",
+          lastTracking.timestamp,
+        );
+        return { x: 0, y: 0 };
+      }
 
-    const timeDiff = Date.now() - lastTimestamp;
+      const timeDiff = Date.now() - lastTimestamp;
 
-    // Handle different position formats
-    const lastX = lastTracking.position?.x ?? lastTracking.x ?? 0;
-    const lastY = lastTracking.position?.y ?? lastTracking.y ?? 0;
+      // Handle different position formats robustly
+      const lastX = lastTracking.position?.x ?? (lastTracking as any).x ?? 0;
+      const lastY = lastTracking.position?.y ?? (lastTracking as any).y ?? 0;
 
-    const xDiff = event.clientX - lastX;
-    const yDiff = event.clientY - lastY;
+      const xDiff = event.clientX - lastX;
+      const yDiff = event.clientY - lastY;
 
-    return {
-      x: timeDiff > 0 ? xDiff / timeDiff : 0,
-      y: timeDiff > 0 ? yDiff / timeDiff : 0,
-    };
+      return {
+        x: timeDiff > 0 ? xDiff / timeDiff : 0,
+        y: timeDiff > 0 ? yDiff / timeDiff : 0,
+      };
+    } catch (error) {
+      console.error("Error in calculateVelocity:", error);
+      return { x: 0, y: 0 };
+    }
   }
 
   private calculateAcceleration(velocity: { x: number; y: number }): {
