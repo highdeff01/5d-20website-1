@@ -954,6 +954,117 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
     }
   };
 
+  const sendUserMessage = async () => {
+    if (!userMessage.trim()) return;
+
+    const message = {
+      id: Date.now(),
+      type: "user",
+      content: userMessage,
+      timestamp: new Date(),
+    };
+
+    setChatHistory((prev) => [message, ...prev]);
+
+    // Process message to create tasks for AIs
+    const task = await processUserMessageToTask(userMessage);
+    if (task) {
+      setAITasks((prev) => [task, ...prev]);
+      assignTaskToAIs(task);
+    }
+
+    // Generate AI response
+    const aiResponse = await generateAIResponse(userMessage);
+    setChatHistory((prev) => [
+      {
+        id: Date.now() + 1,
+        type: "ai",
+        content: aiResponse,
+        timestamp: new Date(),
+      },
+      ...prev,
+    ]);
+
+    setUserMessage("");
+  };
+
+  const processUserMessageToTask = async (message: string) => {
+    // Analyze message and create actionable task
+    const task = {
+      id: `task_${Date.now()}`,
+      title: message.length > 50 ? message.substring(0, 50) + "..." : message,
+      description: message,
+      priority: "medium",
+      status: "pending",
+      assignedAIs: [],
+      createdAt: new Date(),
+      progress: 0,
+      estimatedCompletion: new Date(Date.now() + Math.random() * 3600000), // Random 1 hour window
+    };
+
+    console.log("📋 Created task from user message:", task);
+    return task;
+  };
+
+  const assignTaskToAIs = (task: any) => {
+    // Assign task to available AIs based on their specialization
+    const availableAIs = aiEntities.filter(
+      (ai) => ai.status === "active" || ai.status === "idle",
+    );
+    const selectedAIs = availableAIs.slice(0, Math.min(3, availableAIs.length));
+
+    task.assignedAIs = selectedAIs.map((ai) => ai.id);
+
+    // Update AI entities with new tasks
+    setAIEntities((prev) =>
+      prev.map((ai) => {
+        if (selectedAIs.some((selected) => selected.id === ai.id)) {
+          return {
+            ...ai,
+            status: "processing",
+            task_queue: ai.task_queue + 1,
+          };
+        }
+        return ai;
+      }),
+    );
+
+    console.log(
+      "🤖 Assigned task to AIs:",
+      selectedAIs.map((ai) => ai.name),
+    );
+  };
+
+  const generateAIResponse = async (userMessage: string): Promise<string> => {
+    // Simulate AI processing and response generation
+    const responses = [
+      `I understand you want me to work on: "${userMessage}". I've assigned this task to ${Math.floor(Math.random() * 3) + 1} AI entities who will collaborate on this.`,
+      `Task received: "${userMessage}". I'm coordinating with the AI network to accomplish this. You can monitor progress in the map visualization.`,
+      `Processing your request: "${userMessage}". The AI entities are now working on this goal using 5D consciousness coordination.`,
+      `Your task "${userMessage}" has been distributed across the AI network. Watch the wave patterns in 5D view to see the collective intelligence at work.`,
+    ];
+
+    return responses[Math.floor(Math.random() * responses.length)];
+  };
+
+  const createNewGoal = (goalData: any) => {
+    const goal = {
+      id: `goal_${Date.now()}`,
+      title: goalData.title || "New Goal",
+      description: goalData.description || "",
+      targetMetric: goalData.metric || "task_completion",
+      targetValue: goalData.value || 100,
+      currentValue: 0,
+      status: "active",
+      createdAt: new Date(),
+      aiAssignments: [],
+    };
+
+    setActiveGoals((prev) => [goal, ...prev]);
+    console.log("🎯 Created new goal:", goal);
+    return goal;
+  };
+
   const startAllProcessing = async (params: any) => {
     setIsSystemRunning(true);
     await aiCentralCommand.startSystem();
