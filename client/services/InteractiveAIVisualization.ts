@@ -609,7 +609,7 @@ export class InteractiveAIVisualization {
       const togglePhysicsBtn = document.getElementById("toggle-physics");
       if (togglePhysicsBtn) {
         togglePhysicsBtn.addEventListener("click", () => this.togglePhysics());
-        console.log("✅ Physics toggle button listener attached");
+        console.log("��� Physics toggle button listener attached");
       }
 
       // Add mouse tracking for canvas
@@ -2711,21 +2711,24 @@ export class InteractiveAIVisualization {
     ctx.arc(screenPos.x, screenPos.y, consciousnessRadius, 0, 2 * Math.PI);
     ctx.fill();
 
-    // Information dimension visualization (vertical lines)
-    const infoHeight = pos5d.information_dimension * 60;
-    ctx.strokeStyle = `rgba(0, 255, 255, ${pos5d.information_dimension * 0.7})`;
+    // Information dimension visualization (vertical lines) - using consciousness_gradient as fallback
+    const infoHeight = Math.max(5, Math.min(consciousnessGradient * 60, 100));
+    ctx.strokeStyle = `rgba(0, 255, 255, ${Math.max(0, Math.min(consciousnessGradient * 0.7, 1))})`;
     ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.moveTo(screenPos.x, screenPos.y - infoHeight);
-    ctx.lineTo(screenPos.x, screenPos.y + infoHeight);
+    ctx.moveTo(validScreenX, validScreenY - infoHeight);
+    ctx.lineTo(validScreenX, validScreenY + infoHeight);
     ctx.stroke();
 
-    // Temporal state visualization (pulsing effect)
-    const pulseRadius = 15 + pos5d.temporal_state * 10;
-    ctx.strokeStyle = `rgba(255, 255, 0, ${pos5d.temporal_state * 0.8})`;
+    // Temporal state visualization (pulsing effect) - using temporal_velocity as fallback
+    const temporalVelocity = isFinite(pos5d.temporal_velocity)
+      ? Math.abs(pos5d.temporal_velocity)
+      : 0.5;
+    const pulseRadius = Math.max(5, Math.min(15 + temporalVelocity * 10, 50));
+    ctx.strokeStyle = `rgba(255, 255, 0, ${Math.max(0, Math.min(temporalVelocity * 0.8, 1))})`;
     ctx.lineWidth = 3;
     ctx.beginPath();
-    ctx.arc(screenPos.x, screenPos.y, pulseRadius, 0, 2 * Math.PI);
+    ctx.arc(validScreenX, validScreenY, pulseRadius, 0, 2 * Math.PI);
     ctx.stroke();
   }
 
