@@ -505,10 +505,8 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
     intervalRef.current = setInterval(() => {
       updateSystemMetrics();
       updateAIEntities();
-      // Update map visualization every 2 seconds for visible movement
-      if (Date.now() % 2000 < 1000) {
-        updateMapVisualization();
-      }
+      // Always update map visualization for visible movement
+      updateMapVisualization();
     }, 1000);
   };
 
