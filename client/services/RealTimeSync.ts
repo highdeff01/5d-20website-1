@@ -236,7 +236,7 @@ export class RealTimeSyncService {
 
   // Process individual user pulse
   private async processUserPulse(pulse: AccountPulse): Promise<void> {
-    const db = DatabaseService.getInstance();
+    const db = DatabaseService; // DatabaseService is already an instance
     const validationService = ValidationService.getInstance();
 
     // Get current user data
@@ -288,7 +288,7 @@ export class RealTimeSyncService {
 
   // Send periodic account pulses
   private async sendAccountPulses(): Promise<void> {
-    const db = DatabaseService.getInstance();
+    const db = DatabaseService; // DatabaseService is already an instance
     const allUsers = await db.getAllUsers();
 
     for (const user of allUsers) {
@@ -313,7 +313,7 @@ export class RealTimeSyncService {
     newData: Partial<UserAccount>,
     currentUser: UserAccount,
   ): Promise<CrossValidationResult> {
-    const db = DatabaseService.getInstance();
+    const db = DatabaseService; // DatabaseService is already an instance
     const allUsers = await db.getAllUsers();
 
     const suspiciousActivity: string[] = [];
@@ -466,7 +466,7 @@ export class RealTimeSyncService {
 
   // Process transaction events (sales, purchases, refunds, cancellations)
   private async processTransactionEvents(userId: string): Promise<void> {
-    const db = DatabaseService.getInstance();
+    const db = DatabaseService; // DatabaseService is already an instance
     const user = await db.getUserById(userId);
 
     if (!user) return;
