@@ -2449,7 +2449,7 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
             <div className="p-3 bg-yellow-50 rounded-lg">
               <h4 className="font-medium text-sm text-yellow-800">Data Leak Detection</h4>
               <p className="text-xs text-yellow-700 mt-1">
-                AIs with task_queue > 3 will show leak warnings. Monitor the visualization for red "LEAK!" indicators.
+                AIs with task_queue greater than 3 will show leak warnings. Monitor the visualization for red &quot;LEAK!&quot; indicators.
               </p>
             </div>
             <div className="space-y-2">
