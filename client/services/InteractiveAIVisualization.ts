@@ -1995,8 +1995,14 @@ export class InteractiveAIVisualization {
 
     // Render 5D specific elements
     if (this.state.view_mode === "5d") {
-      this.render5DConsciousnessField(entity, validScreenPos);
-      this.render5DDimensionalRings(entity, validScreenPos);
+      this.safeCanvasOperation(
+        () => this.render5DConsciousnessField(entity, validScreenPos),
+        `5D Consciousness Field rendering for AI ${entity.id}`,
+      );
+      this.safeCanvasOperation(
+        () => this.render5DDimensionalRings(entity, validScreenPos),
+        `5D Dimensional Rings rendering for AI ${entity.id}`,
+      );
     }
   }
 
