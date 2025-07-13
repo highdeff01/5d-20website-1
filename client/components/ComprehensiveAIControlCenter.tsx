@@ -430,26 +430,44 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
 
   const updateMapVisualization = () => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    if (!canvas) {
+      console.warn("⚠️ Canvas not available for map update");
+      return;
+    }
 
     const ctx = canvas.getContext("2d");
-    if (!ctx) return;
+    if (!ctx) {
+      console.warn("⚠️ Canvas context not available for map update");
+      return;
+    }
 
-    // Clear canvas
-    ctx.fillStyle = "#0F172A";
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    try {
+      // Clear canvas with proper dimensions
+      ctx.fillStyle = "#0F172A";
+      ctx.fillRect(0, 0, 800, 600);
 
-    // Draw grid
-    drawGrid(ctx, canvas.width, canvas.height);
+      // Draw grid
+      drawGrid(ctx, 800, 600);
 
-    // Draw AI entities
-    aiEntities.forEach((ai) => drawAIEntity(ctx, ai));
+      // Draw AI entities
+      console.log(`🎮 Drawing ${aiEntities.length} AI entities`);
+      aiEntities.forEach((ai) => drawAIEntity(ctx, ai));
 
-    // Draw connections
-    drawConnections(ctx);
+      // Draw connections
+      drawConnections(ctx);
 
-    // Draw field effects
-    drawFieldEffects(ctx);
+      // Draw field effects
+      drawFieldEffects(ctx);
+
+      // Add a test indicator to confirm the canvas is updating
+      ctx.fillStyle = "#00FF00";
+      ctx.fillRect(10, 10, 20, 20);
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = "12px Arial";
+      ctx.fillText(`Updates: ${Date.now() % 10000}`, 40, 25);
+    } catch (error) {
+      console.error("❌ Map visualization update failed:", error);
+    }
   };
 
   const drawGrid = (
