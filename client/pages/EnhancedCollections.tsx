@@ -75,6 +75,7 @@ import AICollaborationStatus from "../components/AICollaborationStatus";
 import MobilePreviewControls from "../components/MobilePreviewControls";
 import RealAIAutoFixAlerts from "../components/RealAIAutoFixAlerts";
 import ComprehensiveAIControlCenter from "../components/ComprehensiveAIControlCenter";
+import DataRecoveryCenter from "../components/DataRecoveryCenter";
 import { aiCentralCommand } from "../services/AICentralCommand";
 import { enhanced5DSystem } from "../services/Enhanced5DSystem";
 import { recursiveMemorySystem } from "../services/RecursiveMemorySystem";
@@ -85,7 +86,7 @@ import { aiRegeneration } from "../services/AIRegeneration";
 
 const EnhancedCollections: React.FC = () => {
   const [activeMainTab, setActiveMainTab] = useState<
-    "collections" | "ai_control" | "system_settings"
+    "collections" | "ai_control" | "data_recovery" | "system_settings"
   >("collections");
   const [activeSettingsTab, setActiveSettingsTab] = useState<
     "ai_systems" | "field_control" | "automation" | "performance" | "security"
