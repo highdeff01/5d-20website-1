@@ -1884,7 +1884,32 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
       drawAdvancedWaveMovements(ctx);
 
       // Draw AI entities with face view capability
-      aiEntities.forEach((ai) => drawAdvancedAIEntity(ctx, ai));
+      console.log(`🎨 Rendering ${aiEntities.length} AI entities`);
+      addDiagnosticLog(
+        "rendering_ais",
+        `Rendering ${aiEntities.length} AI entities on canvas`,
+        "info",
+      );
+
+      if (aiEntities.length === 0) {
+        // Draw a message when no AIs
+        ctx.fillStyle = "#FFFFFF";
+        ctx.font = "20px Arial";
+        ctx.textAlign = "center";
+        ctx.fillText("No AI entities to display", 400, 300);
+        addDiagnosticLog(
+          "no_ais_to_render",
+          "No AI entities available to render",
+          "warning",
+        );
+      }
+
+      aiEntities.forEach((ai, index) => {
+        console.log(
+          `Rendering AI ${index}: ${ai.name} at (${ai.position.x}, ${ai.position.y})`,
+        );
+        drawAdvancedAIEntity(ctx, ai);
+      });
 
       // Draw connections with data flow
       drawAdvancedConnections(ctx);
