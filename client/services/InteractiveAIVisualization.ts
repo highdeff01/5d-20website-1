@@ -372,20 +372,10 @@ export class InteractiveAIVisualization {
 
     document.body.appendChild(controlPanel);
 
-    // Add event listeners for test controls
-    const testButton = document.getElementById("test-canvas-viz");
-    const createButton = document.getElementById("create-test-ais");
-    const clearButton = document.getElementById("clear-canvas-viz");
-
-    if (testButton) {
-      testButton.addEventListener("click", () => this.testCanvasRender());
-    }
-    if (createButton) {
-      createButton.addEventListener("click", () => this.createTestAIEntities());
-    }
-    if (clearButton) {
-      clearButton.addEventListener("click", () => this.clearCanvas());
-    }
+    // Add event listeners with delay to ensure DOM is ready
+    setTimeout(() => {
+      this.attachEventListeners();
+    }, 100);
 
     // Add movement control
     document
