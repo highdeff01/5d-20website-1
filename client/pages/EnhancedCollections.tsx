@@ -1437,6 +1437,17 @@ const EnhancedCollections: React.FC = () => {
               AI Control Center
             </button>
             <button
+              onClick={() => setActiveMainTab("data_recovery")}
+              className={`py-4 px-2 border-b-2 font-medium text-sm ${
+                activeMainTab === "data_recovery"
+                  ? "border-blue-500 text-blue-600"
+                  : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
+              }`}
+            >
+              <HardDrive className="w-4 h-4 inline mr-2" />
+              Data Recovery
+            </button>
+            <button
               onClick={() => setActiveMainTab("system_settings")}
               className={`py-4 px-2 border-b-2 font-medium text-sm ${
                 activeMainTab === "system_settings"
@@ -1455,6 +1466,7 @@ const EnhancedCollections: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {activeMainTab === "collections" && renderCollectionsTab()}
         {activeMainTab === "ai_control" && <ComprehensiveAIControlCenter />}
+        {activeMainTab === "data_recovery" && <DataRecoveryCenter />}
         {activeMainTab === "system_settings" && renderSystemSettingsTab()}
       </div>
 
