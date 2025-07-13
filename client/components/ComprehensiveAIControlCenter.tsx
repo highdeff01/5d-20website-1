@@ -47,6 +47,7 @@ import {
 } from "lucide-react";
 import { aiCentralCommand } from "../services/AICentralCommand";
 import { enhanced5DSystem } from "../services/Enhanced5DSystem";
+import ConsoleMonitorTab from "./ConsoleMonitorTab";
 import { recursiveMemorySystem } from "../services/RecursiveMemorySystem";
 import { multiLayerCoordination } from "../services/MultiLayerCoordination";
 import { reverseThinkingEngine } from "../services/ReverseThinkingEngine";
@@ -97,6 +98,7 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
     | "concurrency"
     | "monitoring"
     | "goals"
+    | "console"
     | "detection"
   >("map");
   const [isSystemRunning, setIsSystemRunning] = useState(true);
