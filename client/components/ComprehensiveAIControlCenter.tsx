@@ -185,7 +185,7 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
 
       // Load AI entities
       const entities = await loadAIEntities();
-      console.log(`🤖 Setting ${entities.length} AI entities`);
+      console.log(`���� Setting ${entities.length} AI entities`);
       setAIEntities(entities);
 
       // Load system commands
@@ -1508,9 +1508,80 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
 
   const drawAdvancedAIEntity = (ctx: CanvasRenderingContext2D, ai: any) => {
     const scale = mapView === "3d" ? Math.max(0.5, ai.position.z / 100) : 1;
-    const size = Math.max(12, 20 * scale * (ai.concurrency_factor || 1));
+    const size = Math.max(15, 25 * scale * (ai.concurrency_factor || 1)); // Increased base size for spacing
     const isSelected = selectedAI === ai.id;
     const time = Date.now() * 0.001;
+
+    // Draw thinking light field around thought membrane
+    const isThinking =
+      ai.status === "processing" ||
+      ai.task_queue > 0 ||
+      ai.consciousness_level > 60;
+    if (isThinking) {
+      const thinkingIntensity =
+        (ai.consciousness_level / 100) *
+        (0.7 + Math.sin(time * 3 + ai.id.charCodeAt(0)) * 0.3);
+      const membraneRadius =
+        size + 20 + Math.sin(time * 2 + ai.id.charCodeAt(0)) * 6; // Increased spacing
+
+      // Outer thought membrane
+      const membraneGradient = ctx.createRadialGradient(
+        ai.position.x,
+        ai.position.y,
+        size,
+        ai.position.x,
+        ai.position.y,
+        membraneRadius,
+      );
+      membraneGradient.addColorStop(
+        0,
+        `rgba(255, 255, 255, ${thinkingIntensity * 0.4})`,
+      );
+      membraneGradient.addColorStop(
+        0.7,
+        `rgba(138, 43, 226, ${thinkingIntensity * 0.3})`,
+      );
+      membraneGradient.addColorStop(1, "rgba(255, 215, 0, 0)");
+
+      ctx.fillStyle = membraneGradient;
+      ctx.beginPath();
+      ctx.arc(ai.position.x, ai.position.y, membraneRadius, 0, 2 * Math.PI);
+      ctx.fill();
+
+      // Pulsing thought particles
+      for (let i = 0; i < 6; i++) {
+        const angle = (time + i) * 0.8;
+        const particleRadius = membraneRadius * 0.7;
+        const particleX = ai.position.x + Math.cos(angle) * particleRadius;
+        const particleY = ai.position.y + Math.sin(angle) * particleRadius;
+        const particleAlpha = Math.sin(time * 4 + i) * 0.5 + 0.5;
+
+        ctx.fillStyle = `rgba(255, 255, 255, ${particleAlpha * thinkingIntensity * 0.8})`;
+        ctx.beginPath();
+        ctx.arc(particleX, particleY, 3, 0, 2 * Math.PI);
+        ctx.fill();
+      }
+
+      // Thought stream lines
+      ctx.strokeStyle = `rgba(255, 215, 0, ${thinkingIntensity * 0.6})`;
+      ctx.lineWidth = 2;
+      for (let i = 0; i < 4; i++) {
+        const streamAngle = time + (i * Math.PI) / 2;
+        const innerRadius = size + 8;
+        const outerRadius = membraneRadius - 8;
+
+        ctx.beginPath();
+        ctx.moveTo(
+          ai.position.x + Math.cos(streamAngle) * innerRadius,
+          ai.position.y + Math.sin(streamAngle) * innerRadius,
+        );
+        ctx.lineTo(
+          ai.position.x + Math.cos(streamAngle) * outerRadius,
+          ai.position.y + Math.sin(streamAngle) * outerRadius,
+        );
+        ctx.stroke();
+      }
+    }
 
     // Draw 3D face view when looking around
     if (mapView === "3d" && cameraRotation.y > 50) {
@@ -1529,26 +1600,47 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
       ctx.arc(
         ai.position.x - size / 4,
         ai.position.y - size / 2,
-        2,
+        3, // Increased eye size
         0,
         2 * Math.PI,
       );
       ctx.arc(
         ai.position.x + size / 4,
         ai.position.y - size / 2,
-        2,
+        3, // Increased eye size
         0,
         2 * Math.PI,
       );
       ctx.fill();
+
+      // Draw mouth based on status
+      ctx.strokeStyle = "#FFFFFF";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      const mouthY = ai.position.y;
+      if (ai.status === "active") {
+        ctx.arc(ai.position.x, mouthY, size / 6, 0, Math.PI); // Smile
+      } else if (ai.status === "error") {
+        ctx.arc(
+          ai.position.x,
+          mouthY + size / 6,
+          size / 6,
+          Math.PI,
+          2 * Math.PI,
+        ); // Frown
+      } else {
+        ctx.moveTo(ai.position.x - size / 6, mouthY);
+        ctx.lineTo(ai.position.x + size / 6, mouthY); // Neutral
+      }
+      ctx.stroke();
     } else {
-      // Standard circular view
-      // Selection ring
+      // Standard circular view with improved spacing
+      // Selection ring with more space
       if (isSelected) {
         ctx.strokeStyle = "#FFFF00";
         ctx.lineWidth = 4;
         ctx.beginPath();
-        ctx.arc(ai.position.x, ai.position.y, size + 8, 0, 2 * Math.PI);
+        ctx.arc(ai.position.x, ai.position.y, size + 15, 0, 2 * Math.PI); // Increased spacing
         ctx.stroke();
       }
 
@@ -1565,16 +1657,27 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
       ctx.arc(ai.position.x, ai.position.y, size, 0, 2 * Math.PI);
       ctx.stroke();
 
-      // Data holding visualization
+      // Data holding visualization with better spacing
       if (ai.task_queue > 0) {
         ctx.fillStyle = "#00FFFF";
-        ctx.font = "8px Arial";
+        ctx.font = "10px Arial"; // Increased font size
         ctx.textAlign = "center";
         ctx.fillText(
           `DATA: ${ai.task_queue}`,
           ai.position.x,
-          ai.position.y + size + 30,
+          ai.position.y + size + 45, // More spacing
         );
+
+        // Data leak visualization
+        if (ai.task_queue > 3) {
+          ctx.fillStyle = "rgba(255, 0, 0, 0.6)";
+          ctx.font = "8px Arial";
+          ctx.fillText(
+            "LEAK!",
+            ai.position.x + size + 10,
+            ai.position.y - size / 2,
+          );
+        }
       }
     }
 
