@@ -788,12 +788,15 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
     if (trail.length < 3) return;
 
     const recentMovements = trail.slice(-5);
+    const ai = aiEntities.find((a) => a.id === aiId);
+    if (!ai) return;
+
     const velocityChanges = recentMovements.map((point, i) => {
       if (i === 0) return 0;
       const prev = recentMovements[i - 1];
       return Math.sqrt(
-        Math.pow(point.velocity?.x || 0 - (prev.velocity?.x || 0), 2) +
-          Math.pow(point.velocity?.y || 0 - (prev.velocity?.y || 0), 2),
+        Math.pow((point.velocity?.x || 0) - (prev.velocity?.x || 0), 2) +
+          Math.pow((point.velocity?.y || 0) - (prev.velocity?.y || 0), 2),
       );
     });
 
@@ -803,9 +806,15 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
       Math.pow(currentMovement.x, 2) + Math.pow(currentMovement.y, 2),
     );
 
-    // Emotion detection based on movement patterns
+    // Enhanced emotion detection with AI system integration
     let emotion = "neutral";
     let intensity = 0;
+    let confidence = 0;
+
+    // Factor in AI consciousness level and processing state
+    const consciousnessFactor = ai.consciousness_level / 100;
+    const processingFactor = ai.processing_threads / 16;
+    const taskLoadFactor = Math.min(ai.task_queue / 10, 1);
 
     if (avgVelocityChange > 8 * emotionSensitivity) {
       emotion = "excited";
