@@ -162,7 +162,7 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
 
       // Map visualization will be initialized when map tab is accessed
 
-      console.log("✅ AI Control Center initialization complete");
+      console.log("��� AI Control Center initialization complete");
     } catch (error) {
       console.error("❌ Control Center initialization failed:", error);
     }
@@ -484,7 +484,7 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
       const scaledX = x * scaleX;
       const scaledY = y * scaleY;
 
-      console.log("🖱�� Map clicked at:", { x: scaledX, y: scaledY });
+      console.log("🖱️ Map clicked at:", { x: scaledX, y: scaledY });
 
       // Check if click hit any AI entities
       const clickedEntity = aiEntities.find((ai) => {
@@ -520,12 +520,6 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
   };
 
   const initializeMapVisualization = () => {
-    // Only initialize if map tab is active
-    if (activeTab !== "map") {
-      console.log("🚫 Skipping map initialization - map tab not active");
-      return;
-    }
-
     console.log("🗺️ Initializing map visualization...");
     const canvas = canvasRef.current;
     if (!canvas) {
