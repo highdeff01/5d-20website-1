@@ -2469,7 +2469,7 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
     </div>
   );
 
-          <div className="flex items-center justify-between">
+  const renderGoalsTasksTab = () => (
             <label className="text-sm font-medium">Real-time Updates</label>
             <Switch
               checked={realTimeUpdates}
