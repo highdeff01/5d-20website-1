@@ -1084,11 +1084,17 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
 
       <Card>
         <CardContent className="p-4">
-          <canvas
-            ref={canvasRef}
-            className="w-full border rounded-lg"
-            style={{ maxWidth: "800px", maxHeight: "600px" }}
-          />
+          <div className="flex justify-center">
+            <canvas
+              ref={canvasRef}
+              className="border-2 border-gray-300 rounded-lg bg-slate-900"
+              style={{
+                width: "800px",
+                height: "600px",
+                display: "block",
+              }}
+            />
+          </div>
         </CardContent>
       </Card>
 
