@@ -289,6 +289,22 @@ function Index() {
                     <span className="sm:hidden">Dashboard</span>
                   </Link>
                 )}
+                {currentUser?.isAdmin && (
+                  <div className="hidden xl:flex items-center space-x-2">
+                    <Link
+                      to="/ai-management"
+                      className="text-blue-700 hover:text-blue-800 font-medium transition-all text-xs bg-blue-100 px-2 py-1 rounded border border-blue-200 hover:border-blue-300"
+                    >
+                      🧠 AI Hub
+                    </Link>
+                    <Link
+                      to="/admin/monitoring"
+                      className="text-green-700 hover:text-green-800 font-medium transition-all text-xs bg-green-100 px-2 py-1 rounded border border-green-200 hover:border-green-300"
+                    >
+                      📊 Monitor
+                    </Link>
+                  </div>
+                )}
                 {isSignedIn && (
                   <button
                     onClick={() => {
