@@ -565,7 +565,6 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
       drawGrid(ctx, 800, 600);
 
       // Draw AI entities
-      console.log(`🎮 Drawing ${aiEntities.length} AI entities`);
       aiEntities.forEach((ai) => drawAIEntity(ctx, ai));
 
       // Draw connections
