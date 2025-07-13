@@ -2351,7 +2351,7 @@ export class InteractiveAIVisualization {
   }
 
   private renderAIConnections(): void {
-    if (!this.context3D) return;
+    if (!this.context3D || !this.connectionsEnabled) return;
 
     const ctx = this.context3D;
 
