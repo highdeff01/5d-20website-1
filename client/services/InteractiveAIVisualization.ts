@@ -1610,12 +1610,21 @@ export class InteractiveAIVisualization {
   private render3DScene(): void {
     if (!this.context3D) return;
 
-    // Clear canvas
-    this.context3D.clearRect(0, 0, this.canvas3D.width, this.canvas3D.height);
+    // Clear canvas with view-mode specific background
+    if (this.state.view_mode === "5d") {
+      this.render5DBackground();
+    } else {
+      this.context3D.clearRect(0, 0, this.canvas3D.width, this.canvas3D.height);
+    }
 
     // Render background grid
     if (this.state.positioning_grid.enabled) {
       this.renderPositioningGrid();
+    }
+
+    // Render 5D dimensional grid if in 5D mode
+    if (this.state.view_mode === "5d") {
+      this.render5DDimensionalGrid();
     }
 
     // Render observation towers
