@@ -121,6 +121,28 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
   const [activeGoals, setActiveGoals] = useState<any[]>([]);
   const [aiTasks, setAITasks] = useState<any[]>([]);
   const [chatHistory, setChatHistory] = useState<any[]>([]);
+  const [aiTrails, setAITrails] = useState<Map<string, any[]>>(new Map());
+  const [showGateways, setShowGateways] = useState(true);
+  const [showPathways, setShowPathways] = useState(true);
+  const [showMeasurements, setShowMeasurements] = useState(true);
+  const [showHeatTrails, setShowHeatTrails] = useState(true);
+  const [cameraRotation, setCameraRotation] = useState({ x: 0, y: 0, z: 0 });
+  const [selectedAIData, setSelectedAIData] = useState<any>(null);
+  const [waveTypes, setWaveTypes] = useState<string[]>([
+    "consciousness",
+    "data",
+    "temporal",
+    "magnetic",
+    "quantum",
+  ]);
+  const [magneticFields, setMagneticFields] = useState<any[]>([]);
+  const [gateways, setGateways] = useState<any[]>([]);
+  const [pathways, setPathways] = useState<any[]>([]);
+  const [measurements, setMeasurements] = useState<any[]>([]);
+  const [errors, setErrors] = useState<any[]>([]);
+  const [dragStart, setDragStart] = useState<{ x: number; y: number } | null>(
+    null,
+  );
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
@@ -566,7 +588,7 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
 
     ctx.scale(dpr, dpr);
 
-    console.log("✅ Map canvas initialized:", {
+    console.log("��� Map canvas initialized:", {
       width: canvas.width,
       height: canvas.height,
     });
