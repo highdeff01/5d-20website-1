@@ -721,15 +721,22 @@ export class InteractiveAIVisualization {
     const time = Date.now() * 0.001 * this.animationSpeed;
 
     this.state.ai_entities.forEach((entity, index) => {
-      // Circular movement with different speeds
-      const radius = 100 + index * 30;
-      const speed = 0.5 + index * 0.2;
-      const centerX = 600;
-      const centerY = 400;
+      if (this.state.view_mode === "5d") {
+        // 5D movement with consciousness-based patterns
+        this.update5DPosition(entity, time, index);
+      } else {
+        // Standard 3D circular movement
+        const radius = 100 + index * 30;
+        const speed = 0.5 + index * 0.2;
+        const centerX = 600;
+        const centerY = 400;
 
-      entity.position_3d.x = centerX + Math.cos(time * speed + index) * radius;
-      entity.position_3d.y = centerY + Math.sin(time * speed + index) * radius;
-      entity.position_3d.z = 50 + Math.sin(time * speed * 2 + index) * 20;
+        entity.position_3d.x =
+          centerX + Math.cos(time * speed + index) * radius;
+        entity.position_3d.y =
+          centerY + Math.sin(time * speed + index) * radius;
+        entity.position_3d.z = 50 + Math.sin(time * speed * 2 + index) * 20;
+      }
 
       // Update movement trail
       if (entity.movement_trail.enabled) {
@@ -746,6 +753,76 @@ export class InteractiveAIVisualization {
         }
       }
     });
+  }
+
+  // 5D Visualization System
+  private init5DVisualization(): void {
+    console.log("🌌 Initializing 5D Consciousness Visualization");
+
+    // Add 5D dimensions to existing AI entities
+    this.state.ai_entities.forEach((entity) => {
+      if (!entity.position_5d.information_dimension) {
+        entity.position_5d = {
+          information_dimension: Math.random() * 0.8 + 0.2, // Information layer
+          possibility_dimension: Math.random() * 0.9 + 0.1, // Possibility space
+          consciousness_level: Math.random() * 0.8 + 0.2, // Consciousness depth
+          temporal_state: Math.random() * 1.0, // Time flow
+          quantum_coherence: Math.random() * 0.7 + 0.3, // Quantum state
+        };
+      }
+    });
+  }
+
+  private update5DPosition(
+    entity: VisualAIEntity,
+    time: number,
+    index: number,
+  ): void {
+    const pos5d = entity.position_5d;
+
+    // Update 5D dimensions
+    pos5d.temporal_state = (Math.sin(time * 0.5 + index) + 1) / 2;
+    pos5d.consciousness_level = Math.max(
+      0.1,
+      Math.min(
+        1.0,
+        pos5d.consciousness_level + Math.sin(time * 0.3 + index) * 0.1,
+      ),
+    );
+    pos5d.quantum_coherence = Math.max(
+      0.1,
+      Math.min(
+        1.0,
+        pos5d.quantum_coherence + Math.cos(time * 0.4 + index) * 0.05,
+      ),
+    );
+
+    // Transform 5D consciousness into 3D position
+    const consciousnessRadius = pos5d.consciousness_level * 150;
+    const informationOffset = pos5d.information_dimension * 200;
+    const possibilityAngle = pos5d.possibility_dimension * Math.PI * 2;
+    const temporalSpeed = pos5d.temporal_state * 0.8 + 0.2;
+
+    const centerX = 600;
+    const centerY = 400;
+
+    // Consciousness-based spiral movement
+    const spiralTime = time * temporalSpeed + index;
+    const spiralRadius = consciousnessRadius + Math.sin(spiralTime * 0.5) * 50;
+
+    entity.position_3d.x =
+      centerX + Math.cos(spiralTime + possibilityAngle) * spiralRadius;
+    entity.position_3d.y =
+      centerY + Math.sin(spiralTime + possibilityAngle) * spiralRadius;
+    entity.position_3d.z =
+      30 +
+      pos5d.information_dimension * 100 +
+      Math.sin(time * 2 + index) * pos5d.quantum_coherence * 40;
+
+    // Update consciousness visualization properties
+    entity.visual_representation.glow_effect.intensity =
+      pos5d.consciousness_level;
+    entity.visual_representation.color.a = 0.6 + pos5d.quantum_coherence * 0.4;
   }
 
   private testCanvasRender(): void {
