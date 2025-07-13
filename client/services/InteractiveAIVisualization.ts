@@ -462,6 +462,197 @@ export class InteractiveAIVisualization {
     this.updateDebugInfo();
   }
 
+  private attachEventListeners(): void {
+    try {
+      console.log("🎮 Attaching event listeners to control panel...");
+
+      // Add event listeners for test controls
+      const testButton = document.getElementById("test-canvas-viz");
+      const createButton = document.getElementById("create-test-ais");
+      const clearButton = document.getElementById("clear-canvas-viz");
+
+      if (testButton) {
+        testButton.addEventListener("click", () => this.testCanvasRender());
+        console.log("✅ Test button listener attached");
+      } else {
+        console.warn("❌ Test button not found");
+      }
+
+      if (createButton) {
+        createButton.addEventListener("click", () =>
+          this.createTestAIEntities(),
+        );
+        console.log("✅ Create button listener attached");
+      } else {
+        console.warn("❌ Create button not found");
+      }
+
+      if (clearButton) {
+        clearButton.addEventListener("click", () => this.clearCanvas());
+        console.log("✅ Clear button listener attached");
+      } else {
+        console.warn("❌ Clear button not found");
+      }
+
+      // Add movement control
+      const startMovementBtn = document.getElementById("start-movement");
+      if (startMovementBtn) {
+        startMovementBtn.addEventListener("click", () =>
+          this.startAIMovement(),
+        );
+        console.log("✅ Movement button listener attached");
+      }
+
+      // Add live slider controls
+      const zoomSlider = document.getElementById("zoom-slider");
+      if (zoomSlider) {
+        zoomSlider.addEventListener("input", (e) =>
+          this.handleZoomChange((e.target as HTMLInputElement).value),
+        );
+        console.log("✅ Zoom slider listener attached");
+      }
+
+      const speedSlider = document.getElementById("speed-slider");
+      if (speedSlider) {
+        speedSlider.addEventListener("input", (e) =>
+          this.handleSpeedChange((e.target as HTMLInputElement).value),
+        );
+        console.log("✅ Speed slider listener attached");
+      }
+
+      const rotationXSlider = document.getElementById("rotation-x");
+      if (rotationXSlider) {
+        rotationXSlider.addEventListener("input", (e) =>
+          this.handleRotationX((e.target as HTMLInputElement).value),
+        );
+        console.log("✅ Rotation-X slider listener attached");
+      }
+
+      const rotationYSlider = document.getElementById("rotation-y");
+      if (rotationYSlider) {
+        rotationYSlider.addEventListener("input", (e) =>
+          this.handleRotationY((e.target as HTMLInputElement).value),
+        );
+        console.log("✅ Rotation-Y slider listener attached");
+      }
+
+      // Add view mode controls
+      const view3DBtn = document.getElementById("view-3d");
+      if (view3DBtn) {
+        view3DBtn.addEventListener("click", () => this.setViewMode("3d"));
+        console.log("✅ 3D view button listener attached");
+      }
+
+      const view5DBtn = document.getElementById("view-5d");
+      if (view5DBtn) {
+        view5DBtn.addEventListener("click", () => this.setViewMode("5d"));
+        console.log("✅ 5D view button listener attached");
+      }
+
+      const viewOverlayBtn = document.getElementById("view-overlay");
+      if (viewOverlayBtn) {
+        viewOverlayBtn.addEventListener("click", () =>
+          this.setViewMode("overlay"),
+        );
+        console.log("✅ Overlay view button listener attached");
+      }
+
+      const viewHeightBtn = document.getElementById("view-height");
+      if (viewHeightBtn) {
+        viewHeightBtn.addEventListener("click", () =>
+          this.setViewMode("height_perspective"),
+        );
+        console.log("✅ Height view button listener attached");
+      }
+
+      // Add camera controls
+      const cameraOrbitBtn = document.getElementById("camera-orbit");
+      if (cameraOrbitBtn) {
+        cameraOrbitBtn.addEventListener("click", () =>
+          this.setCameraMode("orbit"),
+        );
+        console.log("✅ Camera orbit button listener attached");
+      }
+
+      const cameraFollowBtn = document.getElementById("camera-follow");
+      if (cameraFollowBtn) {
+        cameraFollowBtn.addEventListener("click", () =>
+          this.setCameraMode("follow"),
+        );
+        console.log("✅ Camera follow button listener attached");
+      }
+
+      const cameraFreeBtn = document.getElementById("camera-free");
+      if (cameraFreeBtn) {
+        cameraFreeBtn.addEventListener("click", () =>
+          this.setCameraMode("free"),
+        );
+        console.log("✅ Camera free button listener attached");
+      }
+
+      const cameraResetBtn = document.getElementById("camera-reset");
+      if (cameraResetBtn) {
+        cameraResetBtn.addEventListener("click", () => this.resetCamera());
+        console.log("✅ Camera reset button listener attached");
+      }
+
+      // Add toggle controls
+      const toggleGridBtn = document.getElementById("toggle-grid");
+      if (toggleGridBtn) {
+        toggleGridBtn.addEventListener("click", () => this.toggleGrid());
+        console.log("✅ Grid toggle button listener attached");
+      }
+
+      const toggleTrailsBtn = document.getElementById("toggle-trails");
+      if (toggleTrailsBtn) {
+        toggleTrailsBtn.addEventListener("click", () => this.toggleTrails());
+        console.log("✅ Trails toggle button listener attached");
+      }
+
+      const toggleGlowBtn = document.getElementById("toggle-glow");
+      if (toggleGlowBtn) {
+        toggleGlowBtn.addEventListener("click", () => this.toggleGlow());
+        console.log("✅ Glow toggle button listener attached");
+      }
+
+      const toggleConnectionsBtn =
+        document.getElementById("toggle-connections");
+      if (toggleConnectionsBtn) {
+        toggleConnectionsBtn.addEventListener("click", () =>
+          this.toggleConnections(),
+        );
+        console.log("✅ Connections toggle button listener attached");
+      }
+
+      const toggleLabelsBtn = document.getElementById("toggle-labels");
+      if (toggleLabelsBtn) {
+        toggleLabelsBtn.addEventListener("click", () => this.toggleLabels());
+        console.log("✅ Labels toggle button listener attached");
+      }
+
+      const togglePhysicsBtn = document.getElementById("toggle-physics");
+      if (togglePhysicsBtn) {
+        togglePhysicsBtn.addEventListener("click", () => this.togglePhysics());
+        console.log("✅ Physics toggle button listener attached");
+      }
+
+      // Add mouse tracking for canvas
+      if (this.canvas3D) {
+        this.canvas3D.addEventListener("mousemove", (e) =>
+          this.updateMousePosition(e),
+        );
+        this.canvas3D.addEventListener("wheel", (e) =>
+          this.handleMouseWheel(e),
+        );
+        console.log("✅ Canvas mouse listeners attached");
+      }
+
+      console.log("✅ All event listeners attached successfully");
+    } catch (error) {
+      console.error("❌ Error attaching event listeners:", error);
+    }
+  }
+
   // View Mode Controls
   public setViewMode(
     mode: "3d" | "5d" | "overlay" | "height_perspective",
