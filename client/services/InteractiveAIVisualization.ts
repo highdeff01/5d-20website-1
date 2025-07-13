@@ -1517,16 +1517,18 @@ export class InteractiveAIVisualization {
         break;
     }
 
-    // Render glow effect
-    if (visual.glow_effect && visual.glow_effect.enabled) {
+    // Render glow effect (if enabled)
+    if (visual.glow_effect && visual.glow_effect.enabled && this.glowEnabled) {
       this.renderGlowEffect(visual.glow_effect, screenPos, size);
     }
 
-    // Render AI ID label
-    ctx.fillStyle = "rgba(255, 255, 255, 0.9)";
-    ctx.font = "10px monospace";
-    ctx.textAlign = "center";
-    ctx.fillText(entity.id, screenPos.x, screenPos.y + size.height / 2 + 15);
+    // Render AI ID label (if enabled)
+    if (this.labelsEnabled) {
+      ctx.fillStyle = "rgba(255, 255, 255, 0.9)";
+      ctx.font = "10px monospace";
+      ctx.textAlign = "center";
+      ctx.fillText(entity.id, screenPos.x, screenPos.y + size.height / 2 + 15);
+    }
   }
 
   private renderTemporalDimension(layer: any): void {
