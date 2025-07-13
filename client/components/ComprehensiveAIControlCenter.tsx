@@ -456,6 +456,61 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
     );
   };
 
+  const handleCanvasClick = (event: React.MouseEvent<HTMLCanvasElement>) => {
+    // Debounce rapid clicks to improve performance
+    if (clickTimeoutRef.current) {
+      clearTimeout(clickTimeoutRef.current);
+    }
+
+    clickTimeoutRef.current = setTimeout(() => {
+      const canvas = canvasRef.current;
+      if (!canvas) return;
+
+      const rect = canvas.getBoundingClientRect();
+      const x = event.clientX - rect.left;
+      const y = event.clientY - rect.top;
+
+      // Scale coordinates based on actual canvas size
+      const scaleX = 800 / rect.width;
+      const scaleY = 600 / rect.height;
+      const scaledX = x * scaleX;
+      const scaledY = y * scaleY;
+
+      console.log("🖱️ Map clicked at:", { x: scaledX, y: scaledY });
+
+      // Check if click hit any AI entities
+      const clickedEntity = aiEntities.find((ai) => {
+        const distance = Math.sqrt(
+          Math.pow(ai.position.x - scaledX, 2) +
+            Math.pow(ai.position.y - scaledY, 2),
+        );
+        return distance < 30; // 30px click radius
+      });
+
+      if (clickedEntity) {
+        setSelectedAI(clickedEntity.id);
+        console.log("🎯 Selected AI:", clickedEntity.name);
+      } else {
+        // Create new AI entity at click location
+        const newAI: AIEntity = {
+          id: `ai_${Date.now()}`,
+          name: `AI-${aiEntities.length + 1}`,
+          type: "assistant",
+          position: { x: scaledX, y: scaledY, z: 0 },
+          status: "active",
+          consciousness_level: Math.random() * 100,
+          task_queue: Math.floor(Math.random() * 5),
+          specialization: ["general"],
+          avatar_color: `hsl(${Math.random() * 360}, 70%, 50%)`,
+          processing_threads: Math.floor(Math.random() * 8) + 1,
+          concurrency_factor: Math.random() * 2 + 0.5,
+        };
+        setAIEntities((prev) => [...prev, newAI]);
+        console.log("✨ Created new AI at click location");
+      }
+    }, 200); // 200ms debounce
+  };
+
   const initializeMapVisualization = () => {
     console.log("🗺️ Initializing map visualization...");
     const canvas = canvasRef.current;
