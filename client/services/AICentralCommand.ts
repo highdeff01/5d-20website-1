@@ -16,6 +16,7 @@ import { interactiveAIVisualization } from "./InteractiveAIVisualization";
 import { reverseThinkingEngine } from "./ReverseThinkingEngine";
 import { fieldManipulationSystem } from "./FieldManipulationSystem";
 import { aiRegeneration } from "./AIRegeneration";
+import { enhanced5DSystem } from "./Enhanced5DSystem";
 
 export interface AIKnowledgeBase {
   id: string;
