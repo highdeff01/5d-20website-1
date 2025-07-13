@@ -491,6 +491,12 @@ export class InteractiveAIVisualization {
     );
     if (activeBtn) activeBtn.style.opacity = "1.0";
 
+    // Initialize 5D specific features
+    if (mode === "5d") {
+      this.init5DVisualization();
+      console.log("🌌 5D Consciousness visualization activated");
+    }
+
     this.updateDebugInfo();
     this.renderFrame();
   }
