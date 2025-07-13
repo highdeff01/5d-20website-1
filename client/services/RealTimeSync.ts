@@ -483,7 +483,7 @@ export class RealTimeSyncService {
   private async processTransaction(
     transaction: TransactionEvent,
   ): Promise<void> {
-    const db = DatabaseService.getInstance();
+    const db = DatabaseService; // DatabaseService is already an instance
 
     console.log(
       `💳 Processing ${transaction.type} for user ${transaction.userId}`,
