@@ -584,6 +584,164 @@ export class InteractiveAIVisualization {
     this.renderFrame();
   }
 
+  private physicsEnabled = true;
+  public togglePhysics(): void {
+    this.physicsEnabled = !this.physicsEnabled;
+    const btn = document.getElementById("toggle-physics");
+    if (btn) {
+      btn.style.background = this.physicsEnabled ? "#00ff00" : "#666666";
+      btn.style.color = this.physicsEnabled ? "black" : "white";
+    }
+    console.log(`⚡ Physics ${this.physicsEnabled ? "enabled" : "disabled"}`);
+  }
+
+  // Live Controls
+  private currentZoom = 1.0;
+  private animationSpeed = 1.0;
+  private rotationX = 0;
+  private rotationY = 0;
+  private isMovementActive = false;
+
+  public handleZoomChange(value: string): void {
+    this.currentZoom = parseFloat(value);
+    const zoomDisplay = document.getElementById("zoom-value");
+    const currentZoomDisplay = document.getElementById("current-zoom");
+    if (zoomDisplay) zoomDisplay.textContent = value;
+    if (currentZoomDisplay) currentZoomDisplay.textContent = value + "x";
+    this.renderFrame();
+  }
+
+  public handleSpeedChange(value: string): void {
+    this.animationSpeed = parseFloat(value);
+    const speedDisplay = document.getElementById("speed-value");
+    if (speedDisplay) speedDisplay.textContent = value;
+    console.log(`🚀 Animation speed set to: ${value}x`);
+  }
+
+  public handleRotationX(value: string): void {
+    this.rotationX = parseInt(value);
+    const rotDisplay = document.getElementById("rotx-value");
+    if (rotDisplay) rotDisplay.textContent = value + "°";
+    this.renderFrame();
+  }
+
+  public handleRotationY(value: string): void {
+    this.rotationY = parseInt(value);
+    const rotDisplay = document.getElementById("roty-value");
+    if (rotDisplay) rotDisplay.textContent = value + "°";
+    this.renderFrame();
+  }
+
+  public updateMousePosition(event: MouseEvent): void {
+    const rect = this.canvas3D.getBoundingClientRect();
+    const x = event.clientX - rect.left;
+    const y = event.clientY - rect.top;
+    const mousePosDisplay = document.getElementById("mouse-pos");
+    if (mousePosDisplay)
+      mousePosDisplay.textContent = `${x.toFixed(0)},${y.toFixed(0)}`;
+  }
+
+  public handleMouseWheel(event: WheelEvent): void {
+    event.preventDefault();
+    const zoomDelta = event.deltaY > 0 ? -0.1 : 0.1;
+    this.currentZoom = Math.max(
+      0.1,
+      Math.min(5.0, this.currentZoom + zoomDelta),
+    );
+
+    const zoomSlider = document.getElementById(
+      "zoom-slider",
+    ) as HTMLInputElement;
+    const zoomDisplay = document.getElementById("zoom-value");
+    const currentZoomDisplay = document.getElementById("current-zoom");
+
+    if (zoomSlider) zoomSlider.value = this.currentZoom.toString();
+    if (zoomDisplay) zoomDisplay.textContent = this.currentZoom.toFixed(1);
+    if (currentZoomDisplay)
+      currentZoomDisplay.textContent = this.currentZoom.toFixed(1) + "x";
+
+    this.renderFrame();
+  }
+
+  public startAIMovement(): void {
+    this.isMovementActive = !this.isMovementActive;
+    const btn = document.getElementById("start-movement");
+    if (btn) {
+      btn.textContent = this.isMovementActive ? "⏸️ PAUSE" : "▶️ MOVE";
+      btn.style.background = this.isMovementActive ? "#ff4444" : "#ff8800";
+    }
+    console.log(
+      `🎮 AI Movement ${this.isMovementActive ? "started" : "paused"}`,
+    );
+
+    if (this.isMovementActive) {
+      this.startAIAnimationLoop();
+    }
+  }
+
+  private animationFrame = 0;
+  private fpsCounter = 0;
+  private lastFPSUpdate = Date.now();
+
+  private startAIAnimationLoop(): void {
+    if (!this.isMovementActive) return;
+
+    this.animationFrame++;
+
+    // Update FPS counter
+    const now = Date.now();
+    if (now - this.lastFPSUpdate > 1000) {
+      this.fpsCounter = this.animationFrame;
+      this.animationFrame = 0;
+      this.lastFPSUpdate = now;
+
+      const fpsDisplay = document.getElementById("fps-counter");
+      if (fpsDisplay) fpsDisplay.textContent = this.fpsCounter.toString();
+    }
+
+    // Move AIs with physics
+    if (this.physicsEnabled) {
+      this.updateAIPositions();
+    }
+
+    this.renderFrame();
+
+    if (this.isMovementActive) {
+      requestAnimationFrame(() => this.startAIAnimationLoop());
+    }
+  }
+
+  private updateAIPositions(): void {
+    const time = Date.now() * 0.001 * this.animationSpeed;
+
+    this.state.ai_entities.forEach((entity, index) => {
+      // Circular movement with different speeds
+      const radius = 100 + index * 30;
+      const speed = 0.5 + index * 0.2;
+      const centerX = 600;
+      const centerY = 400;
+
+      entity.position_3d.x = centerX + Math.cos(time * speed + index) * radius;
+      entity.position_3d.y = centerY + Math.sin(time * speed + index) * radius;
+      entity.position_3d.z = 50 + Math.sin(time * speed * 2 + index) * 20;
+
+      // Update movement trail
+      if (entity.movement_trail.enabled) {
+        entity.movement_trail.current_points.push({
+          x: entity.position_3d.x,
+          y: entity.position_3d.y,
+          z: entity.position_3d.z,
+          timestamp: Date.now(),
+        });
+
+        // Keep only last 20 points
+        if (entity.movement_trail.current_points.length > 20) {
+          entity.movement_trail.current_points.shift();
+        }
+      }
+    });
+  }
+
   private testCanvasRender(): void {
     console.log("🧪 Testing AI Visualization Canvas Render");
     if (!this.context3D) {
