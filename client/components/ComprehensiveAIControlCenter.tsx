@@ -2468,24 +2468,6 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
       </Card>
     </div>
   );
-            >
-              <SelectTrigger>
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="2d">2D View</SelectItem>
-                <SelectItem value="3d">3D View</SelectItem>
-                <SelectItem value="5d">5D Consciousness View</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
-
-          <div className="flex items-center justify-between">
-            <label className="text-sm font-medium">
-              Auto Retry Failed Tasks
-            </label>
-            <Switch checked={autoRetry} onCheckedChange={setAutoRetry} />
-          </div>
 
           <div className="flex items-center justify-between">
             <label className="text-sm font-medium">Real-time Updates</label>
