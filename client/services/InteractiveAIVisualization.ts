@@ -278,7 +278,273 @@ export class InteractiveAIVisualization {
     canvas.style.backdropFilter = "blur(10px)";
 
     document.body.appendChild(canvas);
+
+    // Create test control panel
+    this.createTestControlPanel();
+
     return canvas;
+  }
+
+  private createTestControlPanel(): void {
+    const controlPanel = document.createElement("div");
+    controlPanel.id = "ai-viz-test-controls";
+    controlPanel.style.position = "fixed";
+    controlPanel.style.top = "830px";
+    controlPanel.style.left = "20px";
+    controlPanel.style.zIndex = "10000";
+    controlPanel.style.background = "rgba(0, 0, 20, 0.95)";
+    controlPanel.style.border = "2px solid #00ffff";
+    controlPanel.style.borderRadius = "8px";
+    controlPanel.style.padding = "10px";
+    controlPanel.style.fontFamily = "monospace";
+    controlPanel.style.color = "#00ffff";
+    controlPanel.style.fontSize = "12px";
+
+    controlPanel.innerHTML = `
+      <div style="margin-bottom: 8px; font-weight: bold;">🧪 AI VISUALIZATION TEST CONTROLS</div>
+      <div style="display: flex; gap: 5px; margin-bottom: 5px;">
+        <button id="test-canvas-viz" style="background: #ff0000; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer;">TEST CANVAS</button>
+        <button id="create-test-ais" style="background: #00ff00; color: black; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer;">CREATE AIs</button>
+        <button id="clear-canvas-viz" style="background: #ffff00; color: black; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer;">CLEAR</button>
+      </div>
+      <div id="viz-debug-info" style="font-size: 10px; color: #88ffff;">
+        Canvas: <span id="canvas-status">❌</span> |
+        AIs: <span id="ai-count">0</span> |
+        Rendering: <span id="render-status">❌</span>
+      </div>
+    `;
+
+    document.body.appendChild(controlPanel);
+
+    // Add event listeners
+    const testButton = document.getElementById("test-canvas-viz");
+    const createButton = document.getElementById("create-test-ais");
+    const clearButton = document.getElementById("clear-canvas-viz");
+
+    if (testButton) {
+      testButton.addEventListener("click", () => this.testCanvasRender());
+    }
+    if (createButton) {
+      createButton.addEventListener("click", () => this.createTestAIEntities());
+    }
+    if (clearButton) {
+      clearButton.addEventListener("click", () => this.clearCanvas());
+    }
+
+    // Update debug info
+    this.updateDebugInfo();
+  }
+
+  private testCanvasRender(): void {
+    console.log("🧪 Testing AI Visualization Canvas Render");
+    if (!this.context3D) {
+      console.error("❌ No canvas context available");
+      return;
+    }
+
+    // Clear canvas
+    this.context3D.fillStyle = "#ff0000";
+    this.context3D.fillRect(0, 0, this.canvas3D.width, this.canvas3D.height);
+
+    // Draw test pattern
+    this.context3D.fillStyle = "#ffffff";
+    this.context3D.font = "48px Arial";
+    this.context3D.fillText("TEST RENDER - CANVAS WORKING", 200, 400);
+
+    // Draw test shapes
+    this.context3D.fillStyle = "#00ff00";
+    this.context3D.fillRect(100, 100, 100, 100);
+
+    this.context3D.fillStyle = "#0000ff";
+    this.context3D.beginPath();
+    this.context3D.arc(300, 300, 50, 0, 2 * Math.PI);
+    this.context3D.fill();
+
+    console.log("✅ Test render complete");
+    this.updateDebugInfo();
+  }
+
+  private createTestAIEntities(): void {
+    console.log("🤖 Creating test AI entities");
+
+    // Clear existing entities
+    this.state.ai_entities.clear();
+
+    // Create test AI entities
+    const testAIs = [
+      {
+        id: "test-ai-1",
+        name: "Central Command",
+        x: 600,
+        y: 400,
+        color: "#ff0000",
+      },
+      {
+        id: "test-ai-2",
+        name: "Memory System",
+        x: 300,
+        y: 200,
+        color: "#00ff00",
+      },
+      {
+        id: "test-ai-3",
+        name: "Logic Engine",
+        x: 900,
+        y: 200,
+        color: "#0000ff",
+      },
+      {
+        id: "test-ai-4",
+        name: "Pattern Recognition",
+        x: 300,
+        y: 600,
+        color: "#ffff00",
+      },
+      {
+        id: "test-ai-5",
+        name: "Decision Maker",
+        x: 900,
+        y: 600,
+        color: "#ff00ff",
+      },
+    ];
+
+    testAIs.forEach((ai, index) => {
+      const entity: VisualAIEntity = {
+        id: ai.id,
+        ai_type: "test_ai",
+        visual_representation: {
+          shape: "sphere",
+          size: { width: 40, height: 40, depth: 40 },
+          color: this.hexToRgba(ai.color),
+          texture: "metallic",
+          animation: {
+            current_frame: 0,
+            total_frames: 60,
+            speed: 1,
+            loop: true,
+          },
+          glow_effect: {
+            enabled: true,
+            intensity: 0.7,
+            color: this.hexToRgba(ai.color),
+            radius: 60,
+          },
+          particle_system: {
+            enabled: true,
+            particle_count: 20,
+            emission_rate: 5,
+            particle_life: 2000,
+          },
+          holographic_display: {
+            enabled: true,
+            text: ai.name,
+            font_size: 12,
+            color: this.hexToRgba("#ffffff"),
+          },
+        },
+        position_3d: {
+          x: ai.x,
+          y: ai.y,
+          z: 50 + index * 20,
+          rotation: { x: 0, y: 0, z: 0 },
+          scale: { x: 1, y: 1, z: 1 },
+        },
+        position_5d: {
+          information_dimension: 0.8,
+          possibility_dimension: 0.6,
+          consciousness_level: 0.9,
+          temporal_state: 0.5,
+          quantum_coherence: 0.7,
+        },
+        movement_trail: {
+          enabled: true,
+          max_points: 50,
+          current_points: [],
+          trail_color: this.hexToRgba(ai.color),
+        },
+        interaction_radius: 80,
+        drag_handle: {
+          enabled: true,
+          visible: true,
+          size: 10,
+          color: this.hexToRgba("#ffffff"),
+        },
+        status_indicators: [
+          {
+            type: "health",
+            value: 1.0,
+            color: this.hexToRgba("#00ff00"),
+            position: "top",
+          },
+          {
+            type: "activity",
+            value: 0.8,
+            color: this.hexToRgba("#ffff00"),
+            position: "right",
+          },
+        ],
+        connection_lines: [],
+        task_visualization: {
+          current_task: `Processing task ${index + 1}`,
+          progress: 0.6,
+          task_queue: 3,
+          visual_elements: [],
+        },
+        reasoning_indicators: [
+          { type: "logic", strength: 0.9, visual_cue: "pulsing_glow" },
+          { type: "creativity", strength: 0.7, visual_cue: "particle_burst" },
+        ],
+      };
+
+      this.state.ai_entities.set(ai.id, entity);
+    });
+
+    console.log(`✅ Created ${testAIs.length} test AI entities`);
+    this.updateDebugInfo();
+    this.renderFrame();
+  }
+
+  private hexToRgba(hex: string): {
+    r: number;
+    g: number;
+    b: number;
+    a: number;
+  } {
+    const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+    return result
+      ? {
+          r: parseInt(result[1], 16),
+          g: parseInt(result[2], 16),
+          b: parseInt(result[3], 16),
+          a: 1.0,
+        }
+      : { r: 0, g: 0, b: 0, a: 1.0 };
+  }
+
+  private clearCanvas(): void {
+    if (!this.context3D) return;
+    this.context3D.fillStyle = "rgba(0, 0, 20, 0.9)";
+    this.context3D.fillRect(0, 0, this.canvas3D.width, this.canvas3D.height);
+    this.state.ai_entities.clear();
+    this.updateDebugInfo();
+    console.log("🧹 Canvas cleared");
+  }
+
+  private updateDebugInfo(): void {
+    const canvasStatus = document.getElementById("canvas-status");
+    const aiCount = document.getElementById("ai-count");
+    const renderStatus = document.getElementById("render-status");
+
+    if (canvasStatus) {
+      canvasStatus.textContent = this.context3D ? "✅" : "❌";
+    }
+    if (aiCount) {
+      aiCount.textContent = this.state.ai_entities.size.toString();
+    }
+    if (renderStatus) {
+      renderStatus.textContent = this.isRenderingActive ? "✅" : "❌";
+    }
   }
 
   private initializeVisualization(): void {
