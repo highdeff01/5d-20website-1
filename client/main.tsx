@@ -107,6 +107,9 @@ import "./force-canvas-movement.js";
 // Enhanced AI Systems with Magnetic Field Visualization
 import "./enhanced-ai-init.js";
 
+// AI System Status Checker
+import "./check-ai-status.js";
+
 // Auto-initialize services
 AdminAccountService; // This will create the head admin account
 LiveAIOfferMonitoring; // This will start the live monitoring
