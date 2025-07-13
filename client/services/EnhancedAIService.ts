@@ -1081,7 +1081,6 @@ export class EnhancedAIService {
       conv.participants.includes(userId),
     );
   }
-}
 
   // Error analysis for console monitoring
   async analyzeError(logEntry: any): Promise<{ analysis: string; suggestions: any[] } | null> {

@@ -1,11 +1,13 @@
 // Global Console Monitor Functions
 // Makes console monitoring accessible from browser console for debugging
 
-import ConsoleLogMonitoringService from "./services/ConsoleLogMonitoringService";
-
 // Get monitoring service instance
 const getMonitoringService = () => {
-  return ConsoleLogMonitoringService.getInstance();
+  if (window.ConsoleLogMonitoringService) {
+    return window.ConsoleLogMonitoringService.getInstance();
+  }
+  console.warn("ConsoleLogMonitoringService not available");
+  return null;
 };
 
 // Global functions for console access
@@ -13,48 +15,62 @@ window.consoleMonitor = {
   // Start/stop monitoring
   start: () => {
     const service = getMonitoringService();
-    service.startMonitoring();
-    console.log("🔍 Console monitoring started");
+    if (service) {
+      service.startMonitoring();
+      console.log("🔍 Console monitoring started");
+    }
   },
 
   stop: () => {
     const service = getMonitoringService();
-    service.stopMonitoring();
-    console.log("🔍 Console monitoring stopped");
+    if (service) {
+      service.stopMonitoring();
+      console.log("🔍 Console monitoring stopped");
+    }
   },
 
   // Get logs
   getLogs: (limit = 50) => {
     const service = getMonitoringService();
+    if (!service) return [];
+
     const logs = service.getRecentLogs(limit);
-    console.table(logs.map(log => ({
-      time: new Date(log.timestamp).toLocaleTimeString(),
-      level: log.level,
-      message: log.message.slice(0, 100),
-      category: log.category,
-      severity: log.severity,
-      fixed: log.isFixed ? '✅' : '❌'
-    })));
+    console.table(
+      logs.map((log) => ({
+        time: new Date(log.timestamp).toLocaleTimeString(),
+        level: log.level,
+        message: log.message.slice(0, 100),
+        category: log.category,
+        severity: log.severity,
+        fixed: log.isFixed ? "✅" : "❌",
+      })),
+    );
     return logs;
   },
 
   // Search logs
   search: (query, filters = {}) => {
     const service = getMonitoringService();
+    if (!service) return [];
+
     const results = service.searchLogs(query, filters);
     console.log(`🔍 Found ${results.length} logs matching "${query}"`);
-    console.table(results.slice(0, 20).map(log => ({
-      time: new Date(log.timestamp).toLocaleTimeString(),
-      level: log.level,
-      message: log.message.slice(0, 80),
-      severity: log.severity
-    })));
+    console.table(
+      results.slice(0, 20).map((log) => ({
+        time: new Date(log.timestamp).toLocaleTimeString(),
+        level: log.level,
+        message: log.message.slice(0, 80),
+        severity: log.severity,
+      })),
+    );
     return results;
   },
 
   // Get statistics
   stats: () => {
     const service = getMonitoringService();
+    if (!service) return {};
+
     const stats = service.getErrorStatistics();
     console.log("📊 Console Monitor Statistics:");
     console.log(`   Total Logs: ${stats.totalLogs}`);
@@ -75,28 +91,30 @@ window.consoleMonitor = {
     console.log("📝 This is a test info log");
     console.warn("⚠️ This is a test warning");
     console.error("❌ This is a test error");
-    
+
     // Simulate some common errors
     setTimeout(() => {
       try {
         // Simulate undefined function error
-        (window as any).nonExistentFunction();
+        window.nonExistentFunction();
       } catch (error) {
         console.error("Test error - undefined function:", error);
       }
     }, 100);
-    
+
     setTimeout(() => {
       // Simulate network error
-      console.error("Test error - network: Failed to fetch https://example.com/api");
+      console.error(
+        "Test error - network: Failed to fetch https://example.com/api",
+      );
     }, 200);
-    
+
     console.log("✅ Test logs generated. Check console monitor!");
   },
 
   // Clear all logs
   clear: () => {
-    localStorage.removeItem('console_logs');
+    localStorage.removeItem("console_logs");
     console.log("🗑️ Console logs cleared");
   },
 
@@ -133,17 +151,25 @@ Examples:
   consoleMonitor.getLogs(100)
   consoleMonitor.stats()
     `);
-  }
+  },
 };
 
-// Initialize monitoring automatically
-console.log("🔍 Console Monitor globals loaded. Type 'consoleMonitor.help()' for commands.");
+// Initialize monitoring when page loads
+document.addEventListener("DOMContentLoaded", () => {
+  console.log(
+    "🔍 Console Monitor globals loaded. Type 'consoleMonitor.help()' for commands.",
+  );
 
-// Start monitoring automatically
-try {
-  window.consoleMonitor.start();
-} catch (error) {
-  console.error("Failed to auto-start console monitoring:", error);
-}
+  // Try to start monitoring automatically
+  setTimeout(() => {
+    try {
+      if (window.consoleMonitor) {
+        window.consoleMonitor.start();
+      }
+    } catch (error) {
+      console.error("Failed to auto-start console monitoring:", error);
+    }
+  }, 1000);
+});
 
-export default window.consoleMonitor;
+export default typeof window !== "undefined" ? window.consoleMonitor : {};
