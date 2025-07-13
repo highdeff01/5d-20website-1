@@ -47,6 +47,8 @@ import QuickPurchaseModal from "@/components/QuickPurchaseModal";
 import NotificationBell from "@/components/NotificationBell";
 import FavoritesService from "@/services/FavoritesService";
 import GuestSalesSection from "@/components/GuestSalesSection";
+import { EnhancedTaskDashboard } from "@/components/EnhancedTaskDashboard";
+import { ReverseThinkingControls } from "@/components/ReverseThinkingControls";
 import EnhancedShoppingCartService from "@/services/EnhancedShoppingCartService";
 import CartNotification from "@/components/CartNotification";
 import { aiLikesViewsTracker } from "@/services/AILikesViewsTracker";
