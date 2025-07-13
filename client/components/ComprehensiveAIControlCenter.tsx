@@ -220,7 +220,7 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
       // Initialize 5D systems
       initialize5DSystems();
 
-      console.log("���� AI Control Center initialization complete");
+      console.log("��� AI Control Center initialization complete");
     } catch (error) {
       console.error("❌ Control Center initialization failed:", error);
     }
@@ -718,6 +718,9 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
 
       // Cross-system validation and integration
       performSystemIntegrityCheck();
+
+      // Additional error detection
+      detectAdditionalErrors();
 
       // Always update map visualization for visible movement
       updateMapVisualization();
