@@ -519,7 +519,7 @@ export class ValidationService {
     }
 
     // Check uniqueness
-    const db = DatabaseService.getInstance();
+    const db = DatabaseService; // DatabaseService is already an instance
     const existingUser = await db.getUserByUsername(username);
     if (existingUser) {
       issues.push({
