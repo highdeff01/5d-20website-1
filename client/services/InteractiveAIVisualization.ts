@@ -415,6 +415,118 @@ export class InteractiveAIVisualization {
     this.updateDebugInfo();
   }
 
+  // View Mode Controls
+  public setViewMode(
+    mode: "3d" | "5d" | "overlay" | "height_perspective",
+  ): void {
+    this.state.view_mode = mode;
+    console.log(`🎥 View mode changed to: ${mode.toUpperCase()}`);
+
+    // Update visual indicators
+    const buttons = ["view-3d", "view-5d", "view-overlay", "view-height"];
+    buttons.forEach((id) => {
+      const btn = document.getElementById(id);
+      if (btn) btn.style.opacity = "0.5";
+    });
+
+    const activeBtn = document.getElementById(
+      `view-${mode === "height_perspective" ? "height" : mode}`,
+    );
+    if (activeBtn) activeBtn.style.opacity = "1.0";
+
+    this.updateDebugInfo();
+    this.renderFrame();
+  }
+
+  // Camera Controls
+  public setCameraMode(mode: "orbit" | "follow" | "free"): void {
+    console.log(`📷 Camera mode changed to: ${mode.toUpperCase()}`);
+
+    // Update visual indicators
+    const buttons = ["camera-orbit", "camera-follow", "camera-free"];
+    buttons.forEach((id) => {
+      const btn = document.getElementById(id);
+      if (btn) btn.style.opacity = "0.5";
+    });
+
+    const activeBtn = document.getElementById(`camera-${mode}`);
+    if (activeBtn) activeBtn.style.opacity = "1.0";
+
+    this.updateDebugInfo();
+  }
+
+  public resetCamera(): void {
+    console.log("📷 Camera reset to default position");
+    this.setCameraMode("free");
+    this.renderFrame();
+  }
+
+  // Toggle Features
+  public toggleGrid(): void {
+    this.state.positioning_grid.enabled = !this.state.positioning_grid.enabled;
+    const btn = document.getElementById("toggle-grid");
+    if (btn) {
+      btn.style.background = this.state.positioning_grid.enabled
+        ? "#00ff00"
+        : "#666666";
+      btn.style.color = this.state.positioning_grid.enabled ? "black" : "white";
+    }
+    console.log(
+      `📐 Grid ${this.state.positioning_grid.enabled ? "enabled" : "disabled"}`,
+    );
+    this.renderFrame();
+  }
+
+  private trailsEnabled = true;
+  public toggleTrails(): void {
+    this.trailsEnabled = !this.trailsEnabled;
+    const btn = document.getElementById("toggle-trails");
+    if (btn) {
+      btn.style.background = this.trailsEnabled ? "#00ff00" : "#666666";
+      btn.style.color = this.trailsEnabled ? "black" : "white";
+    }
+    console.log(`✨ Trails ${this.trailsEnabled ? "enabled" : "disabled"}`);
+    this.renderFrame();
+  }
+
+  private glowEnabled = true;
+  public toggleGlow(): void {
+    this.glowEnabled = !this.glowEnabled;
+    const btn = document.getElementById("toggle-glow");
+    if (btn) {
+      btn.style.background = this.glowEnabled ? "#00ff00" : "#666666";
+      btn.style.color = this.glowEnabled ? "black" : "white";
+    }
+    console.log(`💫 Glow effects ${this.glowEnabled ? "enabled" : "disabled"}`);
+    this.renderFrame();
+  }
+
+  private connectionsEnabled = true;
+  public toggleConnections(): void {
+    this.connectionsEnabled = !this.connectionsEnabled;
+    const btn = document.getElementById("toggle-connections");
+    if (btn) {
+      btn.style.background = this.connectionsEnabled ? "#00ff00" : "#666666";
+      btn.style.color = this.connectionsEnabled ? "black" : "white";
+    }
+    console.log(
+      `🔗 Connections ${this.connectionsEnabled ? "enabled" : "disabled"}`,
+    );
+    this.renderFrame();
+  }
+
+  private labelsEnabled = true;
+  public toggleLabels(): void {
+    this.labelsEnabled = !this.labelsEnabled;
+    const btn = document.getElementById("toggle-labels");
+    if (btn) {
+      btn.style.background = this.labelsEnabled ? "#00ff00" : "#666666";
+      btn.style.color = this.labelsEnabled ? "black" : "white";
+    }
+    console.log(`🏷️ Labels ${this.labelsEnabled ? "enabled" : "disabled"}`);
+    this.renderFrame();
+  }
+
   private testCanvasRender(): void {
     console.log("🧪 Testing AI Visualization Canvas Render");
     if (!this.context3D) {
