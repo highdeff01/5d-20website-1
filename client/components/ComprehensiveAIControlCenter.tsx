@@ -1031,7 +1031,7 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
             concurrency_factor: Math.random() * 2 + 0.5,
           };
           setAIEntities((prev) => [...prev, newAI]);
-          console.log("✨ Created new AI at click location");
+          console.log("�� Created new AI at click location");
         }
       }
     }, 200); // 200ms debounce
@@ -2127,6 +2127,202 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
         ctx.fill();
       }
     });
+  };
+
+  const drawEmotionLayers = (ctx: CanvasRenderingContext2D) => {
+    emotionDetection.forEach((emotion) => {
+      const ai = aiEntities.find((a) => a.id === emotion.aiId);
+      if (!ai) return;
+
+      const emotionColors = {
+        excited: "#FF4500",
+        active: "#32CD32",
+        calm: "#4169E1",
+        stressed: "#DC143C",
+        idle: "#808080",
+        neutral: "#FFFFFF",
+      };
+
+      const color = emotionColors[emotion.emotion] || "#FFFFFF";
+      const radius = 40 + emotion.intensity * 20;
+
+      // Draw emotion aura
+      const gradient = ctx.createRadialGradient(
+        ai.position.x,
+        ai.position.y,
+        10,
+        ai.position.x,
+        ai.position.y,
+        radius,
+      );
+      gradient.addColorStop(0, `${color}40`);
+      gradient.addColorStop(1, `${color}00`);
+
+      ctx.fillStyle = gradient;
+      ctx.beginPath();
+      ctx.arc(ai.position.x, ai.position.y, radius, 0, 2 * Math.PI);
+      ctx.fill();
+
+      // Draw emotion label
+      ctx.fillStyle = color;
+      ctx.font = "9px Arial";
+      ctx.textAlign = "center";
+      ctx.fillText(
+        `${emotion.emotion.toUpperCase()} ${(emotion.intensity * 100).toFixed(0)}%`,
+        ai.position.x,
+        ai.position.y - 50,
+      );
+
+      // Heat signature visualization
+      if (emotion.heatSignature > 5) {
+        for (let i = 0; i < 3; i++) {
+          const heatRadius = 15 + i * 8;
+          const alpha = (emotion.heatSignature / 20) * (1 - i * 0.3);
+          ctx.strokeStyle = `rgba(255, ${255 - i * 50}, 0, ${alpha})`;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(ai.position.x, ai.position.y, heatRadius, 0, 2 * Math.PI);
+          ctx.stroke();
+        }
+      }
+    });
+  };
+
+  const drawHabitPatterns = (ctx: CanvasRenderingContext2D) => {
+    habitAnalysis.forEach((habits, aiId) => {
+      const ai = aiEntities.find((a) => a.id === aiId);
+      if (!ai) return;
+
+      habits.forEach((habit) => {
+        if (habit.type === "circular_movement") {
+          // Draw circular pattern indicator
+          ctx.strokeStyle = `rgba(255, 165, 0, ${habit.confidence})`;
+          ctx.lineWidth = 3;
+          ctx.setLineDash([5, 10]);
+          ctx.beginPath();
+          ctx.arc(ai.position.x, ai.position.y, 60, 0, 2 * Math.PI);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          ctx.fillStyle = "#FFA500";
+          ctx.font = "8px Arial";
+          ctx.textAlign = "center";
+          ctx.fillText("CIRCULAR", ai.position.x, ai.position.y + 75);
+        }
+
+        if (habit.type === "position_preference" && habit.clusters) {
+          // Draw preferred position clusters
+          habit.clusters.forEach((cluster) => {
+            ctx.fillStyle = `rgba(0, 255, 255, ${cluster.count / 10})`;
+            ctx.beginPath();
+            ctx.arc(cluster.center.x, cluster.center.y, 25, 0, 2 * Math.PI);
+            ctx.fill();
+
+            ctx.strokeStyle = "#00FFFF";
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.arc(cluster.center.x, cluster.center.y, 25, 0, 2 * Math.PI);
+            ctx.stroke();
+          });
+        }
+      });
+    });
+  };
+
+  const drawAIDebuggingLayers = (ctx: CanvasRenderingContext2D) => {
+    aiDebugging.forEach((issue) => {
+      const ai = aiEntities.find((a) => a.id === issue.aiId);
+      if (!ai) return;
+
+      const severityColors = {
+        warning: "#FFA500",
+        error: "#FF4500",
+        critical: "#DC143C",
+      };
+
+      const color = severityColors[issue.severity] || "#FFFF00";
+
+      // Draw debugging indicator
+      ctx.fillStyle = color;
+      ctx.font = "bold 16px Arial";
+      ctx.textAlign = "center";
+
+      if (issue.type === "orphaned_processing_state") {
+        ctx.fillText("⚠️", ai.position.x + 30, ai.position.y - 30);
+      } else if (issue.type === "potential_memory_leak") {
+        ctx.fillText("🧠", ai.position.x + 30, ai.position.y - 30);
+      } else if (issue.type === "potential_infinite_loop") {
+        ctx.fillText("∞", ai.position.x + 30, ai.position.y - 30);
+      } else if (issue.type === "position_anomaly") {
+        ctx.fillText("📍", ai.position.x + 30, ai.position.y - 30);
+      }
+
+      // Draw debugging border
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 3;
+      ctx.setLineDash([2, 4]);
+      ctx.beginPath();
+      ctx.arc(ai.position.x, ai.position.y, 35, 0, 2 * Math.PI);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Issue description
+      ctx.fillStyle = color;
+      ctx.font = "7px Arial";
+      ctx.textAlign = "left";
+      ctx.fillText(
+        issue.type.replace(/_/g, " ").toUpperCase(),
+        ai.position.x + 40,
+        ai.position.y - 20,
+      );
+    });
+  };
+
+  const drawHiddenDetectionLayers = (ctx: CanvasRenderingContext2D) => {
+    const time = Date.now() * 0.002;
+
+    // Layer 1: Pattern Recognition Grid
+    ctx.strokeStyle = "rgba(138, 43, 226, 0.1)";
+    ctx.lineWidth = 1;
+    for (let x = 0; x < 800; x += 100) {
+      for (let y = 0; y < 600; y += 100) {
+        const intensity = Math.sin(time + x * 0.01 + y * 0.01) * 0.5 + 0.5;
+        ctx.globalAlpha = intensity * 0.3;
+        ctx.beginPath();
+        ctx.rect(x, y, 100, 100);
+        ctx.stroke();
+      }
+    }
+    ctx.globalAlpha = 1;
+
+    // Layer 2: Data Flow Detection
+    aiEntities.forEach((ai, index) => {
+      if (ai.task_queue > 0) {
+        const flowRadius = 80 + Math.sin(time + index) * 20;
+        ctx.strokeStyle = "rgba(0, 255, 255, 0.2)";
+        ctx.lineWidth = 1;
+        ctx.setLineDash([3, 6]);
+        ctx.beginPath();
+        ctx.arc(ai.position.x, ai.position.y, flowRadius, 0, 2 * Math.PI);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+    });
+
+    // Layer 3: Anomaly Detection Field
+    const anomalyDetected = aiDebugging.length > 0;
+    if (anomalyDetected) {
+      ctx.fillStyle = "rgba(220, 20, 60, 0.05)";
+      ctx.fillRect(0, 0, 800, 600);
+
+      // Pulsing anomaly indicator
+      const pulseRadius = 100 + Math.sin(time * 3) * 30;
+      ctx.strokeStyle = "rgba(220, 20, 60, 0.3)";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(400, 300, pulseRadius, 0, 2 * Math.PI);
+      ctx.stroke();
+    }
   };
 
   const drawUIOverlay = (ctx: CanvasRenderingContext2D) => {
