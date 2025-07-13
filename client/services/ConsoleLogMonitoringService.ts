@@ -373,7 +373,7 @@ class ConsoleLogMonitoringService {
           'Change import to use default export: import DatabaseService from "./DatabaseService"',
         confidence: 0.95,
         automated: true,
-        code: 'import DatabaseService from "./DatabaseService";\nconst db = DatabaseService.getInstance();',
+        code: 'import DatabaseService from "./DatabaseService";\n// DatabaseService is already an instance, use directly\nconst result = await DatabaseService.someMethod();',
         testable: true,
       };
     }
