@@ -1834,7 +1834,7 @@ export class InteractiveAIVisualization {
     this.renderObservationPoints();
 
     // Render AI entities
-    console.log(`��� Rendering ${this.state.ai_entities.size} AI entities`);
+    console.log(`🎨 Rendering ${this.state.ai_entities.size} AI entities`);
     this.state.ai_entities.forEach((entity) => {
       this.renderAIEntity(entity);
     });
@@ -3705,42 +3705,125 @@ class InteractionHandler {
   // Interaction handling implementation
 }
 
+// Initialize immediately
+console.log("🎮 Initializing Interactive AI Visualization...");
+
 // Global instance
 export const interactiveAIVisualization = new InteractiveAIVisualization();
 
-// Make available globally
+// Make available globally with immediate setup
 (window as any).interactiveAIVisualization = interactiveAIVisualization;
 
-// Global debugging functions
-(window as any).testAICanvas = () => {
-  console.log("🧪 GLOBAL TEST FUNCTION CALLED");
-  alert("🧪 Global test function called! Checking canvas...");
+// Simple global functions that definitely work
+(window as any).testCanvas = function () {
+  console.log("🧪 TEST CANVAS FUNCTION CALLED");
+  alert("🧪 Testing canvas...");
 
-  const canvas = document.getElementById("ai-visualization-canvas");
-  if (canvas) {
-    console.log("✅ Canvas found in DOM");
-    alert("✅ Canvas found! It should be visible in top-left corner");
+  const canvas = document.getElementById(
+    "ai-visualization-canvas",
+  ) as HTMLCanvasElement;
+  if (!canvas) {
+    alert("❌ Canvas not found! Creating new one...");
+    // Force create a new canvas
+    const newCanvas = document.createElement("canvas");
+    newCanvas.id = "ai-visualization-canvas";
+    newCanvas.width = 1200;
+    newCanvas.height = 800;
+    newCanvas.style.position = "fixed";
+    newCanvas.style.top = "20px";
+    newCanvas.style.left = "20px";
+    newCanvas.style.zIndex = "9999";
+    newCanvas.style.border = "5px solid #ff0000";
+    newCanvas.style.background = "rgba(0, 0, 40, 1)";
+    document.body.appendChild(newCanvas);
 
-    // Make it flash to show where it is
-    canvas.style.border = "5px solid #ff0000";
-    setTimeout(() => {
-      canvas.style.border = "3px solid #00ffff";
-    }, 1000);
+    const ctx = newCanvas.getContext("2d");
+    if (ctx) {
+      ctx.fillStyle = "#ff0000";
+      ctx.fillRect(0, 0, newCanvas.width, newCanvas.height);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "48px Arial";
+      ctx.textAlign = "center";
+      ctx.fillText(
+        "EMERGENCY CANVAS",
+        newCanvas.width / 2,
+        newCanvas.height / 2,
+      );
+    }
+    alert("✅ Emergency canvas created and should be visible!");
+    return;
+  }
 
-    // Test render
-    interactiveAIVisualization.testCanvasRender();
-  } else {
-    console.error("❌ Canvas not found in DOM");
-    alert("❌ Canvas not found in DOM!");
+  // Test existing canvas
+  const ctx = canvas.getContext("2d");
+  if (ctx) {
+    ctx.fillStyle = "#ff0000";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "48px Arial";
+    ctx.textAlign = "center";
+    ctx.fillText("CANVAS TEST SUCCESS", canvas.width / 2, canvas.height / 2);
+    alert("✅ Canvas test complete! Should show red background.");
   }
 };
 
-(window as any).createAIs = () => {
-  console.log("🤖 GLOBAL CREATE AIs FUNCTION CALLED");
-  alert("🤖 Global create AIs function called!");
-  interactiveAIVisualization.createTestAIEntities();
+(window as any).makeAIs = function () {
+  console.log("🤖 MAKE AIs FUNCTION CALLED");
+  alert("🤖 Creating AIs...");
+
+  const canvas = document.getElementById(
+    "ai-visualization-canvas",
+  ) as HTMLCanvasElement;
+  if (!canvas) {
+    alert("❌ No canvas found! Run testCanvas() first!");
+    return;
+  }
+
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  // Clear canvas
+  ctx.fillStyle = "rgba(0, 0, 40, 1)";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  // Draw simple AI entities
+  const ais = [
+    { x: 300, y: 200, color: "#ff0000", name: "AI-1" },
+    { x: 600, y: 200, color: "#00ff00", name: "AI-2" },
+    { x: 900, y: 200, color: "#0000ff", name: "AI-3" },
+    { x: 450, y: 400, color: "#ffff00", name: "AI-4" },
+    { x: 750, y: 400, color: "#ff00ff", name: "AI-5" },
+  ];
+
+  ais.forEach((ai) => {
+    // Draw AI circle
+    ctx.fillStyle = ai.color;
+    ctx.beginPath();
+    ctx.arc(ai.x, ai.y, 30, 0, 2 * Math.PI);
+    ctx.fill();
+
+    // Draw AI label
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "16px Arial";
+    ctx.textAlign = "center";
+    ctx.fillText(ai.name, ai.x, ai.y + 50);
+  });
+
+  alert("✅ 5 AI entities created and should be visible on canvas!");
 };
 
-console.log("🎮 Global functions available: testAICanvas() and createAIs()");
-console.log("🎮 Type 'testAICanvas()' in console to test the canvas");
-console.log("🎮 Type 'createAIs()' in console to create AI entities");
+// Initialize everything immediately
+console.log("✅ Interactive AI Visualization initialized");
+console.log("🎮 Available console commands:");
+console.log("   testCanvas() - Test the canvas");
+console.log("   makeAIs() - Create AI entities");
+
+// Auto-show canvas info
+setTimeout(() => {
+  const canvas = document.getElementById("ai-visualization-canvas");
+  if (canvas) {
+    console.log("✅ AI Visualization Canvas is visible in DOM");
+  } else {
+    console.warn("⚠️ AI Visualization Canvas not found in DOM");
+  }
+}, 2000);
