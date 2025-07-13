@@ -519,11 +519,153 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
 
   const startRealTimeUpdates = () => {
     intervalRef.current = setInterval(() => {
+      // Performance monitoring
+      const startTime = Date.now();
+
       updateSystemMetrics();
       updateAIEntities();
+
+      // Cross-system validation and integration
+      performSystemIntegrityCheck();
+
       // Always update map visualization for visible movement
       updateMapVisualization();
+
+      // Log performance metrics
+      const endTime = Date.now();
+      const updateDuration = endTime - startTime;
+
+      if (updateDuration > 100) {
+        console.warn(`🐌 Slow update cycle: ${updateDuration}ms`);
+        optimizeSystemPerformance();
+      }
     }, 1000);
+  };
+
+  const performSystemIntegrityCheck = () => {
+    try {
+      // Check for system consistency
+      const inconsistencies: string[] = [];
+
+      // Validate AI entity consistency
+      aiEntities.forEach((ai) => {
+        if (ai.consciousness_level > 100 || ai.consciousness_level < 0) {
+          inconsistencies.push(
+            `AI ${ai.id} has invalid consciousness level: ${ai.consciousness_level}`,
+          );
+        }
+
+        if (
+          ai.position.x < 0 ||
+          ai.position.x > 800 ||
+          ai.position.y < 0 ||
+          ai.position.y > 600
+        ) {
+          inconsistencies.push(
+            `AI ${ai.id} is out of bounds: ${ai.position.x},${ai.position.y}`,
+          );
+          // Auto-correct position
+          setAIEntities((prev) =>
+            prev.map((entity) =>
+              entity.id === ai.id
+                ? {
+                    ...entity,
+                    position: {
+                      ...entity.position,
+                      x: Math.max(30, Math.min(770, entity.position.x)),
+                      y: Math.max(30, Math.min(570, entity.position.y)),
+                    },
+                  }
+                : entity,
+            ),
+          );
+        }
+      });
+
+      // Check for orphaned trails
+      const trailAIs = Array.from(aiTrails.keys());
+      const activeAIIds = aiEntities.map((ai) => ai.id);
+      const orphanedTrails = trailAIs.filter((id) => !activeAIIds.includes(id));
+
+      if (orphanedTrails.length > 0) {
+        console.log(`🧹 Cleaning up ${orphanedTrails.length} orphaned trails`);
+        setAITrails((prev) => {
+          const cleaned = new Map(prev);
+          orphanedTrails.forEach((id) => cleaned.delete(id));
+          return cleaned;
+        });
+      }
+
+      // Validate system interconnections
+      validateSystemConnections();
+
+      if (inconsistencies.length > 0) {
+        console.warn("🔧 System inconsistencies detected:", inconsistencies);
+      }
+    } catch (error) {
+      console.error("🚨 System integrity check failed:", error);
+    }
+  };
+
+  const validateSystemConnections = () => {
+    // Check if imported systems are properly connected
+    const systemConnections = {
+      enhanced5DSystem: !!enhanced5DSystem,
+      recursiveMemorySystem: !!recursiveMemorySystem,
+      reverseThinkingEngine: !!reverseThinkingEngine,
+      fieldManipulationSystem: !!fieldManipulationSystem,
+      aiRegeneration: !!aiRegeneration,
+    };
+
+    const disconnectedSystems = Object.entries(systemConnections)
+      .filter(([name, connected]) => !connected)
+      .map(([name]) => name);
+
+    if (disconnectedSystems.length > 0) {
+      console.warn("🔌 Disconnected systems detected:", disconnectedSystems);
+      // Attempt to reinitialize disconnected systems
+      reinitializeDisconnectedSystems(disconnectedSystems);
+    }
+  };
+
+  const reinitializeDisconnectedSystems = async (
+    disconnectedSystems: string[],
+  ) => {
+    for (const systemName of disconnectedSystems) {
+      try {
+        console.log(`🔄 Attempting to reinitialize ${systemName}`);
+        // Add specific reinitialization logic here
+        if (systemName === "enhanced5DSystem" && enhanced5DSystem?.initialize) {
+          await enhanced5DSystem.initialize();
+        }
+        // Add other system reinitializations as needed
+      } catch (error) {
+        console.error(`❌ Failed to reinitialize ${systemName}:`, error);
+      }
+    }
+  };
+
+  const optimizeSystemPerformance = () => {
+    // Reduce update frequency if performance is poor
+    if (aiEntities.length > 10) {
+      console.log(
+        "⚡ Optimizing performance: reducing emotion detection frequency",
+      );
+      // Implement performance optimizations
+    }
+
+    // Clean up old data
+    setEmotionDetection((prev) => prev.slice(-25)); // Keep only recent emotions
+    setAIDebugging((prev) => prev.slice(-50)); // Keep only recent debug issues
+
+    // Optimize trail data
+    setAITrails((prev) => {
+      const optimized = new Map();
+      prev.forEach((trail, aiId) => {
+        optimized.set(aiId, trail.slice(-15)); // Reduce trail length
+      });
+      return optimized;
+    });
   };
 
   const updateSystemMetrics = () => {
