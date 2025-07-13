@@ -111,7 +111,7 @@ export class RealTimeSyncService {
     try {
       console.log("🚀 Activating account:", userId);
 
-      const db = DatabaseService.getInstance();
+      const db = DatabaseService; // DatabaseService is already an instance
       const user = await db.getUserById(userId);
 
       if (!user) {
@@ -397,7 +397,7 @@ export class RealTimeSyncService {
     userId: string,
     validation: CrossValidationResult,
   ): Promise<void> {
-    const db = DatabaseService.getInstance();
+    const db = DatabaseService; // DatabaseService is already an instance
     const user = await db.getUserById(userId);
 
     if (!user) return;
@@ -427,7 +427,7 @@ export class RealTimeSyncService {
     userId: string,
     validation: any,
   ): Promise<void> {
-    const db = DatabaseService.getInstance();
+    const db = DatabaseService; // DatabaseService is already an instance
     const user = await db.getUserById(userId);
 
     if (!user) return;
