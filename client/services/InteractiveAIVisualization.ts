@@ -2326,6 +2326,137 @@ export class InteractiveAIVisualization {
   }
 
   // Helper methods (simplified implementations)
+  // 5D Rendering Methods
+  private render5DConsciousnessField(
+    entity: VisualAIEntity,
+    screenPos: Position3D,
+  ): void {
+    if (!this.context3D) return;
+
+    const ctx = this.context3D;
+    const pos5d = entity.position_5d;
+
+    // Consciousness field visualization
+    const consciousnessRadius = pos5d.consciousness_level * 80;
+    const fieldAlpha = pos5d.quantum_coherence * 0.3;
+
+    // Create radial gradient for consciousness field
+    const gradient = ctx.createRadialGradient(
+      screenPos.x,
+      screenPos.y,
+      0,
+      screenPos.x,
+      screenPos.y,
+      consciousnessRadius,
+    );
+
+    const baseColor = entity.visual_representation.color;
+    gradient.addColorStop(
+      0,
+      `rgba(${baseColor.r}, ${baseColor.g}, ${baseColor.b}, ${fieldAlpha})`,
+    );
+    gradient.addColorStop(
+      0.7,
+      `rgba(${baseColor.r}, ${baseColor.g}, ${baseColor.b}, ${fieldAlpha * 0.5})`,
+    );
+    gradient.addColorStop(
+      1,
+      `rgba(${baseColor.r}, ${baseColor.g}, ${baseColor.b}, 0)`,
+    );
+
+    ctx.fillStyle = gradient;
+    ctx.beginPath();
+    ctx.arc(screenPos.x, screenPos.y, consciousnessRadius, 0, 2 * Math.PI);
+    ctx.fill();
+
+    // Information dimension visualization (vertical lines)
+    const infoHeight = pos5d.information_dimension * 60;
+    ctx.strokeStyle = `rgba(0, 255, 255, ${pos5d.information_dimension * 0.7})`;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(screenPos.x, screenPos.y - infoHeight);
+    ctx.lineTo(screenPos.x, screenPos.y + infoHeight);
+    ctx.stroke();
+
+    // Temporal state visualization (pulsing effect)
+    const pulseRadius = 15 + pos5d.temporal_state * 10;
+    ctx.strokeStyle = `rgba(255, 255, 0, ${pos5d.temporal_state * 0.8})`;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.arc(screenPos.x, screenPos.y, pulseRadius, 0, 2 * Math.PI);
+    ctx.stroke();
+  }
+
+  private render5DDimensionalRings(
+    entity: VisualAIEntity,
+    screenPos: Position3D,
+  ): void {
+    if (!this.context3D) return;
+
+    const ctx = this.context3D;
+    const pos5d = entity.position_5d;
+    const time = Date.now() * 0.002;
+
+    // Possibility dimension ring
+    const possibilityRadius = 40 + pos5d.possibility_dimension * 30;
+    ctx.strokeStyle = `rgba(255, 0, 255, ${pos5d.possibility_dimension * 0.6})`;
+    ctx.lineWidth = 2;
+    ctx.setLineDash([5, 5]);
+    ctx.beginPath();
+    ctx.arc(screenPos.x, screenPos.y, possibilityRadius, 0, 2 * Math.PI);
+    ctx.stroke();
+
+    // Quantum coherence ring (rotating)
+    const quantumRadius = 25 + pos5d.quantum_coherence * 20;
+    const segments = 8;
+    ctx.strokeStyle = `rgba(0, 255, 0, ${pos5d.quantum_coherence * 0.8})`;
+    ctx.lineWidth = 1;
+    ctx.setLineDash([]);
+
+    for (let i = 0; i < segments; i++) {
+      const angle =
+        (i / segments) * Math.PI * 2 + time * pos5d.quantum_coherence;
+      const x1 = screenPos.x + Math.cos(angle) * quantumRadius;
+      const y1 = screenPos.y + Math.sin(angle) * quantumRadius;
+      const x2 = screenPos.x + Math.cos(angle) * (quantumRadius + 8);
+      const y2 = screenPos.y + Math.sin(angle) * (quantumRadius + 8);
+
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+    }
+
+    // 5D dimension labels
+    if (this.labelsEnabled) {
+      ctx.fillStyle = "rgba(255, 255, 255, 0.8)";
+      ctx.font = "8px monospace";
+      ctx.textAlign = "center";
+
+      const labelY = screenPos.y + 70;
+      ctx.fillText(
+        `C:${pos5d.consciousness_level.toFixed(2)}`,
+        screenPos.x - 30,
+        labelY,
+      );
+      ctx.fillText(
+        `I:${pos5d.information_dimension.toFixed(2)}`,
+        screenPos.x,
+        labelY,
+      );
+      ctx.fillText(
+        `Q:${pos5d.quantum_coherence.toFixed(2)}`,
+        screenPos.x + 30,
+        labelY,
+      );
+      ctx.fillText(
+        `T:${pos5d.temporal_state.toFixed(2)}`,
+        screenPos.x,
+        labelY + 10,
+      );
+    }
+  }
+
   private worldToScreen(worldPos: Position3D): Position3D {
     // Apply rotation transformations
     const centerX = this.canvas3D.width / 2;
