@@ -514,6 +514,12 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
   };
 
   const initializeMapVisualization = () => {
+    // Only initialize if map tab is active
+    if (activeTab !== "map") {
+      console.log("🚫 Skipping map initialization - map tab not active");
+      return;
+    }
+
     console.log("🗺️ Initializing map visualization...");
     const canvas = canvasRef.current;
     if (!canvas) {
