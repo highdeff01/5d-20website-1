@@ -756,6 +756,123 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
     });
   };
 
+  const draw5DComplexMap = (
+    ctx: CanvasRenderingContext2D,
+    width: number,
+    height: number,
+  ) => {
+    const time = Date.now() * 0.002;
+
+    // Draw dimensional grid layers
+    for (let layer = 0; layer < 5; layer++) {
+      const alpha = 0.3 - layer * 0.05;
+      const offset = Math.sin(time + layer) * 10;
+
+      ctx.strokeStyle = `rgba(${120 + layer * 30}, ${100 + layer * 20}, 255, ${alpha})`;
+      ctx.lineWidth = 1;
+
+      // Horizontal lines with wave distortion
+      for (let y = 0; y <= height; y += 40) {
+        ctx.beginPath();
+        for (let x = 0; x <= width; x += 2) {
+          const waveY =
+            y + Math.sin((x + offset) * 0.01 + layer) * (5 + layer * 2);
+          if (x === 0) ctx.moveTo(x, waveY);
+          else ctx.lineTo(x, waveY);
+        }
+        ctx.stroke();
+      }
+
+      // Vertical lines with wave distortion
+      for (let x = 0; x <= width; x += 40) {
+        ctx.beginPath();
+        for (let y = 0; y <= height; y += 2) {
+          const waveX = x + Math.cos((y + offset) * 0.01 + layer) * (3 + layer);
+          if (y === 0) ctx.moveTo(waveX, y);
+          else ctx.lineTo(waveX, y);
+        }
+        ctx.stroke();
+      }
+    }
+  };
+
+  const drawDimensionalLayers = (ctx: CanvasRenderingContext2D) => {
+    const time = Date.now() * 0.003;
+
+    // Draw consciousness field overlay
+    const gradient = ctx.createRadialGradient(400, 300, 50, 400, 300, 300);
+    gradient.addColorStop(0, "rgba(255, 215, 0, 0.1)");
+    gradient.addColorStop(0.5, "rgba(138, 92, 246, 0.05)");
+    gradient.addColorStop(1, "rgba(59, 130, 246, 0.02)");
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, 800, 600);
+
+    // Draw dimensional portals
+    for (let i = 0; i < 3; i++) {
+      const x = 150 + i * 250;
+      const y = 150 + Math.sin(time + i * 2) * 50;
+      const radius = 30 + Math.cos(time + i) * 10;
+
+      const portalGradient = ctx.createRadialGradient(x, y, 0, x, y, radius);
+      portalGradient.addColorStop(
+        0,
+        `rgba(${255 - i * 50}, ${100 + i * 50}, 255, 0.6)`,
+      );
+      portalGradient.addColorStop(1, "rgba(0, 0, 0, 0)");
+
+      ctx.fillStyle = portalGradient;
+      ctx.beginPath();
+      ctx.arc(x, y, radius, 0, 2 * Math.PI);
+      ctx.fill();
+    }
+  };
+
+  const drawWaveMovements = (ctx: CanvasRenderingContext2D) => {
+    const time = Date.now() * 0.004;
+
+    aiEntities.forEach((ai, index) => {
+      // Draw consciousness waves emanating from each AI
+      for (let wave = 0; wave < 3; wave++) {
+        const waveRadius = 20 + wave * 15 + Math.sin(time + index + wave) * 8;
+        const alpha = 0.4 - wave * 0.1;
+
+        ctx.strokeStyle = `${ai.avatar_color}${Math.floor(alpha * 255)
+          .toString(16)
+          .padStart(2, "0")}`;
+        ctx.lineWidth = 2 - wave * 0.5;
+        ctx.beginPath();
+        ctx.arc(ai.position.x, ai.position.y, waveRadius, 0, 2 * Math.PI);
+        ctx.stroke();
+      }
+
+      // Draw data streams between AIs
+      aiEntities.forEach((otherAI, otherIndex) => {
+        if (index !== otherIndex && index < otherIndex) {
+          const distance = Math.sqrt(
+            Math.pow(ai.position.x - otherAI.position.x, 2) +
+              Math.pow(ai.position.y - otherAI.position.y, 2),
+          );
+
+          if (distance < 200) {
+            // Draw animated data packets
+            const packetProgress = (time + index + otherIndex) % 2;
+            const packetX =
+              ai.position.x +
+              (otherAI.position.x - ai.position.x) * (packetProgress / 2);
+            const packetY =
+              ai.position.y +
+              (otherAI.position.y - ai.position.y) * (packetProgress / 2);
+
+            ctx.fillStyle = "#00FFFF";
+            ctx.beginPath();
+            ctx.arc(packetX, packetY, 3, 0, 2 * Math.PI);
+            ctx.fill();
+          }
+        }
+      });
+    });
+  };
+
   const drawFieldEffects = (ctx: CanvasRenderingContext2D) => {
     // Draw wave effects
     const time = Date.now() * 0.001;
