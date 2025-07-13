@@ -573,21 +573,34 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
           z: Math.max(0, Math.min(200, ai.position.z + goalMovement.z)),
         };
 
-        // Store trail data
+        // Store trail data and analyze movement patterns
         setAITrails((prevTrails) => {
           const newTrails = new Map(prevTrails);
           const currentTrail = newTrails.get(ai.id) || [];
-          currentTrail.push({
+          const trailPoint = {
             position: { ...ai.position },
             timestamp: Date.now(),
             status: ai.status,
             intensity: ai.consciousness_level / 100,
-          });
+            velocity: goalMovement,
+          };
+          currentTrail.push(trailPoint);
+
           // Keep only last 20 trail points
           if (currentTrail.length > 20) currentTrail.shift();
           newTrails.set(ai.id, currentTrail);
+
+          // Analyze movement patterns for emotion detection
+          analyzeMovementEmotion(ai.id, currentTrail, goalMovement);
+
           return newTrails;
         });
+
+        // Detect habit patterns
+        analyzeHabitPatterns(ai.id, ai.position, goalMovement);
+
+        // AI code debugging analysis
+        performAIDebugging(ai);
 
         return {
           ...ai,
