@@ -156,11 +156,7 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
       const commands = await loadSystemCommands();
       setSystemCommands(commands);
 
-      // Initialize map visualization
-      console.log("🗺️ About to initialize map visualization...");
-      setTimeout(() => {
-        initializeMapVisualization();
-      }, 200);
+      // Map visualization will be initialized when map tab is accessed
 
       console.log("✅ AI Control Center initialization complete");
     } catch (error) {
