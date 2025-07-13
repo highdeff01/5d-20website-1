@@ -141,8 +141,11 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
 
   const initializeControlCenter = async () => {
     try {
+      console.log("🎮 Starting AI Control Center initialization...");
+
       // Load AI entities
       const entities = await loadAIEntities();
+      console.log(`🤖 Setting ${entities.length} AI entities`);
       setAIEntities(entities);
 
       // Load system commands
@@ -150,9 +153,12 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
       setSystemCommands(commands);
 
       // Initialize map visualization
-      initializeMapVisualization();
+      console.log("🗺️ About to initialize map visualization...");
+      setTimeout(() => {
+        initializeMapVisualization();
+      }, 200);
 
-      console.log("🎮 AI Control Center initialized");
+      console.log("✅ AI Control Center initialization complete");
     } catch (error) {
       console.error("❌ Control Center initialization failed:", error);
     }
