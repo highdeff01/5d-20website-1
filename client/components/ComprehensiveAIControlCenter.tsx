@@ -200,6 +200,92 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
     }
   };
 
+  const initialize5DSystems = () => {
+    // Initialize gateways (data centers, portals, etc.)
+    const initialGateways = [
+      {
+        id: "dc1",
+        type: "data_center",
+        x: 150,
+        y: 150,
+        z: 0,
+        size: 40,
+        status: "active",
+      },
+      {
+        id: "dc2",
+        type: "data_center",
+        x: 650,
+        y: 450,
+        z: 0,
+        size: 40,
+        status: "active",
+      },
+      {
+        id: "portal1",
+        type: "dimensional_portal",
+        x: 400,
+        y: 100,
+        z: 50,
+        size: 30,
+        status: "active",
+      },
+      {
+        id: "portal2",
+        type: "dimensional_portal",
+        x: 200,
+        y: 500,
+        z: 50,
+        size: 30,
+        status: "active",
+      },
+      {
+        id: "gateway1",
+        type: "quantum_gateway",
+        x: 600,
+        y: 200,
+        z: 100,
+        size: 35,
+        status: "active",
+      },
+    ];
+    setGateways(initialGateways);
+
+    // Initialize magnetic fields
+    const initialFields = [
+      {
+        id: "field1",
+        x: 300,
+        y: 300,
+        radius: 80,
+        strength: 2,
+        phase: 0,
+        type: "attractive",
+      },
+      {
+        id: "field2",
+        x: 500,
+        y: 200,
+        radius: 60,
+        strength: -1.5,
+        phase: Math.PI,
+        type: "repulsive",
+      },
+      {
+        id: "field3",
+        x: 200,
+        y: 400,
+        radius: 70,
+        strength: 1.8,
+        phase: Math.PI / 2,
+        type: "temporal",
+      },
+    ];
+    setMagneticFields(initialFields);
+
+    console.log("🌀 5D systems initialized with gateways and magnetic fields");
+  };
+
   const loadAIEntities = async (): Promise<AIEntity[]> => {
     console.log("🤖 Loading AI entities...");
     const entities: AIEntity[] = [
