@@ -1236,6 +1236,21 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
       // Draw connections with data flow
       drawAdvancedConnections(ctx);
 
+      // Draw emotion detection layers
+      if (showEmotionLayer) {
+        drawEmotionLayers(ctx);
+      }
+
+      // Draw habit analysis patterns
+      if (showHabitLayer) {
+        drawHabitPatterns(ctx);
+      }
+
+      // Draw AI debugging indicators
+      if (showDebuggingLayer) {
+        drawAIDebuggingLayers(ctx);
+      }
+
       // Draw measurements and diagnostics
       if (showMeasurements) {
         drawMeasurements(ctx);
@@ -1244,6 +1259,9 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
 
       // Draw errors and status indicators
       drawErrorsAndStatus(ctx);
+
+      // Draw detection layers overlay
+      drawHiddenDetectionLayers(ctx);
 
       // Restore transformation
       if (mapView !== "2d") {
