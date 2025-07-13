@@ -1957,18 +1957,22 @@ export class InteractiveAIVisualization {
     if (!this.context3D) return;
 
     const ctx = this.context3D;
-    const screenPos = this.worldToScreen(entity.position_3d);
+
+    // Validate position to prevent non-finite values
+    const validPosition = this.validatePosition(entity.position_3d);
+    const screenPos = this.worldToScreen(validPosition);
+    const validScreenPos = this.validatePosition(screenPos);
 
     console.log(
-      `🎨 Rendering AI ${entity.id} at world(${entity.position_3d.x}, ${entity.position_3d.y}) -> screen(${screenPos.x}, ${screenPos.y})`,
+      `🎨 Rendering AI ${entity.id} at world(${validPosition.x}, ${validPosition.y}) -> screen(${validScreenPos.x}, ${validScreenPos.y})`,
     );
 
     // Render AI shape
-    this.renderAIShape(entity, screenPos);
+    this.renderAIShape(entity, validScreenPos);
 
     // Render drag handle if visible
     if (entity.drag_handle.visible) {
-      this.renderDragHandle(entity.drag_handle, screenPos);
+      this.renderDragHandle(entity.drag_handle, validScreenPos);
     }
 
     // Render movement trail (if enabled)
