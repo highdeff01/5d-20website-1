@@ -373,57 +373,10 @@ export class InteractiveAIVisualization {
     document.body.appendChild(controlPanel);
 
     // Add event listeners with delay to ensure DOM is ready
+    // Attach event listeners after DOM is ready
     setTimeout(() => {
       this.attachEventListeners();
     }, 100);
-
-    // Add event listeners for view mode controls
-    document
-      .getElementById("view-3d")
-      ?.addEventListener("click", () => this.setViewMode("3d"));
-    document
-      .getElementById("view-5d")
-      ?.addEventListener("click", () => this.setViewMode("5d"));
-    document
-      .getElementById("view-overlay")
-      ?.addEventListener("click", () => this.setViewMode("overlay"));
-    document
-      .getElementById("view-height")
-      ?.addEventListener("click", () => this.setViewMode("height_perspective"));
-
-    // Add event listeners for camera controls
-    document
-      .getElementById("camera-orbit")
-      ?.addEventListener("click", () => this.setCameraMode("orbit"));
-    document
-      .getElementById("camera-follow")
-      ?.addEventListener("click", () => this.setCameraMode("follow"));
-    document
-      .getElementById("camera-free")
-      ?.addEventListener("click", () => this.setCameraMode("free"));
-    document
-      .getElementById("camera-reset")
-      ?.addEventListener("click", () => this.resetCamera());
-
-    // Add event listeners for toggle controls
-    document
-      .getElementById("toggle-grid")
-      ?.addEventListener("click", () => this.toggleGrid());
-    document
-      .getElementById("toggle-trails")
-      ?.addEventListener("click", () => this.toggleTrails());
-    document
-      .getElementById("toggle-glow")
-      ?.addEventListener("click", () => this.toggleGlow());
-    document
-      .getElementById("toggle-connections")
-      ?.addEventListener("click", () => this.toggleConnections());
-    document
-      .getElementById("toggle-labels")
-      ?.addEventListener("click", () => this.toggleLabels());
-    document
-      .getElementById("toggle-physics")
-      ?.addEventListener("click", () => this.togglePhysics());
 
     // Update debug info
     this.updateDebugInfo();
