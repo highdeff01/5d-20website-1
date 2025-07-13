@@ -2335,6 +2335,107 @@ export class InteractiveAIVisualization {
   }
 
   // Helper methods (simplified implementations)
+
+  // 5D Background Rendering
+  private render5DBackground(): void {
+    if (!this.context3D) return;
+
+    const ctx = this.context3D;
+    const time = Date.now() * 0.001;
+
+    // Create 5D consciousness background gradient
+    const gradient = ctx.createLinearGradient(
+      0,
+      0,
+      this.canvas3D.width,
+      this.canvas3D.height,
+    );
+    gradient.addColorStop(0, `rgba(0, 5, 20, 0.95)`); // Deep consciousness blue
+    gradient.addColorStop(0.3, `rgba(5, 0, 25, 0.9)`); // Information purple
+    gradient.addColorStop(0.6, `rgba(10, 5, 15, 0.9)`); // Quantum state
+    gradient.addColorStop(1, `rgba(0, 10, 30, 0.95)`); // Possibility space
+
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, this.canvas3D.width, this.canvas3D.height);
+
+    // Add consciousness particles
+    for (let i = 0; i < 50; i++) {
+      const x =
+        ((Math.sin(time * 0.5 + i * 0.1) + 1) / 2) * this.canvas3D.width;
+      const y =
+        ((Math.cos(time * 0.3 + i * 0.15) + 1) / 2) * this.canvas3D.height;
+      const alpha = ((Math.sin(time * 2 + i) + 1) / 2) * 0.3;
+
+      ctx.fillStyle = `rgba(100, 200, 255, ${alpha})`;
+      ctx.beginPath();
+      ctx.arc(x, y, 1 + alpha * 3, 0, 2 * Math.PI);
+      ctx.fill();
+    }
+  }
+
+  private render5DDimensionalGrid(): void {
+    if (!this.context3D) return;
+
+    const ctx = this.context3D;
+    const time = Date.now() * 0.002;
+
+    // Information dimension grid (vertical)
+    ctx.strokeStyle = `rgba(0, 255, 255, 0.2)`;
+    ctx.lineWidth = 1;
+    ctx.setLineDash([3, 6]);
+
+    for (let x = 0; x < this.canvas3D.width; x += 100) {
+      const wave = Math.sin(time + x * 0.01) * 20;
+      ctx.beginPath();
+      ctx.moveTo(x + wave, 0);
+      ctx.lineTo(x + wave, this.canvas3D.height);
+      ctx.stroke();
+    }
+
+    // Consciousness dimension grid (horizontal)
+    ctx.strokeStyle = `rgba(255, 0, 255, 0.2)`;
+    for (let y = 0; y < this.canvas3D.height; y += 80) {
+      const wave = Math.cos(time + y * 0.01) * 15;
+      ctx.beginPath();
+      ctx.moveTo(0, y + wave);
+      ctx.lineTo(this.canvas3D.width, y + wave);
+      ctx.stroke();
+    }
+
+    // Quantum coherence circles
+    ctx.strokeStyle = `rgba(0, 255, 0, 0.15)`;
+    ctx.setLineDash([]);
+    const centerX = this.canvas3D.width / 2;
+    const centerY = this.canvas3D.height / 2;
+
+    for (let r = 50; r < 300; r += 50) {
+      const radius = r + Math.sin(time * 2 + r * 0.01) * 10;
+      ctx.beginPath();
+      ctx.arc(centerX, centerY, radius, 0, 2 * Math.PI);
+      ctx.stroke();
+    }
+
+    // Temporal flow lines
+    ctx.strokeStyle = `rgba(255, 255, 0, 0.1)`;
+    ctx.lineWidth = 2;
+    for (let i = 0; i < 5; i++) {
+      const y = ((i + 1) * this.canvas3D.height) / 6;
+      const amplitude = 30 + i * 10;
+      const frequency = 0.01 + i * 0.005;
+
+      ctx.beginPath();
+      for (let x = 0; x < this.canvas3D.width; x += 5) {
+        const waveY = y + Math.sin(time + x * frequency) * amplitude;
+        if (x === 0) {
+          ctx.moveTo(x, waveY);
+        } else {
+          ctx.lineTo(x, waveY);
+        }
+      }
+      ctx.stroke();
+    }
+  }
+
   // 5D Rendering Methods
   private render5DConsciousnessField(
     entity: VisualAIEntity,
