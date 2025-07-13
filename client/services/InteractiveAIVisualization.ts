@@ -2463,10 +2463,10 @@ export class InteractiveAIVisualization {
         x: initialPosition.x,
         y: initialPosition.y,
         z: initialPosition.z,
-        time: Date.now(),
+        time: Date.now() * 0.001,
         consciousness: 0.8,
         temporal_velocity: 0,
-        consciousness_gradient: 0,
+        consciousness_gradient: 0.6,
       },
       movement_trail: {
         enabled: true,
