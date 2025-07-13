@@ -179,6 +179,7 @@ class Enhanced5DSystem {
 
   constructor() {
     console.log("🌌 Initializing Enhanced 5D Dimensional System...");
+    this.consciousness_monitor = new ConsciousnessMonitor();
     this.initializeInfiniteRecursion();
     this.setupMentalBounceBack();
     this.activateFieldShiftTimers();
