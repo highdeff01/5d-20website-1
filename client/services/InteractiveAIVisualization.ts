@@ -1766,6 +1766,12 @@ export class InteractiveAIVisualization {
     if (entity.reasoning_indicators.length > 0) {
       this.renderReasoningIndicators(entity.reasoning_indicators, screenPos);
     }
+
+    // Render 5D specific elements
+    if (this.state.view_mode === "5d") {
+      this.render5DConsciousnessField(entity, screenPos);
+      this.render5DDimensionalRings(entity, screenPos);
+    }
   }
 
   private renderAIShape(entity: VisualAIEntity, screenPos: Position3D): void {
