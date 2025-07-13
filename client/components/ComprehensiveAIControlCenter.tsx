@@ -1155,6 +1155,521 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
     }
   };
 
+  const draw3DGrid = (
+    ctx: CanvasRenderingContext2D,
+    width: number,
+    height: number,
+  ) => {
+    ctx.strokeStyle = "#1E293B";
+    ctx.lineWidth = 1;
+
+    // Draw 3D perspective grid
+    for (let z = 0; z < 5; z++) {
+      const depth = z * 20;
+      const alpha = 1 - z * 0.15;
+      ctx.strokeStyle = `rgba(30, 41, 59, ${alpha})`;
+
+      for (let x = 0; x <= width; x += 50) {
+        ctx.beginPath();
+        ctx.moveTo(x - depth, 0 + depth);
+        ctx.lineTo(x - depth, height + depth);
+        ctx.stroke();
+      }
+
+      for (let y = 0; y <= height; y += 50) {
+        ctx.beginPath();
+        ctx.moveTo(0 - depth, y + depth);
+        ctx.lineTo(width - depth, y + depth);
+        ctx.stroke();
+      }
+    }
+  };
+
+  const drawQuantumFields = (ctx: CanvasRenderingContext2D) => {
+    const time = Date.now() * 0.002;
+
+    // Draw quantum fluctuations
+    for (let i = 0; i < 50; i++) {
+      const x = Math.random() * 800;
+      const y = Math.random() * 600;
+      const intensity = Math.sin(time + i) * 0.5 + 0.5;
+
+      ctx.fillStyle = `rgba(0, 255, 255, ${intensity * 0.3})`;
+      ctx.beginPath();
+      ctx.arc(x, y, 2, 0, 2 * Math.PI);
+      ctx.fill();
+    }
+  };
+
+  const drawMagneticFields = (ctx: CanvasRenderingContext2D) => {
+    const time = Date.now() * 0.001;
+
+    magneticFields.forEach((field) => {
+      // Draw field boundary
+      ctx.strokeStyle =
+        field.type === "attractive"
+          ? "#00FF0050"
+          : field.type === "repulsive"
+            ? "#FF005050"
+            : "#FFD70050";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(field.x, field.y, field.radius, 0, 2 * Math.PI);
+      ctx.stroke();
+
+      // Draw field lines
+      for (let angle = 0; angle < 2 * Math.PI; angle += Math.PI / 8) {
+        const startX = field.x + Math.cos(angle) * 20;
+        const startY = field.y + Math.sin(angle) * 20;
+        const endX = field.x + Math.cos(angle) * field.radius;
+        const endY = field.y + Math.sin(angle) * field.radius;
+
+        ctx.strokeStyle =
+          field.type === "attractive"
+            ? "#00FF0030"
+            : field.type === "repulsive"
+              ? "#FF005030"
+              : "#FFD70030";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(startX, startY);
+        ctx.lineTo(endX, endY);
+        ctx.stroke();
+      }
+    });
+  };
+
+  const drawGateways = (ctx: CanvasRenderingContext2D) => {
+    const time = Date.now() * 0.003;
+
+    gateways.forEach((gateway) => {
+      const pulse = Math.sin(time * 2) * 0.3 + 0.7;
+
+      // Gateway base
+      ctx.fillStyle =
+        gateway.type === "data_center"
+          ? `rgba(0, 255, 255, ${pulse})`
+          : gateway.type === "dimensional_portal"
+            ? `rgba(255, 0, 255, ${pulse})`
+            : `rgba(255, 255, 0, ${pulse})`;
+
+      ctx.beginPath();
+      if (gateway.type === "data_center") {
+        // Draw as cube for data centers
+        ctx.fillRect(
+          gateway.x - gateway.size / 2,
+          gateway.y - gateway.size / 2,
+          gateway.size,
+          gateway.size,
+        );
+        ctx.strokeStyle = "#00FFFF";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(
+          gateway.x - gateway.size / 2,
+          gateway.y - gateway.size / 2,
+          gateway.size,
+          gateway.size,
+        );
+      } else {
+        // Draw as circle for portals
+        ctx.arc(gateway.x, gateway.y, gateway.size / 2, 0, 2 * Math.PI);
+        ctx.fill();
+        ctx.strokeStyle =
+          gateway.type === "dimensional_portal" ? "#FF00FF" : "#FFFF00";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
+
+      // Gateway label
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = "10px Arial";
+      ctx.textAlign = "center";
+      ctx.fillText(
+        gateway.type.toUpperCase(),
+        gateway.x,
+        gateway.y + gateway.size + 15,
+      );
+    });
+  };
+
+  const drawAITrails = (ctx: CanvasRenderingContext2D) => {
+    aiTrails.forEach((trail, aiId) => {
+      if (trail.length < 2) return;
+
+      ctx.lineWidth = 2;
+      ctx.lineCap = "round";
+
+      for (let i = 1; i < trail.length; i++) {
+        const current = trail[i];
+        const prev = trail[i - 1];
+        const alpha = (i / trail.length) * current.intensity * 0.8;
+
+        ctx.strokeStyle = `rgba(${
+          current.status === "active"
+            ? "0, 255, 0"
+            : current.status === "processing"
+              ? "255, 255, 0"
+              : "255, 0, 0"
+        }, ${alpha})`;
+
+        ctx.beginPath();
+        ctx.moveTo(prev.position.x, prev.position.y);
+        ctx.lineTo(current.position.x, current.position.y);
+        ctx.stroke();
+      }
+    });
+  };
+
+  const drawPathways = (ctx: CanvasRenderingContext2D) => {
+    const time = Date.now() * 0.002;
+
+    pathways.forEach((pathway) => {
+      // Draw pathway line
+      ctx.strokeStyle = `${pathway.color}60`;
+      ctx.lineWidth = 3;
+      ctx.setLineDash([10, 5]);
+      ctx.beginPath();
+      ctx.moveTo(pathway.from.x, pathway.from.y);
+      ctx.lineTo(pathway.to.x, pathway.to.y);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Draw moving indicator
+      const progress = (time % 2000) / 2000;
+      const indicatorX =
+        pathway.from.x + (pathway.to.x - pathway.from.x) * progress;
+      const indicatorY =
+        pathway.from.y + (pathway.to.y - pathway.from.y) * progress;
+
+      ctx.fillStyle = pathway.color;
+      ctx.beginPath();
+      ctx.arc(indicatorX, indicatorY, 4, 0, 2 * Math.PI);
+      ctx.fill();
+    });
+  };
+
+  const drawHeatTrails = (ctx: CanvasRenderingContext2D) => {
+    const time = Date.now() * 0.001;
+
+    aiEntities.forEach((ai) => {
+      if (ai.consciousness_level > 70) {
+        // Draw heat burst from within AI
+        for (let layer = 0; layer < 5; layer++) {
+          const burstRadius = 20 + layer * 15 + Math.sin(time + layer) * 8;
+          const intensity = (ai.consciousness_level / 100) * (1 - layer * 0.2);
+
+          ctx.strokeStyle = `rgba(255, ${Math.floor(200 - layer * 40)}, 0, ${intensity * 0.4})`;
+          ctx.lineWidth = 2 - layer * 0.3;
+          ctx.beginPath();
+          ctx.arc(ai.position.x, ai.position.y, burstRadius, 0, 2 * Math.PI);
+          ctx.stroke();
+        }
+      }
+    });
+  };
+
+  const drawAdvancedWaveMovements = (ctx: CanvasRenderingContext2D) => {
+    const time = Date.now() * 0.004;
+
+    waveTypes.forEach((waveType, index) => {
+      aiEntities.forEach((ai, aiIndex) => {
+        const waveColor =
+          waveType === "consciousness"
+            ? "#FFD700"
+            : waveType === "data"
+              ? "#00FFFF"
+              : waveType === "temporal"
+                ? "#FF00FF"
+                : waveType === "magnetic"
+                  ? "#FF4500"
+                  : "#8A2BE2";
+
+        for (let wave = 0; wave < 3; wave++) {
+          const waveRadius =
+            25 + wave * 20 + Math.sin(time + aiIndex + wave + index) * 10;
+          const alpha = 0.5 - wave * 0.15;
+
+          ctx.strokeStyle = `${waveColor}${Math.floor(alpha * 255)
+            .toString(16)
+            .padStart(2, "0")}`;
+          ctx.lineWidth = 2 - wave * 0.5;
+          ctx.beginPath();
+          ctx.arc(ai.position.x, ai.position.y, waveRadius, 0, 2 * Math.PI);
+          ctx.stroke();
+        }
+      });
+    });
+  };
+
+  const drawAdvancedAIEntity = (ctx: CanvasRenderingContext2D, ai: any) => {
+    const scale = mapView === "3d" ? Math.max(0.5, ai.position.z / 100) : 1;
+    const size = Math.max(12, 20 * scale * (ai.concurrency_factor || 1));
+    const isSelected = selectedAI === ai.id;
+    const time = Date.now() * 0.001;
+
+    // Draw 3D face view when looking around
+    if (mapView === "3d" && cameraRotation.y > 50) {
+      // Draw side/face view
+      ctx.fillStyle = ai.avatar_color;
+      ctx.fillRect(
+        ai.position.x - size / 2,
+        ai.position.y - size,
+        size,
+        size * 2,
+      );
+
+      // Draw "face" features
+      ctx.fillStyle = "#FFFFFF";
+      ctx.beginPath();
+      ctx.arc(
+        ai.position.x - size / 4,
+        ai.position.y - size / 2,
+        2,
+        0,
+        2 * Math.PI,
+      );
+      ctx.arc(
+        ai.position.x + size / 4,
+        ai.position.y - size / 2,
+        2,
+        0,
+        2 * Math.PI,
+      );
+      ctx.fill();
+    } else {
+      // Standard circular view
+      // Selection ring
+      if (isSelected) {
+        ctx.strokeStyle = "#FFFF00";
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.arc(ai.position.x, ai.position.y, size + 8, 0, 2 * Math.PI);
+        ctx.stroke();
+      }
+
+      // AI entity circle
+      ctx.fillStyle = ai.avatar_color;
+      ctx.beginPath();
+      ctx.arc(ai.position.x, ai.position.y, size, 0, 2 * Math.PI);
+      ctx.fill();
+
+      // Border
+      ctx.strokeStyle = isSelected ? "#FFFF00" : "#FFFFFF";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(ai.position.x, ai.position.y, size, 0, 2 * Math.PI);
+      ctx.stroke();
+
+      // Data holding visualization
+      if (ai.task_queue > 0) {
+        ctx.fillStyle = "#00FFFF";
+        ctx.font = "8px Arial";
+        ctx.textAlign = "center";
+        ctx.fillText(
+          `DATA: ${ai.task_queue}`,
+          ai.position.x,
+          ai.position.y + size + 30,
+        );
+      }
+    }
+
+    // Status indicator
+    const statusColor = {
+      active: "#10B981",
+      processing: "#F59E0B",
+      idle: "#6B7280",
+      error: "#EF4444",
+    }[ai.status];
+
+    ctx.fillStyle = statusColor;
+    ctx.beginPath();
+    ctx.arc(
+      ai.position.x + size * 0.6,
+      ai.position.y - size * 0.6,
+      6,
+      0,
+      2 * Math.PI,
+    );
+    ctx.fill();
+
+    // Name and stats
+    ctx.fillStyle = "#FFFFFF";
+    ctx.font = "bold 12px Arial";
+    ctx.textAlign = "center";
+    ctx.fillText(ai.name, ai.position.x, ai.position.y + size + 20);
+  };
+
+  const drawAdvancedConnections = (ctx: CanvasRenderingContext2D) => {
+    const time = Date.now() * 0.003;
+
+    aiEntities.forEach((ai1, index1) => {
+      aiEntities.forEach((ai2, index2) => {
+        if (index1 < index2) {
+          const distance = Math.sqrt(
+            Math.pow(ai1.position.x - ai2.position.x, 2) +
+              Math.pow(ai1.position.y - ai2.position.y, 2),
+          );
+
+          if (distance < 200) {
+            // Connection line
+            ctx.strokeStyle = "#3B82F640";
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(ai1.position.x, ai1.position.y);
+            ctx.lineTo(ai2.position.x, ai2.position.y);
+            ctx.stroke();
+
+            // Data packets flowing
+            for (let packet = 0; packet < 3; packet++) {
+              const packetProgress = (time + packet * 0.5) % 2;
+              const packetX =
+                ai1.position.x +
+                (ai2.position.x - ai1.position.x) * (packetProgress / 2);
+              const packetY =
+                ai1.position.y +
+                (ai2.position.y - ai1.position.y) * (packetProgress / 2);
+
+              ctx.fillStyle = "#00FFFF";
+              ctx.beginPath();
+              ctx.arc(packetX, packetY, 2, 0, 2 * Math.PI);
+              ctx.fill();
+            }
+          }
+        }
+      });
+    });
+  };
+
+  const drawMeasurements = (ctx: CanvasRenderingContext2D) => {
+    measurements.forEach((measurement) => {
+      // Draw measurement line
+      ctx.strokeStyle = "#FFFF0080";
+      ctx.lineWidth = 1;
+      ctx.setLineDash([5, 5]);
+      ctx.beginPath();
+      ctx.moveTo(measurement.from.x, measurement.from.y);
+      ctx.lineTo(measurement.to.x, measurement.to.y);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Draw distance label
+      const midX = (measurement.from.x + measurement.to.x) / 2;
+      const midY = (measurement.from.y + measurement.to.y) / 2;
+
+      ctx.fillStyle = "#FFFF00";
+      ctx.font = "10px Arial";
+      ctx.textAlign = "center";
+      ctx.fillText(`${measurement.distance}px`, midX, midY - 5);
+      ctx.fillText(`${measurement.angle.toFixed(1)}°`, midX, midY + 10);
+    });
+  };
+
+  const drawDiagonalMeasurements = (ctx: CanvasRenderingContext2D) => {
+    // Draw diagonal measurement lines at 65% angle through all AIs
+    if (aiEntities.length > 1) {
+      const angle = 65 * (Math.PI / 180); // 65 degree angle
+
+      ctx.strokeStyle = "#FF00FF80";
+      ctx.lineWidth = 2;
+      ctx.setLineDash([10, 5]);
+
+      aiEntities.forEach((ai) => {
+        // Draw diagonal line through AI position
+        const lineLength = 100;
+        const startX = ai.position.x - Math.cos(angle) * lineLength;
+        const startY = ai.position.y - Math.sin(angle) * lineLength;
+        const endX = ai.position.x + Math.cos(angle) * lineLength;
+        const endY = ai.position.y + Math.sin(angle) * lineLength;
+
+        ctx.beginPath();
+        ctx.moveTo(startX, startY);
+        ctx.lineTo(endX, endY);
+        ctx.stroke();
+
+        // Position markers
+        ctx.fillStyle = "#FF00FF";
+        ctx.font = "8px Arial";
+        ctx.textAlign = "center";
+        ctx.fillText(
+          `Pos: ${ai.position.x.toFixed(0)},${ai.position.y.toFixed(0)}`,
+          ai.position.x + 20,
+          ai.position.y - 20,
+        );
+        ctx.fillText(
+          `Temporal: ${Date.now() % 10000}`,
+          ai.position.x + 20,
+          ai.position.y - 10,
+        );
+      });
+
+      ctx.setLineDash([]);
+    }
+  };
+
+  const drawErrorsAndStatus = (ctx: CanvasRenderingContext2D) => {
+    // Draw error indicators
+    aiEntities.forEach((ai) => {
+      if (ai.status === "error") {
+        ctx.fillStyle = "#FF0000";
+        ctx.font = "12px Arial";
+        ctx.textAlign = "center";
+        ctx.fillText("⚠️", ai.position.x + 25, ai.position.y - 25);
+      }
+
+      // Expected vs actual position indicators
+      if (ai.velocity) {
+        const expectedX = ai.position.x + ai.velocity.x * 5;
+        const expectedY = ai.position.y + ai.velocity.y * 5;
+
+        ctx.strokeStyle = "#00FF0050";
+        ctx.lineWidth = 1;
+        ctx.setLineDash([2, 2]);
+        ctx.beginPath();
+        ctx.moveTo(ai.position.x, ai.position.y);
+        ctx.lineTo(expectedX, expectedY);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.fillStyle = "#00FF00";
+        ctx.beginPath();
+        ctx.arc(expectedX, expectedY, 3, 0, 2 * Math.PI);
+        ctx.fill();
+      }
+    });
+  };
+
+  const drawUIOverlay = (ctx: CanvasRenderingContext2D) => {
+    // View indicator and controls
+    ctx.fillStyle =
+      mapView === "5d" ? "#FFD700" : mapView === "3d" ? "#00FF00" : "#0080FF";
+    ctx.fillRect(10, 10, 20, 20);
+    ctx.fillStyle = "#FFFFFF";
+    ctx.font = "12px Arial";
+    ctx.fillText(
+      `${mapView.toUpperCase()} • Rotation: ${cameraRotation.y.toFixed(0)}°`,
+      40,
+      25,
+    );
+
+    // Feature toggles status
+    const features = [
+      { name: "Gateways", active: showGateways },
+      { name: "Pathways", active: showPathways },
+      { name: "Measurements", active: showMeasurements },
+      { name: "Heat Trails", active: showHeatTrails },
+    ];
+
+    features.forEach((feature, index) => {
+      ctx.fillStyle = feature.active ? "#00FF00" : "#FF0000";
+      ctx.font = "10px Arial";
+      ctx.fillText(
+        `${feature.name}: ${feature.active ? "ON" : "OFF"}`,
+        10,
+        50 + index * 15,
+      );
+    });
+  };
+
   const executeCommand = async (commandId: string, parameters: any = {}) => {
     console.log(`🎮 Executing command: ${commandId}`, parameters);
 
