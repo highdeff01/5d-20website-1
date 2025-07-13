@@ -2010,11 +2010,15 @@ export class InteractiveAIVisualization {
     ctx.lineWidth = 2;
 
     ctx.beginPath();
-    const firstPoint = this.worldToScreen(trailPoints[0].position);
+    const firstPoint = this.worldToScreen(
+      trailPoints[0].position || trailPoints[0],
+    );
     ctx.moveTo(firstPoint.x, firstPoint.y);
 
     for (let i = 1; i < trailPoints.length; i++) {
-      const point = this.worldToScreen(trailPoints[i].position);
+      const point = this.worldToScreen(
+        trailPoints[i].position || trailPoints[i],
+      );
       const opacity = (i / trailPoints.length) * 0.8;
 
       ctx.strokeStyle = `rgba(${movementTrail.color_gradient.start.r}, ${movementTrail.color_gradient.start.g}, ${movementTrail.color_gradient.start.b}, ${opacity})`;
