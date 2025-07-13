@@ -2324,19 +2324,31 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
                 <h4 className="font-medium text-sm">Feature Toggles</h4>
                 <div className="grid grid-cols-2 gap-3">
                   <div className="flex items-center space-x-2">
-                    <Switch checked={showGateways} onCheckedChange={setShowGateways} />
+                    <Switch
+                      checked={showGateways}
+                      onCheckedChange={setShowGateways}
+                    />
                     <span className="text-sm">Gateways</span>
                   </div>
                   <div className="flex items-center space-x-2">
-                    <Switch checked={showPathways} onCheckedChange={setShowPathways} />
+                    <Switch
+                      checked={showPathways}
+                      onCheckedChange={setShowPathways}
+                    />
                     <span className="text-sm">Pathways</span>
                   </div>
                   <div className="flex items-center space-x-2">
-                    <Switch checked={showMeasurements} onCheckedChange={setShowMeasurements} />
+                    <Switch
+                      checked={showMeasurements}
+                      onCheckedChange={setShowMeasurements}
+                    />
                     <span className="text-sm">Measurements</span>
                   </div>
                   <div className="flex items-center space-x-2">
-                    <Switch checked={showHeatTrails} onCheckedChange={setShowHeatTrails} />
+                    <Switch
+                      checked={showHeatTrails}
+                      onCheckedChange={setShowHeatTrails}
+                    />
                     <span className="text-sm">Heat Trails</span>
                   </div>
                 </div>
@@ -2345,16 +2357,24 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
               <div className="space-y-2">
                 <h4 className="font-medium text-sm">Wave Types</h4>
                 <div className="flex flex-wrap gap-2">
-                  {['consciousness', 'data', 'temporal', 'magnetic', 'quantum'].map(waveType => (
+                  {[
+                    "consciousness",
+                    "data",
+                    "temporal",
+                    "magnetic",
+                    "quantum",
+                  ].map((waveType) => (
                     <Badge
                       key={waveType}
-                      variant={waveTypes.includes(waveType) ? "default" : "outline"}
+                      variant={
+                        waveTypes.includes(waveType) ? "default" : "outline"
+                      }
                       className="cursor-pointer"
                       onClick={() => {
-                        setWaveTypes(prev =>
+                        setWaveTypes((prev) =>
                           prev.includes(waveType)
-                            ? prev.filter(w => w !== waveType)
-                            : [...prev, waveType]
+                            ? prev.filter((w) => w !== waveType)
+                            : [...prev, waveType],
                         );
                       }}
                     >
@@ -2370,24 +2390,38 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
               <h3 className="font-medium">3D Camera Controls</h3>
               <div className="space-y-3">
                 <div>
-                  <label className="text-sm">Rotation X: {cameraRotation.x}°</label>
+                  <label className="text-sm">
+                    Rotation X: {cameraRotation.x}°
+                  </label>
                   <input
                     type="range"
                     min="-180"
                     max="180"
                     value={cameraRotation.x}
-                    onChange={(e) => setCameraRotation(prev => ({ ...prev, x: parseInt(e.target.value) }))}
+                    onChange={(e) =>
+                      setCameraRotation((prev) => ({
+                        ...prev,
+                        x: parseInt(e.target.value),
+                      }))
+                    }
                     className="w-full h-2 bg-gray-200 rounded-lg"
                   />
                 </div>
                 <div>
-                  <label className="text-sm">Rotation Y: {cameraRotation.y}°</label>
+                  <label className="text-sm">
+                    Rotation Y: {cameraRotation.y}°
+                  </label>
                   <input
                     type="range"
                     min="-180"
                     max="180"
                     value={cameraRotation.y}
-                    onChange={(e) => setCameraRotation(prev => ({ ...prev, y: parseInt(e.target.value) }))}
+                    onChange={(e) =>
+                      setCameraRotation((prev) => ({
+                        ...prev,
+                        y: parseInt(e.target.value),
+                      }))
+                    }
                     className="w-full h-2 bg-gray-200 rounded-lg"
                   />
                 </div>
@@ -2398,7 +2432,12 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
                     min="-100"
                     max="100"
                     value={cameraRotation.z}
-                    onChange={(e) => setCameraRotation(prev => ({ ...prev, z: parseInt(e.target.value) }))}
+                    onChange={(e) =>
+                      setCameraRotation((prev) => ({
+                        ...prev,
+                        z: parseInt(e.target.value),
+                      }))
+                    }
                     className="w-full h-2 bg-gray-200 rounded-lg"
                   />
                 </div>
@@ -2418,7 +2457,9 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
           <div className="space-y-4">
             <h3 className="font-medium">System Performance</h3>
             <div className="space-y-2">
-              <label className="text-sm font-medium">Concurrency Modulator</label>
+              <label className="text-sm font-medium">
+                Concurrency Modulator
+              </label>
               <Slider
                 value={[concurrencyModulator]}
                 onValueChange={([value]) => setConcurrencyModulator(value)}
@@ -2433,7 +2474,10 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
             </div>
 
             <div className="flex items-center space-x-2">
-              <Switch checked={realTimeUpdates} onCheckedChange={setRealTimeUpdates} />
+              <Switch
+                checked={realTimeUpdates}
+                onCheckedChange={setRealTimeUpdates}
+              />
               <span className="text-sm">Real-time Updates</span>
             </div>
 
@@ -2447,9 +2491,12 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
           <div className="space-y-4">
             <h3 className="font-medium">Data Security</h3>
             <div className="p-3 bg-yellow-50 rounded-lg">
-              <h4 className="font-medium text-sm text-yellow-800">Data Leak Detection</h4>
+              <h4 className="font-medium text-sm text-yellow-800">
+                Data Leak Detection
+              </h4>
               <p className="text-xs text-yellow-700 mt-1">
-                AIs with task_queue greater than 3 will show leak warnings. Monitor the visualization for red &quot;LEAK!&quot; indicators.
+                AIs with task_queue greater than 3 will show leak warnings.
+                Monitor the visualization for red &quot;LEAK!&quot; indicators.
               </p>
             </div>
             <div className="space-y-2">
@@ -2460,90 +2507,11 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
                 max="10"
                 defaultValue="3"
                 className="w-full px-3 py-2 border rounded-md"
-                onChange={(e) => console.log("Leak threshold set to:", e.target.value)}
+                onChange={(e) =>
+                  console.log("Leak threshold set to:", e.target.value)
+                }
               />
             </div>
-          </div>
-        </CardContent>
-      </Card>
-    </div>
-  );
-
-  const renderGoalsTasksTab = () => (
-            <label className="text-sm font-medium">Real-time Updates</label>
-            <Switch
-              checked={realTimeUpdates}
-              onCheckedChange={setRealTimeUpdates}
-            />
-          </div>
-        </CardContent>
-      </Card>
-
-      <Card>
-        <CardHeader>
-          <CardTitle>AI Entity Management</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="space-y-4">
-            <Select value={selectedAI} onValueChange={setSelectedAI}>
-              <SelectTrigger>
-                <SelectValue placeholder="Select AI Entity" />
-              </SelectTrigger>
-              <SelectContent>
-                {aiEntities.map((ai) => (
-                  <SelectItem key={ai.id} value={ai.id}>
-                    {ai.name} ({ai.type})
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-
-            {selectedAI && (
-              <div className="p-4 border rounded-lg">
-                {(() => {
-                  const ai = aiEntities.find((a) => a.id === selectedAI);
-                  if (!ai) return null;
-                  return (
-                    <div className="space-y-2">
-                      <h4 className="font-medium">{ai.name}</h4>
-                      <div className="grid grid-cols-2 gap-4 text-sm">
-                        <div>Status: {ai.status}</div>
-                        <div>
-                          Consciousness: {ai.consciousness_level.toFixed(1)}
-                        </div>
-                        <div>Tasks: {ai.task_queue}</div>
-                        <div>Threads: {ai.processing_threads}</div>
-                        <div>
-                          Concurrency: {ai.concurrency_factor.toFixed(1)}x
-                        </div>
-                        <div>Type: {ai.type}</div>
-                      </div>
-                      <div className="flex gap-2 mt-4">
-                        <Button
-                          size="sm"
-                          onClick={() =>
-                            executeCommand("regenerate_all", { ai_id: ai.id })
-                          }
-                        >
-                          Regenerate
-                        </Button>
-                        <Button
-                          size="sm"
-                          variant="outline"
-                          onClick={() =>
-                            executeCommand("boost_concurrency", {
-                              ai_id: ai.id,
-                            })
-                          }
-                        >
-                          Boost
-                        </Button>
-                      </div>
-                    </div>
-                  );
-                })()}
-              </div>
-            )}
           </div>
         </CardContent>
       </Card>
