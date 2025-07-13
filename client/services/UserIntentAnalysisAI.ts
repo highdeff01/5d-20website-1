@@ -156,6 +156,22 @@ class UserIntentAnalysisAI {
     return typeof elementId === "string" ? elementId : String(elementId || "");
   }
 
+  // Helper function to normalize interaction data to prevent type errors
+  private normalizeUserInteraction(interaction: any): UserInteraction {
+    return {
+      type: interaction.type || "click",
+      timestamp: interaction.timestamp || new Date().toISOString(),
+      elementId: this.safeGetElementId(interaction.elementId),
+      success: Boolean(interaction.success),
+      duration: Number(interaction.duration) || 0,
+      intention: String(interaction.intention || ""),
+      context: String(interaction.context || ""),
+      frustrationIndicators: Array.isArray(interaction.frustrationIndicators)
+        ? interaction.frustrationIndicators.map(String)
+        : [],
+    };
+  }
+
   private constructor() {
     this.logMonitoring = ConsoleLogMonitoringService.getInstance();
     this.database = DatabaseService;
