@@ -109,6 +109,10 @@ const App = () => (
             <Route path="/" element={<Index />} />
             <Route path="/collections" element={<Collections />} />
             <Route
+              path="/enhanced-collections"
+              element={<EnhancedCollections />}
+            />
+            <Route
               path="/collections/:collectionId"
               element={<CollectionDetail />}
             />
