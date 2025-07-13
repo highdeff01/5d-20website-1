@@ -445,7 +445,7 @@ export class InteractiveAIVisualization {
 
       if (createButton) {
         createButton.addEventListener("click", () => {
-          console.log("🤖 CREATE AIs BUTTON CLICKED!");
+          console.log("���� CREATE AIs BUTTON CLICKED!");
           alert("🤖 CREATE AIs BUTTON CLICKED! Creating test AI entities...");
 
           // Flash the button
@@ -3827,7 +3827,7 @@ export const interactiveAIVisualization = new InteractiveAIVisualization();
 (window as any).interactiveAIVisualization = interactiveAIVisualization;
 
 // Simple global functions that definitely work
-(window as any).testCanvas = (function () {
+(window as any).testCanvas = function () {
   console.log("🧪 TEST CANVAS FUNCTION CALLED");
   alert("🧪 Testing canvas...");
 
