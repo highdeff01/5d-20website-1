@@ -2233,11 +2233,38 @@ export class InteractiveAIVisualization {
 
   // Helper methods (simplified implementations)
   private worldToScreen(worldPos: Position3D): Position3D {
-    // Simplified 3D to 2D projection
+    // Apply rotation transformations
+    const centerX = this.canvas3D.width / 2;
+    const centerY = this.canvas3D.height / 2;
+
+    // Translate to origin
+    let x = worldPos.x - centerX;
+    let y = worldPos.y - centerY;
+    let z = worldPos.z;
+
+    // Apply Y rotation (around vertical axis)
+    const rotYRad = (this.rotationY * Math.PI) / 180;
+    const newX = x * Math.cos(rotYRad) - z * Math.sin(rotYRad);
+    const newZ = x * Math.sin(rotYRad) + z * Math.cos(rotYRad);
+    x = newX;
+    z = newZ;
+
+    // Apply X rotation (around horizontal axis)
+    const rotXRad = (this.rotationX * Math.PI) / 180;
+    const newY = y * Math.cos(rotXRad) - z * Math.sin(rotXRad);
+    z = y * Math.sin(rotXRad) + z * Math.cos(rotXRad);
+    y = newY;
+
+    // Apply zoom and perspective
+    const perspective = 500 / (500 + z);
+    x *= this.currentZoom * perspective;
+    y *= this.currentZoom * perspective;
+
+    // Translate back from origin
     return {
-      x: worldPos.x,
-      y: worldPos.y,
-      z: 0,
+      x: x + centerX,
+      y: y + centerY,
+      z: z,
     };
   }
 
