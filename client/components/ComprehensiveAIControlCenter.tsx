@@ -2340,10 +2340,10 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
 
     // Feature toggles status
     const features = [
-      { name: "Gateways", active: showGateways },
-      { name: "Pathways", active: showPathways },
-      { name: "Measurements", active: showMeasurements },
-      { name: "Heat Trails", active: showHeatTrails },
+      { name: "Emotions", active: showEmotionLayer },
+      { name: "Habits", active: showHabitLayer },
+      { name: "Debug", active: showDebuggingLayer },
+      { name: "Heat", active: showHeatTrails },
     ];
 
     features.forEach((feature, index) => {
@@ -2354,6 +2354,27 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
         10,
         50 + index * 15,
       );
+    });
+
+    // Debugging stats
+    if (aiDebugging.length > 0) {
+      ctx.fillStyle = "#FF4500";
+      ctx.font = "bold 10px Arial";
+      ctx.fillText(`DEBUG ISSUES: ${aiDebugging.length}`, 10, 120);
+    }
+
+    // Emotion stats
+    const emotionCounts = emotionDetection.reduce((acc, e) => {
+      acc[e.emotion] = (acc[e.emotion] || 0) + 1;
+      return acc;
+    }, {} as any);
+
+    let yOffset = 140;
+    Object.entries(emotionCounts).forEach(([emotion, count]: [string, any]) => {
+      ctx.fillStyle = "#FFD700";
+      ctx.font = "8px Arial";
+      ctx.fillText(`${emotion}: ${count}`, 10, yOffset);
+      yOffset += 12;
     });
   };
 
