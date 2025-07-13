@@ -2554,7 +2554,12 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
             <canvas
               ref={canvasRef}
               onClick={handleCanvasClick}
-              className="border-2 border-gray-300 rounded-lg bg-slate-900 cursor-pointer"
+              onMouseDown={handleCanvasMouseDown}
+              onMouseMove={handleCanvasMouseMove}
+              onMouseUp={handleCanvasMouseUp}
+              onMouseLeave={handleCanvasMouseUp}
+              onWheel={handleCanvasWheel}
+              className="border-2 border-gray-300 rounded-lg bg-slate-900 cursor-pointer select-none"
               style={{
                 width: "800px",
                 height: "600px",
