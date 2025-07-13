@@ -230,6 +230,9 @@ export class AdvancedMouseScreenCapture {
 
     this.mouseTracking.push(trackingData);
 
+    // Clean up invalid tracking data
+    this.cleanupTrackingData();
+
     // Keep only last 1000 tracking points
     if (this.mouseTracking.length > 1000) {
       this.mouseTracking.shift();
