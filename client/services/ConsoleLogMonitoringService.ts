@@ -71,7 +71,7 @@ class ConsoleLogMonitoringService {
 
   private constructor() {
     this.sessionId = this.generateSessionId();
-    this.dbService = DatabaseService.getInstance();
+    this.dbService = DatabaseService; // DatabaseService is already an instance
     this.syncService = RealTimeSyncService.getInstance();
     this.aiService = new EnhancedAIService();
     this.saveOriginalConsole();
