@@ -302,16 +302,50 @@ export class InteractiveAIVisualization {
     controlPanel.style.fontSize = "12px";
 
     controlPanel.innerHTML = `
-      <div style="margin-bottom: 8px; font-weight: bold;">🧪 AI VISUALIZATION TEST CONTROLS</div>
+      <div style="margin-bottom: 8px; font-weight: bold;">🧪 AI VISUALIZATION CONTROLS</div>
+
+      <!-- Test Controls -->
       <div style="display: flex; gap: 5px; margin-bottom: 5px;">
         <button id="test-canvas-viz" style="background: #ff0000; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer;">TEST CANVAS</button>
         <button id="create-test-ais" style="background: #00ff00; color: black; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer;">CREATE AIs</button>
         <button id="clear-canvas-viz" style="background: #ffff00; color: black; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer;">CLEAR</button>
       </div>
-      <div id="viz-debug-info" style="font-size: 10px; color: #88ffff;">
+
+      <!-- View Mode Controls -->
+      <div style="margin-bottom: 5px; font-size: 10px; color: #88ffff;">View Mode:</div>
+      <div style="display: flex; gap: 3px; margin-bottom: 8px;">
+        <button id="view-3d" style="background: #4444ff; color: white; border: none; padding: 3px 6px; border-radius: 3px; cursor: pointer; font-size: 10px;">3D</button>
+        <button id="view-5d" style="background: #ff4444; color: white; border: none; padding: 3px 6px; border-radius: 3px; cursor: pointer; font-size: 10px;">5D</button>
+        <button id="view-overlay" style="background: #44ff44; color: black; border: none; padding: 3px 6px; border-radius: 3px; cursor: pointer; font-size: 10px;">OVERLAY</button>
+        <button id="view-height" style="background: #ff44ff; color: white; border: none; padding: 3px 6px; border-radius: 3px; cursor: pointer; font-size: 10px;">HEIGHT</button>
+      </div>
+
+      <!-- Camera Controls -->
+      <div style="margin-bottom: 5px; font-size: 10px; color: #88ffff;">Camera:</div>
+      <div style="display: flex; gap: 3px; margin-bottom: 8px;">
+        <button id="camera-orbit" style="background: #8844ff; color: white; border: none; padding: 3px 6px; border-radius: 3px; cursor: pointer; font-size: 10px;">ORBIT</button>
+        <button id="camera-follow" style="background: #ff8844; color: white; border: none; padding: 3px 6px; border-radius: 3px; cursor: pointer; font-size: 10px;">FOLLOW</button>
+        <button id="camera-free" style="background: #44ff88; color: black; border: none; padding: 3px 6px; border-radius: 3px; cursor: pointer; font-size: 10px;">FREE</button>
+        <button id="camera-reset" style="background: #888888; color: white; border: none; padding: 3px 6px; border-radius: 3px; cursor: pointer; font-size: 10px;">RESET</button>
+      </div>
+
+      <!-- Toggle Controls -->
+      <div style="margin-bottom: 5px; font-size: 10px; color: #88ffff;">Features:</div>
+      <div style="display: flex; gap: 3px; margin-bottom: 8px; flex-wrap: wrap;">
+        <button id="toggle-grid" style="background: #666666; color: white; border: none; padding: 2px 4px; border-radius: 3px; cursor: pointer; font-size: 9px;">GRID</button>
+        <button id="toggle-trails" style="background: #666666; color: white; border: none; padding: 2px 4px; border-radius: 3px; cursor: pointer; font-size: 9px;">TRAILS</button>
+        <button id="toggle-glow" style="background: #666666; color: white; border: none; padding: 2px 4px; border-radius: 3px; cursor: pointer; font-size: 9px;">GLOW</button>
+        <button id="toggle-connections" style="background: #666666; color: white; border: none; padding: 2px 4px; border-radius: 3px; cursor: pointer; font-size: 9px;">CONNECT</button>
+        <button id="toggle-labels" style="background: #666666; color: white; border: none; padding: 2px 4px; border-radius: 3px; cursor: pointer; font-size: 9px;">LABELS</button>
+      </div>
+
+      <!-- Debug Info -->
+      <div id="viz-debug-info" style="font-size: 10px; color: #88ffff; border-top: 1px solid #004444; padding-top: 5px;">
         Canvas: <span id="canvas-status">❌</span> |
         AIs: <span id="ai-count">0</span> |
-        Rendering: <span id="render-status">❌</span>
+        Rendering: <span id="render-status">❌</span><br>
+        View: <span id="current-view">3D</span> |
+        Camera: <span id="camera-mode">FREE</span>
       </div>
     `;
 
