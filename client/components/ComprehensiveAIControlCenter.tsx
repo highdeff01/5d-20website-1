@@ -199,6 +199,9 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
     try {
       console.log("🎮 Starting AI Control Center initialization...");
 
+      // Comprehensive system diagnostic
+      await performInitializationDiagnostic();
+
       // Load AI entities
       const entities = await loadAIEntities();
       console.log(`���� Setting ${entities.length} AI entities`);
