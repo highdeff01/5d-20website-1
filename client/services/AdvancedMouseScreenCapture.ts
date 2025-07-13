@@ -811,9 +811,20 @@ export class AdvancedMouseScreenCapture {
     const lastTracking = this.mouseTracking[this.mouseTracking.length - 1];
     if (!lastTracking) return { x: 0, y: 0 };
 
-    const timeDiff = Date.now() - lastTracking.timestamp.getTime();
-    const xDiff = event.clientX - lastTracking.position.x;
-    const yDiff = event.clientY - lastTracking.position.y;
+    // Handle both Date objects and timestamp numbers
+    const lastTimestamp =
+      lastTracking.timestamp instanceof Date
+        ? lastTracking.timestamp.getTime()
+        : lastTracking.timestamp;
+
+    const timeDiff = Date.now() - lastTimestamp;
+
+    // Handle different position formats
+    const lastX = lastTracking.position?.x ?? lastTracking.x ?? 0;
+    const lastY = lastTracking.position?.y ?? lastTracking.y ?? 0;
+
+    const xDiff = event.clientX - lastX;
+    const yDiff = event.clientY - lastY;
 
     return {
       x: timeDiff > 0 ? xDiff / timeDiff : 0,
