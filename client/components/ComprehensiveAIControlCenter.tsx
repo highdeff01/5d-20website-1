@@ -1201,7 +1201,8 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
           <div className="flex justify-center">
             <canvas
               ref={canvasRef}
-              className="border-2 border-gray-300 rounded-lg bg-slate-900"
+              onClick={handleCanvasClick}
+              className="border-2 border-gray-300 rounded-lg bg-slate-900 cursor-pointer"
               style={{
                 width: "800px",
                 height: "600px",
