@@ -991,8 +991,23 @@ export class InteractiveAIVisualization {
     });
 
     console.log(`✅ Created ${testAIs.length} test AI entities`);
+    console.log("AI entities in map:", this.state.ai_entities.size);
+    console.log("AI entities:", Array.from(this.state.ai_entities.keys()));
+
+    // Force rendering active
+    this.isRenderingActive = true;
+
+    // Update debug info
     this.updateDebugInfo();
+
+    // Force immediate render
     this.renderFrame();
+
+    // Also ensure the render loop is running
+    if (!this.renderLoop) {
+      console.log("🎮 Starting render loop...");
+      this.startRenderLoop();
+    }
   }
 
   private hexToRgba(hex: string): {
