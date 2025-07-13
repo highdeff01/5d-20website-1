@@ -32,6 +32,7 @@ import {
   Eye,
   Clock,
   BarChart3,
+  BookOpen,
 } from "lucide-react";
 import { AITestManager } from "@/services/AITestManager";
 import { AIChatSystem } from "@/services/AIChatSystem";
