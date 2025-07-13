@@ -214,6 +214,7 @@ export class InteractiveAIVisualization {
   private canvas3D: HTMLCanvasElement;
   private context3D: CanvasRenderingContext2D | null;
   private isRunning: boolean = false;
+  private isRenderingActive: boolean = false;
   private renderLoop: NodeJS.Timeout | null = null;
   private dragState: DragState = { active: false, target: null };
   private cameraControls: CameraControls;
