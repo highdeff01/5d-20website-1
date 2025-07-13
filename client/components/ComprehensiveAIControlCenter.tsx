@@ -2299,29 +2299,175 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
     <div className="space-y-6">
       <Card>
         <CardHeader>
-          <CardTitle>System Configuration</CardTitle>
+          <CardTitle>5D Visualization Settings</CardTitle>
         </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="space-y-2">
-            <label className="text-sm font-medium">Concurrency Modulator</label>
-            <Slider
-              value={[concurrencyModulator]}
-              onValueChange={([value]) => setConcurrencyModulator(value)}
-              max={300}
-              min={50}
-              step={10}
-              className="w-full"
-            />
-            <div className="text-xs text-gray-500">
-              Current: {concurrencyModulator}%
+        <CardContent className="space-y-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {/* Map View Controls */}
+            <div className="space-y-4">
+              <h3 className="font-medium">Map View Mode</h3>
+              <Select
+                value={mapView}
+                onValueChange={(value: any) => setMapView(value)}
+              >
+                <SelectTrigger>
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="2d">2D Grid View</SelectItem>
+                  <SelectItem value="3d">3D Perspective View</SelectItem>
+                  <SelectItem value="5d">5D Consciousness View</SelectItem>
+                </SelectContent>
+              </Select>
+
+              <div className="space-y-3">
+                <h4 className="font-medium text-sm">Feature Toggles</h4>
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="flex items-center space-x-2">
+                    <Switch checked={showGateways} onCheckedChange={setShowGateways} />
+                    <span className="text-sm">Gateways</span>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <Switch checked={showPathways} onCheckedChange={setShowPathways} />
+                    <span className="text-sm">Pathways</span>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <Switch checked={showMeasurements} onCheckedChange={setShowMeasurements} />
+                    <span className="text-sm">Measurements</span>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <Switch checked={showHeatTrails} onCheckedChange={setShowHeatTrails} />
+                    <span className="text-sm">Heat Trails</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <h4 className="font-medium text-sm">Wave Types</h4>
+                <div className="flex flex-wrap gap-2">
+                  {['consciousness', 'data', 'temporal', 'magnetic', 'quantum'].map(waveType => (
+                    <Badge
+                      key={waveType}
+                      variant={waveTypes.includes(waveType) ? "default" : "outline"}
+                      className="cursor-pointer"
+                      onClick={() => {
+                        setWaveTypes(prev =>
+                          prev.includes(waveType)
+                            ? prev.filter(w => w !== waveType)
+                            : [...prev, waveType]
+                        );
+                      }}
+                    >
+                      {waveType}
+                    </Badge>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Camera Controls */}
+            <div className="space-y-4">
+              <h3 className="font-medium">3D Camera Controls</h3>
+              <div className="space-y-3">
+                <div>
+                  <label className="text-sm">Rotation X: {cameraRotation.x}°</label>
+                  <input
+                    type="range"
+                    min="-180"
+                    max="180"
+                    value={cameraRotation.x}
+                    onChange={(e) => setCameraRotation(prev => ({ ...prev, x: parseInt(e.target.value) }))}
+                    className="w-full h-2 bg-gray-200 rounded-lg"
+                  />
+                </div>
+                <div>
+                  <label className="text-sm">Rotation Y: {cameraRotation.y}°</label>
+                  <input
+                    type="range"
+                    min="-180"
+                    max="180"
+                    value={cameraRotation.y}
+                    onChange={(e) => setCameraRotation(prev => ({ ...prev, y: parseInt(e.target.value) }))}
+                    className="w-full h-2 bg-gray-200 rounded-lg"
+                  />
+                </div>
+                <div>
+                  <label className="text-sm">Zoom: {cameraRotation.z}</label>
+                  <input
+                    type="range"
+                    min="-100"
+                    max="100"
+                    value={cameraRotation.z}
+                    onChange={(e) => setCameraRotation(prev => ({ ...prev, z: parseInt(e.target.value) }))}
+                    className="w-full h-2 bg-gray-200 rounded-lg"
+                  />
+                </div>
+                <Button
+                  onClick={() => setCameraRotation({ x: 0, y: 0, z: 0 })}
+                  variant="outline"
+                  size="sm"
+                  className="w-full"
+                >
+                  Reset Camera
+                </Button>
+              </div>
             </div>
           </div>
 
-          <div className="space-y-2">
-            <label className="text-sm font-medium">Map View Mode</label>
-            <Select
-              value={mapView}
-              onValueChange={(value: any) => setMapView(value)}
+          {/* System Performance */}
+          <div className="space-y-4">
+            <h3 className="font-medium">System Performance</h3>
+            <div className="space-y-2">
+              <label className="text-sm font-medium">Concurrency Modulator</label>
+              <Slider
+                value={[concurrencyModulator]}
+                onValueChange={([value]) => setConcurrencyModulator(value)}
+                max={300}
+                min={50}
+                step={10}
+                className="w-full"
+              />
+              <div className="text-xs text-gray-500">
+                Current: {concurrencyModulator}% (Safe: 50-150%, Danger: 200%+)
+              </div>
+            </div>
+
+            <div className="flex items-center space-x-2">
+              <Switch checked={realTimeUpdates} onCheckedChange={setRealTimeUpdates} />
+              <span className="text-sm">Real-time Updates</span>
+            </div>
+
+            <div className="flex items-center space-x-2">
+              <Switch checked={autoRetry} onCheckedChange={setAutoRetry} />
+              <span className="text-sm">Auto-retry Failed Operations</span>
+            </div>
+          </div>
+
+          {/* Data Leak Protection */}
+          <div className="space-y-4">
+            <h3 className="font-medium">Data Security</h3>
+            <div className="p-3 bg-yellow-50 rounded-lg">
+              <h4 className="font-medium text-sm text-yellow-800">Data Leak Detection</h4>
+              <p className="text-xs text-yellow-700 mt-1">
+                AIs with task_queue > 3 will show leak warnings. Monitor the visualization for red "LEAK!" indicators.
+              </p>
+            </div>
+            <div className="space-y-2">
+              <label className="text-sm font-medium">Leak Threshold</label>
+              <input
+                type="number"
+                min="1"
+                max="10"
+                defaultValue="3"
+                className="w-full px-3 py-2 border rounded-md"
+                onChange={(e) => console.log("Leak threshold set to:", e.target.value)}
+              />
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
             >
               <SelectTrigger>
                 <SelectValue />
