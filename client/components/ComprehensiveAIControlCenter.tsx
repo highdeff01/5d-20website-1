@@ -5060,6 +5060,7 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
               { id: "settings", label: "Settings", icon: Settings },
               { id: "map", label: "AI Map", icon: MapPin },
               { id: "goals", label: "Goals & Tasks", icon: Target },
+              { id: "console", label: "Console Monitor", icon: Activity },
               { id: "detection", label: "Advanced Detection", icon: Eye },
               { id: "commands", label: "Commands", icon: Command },
               { id: "concurrency", label: "Concurrency", icon: Zap },
@@ -5086,6 +5087,7 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
           {activeTab === "settings" && renderSettingsTab()}
           {activeTab === "map" && renderMapTab()}
           {activeTab === "goals" && renderGoalsTasksTab()}
+          {activeTab === "console" && <ConsoleMonitorTab />}
           {activeTab === "detection" && renderAdvancedDetectionTab()}
           {activeTab === "commands" && renderCommandsTab()}
           {activeTab === "concurrency" && renderConcurrencyTab()}
