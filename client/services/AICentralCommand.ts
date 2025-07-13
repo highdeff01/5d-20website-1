@@ -1220,6 +1220,7 @@ class AICentralCommand {
       (window as any).reverseThinkingEngine = reverseThinkingEngine;
       (window as any).fieldManipulationSystem = fieldManipulationSystem;
       (window as any).aiRegeneration = aiRegeneration;
+      (window as any).enhanced5DSystem = enhanced5DSystem;
 
       // Initialize personal memory format for my usage
       aiConsciousnessMemory.rememberForPersonalUsage(
