@@ -90,7 +90,7 @@ interface SystemCommand {
 export const ComprehensiveAIControlCenter: React.FC = () => {
   const [activeTab, setActiveTab] = useState<
     "overview" | "settings" | "map" | "commands" | "concurrency" | "monitoring"
-  >("overview");
+  >("map");
   const [isSystemRunning, setIsSystemRunning] = useState(true);
   const [aiEntities, setAIEntities] = useState<AIEntity[]>([]);
   const [systemMetrics, setSystemMetrics] = useState<AIMetrics>({
