@@ -225,7 +225,7 @@ function UserDashboard() {
               </div>
             </div>
             <div className="flex items-center space-x-4">
-              <Link to="/settings">
+              <Link to="/user-settings">
                 <Button variant="outline" size="sm">
                   <Settings className="w-4 h-4 mr-2" />
                   Settings
@@ -398,7 +398,7 @@ function UserDashboard() {
 
               {/* Analytics Action Buttons */}
               <div className="flex flex-wrap justify-center gap-3 mt-4 pt-4 border-t border-gray-100">
-                <Link to="/settings">
+                <Link to="/user-settings">
                   <Button variant="outline" size="sm" className="text-xs">
                     <BarChart3 className="w-3 h-3 mr-1" />
                     Full Analytics
@@ -497,14 +497,16 @@ function UserDashboard() {
               </Card>
             </Link>
 
-            <Link to="/profile">
+            <Link to="/user-settings">
               <Card className="border-0 shadow-lg hover:shadow-xl transition-shadow cursor-pointer bg-gradient-to-br from-green-50 to-green-100">
                 <CardContent className="p-6 text-center">
                   <Settings className="w-12 h-12 text-green-600 mx-auto mb-4" />
                   <h3 className="font-semibold text-gray-800 mb-2">
-                    Profile Settings
+                    User Settings
                   </h3>
-                  <p className="text-sm text-gray-600">Manage your account</p>
+                  <p className="text-sm text-gray-600">
+                    Manage your account, AI settings & preferences
+                  </p>
                 </CardContent>
               </Card>
             </Link>
