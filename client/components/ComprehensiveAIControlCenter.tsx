@@ -97,6 +97,7 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
     | "concurrency"
     | "monitoring"
     | "goals"
+    | "detection"
   >("map");
   const [isSystemRunning, setIsSystemRunning] = useState(true);
   const [aiEntities, setAIEntities] = useState<AIEntity[]>([]);
