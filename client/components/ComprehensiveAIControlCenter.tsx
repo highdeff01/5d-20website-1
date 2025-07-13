@@ -517,10 +517,21 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
     console.log("🗺️ Initializing map visualization...");
     const canvas = canvasRef.current;
     if (!canvas) {
-      console.warn("⚠️ Canvas ref not found, retrying in 500ms...");
-      setTimeout(() => initializeMapVisualization(), 500);
+      initRetryCountRef.current += 1;
+      if (initRetryCountRef.current < 5) {
+        console.warn(
+          `⚠️ Canvas ref not found, retrying in 500ms (attempt ${initRetryCountRef.current}/5)...`,
+        );
+        setTimeout(() => initializeMapVisualization(), 500);
+      } else {
+        console.error("❌ Canvas initialization failed after 5 attempts");
+        initRetryCountRef.current = 0; // Reset for next attempt
+      }
       return;
     }
+
+    // Reset retry counter on successful canvas access
+    initRetryCountRef.current = 0;
 
     const ctx = canvas.getContext("2d");
     if (!ctx) {
