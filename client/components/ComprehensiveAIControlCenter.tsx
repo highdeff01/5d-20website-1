@@ -5063,6 +5063,7 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
               { id: "map", label: "AI Map", icon: MapPin },
               { id: "goals", label: "Goals & Tasks", icon: Target },
               { id: "console", label: "Console Monitor", icon: Activity },
+              { id: "diagnostics", label: "AI Diagnostics", icon: Zap },
               { id: "detection", label: "Advanced Detection", icon: Eye },
               { id: "commands", label: "Commands", icon: Command },
               { id: "concurrency", label: "Concurrency", icon: Zap },
