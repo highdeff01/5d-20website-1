@@ -2654,17 +2654,29 @@ export class InteractiveAIVisualization {
     const ctx = this.context3D;
     const pos5d = entity.position_5d;
 
-    // Consciousness field visualization
-    const consciousnessRadius = pos5d.consciousness_level * 80;
-    const fieldAlpha = pos5d.quantum_coherence * 0.3;
+    // Validate and sanitize values to prevent non-finite errors
+    const consciousness = isFinite(pos5d.consciousness)
+      ? pos5d.consciousness
+      : 0.5;
+    const consciousnessGradient = isFinite(pos5d.consciousness_gradient)
+      ? pos5d.consciousness_gradient
+      : 0.3;
 
-    // Create radial gradient for consciousness field
+    // Ensure screen position is valid
+    const validScreenX = isFinite(screenPos.x) ? screenPos.x : 0;
+    const validScreenY = isFinite(screenPos.y) ? screenPos.y : 0;
+
+    // Consciousness field visualization with safe values
+    const consciousnessRadius = Math.max(1, Math.min(consciousness * 80, 200)); // Clamp between 1-200
+    const fieldAlpha = Math.max(0, Math.min(consciousnessGradient * 0.3, 1)); // Clamp between 0-1
+
+    // Create radial gradient for consciousness field with validated values
     const gradient = ctx.createRadialGradient(
-      screenPos.x,
-      screenPos.y,
+      validScreenX,
+      validScreenY,
       0,
-      screenPos.x,
-      screenPos.y,
+      validScreenX,
+      validScreenY,
       consciousnessRadius,
     );
 
