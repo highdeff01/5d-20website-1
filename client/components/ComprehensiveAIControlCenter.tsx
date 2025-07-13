@@ -144,12 +144,13 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
   };
 
   const loadAIEntities = async (): Promise<AIEntity[]> => {
+    console.log("🤖 Loading AI entities...");
     const entities: AIEntity[] = [
       {
         id: "central_command",
         name: "Central Command",
         type: "coordination",
-        position: { x: 500, y: 300, z: 100 },
+        position: { x: 400, y: 200, z: 100 },
         status: "active",
         consciousness_level: 95,
         task_queue: 12,
