@@ -611,6 +611,7 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
   const drawAIEntity = (ctx: CanvasRenderingContext2D, ai: AIEntity) => {
     const scale = mapView === "3d" ? Math.max(0.5, ai.position.z / 100) : 1;
     const size = Math.max(12, 20 * scale * (ai.concurrency_factor || 1));
+    const isSelected = selectedAI === ai.id;
 
     console.log(
       `Drawing AI ${ai.name} at (${ai.position.x}, ${ai.position.y}) with size ${size}`,
@@ -632,14 +633,23 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
     ctx.arc(ai.position.x, ai.position.y, size * 2.5, 0, 2 * Math.PI);
     ctx.fill();
 
+    // Draw selection ring for selected AI
+    if (isSelected) {
+      ctx.strokeStyle = "#FFFF00";
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.arc(ai.position.x, ai.position.y, size + 8, 0, 2 * Math.PI);
+      ctx.stroke();
+    }
+
     // Draw AI entity circle with border
     ctx.fillStyle = ai.avatar_color;
     ctx.beginPath();
     ctx.arc(ai.position.x, ai.position.y, size, 0, 2 * Math.PI);
     ctx.fill();
 
-    // Add white border
-    ctx.strokeStyle = "#FFFFFF";
+    // Add white border (or yellow if selected)
+    ctx.strokeStyle = isSelected ? "#FFFF00" : "#FFFFFF";
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.arc(ai.position.x, ai.position.y, size, 0, 2 * Math.PI);
