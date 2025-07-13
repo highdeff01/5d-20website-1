@@ -146,6 +146,16 @@ class UserIntentAnalysisAI {
   private conversationMemory: string[] = [];
   private contextClues: string[] = [];
 
+  // Helper function to safely check if elementId contains a substring
+  private safeElementIdIncludes(elementId: any, searchString: string): boolean {
+    return typeof elementId === "string" && elementId.includes(searchString);
+  }
+
+  // Helper function to safely get elementId as string
+  private safeGetElementId(elementId: any): string {
+    return typeof elementId === "string" ? elementId : String(elementId || "");
+  }
+
   private constructor() {
     this.logMonitoring = ConsoleLogMonitoringService.getInstance();
     this.database = DatabaseService;
