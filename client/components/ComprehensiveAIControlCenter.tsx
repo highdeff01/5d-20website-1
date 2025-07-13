@@ -440,8 +440,14 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
         ),
         position: {
           ...ai.position,
-          x: ai.position.x + (Math.random() - 0.5) * 2,
-          y: ai.position.y + (Math.random() - 0.5) * 2,
+          x: Math.max(
+            30,
+            Math.min(770, ai.position.x + (Math.random() - 0.5) * 8),
+          ),
+          y: Math.max(
+            30,
+            Math.min(570, ai.position.y + (Math.random() - 0.5) * 8),
+          ),
         },
         processing_threads: Math.min(
           16,
