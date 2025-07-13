@@ -1132,11 +1132,13 @@ export class InteractiveAIVisualization {
           scale: { x: 1, y: 1, z: 1 },
         },
         position_5d: {
-          information_dimension: 0.8,
-          possibility_dimension: 0.6,
-          consciousness_level: 0.9,
-          temporal_state: 0.5,
-          quantum_coherence: 0.7,
+          x: 100 + index * 120,
+          y: 100 + Math.sin(index * 0.5) * 60,
+          z: 50 + index * 20,
+          time: Date.now() * 0.001,
+          consciousness: 0.9,
+          temporal_velocity: (Math.random() - 0.5) * 0.1,
+          consciousness_gradient: 0.7,
         },
         movement_trail: {
           enabled: true,
