@@ -578,11 +578,22 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
 
     try {
       // Clear canvas with proper dimensions
-      ctx.fillStyle = "#0F172A";
+      ctx.fillStyle = mapView === "5d" ? "#000A1A" : "#0F172A";
       ctx.fillRect(0, 0, 800, 600);
 
-      // Draw grid
-      drawGrid(ctx, 800, 600);
+      if (mapView === "5d") {
+        draw5DComplexMap(ctx, 800, 600);
+      } else {
+        drawGrid(ctx, 800, 600);
+      }
+
+      // Draw dimensional layers for 5D
+      if (mapView === "5d") {
+        drawDimensionalLayers(ctx);
+      }
+
+      // Draw wave movements for all AIs
+      drawWaveMovements(ctx);
 
       // Draw AI entities
       aiEntities.forEach((ai) => drawAIEntity(ctx, ai));
@@ -593,12 +604,16 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
       // Draw field effects
       drawFieldEffects(ctx);
 
-      // Add a test indicator to confirm the canvas is updating
-      ctx.fillStyle = "#00FF00";
+      // Add view indicator
+      ctx.fillStyle = mapView === "5d" ? "#FFD700" : "#00FF00";
       ctx.fillRect(10, 10, 20, 20);
       ctx.fillStyle = "#FFFFFF";
       ctx.font = "12px Arial";
-      ctx.fillText(`Updates: ${Date.now() % 10000}`, 40, 25);
+      ctx.fillText(
+        `${mapView.toUpperCase()} • Updates: ${Date.now() % 10000}`,
+        40,
+        25,
+      );
     } catch (error) {
       console.error("❌ Map visualization update failed:", error);
     }
