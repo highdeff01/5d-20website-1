@@ -135,6 +135,12 @@ import "./comprehensive-ai-fixes.js";
 // Negative Feedback Analysis Canvas
 import "./negative-feedback-canvas.js";
 
+// Notification System and AI Entity Fixes
+import "./notification-and-ai-fixes.js";
+
+// Enhanced AI Canvas Integration
+import "./enhanced-ai-canvas-integration.js";
+
 // Auto-initialize services
 AdminAccountService; // This will create the head admin account
 LiveAIOfferMonitoring; // This will start the live monitoring
