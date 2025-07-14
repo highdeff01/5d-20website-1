@@ -136,11 +136,15 @@ const SystemStatusNotification: React.FC = () => {
         <div className="flex items-center justify-between">
           <span className="flex items-center">
             <Database className="w-3 h-3 mr-2 text-blue-500" />
-            Database ({statusData.totalUsers} users)
+            Database ({statusData.totalUsers} users,{" "}
+            {typeof window !== "undefined" && window.getDatabaseCount
+              ? window.getDatabaseCount()
+              : "Multiple"}{" "}
+            DBs)
           </span>
           <Badge className="bg-green-100 text-green-800 text-xs">
             <CheckCircle className="w-3 h-3 mr-1" />
-            Connected
+            Unlimited
           </Badge>
         </div>
 
