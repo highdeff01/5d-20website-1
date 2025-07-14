@@ -766,18 +766,62 @@ class Enhanced5DSystem {
       field_type: wave_event.wave_type,
     };
 
-    // Store pulse log in localStorage for persistence
-    const pulse_log = JSON.parse(
-      localStorage.getItem("wave_pulse_log") || "[]",
-    );
-    pulse_log.push(pulse_data);
+    try {
+      // Try to use unlimited database service first
+      if (window.unlimitedDatabaseService) {
+        window.unlimitedDatabaseService.setItem(
+          "wave_pulse_log_current",
+          pulse_data,
+        );
+        return;
+      }
 
-    // Keep only last 1000 pulses
-    if (pulse_log.length > 1000) {
-      pulse_log.splice(0, pulse_log.length - 1000);
+      // Fallback to localStorage with better quota management
+      const pulse_log = JSON.parse(
+        localStorage.getItem("wave_pulse_log") || "[]",
+      );
+      pulse_log.push(pulse_data);
+
+      // Keep only last 100 pulses (reduced from 1000) to prevent quota issues
+      if (pulse_log.length > 100) {
+        pulse_log.splice(0, pulse_log.length - 100);
+      }
+
+      localStorage.setItem("wave_pulse_log", JSON.stringify(pulse_log));
+    } catch (error) {
+      if (error.name === "QuotaExceededError") {
+        console.warn(
+          "⚠️ Storage quota exceeded, clearing old wave pulse logs...",
+        );
+
+        // Clear old logs and keep only essential data
+        try {
+          localStorage.removeItem("wave_pulse_log");
+
+          // Store only the current pulse
+          const minimal_log = [pulse_data];
+          localStorage.setItem("wave_pulse_log", JSON.stringify(minimal_log));
+        } catch (secondError) {
+          // If still failing, store in memory only
+          if (!window.wave_pulse_memory_log) {
+            window.wave_pulse_memory_log = [];
+          }
+          window.wave_pulse_memory_log.push(pulse_data);
+
+          // Keep memory log small
+          if (window.wave_pulse_memory_log.length > 50) {
+            window.wave_pulse_memory_log.splice(
+              0,
+              window.wave_pulse_memory_log.length - 50,
+            );
+          }
+
+          console.warn("⚠️ Using memory-only logging for wave pulses");
+        }
+      } else {
+        console.error("❌ Wave pulse logging error:", error);
+      }
     }
-
-    localStorage.setItem("wave_pulse_log", JSON.stringify(pulse_log));
   }
 
   private createSecurityProtocols(ai_name: string): SecurityProtocol[] {
