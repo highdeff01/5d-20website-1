@@ -793,11 +793,14 @@ export class EnhancedMagneticFieldCanvas {
         ) *
           wave.amplitude;
 
+      // Ensure radius is always positive to prevent IndexSizeError
+      const safeRadius = Math.max(1, radius);
+
       const alpha = ((ripples - i) / ripples) * (wave.amplitude / 100);
       this.ctx.strokeStyle = `rgba(255, 100, 255, ${alpha})`;
 
       this.ctx.beginPath();
-      this.ctx.arc(center_x, center_y, radius, 0, Math.PI * 2);
+      this.ctx.arc(center_x, center_y, safeRadius, 0, Math.PI * 2);
       this.ctx.stroke();
     }
   }
@@ -1083,7 +1086,7 @@ export class EnhancedMagneticFieldCanvas {
 
     return `Magnetic Field Analysis:
 - Active Gateways: ${gateway_count}
-- Magnetic Fields: ${field_count}  
+- Magnetic Fields: ${field_count}
 - Data Packets: ${total_data_packets}
 - Wave Patterns: ${this.wave_patterns.length}
 - Relative Positions Tracked: ${this.relative_positions.size}`;
