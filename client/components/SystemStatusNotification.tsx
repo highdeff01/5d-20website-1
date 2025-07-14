@@ -24,6 +24,19 @@ const SystemStatusNotification: React.FC = () => {
     databaseConnected: false,
   });
 
+  // Make component movable on mount
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      if (
+        typeof window !== "undefined" &&
+        (window as any).makeMovableResizable
+      ) {
+        (window as any).makeMovableResizable("system-status-notification");
+      }
+    }, 1000);
+    return () => clearTimeout(timer);
+  }, []);
+
   useEffect(() => {
     // Check system status
     const checkStatus = () => {
@@ -75,11 +88,19 @@ const SystemStatusNotification: React.FC = () => {
   }
 
   return (
-    <div className="fixed bottom-4 right-4 z-50 bg-white/95 backdrop-blur-sm border border-gray-200 rounded-lg shadow-lg p-4 max-w-sm">
+    <div
+      id="system-status-notification"
+      className="fixed bottom-4 right-4 z-50 bg-white/95 backdrop-blur-sm border border-gray-200 rounded-lg shadow-lg p-4 max-w-sm"
+      style={{ minWidth: "320px", minHeight: "200px" }}
+    >
       <div className="flex items-center justify-between mb-3">
         <h3 className="text-sm font-semibold text-gray-800 flex items-center">
           <Settings className="w-4 h-4 mr-2" />
           System Status
+          <Move
+            className="w-3 h-3 ml-2 text-gray-400 cursor-move drag-handle"
+            title="Drag to move"
+          />
         </h3>
         <Button
           size="sm"
