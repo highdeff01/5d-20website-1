@@ -909,8 +909,17 @@ export class EnhancedMagneticFieldCanvas {
         pattern.radius * (0.5 + i * 0.2) +
         Math.sin(phase + i * 0.5) * pattern.amplitude;
 
+      // Ensure radius is always positive to prevent IndexSizeError
+      const safeRadius = Math.max(1, radius);
+
       this.ctx.beginPath();
-      this.ctx.arc(pattern.center.x, pattern.center.y, radius, 0, Math.PI * 2);
+      this.ctx.arc(
+        pattern.center.x,
+        pattern.center.y,
+        safeRadius,
+        0,
+        Math.PI * 2,
+      );
       this.ctx.stroke();
     }
   }
@@ -927,10 +936,13 @@ export class EnhancedMagneticFieldCanvas {
 
       const radius = pattern.radius + Math.sin(phase + i) * pattern.amplitude;
 
-      const x1 = pattern.center.x + Math.cos(angle1) * radius;
-      const y1 = pattern.center.y + Math.sin(angle1) * radius;
-      const x2 = pattern.center.x + Math.cos(angle2) * radius;
-      const y2 = pattern.center.y + Math.sin(angle2) * radius;
+      // Ensure radius is always positive to prevent calculation errors
+      const safeRadius = Math.max(1, radius);
+
+      const x1 = pattern.center.x + Math.cos(angle1) * safeRadius;
+      const y1 = pattern.center.y + Math.sin(angle1) * safeRadius;
+      const x2 = pattern.center.x + Math.cos(angle2) * safeRadius;
+      const y2 = pattern.center.y + Math.sin(angle2) * safeRadius;
 
       this.ctx.beginPath();
       this.ctx.moveTo(x1, y1);
