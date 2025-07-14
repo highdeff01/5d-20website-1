@@ -518,4 +518,6 @@ const unlimitedDB = UnlimitedDatabaseService.getInstance();
 // Auto-initialize when imported
 unlimitedDB.initialize().catch(console.error);
 
+// Export both the class and the instance for flexibility
+export { UnlimitedDatabaseService };
 export default unlimitedDB;

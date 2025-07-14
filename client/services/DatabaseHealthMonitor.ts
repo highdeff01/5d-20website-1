@@ -3,7 +3,9 @@
  * Monitors all database systems and provides health reports
  */
 
-import UnlimitedDatabaseService from "./UnlimitedDatabaseService";
+import unlimitedDBInstance, {
+  UnlimitedDatabaseService,
+} from "./UnlimitedDatabaseService";
 import LocalStorageManager from "./LocalStorageManager";
 
 interface DatabaseInstance {
@@ -246,12 +248,24 @@ class DatabaseHealthMonitor {
       // Safely get UnlimitedDatabaseService instance
       let unlimitedDB;
       try {
-        unlimitedDB = UnlimitedDatabaseService.getInstance();
+        // Try multiple ways to get the service
+        unlimitedDB =
+          unlimitedDBInstance ||
+          (UnlimitedDatabaseService
+            ? UnlimitedDatabaseService.getInstance()
+            : null);
+
+        if (!unlimitedDB) {
+          throw new Error("Service not available");
+        }
       } catch (error) {
         // If service not available, mark as offline but don't fail
         db.status = "offline";
         db.operations.errors++;
-        console.warn("⚠️ UnlimitedDatabaseService not available");
+        console.warn(
+          "⚠️ UnlimitedDatabaseService not available:",
+          error.message,
+        );
         return;
       }
 
