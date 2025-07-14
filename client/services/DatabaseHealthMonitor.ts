@@ -242,9 +242,19 @@ class DatabaseHealthMonitor {
   }
 
   private async checkUnlimitedDatabase(db: DatabaseInstance): Promise<void> {
-    const unlimitedDB = UnlimitedDatabaseService.getInstance();
-
     try {
+      // Safely get UnlimitedDatabaseService instance
+      let unlimitedDB;
+      try {
+        unlimitedDB = UnlimitedDatabaseService.getInstance();
+      } catch (error) {
+        // If service not available, mark as offline but don't fail
+        db.status = "offline";
+        db.operations.errors++;
+        console.warn("⚠️ UnlimitedDatabaseService not available");
+        return;
+      }
+
       // Test operations
       const testKey = "health_check_unlimited";
       const testData = { timestamp: Date.now() };
