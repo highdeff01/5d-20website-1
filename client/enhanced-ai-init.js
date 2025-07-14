@@ -306,7 +306,7 @@ function createBackupCanvas() {
 
 // Initialize AI Diagnostic Console
 async function initializeDiagnosticConsole() {
-  console.log("🔧 Initializing AI Diagnostic Console...");
+  console.log("�� Initializing AI Diagnostic Console...");
 
   try {
     // Create diagnostic console container
@@ -319,23 +319,36 @@ async function initializeDiagnosticConsole() {
     const ReactDOM = window.ReactDOM;
 
     if (React && ReactDOM) {
-      const { default: AIDiagnosticConsole } = await import(
-        "./components/AIDiagnosticConsole.jsx"
-      );
+      try {
+        const { default: AIDiagnosticConsole } = await import(
+          "./components/AIDiagnosticConsole.jsx"
+        );
 
-      ReactDOM.render(
-        React.createElement(AIDiagnosticConsole),
-        diagnosticContainer,
-      );
+        ReactDOM.render(
+          React.createElement(AIDiagnosticConsole),
+          diagnosticContainer,
+        );
 
-      window.enhancedAI.status.diagnostics = "active";
-      window.enhancedAI.features.aiDiagnostics = true;
-      window.enhancedAI.features.autoFix = true;
+        window.enhancedAI.status.diagnostics = "active";
+        window.enhancedAI.features.aiDiagnostics = true;
+        window.enhancedAI.features.autoFix = true;
 
-      console.log("✅ AI Diagnostic Console active");
-      return true;
+        console.log("✅ AI Diagnostic Console active");
+        return true;
+      } catch (importError) {
+        console.warn(
+          "⚠️ React component import failed, using simple panel:",
+          importError,
+        );
+        createSimpleDiagnosticPanel();
+        return true;
+      }
     } else {
-      throw new Error("React/ReactDOM not available");
+      console.warn(
+        "⚠️ React/ReactDOM not available, using simple diagnostic panel",
+      );
+      createSimpleDiagnosticPanel();
+      return true;
     }
   } catch (error) {
     console.error("❌ Failed to initialize AI Diagnostic Console:", error);
@@ -370,7 +383,7 @@ function createSimpleDiagnosticPanel() {
 
   panel.innerHTML = `
     <h3 style="margin: 0 0 15px 0; color: #00ffff;">🔧 AI DIAGNOSTICS</h3>
-    
+
     <div style="margin-bottom: 15px;">
       <h4 style="margin: 0 0 8px 0; color: #ffaa00;">System Status:</h4>
       <div id="diagnostic-status">
