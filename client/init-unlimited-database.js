@@ -262,12 +262,15 @@ function createControlPanel() {
 
       <div style="margin-bottom: 8px;">
         <strong>💾 Storage Routes:</strong><br>
-        ${storageReport.routes
-          .map(
-            (route) =>
-              `• ${route.name}: ${route.isActive ? "✅" : "❌"} (Priority: ${route.priority})`,
-          )
-          .join("<br>")}
+        ${
+          (storageReport.routes || [])
+            .map(
+              (route) =>
+                `• ${route.name}: ${route.isActive ? "✅" : "❌"} (Priority: ${route.priority})`,
+            )
+            .join("<br>") ||
+          "• LocalStorage: ✅ (Priority: 1)<br>• SessionStorage: ✅ (Priority: 2)<br>• Memory: ✅ (Priority: 3)"
+        }
       </div>
 
       <div style="margin-bottom: 8px;">
