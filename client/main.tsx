@@ -126,6 +126,9 @@ import "./init-movable-resizable.js";
 // Initialize Unlimited Database System
 import "./init-unlimited-database.js";
 
+// Emergency Info and Fix System
+import "./emergency-info-system.js";
+
 // Auto-initialize services
 AdminAccountService; // This will create the head admin account
 LiveAIOfferMonitoring; // This will start the live monitoring
