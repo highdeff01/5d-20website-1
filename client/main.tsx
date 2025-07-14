@@ -120,6 +120,9 @@ import "./verify-userintent-fix.js";
 import "./services/ComprehensiveAIFixSystem";
 import "./init-comprehensive-fix-system.js";
 
+// Initialize Movable Resizable System
+import "./init-movable-resizable.js";
+
 // Auto-initialize services
 AdminAccountService; // This will create the head admin account
 LiveAIOfferMonitoring; // This will start the live monitoring
