@@ -171,6 +171,9 @@ import "./emergency-storage-cleanup.js";
 // Advanced AI Collaboration System
 import "./advanced-ai-collaboration-system.js";
 
+// AI Systems Fix
+import "./ai-systems-fix.js";
+
 // Auto-initialize services
 AdminAccountService; // This will create the head admin account
 LiveAIOfferMonitoring; // This will start the live monitoring
