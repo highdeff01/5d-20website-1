@@ -159,6 +159,9 @@ import "./enhanced-systems-integration.js";
 // Critical System Fixes
 import "./critical-system-fixes.js";
 
+// Comprehensive System Validator
+import "./comprehensive-system-validator.js";
+
 // Auto-initialize services
 AdminAccountService; // This will create the head admin account
 LiveAIOfferMonitoring; // This will start the live monitoring
