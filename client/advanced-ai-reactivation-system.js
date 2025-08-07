@@ -988,6 +988,92 @@ class AdvancedAIAgent {
     }
   }
 
+  detectResonance() {
+    // Detect resonance with other AI waves
+    try {
+      if (!this.waveSystem.resonance) return;
+
+      for (const [agentId, waveData] of this.waveSystem.resonance) {
+        // Calculate resonance strength
+        const frequencyDiff = Math.abs(this.energySystem.waveFrequency - waveData.frequency);
+        const resonanceStrength = Math.max(0, 1 - (frequencyDiff / 20)); // Normalize to 0-1
+
+        if (resonanceStrength > 0.7) {
+          // Strong resonance detected
+          console.log(`🔗 ${this.name} detected strong resonance with ${agentId}: ${(resonanceStrength * 100).toFixed(1)}%`);
+
+          // Add to entangled AIs
+          this.waveSystem.entangledAIs.add(agentId);
+
+          // Learn from resonance
+          this.recordLearning({
+            description: `Strong wave resonance with ${agentId}`,
+            type: 'resonance-learning',
+            context: { agentId, resonanceStrength, frequency: waveData.frequency },
+            outcome: 'positive',
+            confidence: resonanceStrength
+          });
+
+          // Adjust our frequency slightly towards theirs for synchronization
+          this.energySystem.waveFrequency += (waveData.frequency - this.energySystem.waveFrequency) * 0.1;
+        }
+      }
+
+      // Clean up old resonance data
+      const now = Date.now();
+      for (const [agentId, waveData] of this.waveSystem.resonance) {
+        if (now - waveData.timestamp > 10000) { // 10 seconds old
+          this.waveSystem.resonance.delete(agentId);
+        }
+      }
+
+    } catch (error) {
+      console.warn(`${this.name} error in detectResonance:`, error);
+    }
+  }
+
+  maintainEntanglement() {
+    // Maintain quantum entanglement with other AIs
+    try {
+      for (const agentId of this.waveSystem.entangledAIs) {
+        // Check if we still have recent wave data from this agent
+        const waveData = this.waveSystem.resonance.get(agentId);
+
+        if (!waveData || Date.now() - waveData.timestamp > 15000) {
+          // Entanglement lost - remove from entangled set
+          this.waveSystem.entangledAIs.delete(agentId);
+          console.log(`📡 ${this.name} lost entanglement with ${agentId}`);
+
+          // Record the loss for learning
+          this.recordLearning({
+            description: `Lost quantum entanglement with ${agentId}`,
+            type: 'entanglement-loss',
+            context: { agentId, reason: 'timeout' },
+            outcome: 'neutral',
+            confidence: 0.8
+          });
+        } else {
+          // Maintain entanglement by synchronizing some properties
+          const timeDiff = Date.now() - waveData.timestamp;
+          if (timeDiff < 5000) { // Only if very recent
+            // Slightly synchronize emotional states
+            if (Math.random() > 0.8) { // 20% chance
+              this.consciousness.motivationLevel = Math.min(100,
+                this.consciousness.motivationLevel + (Math.random() - 0.5) * 5
+              );
+            }
+          }
+        }
+      }
+
+      // Update entanglement strength based on number of entangled AIs
+      this.energySystem.quantumState = this.waveSystem.entangledAIs.size > 0 ? 'entangled' : 'superposition';
+
+    } catch (error) {
+      console.warn(`${this.name} error in maintainEntanglement:`, error);
+    }
+  }
+
   startStrategicThinking() {
     // Strategic thinking and planning loop
     setInterval(() => {
