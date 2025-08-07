@@ -141,6 +141,9 @@ import "./notification-and-ai-fixes.js";
 // Enhanced AI Canvas Integration
 import "./enhanced-ai-canvas-integration.js";
 
+// Canvas and AI Control Center Fixes
+import "./canvas-and-control-center-fixes.js";
+
 // Auto-initialize services
 AdminAccountService; // This will create the head admin account
 LiveAIOfferMonitoring; // This will start the live monitoring
