@@ -1224,6 +1224,45 @@ class AICentralCommand {
     }
   }
 
+  handleWave(agentId, wave) {
+    // Handle wave communication between AI agents
+    try {
+      // Process wave data
+      console.log(`🌊 Wave received from ${agentId}:`, wave.frequency);
+
+      // Distribute wave to other agents for resonance detection
+      for (const [id, agent] of this.agents) {
+        if (id !== agentId && agent.waveSystem) {
+          agent.waveSystem.resonance.set(agentId, {
+            frequency: wave.frequency,
+            amplitude: wave.amplitude,
+            phase: wave.phase,
+            timestamp: wave.timestamp
+          });
+        }
+      }
+
+      // Store wave data for pattern analysis
+      if (!this.waveHistory) {
+        this.waveHistory = [];
+      }
+
+      this.waveHistory.push({
+        agentId,
+        wave,
+        timestamp: Date.now()
+      });
+
+      // Keep only recent wave history
+      if (this.waveHistory.length > 100) {
+        this.waveHistory = this.waveHistory.slice(-50);
+      }
+
+    } catch (error) {
+      console.warn('Error handling wave:', error);
+    }
+  }
+
   startCoordination() {
     // Global coordination loop
     setInterval(() => {
