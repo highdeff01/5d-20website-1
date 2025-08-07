@@ -248,7 +248,7 @@ class UnlimitedDatabaseService {
     key: string,
     data: string,
   ): boolean {
-    const chunkSize = 50000; // 50KB chunks
+    const chunkSize = 10000; // Reduced to 10KB chunks
     const chunks = [];
 
     for (let i = 0; i < data.length; i += chunkSize) {
@@ -264,12 +264,50 @@ class UnlimitedDatabaseService {
         originalSize: data.length,
       };
 
-      route.storage.setItem(`${key}_meta`, JSON.stringify(metadata));
+      // Try to store metadata first
+      try {
+        route.storage.setItem(`${key}_meta`, JSON.stringify(metadata));
+      } catch (metadataError) {
+        if (metadataError.name === 'QuotaExceededError' && window.emergencyStorageManager) {
+          window.emergencyStorageManager.forceCleanup();
+          // Try once more after cleanup
+          route.storage.setItem(`${key}_meta`, JSON.stringify(metadata));
+        } else {
+          throw metadataError;
+        }
+      }
 
-      // Store each chunk
-      chunks.forEach((chunk, index) => {
-        route.storage.setItem(`${key}_chunk_${index}`, chunk);
-      });
+      // Store each chunk with individual error handling
+      let storedChunks = 0;
+      for (let index = 0; index < chunks.length; index++) {
+        try {
+          route.storage.setItem(`${key}_chunk_${index}`, chunks[index]);
+          storedChunks++;
+        } catch (chunkError) {
+          if (chunkError.name === 'QuotaExceededError' && window.emergencyStorageManager) {
+            console.warn(`Quota exceeded for chunk ${index}, attempting cleanup...`);
+            window.emergencyStorageManager.forceCleanup();
+            // Try storing this chunk once more after cleanup
+            try {
+              route.storage.setItem(`${key}_chunk_${index}`, chunks[index]);
+              storedChunks++;
+            } catch (retryError) {
+              console.error(`Failed to store chunk ${index} even after cleanup:`, retryError);
+              break;
+            }
+          } else {
+            console.error(`Failed to store chunk ${index}:`, chunkError);
+            break;
+          }
+        }
+      }
+
+      // Check if all chunks were stored
+      if (storedChunks < chunks.length) {
+        // Clean up partial storage
+        this.cleanupPartialChunks(route, key, storedChunks);
+        return false;
+      }
 
       console.log(
         `📦 Stored ${key} in ${chunks.length} chunks (${data.length} bytes)`,
