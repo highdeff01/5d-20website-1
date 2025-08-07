@@ -30,7 +30,7 @@ export const EnhancedCanvasMinimizer: React.FC<EnhancedCanvasMinimizerProps> = (
   useEffect(() => {
     initializeCanvasMinimizerSystem();
     addMinimizeButtonsToAllCanvases();
-    
+
     // Set up observers for new canvases
     const observer = new MutationObserver((mutations) => {
       mutations.forEach((mutation) => {
@@ -56,7 +56,7 @@ export const EnhancedCanvasMinimizer: React.FC<EnhancedCanvasMinimizerProps> = (
 
   const initializeCanvasMinimizerSystem = () => {
     console.log('🎨 Initializing Enhanced Canvas Minimizer System...');
-    
+
     // Create CSS for minimize buttons and animations
     const style = document.createElement('style');
     style.textContent = `
@@ -163,7 +163,7 @@ export const EnhancedCanvasMinimizer: React.FC<EnhancedCanvasMinimizerProps> = (
 
   const addMinimizeButtonsToAllCanvases = () => {
     console.log('📐 Adding minimize buttons to all canvases...');
-    
+
     const canvases = document.querySelectorAll('canvas');
     canvases.forEach(canvas => addMinimizeButtonToCanvas(canvas as HTMLCanvasElement));
   };
@@ -284,7 +284,7 @@ export const EnhancedCanvasMinimizer: React.FC<EnhancedCanvasMinimizerProps> = (
       // Restore
       container.classList.remove('minimized');
       removeMinimizedTab(canvasId);
-      
+
       // Restore position if it was moved
       if (state.originalPosition) {
         container.style.position = 'static';
@@ -344,7 +344,7 @@ export const EnhancedCanvasMinimizer: React.FC<EnhancedCanvasMinimizerProps> = (
     const onMouseDown = (e: MouseEvent) => {
       isDragging = true;
       container.classList.add('dragging');
-      
+
       startX = e.clientX;
       startY = e.clientY;
       initialX = container.offsetLeft;
@@ -352,17 +352,17 @@ export const EnhancedCanvasMinimizer: React.FC<EnhancedCanvasMinimizerProps> = (
 
       container.style.position = 'fixed';
       container.style.zIndex = '1001';
-      
+
       document.addEventListener('mousemove', onMouseMove);
       document.addEventListener('mouseup', onMouseUp);
     };
 
     const onMouseMove = (e: MouseEvent) => {
       if (!isDragging) return;
-      
+
       const deltaX = e.clientX - startX;
       const deltaY = e.clientY - startY;
-      
+
       container.style.left = `${initialX + deltaX}px`;
       container.style.top = `${initialY + deltaY}px`;
     };
@@ -370,16 +370,16 @@ export const EnhancedCanvasMinimizer: React.FC<EnhancedCanvasMinimizerProps> = (
     const onMouseUp = () => {
       isDragging = false;
       container.classList.remove('dragging');
-      
+
       document.removeEventListener('mousemove', onMouseMove);
       document.removeEventListener('mouseup', onMouseUp);
     };
 
     container.addEventListener('mousedown', onMouseDown);
-    
+
     // Show that it's movable
     container.style.cursor = 'move';
-    
+
     // Auto-disable after a few seconds
     setTimeout(() => {
       container.style.cursor = 'default';
@@ -396,7 +396,7 @@ export const EnhancedCanvasMinimizer: React.FC<EnhancedCanvasMinimizerProps> = (
       container.style.transition = 'all 0.5s ease';
       container.style.transform = 'scale(0) rotate(180deg)';
       container.style.opacity = '0';
-      
+
       setTimeout(() => {
         container.remove();
         removeMinimizedTab(canvasId);
@@ -411,7 +411,19 @@ export const EnhancedCanvasMinimizer: React.FC<EnhancedCanvasMinimizerProps> = (
 
   return (
     <div className="canvas-minimizer-system">
-      {/* This component automatically handles all canvases */}
+      <div className="fixed bottom-4 right-4 flex flex-col gap-2 z-50">
+        {Array.from(canvasStates.entries()).map(([canvasId, state]) => (
+          state.isMinimized && (
+            <button
+              key={canvasId}
+              onClick={() => toggleCanvasMinimize(canvasId)}
+              className="bg-gray-800 text-white px-3 py-2 rounded-lg text-sm hover:bg-gray-700 transition-colors"
+            >
+              📄 {canvasId.split('-')[0]}
+            </button>
+          )
+        ))}
+      </div>
     </div>
   );
 };
