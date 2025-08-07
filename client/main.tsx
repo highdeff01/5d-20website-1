@@ -147,6 +147,12 @@ import "./canvas-and-control-center-fixes.js";
 // Homepage and Database Fixes
 import "./homepage-and-database-fixes.js";
 
+// Interactive AI Control System
+import "./interactive-ai-control-system.js";
+
+// Enhanced Control Panel Fixes
+import "./enhanced-control-panel-fixes.js";
+
 // Auto-initialize services
 AdminAccountService; // This will create the head admin account
 LiveAIOfferMonitoring; // This will start the live monitoring
