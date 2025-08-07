@@ -224,13 +224,13 @@ async function fixExistingIssues() {
     console.log(`📍 Found ${controlCenters.length} control centers, hiding duplicates...`);
     controlCenters.forEach((element, index) => {
       if (index > 0) {
-        (element as HTMLElement).style.display = 'none';
+        element.style.display = 'none';
       }
     });
   }
 
   // Center the remaining control center
-  const remainingControlCenter = document.querySelector('[data-component*="control-center"]:not([style*="display: none"])') as HTMLElement;
+  const remainingControlCenter = document.querySelector('[data-component*="control-center"]:not([style*="display: none"])');
   if (remainingControlCenter) {
     remainingControlCenter.style.cssText += `
       position: fixed;
@@ -245,7 +245,7 @@ async function fixExistingIssues() {
   // Fix white/empty boxes
   const emptyBoxes = document.querySelectorAll('div:empty, .control-center:empty');
   emptyBoxes.forEach(box => {
-    (box as HTMLElement).style.display = 'none';
+    box.style.display = 'none';
   });
   
   if (emptyBoxes.length > 0) {
@@ -253,7 +253,7 @@ async function fixExistingIssues() {
   }
 
   // Fix 3D AI entity detection
-  const canvas3D = document.querySelector('[data-canvas-type="3d-entity-map"]') as HTMLCanvasElement;
+  const canvas3D = document.querySelector('[data-canvas-type="3d-entity-map"]');
   if (canvas3D) {
     console.log('🎯 Fixing 3D AI entity detection...');
     await fix3DEntityDetection(canvas3D);
@@ -331,7 +331,7 @@ async function fix3DEntityDetection(canvas) {
     // Draw status
     ctx.fillStyle = entity.active ? '#10b981' : '#ef4444';
     ctx.font = '8px Arial';
-    ctx.fillText(entity.active ? 'ACTIVE' : 'IDLE', entity.x, entity.y + 42);
+    ctx.fillText(entity.active ? 'DETECTED' : 'IDLE', entity.x, entity.y + 42);
   });
 
   // Update canvas data attributes
@@ -351,7 +351,7 @@ function setupContinuousMonitoring() {
       if (mutation.type === 'childList') {
         mutation.addedNodes.forEach((node) => {
           if (node.nodeType === Node.ELEMENT_NODE) {
-            const element = node as Element;
+            const element = node;
             const canvases = element.querySelectorAll('canvas');
             
             canvases.forEach(canvas => {
@@ -415,7 +415,7 @@ function performHealthCheck() {
   }
 
   // Check 3D entity detection
-  const canvas3D = document.querySelector('[data-canvas-type="3d-entity-map"]') as HTMLCanvasElement;
+  const canvas3D = document.querySelector('[data-canvas-type="3d-entity-map"]');
   if (canvas3D && canvas3D.dataset.entitiesDetected !== 'true') {
     issues.push('3D entity detection not working');
   }
@@ -434,7 +434,7 @@ async function fixCanvasErrors(parameters) {
 
   for (const canvas of canvases) {
     try {
-      const ctx = (canvas as HTMLCanvasElement).getContext('2d');
+      const ctx = canvas.getContext('2d');
       if (ctx) {
         // Fix negative radius errors
         const originalArc = ctx.arc;
@@ -479,7 +479,7 @@ async function organizeHomepage(parameters) {
   let hiddenCount = 0;
   controlCenters.forEach((element, index) => {
     if (index > 0) {
-      (element as HTMLElement).style.display = 'none';
+      element.style.display = 'none';
       hiddenCount++;
     }
   });
@@ -498,7 +498,7 @@ async function organizeHomepage(parameters) {
 async function detectAIEntities(parameters) {
   console.log('🤖 Detecting AI entities...');
   
-  const canvas3D = document.querySelector('[data-canvas-type="3d-entity-map"]') as HTMLCanvasElement;
+  const canvas3D = document.querySelector('[data-canvas-type="3d-entity-map"]');
   if (!canvas3D) {
     return {
       success: false,
