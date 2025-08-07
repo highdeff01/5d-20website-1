@@ -277,7 +277,27 @@ class UnlimitedDatabaseService {
       return true;
     } catch (error) {
       console.error(`❌ Chunking failed for ${key}:`, error);
+      // Try emergency cleanup
+      if (window.emergencyStorageManager && error.name === 'QuotaExceededError') {
+        window.emergencyStorageManager.forceCleanup();
+      }
       return false;
+    }
+  }
+
+  private cleanupPartialChunks(route: DatabaseRoute, key: string, storedCount: number): void {
+    try {
+      // Remove metadata
+      route.storage.removeItem(`${key}_metadata`);
+
+      // Remove any chunks that were stored
+      for (let i = 0; i < storedCount; i++) {
+        route.storage.removeItem(`${key}_chunk_${i}`);
+      }
+
+      console.log(`Cleaned up ${storedCount} partial chunks for ${key}`);
+    } catch (error) {
+      console.warn(`Error cleaning up partial chunks for ${key}:`, error);
     }
   }
 
