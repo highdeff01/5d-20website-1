@@ -156,6 +156,9 @@ import "./enhanced-control-panel-fixes.js";
 // Enhanced Systems Integration
 import "./enhanced-systems-integration.js";
 
+// Critical System Fixes
+import "./critical-system-fixes.js";
+
 // Auto-initialize services
 AdminAccountService; // This will create the head admin account
 LiveAIOfferMonitoring; // This will start the live monitoring
