@@ -21,10 +21,10 @@ class EmergencyStorageManager {
   initialize() {
     // Override localStorage setItem to catch quota errors
     this.setupQuotaErrorHandling();
-    
+
     // Start periodic cleanup
     this.startPeriodicCleanup();
-    
+
     // Monitor storage usage
     this.monitorStorageUsage();
   }
@@ -57,7 +57,7 @@ class EmergencyStorageManager {
 
     try {
       console.log('🧹 Starting emergency storage cleanup...');
-      
+
       // Strategy 1: Remove old chunks
       const cleaned1 = await this.removeOldChunks(storage);
       if (cleaned1 > 0) {
@@ -128,7 +128,7 @@ class EmergencyStorageManager {
   async removeOldChunks(storage) {
     let removed = 0;
     const cutoffTime = Date.now() - (24 * 60 * 60 * 1000); // 24 hours ago
-    
+
     for (let i = 0; i < storage.length; i++) {
       const key = storage.key(i);
       if (!key) continue;
@@ -166,7 +166,7 @@ class EmergencyStorageManager {
 
   async compressStorageData(storage) {
     let compressed = 0;
-    
+
     for (let i = 0; i < storage.length; i++) {
       const key = storage.key(i);
       if (!key || key.includes('_compressed')) continue;
@@ -193,7 +193,7 @@ class EmergencyStorageManager {
   async removeRedundantData(storage) {
     let removed = 0;
     const seen = new Set();
-    
+
     for (let i = 0; i < storage.length; i++) {
       const key = storage.key(i);
       if (!key) continue;
@@ -221,7 +221,7 @@ class EmergencyStorageManager {
   async clearTemporaryData(storage) {
     let cleared = 0;
     const tempPrefixes = ['temp_', 'cache_', 'tmp_', 'test_', 'debug_'];
-    
+
     for (let i = 0; i < storage.length; i++) {
       const key = storage.key(i);
       if (!key) continue;
@@ -262,7 +262,7 @@ class EmergencyStorageManager {
       window.memoryStorage = new Map();
     }
     window.memoryStorage.set(key, value);
-    
+
     // Notify user about memory storage
     if (window.systemValidator) {
       window.systemValidator.logWarning('Storage', `Data stored in memory: ${key}`);
@@ -273,9 +273,9 @@ class EmergencyStorageManager {
     if (!this.operationQueue) {
       this.operationQueue = [];
     }
-    
+
     this.operationQueue.push({ storage, key, value });
-    
+
     // Process queue when cleanup is done
     setTimeout(() => {
       if (!this.isCleanupInProgress && this.operationQueue.length > 0) {
@@ -296,7 +296,7 @@ class EmergencyStorageManager {
     if (this.isCleanupInProgress) return;
 
     console.log('🧹 Performing maintenance cleanup...');
-    
+
     const storageUsage = this.getStorageUsage();
     if (storageUsage > 0.8) { // If using more than 80% of storage
       await this.removeOldChunks(localStorage);
@@ -306,26 +306,63 @@ class EmergencyStorageManager {
 
   getStorageUsage() {
     try {
-      const test = 'a'.repeat(1024); // 1KB test string
       let used = 0;
-      
-      // Estimate used storage
-      for (let i = 0; i < localStorage.length; i++) {
-        const key = localStorage.key(i);
-        if (key) {
-          const value = localStorage.getItem(key);
-          if (value) {
-            used += key.length + value.length;
+
+      // Safely estimate used storage
+      try {
+        for (let i = 0; i < localStorage.length; i++) {
+          const key = localStorage.key(i);
+          if (key) {
+            try {
+              const value = localStorage.getItem(key);
+              if (value) {
+                used += key.length + value.length;
+              }
+            } catch (keyError) {
+              // Skip problematic keys
+              console.warn('Skipping problematic storage key:', key);
+            }
           }
         }
+      } catch (iterationError) {
+        console.warn('Error iterating localStorage:', iterationError);
+        return 0.3; // Conservative fallback
       }
-      
-      // Estimate total available storage (simplified)
-      const estimated = used / 1024; // KB
-      return Math.min(1, estimated / 5120); // Assume ~5MB limit
-      
+
+      // Use navigator.storage.estimate if available, with fallback
+      if ('storage' in navigator && 'estimate' in navigator.storage) {
+        try {
+          navigator.storage.estimate().then(estimate => {
+            if (estimate && estimate.usage && estimate.quota &&
+                isFinite(estimate.usage) && isFinite(estimate.quota) && estimate.quota > 0) {
+              const actualUsage = estimate.usage / estimate.quota;
+              if (isFinite(actualUsage) && actualUsage >= 0 && actualUsage <= 1) {
+                // Store for next time
+                this._lastKnownUsage = actualUsage;
+              }
+            }
+          }).catch(() => {
+            // Ignore promise rejections
+          });
+        } catch (error) {
+          // Ignore estimate errors
+        }
+      }
+
+      // Return last known usage or calculated estimate
+      if (this._lastKnownUsage && isFinite(this._lastKnownUsage)) {
+        return this._lastKnownUsage;
+      }
+
+      // Fallback calculation
+      const estimatedKB = used / 1024;
+      const usage = Math.min(1, estimatedKB / 5120); // Assume ~5MB limit
+
+      return isFinite(usage) ? usage : 0.3; // Safe fallback
+
     } catch (error) {
-      return 0.5; // Conservative estimate
+      console.warn('Storage usage calculation failed:', error);
+      return 0.3; // Conservative estimate
     }
   }
 
@@ -352,7 +389,7 @@ class EmergencyStorageManager {
   getCleanupReport() {
     const usage = this.getStorageUsage();
     const itemCount = localStorage.length;
-    
+
     return {
       storageUsage: `${(usage * 100).toFixed(1)}%`,
       itemCount,
@@ -390,23 +427,23 @@ function addEmergencyCleanupButton() {
   button.addEventListener('click', async () => {
     button.innerHTML = '🧹 Cleaning...';
     button.disabled = true;
-    
+
     try {
       await window.emergencyStorageManager.forceCleanup();
       const report = window.emergencyStorageManager.getCleanupReport();
-      
+
       button.innerHTML = '✅ Cleaned!';
       button.style.background = 'linear-gradient(135deg, #10b981 0%, #059669 100%)';
-      
+
       // Show report
       alert(`Cleanup completed!\nStorage usage: ${report.storageUsage}\nItems: ${report.itemCount}`);
-      
+
       setTimeout(() => {
         button.innerHTML = '🧹 Emergency Cleanup';
         button.style.background = 'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)';
         button.disabled = false;
       }, 3000);
-      
+
     } catch (error) {
       button.innerHTML = '❌ Error';
       button.disabled = false;
