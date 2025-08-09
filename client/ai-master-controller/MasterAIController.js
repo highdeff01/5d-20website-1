@@ -75,6 +75,61 @@ class MasterAIController {
     console.log('✅ Master AI Controller operational with all enhancements');
   }
 
+  startContinuousMonitoring() {
+    console.log('🔄 Starting continuous monitoring...');
+
+    // Monitor system health every 30 seconds
+    setInterval(() => {
+      this.updateSystemHealth();
+    }, 30000);
+
+    // Check AI performance every 60 seconds
+    setInterval(() => {
+      this.updatePerformanceMetrics();
+    }, 60000);
+
+    // Process improvement suggestions every 2 minutes
+    setInterval(() => {
+      this.performAutoImprovement();
+    }, 120000);
+
+    console.log('✅ Continuous monitoring started');
+  }
+
+  updateSystemHealth() {
+    // Update overall system health metrics
+    const systemHealth = this.calculateSystemHealth();
+    this.metrics.set('system_health', {
+      current: systemHealth,
+      trend: 'stable',
+      history: [...(this.metrics.get('system_health')?.history || []), systemHealth].slice(-10),
+      lastUpdate: Date.now()
+    });
+  }
+
+  performAutoImprovement() {
+    // Auto-improvement logic
+    const improvements = [];
+
+    // Check for recurring errors
+    const errorPatterns = Array.from(this.errorPatterns.entries())
+      .filter(([pattern, count]) => count >= 3);
+
+    errorPatterns.forEach(([pattern, count]) => {
+      if (!this.errorSolutions.has(pattern)) {
+        improvements.push(`Auto-generated solution for pattern: ${pattern}`);
+      }
+    });
+
+    if (improvements.length > 0) {
+      this.improvementLog.push(...improvements.map(improvement => ({
+        improvement,
+        timestamp: Date.now(),
+        type: 'auto'
+      })));
+    }
+  }
+
   initializeEnhancedServices() {
     console.log('🔧 Initializing enhanced services...');
 
