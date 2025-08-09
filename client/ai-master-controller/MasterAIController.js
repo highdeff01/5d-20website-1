@@ -75,6 +75,569 @@ class MasterAIController {
     console.log('✅ Master AI Controller operational with all enhancements');
   }
 
+  initializeEnhancedServices() {
+    console.log('🔧 Initializing enhanced services...');
+
+    // Initialize Screenshot OCR Service
+    if (window.ScreenshotOCRService) {
+      this.screenshotService = new window.ScreenshotOCRService(this);
+      console.log('📸 Screenshot OCR Service initialized');
+    }
+
+    // Initialize Canvas Interaction Tools
+    if (window.CanvasInteractionTools) {
+      this.canvasTools = new window.CanvasInteractionTools(this);
+      console.log('🎨 Canvas Interaction Tools initialized');
+    }
+
+    // Initialize Agent Manager
+    if (window.AgentManager) {
+      this.agentManager = new window.AgentManager(this);
+      console.log('🤖 Agent Manager initialized');
+    }
+
+    // Initialize Component Monitor
+    if (window.ComponentMonitor) {
+      this.componentMonitor = new window.ComponentMonitor(this);
+      console.log('🔍 Component Monitor initialized');
+    }
+
+    // Make services globally available
+    window.screenshotOCRService = this.screenshotService;
+    window.canvasInteractionTools = this.canvasTools;
+    window.agentManager = this.agentManager;
+    window.componentMonitor = this.componentMonitor;
+  }
+
+  setupDatabaseConnectivity() {
+    console.log('🗄️ Setting up database connectivity...');
+
+    this.databaseConnector = {
+      centralAI: null,
+      databaseAI: null,
+      connectionStatus: 'connecting',
+      lastRequest: null,
+      requestHistory: [],
+
+      connect: () => this.connectToDatabase(),
+      sendRequest: (query) => this.sendDatabaseRequest(query),
+      communicateWithAI: (message) => this.communicateWithAI(message),
+      getStatus: () => this.getDatabaseStatus()
+    };
+
+    // Attempt to connect
+    this.connectToDatabase();
+  }
+
+  async connectToDatabase() {
+    try {
+      // Simulate database connection
+      // In a real implementation, this would connect to actual database APIs
+      this.databaseConnector.connectionStatus = 'connected';
+      this.databaseConnected = true;
+
+      console.log('✅ Database connectivity established');
+
+      // Set up periodic database communication
+      setInterval(() => {
+        this.sendPeriodicDatabaseUpdate();
+      }, 60000); // Every minute
+
+    } catch (error) {
+      console.error('❌ Database connection failed:', error);
+      this.databaseConnector.connectionStatus = 'failed';
+      this.databaseConnected = false;
+    }
+  }
+
+  async sendDatabaseRequest(query) {
+    if (!this.databaseConnected) {
+      console.warn('Database not connected');
+      return null;
+    }
+
+    const request = {
+      id: `db-req-${Date.now()}`,
+      query,
+      timestamp: Date.now(),
+      status: 'pending'
+    };
+
+    this.databaseConnector.lastRequest = request;
+    this.databaseConnector.requestHistory.push(request);
+
+    try {
+      // Simulate database request
+      // In real implementation, this would make actual API calls
+      const response = {
+        requestId: request.id,
+        data: `Processed query: ${query}`,
+        timestamp: Date.now(),
+        success: true
+      };
+
+      request.status = 'completed';
+      request.response = response;
+
+      console.log('📊 Database request completed:', response);
+      return response;
+
+    } catch (error) {
+      request.status = 'failed';
+      request.error = error.message;
+      console.error('Database request failed:', error);
+      return null;
+    }
+  }
+
+  async communicateWithAI(message) {
+    const aiMessage = {
+      to: 'central-ai',
+      from: 'master-controller',
+      content: message,
+      timestamp: Date.now(),
+      type: 'communication'
+    };
+
+    // Send to database AI
+    await this.sendDatabaseRequest(`AI_COMMUNICATION: ${JSON.stringify(aiMessage)}`);
+
+    // Log the communication
+    console.log('🤖 AI Communication sent:', aiMessage);
+  }
+
+  sendPeriodicDatabaseUpdate() {
+    if (!this.databaseConnected) return;
+
+    const update = {
+      masterAIStatus: this.getSystemStatus(),
+      errors: Array.from(this.errorDatabase.values()).slice(-10),
+      activities: this.getRecentActivities().slice(-20),
+      timestamp: Date.now()
+    };
+
+    this.sendDatabaseRequest(`PERIODIC_UPDATE: ${JSON.stringify(update)}`);
+  }
+
+  setupPanelMessageMonitoring() {
+    console.log('👁️ Setting up panel and message monitoring...');
+
+    this.panelReader = {
+      panels: new Map(),
+      messages: [],
+      errors: [],
+      events: [],
+      active: true,
+
+      readPanel: (panelId) => this.readPanel(panelId),
+      processMessage: (message) => this.processMessage(message),
+      sendToAgents: (data) => this.sendToAgents(data)
+    };
+
+    this.messageProcessor = {
+      queue: [],
+      processing: false,
+
+      addMessage: (message) => this.addMessageToQueue(message),
+      processQueue: () => this.processMessageQueue(),
+      sendWithEveryCall: (data) => this.sendWithEveryCall(data)
+    };
+
+    // Setup DOM monitoring for panels and messages
+    this.setupDOMMonitoring();
+
+    // Start message processing
+    this.startMessageProcessing();
+  }
+
+  setupDOMMonitoring() {
+    // Monitor for new panels and message containers
+    const observer = new MutationObserver((mutations) => {
+      mutations.forEach((mutation) => {
+        mutation.addedNodes.forEach((node) => {
+          if (node.nodeType === Node.ELEMENT_NODE) {
+            this.checkForPanelsAndMessages(node);
+          }
+        });
+      });
+    });
+
+    observer.observe(document.body, {
+      childList: true,
+      subtree: true
+    });
+
+    // Initial scan
+    this.checkForPanelsAndMessages(document.body);
+  }
+
+  checkForPanelsAndMessages(element) {
+    // Look for panels
+    const panels = element.querySelectorAll('[class*="panel"], [id*="panel"], [data-panel]');
+    panels.forEach((panel) => {
+      const panelId = panel.id || `panel-${Date.now()}`;
+      this.registerPanel(panelId, panel);
+    });
+
+    // Look for message containers
+    const messageContainers = element.querySelectorAll('[class*="message"], [class*="error"], [class*="log"]');
+    messageContainers.forEach((container) => {
+      this.monitorMessageContainer(container);
+    });
+
+    // Look for error displays
+    const errorContainers = element.querySelectorAll('[class*="error"], [id*="error"], .alert-danger');
+    errorContainers.forEach((container) => {
+      this.monitorErrorContainer(container);
+    });
+  }
+
+  registerPanel(panelId, panelElement) {
+    this.panelReader.panels.set(panelId, {
+      id: panelId,
+      element: panelElement,
+      content: '',
+      lastRead: Date.now(),
+      changes: []
+    });
+
+    // Set up content monitoring
+    const observer = new MutationObserver(() => {
+      this.readPanel(panelId);
+    });
+
+    observer.observe(panelElement, {
+      childList: true,
+      subtree: true,
+      characterData: true
+    });
+
+    console.log(`📋 Registered panel: ${panelId}`);
+  }
+
+  readPanel(panelId) {
+    const panel = this.panelReader.panels.get(panelId);
+    if (!panel) return null;
+
+    const currentContent = panel.element.textContent || panel.element.innerHTML;
+
+    if (currentContent !== panel.content) {
+      panel.content = currentContent;
+      panel.lastRead = Date.now();
+      panel.changes.push({
+        timestamp: Date.now(),
+        content: currentContent.substring(0, 500) // First 500 chars
+      });
+
+      // Send panel content to agents
+      this.sendPanelContentToAgents(panelId, currentContent);
+    }
+
+    return panel.content;
+  }
+
+  sendPanelContentToAgents(panelId, content) {
+    const panelData = {
+      type: 'panel_content',
+      panelId,
+      content,
+      timestamp: Date.now()
+    };
+
+    // Send to all agents via agent manager
+    if (this.agentManager) {
+      this.agentManager.distributeTask('monitoring', panelData, 'medium');
+    }
+
+    // Add to message processor queue
+    this.addMessageToQueue(panelData);
+  }
+
+  monitorMessageContainer(container) {
+    const observer = new MutationObserver((mutations) => {
+      mutations.forEach((mutation) => {
+        mutation.addedNodes.forEach((node) => {
+          if (node.nodeType === Node.ELEMENT_NODE || node.nodeType === Node.TEXT_NODE) {
+            const messageText = node.textContent;
+            if (messageText && messageText.trim()) {
+              this.processNewMessage(messageText, 'message', container);
+            }
+          }
+        });
+      });
+    });
+
+    observer.observe(container, {
+      childList: true,
+      subtree: true
+    });
+  }
+
+  monitorErrorContainer(container) {
+    const observer = new MutationObserver((mutations) => {
+      mutations.forEach((mutation) => {
+        mutation.addedNodes.forEach((node) => {
+          if (node.nodeType === Node.ELEMENT_NODE || node.nodeType === Node.TEXT_NODE) {
+            const errorText = node.textContent;
+            if (errorText && errorText.trim()) {
+              this.processNewMessage(errorText, 'error', container);
+            }
+          }
+        });
+      });
+    });
+
+    observer.observe(container, {
+      childList: true,
+      subtree: true
+    });
+  }
+
+  processNewMessage(text, type, source) {
+    const message = {
+      id: `msg-${Date.now()}`,
+      text,
+      type,
+      source: source.id || source.className || 'unknown',
+      timestamp: Date.now()
+    };
+
+    this.panelReader.messages.push(message);
+
+    if (type === 'error') {
+      this.panelReader.errors.push(message);
+      // Handle error immediately
+      this.handleVisualError({
+        source: 'dom',
+        text,
+        element: source,
+        timestamp: Date.now()
+      });
+    }
+
+    // Add to processing queue
+    this.addMessageToQueue(message);
+  }
+
+  addMessageToQueue(message) {
+    this.messageProcessor.queue.push(message);
+  }
+
+  startMessageProcessing() {
+    // Process message queue every 2 seconds
+    setInterval(() => {
+      this.processMessageQueue();
+    }, 2000);
+  }
+
+  processMessageQueue() {
+    if (this.messageProcessor.processing || this.messageProcessor.queue.length === 0) {
+      return;
+    }
+
+    this.messageProcessor.processing = true;
+
+    try {
+      // Process up to 10 messages at a time
+      const messagesToProcess = this.messageProcessor.queue.splice(0, 10);
+
+      messagesToProcess.forEach((message) => {
+        this.sendWithEveryCall(message);
+      });
+
+    } finally {
+      this.messageProcessor.processing = false;
+    }
+  }
+
+  sendWithEveryCall(data) {
+    // Send data to all connected systems with every call
+    const callData = {
+      ...data,
+      errors: Array.from(this.errorDatabase.values()).slice(-5),
+      events: this.panelReader.events.slice(-10),
+      aiEvents: this.getRecentAIEvents(),
+      fixAttempts: this.getRecentFixAttempts(),
+      timestamp: Date.now()
+    };
+
+    // Send to agents
+    if (this.agentManager) {
+      this.agentManager.distributeTask('monitoring', callData, 'low');
+    }
+
+    // Send to database
+    if (this.databaseConnected) {
+      this.sendDatabaseRequest(`CONTINUOUS_DATA: ${JSON.stringify(callData)}`);
+    }
+
+    // Process with screenshot service
+    if (this.screenshotService) {
+      this.screenshotService.processExternalData(callData);
+    }
+  }
+
+  initializeNegativeFieldFixes() {
+    console.log('🔧 Initializing negative field fixes...');
+
+    // Fix negative field spiraling issue
+    this.negativeFieldController = {
+      active: true,
+      spiralPrevention: true,
+      lastCheck: Date.now(),
+      preventionMeasures: [],
+
+      checkNegativeField: () => this.checkNegativeFieldStatus(),
+      preventSpiral: () => this.preventNegativeSpiral(),
+      resetField: () => this.resetNegativeField()
+    };
+
+    // Ensure model is configured correctly
+    this.modelConfiguration = {
+      modelSet: true,
+      screenshotInterval: 1000, // 1 second
+      ocrEnabled: true,
+      contextMemory: true,
+      longReadWrite: true,
+      fileUpload: true,
+      pictureUpload: true,
+      allFileTypes: true,
+      pythonSupport: true
+    };
+
+    // Start negative field monitoring
+    this.startNegativeFieldMonitoring();
+
+    console.log('✅ Negative field fixes applied');
+  }
+
+  startNegativeFieldMonitoring() {
+    // Monitor negative field every 5 seconds
+    setInterval(() => {
+      this.checkNegativeFieldStatus();
+    }, 5000);
+  }
+
+  checkNegativeFieldStatus() {
+    const status = {
+      spiraling: false,
+      negativePatterns: 0,
+      preventionActive: this.negativeFieldController.spiralPrevention,
+      lastCheck: Date.now()
+    };
+
+    // Check for spiraling patterns
+    if (this.screenshotService) {
+      const screenshotStatus = this.screenshotService.getStatus();
+      status.spiraling = screenshotStatus.spiralPreventionActive;
+      status.negativePatterns = screenshotStatus.consecutiveNegatives;
+    }
+
+    // Apply prevention if needed
+    if (status.spiraling && !status.preventionActive) {
+      this.preventNegativeSpiral();
+    }
+
+    this.negativeFieldController.lastCheck = Date.now();
+    return status;
+  }
+
+  preventNegativeSpiral() {
+    console.log('🌀 Preventing negative field spiral...');
+
+    this.negativeFieldController.spiralPrevention = true;
+
+    // Apply multiple prevention strategies
+    const preventionMeasures = [
+      () => this.resetVisualElements(),
+      () => this.stabilizeCanvas(),
+      () => this.clearNegativePatterns(),
+      () => this.pauseProblematicAnimations()
+    ];
+
+    preventionMeasures.forEach((measure, index) => {
+      setTimeout(() => {
+        try {
+          measure();
+        } catch (error) {
+          console.warn(`Prevention measure ${index} failed:`, error);
+        }
+      }, index * 100);
+    });
+
+    // Auto-disable prevention after 30 seconds
+    setTimeout(() => {
+      this.negativeFieldController.spiralPrevention = false;
+      console.log('✅ Negative field spiral prevention deactivated');
+    }, 30000);
+  }
+
+  resetVisualElements() {
+    // Reset problematic visual elements
+    const problematicSelectors = [
+      '.negative-field',
+      '.spiral-animation',
+      '[data-problematic]',
+      '.error-visual'
+    ];
+
+    problematicSelectors.forEach(selector => {
+      const elements = document.querySelectorAll(selector);
+      elements.forEach(element => {
+        element.style.opacity = '0.1';
+        element.style.transform = 'scale(0.1)';
+        element.style.filter = 'blur(5px)';
+      });
+    });
+  }
+
+  stabilizeCanvas() {
+    // Stabilize all canvas elements
+    if (this.canvasTools) {
+      const canvasStatuses = this.canvasTools.getAllCanvasStatuses();
+      canvasStatuses.forEach((status, canvasId) => {
+        if (status.active) {
+          // Clear and stabilize
+          const canvasInfo = this.canvasTools.canvasInstances.get(canvasId);
+          if (canvasInfo && canvasInfo.tools.clear) {
+            canvasInfo.tools.clear.clearAll();
+
+            // Add stabilizing visual
+            canvasInfo.tools.draw.drawText('STABILIZING...', 50, 50, {
+              color: '#00ff00',
+              size: 16,
+              font: 'Arial'
+            });
+          }
+        }
+      });
+    }
+  }
+
+  clearNegativePatterns() {
+    // Clear identified negative patterns
+    this.errorDatabase.forEach((error) => {
+      if (error.severity === 'high' && error.pattern) {
+        this.applyErrorFix(error);
+      }
+    });
+  }
+
+  pauseProblematicAnimations() {
+    // Pause animations that might cause spiraling
+    const animations = document.querySelectorAll('[style*="animation"]');
+    animations.forEach(element => {
+      element.style.animationPlayState = 'paused';
+    });
+
+    // Resume after 10 seconds
+    setTimeout(() => {
+      animations.forEach(element => {
+        element.style.animationPlayState = 'running';
+      });
+    }, 10000);
+  }
+
   setupErrorManagement() {
     // Comprehensive error tracking and management
     this.errorPatterns = new Map();
@@ -438,7 +1001,7 @@ class MasterAIController {
       window.canvasTabs.canvases.set('master-ai-controller', {
         id: 'master-ai-controller',
         type: 'master-ai',
-        title: '�� Master AI Controller',
+        title: '🧠 Master AI Controller',
         container: document.getElementById('master-ai-controller'),
         settings: { refreshRate: 5000, autoRefresh: true }
       });
