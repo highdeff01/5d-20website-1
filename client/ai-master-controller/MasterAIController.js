@@ -1066,10 +1066,74 @@ class MasterAIController {
     const activeAIs = Array.from(this.aiAgents.values()).filter(ai => ai.status === 'active').length;
     const recentErrors = this.getRecentErrors();
     const improvementsToday = this.getImprovementsToday();
+    const systemStatus = this.getSystemStatus();
 
     return `
-      <h1 style="margin: 0 0 20px 0; color: #8b5cf6; font-size: 24px;">📊 Master AI Dashboard</h1>
+      <h1 style="margin: 0 0 20px 0; color: #8b5cf6; font-size: 24px;">📊 Enhanced Master AI Dashboard</h1>
 
+      <!-- Enhanced Status Grid -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; margin-bottom: 25px;">
+        <div style="background: rgba(16, 185, 129, 0.1); border: 1px solid #10b981; border-radius: 8px; padding: 14px;">
+          <h3 style="margin: 0 0 6px 0; color: #10b981; font-size: 14px;">🔧 Negative Field Status</h3>
+          <div style="font-size: 20px; font-weight: bold; color: #10b981;">${this.negativeFieldFixed ? 'FIXED' : 'ACTIVE'}</div>
+          <div style="font-size: 11px; color: #ccc;">Spiral prevention: ${this.negativeFieldController?.spiralPrevention ? 'ON' : 'OFF'}</div>
+        </div>
+
+        <div style="background: rgba(59, 130, 246, 0.1); border: 1px solid #3b82f6; border-radius: 8px; padding: 14px;">
+          <h3 style="margin: 0 0 6px 0; color: #3b82f6; font-size: 14px;">📸 Screenshot OCR</h3>
+          <div style="font-size: 20px; font-weight: bold; color: #3b82f6;">${this.screenshotOCRActive ? 'ACTIVE' : 'INACTIVE'}</div>
+          <div style="font-size: 11px; color: #ccc;">1s interval, OCR enabled</div>
+        </div>
+
+        <div style="background: rgba(139, 92, 246, 0.1); border: 1px solid #8b5cf6; border-radius: 8px; padding: 14px;">
+          <h3 style="margin: 0 0 6px 0; color: #8b5cf6; font-size: 14px;">🗄️ Database Connected</h3>
+          <div style="font-size: 20px; font-weight: bold; color: #8b5cf6;">${this.databaseConnected ? 'YES' : 'NO'}</div>
+          <div style="font-size: 11px; color: #ccc;">AI communication active</div>
+        </div>
+
+        <div style="background: rgba(245, 158, 11, 0.1); border: 1px solid #f59e0b; border-radius: 8px; padding: 14px;">
+          <h3 style="margin: 0 0 6px 0; color: #f59e0b; font-size: 14px;">🎨 Canvas Tools</h3>
+          <div style="font-size: 20px; font-weight: bold; color: #f59e0b;">${this.canvasTools ? this.canvasTools.canvasInstances.size : 0}</div>
+          <div style="font-size: 11px; color: #ccc;">Canvas instances detected</div>
+        </div>
+
+        <div style="background: rgba(16, 185, 129, 0.1); border: 1px solid #10b981; border-radius: 8px; padding: 14px;">
+          <h3 style="margin: 0 0 6px 0; color: #10b981; font-size: 14px;">🤖 Active Agents</h3>
+          <div style="font-size: 20px; font-weight: bold; color: #10b981;">${this.agentManager ? this.agentManager.agents.size : 0}</div>
+          <div style="font-size: 11px; color: #ccc;">Specialized AI agents</div>
+        </div>
+
+        <div style="background: rgba(239, 68, 68, 0.1); border: 1px solid #ef4444; border-radius: 8px; padding: 14px;">
+          <h3 style="margin: 0 0 6px 0; color: #ef4444; font-size: 14px;">📊 Components</h3>
+          <div style="font-size: 20px; font-weight: bold; color: #ef4444;">${this.componentMonitor ? this.componentMonitor.components.size : 0}</div>
+          <div style="font-size: 11px; color: #ccc;">Monitored components</div>
+        </div>
+      </div>
+
+      <!-- Feature Status Section -->
+      <div style="background: rgba(255, 255, 255, 0.05); border-radius: 8px; padding: 16px; margin-bottom: 20px;">
+        <h3 style="margin: 0 0 12px 0; color: #ffffff;">🚀 Enhanced Features Status</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px;">
+          <div style="display: flex; justify-content: space-between; padding: 6px 0;">
+            <span style="color: #ccc;">Context Memory:</span>
+            <span style="color: ${this.contextMemoryActive ? '#10b981' : '#ef4444'};">${this.contextMemoryActive ? '✅ Active' : '❌ Inactive'}</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; padding: 6px 0;">
+            <span style="color: #ccc;">File Upload (.py, all types):</span>
+            <span style="color: ${this.fileUploadSupported ? '#10b981' : '#ef4444'};">${this.fileUploadSupported ? '✅ Supported' : '❌ Limited'}</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; padding: 6px 0;">
+            <span style="color: #ccc;">Picture Upload:</span>
+            <span style="color: #10b981;">✅ Enabled</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; padding: 6px 0;">
+            <span style="color: #ccc;">Long Read/Write:</span>
+            <span style="color: #10b981;">✅ Enabled</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Traditional Metrics -->
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-bottom: 30px;">
         <div style="background: rgba(16, 185, 129, 0.1); border: 1px solid #10b981; border-radius: 8px; padding: 16px;">
           <h3 style="margin: 0 0 8px 0; color: #10b981;">System Health</h3>
@@ -1078,9 +1142,9 @@ class MasterAIController {
         </div>
 
         <div style="background: rgba(59, 130, 246, 0.1); border: 1px solid #3b82f6; border-radius: 8px; padding: 16px;">
-          <h3 style="margin: 0 0 8px 0; color: #3b82f6;">Active AI Agents</h3>
+          <h3 style="margin: 0 0 8px 0; color: #3b82f6;">AI Systems</h3>
           <div style="font-size: 28px; font-weight: bold; color: #3b82f6;">${activeAIs}/${this.aiAgents.size}</div>
-          <div style="font-size: 12px; color: #ccc;">AI systems online</div>
+          <div style="font-size: 12px; color: #ccc;">Systems online</div>
         </div>
 
         <div style="background: rgba(239, 68, 68, 0.1); border: 1px solid #ef4444; border-radius: 8px; padding: 16px;">
