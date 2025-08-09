@@ -159,6 +159,9 @@ import "./ai-status-activity-tracker.js";
 // AI Assistant Messenger
 import "./ai-assistant-messenger.js";
 
+// Quick Actions System
+import "./quick-actions-system.js";
+
 // Notification System and AI Entity Fixes
 import "./notification-and-ai-fixes.js";
 
