@@ -28,6 +28,14 @@ class MasterAIController {
     this.panelReader = null;
     this.messageProcessor = null;
 
+    // Additional new services
+    this.codeUploadManager = null;
+    this.enhancedCanvasViewer = null;
+    this.agentBehaviorMonitor = null;
+    this.codingWorkspace = null;
+    this.dataflowViewer = null;
+    this.overviewCanvas = null;
+
     // Enhanced capabilities
     this.negativeFieldFixed = true;
     this.modelConfigured = true;
@@ -2614,7 +2622,7 @@ class MasterAIController {
   }
 
   runDiagnostics() {
-    console.log('🔍 Running system diagnostics');
+    console.log('�� Running system diagnostics');
     if (this.componentMonitor) {
       this.componentMonitor.pingAllComponents();
     }
