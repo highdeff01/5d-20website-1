@@ -16,23 +16,23 @@ class CanvasMetricsSystem {
 
   initialize() {
     console.log('🚀 Initializing Canvas Metrics System...');
-    
+
     // Setup metrics for different canvas types
     this.setupBehaviorAnalystMetrics();
     this.setupNavigationInspectorMetrics();
     this.setupDataPacketSystem();
     this.setupMetricsDisplay();
-    
+
     console.log('✅ Canvas Metrics System operational');
   }
 
   setupBehaviorAnalystMetrics() {
     const behaviorCanvas = document.querySelector('[data-canvas-type="behavior-analyst"], #behavior-analyst-canvas') ||
                           document.querySelector('canvas[id*="behavior"]');
-    
+
     if (behaviorCanvas) {
       console.log('📊 Setting up Behavior Analyst metrics...');
-      
+
       const metrics = {
         canvasId: behaviorCanvas.id || 'behavior-analyst',
         type: 'behavior-analyst',
@@ -52,7 +52,7 @@ class CanvasMetricsSystem {
           behaviorPatterns: []
         }
       };
-      
+
       this.metrics.set('behavior-analyst', metrics);
       this.startBehaviorTracking(behaviorCanvas, metrics);
     }
@@ -61,10 +61,10 @@ class CanvasMetricsSystem {
   setupNavigationInspectorMetrics() {
     const navCanvas = document.querySelector('[data-canvas-type="navigation-inspector"], #navigation-inspector-canvas') ||
                      document.querySelector('canvas[id*="navigation"]');
-    
+
     if (navCanvas) {
       console.log('🧭 Setting up Navigation Inspector metrics...');
-      
+
       const metrics = {
         canvasId: navCanvas.id || 'navigation-inspector',
         type: 'navigation-inspector',
@@ -85,7 +85,7 @@ class CanvasMetricsSystem {
           navigationPatterns: []
         }
       };
-      
+
       this.metrics.set('navigation-inspector', metrics);
       this.startNavigationTracking(navCanvas, metrics);
     }
@@ -99,31 +99,73 @@ class CanvasMetricsSystem {
       interaction: this.generateInteractionPackets.bind(this),
       performance: this.generatePerformancePackets.bind(this)
     };
-    
+
     // Start packet generation
     setInterval(() => {
       this.generateAllPackets();
     }, 2000); // Generate new packets every 2 seconds
   }
 
+  generateInteractionPackets() {
+    // Generate interaction-based packets
+    const interactionEvents = [
+      'FORM_SUBMIT', 'DROPDOWN_SELECT', 'CHECKBOX_TOGGLE',
+      'RADIO_SELECT', 'INPUT_FOCUS', 'TEXTAREA_EDIT'
+    ];
+
+    const event = interactionEvents[Math.floor(Math.random() * interactionEvents.length)];
+
+    // Simulate interaction packet data
+    const packet = {
+      name: event,
+      size: this.generateRealisticSize('2.5KB'),
+      frequency: ['Low', 'Medium', 'High'][Math.floor(Math.random() * 3)],
+      timestamp: new Date(),
+      color: '#ff9ff3'
+    };
+
+    console.log(`🖱️ Generated interaction packet: ${packet.name}`);
+  }
+
+  generatePerformancePackets() {
+    // Generate performance monitoring packets
+    const performanceEvents = [
+      'CPU_USAGE_SAMPLE', 'MEMORY_ALLOCATION', 'RENDER_TIME_MEASURE',
+      'NETWORK_LATENCY', 'CACHE_HIT_RATE', 'FPS_MEASUREMENT'
+    ];
+
+    const event = performanceEvents[Math.floor(Math.random() * performanceEvents.length)];
+
+    // Simulate performance packet data
+    const packet = {
+      name: event,
+      size: this.generateRealisticSize('1.8KB'),
+      frequency: ['Medium', 'High', 'Very High'][Math.floor(Math.random() * 3)],
+      timestamp: new Date(),
+      color: '#54a0ff'
+    };
+
+    console.log(`⚡ Generated performance packet: ${packet.name}`);
+  }
+
   generateBehaviorPackets() {
     const behaviorMetrics = this.metrics.get('behavior-analyst');
     if (!behaviorMetrics) return;
-    
+
     // Simulate real user behavior events
     const events = [
-      'USER_CLICK_EVENT', 'MOUSE_MOVEMENT', 'SCROLL_BEHAVIOR', 
+      'USER_CLICK_EVENT', 'MOUSE_MOVEMENT', 'SCROLL_BEHAVIOR',
       'KEY_PRESS_PATTERN', 'FOCUS_CHANGE', 'FORM_INTERACTION'
     ];
-    
+
     const event = events[Math.floor(Math.random() * events.length)];
     const packet = behaviorMetrics.packets.find(p => p.name === event);
-    
+
     if (packet) {
       // Update packet timestamp and simulate size variation
       packet.timestamp = new Date();
       packet.size = this.generateRealisticSize(packet.size);
-      
+
       // Update analytics
       behaviorMetrics.analytics.totalEvents++;
       behaviorMetrics.analytics.averageResponseTime = Math.floor(Math.random() * 500) + 100;
@@ -134,19 +176,19 @@ class CanvasMetricsSystem {
   generateNavigationPackets() {
     const navMetrics = this.metrics.get('navigation-inspector');
     if (!navMetrics) return;
-    
+
     const events = [
-      'ROUTE_CHANGE', 'PAGE_LOAD_EVENT', 'LINK_HOVER', 
+      'ROUTE_CHANGE', 'PAGE_LOAD_EVENT', 'LINK_HOVER',
       'SEARCH_QUERY', 'TAB_SWITCH', 'BREADCRUMB_CLICK'
     ];
-    
+
     const event = events[Math.floor(Math.random() * events.length)];
     const packet = navMetrics.packets.find(p => p.name === event);
-    
+
     if (packet) {
       packet.timestamp = new Date();
       packet.size = this.generateRealisticSize(packet.size);
-      
+
       // Update analytics
       navMetrics.analytics.totalNavigations++;
       navMetrics.analytics.averageLoadTime = Math.floor(Math.random() * 2000) + 500;
@@ -158,14 +200,14 @@ class CanvasMetricsSystem {
     // Extract numeric value and unit
     const match = baseSize.match(/^(\d+\.?\d*)(\w+)$/);
     if (!match) return baseSize;
-    
+
     const [, value, unit] = match;
     const numValue = parseFloat(value);
-    
+
     // Add ±20% variation
     const variation = 1 + (Math.random() - 0.5) * 0.4;
     const newValue = (numValue * variation).toFixed(1);
-    
+
     return `${newValue}${unit}`;
   }
 
@@ -179,31 +221,31 @@ class CanvasMetricsSystem {
 
   startBehaviorTracking(canvas, metrics) {
     if (!canvas.getContext) return;
-    
+
     const ctx = canvas.getContext('2d');
     const originalWidth = canvas.width;
     const originalHeight = canvas.height;
-    
+
     const renderBehaviorMetrics = () => {
       // Don't clear the entire canvas, just update metrics area
       this.renderMetricsOverlay(ctx, metrics, originalWidth, originalHeight);
     };
-    
+
     // Render metrics every 1.5 seconds
     setInterval(renderBehaviorMetrics, 1500);
   }
 
   startNavigationTracking(canvas, metrics) {
     if (!canvas.getContext) return;
-    
+
     const ctx = canvas.getContext('2d');
     const originalWidth = canvas.width;
     const originalHeight = canvas.height;
-    
+
     const renderNavigationMetrics = () => {
       this.renderMetricsOverlay(ctx, metrics, originalWidth, originalHeight);
     };
-    
+
     // Render metrics every 1.5 seconds
     setInterval(renderNavigationMetrics, 1500);
   }
@@ -211,66 +253,66 @@ class CanvasMetricsSystem {
   renderMetricsOverlay(ctx, metrics, width, height) {
     // Save context state
     ctx.save();
-    
+
     try {
       // Create metrics overlay area
       const overlayHeight = 150;
       const overlayY = height - overlayHeight;
-      
+
       // Clear metrics area
       ctx.fillStyle = 'rgba(0, 0, 0, 0.8)';
       ctx.fillRect(0, overlayY, width, overlayHeight);
-      
+
       // Render header
       ctx.fillStyle = '#ffffff';
       ctx.font = 'bold 14px Arial';
       ctx.fillText(`📊 ${metrics.type.toUpperCase()} METRICS`, 10, overlayY + 20);
-      
+
       // Render timestamp
       ctx.font = '10px Arial';
       ctx.fillStyle = '#cccccc';
       ctx.fillText(`Last Update: ${new Date().toLocaleTimeString()}`, 10, overlayY + 35);
-      
+
       // Render data packets
       let x = 10;
       let y = overlayY + 55;
-      
+
       ctx.font = '9px Arial';
       metrics.packets.slice(0, 4).forEach((packet, index) => {
         // Packet indicator
         ctx.fillStyle = packet.color;
         ctx.fillRect(x, y, 8, 8);
-        
+
         // Packet info
         ctx.fillStyle = '#ffffff';
         ctx.fillText(`${packet.name}`, x + 12, y + 7);
-        
+
         ctx.fillStyle = '#aaaaaa';
         ctx.fillText(`${packet.size} | ${packet.frequency}`, x + 12, y + 18);
-        
+
         ctx.fillStyle = '#888888';
         ctx.fillText(`${packet.timestamp.toLocaleTimeString()}`, x + 12, y + 29);
-        
+
         x += 180;
         if (x > width - 180) {
           x = 10;
           y += 40;
         }
       });
-      
+
       // Render analytics summary
       if (metrics.analytics) {
         ctx.fillStyle = '#ffff88';
         ctx.font = '10px Arial';
         const analyticsY = overlayY + 115;
-        
+
         if (metrics.type === 'behavior-analyst') {
           ctx.fillText(`Events: ${metrics.analytics.totalEvents} | Engagement: ${metrics.analytics.userEngagement.toFixed(1)}% | Response: ${metrics.analytics.averageResponseTime}ms`, 10, analyticsY);
         } else if (metrics.type === 'navigation-inspector') {
           ctx.fillText(`Navigations: ${metrics.analytics.totalNavigations} | Load Time: ${metrics.analytics.averageLoadTime}ms | Bounce: ${metrics.analytics.bounceRate.toFixed(1)}%`, 10, analyticsY);
         }
       }
-      
+
     } catch (error) {
       console.warn('Error rendering metrics overlay:', error);
     } finally {
@@ -282,7 +324,7 @@ class CanvasMetricsSystem {
   setupMetricsDisplay() {
     // Create floating metrics display
     this.createFloatingMetricsDisplay();
-    
+
     // Setup capture and manipulation features
     this.setupDataCaptureFeatures();
     this.setupManipulationSettings();
@@ -307,24 +349,24 @@ class CanvasMetricsSystem {
       overflow-y: auto;
       backdrop-filter: blur(10px);
     `;
-    
+
     display.innerHTML = `
       <div style="font-weight: bold; margin-bottom: 8px;">📊 Live Canvas Metrics</div>
       <div id="metrics-content"></div>
       <div style="margin-top: 8px; padding-top: 8px; border-top: 1px solid #333;">
-        <button onclick="window.canvasMetrics.toggleCapture()" 
+        <button onclick="window.canvasMetrics.toggleCapture()"
                 style="background: #3b82f6; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; margin-right: 8px;">
           📸 Capture
         </button>
-        <button onclick="window.canvasMetrics.toggleSettings()" 
+        <button onclick="window.canvasMetrics.toggleSettings()"
                 style="background: #8b5cf6; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer;">
           ⚙️ Settings
         </button>
       </div>
     `;
-    
+
     document.body.appendChild(display);
-    
+
     // Update content every 2 seconds
     setInterval(() => {
       this.updateMetricsDisplay();
@@ -334,9 +376,9 @@ class CanvasMetricsSystem {
   updateMetricsDisplay() {
     const content = document.getElementById('metrics-content');
     if (!content) return;
-    
+
     let html = '';
-    
+
     this.metrics.forEach((metrics, key) => {
       html += `
         <div style="margin-bottom: 12px; padding: 8px; background: rgba(255,255,255,0.1); border-radius: 4px;">
@@ -349,7 +391,7 @@ class CanvasMetricsSystem {
           </div>
           ${metrics.analytics ? `
             <div style="margin-top: 4px; font-size: 10px; color: #aaa;">
-              ${metrics.type === 'behavior-analyst' ? 
+              ${metrics.type === 'behavior-analyst' ?
                 `Events: ${metrics.analytics.totalEvents} | Engagement: ${metrics.analytics.userEngagement.toFixed(1)}%` :
                 `Navigations: ${metrics.analytics.totalNavigations} | Load: ${metrics.analytics.averageLoadTime}ms`
               }
@@ -358,7 +400,7 @@ class CanvasMetricsSystem {
         </div>
       `;
     });
-    
+
     content.innerHTML = html || '<div style="color: #888;">No metrics available</div>';
   }
 
@@ -385,7 +427,7 @@ class CanvasMetricsSystem {
 
   toggleCapture() {
     this.captureSettings.enabled = !this.captureSettings.enabled;
-    
+
     if (this.captureSettings.enabled) {
       console.log('📸 Started metrics capture');
       this.startCapture();
@@ -402,18 +444,18 @@ class CanvasMetricsSystem {
         metrics: Object.fromEntries(this.metrics),
         settings: this.manipulationSettings
       };
-      
+
       // Store capture data
       const captures = JSON.parse(localStorage.getItem('canvas-metrics-captures') || '[]');
       captures.push(captureData);
-      
+
       // Keep only last 50 captures
       if (captures.length > 50) {
         captures.shift();
       }
-      
+
       localStorage.setItem('canvas-metrics-captures', JSON.stringify(captures));
-      
+
     }, this.captureSettings.interval);
   }
 
@@ -433,7 +475,7 @@ class CanvasMetricsSystem {
     // Remove existing modal
     const existing = document.getElementById('canvas-metrics-settings');
     if (existing) existing.remove();
-    
+
     const modal = document.createElement('div');
     modal.id = 'canvas-metrics-settings';
     modal.style.cssText = `
@@ -448,61 +490,61 @@ class CanvasMetricsSystem {
       justify-content: center;
       z-index: 10000;
     `;
-    
+
     modal.innerHTML = `
       <div style="background: white; border-radius: 12px; padding: 24px; max-width: 500px; width: 90%;">
         <h2 style="margin: 0 0 20px 0;">⚙️ Canvas Metrics Settings</h2>
-        
+
         <div style="margin-bottom: 16px;">
           <label style="display: block; margin-bottom: 4px;">Packet Frequency</label>
-          <input type="range" min="0.1" max="3" step="0.1" value="${this.manipulationSettings.packetFrequency}" 
+          <input type="range" min="0.1" max="3" step="0.1" value="${this.manipulationSettings.packetFrequency}"
                  onchange="window.canvasMetrics.updateSetting('packetFrequency', this.value)" style="width: 100%;">
         </div>
-        
+
         <div style="margin-bottom: 16px;">
           <label style="display: block; margin-bottom: 4px;">Size Variation</label>
-          <input type="range" min="0" max="1" step="0.05" value="${this.manipulationSettings.sizeVariation}" 
+          <input type="range" min="0" max="1" step="0.05" value="${this.manipulationSettings.sizeVariation}"
                  onchange="window.canvasMetrics.updateSetting('sizeVariation', this.value)" style="width: 100%;">
         </div>
-        
+
         <div style="margin-bottom: 16px;">
           <label style="display: block; margin-bottom: 4px;">Animation Speed</label>
-          <input type="range" min="0.1" max="3" step="0.1" value="${this.manipulationSettings.animationSpeed}" 
+          <input type="range" min="0.1" max="3" step="0.1" value="${this.manipulationSettings.animationSpeed}"
                  onchange="window.canvasMetrics.updateSetting('animationSpeed', this.value)" style="width: 100%;">
         </div>
-        
+
         <div style="margin-bottom: 16px;">
           <label style="display: flex; align-items: center;">
-            <input type="checkbox" ${this.manipulationSettings.showLabels ? 'checked' : ''} 
+            <input type="checkbox" ${this.manipulationSettings.showLabels ? 'checked' : ''}
                    onchange="window.canvasMetrics.updateSetting('showLabels', this.checked)">
             <span style="margin-left: 8px;">Show Labels</span>
           </label>
         </div>
-        
+
         <div style="margin-bottom: 16px;">
           <label style="display: flex; align-items: center;">
-            <input type="checkbox" ${this.manipulationSettings.showTimestamps ? 'checked' : ''} 
+            <input type="checkbox" ${this.manipulationSettings.showTimestamps ? 'checked' : ''}
                    onchange="window.canvasMetrics.updateSetting('showTimestamps', this.checked)">
             <span style="margin-left: 8px;">Show Timestamps</span>
           </label>
         </div>
-        
+
         <div style="text-align: center; margin-top: 20px;">
-          <button onclick="this.closest('#canvas-metrics-settings').remove()" 
+          <button onclick="this.closest('#canvas-metrics-settings').remove()"
                   style="background: #3b82f6; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer;">
             Close
           </button>
         </div>
       </div>
     `;
-    
+
     document.body.appendChild(modal);
   }
 
   updateSetting(setting, value) {
     this.manipulationSettings[setting] = value;
     console.log(`⚙️ Updated ${setting} to ${value}`);
-    
+
     // Apply setting changes
     this.applySettingChange(setting, value);
   }
