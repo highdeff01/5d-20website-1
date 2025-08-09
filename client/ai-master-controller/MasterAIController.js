@@ -1232,6 +1232,16 @@ class MasterAIController {
         return this.createSystemBuilderContent();
       case 'metrics':
         return this.createMetricsContent();
+      case 'code-workspace':
+        return this.createCodeWorkspaceContent();
+      case 'canvas-viewer':
+        return this.createCanvasViewerContent();
+      case 'agent-behavior':
+        return this.createAgentBehaviorContent();
+      case 'dataflow-viewer':
+        return this.createDataflowViewerContent();
+      case 'overview-canvas':
+        return this.createOverviewCanvasContent();
       default:
         return '<div>Section not found</div>';
     }
