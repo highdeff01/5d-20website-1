@@ -1074,7 +1074,7 @@ class MasterAIController {
       <!-- Enhanced Status Grid -->
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; margin-bottom: 25px;">
         <div style="background: rgba(16, 185, 129, 0.1); border: 1px solid #10b981; border-radius: 8px; padding: 14px;">
-          <h3 style="margin: 0 0 6px 0; color: #10b981; font-size: 14px;">��� Negative Field Status</h3>
+          <h3 style="margin: 0 0 6px 0; color: #10b981; font-size: 14px;">🔧 Negative Field Status</h3>
           <div style="font-size: 20px; font-weight: bold; color: #10b981;">${this.negativeFieldFixed ? 'FIXED' : 'ACTIVE'}</div>
           <div style="font-size: 11px; color: #ccc;">Spiral prevention: ${this.negativeFieldController?.spiralPrevention ? 'ON' : 'OFF'}</div>
         </div>
@@ -2498,6 +2498,251 @@ class MasterAIController {
     if (this.agentManager) {
       this.agentManager.distributeTask('strategy', { type: 'new_feature', timestamp: Date.now() }, 'medium');
     }
+  }
+
+  // Component messaging and interaction methods
+  sendComponentMessage(componentAgentId, message) {
+    if (!this.agentManager || !message.trim()) return false;
+
+    const messageData = {
+      content: message,
+      from: 'user',
+      type: 'instruction',
+      priority: 'normal',
+      timestamp: Date.now()
+    };
+
+    const success = this.agentManager.receiveComponentMessage(componentAgentId, messageData);
+
+    if (success) {
+      console.log(`💌 Message sent to ${componentAgentId}: ${message}`);
+      // Refresh the UI to show the new message
+      this.showSection('ai-management');
+    }
+
+    return success;
+  }
+
+  encourageComponent(componentAgentId) {
+    const encouragementMessages = [
+      "Keep up the excellent work! You're making great progress.",
+      "Your recent improvements are impressive. Continue with your current strategy.",
+      "Excellent problem-solving approach. Push forward to completion.",
+      "Your efficiency is outstanding. Maintain this momentum.",
+      "Great job on the recent fixes. Continue improving the system.",
+      "Your analysis is spot-on. Complete the current goals."
+    ];
+
+    const randomMessage = encouragementMessages[Math.floor(Math.random() * encouragementMessages.length)];
+
+    return this.sendComponentMessage(componentAgentId, `🎯 ENCOURAGEMENT: ${randomMessage}`);
+  }
+
+  requestStrategy(componentAgentId) {
+    const strategyRequests = [
+      "Please develop a new strategy to complete your current goals more efficiently.",
+      "Analyze your recent performance and suggest improvements for better results.",
+      "What additional resources or approaches would help you achieve better outcomes?",
+      "Please outline your next steps and any obstacles you're encountering.",
+      "Develop an alternative approach for your current tasks.",
+      "What new strategies can you implement to improve system performance?"
+    ];
+
+    const randomRequest = strategyRequests[Math.floor(Math.random() * strategyRequests.length)];
+
+    return this.sendComponentMessage(componentAgentId, `📋 STRATEGY REQUEST: ${randomRequest}`);
+  }
+
+  assignTaskToAgent(agentId, taskType, taskData) {
+    if (!this.agentManager || !taskType) return false;
+
+    try {
+      let parsedData = taskData;
+      if (typeof taskData === 'string') {
+        try {
+          parsedData = JSON.parse(taskData);
+        } catch {
+          parsedData = { description: taskData };
+        }
+      }
+
+      const taskId = this.agentManager.assignTaskToAgent(agentId, taskType, parsedData, 'medium');
+
+      if (taskId) {
+        console.log(`📋 Task ${taskId} assigned to agent ${agentId}`);
+        alert(`Task assigned successfully! Task ID: ${taskId}`);
+        this.showSection('ai-management');
+        return true;
+      } else {
+        alert('Failed to assign task to agent.');
+        return false;
+      }
+    } catch (error) {
+      console.error('Error assigning task:', error);
+      alert('Error assigning task: ' + error.message);
+      return false;
+    }
+  }
+
+  inspectAgent(agentId) {
+    if (!this.agentManager) return;
+
+    const agentStatus = this.agentManager.getAgentStatus(agentId);
+    if (!agentStatus) {
+      alert('Agent not found!');
+      return;
+    }
+
+    const inspection = `
+Agent: ${agentStatus.name}
+ID: ${agentStatus.id}
+Status: ${agentStatus.status}
+Specialization: ${agentStatus.specialization}
+Current Tasks: ${agentStatus.currentTasks}
+Completed Tasks: ${agentStatus.completedTasks}
+Performance: ${JSON.stringify(agentStatus.performance, null, 2)}
+Health: ${JSON.stringify(agentStatus.health, null, 2)}
+Last Active: ${new Date(agentStatus.lastActive).toLocaleString()}
+    `;
+
+    alert(inspection);
+  }
+
+  pingAllComponents() {
+    if (!this.componentMonitor) {
+      alert('Component Monitor not available!');
+      return;
+    }
+
+    console.log('📡 Pinging all components...');
+    this.componentMonitor.pingAllComponents();
+
+    setTimeout(() => {
+      const overview = this.componentMonitor.getSystemOverview();
+      const message = `
+Ping Results:
+Components: ${overview.components.active}/${overview.components.total} active
+Critical Systems: ${overview.components.criticalActive}/${overview.components.critical} active
+Overall Health: ${overview.health.overall.toFixed(1)}%
+Recent Alerts: ${overview.alerts.recent}
+      `;
+      alert(message);
+    }, 2000);
+  }
+
+  inspectAI(aiId) {
+    const ai = this.aiAgents.get(aiId);
+    if (!ai) {
+      alert('AI system not found!');
+      return;
+    }
+
+    const inspection = `
+AI System: ${aiId}
+Status: ${ai.status}
+Performance:
+  - Accuracy: ${ai.performance.accuracy}%
+  - Efficiency: ${ai.performance.efficiency}%
+  - Responsiveness: ${ai.performance.responsiveness}%
+Tasks: ${ai.tasks.length}
+Errors: ${ai.errors.length}
+Last Update: ${new Date(ai.lastUpdate).toLocaleString()}
+    `;
+
+    alert(inspection);
+  }
+
+  optimizeAI(aiId) {
+    const ai = this.aiAgents.get(aiId);
+    if (!ai) {
+      alert('AI system not found!');
+      return;
+    }
+
+    // Simulate optimization
+    ai.performance.accuracy = Math.min(100, ai.performance.accuracy + Math.random() * 5);
+    ai.performance.efficiency = Math.min(100, ai.performance.efficiency + Math.random() * 5);
+    ai.performance.responsiveness = Math.min(100, ai.performance.responsiveness + Math.random() * 5);
+    ai.lastUpdate = Date.now();
+
+    console.log(`⚡ Optimized AI system: ${aiId}`);
+    alert(`AI system ${aiId} has been optimized!`);
+
+    // Refresh the display
+    this.showSection('ai-management');
+  }
+
+  rerouteAI(aiId) {
+    const ai = this.aiAgents.get(aiId);
+    if (!ai) {
+      alert('AI system not found!');
+      return;
+    }
+
+    // Simulate rerouting
+    ai.status = ai.status === 'active' ? 'rerouting' : 'active';
+    ai.lastUpdate = Date.now();
+
+    console.log(`🔄 Rerouted AI system: ${aiId}`);
+    alert(`AI system ${aiId} has been rerouted!`);
+
+    // Restore status after a delay
+    setTimeout(() => {
+      ai.status = 'active';
+      this.showSection('ai-management');
+    }, 2000);
+  }
+
+  restartAllAIs() {
+    console.log('🔄 Restarting all AI systems...');
+
+    this.aiAgents.forEach((ai, id) => {
+      ai.status = 'restarting';
+      ai.lastUpdate = Date.now();
+
+      // Restore after delay
+      setTimeout(() => {
+        ai.status = 'active';
+        ai.performance.accuracy = Math.min(100, ai.performance.accuracy + Math.random() * 2);
+        ai.performance.efficiency = Math.min(100, ai.performance.efficiency + Math.random() * 2);
+        ai.performance.responsiveness = Math.min(100, ai.performance.responsiveness + Math.random() * 2);
+      }, Math.random() * 3000 + 1000);
+    });
+
+    alert('All AI systems are restarting...');
+
+    // Refresh display after restart
+    setTimeout(() => {
+      this.showSection('ai-management');
+    }, 4000);
+  }
+
+  createNewAI() {
+    const aiTypes = ['analyzer', 'optimizer', 'fixer', 'monitor', 'coordinator'];
+    const randomType = aiTypes[Math.floor(Math.random() * aiTypes.length)];
+    const aiId = `ai-${randomType}-${Date.now()}`;
+
+    const newAI = {
+      id: aiId,
+      status: 'active',
+      performance: {
+        accuracy: 75 + Math.random() * 20,
+        efficiency: 70 + Math.random() * 25,
+        responsiveness: 80 + Math.random() * 15
+      },
+      tasks: [],
+      errors: [],
+      improvements: [],
+      lastUpdate: Date.now()
+    };
+
+    this.aiAgents.set(aiId, newAI);
+
+    console.log(`➕ Created new AI: ${aiId}`);
+    alert(`New AI system created: ${aiId}`);
+
+    // Refresh the display
+    this.showSection('ai-management');
   }
 }
 
