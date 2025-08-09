@@ -162,6 +162,11 @@ import "./ai-assistant-messenger.js";
 // Quick Actions System
 import "./quick-actions-system.js";
 
+// Master AI Controller System
+import "./ai-master-controller/MasterAIController.js";
+import "./ai-master-controller/MasterAITab.js";
+import "./ai-master-controller/SystemValidatorFix.js";
+
 // Notification System and AI Entity Fixes
 import "./notification-and-ai-fixes.js";
 
