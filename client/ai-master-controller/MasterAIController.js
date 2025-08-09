@@ -600,6 +600,16 @@ class MasterAIController {
   preventNegativeSpiral() {
     console.log('🌀 Preventing negative field spiral...');
 
+    // Ensure negativeFieldController is initialized
+    if (!this.negativeFieldController) {
+      this.negativeFieldController = {
+        active: true,
+        spiralPrevention: false,
+        lastCheck: Date.now(),
+        preventionMeasures: []
+      };
+    }
+
     this.negativeFieldController.spiralPrevention = true;
 
     // Apply multiple prevention strategies
