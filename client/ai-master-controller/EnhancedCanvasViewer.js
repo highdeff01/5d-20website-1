@@ -158,21 +158,33 @@ class EnhancedCanvasViewer {
   }
 
   wrapCanvasContext(canvasData) {
-    const ctx = canvasData.context;
-    if (!ctx) return;
+    try {
+      const ctx = canvasData.context;
+      if (!ctx) return;
 
-    // Wrap drawing methods to detect activity
-    const originalMethods = ['fillRect', 'strokeRect', 'drawImage', 'fillText', 'strokeText'];
+      // Wrap drawing methods to detect activity
+      const originalMethods = ['fillRect', 'strokeRect', 'drawImage', 'fillText', 'strokeText'];
 
-    originalMethods.forEach(method => {
-      if (ctx[method]) {
-        const original = ctx[method].bind(ctx);
-        ctx[method] = (...args) => {
-          this.onDrawingActivity(canvasData.id, method, args);
-          return original(...args);
-        };
-      }
-    });
+      originalMethods.forEach(method => {
+        if (ctx[method] && typeof ctx[method] === 'function') {
+          try {
+            const original = ctx[method].bind(ctx);
+            ctx[method] = (...args) => {
+              try {
+                this.onDrawingActivity(canvasData.id, method, args);
+              } catch (error) {
+                console.warn(`Error tracking ${method} activity:`, error);
+              }
+              return original(...args);
+            };
+          } catch (error) {
+            console.warn(`Failed to wrap ${method} method:`, error);
+          }
+        }
+      });
+    } catch (error) {
+      console.warn('Failed to wrap canvas context:', error);
+    }
   }
 
   onDrawingActivity(canvasId, method, args) {
