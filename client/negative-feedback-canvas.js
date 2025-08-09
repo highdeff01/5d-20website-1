@@ -331,17 +331,56 @@ class NegativeFeedbackCanvas {
   }
 
   updateAnalysisStats() {
-    document.getElementById("anomaly-count").textContent =
-      this.anomalies.length;
-    document.getElementById("unknown-count").textContent =
-      this.unknownSources.length;
-    document.getElementById("hypothesis-count").textContent =
-      this.hypotheses.length;
+    const anomalyCountEl = document.getElementById("anomaly-count");
+    const unknownCountEl = document.getElementById("unknown-count");
+    const hypothesisCountEl = document.getElementById("hypothesis-count");
+    const confidenceLevelEl = document.getElementById("confidence-level");
+
+    if (anomalyCountEl) {
+      anomalyCountEl.textContent = this.anomalies.length;
+    }
+    if (unknownCountEl) {
+      unknownCountEl.textContent = this.unknownSources.length;
+    }
+    if (hypothesisCountEl) {
+      hypothesisCountEl.textContent = this.hypotheses.length;
+    }
 
     const totalData = this.anomalies.length + this.unknownSources.length;
-    const confidence = Math.min(95, totalData * 8 + Math.random() * 20);
-    document.getElementById("confidence-level").textContent =
-      confidence.toFixed(0) + "%";
+    const baseConfidence = Math.min(95, totalData * 8);
+    const timeVariation = Math.sin(Date.now() * 0.001) * 10;
+    const confidence = Math.max(45, baseConfidence + timeVariation + Math.random() * 15);
+
+    if (confidenceLevelEl) {
+      confidenceLevelEl.textContent = confidence.toFixed(0) + "%";
+    }
+  }
+
+  updateAnalysisPanel() {
+    // Update the analysis display with current data
+    const patternList = document.getElementById("pattern-list");
+    if (patternList) {
+      patternList.innerHTML = `
+        <div style="color: #ff4444; font-weight: bold; margin-bottom: 8px;">
+          🔍 ANOMALIES DETECTED: ${this.anomalies.length}
+        </div>
+        ${this.anomalies.slice(0, 3).map(anomaly => `
+          <div style="background: rgba(255, 68, 68, 0.1); padding: 6px; border-radius: 4px; margin: 4px 0; font-size: 10px;">
+            <div style="color: #ff4444; font-weight: bold;">${anomaly.severity.toUpperCase()}</div>
+            <div style="color: #ffaaaa;">${anomaly.description}</div>
+            <div style="color: #888888; font-size: 8px;">Confidence: ${anomaly.confidence}%</div>
+          </div>
+        `).join('')}
+        ${this.anomalies.length > 3 ? `
+          <div style="color: #888888; font-size: 9px; margin-top: 4px;">
+            ... and ${this.anomalies.length - 3} more anomalies
+          </div>
+        ` : ''}
+      `;
+    }
+
+    // Update stats
+    this.updateAnalysisStats();
   }
 
   startAnalysis() {

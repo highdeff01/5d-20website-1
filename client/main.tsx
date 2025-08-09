@@ -153,6 +153,12 @@ import "./visual-ai-training-system.js";
 // Enhanced Create Features System
 import "./enhanced-create-features-system.js";
 
+// AI Status and Activity Tracker
+import "./ai-status-activity-tracker.js";
+
+// AI Assistant Messenger
+import "./ai-assistant-messenger.js";
+
 // Notification System and AI Entity Fixes
 import "./notification-and-ai-fixes.js";
 
