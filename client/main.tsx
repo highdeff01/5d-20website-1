@@ -163,6 +163,10 @@ import "./ai-assistant-messenger.js";
 import "./quick-actions-system.js";
 
 // Master AI Controller System
+import "./ai-master-controller/ScreenshotOCRService.js";
+import "./ai-master-controller/CanvasInteractionTools.js";
+import "./ai-master-controller/AgentManager.js";
+import "./ai-master-controller/ComponentMonitor.js";
 import "./ai-master-controller/MasterAIController.js";
 import "./ai-master-controller/MasterAITab.js";
 import "./ai-master-controller/SystemValidatorFix.js";
