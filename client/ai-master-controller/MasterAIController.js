@@ -626,6 +626,16 @@ class MasterAIController {
   }
 
   checkNegativeFieldStatus() {
+    // Ensure negativeFieldController is initialized
+    if (!this.negativeFieldController) {
+      this.negativeFieldController = {
+        active: true,
+        spiralPrevention: false,
+        lastCheck: Date.now(),
+        preventionMeasures: []
+      };
+    }
+
     const status = {
       spiraling: false,
       negativePatterns: 0,
