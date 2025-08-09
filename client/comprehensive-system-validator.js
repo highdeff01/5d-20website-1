@@ -71,6 +71,9 @@ class SystemValidator {
             📊 Report
           </button>
         </div>
+        <div style="margin-top: 8px; font-size: 10px; color: #9ca3af;">
+          Last Updated: <span id="validator-timestamp">${new Date().toLocaleString()}</span>
+        </div>
       </div>
       <div id="validator-content" style="padding: 12px; max-height: 280px; overflow-y: auto; font-size: 12px;">
         <div id="validation-status">Initializing validator...</div>
@@ -453,6 +456,12 @@ class SystemValidator {
 
     this.validationInProgress = true;
     console.log('🧪 Starting Live System Validation...');
+
+    // Update timestamp
+    const timestampElement = document.getElementById('validator-timestamp');
+    if (timestampElement) {
+      timestampElement.textContent = new Date().toLocaleString();
+    }
 
     this.updateValidationStatus('🔄 Running live comprehensive validation...');
 

@@ -138,6 +138,15 @@ import "./negative-feedback-canvas.js";
 // Active AI Collaboration Network
 import "./active-ai-collaboration-network.js";
 
+// AI Task Monitoring System
+import "./ai-task-monitoring-system.js";
+
+// Canvas Tabbed System
+import "./canvas-tabbed-system.js";
+
+// Canvas Metrics System
+import "./canvas-metrics-system.js";
+
 // Notification System and AI Entity Fixes
 import "./notification-and-ai-fixes.js";
 
