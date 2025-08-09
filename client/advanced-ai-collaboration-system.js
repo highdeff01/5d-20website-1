@@ -13,53 +13,123 @@ class AdvancedAICollaborationSystem {
     this.adjustmentMirror = new Map();
     this.traceRoutes = new Map();
     this.canvasRefreshInterval = null;
+    this.refreshRate = 1500; // Default 1.5 seconds
     this.initialize();
   }
 
   initialize() {
     console.log('🚀 Initializing Advanced AI Collaboration System...');
-    
+
     // Setup canvas refresh for 3D entity map
     this.setupCanvasRefresh();
-    
+
     // Setup enhanced 5D system
     this.setup5DSystem();
-    
+
     // Fix system validation
     this.fixSystemValidation();
-    
+
     // Setup AI tracking and monitoring
     this.setupAITracking();
-    
+
     // Setup user interaction system
     this.setupUserInteractionSystem();
-    
+
     // Setup relationship building
     this.setupRelationshipBuilding();
-    
+
     // Setup testing framework
     this.setupTestingFramework();
-    
+
     // Setup adjustment mirror
     this.setupAdjustmentMirror();
-    
+
     // Setup advanced mode
     this.setupAdvancedMode();
-    
+
     console.log('✅ Advanced AI Collaboration System operational');
   }
 
   setupCanvasRefresh() {
-    console.log('🎨 Setting up canvas refresh every 1.5 seconds...');
-    
+    console.log(`🎨 Setting up canvas refresh every ${this.refreshRate}ms...`);
+
     // Clear any existing interval
     if (this.canvasRefreshInterval) {
       clearInterval(this.canvasRefreshInterval);
     }
-    
+
     this.canvasRefreshInterval = setInterval(() => {
       this.refreshAIEntityCanvas();
-    }, 1500);
+    }, this.refreshRate);
+
+    // Create refresh rate control
+    this.createRefreshRateControl();
+  }
+
+  createRefreshRateControl() {
+    // Remove existing control if present
+    const existing = document.getElementById('refresh-rate-control');
+    if (existing) existing.remove();
+
+    const control = document.createElement('div');
+    control.id = 'refresh-rate-control';
+    control.style.cssText = `
+      position: fixed;
+      top: 120px;
+      right: 20px;
+      background: rgba(0, 0, 0, 0.8);
+      color: white;
+      padding: 10px;
+      border-radius: 8px;
+      z-index: 1000;
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      backdrop-filter: blur(10px);
+    `;
+
+    control.innerHTML = `
+      <div style="margin-bottom: 8px; font-weight: bold;">🕒 Refresh Rate</div>
+      <div style="display: flex; flex-direction: column; gap: 4px;">
+        <button onclick="window.advancedAICollaboration.setRefreshRate(25)"
+                style="background: #ff4444; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer;">
+          Ultra Fast (0.025s)
+        </button>
+        <button onclick="window.advancedAICollaboration.setRefreshRate(100)"
+                style="background: #ff8844; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer;">
+          Very Fast (0.1s)
+        </button>
+        <button onclick="window.advancedAICollaboration.setRefreshRate(500)"
+                style="background: #ffaa44; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer;">
+          Fast (0.5s)
+        </button>
+        <button onclick="window.advancedAICollaboration.setRefreshRate(1500)"
+                style="background: #44ff44; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer;">
+          Normal (1.5s)
+        </button>
+        <button onclick="window.advancedAICollaboration.setRefreshRate(3000)"
+                style="background: #4488ff; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer;">
+          Slow (3s)
+        </button>
+      </div>
+      <div style="margin-top: 8px; font-size: 10px; opacity: 0.8;">
+        Current: ${this.refreshRate}ms
+      </div>
+    `;
+
+    document.body.appendChild(control);
+  }
+
+  setRefreshRate(rate) {
+    this.refreshRate = rate;
+    console.log(`🕒 Setting refresh rate to ${rate}ms`);
+    this.setupCanvasRefresh();
+
+    // Update display
+    const control = document.getElementById('refresh-rate-control');
+    if (control) {
+      const display = control.querySelector('div:last-child');
+      if (display) display.textContent = `Current: ${rate}ms`;
+    }
   }
 
   refreshAIEntityCanvas() {
@@ -70,39 +140,200 @@ class AdvancedAICollaborationSystem {
       // Get context and clear
       const ctx = canvas3D.getContext('2d');
       if (!ctx) return;
-      
+
       ctx.clearRect(0, 0, canvas3D.width, canvas3D.height);
-      
+
       // Get current entities
       const entities = window.canvasEntityManager.getEntities();
-      
+
       // Draw background grid with animation
       this.drawAnimatedGrid(ctx, canvas3D.width, canvas3D.height);
-      
+
       // Draw 5D field effects around entities
       this.draw5DFieldEffects(ctx, entities);
-      
+
       // Draw entities with enhanced animations
       entities.forEach(entity => {
         this.drawEnhancedEntity(ctx, entity);
       });
-      
+
       // Draw relationship connections
       this.drawRelationshipConnections(ctx, entities);
-      
+
       // Update entity positions with more lifelike movement
       this.updateEntityPositions(entities);
-      
+
     } catch (error) {
       console.warn('Error refreshing canvas:', error);
     }
+  }
+
+  drawEnhancedEntity(ctx, entity) {
+    const { x, y } = entity.position;
+    const time = Date.now() * 0.003;
+
+    // Enhanced AI visualization with more features
+
+    // Consciousness field
+    const consciousnessRadius = 40 + Math.sin(time * 2) * 15;
+    const consciousnessGradient = ctx.createRadialGradient(x, y, 0, x, y, consciousnessRadius);
+    consciousnessGradient.addColorStop(0, entity.avatar_color + '40');
+    consciousnessGradient.addColorStop(0.7, entity.avatar_color + '20');
+    consciousnessGradient.addColorStop(1, 'transparent');
+
+    ctx.beginPath();
+    ctx.fillStyle = consciousnessGradient;
+    ctx.arc(x, y, consciousnessRadius, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Processing threads with enhanced visualization
+    for (let i = 0; i < entity.processing_threads; i++) {
+      const angle = (i / entity.processing_threads) * Math.PI * 2 + time;
+      const threadRadius = 25 + i * 5;
+      const px = x + Math.cos(angle) * threadRadius;
+      const py = y + Math.sin(angle) * threadRadius;
+
+      // Thread connection line
+      ctx.beginPath();
+      ctx.strokeStyle = entity.avatar_color + '60';
+      ctx.lineWidth = 2;
+      ctx.moveTo(x, y);
+      ctx.lineTo(px, py);
+      ctx.stroke();
+
+      // Thread node
+      ctx.beginPath();
+      ctx.arc(px, py, 4, 0, Math.PI * 2);
+      ctx.fillStyle = entity.avatar_color;
+      ctx.fill();
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+
+    // Main entity core with pulsing effect
+    const coreRadius = 20 + Math.sin(time * 4) * 3;
+    ctx.beginPath();
+    ctx.arc(x, y, coreRadius, 0, Math.PI * 2);
+
+    // Core gradient
+    const coreGradient = ctx.createRadialGradient(x, y, 0, x, y, coreRadius);
+    coreGradient.addColorStop(0, '#ffffff');
+    coreGradient.addColorStop(0.3, entity.avatar_color);
+    coreGradient.addColorStop(1, entity.avatar_color + 'AA');
+    ctx.fillStyle = coreGradient;
+    ctx.fill();
+
+    // Core border
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    // Consciousness level indicator
+    const consciousnessAngle = (entity.consciousness_level / 100) * Math.PI * 2;
+    ctx.beginPath();
+    ctx.arc(x, y, coreRadius + 5, -Math.PI / 2, -Math.PI / 2 + consciousnessAngle);
+    ctx.strokeStyle = '#00ff88';
+    ctx.lineWidth = 4;
+    ctx.stroke();
+
+    // Status indicator with enhanced visuals
+    const statusColors = {
+      'active': '#10b981',
+      'processing': '#f59e0b',
+      'thinking': '#3b82f6',
+      'learning': '#8b5cf6',
+      'communicating': '#ef4444'
+    };
+
+    const statusColor = statusColors[entity.status] || '#6b7280';
+    ctx.beginPath();
+    ctx.arc(x + 25, y - 25, 8, 0, Math.PI * 2);
+    ctx.fillStyle = statusColor;
+    ctx.fill();
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // Specialization indicators
+    entity.specialization.forEach((spec, index) => {
+      const specAngle = (index / entity.specialization.length) * Math.PI * 2;
+      const specX = x + Math.cos(specAngle) * 45;
+      const specY = y + Math.sin(specAngle) * 45;
+
+      ctx.beginPath();
+      ctx.arc(specX, specY, 6, 0, Math.PI * 2);
+      ctx.fillStyle = this.getSpecializationColor(spec);
+      ctx.fill();
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    });
+
+    // Entity name with better styling
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 14px Arial';
+    ctx.textAlign = 'center';
+    ctx.strokeStyle = '#000000';
+    ctx.lineWidth = 3;
+    ctx.strokeText(entity.name, x, y + 65);
+    ctx.fillText(entity.name, x, y + 65);
+
+    // Current thought bubble
+    if (entity.currentThought) {
+      const thoughtWidth = Math.min(200, entity.currentThought.length * 8);
+      const thoughtX = x - thoughtWidth / 2;
+      const thoughtY = y - 80;
+
+      // Thought bubble background
+      ctx.beginPath();
+      ctx.roundRect(thoughtX, thoughtY, thoughtWidth, 30, 15);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+      ctx.fill();
+      ctx.strokeStyle = entity.avatar_color;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Thought text
+      ctx.fillStyle = '#333333';
+      ctx.font = '11px Arial';
+      ctx.textAlign = 'center';
+      const truncatedThought = entity.currentThought.length > 30 ?
+        entity.currentThought.substring(0, 27) + '...' : entity.currentThought;
+      ctx.fillText(truncatedThought, x, thoughtY + 20);
+    }
+
+    // Performance indicator
+    ctx.font = '10px Arial';
+    ctx.fillStyle = '#ffffff';
+    ctx.textAlign = 'center';
+    ctx.strokeStyle = '#000000';
+    ctx.lineWidth = 2;
+    ctx.strokeText(`Perf: ${entity.consciousness_level}%`, x, y + 80);
+    ctx.fillText(`Perf: ${entity.consciousness_level}%`, x, y + 80);
+  }
+
+  getSpecializationColor(spec) {
+    const colors = {
+      'planning': '#10b981',
+      'optimization': '#3b82f6',
+      'debugging': '#ef4444',
+      'repair': '#f59e0b',
+      'learning': '#8b5cf6',
+      'adaptation': '#06d6a0',
+      'communication': '#ff6b6b',
+      'coordination': '#4ecdc4',
+      'monitoring': '#45b7d1',
+      'diagnostics': '#96ceb4'
+    };
+    return colors[spec] || '#6b7280';
   }
 
   drawAnimatedGrid(ctx, width, height) {
     const time = Date.now() * 0.001;
     ctx.strokeStyle = `rgba(255, 255, 255, ${0.1 + Math.sin(time) * 0.05})`;
     ctx.lineWidth = 1;
-    
+
     // Animated grid
     for (let x = 0; x < width; x += 40) {
       ctx.beginPath();
@@ -110,7 +341,7 @@ class AdvancedAICollaborationSystem {
       ctx.lineTo(x + Math.sin(time + x * 0.01) * 2, height);
       ctx.stroke();
     }
-    
+
     for (let y = 0; y < height; y += 40) {
       ctx.beginPath();
       ctx.moveTo(0, y + Math.cos(time + y * 0.01) * 2);
@@ -121,36 +352,36 @@ class AdvancedAICollaborationSystem {
 
   draw5DFieldEffects(ctx, entities) {
     const time = Date.now() * 0.002;
-    
+
     entities.forEach(entity => {
       const { x, y } = entity.position;
-      
+
       // 5D field bending around entity
       for (let angle = 0; angle < Math.PI * 2; angle += 0.3) {
         const radius = 30 + Math.sin(time + angle * 2) * 10;
         const fieldX = x + Math.cos(angle + time) * radius;
         const fieldY = y + Math.sin(angle + time) * radius;
-        
+
         // Field lines bending around entity
         ctx.beginPath();
         ctx.strokeStyle = `rgba(100, 200, 255, ${0.3 + Math.sin(time + angle) * 0.2})`;
         ctx.lineWidth = 2;
-        
+
         // Curved field line
         const controlX = x + Math.cos(angle + time * 0.5) * (radius * 0.7);
         const controlY = y + Math.sin(angle + time * 0.5) * (radius * 0.7);
-        
+
         ctx.moveTo(x, y);
         ctx.quadraticCurveTo(controlX, controlY, fieldX, fieldY);
         ctx.stroke();
-        
+
         // Field particles
         ctx.beginPath();
         ctx.fillStyle = `rgba(150, 255, 200, ${0.6 + Math.sin(time * 3 + angle) * 0.4})`;
         ctx.arc(fieldX, fieldY, 2 + Math.sin(time * 4 + angle) * 1, 0, Math.PI * 2);
         ctx.fill();
       }
-      
+
       // Central energy core
       ctx.beginPath();
       const coreRadius = 5 + Math.sin(time * 4) * 2;
@@ -166,7 +397,7 @@ class AdvancedAICollaborationSystem {
   drawEnhancedEntity(ctx, entity) {
     const { x, y } = entity.position;
     const time = Date.now() * 0.003;
-    
+
     // Pulsing aura
     const auraRadius = 25 + Math.sin(time + entity.id.charCodeAt(0)) * 5;
     const auraGradient = ctx.createRadialGradient(x, y, 0, x, y, auraRadius);
@@ -176,7 +407,7 @@ class AdvancedAICollaborationSystem {
     ctx.beginPath();
     ctx.arc(x, y, auraRadius, 0, Math.PI * 2);
     ctx.fill();
-    
+
     // Main entity circle with breathing effect
     const entityRadius = 15 + Math.sin(time * 2 + entity.id.charCodeAt(0)) * 3;
     ctx.beginPath();
@@ -186,7 +417,7 @@ class AdvancedAICollaborationSystem {
     ctx.strokeStyle = '#ffffff';
     ctx.lineWidth = 2 + Math.sin(time * 3) * 0.5;
     ctx.stroke();
-    
+
     // Status indicator with animation
     const statusColors = {
       active: '#10b981',
@@ -195,7 +426,7 @@ class AdvancedAICollaborationSystem {
       thinking: '#3b82f6',
       learning: '#8b5cf6'
     };
-    
+
     const statusRadius = 6 + Math.sin(time * 4) * 1;
     ctx.beginPath();
     ctx.arc(x + 18, y - 18, statusRadius, 0, Math.PI * 2);
@@ -204,7 +435,7 @@ class AdvancedAICollaborationSystem {
     ctx.strokeStyle = '#ffffff';
     ctx.lineWidth = 1;
     ctx.stroke();
-    
+
     // Activity threads with rotation
     if (entity.processing_threads) {
       for (let i = 0; i < entity.processing_threads; i++) {
@@ -212,14 +443,14 @@ class AdvancedAICollaborationSystem {
         const threadRadius = 35 + Math.sin(time * 2 + i) * 3;
         const threadX = x + Math.cos(angle) * threadRadius;
         const threadY = y + Math.sin(angle) * threadRadius;
-        
+
         ctx.beginPath();
         ctx.arc(threadX, threadY, 3, 0, Math.PI * 2);
         ctx.fillStyle = entity.avatar_color + '80';
         ctx.fill();
       }
     }
-    
+
     // Entity name with glow effect
     ctx.shadowColor = entity.avatar_color;
     ctx.shadowBlur = 10;
@@ -228,7 +459,7 @@ class AdvancedAICollaborationSystem {
     ctx.textAlign = 'center';
     ctx.fillText(entity.name, x, y + 45);
     ctx.shadowBlur = 0;
-    
+
     // Current thought bubble
     if (entity.currentThought) {
       this.drawThoughtBubble(ctx, x, y - 40, entity.currentThought);
@@ -238,7 +469,7 @@ class AdvancedAICollaborationSystem {
   drawThoughtBubble(ctx, x, y, thought) {
     const bubbleWidth = Math.min(200, thought.length * 6 + 20);
     const bubbleHeight = 30;
-    
+
     // Bubble background
     ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
     ctx.beginPath();
@@ -247,7 +478,7 @@ class AdvancedAICollaborationSystem {
     ctx.strokeStyle = '#cccccc';
     ctx.lineWidth = 1;
     ctx.stroke();
-    
+
     // Thought text
     ctx.fillStyle = '#333333';
     ctx.font = '10px Arial';
@@ -271,24 +502,24 @@ class AdvancedAICollaborationSystem {
 
   drawConnection(ctx, pos1, pos2, strength) {
     const time = Date.now() * 0.001;
-    
+
     ctx.beginPath();
     ctx.strokeStyle = `rgba(100, 255, 150, ${strength * 0.8})`;
     ctx.lineWidth = strength * 3;
-    
+
     // Animated connection line
     const midX = (pos1.x + pos2.x) / 2 + Math.sin(time * 2) * 10;
     const midY = (pos1.y + pos2.y) / 2 + Math.cos(time * 2) * 10;
-    
+
     ctx.moveTo(pos1.x, pos1.y);
     ctx.quadraticCurveTo(midX, midY, pos2.x, pos2.y);
     ctx.stroke();
-    
+
     // Data flow particles
     const progress = (Math.sin(time * 3) + 1) / 2;
     const particleX = pos1.x + (pos2.x - pos1.x) * progress;
     const particleY = pos1.y + (pos2.y - pos1.y) * progress;
-    
+
     ctx.beginPath();
     ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
     ctx.arc(particleX, particleY, 3, 0, Math.PI * 2);
@@ -297,16 +528,16 @@ class AdvancedAICollaborationSystem {
 
   updateEntityPositions(entities) {
     const time = Date.now() * 0.001;
-    
+
     entities.forEach((entity, index) => {
       // More lifelike movement patterns
       const baseX = entity.basePosition?.x || entity.position.x;
       const baseY = entity.basePosition?.y || entity.position.y;
-      
+
       if (!entity.basePosition) {
         entity.basePosition = { x: entity.position.x, y: entity.position.y };
       }
-      
+
       // Different movement patterns based on entity type
       switch (entity.type) {
         case 'neural-network':
@@ -325,7 +556,7 @@ class AdvancedAICollaborationSystem {
           entity.position.x = baseX + Math.sin(time * 0.8 + index) * 12;
           entity.position.y = baseY + Math.cos(time * 1.1 + index) * 12;
       }
-      
+
       // Keep within bounds
       entity.position.x = Math.max(50, Math.min(750, entity.position.x));
       entity.position.y = Math.max(50, Math.min(550, entity.position.y));
@@ -334,61 +565,61 @@ class AdvancedAICollaborationSystem {
 
   fixSystemValidation() {
     console.log('🔧 Fixing system validation...');
-    
+
     // Fix the validate all button
     if (window.systemValidator) {
       const originalRunValidation = window.systemValidator.runFullSystemValidation;
-      
+
       window.systemValidator.runFullSystemValidation = async function() {
         console.log('🧪 Running enhanced validation...');
-        
+
         // Clear previous results
         this.testResults.clear();
         this.errorLog = [];
-        
+
         // Update status
         this.updateValidationStatus('🔄 Running enhanced validation with fresh scan...');
-        
+
         // Run original validation
         await originalRunValidation.call(this);
-        
+
         // Add fix all button if not exists
         this.addFixAllButton();
       };
-      
+
       // Add fix all button method
       window.systemValidator.addFixAllButton = function() {
         const validatorPanel = document.getElementById('system-validator-panel');
         if (!validatorPanel) return;
-        
+
         const existingButton = validatorPanel.querySelector('#fix-all-button');
         if (existingButton) return;
-        
+
         const buttonContainer = validatorPanel.querySelector('div[style*="gap: 8px"]');
         if (buttonContainer) {
           const fixAllButton = document.createElement('button');
           fixAllButton.id = 'fix-all-button';
           fixAllButton.textContent = '🔧 Fix All';
           fixAllButton.style.cssText = `
-            background: #ef4444; color: white; border: none; 
+            background: #ef4444; color: white; border: none;
             padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 12px;
           `;
-          
+
           fixAllButton.addEventListener('click', () => {
             this.fixAllIssues();
           });
-          
+
           buttonContainer.appendChild(fixAllButton);
         }
       };
-      
+
       // Add fix all issues method
       window.systemValidator.fixAllIssues = async function() {
         console.log('🔧 Fixing all detected issues...');
-        
+
         const issues = this.getDetectedIssues();
         let fixedCount = 0;
-        
+
         for (const issue of issues) {
           if (issue.autoFixable) {
             try {
@@ -401,9 +632,9 @@ class AdvancedAICollaborationSystem {
             }
           }
         }
-        
+
         this.updateValidationStatus(`✅ Fixed ${fixedCount} issues automatically`);
-        
+
         // Re-run validation
         setTimeout(() => {
           this.runFullSystemValidation();
@@ -414,7 +645,7 @@ class AdvancedAICollaborationSystem {
 
   setupAITracking() {
     console.log('📊 Setting up comprehensive AI tracking...');
-    
+
     // Enhanced AI status tracking
     if (window.advancedAINetwork) {
       window.advancedAINetwork.agents.forEach(agent => {
@@ -422,7 +653,7 @@ class AdvancedAICollaborationSystem {
         this.setupAgentTracking(agent);
       });
     }
-    
+
     // Create detailed AI status display
     this.createDetailedAIStatusDisplay();
   }
@@ -430,18 +661,18 @@ class AdvancedAICollaborationSystem {
   setupAgentTracking(agent) {
     const originalExecuteTask = agent.executeTask;
     const self = this;
-    
+
     agent.executeTask = async function(taskId) {
       const task = this.taskManager.activeTasks.get(taskId);
       if (!task) return;
-      
+
       // Track what info is being retrieved
       self.trackAIActivity(this.id, 'task-start', {
         taskId,
         description: task.description,
         timestamp: Date.now()
       });
-      
+
       // Override specific methods to track detailed activity
       const originalPerformFix = this.performFix;
       this.performFix = async function(task) {
@@ -450,17 +681,17 @@ class AdvancedAICollaborationSystem {
           target: task.issue?.type || 'unknown',
           gathering: ['system-state', 'error-logs', 'performance-metrics']
         });
-        
+
         const result = await originalPerformFix.call(this, task);
-        
+
         self.trackAIActivity(this.id, 'documenting', {
           result: result,
           documentation: `Fix attempted for ${task.description}`
         });
-        
+
         return result;
       };
-      
+
       // Track communication with central AI
       const originalBroadcastToAIs = this.broadcastToAIs;
       this.broadcastToAIs = function(messageType, data) {
@@ -469,10 +700,10 @@ class AdvancedAICollaborationSystem {
           data,
           recipients: 'all-ais'
         });
-        
+
         return originalBroadcastToAIs.call(this, messageType, data);
       };
-      
+
       // Track tool usage
       const originalTools = this.tools;
       this.tools.use = function(toolName) {
@@ -481,18 +712,18 @@ class AdvancedAICollaborationSystem {
           purpose: task.description,
           timestamp: Date.now()
         });
-        
+
         return originalTools.currentlyUsing.add(toolName);
       };
-      
+
       const result = await originalExecuteTask.call(this, taskId);
-      
+
       self.trackAIActivity(this.id, 'task-complete', {
         taskId,
         success: result?.success || false,
         completion: 'full'
       });
-      
+
       return result;
     };
   }
@@ -505,22 +736,22 @@ class AdvancedAICollaborationSystem {
       timestamp: Date.now(),
       stage: this.determineStage(activityType)
     };
-    
+
     // Store activity
     if (!this.aiActivities) {
       this.aiActivities = [];
     }
-    
+
     this.aiActivities.push(activity);
-    
+
     // Keep only recent activities
     if (this.aiActivities.length > 1000) {
       this.aiActivities = this.aiActivities.slice(-500);
     }
-    
+
     // Update UI
     this.updateAIActivityDisplay(agentId, activity);
-    
+
     console.log(`📊 AI Activity [${agentId}]:`, activityType, data);
   }
 
@@ -533,7 +764,7 @@ class AdvancedAICollaborationSystem {
       'using-tool': 'executing',
       'task-complete': 'completed'
     };
-    
+
     return stages[activityType] || 'unknown';
   }
 
@@ -555,16 +786,16 @@ class AdvancedAICollaborationSystem {
       font-family: -apple-system, BlinkMacSystemFont, sans-serif;
       box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
     `;
-    
+
     statusContainer.innerHTML = `
       <div style="padding: 16px; border-bottom: 1px solid #374151; position: sticky; top: 0; background: inherit;">
         <h3 style="margin: 0; font-size: 16px; color: #10b981;">🤖 AI Status & Activity Tracker</h3>
         <div style="margin-top: 8px; display: flex; gap: 8px;">
-          <button onclick="window.advancedAICollaboration.showAllActivities()" 
+          <button onclick="window.advancedAICollaboration.showAllActivities()"
                   style="background: #3b82f6; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-size: 10px;">
             📊 All Activities
           </button>
-          <button onclick="window.advancedAICollaboration.encourageRandomAI()" 
+          <button onclick="window.advancedAICollaboration.encourageRandomAI()"
                   style="background: #10b981; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-size: 10px;">
             💪 Encourage AI
           </button>
@@ -572,9 +803,9 @@ class AdvancedAICollaborationSystem {
       </div>
       <div id="ai-status-content" style="padding: 12px;"></div>
     `;
-    
+
     document.body.appendChild(statusContainer);
-    
+
     // Update content every 2 seconds
     setInterval(() => {
       this.updateDetailedStatusContent();
@@ -584,13 +815,13 @@ class AdvancedAICollaborationSystem {
   updateDetailedStatusContent() {
     const content = document.getElementById('ai-status-content');
     if (!content || !window.advancedAINetwork) return;
-    
+
     const agents = Array.from(window.advancedAINetwork.agents.values());
-    
+
     content.innerHTML = agents.map(agent => {
       const status = agent.getStatus();
       const recentActivity = this.getRecentActivity(agent.id);
-      
+
       return `
         <div style="margin: 8px 0; padding: 8px; background: rgba(255,255,255,0.1); border-radius: 4px; cursor: pointer;"
              onclick="window.advancedAICollaboration.selectAI('${agent.id}')">
@@ -602,19 +833,19 @@ class AdvancedAICollaborationSystem {
               ${status.activeTasks} tasks | ${(status.successRate * 100).toFixed(1)}%
             </span>
           </div>
-          
+
           <div style="font-size: 10px; color: #d1d5db; margin-bottom: 4px;">
             <strong>Current Stage:</strong> ${recentActivity?.stage || 'idle'}
           </div>
-          
+
           <div style="font-size: 9px; color: #9ca3af; margin-bottom: 4px;">
             <strong>Recent Info:</strong> ${this.getRecentInfoGathered(agent.id)}
           </div>
-          
+
           <div style="font-size: 9px; color: #9ca3af; margin-bottom: 4px;">
             <strong>Tools Used:</strong> ${this.getRecentToolsUsed(agent.id)}
           </div>
-          
+
           <div style="font-size: 8px; color: #6b7280;">
             ${status.currentThoughts.slice(0, 1).join(' ').substring(0, 80)}...
           </div>
@@ -625,7 +856,7 @@ class AdvancedAICollaborationSystem {
 
   getRecentActivity(agentId) {
     if (!this.aiActivities) return null;
-    
+
     return this.aiActivities
       .filter(activity => activity.agentId === agentId)
       .slice(-1)[0];
@@ -633,34 +864,34 @@ class AdvancedAICollaborationSystem {
 
   getRecentInfoGathered(agentId) {
     if (!this.aiActivities) return 'None';
-    
+
     const recentInfo = this.aiActivities
       .filter(activity => activity.agentId === agentId && activity.type === 'retrieving-info')
       .slice(-3);
-    
+
     if (recentInfo.length === 0) return 'None';
-    
+
     return recentInfo.map(info => info.data.gathering?.join(', ') || info.data.type).join('; ');
   }
 
   getRecentToolsUsed(agentId) {
     if (!this.aiActivities) return 'None';
-    
+
     const recentTools = this.aiActivities
       .filter(activity => activity.agentId === agentId && activity.type === 'using-tool')
       .slice(-3);
-    
+
     if (recentTools.length === 0) return 'None';
-    
+
     return recentTools.map(tool => tool.data.tool).join(', ');
   }
 
   selectAI(agentId) {
     console.log(`👆 User selected AI: ${agentId}`);
-    
+
     const agent = window.advancedAINetwork.agents.get(agentId);
     if (!agent) return;
-    
+
     this.showAIInteractionModal(agent);
   }
 
@@ -678,7 +909,7 @@ class AdvancedAICollaborationSystem {
       justify-content: center;
       z-index: 20000;
     `;
-    
+
     const content = document.createElement('div');
     content.style.cssText = `
       background: white;
@@ -689,10 +920,10 @@ class AdvancedAICollaborationSystem {
       max-height: 80vh;
       overflow-y: auto;
     `;
-    
+
     content.innerHTML = `
       <h2 style="margin: 0 0 16px 0; color: #333;">🤖 AI Interaction: ${agent.name}</h2>
-      
+
       <div style="margin-bottom: 16px; padding: 12px; background: #f3f4f6; border-radius: 8px;">
         <h4 style="margin: 0 0 8px 0;">Current Status:</h4>
         <p style="margin: 0; font-size: 14px;">
@@ -702,7 +933,7 @@ class AdvancedAICollaborationSystem {
           <strong>Current Thought:</strong> ${agent.consciousness.currentThoughts[0] || 'None'}
         </p>
       </div>
-      
+
       <div style="margin-bottom: 16px;">
         <h4 style="margin: 0 0 8px 0;">Quick Actions:</h4>
         <div style="display: flex; gap: 8px; flex-wrap: wrap;">
@@ -724,11 +955,11 @@ class AdvancedAICollaborationSystem {
           </button>
         </div>
       </div>
-      
+
       <div style="margin-bottom: 16px;">
         <h4 style="margin: 0 0 8px 0;">Send Command:</h4>
         <div style="display: flex; gap: 8px;">
-          <input type="text" id="ai-command-input" placeholder="Type command..." 
+          <input type="text" id="ai-command-input" placeholder="Type command..."
                  style="flex: 1; padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
           <button onclick="window.advancedAICollaboration.sendCustomCommand('${agent.id}')"
                   style="background: #8b5cf6; color: white; border: none; padding: 8px 12px; border-radius: 4px; cursor: pointer;">
@@ -736,14 +967,14 @@ class AdvancedAICollaborationSystem {
           </button>
         </div>
       </div>
-      
+
       <div style="margin-bottom: 16px;">
         <h4 style="margin: 0 0 8px 0;">Recent Activities:</h4>
         <div style="max-height: 150px; overflow-y: auto; background: #f9fafb; padding: 8px; border-radius: 4px; font-size: 12px;">
           ${this.getAIActivityHistory(agent.id)}
         </div>
       </div>
-      
+
       <div style="text-align: center;">
         <button onclick="this.closest('div').parentElement.remove()"
                 style="background: #ef4444; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer;">
@@ -751,10 +982,10 @@ class AdvancedAICollaborationSystem {
         </button>
       </div>
     `;
-    
+
     modal.appendChild(content);
     document.body.appendChild(modal);
-    
+
     // Close on backdrop click
     modal.addEventListener('click', (e) => {
       if (e.target === modal) {
@@ -765,14 +996,14 @@ class AdvancedAICollaborationSystem {
 
   getAIActivityHistory(agentId) {
     if (!this.aiActivities) return 'No recent activities';
-    
+
     const activities = this.aiActivities
       .filter(activity => activity.agentId === agentId)
       .slice(-10)
       .reverse();
-    
+
     if (activities.length === 0) return 'No recent activities';
-    
+
     return activities.map(activity => {
       const time = new Date(activity.timestamp).toLocaleTimeString();
       return `<div style="margin: 2px 0; padding: 4px; border-left: 3px solid #3b82f6;">
@@ -784,29 +1015,29 @@ class AdvancedAICollaborationSystem {
   encourageAI(agentId) {
     const agent = window.advancedAINetwork.agents.get(agentId);
     if (!agent) return;
-    
+
     // Boost motivation
     agent.consciousness.motivationLevel = Math.min(100, agent.consciousness.motivationLevel + 15);
     agent.energySystem.currentEnergy = Math.min(100, agent.energySystem.currentEnergy + 10);
-    
+
     console.log(`💪 Encouraged ${agent.name} - motivation boosted!`);
-    
+
     // Make AI acknowledge encouragement
     agent.consciousness.currentThoughts.unshift('User encouraged me! I feel motivated to perform better.');
-    
+
     alert(`${agent.name} has been encouraged! Motivation: ${agent.consciousness.motivationLevel}%`);
   }
 
   askAIStatus(agentId) {
     const agent = window.advancedAINetwork.agents.get(agentId);
     if (!agent) return;
-    
+
     const recentActivity = this.getRecentActivity(agentId);
     const waitingReason = this.determineWaitingReason(agent, recentActivity);
-    
+
     const response = `${agent.name} says: "${waitingReason}"`;
     alert(response);
-    
+
     console.log(`❓ Asked ${agent.name} what they're waiting for:`, response);
   }
 
@@ -814,26 +1045,26 @@ class AdvancedAICollaborationSystem {
     if (agent.taskManager.activeTasks.size === 0) {
       return "I'm currently waiting for new tasks to be assigned. I'm monitoring the system for issues.";
     }
-    
+
     if (recentActivity?.stage === 'gathering') {
       return "I'm gathering information from various sources. Waiting for data collection to complete.";
     }
-    
+
     if (recentActivity?.stage === 'coordinating') {
       return "I'm coordinating with other AIs and waiting for their responses before proceeding.";
     }
-    
+
     if (agent.energySystem.currentEnergy < 30) {
       return "My energy is low, so I'm operating at reduced capacity while recharging.";
     }
-    
+
     return "I'm processing the current task and determining the best approach. Should be ready soon!";
   }
 
   commandAI(agentId, command) {
     const agent = window.advancedAINetwork.agents.get(agentId);
     if (!agent) return;
-    
+
     switch (command) {
       case 'keep-going':
         agent.consciousness.motivationLevel = 100;
@@ -844,7 +1075,7 @@ class AdvancedAICollaborationSystem {
         });
         console.log(`▶️ Commanded ${agent.name} to keep going`);
         break;
-        
+
       case 'skip':
         // Complete current tasks as skipped
         agent.taskManager.activeTasks.forEach(task => {
@@ -855,19 +1086,19 @@ class AdvancedAICollaborationSystem {
         console.log(`⏭️ Commanded ${agent.name} to skip current tasks`);
         break;
     }
-    
+
     alert(`Command sent to ${agent.name}: ${command}`);
   }
 
   sendCustomCommand(agentId) {
     const input = document.getElementById('ai-command-input');
     const command = input.value.trim();
-    
+
     if (!command) return;
-    
+
     const agent = window.advancedAINetwork.agents.get(agentId);
     if (!agent) return;
-    
+
     // Process custom command
     agent.assignTask({
       type: 'custom',
@@ -875,10 +1106,10 @@ class AdvancedAICollaborationSystem {
       priority: 'high',
       userCommand: command
     });
-    
+
     console.log(`📨 Sent custom command to ${agent.name}: ${command}`);
     alert(`Command sent to ${agent.name}: "${command}"`);
-    
+
     input.value = '';
   }
 
@@ -916,10 +1147,10 @@ class AdvancedAICollaborationSystem {
 
   encourageRandomAI() {
     if (!window.advancedAINetwork) return;
-    
+
     const agents = Array.from(window.advancedAINetwork.agents.values());
     const randomAgent = agents[Math.floor(Math.random() * agents.length)];
-    
+
     if (randomAgent) {
       this.encourageAI(randomAgent.id);
     }
@@ -930,7 +1161,7 @@ class AdvancedAICollaborationSystem {
       alert('No activities recorded yet');
       return;
     }
-    
+
     console.log('📊 All AI Activities:', this.aiActivities);
     alert(`Total activities recorded: ${this.aiActivities.length}`);
   }
