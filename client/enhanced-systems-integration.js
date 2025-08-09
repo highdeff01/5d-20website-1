@@ -30,10 +30,10 @@ async function initializeEnhancedSystems() {
       const EnhancedAutoFixModule = await import('./services/EnhancedAIAutoFixService');
       const enhancedAutoFix = EnhancedAutoFixModule.default.getInstance();
       await enhancedAutoFix.initialize();
-      
+
       // Make globally available
       window.enhancedAutoFix = enhancedAutoFix;
-      
+
       console.log('✅ Enhanced Auto-Fix Service initialized');
     } catch (error) {
       console.warn('⚠️ Enhanced Auto-Fix Service not available:', error);
@@ -44,10 +44,10 @@ async function initializeEnhancedSystems() {
       const KnowledgeDBModule = await import('./services/EnhancedAIKnowledgeDatabase');
       const knowledgeDB = KnowledgeDBModule.default.getInstance();
       await knowledgeDB.initialize();
-      
+
       // Make globally available
       window.aiKnowledgeDB = knowledgeDB;
-      
+
       console.log('✅ Enhanced AI Knowledge Database initialized');
     } catch (error) {
       console.warn('⚠️ Enhanced AI Knowledge Database not available:', error);
@@ -74,7 +74,7 @@ async function initializeEnhancedSystems() {
 
 function initializeAIAssistantCommands() {
   console.log('🤖 Initializing AI Assistant Commands...');
-  
+
   // Create AI Assistant Commands interface
   const commandsContainer = document.createElement('div');
   commandsContainer.id = 'ai-assistant-commands';
@@ -109,8 +109,8 @@ function initializeAIAssistantCommands() {
   toggleButton.addEventListener('click', () => {
     const isVisible = commandsContainer.style.display !== 'none';
     commandsContainer.style.display = isVisible ? 'none' : 'block';
-    toggleButton.style.background = isVisible ? 
-      'linear-gradient(135deg, #3b82f6 0%, #1e40af 100%)' : 
+    toggleButton.style.background = isVisible ?
+      'linear-gradient(135deg, #3b82f6 0%, #1e40af 100%)' :
       'linear-gradient(135deg, #10b981 0%, #059669 100%)';
   });
 
@@ -120,7 +120,7 @@ function initializeAIAssistantCommands() {
   // Register global command functions
   window.executeAICommand = async (commandName, parameters = {}) => {
     console.log(`🚀 Executing AI Command: ${commandName}`);
-    
+
     try {
       switch (commandName) {
         case 'fix-canvas-errors':
@@ -148,7 +148,7 @@ function initializeAIAssistantCommands() {
 
 function initializeCustomFeatureCreator() {
   console.log('🛠️ Initializing Custom Feature Creator...');
-  
+
   // Create custom feature creator interface
   const featureCreatorContainer = document.createElement('div');
   featureCreatorContainer.id = 'custom-feature-creator';
@@ -183,8 +183,8 @@ function initializeCustomFeatureCreator() {
   toggleButton.addEventListener('click', () => {
     const isVisible = featureCreatorContainer.style.display !== 'none';
     featureCreatorContainer.style.display = isVisible ? 'none' : 'block';
-    toggleButton.style.background = isVisible ? 
-      'linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%)' : 
+    toggleButton.style.background = isVisible ?
+      'linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%)' :
       'linear-gradient(135deg, #10b981 0%, #059669 100%)';
   });
 
@@ -194,7 +194,7 @@ function initializeCustomFeatureCreator() {
   // Register global feature creation functions
   window.createCustomFeature = (featureData) => {
     console.log('🛠️ Creating custom feature:', featureData.name);
-    
+
     if (window.aiKnowledgeDB) {
       return window.aiKnowledgeDB.createCustomFeature(featureData);
     } else {
@@ -247,7 +247,7 @@ async function fixExistingIssues() {
   emptyBoxes.forEach(box => {
     box.style.display = 'none';
   });
-  
+
   if (emptyBoxes.length > 0) {
     console.log(`📦 Hidden ${emptyBoxes.length} empty containers`);
   }
@@ -353,7 +353,7 @@ function setupContinuousMonitoring() {
           if (node.nodeType === Node.ELEMENT_NODE) {
             const element = node;
             const canvases = element.querySelectorAll('canvas');
-            
+
             canvases.forEach(canvas => {
               if (!canvas.classList.contains('has-minimize-button')) {
                 // Add minimize button to new canvas
@@ -377,7 +377,7 @@ function setupContinuousMonitoring() {
   // Monitor for errors and auto-suggest fixes
   window.addEventListener('error', (event) => {
     console.warn('🚨 Error detected:', event.error);
-    
+
     if (window.enhancedAutoFix) {
       // Auto-detect and suggest fixes
       setTimeout(() => {
@@ -428,7 +428,7 @@ function performHealthCheck() {
 // Command implementations
 async function fixCanvasErrors(parameters) {
   console.log('🎨 Fixing canvas errors...');
-  
+
   const canvases = document.querySelectorAll('canvas');
   let fixedCount = 0;
 
@@ -461,7 +461,7 @@ async function fixCanvasErrors(parameters) {
 
 async function organizeHomepage(parameters) {
   console.log('🏠 Organizing homepage...');
-  
+
   // Create tabbed system if it doesn't exist
   if (!document.querySelector('.tabbed-canvas-container')) {
     if (window.createTabbedCanvasSystem) {
@@ -487,8 +487,8 @@ async function organizeHomepage(parameters) {
   return {
     success: true,
     message: 'Homepage organized successfully',
-    details: { 
-      tabbedSystemCreated: true, 
+    details: {
+      tabbedSystemCreated: true,
       minimizeButtonsAdded: true,
       duplicateControlCentersHidden: hiddenCount
     }
@@ -497,7 +497,7 @@ async function organizeHomepage(parameters) {
 
 async function detectAIEntities(parameters) {
   console.log('🤖 Detecting AI entities...');
-  
+
   const canvas3D = document.querySelector('[data-canvas-type="3d-entity-map"]');
   if (!canvas3D) {
     return {
@@ -512,7 +512,7 @@ async function detectAIEntities(parameters) {
   return {
     success: true,
     message: 'AI entities detected and visualized',
-    details: { 
+    details: {
       entitiesDetected: parseInt(canvas3D.dataset.entityCount || '0'),
       activeEntities: parseInt(canvas3D.dataset.activeEntities || '0')
     }
@@ -521,7 +521,7 @@ async function detectAIEntities(parameters) {
 
 async function autoFixDatabase(parameters) {
   console.log('🗄️ Auto-fixing database...');
-  
+
   const fixes = [];
 
   // Test localStorage
@@ -542,17 +542,34 @@ async function autoFixDatabase(parameters) {
     fixes.push('sessionStorage: FAILED');
   }
 
-  // Check storage quota
+  // Check storage quota with enhanced error handling
   if ('storage' in navigator && 'estimate' in navigator.storage) {
     try {
       const estimate = await navigator.storage.estimate();
-      if (estimate.usage && estimate.quota) {
-        const usagePercent = (estimate.usage / estimate.quota) * 100;
-        fixes.push(`Storage usage: ${usagePercent.toFixed(1)}%`);
+      if (estimate && estimate.usage !== undefined && estimate.quota !== undefined) {
+        // Ensure we have valid numbers
+        const usage = Number(estimate.usage) || 0;
+        const quota = Number(estimate.quota) || 1;
+
+        if (quota > 0 && isFinite(usage) && isFinite(quota)) {
+          const usagePercent = (usage / quota) * 100;
+          if (isFinite(usagePercent)) {
+            fixes.push(`Storage usage: ${usagePercent.toFixed(1)}%`);
+          } else {
+            fixes.push('Storage usage: Unable to calculate');
+          }
+        } else {
+          fixes.push('Storage usage: Invalid quota data');
+        }
+      } else {
+        fixes.push('Storage usage: No data available');
       }
-    } catch {
-      fixes.push('Storage quota check: FAILED');
+    } catch (error) {
+      console.warn('Storage estimate failed:', error);
+      fixes.push('Storage quota check: FAILED (Internal error)');
     }
+  } else {
+    fixes.push('Storage API: Not supported');
   }
 
   return {
@@ -564,7 +581,7 @@ async function autoFixDatabase(parameters) {
 
 async function enhanceKnowledge(parameters) {
   console.log('🧠 Enhancing knowledge database...');
-  
+
   if (window.aiKnowledgeDB) {
     // Add new knowledge entries based on recent activity
     const newEntries = [
