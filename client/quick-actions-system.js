@@ -399,8 +399,8 @@ class QuickActionsSystem {
     const optimizations = [];
 
     // Clear Memory
-    if ((window as any).gc) {
-      (window as any).gc();
+    if (window.gc) {
+      window.gc();
       optimizations.push('Performed garbage collection');
     }
 
