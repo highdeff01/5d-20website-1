@@ -351,35 +351,35 @@ class MasterAIController {
           </div>
 
           <div id="ai-nav-menu" style="space-y: 2px;">
-            <button onclick="window.masterAI.showSection('dashboard')" class="nav-btn active"
+            <button onclick="window.masterAI.showSection('dashboard', this)" class="nav-btn active"
                     style="width: 100%; text-left; padding: 12px; background: rgba(139, 92, 246, 0.2); color: white; border: none; border-radius: 6px; cursor: pointer; margin-bottom: 4px;">
               📊 Dashboard
             </button>
-            <button onclick="window.masterAI.showSection('ai-management')" class="nav-btn"
+            <button onclick="window.masterAI.showSection('ai-management', this)" class="nav-btn"
                     style="width: 100%; text-left; padding: 12px; background: transparent; color: #ccc; border: none; border-radius: 6px; cursor: pointer; margin-bottom: 4px;">
               🤖 AI Management
             </button>
-            <button onclick="window.masterAI.showSection('error-management')" class="nav-btn"
+            <button onclick="window.masterAI.showSection('error-management', this)" class="nav-btn"
                     style="width: 100%; text-left; padding: 12px; background: transparent; color: #ccc; border: none; border-radius: 6px; cursor: pointer; margin-bottom: 4px;">
               🚨 Error Management
             </button>
-            <button onclick="window.masterAI.showSection('task-assignment')" class="nav-btn"
+            <button onclick="window.masterAI.showSection('task-assignment', this)" class="nav-btn"
                     style="width: 100%; text-left; padding: 12px; background: transparent; color: #ccc; border: none; border-radius: 6px; cursor: pointer; margin-bottom: 4px;">
               📋 Task Assignment
             </button>
-            <button onclick="window.masterAI.showSection('learning-center')" class="nav-btn"
+            <button onclick="window.masterAI.showSection('learning-center', this)" class="nav-btn"
                     style="width: 100%; text-left; padding: 12px; background: transparent; color: #ccc; border: none; border-radius: 6px; cursor: pointer; margin-bottom: 4px;">
               🧠 Learning Center
             </button>
-            <button onclick="window.masterAI.showSection('conversation-history')" class="nav-btn"
+            <button onclick="window.masterAI.showSection('conversation-history', this)" class="nav-btn"
                     style="width: 100%; text-left; padding: 12px; background: transparent; color: #ccc; border: none; border-radius: 6px; cursor: pointer; margin-bottom: 4px;">
               💬 Conversations
             </button>
-            <button onclick="window.masterAI.showSection('system-builder')" class="nav-btn"
+            <button onclick="window.masterAI.showSection('system-builder', this)" class="nav-btn"
                     style="width: 100%; text-left; padding: 12px; background: transparent; color: #ccc; border: none; border-radius: 6px; cursor: pointer; margin-bottom: 4px;">
               🔧 System Builder
             </button>
-            <button onclick="window.masterAI.showSection('metrics')" class="nav-btn"
+            <button onclick="window.masterAI.showSection('metrics', this)" class="nav-btn"
                     style="width: 100%; text-left; padding: 12px; background: transparent; color: #ccc; border: none; border-radius: 6px; cursor: pointer; margin-bottom: 4px;">
               📈 Metrics & Progress
             </button>
@@ -414,19 +414,34 @@ class MasterAIController {
     }
   }
 
-  showSection(sectionName) {
+  showSection(sectionName, targetButton = null) {
     // Update navigation
     document.querySelectorAll('.nav-btn').forEach(btn => {
       btn.style.background = 'transparent';
       btn.style.color = '#ccc';
+      btn.classList.remove('active');
     });
 
-    event.target.style.background = 'rgba(139, 92, 246, 0.2)';
-    event.target.style.color = 'white';
+    // Find and highlight the active button
+    if (targetButton) {
+      targetButton.style.background = 'rgba(139, 92, 246, 0.2)';
+      targetButton.style.color = 'white';
+      targetButton.classList.add('active');
+    } else {
+      // Find button by section name
+      const activeButton = document.querySelector(`[onclick*="showSection('${sectionName}')"]`);
+      if (activeButton) {
+        activeButton.style.background = 'rgba(139, 92, 246, 0.2)';
+        activeButton.style.color = 'white';
+        activeButton.classList.add('active');
+      }
+    }
 
     // Load section content
     const contentArea = document.getElementById('ai-content-area');
-    contentArea.innerHTML = this.getSectionContent(sectionName);
+    if (contentArea) {
+      contentArea.innerHTML = this.getSectionContent(sectionName);
+    }
   }
 
   getSectionContent(section) {
