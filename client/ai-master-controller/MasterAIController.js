@@ -217,11 +217,32 @@ class MasterAIController {
       console.log('🔍 Component Monitor initialized');
     }
 
+    // Initialize Code Upload Manager
+    if (window.CodeUploadManager) {
+      this.codeUploadManager = new window.CodeUploadManager(this);
+      console.log('📁 Code Upload Manager initialized');
+    }
+
+    // Initialize Enhanced Canvas Viewer
+    if (window.EnhancedCanvasViewer) {
+      this.enhancedCanvasViewer = new window.EnhancedCanvasViewer(this);
+      console.log('🎯 Enhanced Canvas Viewer initialized');
+    }
+
+    // Initialize Agent Behavior Monitor
+    if (window.AgentBehaviorMonitor) {
+      this.agentBehaviorMonitor = new window.AgentBehaviorMonitor(this);
+      console.log('👁️ Agent Behavior Monitor initialized');
+    }
+
     // Make services globally available
     window.screenshotOCRService = this.screenshotService;
     window.canvasInteractionTools = this.canvasTools;
     window.agentManager = this.agentManager;
     window.componentMonitor = this.componentMonitor;
+    window.codeUploadManager = this.codeUploadManager;
+    window.enhancedCanvasViewer = this.enhancedCanvasViewer;
+    window.agentBehaviorMonitor = this.agentBehaviorMonitor;
   }
 
   setupDatabaseConnectivity() {
@@ -1512,7 +1533,7 @@ class MasterAIController {
           </button>
           <button onclick="window.masterAI.fixAllErrors()"
                   style="background: #10b981; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer;">
-            🔧 Fix All
+            ���� Fix All
           </button>
           <button onclick="window.masterAI.preventErrors()"
                   style="background: #3b82f6; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer;">
@@ -2622,7 +2643,7 @@ class MasterAIController {
   }
 
   runDiagnostics() {
-    console.log('�� Running system diagnostics');
+    console.log('🔍 Running system diagnostics');
     if (this.componentMonitor) {
       this.componentMonitor.pingAllComponents();
     }
