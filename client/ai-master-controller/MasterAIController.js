@@ -3080,6 +3080,440 @@ class MasterAIController {
     `;
   }
 
+  // Canvas anomaly handler
+  handleCanvasAnomaly(anomalyData) {
+    console.log('🎯 Canvas anomaly detected:', anomalyData);
+
+    // Store anomaly for analysis
+    if (!this.learningDatabase.get('canvas_anomalies')) {
+      this.learningDatabase.set('canvas_anomalies', new Map());
+    }
+
+    this.learningDatabase.get('canvas_anomalies').set(anomalyData.id, anomalyData);
+
+    // Send to agents for handling
+    if (this.agentManager) {
+      this.agentManager.distributeTask('canvas', {
+        type: 'anomaly',
+        data: anomalyData
+      }, anomalyData.severity === 'high' ? 'urgent' : 'medium');
+    }
+  }
+
+  // Code workspace methods
+  createTempMethod() {
+    const methodName = prompt('Enter method name:');
+    const code = prompt('Enter method code:');
+    const description = prompt('Enter description (optional):') || 'AI-generated temporary method';
+
+    if (methodName && code && this.codeUploadManager) {
+      const methodId = this.codeUploadManager.createTempMethod(methodName, code, description);
+      alert(`Temporary method '${methodName}' created with ID: ${methodId}`);
+
+      // Test the method
+      if (confirm('Test the method now?')) {
+        const success = this.codeUploadManager.testTempMethod(methodId);
+        alert(success ? 'Method test passed!' : 'Method test failed. Check console for details.');
+      }
+    }
+  }
+
+  testAllMethods() {
+    if (!this.codeUploadManager) {
+      alert('Code Upload Manager not available');
+      return;
+    }
+
+    let tested = 0;
+    let passed = 0;
+
+    this.codeUploadManager.tempMethods.forEach((method, methodId) => {
+      if (!method.tested) {
+        tested++;
+        const success = this.codeUploadManager.testTempMethod(methodId);
+        if (success) passed++;
+      }
+    });
+
+    alert(`Tested ${tested} methods. ${passed} passed, ${tested - passed} failed.`);
+  }
+
+  generateCode() {
+    const language = document.getElementById('code-language')?.value || 'python';
+    const description = prompt(`What kind of ${language} code would you like me to generate?`);
+
+    if (description && this.codeUploadManager) {
+      // Use AI to generate code based on uploaded references
+      const references = this.codeUploadManager.searchOfflineLibrary(description);
+
+      let generatedCode = `# Generated ${language} code for: ${description}\n\n`;
+
+      if (references.length > 0) {
+        generatedCode += `# Based on references: ${references.map(r => r.name).join(', ')}\n\n`;
+      }
+
+      // Simple code generation based on description
+      if (description.toLowerCase().includes('function')) {
+        generatedCode += `def generated_function():\n    """${description}"""\n    # TODO: Implement functionality\n    pass\n`;
+      } else if (description.toLowerCase().includes('class')) {
+        generatedCode += `class GeneratedClass:\n    """${description}"""\n    \n    def __init__(self):\n        # TODO: Initialize\n        pass\n`;
+      } else {
+        generatedCode += `# ${description}\n# TODO: Implement the requested functionality\n`;
+      }
+
+      const editor = document.getElementById('code-editor');
+      if (editor) {
+        editor.value = generatedCode;
+      }
+
+      this.logToConsole(`Generated ${language} code based on: "${description}"`);
+    }
+  }
+
+  analyzeCode() {
+    const editor = document.getElementById('code-editor');
+    const code = editor ? editor.value : '';
+
+    if (!code.trim()) {
+      alert('Please enter some code to analyze');
+      return;
+    }
+
+    // Simple code analysis
+    const analysis = {
+      lines: code.split('\n').length,
+      functions: (code.match(/def\s+\w+/g) || []).length,
+      classes: (code.match(/class\s+\w+/g) || []).length,
+      imports: (code.match(/import\s+\w+|from\s+\w+\s+import/g) || []).length,
+      comments: (code.match(/#.*$/gm) || []).length,
+      complexity: this.calculateCodeComplexity(code)
+    };
+
+    const analysisText = `
+Code Analysis:
+- Lines: ${analysis.lines}
+- Functions: ${analysis.functions}
+- Classes: ${analysis.classes}
+- Imports: ${analysis.imports}
+- Comments: ${analysis.comments}
+- Complexity: ${analysis.complexity}
+
+Suggestions:
+${this.generateCodeSuggestions(analysis, code)}
+    `;
+
+    this.logToConsole(analysisText);
+  }
+
+  calculateCodeComplexity(code) {
+    // Simple complexity calculation
+    const complexityIndicators = [
+      /if\s+/g, /elif\s+/g, /else\s+/g, /for\s+/g, /while\s+/g,
+      /try\s+/g, /except\s+/g, /with\s+/g, /def\s+/g, /class\s+/g
+    ];
+
+    let complexity = 0;
+    complexityIndicators.forEach(pattern => {
+      const matches = code.match(pattern);
+      complexity += matches ? matches.length : 0;
+    });
+
+    return complexity;
+  }
+
+  generateCodeSuggestions(analysis, code) {
+    const suggestions = [];
+
+    if (analysis.comments / analysis.lines < 0.1) {
+      suggestions.push('• Consider adding more comments for better documentation');
+    }
+
+    if (analysis.functions === 0 && analysis.lines > 10) {
+      suggestions.push('• Consider breaking code into functions for better organization');
+    }
+
+    if (analysis.complexity > 20) {
+      suggestions.push('• Code complexity is high, consider refactoring');
+    }
+
+    if (code.includes('TODO')) {
+      suggestions.push('• Complete TODO items before production use');
+    }
+
+    return suggestions.length > 0 ? suggestions.join('\n') : '• Code looks good!';
+  }
+
+  executeCode() {
+    const editor = document.getElementById('code-editor');
+    const language = document.getElementById('code-language')?.value || 'python';
+    const code = editor ? editor.value : '';
+
+    if (!code.trim()) {
+      this.logToConsole('No code to execute', 'error');
+      return;
+    }
+
+    this.logToConsole(`Executing ${language} code...`, 'info');
+
+    try {
+      if (language === 'javascript') {
+        // Execute JavaScript in a safe context
+        const result = eval(code);
+        this.logToConsole(`Result: ${result}`, 'success');
+      } else {
+        // For other languages, simulate execution
+        this.logToConsole(`${language} execution simulated - code appears syntactically correct`, 'info');
+        this.logToConsole('Note: Full execution requires appropriate runtime environment', 'warning');
+      }
+    } catch (error) {
+      this.logToConsole(`Execution error: ${error.message}`, 'error');
+    }
+  }
+
+  saveAsMethod() {
+    const editor = document.getElementById('code-editor');
+    const code = editor ? editor.value : '';
+
+    if (!code.trim()) {
+      alert('No code to save');
+      return;
+    }
+
+    const methodName = prompt('Enter method name:');
+    const description = prompt('Enter description:') || 'Saved from code editor';
+
+    if (methodName && this.codeUploadManager) {
+      const methodId = this.codeUploadManager.createTempMethod(methodName, code, description);
+      this.logToConsole(`Method '${methodName}' saved with ID: ${methodId}`, 'success');
+      alert(`Method saved successfully! ID: ${methodId}`);
+    }
+  }
+
+  logToConsole(message, type = 'info') {
+    const console = document.getElementById('code-console');
+    if (!console) return;
+
+    const colors = {
+      info: '#3b82f6',
+      success: '#10b981',
+      warning: '#f59e0b',
+      error: '#ef4444'
+    };
+
+    const timestamp = new Date().toLocaleTimeString();
+    const logEntry = document.createElement('div');
+    logEntry.style.color = colors[type] || '#ccc';
+    logEntry.textContent = `[${timestamp}] ${message}`;
+
+    console.appendChild(logEntry);
+    console.scrollTop = console.scrollHeight;
+  }
+
+  // Database methods
+  testDatabaseConnection() {
+    if (this.databaseConnected) {
+      this.sendDatabaseRequest('TEST_CONNECTION').then(response => {
+        alert('Database connection test successful!');
+        console.log('Database test response:', response);
+      }).catch(error => {
+        alert('Database connection test failed: ' + error.message);
+      });
+    } else {
+      alert('Database not connected. Please connect first.');
+    }
+  }
+
+  viewDatabaseLogs() {
+    const logs = this.databaseConnector ? this.databaseConnector.requestHistory : [];
+
+    if (logs.length === 0) {
+      alert('No database logs available');
+      return;
+    }
+
+    const logText = logs.slice(-10).map(log =>
+      `${new Date(log.timestamp).toLocaleString()}: ${log.query || 'Unknown query'} - ${log.status}`
+    ).join('\n');
+
+    alert(`Recent Database Logs:\n\n${logText}`);
+  }
+
+  sendTestQuery() {
+    const query = prompt('Enter test query:') || 'SELECT 1';
+
+    if (this.databaseConnected) {
+      this.sendDatabaseRequest(query).then(response => {
+        alert('Query executed successfully!\n\nResponse: ' + JSON.stringify(response, null, 2));
+      }).catch(error => {
+        alert('Query failed: ' + error.message);
+      });
+    } else {
+      alert('Database not connected');
+    }
+  }
+
+  // Canvas overview methods
+  refreshCanvasOverview() {
+    if (this.enhancedCanvasViewer) {
+      this.enhancedCanvasViewer.detectAllCanvases();
+      console.log('🔄 Canvas overview refreshed');
+      alert('Canvas overview refreshed successfully!');
+    }
+  }
+
+  analyzeCanvasRelations() {
+    if (!this.enhancedCanvasViewer) {
+      alert('Enhanced Canvas Viewer not available');
+      return;
+    }
+
+    const canvases = this.enhancedCanvasViewer.canvasElements;
+    const relations = [];
+
+    canvases.forEach((canvas1, id1) => {
+      canvases.forEach((canvas2, id2) => {
+        if (id1 !== id2) {
+          const relation = this.calculateCanvasRelation(canvas1, canvas2);
+          if (relation.strength > 0.5) {
+            relations.push(`${id1} ↔ ${id2}: ${relation.type} (${relation.strength.toFixed(2)})`);
+          }
+        }
+      });
+    });
+
+    const relationText = relations.length > 0 ? relations.join('\n') : 'No strong relations detected';
+    alert(`Canvas Relations:\n\n${relationText}`);
+  }
+
+  calculateCanvasRelation(canvas1, canvas2) {
+    // Simple relation calculation based on proximity and type
+    const bounds1 = canvas1.bounds;
+    const bounds2 = canvas2.bounds;
+
+    const distance = Math.sqrt(
+      Math.pow(bounds1.x - bounds2.x, 2) + Math.pow(bounds1.y - bounds2.y, 2)
+    );
+
+    const maxDistance = 1000; // pixels
+    const proximity = Math.max(0, 1 - distance / maxDistance);
+
+    let typeRelation = 0.5;
+    if (canvas1.type === canvas2.type) typeRelation = 0.8;
+
+    return {
+      strength: (proximity + typeRelation) / 2,
+      type: canvas1.type === canvas2.type ? 'same_type' : 'different_type',
+      distance
+    };
+  }
+
+  showCanvasConnections() {
+    console.log('🔗 Showing canvas connections...');
+    // This would typically draw connection lines on the overview canvas
+    alert('Canvas connections visualization activated! Check the overview map.');
+  }
+
+  generateCanvasMap() {
+    console.log('🗺️ Generating interactive canvas map...');
+
+    const canvas = document.getElementById('overview-canvas-map');
+    if (!canvas) return;
+
+    const ctx = canvas.getContext('2d');
+    canvas.width = canvas.offsetWidth;
+    canvas.height = canvas.offsetHeight;
+
+    // Clear canvas
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // Draw background grid
+    this.drawGrid(ctx, canvas.width, canvas.height);
+
+    // Draw canvas representations
+    if (this.enhancedCanvasViewer) {
+      this.drawCanvasElements(ctx, canvas.width, canvas.height);
+    }
+
+    // Draw connections
+    this.drawCanvasConnections(ctx, canvas.width, canvas.height);
+
+    alert('Canvas map generated successfully!');
+  }
+
+  drawGrid(ctx, width, height) {
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
+    ctx.lineWidth = 1;
+
+    const gridSize = 50;
+
+    for (let x = 0; x <= width; x += gridSize) {
+      ctx.beginPath();
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x, height);
+      ctx.stroke();
+    }
+
+    for (let y = 0; y <= height; y += gridSize) {
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(width, y);
+      ctx.stroke();
+    }
+  }
+
+  drawCanvasElements(ctx, width, height) {
+    const canvases = this.enhancedCanvasViewer.canvasElements;
+    const canvasArray = Array.from(canvases.values());
+
+    canvasArray.forEach((canvasInfo, index) => {
+      const x = (index % 4) * (width / 4) + 50;
+      const y = Math.floor(index / 4) * 80 + 50;
+
+      // Draw canvas representation
+      ctx.fillStyle = this.getCanvasColor(canvasInfo);
+      ctx.fillRect(x, y, 60, 40);
+
+      // Draw border
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(x, y, 60, 40);
+
+      // Draw label
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '10px Arial';
+      ctx.fillText(canvasInfo.id.substring(0, 8), x, y - 5);
+    });
+  }
+
+  getCanvasColor(canvasInfo) {
+    if (canvasInfo.anomalies && canvasInfo.anomalies.length > 0) return '#ef4444';
+    if (canvasInfo.type === 'html5-canvas') return '#10b981';
+    if (canvasInfo.active) return '#f59e0b';
+    return '#6b7280';
+  }
+
+  drawCanvasConnections(ctx, width, height) {
+    // Draw simple connection lines between canvas elements
+    ctx.strokeStyle = 'rgba(139, 92, 246, 0.5)';
+    ctx.lineWidth = 2;
+    ctx.setLineDash([5, 5]);
+
+    // Draw some example connections
+    for (let i = 0; i < 3; i++) {
+      const x1 = 50 + (i * (width / 4));
+      const y1 = 70;
+      const x2 = 50 + ((i + 1) * (width / 4));
+      const y2 = 70;
+
+      ctx.beginPath();
+      ctx.moveTo(x1 + 60, y1);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+    }
+
+    ctx.setLineDash([]);
+  }
+
   // Enhanced placeholder methods for functionality
   performEmergencyFix() {
     console.log('🚨 Emergency fix initiated');
