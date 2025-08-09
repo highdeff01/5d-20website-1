@@ -1133,6 +1133,26 @@ class MasterAIController {
                     style="width: 100%; text-left; padding: 12px; background: transparent; color: #ccc; border: none; border-radius: 6px; cursor: pointer; margin-bottom: 4px;">
               📈 Metrics & Progress
             </button>
+            <button onclick="window.masterAI.showSection('code-workspace', this)" class="nav-btn"
+                    style="width: 100%; text-left; padding: 12px; background: transparent; color: #ccc; border: none; border-radius: 6px; cursor: pointer; margin-bottom: 4px;">
+              💻 Coding Workspace
+            </button>
+            <button onclick="window.masterAI.showSection('canvas-viewer', this)" class="nav-btn"
+                    style="width: 100%; text-left; padding: 12px; background: transparent; color: #ccc; border: none; border-radius: 6px; cursor: pointer; margin-bottom: 4px;">
+              🎯 Canvas Viewer
+            </button>
+            <button onclick="window.masterAI.showSection('agent-behavior', this)" class="nav-btn"
+                    style="width: 100%; text-left; padding: 12px; background: transparent; color: #ccc; border: none; border-radius: 6px; cursor: pointer; margin-bottom: 4px;">
+              👁️ Agent Behavior
+            </button>
+            <button onclick="window.masterAI.showSection('dataflow-viewer', this)" class="nav-btn"
+                    style="width: 100%; text-left; padding: 12px; background: transparent; color: #ccc; border: none; border-radius: 6px; cursor: pointer; margin-bottom: 4px;">
+              🌊 Dataflow & Database
+            </button>
+            <button onclick="window.masterAI.showSection('overview-canvas', this)" class="nav-btn"
+                    style="width: 100%; text-left; padding: 12px; background: transparent; color: #ccc; border: none; border-radius: 6px; cursor: pointer; margin-bottom: 4px;">
+              🗺️ Canvas Overview
+            </button>
           </div>
         </div>
 
@@ -1533,7 +1553,7 @@ class MasterAIController {
           </button>
           <button onclick="window.masterAI.fixAllErrors()"
                   style="background: #10b981; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer;">
-            ���� Fix All
+            🔧 Fix All
           </button>
           <button onclick="window.masterAI.preventErrors()"
                   style="background: #3b82f6; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer;">
