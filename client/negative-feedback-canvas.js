@@ -73,7 +73,7 @@ class NegativeFeedbackCanvas {
       <div style="color: #ff4444; font-weight: bold; margin-bottom: 15px; text-align: center;">
         🔍 NEGATIVE FEEDBACK ANALYZER
       </div>
-      
+
       <div style="margin-bottom: 15px;">
         <div style="color: #ffaa44; font-weight: bold; margin-bottom: 8px;">Analysis Modes:</div>
         <button id="analyze-anomalies" style="width: 100%; margin: 2px; padding: 6px; background: #ff4444; color: white; border: none; border-radius: 4px; cursor: pointer;">
@@ -89,7 +89,7 @@ class NegativeFeedbackCanvas {
           Generate Inferences
         </button>
       </div>
-      
+
       <div style="margin-bottom: 15px;">
         <div style="color: #ffaa44; font-weight: bold; margin-bottom: 8px;">Live Analysis:</div>
         <div id="negative-stats" style="font-size: 10px; color: #ccc;">
@@ -99,16 +99,16 @@ class NegativeFeedbackCanvas {
           Confidence: <span id="confidence-level">0%</span>
         </div>
       </div>
-      
+
       <div style="margin-bottom: 15px;">
         <div style="color: #ffaa44; font-weight: bold; margin-bottom: 8px;">Pattern Detection:</div>
         <div id="pattern-list" style="font-size: 9px; color: #aaa; max-height: 100px; overflow-y: auto;">
           Scanning for negative patterns...
         </div>
       </div>
-      
+
       <div>
-        <button onclick="this.parentElement.style.display='none'" 
+        <button onclick="this.parentElement.style.display='none'"
                 style="width: 100%; padding: 8px; background: #aa0000; color: white; border: none; border-radius: 4px; cursor: pointer;">
           Close Analyzer
         </button>
@@ -375,6 +375,9 @@ class NegativeFeedbackCanvas {
     this.ctx.textAlign = "center";
     this.ctx.fillText("NEGATIVE FEEDBACK ANALYSIS", this.canvas.width / 2, 40);
 
+    // Draw working spirals
+    this.drawWorkingSpirals();
+
     // Draw negative patterns
     this.drawNegativePatterns();
 
@@ -388,6 +391,85 @@ class NegativeFeedbackCanvas {
     this.drawAnalysisWaves();
 
     requestAnimationFrame(() => this.animate());
+  }
+
+  drawWorkingSpirals() {
+    const centerY = this.canvas.height / 2 + 50;
+
+    // Create multiple working spiral analyzers
+    for (let spiralIndex = 0; spiralIndex < 5; spiralIndex++) {
+      const centerX = (this.canvas.width / 6) * (spiralIndex + 1);
+
+      // Draw negative energy spiral with proper animation
+      for (let ring = 0; ring < 10; ring++) {
+        const baseRadius = ring * 12 + 25;
+        const segments = 12 + ring;
+
+        for (let segment = 0; segment < segments; segment++) {
+          const angle = (segment / segments) * Math.PI * 2;
+          const spiralAngle = angle + this.time * (0.8 + ring * 0.05) + spiralIndex * 0.3;
+
+          // Spiral with negative feedback distortion
+          const radius = baseRadius + Math.sin(spiralAngle * 2 + this.time * 1.5) * (8 + ring * 2);
+          const x = centerX + Math.cos(spiralAngle) * radius;
+          const y = centerY + Math.sin(spiralAngle) * radius;
+
+          // Calculate intensity for spiral effect
+          const intensity = Math.max(0, 1 - (ring / 10)) * (0.6 + Math.sin(this.time * 2 + spiralAngle) * 0.4);
+
+          // Draw spiral particle
+          this.ctx.beginPath();
+          this.ctx.arc(x, y, 1.5 + intensity * 2, 0, Math.PI * 2);
+
+          // Negative energy colors
+          const colors = ['#ff2222', '#ff4444', '#ff6666', '#ff8888', '#ffaaaa'];
+          const color = colors[spiralIndex] || '#ff4444';
+          this.ctx.fillStyle = color.replace('#', `rgba(${parseInt(color.substr(1, 2), 16)}, ${parseInt(color.substr(3, 2), 16)}, ${parseInt(color.substr(5, 2), 16)}, ${intensity})`);
+          this.ctx.fill();
+
+          // Draw spiral connection lines
+          if (ring > 0 && segment % 3 === 0) {
+            const prevAngle = spiralAngle - 0.2;
+            const prevRadius = baseRadius - 12 + Math.sin(prevAngle * 2 + this.time * 1.5) * (8 + (ring - 1) * 2);
+            const prevX = centerX + Math.cos(prevAngle) * prevRadius;
+            const prevY = centerY + Math.sin(prevAngle) * prevRadius;
+
+            this.ctx.beginPath();
+            this.ctx.moveTo(prevX, prevY);
+            this.ctx.lineTo(x, y);
+            this.ctx.strokeStyle = color.replace('#', `rgba(${parseInt(color.substr(1, 2), 16)}, ${parseInt(color.substr(3, 2), 16)}, ${parseInt(color.substr(5, 2), 16)}, ${intensity * 0.4})`);
+            this.ctx.lineWidth = 0.8;
+            this.ctx.stroke();
+          }
+        }
+      }
+
+      // Central spiral vortex
+      this.ctx.beginPath();
+      const vortexRadius = 10 + Math.sin(this.time * 3 + spiralIndex) * 3;
+      const vortexGradient = this.ctx.createRadialGradient(centerX, centerY, 0, centerX, centerY, vortexRadius);
+      vortexGradient.addColorStop(0, 'rgba(255, 255, 255, 0.9)');
+      vortexGradient.addColorStop(0.5, colors[spiralIndex] + 'BB');
+      vortexGradient.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      this.ctx.fillStyle = vortexGradient;
+      this.ctx.arc(centerX, centerY, vortexRadius, 0, Math.PI * 2);
+      this.ctx.fill();
+
+      // Spiral analysis data
+      this.ctx.fillStyle = '#ffffff';
+      this.ctx.font = '11px monospace';
+      this.ctx.textAlign = 'center';
+      this.ctx.fillText(`Spiral ${spiralIndex + 1}`, centerX, centerY + 80);
+
+      this.ctx.font = '9px monospace';
+      this.ctx.fillStyle = colors[spiralIndex];
+      this.ctx.fillText('ACTIVE', centerX, centerY + 95);
+
+      // Dynamic negative pattern strength
+      const patternStrength = Math.floor((0.4 + Math.sin(this.time + spiralIndex) * 0.6) * 100);
+      this.ctx.fillStyle = '#ffcccc';
+      this.ctx.fillText(`${patternStrength}%`, centerX, centerY + 108);
+    }
   }
 
   drawNegativePatterns() {

@@ -48,6 +48,9 @@ class AdvancedAICollaborationSystem {
     this.setupAdvancedMode();
 
     console.log('✅ Advanced AI Collaboration System operational');
+
+    // Make globally accessible
+    window.advancedAICollaboration = this;
   }
 
   setupCanvasRefresh() {
