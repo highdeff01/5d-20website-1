@@ -579,7 +579,7 @@ class MasterAIController {
     }
 
     // Process with screenshot service
-    if (this.screenshotService) {
+    if (this.screenshotService && typeof this.screenshotService.processExternalData === 'function') {
       this.screenshotService.processExternalData(callData);
     }
   }
