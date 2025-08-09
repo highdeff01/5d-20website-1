@@ -130,6 +130,58 @@ class MasterAIController {
     }
   }
 
+  loadPersistentData() {
+    console.log('💾 Loading persistent data...');
+
+    try {
+      // Try to load saved data from localStorage
+      const savedData = localStorage.getItem('masterAIControllerData');
+      if (savedData) {
+        const data = JSON.parse(savedData);
+
+        // Restore error patterns
+        if (data.errorPatterns) {
+          this.errorPatterns = new Map(data.errorPatterns);
+        }
+
+        // Restore learning data
+        if (data.learningData) {
+          Object.entries(data.learningData).forEach(([key, value]) => {
+            this.learningDatabase.set(key, new Map(value));
+          });
+        }
+
+        console.log('✅ Persistent data loaded successfully');
+      }
+    } catch (error) {
+      console.warn('⚠️ Failed to load persistent data:', error);
+    }
+
+    // Auto-save data every 5 minutes
+    setInterval(() => {
+      this.savePersistentData();
+    }, 300000);
+  }
+
+  savePersistentData() {
+    try {
+      const dataToSave = {
+        errorPatterns: Array.from(this.errorPatterns.entries()),
+        learningData: Object.fromEntries(
+          Array.from(this.learningDatabase.entries()).map(([key, map]) => [
+            key, Array.from(map.entries())
+          ])
+        ),
+        timestamp: Date.now()
+      };
+
+      localStorage.setItem('masterAIControllerData', JSON.stringify(dataToSave));
+      console.log('💾 Persistent data saved');
+    } catch (error) {
+      console.warn('⚠️ Failed to save persistent data:', error);
+    }
+  }
+
   initializeEnhancedServices() {
     console.log('🔧 Initializing enhanced services...');
 
