@@ -147,6 +147,12 @@ import "./canvas-tabbed-system.js";
 // Canvas Metrics System
 import "./canvas-metrics-system.js";
 
+// Visual AI Training System
+import "./visual-ai-training-system.js";
+
+// Enhanced Create Features System
+import "./enhanced-create-features-system.js";
+
 // Notification System and AI Entity Fixes
 import "./notification-and-ai-fixes.js";
 
