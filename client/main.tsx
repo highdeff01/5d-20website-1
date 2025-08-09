@@ -135,6 +135,9 @@ import "./comprehensive-ai-fixes.js";
 // Negative Feedback Analysis Canvas
 import "./negative-feedback-canvas.js";
 
+// Active AI Collaboration Network
+import "./active-ai-collaboration-network.js";
+
 // Notification System and AI Entity Fixes
 import "./notification-and-ai-fixes.js";
 
