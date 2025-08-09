@@ -395,6 +395,7 @@ class NegativeFeedbackCanvas {
 
   drawWorkingSpirals() {
     const centerY = this.canvas.height / 2 + 50;
+    const colors = ['#ff2222', '#ff4444', '#ff6666', '#ff8888', '#ffaaaa'];
 
     // Create multiple working spiral analyzers
     for (let spiralIndex = 0; spiralIndex < 5; spiralIndex++) {
