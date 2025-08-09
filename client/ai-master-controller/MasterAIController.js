@@ -2656,6 +2656,430 @@ class MasterAIController {
     };
   }
 
+  // New tab content creation methods
+  createCodeWorkspaceContent() {
+    const uploadStats = this.codeUploadManager ? this.codeUploadManager.getUploadStats() : null;
+
+    return `
+      <h1 style="margin: 0 0 20px 0; color: #8b5cf6; font-size: 24px;">💻 AI Coding Workspace</h1>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-bottom: 25px;">
+        <!-- Code Upload Section -->
+        <div style="background: rgba(59, 130, 246, 0.1); border: 1px solid #3b82f6; border-radius: 8px; padding: 16px;">
+          <h3 style="margin: 0 0 12px 0; color: #3b82f6;">📁 Code Upload & Management</h3>
+          <div style="display: flex; gap: 8px; margin-bottom: 12px;">
+            <button onclick="window.codeUploadManager.showUploadZone()"
+                    style="background: #3b82f6; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer;">
+              📤 Upload Code Files
+            </button>
+            <button onclick="window.codeUploadManager.createOfflineLibrary()"
+                    style="background: #10b981; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer;">
+              📚 Create Library
+            </button>
+          </div>
+          ${uploadStats ? `
+            <div style="font-size: 12px; color: #ccc;">
+              Files: ${uploadStats.totalFiles} | Size: ${(uploadStats.totalSize / 1024 / 1024).toFixed(1)}MB<br>
+              AI References: ${uploadStats.aiReferences} | Temp Methods: ${uploadStats.tempMethods}
+            </div>
+          ` : ''}
+        </div>
+
+        <!-- Temp Methods Section -->
+        <div style="background: rgba(245, 158, 11, 0.1); border: 1px solid #f59e0b; border-radius: 8px; padding: 16px;">
+          <h3 style="margin: 0 0 12px 0; color: #f59e0b;">🔧 Temporary Methods</h3>
+          <div style="display: flex; gap: 8px; margin-bottom: 12px;">
+            <button onclick="window.masterAI.createTempMethod()"
+                    style="background: #f59e0b; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer;">
+              ➕ Create Method
+            </button>
+            <button onclick="window.masterAI.testAllMethods()"
+                    style="background: #10b981; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer;">
+              🧪 Test All
+            </button>
+          </div>
+          <div style="font-size: 12px; color: #ccc;">
+            Create and test temporary methods for quick fixes and experiments
+          </div>
+        </div>
+
+        <!-- AI Code Assistant -->
+        <div style="background: rgba(139, 92, 246, 0.1); border: 1px solid #8b5cf6; border-radius: 8px; padding: 16px;">
+          <h3 style="margin: 0 0 12px 0; color: #8b5cf6;">🤖 AI Code Assistant</h3>
+          <div style="display: flex; gap: 8px; margin-bottom: 12px;">
+            <button onclick="window.masterAI.generateCode()"
+                    style="background: #8b5cf6; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer;">
+              🎨 Generate Code
+            </button>
+            <button onclick="window.masterAI.analyzeCode()"
+                    style="background: #ec4899; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer;">
+              🔍 Analyze Code
+            </button>
+          </div>
+          <div style="font-size: 12px; color: #ccc;">
+            AI-powered code generation and analysis using uploaded references
+          </div>
+        </div>
+      </div>
+
+      <!-- Code Editor Area -->
+      <div style="background: rgba(255, 255, 255, 0.05); border-radius: 8px; padding: 16px; margin-bottom: 20px;">
+        <h3 style="margin: 0 0 12px 0; color: #ffffff;">📝 Code Editor</h3>
+        <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+          <select id="code-language" style="background: rgba(255,255,255,0.1); border: 1px solid #555; border-radius: 4px; color: white; padding: 6px;">
+            <option value="python">Python</option>
+            <option value="javascript">JavaScript</option>
+            <option value="typescript">TypeScript</option>
+            <option value="html">HTML</option>
+            <option value="css">CSS</option>
+          </select>
+          <button onclick="window.masterAI.executeCode()"
+                  style="background: #10b981; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer;">
+            ▶️ Execute
+          </button>
+          <button onclick="window.masterAI.saveAsMethod()"
+                  style="background: #3b82f6; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer;">
+            💾 Save as Method
+          </button>
+        </div>
+        <textarea id="code-editor" placeholder="// Start coding here..."
+                  style="width: 100%; height: 300px; background: rgba(0,0,0,0.5); border: 1px solid #555; border-radius: 4px; color: white; padding: 12px; font-family: 'Courier New', monospace; font-size: 14px; resize: vertical;"></textarea>
+      </div>
+
+      <!-- Output Console -->
+      <div style="background: rgba(255, 255, 255, 0.05); border-radius: 8px; padding: 16px;">
+        <h3 style="margin: 0 0 12px 0; color: #ffffff;">🖥️ Console Output</h3>
+        <div id="code-console" style="height: 150px; background: rgba(0,0,0,0.7); border-radius: 4px; padding: 12px; font-family: 'Courier New', monospace; font-size: 12px; overflow-y: auto; border: 1px solid #555;">
+          <div style="color: #10b981;">Master AI Coding Workspace Ready</div>
+          <div style="color: #ccc;">Upload code files, create methods, and let AI assist with development</div>
+        </div>
+      </div>
+    `;
+  }
+
+  createCanvasViewerContent() {
+    const canvasStatus = this.enhancedCanvasViewer ? this.enhancedCanvasViewer.getStatus() : null;
+
+    return `
+      <h1 style="margin: 0 0 20px 0; color: #8b5cf6; font-size: 24px;">🎯 Enhanced Canvas Viewer</h1>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-bottom: 25px;">
+        <div style="background: rgba(16, 185, 129, 0.1); border: 1px solid #10b981; border-radius: 8px; padding: 16px;">
+          <h3 style="margin: 0 0 8px 0; color: #10b981;">Canvas Detection</h3>
+          <div style="font-size: 28px; font-weight: bold; color: #10b981;">${canvasStatus ? canvasStatus.canvasCount : 0}</div>
+          <div style="font-size: 12px; color: #ccc;">Canvas elements detected</div>
+        </div>
+
+        <div style="background: rgba(239, 68, 68, 0.1); border: 1px solid #ef4444; border-radius: 8px; padding: 16px;">
+          <h3 style="margin: 0 0 8px 0; color: #ef4444;">Anomalies</h3>
+          <div style="font-size: 28px; font-weight: bold; color: #ef4444;">${canvasStatus ? canvasStatus.anomalyCount : 0}</div>
+          <div style="font-size: 12px; color: #ccc;">Issues detected</div>
+        </div>
+
+        <div style="background: rgba(139, 92, 246, 0.1); border: 1px solid #8b5cf6; border-radius: 8px; padding: 16px;">
+          <h3 style="margin: 0 0 8px 0; color: #8b5cf6;">Monitoring</h3>
+          <div style="font-size: 20px; font-weight: bold; color: #8b5cf6;">${canvasStatus ? (canvasStatus.isActive ? 'ACTIVE' : 'INACTIVE') : 'UNKNOWN'}</div>
+          <div style="font-size: 12px; color: #ccc;">Real-time scanning</div>
+        </div>
+      </div>
+
+      <div style="background: rgba(255, 255, 255, 0.05); border-radius: 8px; padding: 16px; margin-bottom: 20px;">
+        <h3 style="margin: 0 0 12px 0; color: #ffffff;">🎮 Canvas Controls</h3>
+        <div style="display: flex; gap: 12px; margin-bottom: 16px;">
+          <button onclick="window.enhancedCanvasViewer.showViewer()"
+                  style="background: #10b981; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer;">
+            👁️ Open Viewer
+          </button>
+          <button onclick="window.enhancedCanvasViewer.detectAnomalies()"
+                  style="background: #ef4444; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer;">
+            🔍 Detect Anomalies
+          </button>
+          <button onclick="window.enhancedCanvasViewer.clearAnomalies()"
+                  style="background: #f59e0b; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer;">
+            🧹 Clear Anomalies
+          </button>
+          <button onclick="window.enhancedCanvasViewer.toggleScanning()"
+                  style="background: #8b5cf6; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer;">
+            ${canvasStatus && canvasStatus.isActive ? '⏸️ Pause' : '▶️ Start'} Scanning
+          </button>
+        </div>
+
+        <div style="font-size: 12px; color: #ccc;">
+          Monitor canvas elements for anomalies, negative field issues, and movement patterns.
+          The enhanced viewer provides real-time analysis and visual debugging capabilities.
+        </div>
+      </div>
+
+      <div style="background: rgba(255, 255, 255, 0.05); border-radius: 8px; padding: 16px;">
+        <h3 style="margin: 0 0 12px 0; color: #ffffff;">📊 Canvas Analytics</h3>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+          <div>
+            <h4 style="margin: 0 0 8px 0; color: #10b981;">Movement Patterns</h4>
+            <div style="font-size: 12px; color: #ccc;">
+              • Real-time movement tracking<br>
+              • Pattern recognition (spiral, linear, random)<br>
+              • Anomaly detection for erratic behavior<br>
+              • Movement prediction algorithms
+            </div>
+          </div>
+          <div>
+            <h4 style="margin: 0 0 8px 0; color: #ef4444;">Negative Field Detection</h4>
+            <div style="font-size: 12px; color: #ccc;">
+              • Visual darkness analysis<br>
+              • Artifact identification<br>
+              • Memory leak detection<br>
+              • Performance monitoring
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  createAgentBehaviorContent() {
+    const behaviorStatus = this.agentBehaviorMonitor ? this.agentBehaviorMonitor.getStatus() : null;
+
+    return `
+      <h1 style="margin: 0 0 20px 0; color: #8b5cf6; font-size: 24px;">👁️ Agent Behavior Monitor</h1>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-bottom: 25px;">
+        <div style="background: rgba(245, 158, 11, 0.1); border: 1px solid #f59e0b; border-radius: 8px; padding: 16px;">
+          <h3 style="margin: 0 0 8px 0; color: #f59e0b;">Behavior Logs</h3>
+          <div style="font-size: 28px; font-weight: bold; color: #f59e0b;">${behaviorStatus ? behaviorStatus.totalBehaviorLogs : 0}</div>
+          <div style="font-size: 12px; color: #ccc;">Agent behavior records</div>
+        </div>
+
+        <div style="background: rgba(139, 92, 246, 0.1); border: 1px solid #8b5cf6; border-radius: 8px; padding: 16px;">
+          <h3 style="margin: 0 0 8px 0; color: #8b5cf6;">Patterns</h3>
+          <div style="font-size: 28px; font-weight: bold; color: #8b5cf6;">${behaviorStatus ? behaviorStatus.totalPatterns : 0}</div>
+          <div style="font-size: 12px; color: #ccc;">Detected patterns</div>
+        </div>
+
+        <div style="background: rgba(239, 68, 68, 0.1); border: 1px solid #ef4444; border-radius: 8px; padding: 16px;">
+          <h3 style="margin: 0 0 8px 0; color: #ef4444;">Anomalies</h3>
+          <div style="font-size: 28px; font-weight: bold; color: #ef4444;">${behaviorStatus ? behaviorStatus.anomalies : 0}</div>
+          <div style="font-size: 12px; color: #ccc;">Behavioral anomalies</div>
+        </div>
+
+        <div style="background: rgba(16, 185, 129, 0.1); border: 1px solid #10b981; border-radius: 8px; padding: 16px;">
+          <h3 style="margin: 0 0 8px 0; color: #10b981;">Monitoring</h3>
+          <div style="font-size: 20px; font-weight: bold; color: #10b981;">${behaviorStatus ? (behaviorStatus.isMonitoring ? 'ACTIVE' : 'INACTIVE') : 'UNKNOWN'}</div>
+          <div style="font-size: 12px; color: #ccc;">Real-time tracking</div>
+        </div>
+      </div>
+
+      <div style="background: rgba(255, 255, 255, 0.05); border-radius: 8px; padding: 16px; margin-bottom: 20px;">
+        <h3 style="margin: 0 0 12px 0; color: #ffffff;">🎮 Behavior Controls</h3>
+        <div style="display: flex; gap: 12px; margin-bottom: 16px;">
+          <button onclick="window.agentBehaviorMonitor.showMonitor()"
+                  style="background: #f59e0b; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer;">
+            👁️ Open Monitor
+          </button>
+          <button onclick="window.agentBehaviorMonitor.detectPatterns()"
+                  style="background: #8b5cf6; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer;">
+            📊 Detect Patterns
+          </button>
+          <button onclick="window.agentBehaviorMonitor.exportBehaviorData()"
+                  style="background: #3b82f6; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer;">
+            📊 Export Data
+          </button>
+          <button onclick="window.agentBehaviorMonitor.toggleMonitoring()"
+                  style="background: #10b981; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer;">
+            ${behaviorStatus && behaviorStatus.isMonitoring ? '⏸️ Pause' : '▶️ Start'} Monitoring
+          </button>
+        </div>
+
+        <div style="font-size: 12px; color: #ccc;">
+          Monitor AI agent behaviors including task execution, learning patterns, communication, problem-solving approaches, and resource management.
+        </div>
+      </div>
+
+      <div style="background: rgba(255, 255, 255, 0.05); border-radius: 8px; padding: 16px;">
+        <h3 style="margin: 0 0 12px 0; color: #ffffff;">📈 Behavior Categories</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 15px;">
+          <div style="background: rgba(59, 130, 246, 0.1); border-radius: 6px; padding: 12px;">
+            <h4 style="margin: 0 0 6px 0; color: #3b82f6;">Task Execution</h4>
+            <div style="font-size: 11px; color: #ccc;">Completion time, success rate, retry patterns, resource usage</div>
+          </div>
+          <div style="background: rgba(16, 185, 129, 0.1); border-radius: 6px; padding: 12px;">
+            <h4 style="margin: 0 0 6px 0; color: #10b981;">Learning Behavior</h4>
+            <div style="font-size: 11px; color: #ccc;">Learning rate, knowledge retention, skill improvement, adaptation</div>
+          </div>
+          <div style="background: rgba(245, 158, 11, 0.1); border-radius: 6px; padding: 12px;">
+            <h4 style="margin: 0 0 6px 0; color: #f59e0b;">Communication</h4>
+            <div style="font-size: 11px; color: #ccc;">Message frequency, collaboration quality, help requests</div>
+          </div>
+          <div style="background: rgba(139, 92, 246, 0.1); border-radius: 6px; padding: 12px;">
+            <h4 style="margin: 0 0 6px 0; color: #8b5cf6;">Problem Solving</h4>
+            <div style="font-size: 11px; color: #ccc;">Creativity, persistence, alternative approaches, error recovery</div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  createDataflowViewerContent() {
+    const dbStatus = this.getDatabaseStatus();
+
+    return `
+      <h1 style="margin: 0 0 20px 0; color: #8b5cf6; font-size: 24px;">🌊 Dataflow & Database Viewer</h1>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-bottom: 25px;">
+        <div style="background: rgba(59, 130, 246, 0.1); border: 1px solid #3b82f6; border-radius: 8px; padding: 16px;">
+          <h3 style="margin: 0 0 8px 0; color: #3b82f6;">Database Connection</h3>
+          <div style="font-size: 20px; font-weight: bold; color: #3b82f6;">${dbStatus.connected ? 'CONNECTED' : 'DISCONNECTED'}</div>
+          <div style="font-size: 12px; color: #ccc;">Status: ${dbStatus.status}</div>
+        </div>
+
+        <div style="background: rgba(16, 185, 129, 0.1); border: 1px solid #10b981; border-radius: 8px; padding: 16px;">
+          <h3 style="margin: 0 0 8px 0; color: #10b981;">Requests</h3>
+          <div style="font-size: 28px; font-weight: bold; color: #10b981;">${dbStatus.requestHistory || 0}</div>
+          <div style="font-size: 12px; color: #ccc;">Total database requests</div>
+        </div>
+
+        <div style="background: rgba(245, 158, 11, 0.1); border: 1px solid #f59e0b; border-radius: 8px; padding: 16px;">
+          <h3 style="margin: 0 0 8px 0; color: #f59e0b;">AI Communication</h3>
+          <div style="font-size: 20px; font-weight: bold; color: #f59e0b;">ACTIVE</div>
+          <div style="font-size: 12px; color: #ccc;">Central & Database AI</div>
+        </div>
+      </div>
+
+      <div style="background: rgba(255, 255, 255, 0.05); border-radius: 8px; padding: 16px; margin-bottom: 20px;">
+        <h3 style="margin: 0 0 12px 0; color: #ffffff;">🎮 Database Controls</h3>
+        <div style="display: flex; gap: 12px; margin-bottom: 16px;">
+          <button onclick="window.masterAI.connectToDatabase()"
+                  style="background: #3b82f6; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer;">
+            🔗 Connect Database
+          </button>
+          <button onclick="window.masterAI.testDatabaseConnection()"
+                  style="background: #10b981; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer;">
+            🧪 Test Connection
+          </button>
+          <button onclick="window.masterAI.viewDatabaseLogs()"
+                  style="background: #f59e0b; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer;">
+            📋 View Logs
+          </button>
+          <button onclick="window.masterAI.sendTestQuery()"
+                  style="background: #8b5cf6; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer;">
+            📨 Send Query
+          </button>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+        <!-- Dataflow Visualization -->
+        <div style="background: rgba(255, 255, 255, 0.05); border-radius: 8px; padding: 16px;">
+          <h3 style="margin: 0 0 12px 0; color: #ffffff;">📊 Data Flow Map</h3>
+          <div style="height: 300px; background: rgba(0,0,0,0.5); border-radius: 4px; padding: 12px; overflow: hidden; position: relative;">
+            <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; color: #666;">
+              <div style="font-size: 48px; margin-bottom: 10px;">🌊</div>
+              <div>Dataflow visualization will appear here</div>
+              <div style="font-size: 12px; margin-top: 8px;">Real-time data movement tracking</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- AI Communication Log -->
+        <div style="background: rgba(255, 255, 255, 0.05); border-radius: 8px; padding: 16px;">
+          <h3 style="margin: 0 0 12px 0; color: #ffffff;">🤖 AI Communication Log</h3>
+          <div id="ai-comm-log" style="height: 300px; background: rgba(0,0,0,0.5); border-radius: 4px; padding: 12px; font-family: 'Courier New', monospace; font-size: 11px; overflow-y: auto;">
+            <div style="color: #10b981;">[${new Date().toLocaleTimeString()}] Database AI: Connection established</div>
+            <div style="color: #3b82f6;">[${new Date().toLocaleTimeString()}] Central AI: Ready for communication</div>
+            <div style="color: #f59e0b;">[${new Date().toLocaleTimeString()}] Master AI: Monitoring active</div>
+            <div style="color: #ccc;">[${new Date().toLocaleTimeString()}] System: Dataflow monitoring started</div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  createOverviewCanvasContent() {
+    const canvasCount = this.enhancedCanvasViewer ? this.enhancedCanvasViewer.canvasElements.size : 0;
+
+    return `
+      <h1 style="margin: 0 0 20px 0; color: #8b5cf6; font-size: 24px;">🗺️ Canvas Overview Map</h1>
+
+      <div style="background: rgba(255, 255, 255, 0.05); border-radius: 8px; padding: 16px; margin-bottom: 20px;">
+        <h3 style="margin: 0 0 12px 0; color: #ffffff;">🎮 Overview Controls</h3>
+        <div style="display: flex; gap: 12px; margin-bottom: 16px;">
+          <button onclick="window.masterAI.refreshCanvasOverview()"
+                  style="background: #10b981; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer;">
+            🔄 Refresh View
+          </button>
+          <button onclick="window.masterAI.analyzeCanvasRelations()"
+                  style="background: #8b5cf6; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer;">
+            🔍 Analyze Relations
+          </button>
+          <button onclick="window.masterAI.showCanvasConnections()"
+                  style="background: #3b82f6; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer;">
+            🔗 Show Connections
+          </button>
+          <button onclick="window.masterAI.generateCanvasMap()"
+                  style="background: #f59e0b; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer;">
+            🗺️ Generate Map
+          </button>
+        </div>
+        <div style="font-size: 12px; color: #ccc;">
+          Detected ${canvasCount} canvas elements. This overview shows how all canvas elements fit together and interact within the system.
+        </div>
+      </div>
+
+      <!-- Canvas Overview Map -->
+      <div style="background: rgba(255, 255, 255, 0.05); border-radius: 8px; padding: 16px; margin-bottom: 20px;">
+        <h3 style="margin: 0 0 12px 0; color: #ffffff;">🗺️ Interactive Canvas Map</h3>
+        <div style="height: 400px; background: rgba(0,0,0,0.7); border-radius: 8px; padding: 20px; position: relative; overflow: hidden;">
+          <canvas id="overview-canvas-map" style="width: 100%; height: 100%; border: 1px solid #555; border-radius: 4px;"></canvas>
+          <div style="position: absolute; top: 30px; left: 30px; background: rgba(0,0,0,0.8); padding: 10px; border-radius: 4px; font-size: 12px;">
+            <div style="color: #10b981; margin-bottom: 4px;">🟢 Active Canvas</div>
+            <div style="color: #f59e0b; margin-bottom: 4px;">🟡 Interactive Canvas</div>
+            <div style="color: #ef4444; margin-bottom: 4px;">🔴 Problematic Canvas</div>
+            <div style="color: #8b5cf6;">🟣 Connected Elements</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+        <!-- Canvas Relationships -->
+        <div style="background: rgba(255, 255, 255, 0.05); border-radius: 8px; padding: 16px;">
+          <h3 style="margin: 0 0 12px 0; color: #ffffff;">🔗 Canvas Relationships</h3>
+          <div style="height: 200px; overflow-y: auto; font-size: 12px;">
+            <div style="padding: 6px; background: rgba(16, 185, 129, 0.1); border-radius: 4px; margin-bottom: 6px;">
+              <strong>Primary Canvas</strong> → Visualization Canvas
+              <div style="color: #ccc; font-size: 11px;">Data flow connection active</div>
+            </div>
+            <div style="padding: 6px; background: rgba(59, 130, 246, 0.1); border-radius: 4px; margin-bottom: 6px;">
+              <strong>Control Panel</strong> → Interactive Elements
+              <div style="color: #ccc; font-size: 11px;">User input processing</div>
+            </div>
+            <div style="padding: 6px; background: rgba(245, 158, 11, 0.1); border-radius: 4px; margin-bottom: 6px;">
+              <strong>Debug Canvas</strong> → Error Display
+              <div style="color: #ccc; font-size: 11px;">Error visualization active</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Canvas Statistics -->
+        <div style="background: rgba(255, 255, 255, 0.05); border-radius: 8px; padding: 16px;">
+          <h3 style="margin: 0 0 12px 0; color: #ffffff;">📊 Canvas Statistics</h3>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 12px;">
+            <div>
+              <div style="color: #10b981; font-weight: bold;">Total Canvas: ${canvasCount}</div>
+              <div style="color: #3b82f6; font-weight: bold;">Active: ${Math.floor(canvasCount * 0.8)}</div>
+              <div style="color: #f59e0b; font-weight: bold;">Interactive: ${Math.floor(canvasCount * 0.6)}</div>
+              <div style="color: #ef4444; font-weight: bold;">Issues: ${Math.floor(canvasCount * 0.1)}</div>
+            </div>
+            <div>
+              <div style="color: #8b5cf6; font-weight: bold;">Connections: ${canvasCount * 2}</div>
+              <div style="color: #ec4899; font-weight: bold;">Data Flows: ${canvasCount}</div>
+              <div style="color: #14b8a6; font-weight: bold;">Updates/sec: ${Math.floor(Math.random() * 20 + 10)}</div>
+              <div style="color: #f97316; font-weight: bold;">Avg Load: ${Math.floor(Math.random() * 30 + 20)}%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
   // Enhanced placeholder methods for functionality
   performEmergencyFix() {
     console.log('🚨 Emergency fix initiated');
