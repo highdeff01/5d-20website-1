@@ -56,12 +56,12 @@ class EnhancedAIAutoFixService {
 
   async initialize() {
     console.log('🔧 Enhanced AI Auto-Fix Service: Initializing...');
-    
+
     this.loadFixMethods();
     this.startContinuousScanning();
     this.createFixInterface();
     await this.performInitialScan();
-    
+
     // Register global functions
     (window as any).autoFix = this.autoFix.bind(this);
     (window as any).detectIssues = this.detectIssues.bind(this);
@@ -277,10 +277,10 @@ class EnhancedAIAutoFixService {
   private async performInitialScan() {
     console.log('🔍 Performing initial system scan...');
     await this.detectIssues();
-    
+
     const criticalIssues = Array.from(this.detectedIssues.values())
       .filter(issue => issue.severity === 'critical' && issue.autoFixable);
-    
+
     if (criticalIssues.length > 0) {
       console.log(`⚠️ Found ${criticalIssues.length} critical auto-fixable issues`);
       this.showAutoFixSuggestion(criticalIssues);
@@ -297,7 +297,7 @@ class EnhancedAIAutoFixService {
 
   public async detectIssues(): Promise<DetectedIssue[]> {
     if (this.isScanning) return Array.from(this.detectedIssues.values());
-    
+
     this.isScanning = true;
     console.log('🔍 Scanning for issues...');
 
@@ -334,7 +334,7 @@ class EnhancedAIAutoFixService {
 
     this.isScanning = false;
     console.log(`✅ Scan complete. Found ${issues.length} issues.`);
-    
+
     return issues;
   }
 
@@ -344,7 +344,7 @@ class EnhancedAIAutoFixService {
 
     for (const canvas of canvases) {
       const canvasElement = canvas as HTMLCanvasElement;
-      
+
       // Check for rendering issues
       try {
         const ctx = canvasElement.getContext('2d');
@@ -558,7 +558,7 @@ class EnhancedAIAutoFixService {
     if ('memory' in (performance as any)) {
       const memory = (performance as any).memory;
       const usagePercent = (memory.usedJSHeapSize / memory.jsHeapSizeLimit) * 100;
-      
+
       if (usagePercent > 80) {
         issues.push({
           id: 'high-memory-usage',
@@ -626,7 +626,7 @@ class EnhancedAIAutoFixService {
 
   public async autoFix(issueId?: string, methodId?: string): Promise<AutoFixResult> {
     const startTime = Date.now();
-    
+
     try {
       let issue: DetectedIssue | undefined;
       let method: FixMethod | undefined;
@@ -640,7 +640,7 @@ class EnhancedAIAutoFixService {
         // Use specified method or best suggested method
         const methodToUse = methodId || issue.suggestedFixes[0];
         method = this.fixMethods.get(methodToUse);
-        
+
         if (!method) {
           throw new Error(`Fix method ${methodToUse} not found`);
         }
@@ -653,14 +653,14 @@ class EnhancedAIAutoFixService {
         // Auto-select the best fix for critical issues
         const criticalIssues = Array.from(this.detectedIssues.values())
           .filter(i => i.severity === 'critical' && i.autoFixable);
-        
+
         if (criticalIssues.length === 0) {
           throw new Error('No auto-fixable critical issues found');
         }
 
         issue = criticalIssues[0];
         method = this.fixMethods.get(issue.suggestedFixes[0]);
-        
+
         if (!method) {
           throw new Error('No suitable fix method found');
         }
@@ -673,9 +673,9 @@ class EnhancedAIAutoFixService {
 
       // Execute the fix
       const result = await this.executeFix(method, issue);
-      
+
       const timeElapsed = Date.now() - startTime;
-      
+
       const autoFixResult: AutoFixResult = {
         success: true,
         method: method.name,
@@ -687,7 +687,7 @@ class EnhancedAIAutoFixService {
       };
 
       this.fixHistory.push(autoFixResult);
-      
+
       // Remove fixed issue
       if (issue) {
         this.detectedIssues.delete(issue.id);
@@ -718,46 +718,46 @@ class EnhancedAIAutoFixService {
     switch (method.id) {
       case 'canvas-clear-redraw':
         return await this.fixCanvasClearRedraw();
-      
+
       case 'canvas-context-reset':
         return await this.fixCanvasContextReset();
-      
+
       case 'canvas-size-fix':
         return await this.fixCanvasSize();
-      
+
       case 'canvas-3d-entity-detection':
         return await this.fix3DEntityDetection();
-      
+
       case 'database-storage-cleanup':
         return await this.fixDatabaseStorageCleanup();
-      
+
       case 'database-connection-repair':
         return await this.fixDatabaseConnectionRepair();
-      
+
       case 'database-unlimited-route-fix':
         return await this.fixUnlimitedDatabaseRoute();
-      
+
       case 'ui-element-repositioning':
         return await this.fixUIElementRepositioning();
-      
+
       case 'ui-responsive-fix':
         return await this.fixUIResponsive();
-      
+
       case 'ui-minimize-system-fix':
         return await this.fixUIMinimizeSystem();
-      
+
       case 'performance-memory-cleanup':
         return await this.fixPerformanceMemoryCleanup();
-      
+
       case 'performance-animation-optimization':
         return await this.fixPerformanceAnimationOptimization();
-      
+
       case 'navigation-route-repair':
         return await this.fixNavigationRouteRepair();
-      
+
       case 'navigation-state-reset':
         return await this.fixNavigationStateReset();
-      
+
       default:
         throw new Error(`Fix method ${method.id} not implemented`);
     }
@@ -829,7 +829,7 @@ class EnhancedAIAutoFixService {
       try {
         const canvasEl = canvas as HTMLCanvasElement;
         const container = canvasEl.parentElement;
-        
+
         if (container && (canvasEl.width <= 0 || canvasEl.height <= 0)) {
           canvasEl.width = container.clientWidth || 800;
           canvasEl.height = container.clientHeight || 600;
@@ -849,7 +849,7 @@ class EnhancedAIAutoFixService {
 
   private async fix3DEntityDetection(): Promise<any> {
     const canvas3D = document.querySelector('[data-canvas-type="3d-entity-map"]') as HTMLCanvasElement;
-    
+
     if (!canvas3D) {
       return {
         details: 'No 3D entity map canvas found',
@@ -862,7 +862,7 @@ class EnhancedAIAutoFixService {
     const ctx = canvas3D.getContext('2d');
     if (ctx) {
       ctx.clearRect(0, 0, canvas3D.width, canvas3D.height);
-      
+
       // Draw simulated AI entities
       const entities = [
         { x: 100, y: 100, type: 'neural-network', active: true },
@@ -878,7 +878,7 @@ class EnhancedAIAutoFixService {
         ctx.strokeStyle = '#ffffff';
         ctx.lineWidth = 2;
         ctx.stroke();
-        
+
         // Add entity type label
         ctx.fillStyle = '#ffffff';
         ctx.font = '10px Arial';
@@ -1039,22 +1039,138 @@ class EnhancedAIAutoFixService {
 
     for (const canvas of canvases) {
       try {
-        // Import and use the canvas minimizer
-        if ((window as any).addMinimizeButtonToCanvas) {
-          (window as any).addMinimizeButtonToCanvas(canvas);
-          (canvas as HTMLElement).classList.add('has-minimize-button');
-          buttonsAdded++;
-        }
+        this.addMinimizeButtonToCanvas(canvas as HTMLCanvasElement);
+        (canvas as HTMLElement).classList.add('has-minimize-button');
+        buttonsAdded++;
       } catch (error) {
         console.warn('Error adding minimize button:', error);
       }
     }
 
+    // Also add minimize buttons to other panels
+    const panels = document.querySelectorAll('.control-panel, .ai-control-center, #system-validator-panel');
+    for (const panel of panels) {
+      if (!panel.querySelector('.minimize-btn')) {
+        try {
+          this.addMinimizeButtonToPanel(panel as HTMLElement);
+          buttonsAdded++;
+        } catch (error) {
+          console.warn('Error adding minimize button to panel:', error);
+        }
+      }
+    }
+
     return {
-      details: `Added minimize buttons to ${buttonsAdded} canvases`,
-      improvements: [`Enhanced ${buttonsAdded} canvases with minimize functionality`],
+      details: `Added minimize buttons to ${buttonsAdded} elements`,
+      improvements: [`Enhanced ${buttonsAdded} elements with minimize functionality`],
       nextSteps: ['Test minimize/maximize functionality']
     };
+  }
+
+  private addMinimizeButtonToCanvas(canvas: HTMLCanvasElement): void {
+    const container = canvas.parentElement;
+    if (!container) return;
+
+    // Create minimize button
+    const minimizeBtn = document.createElement('button');
+    minimizeBtn.innerHTML = '−';
+    minimizeBtn.className = 'minimize-btn';
+    minimizeBtn.style.cssText = `
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      width: 25px;
+      height: 25px;
+      background: rgba(0, 0, 0, 0.7);
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 16px;
+      line-height: 1;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    `;
+
+    // Position container relatively if not already
+    const containerStyle = window.getComputedStyle(container);
+    if (containerStyle.position === 'static') {
+      container.style.position = 'relative';
+    }
+
+    // Add click handler
+    let isMinimized = false;
+    const originalHeight = canvas.style.height || canvas.height + 'px';
+    const originalWidth = canvas.style.width || canvas.width + 'px';
+
+    minimizeBtn.addEventListener('click', () => {
+      if (isMinimized) {
+        // Restore
+        canvas.style.height = originalHeight;
+        canvas.style.width = originalWidth;
+        canvas.style.display = 'block';
+        minimizeBtn.innerHTML = '−';
+        isMinimized = false;
+      } else {
+        // Minimize
+        canvas.style.height = '0px';
+        canvas.style.overflow = 'hidden';
+        minimizeBtn.innerHTML = '+';
+        isMinimized = true;
+      }
+    });
+
+    container.appendChild(minimizeBtn);
+  }
+
+  private addMinimizeButtonToPanel(panel: HTMLElement): void {
+    // Create minimize button for panels
+    const minimizeBtn = document.createElement('button');
+    minimizeBtn.innerHTML = '−';
+    minimizeBtn.className = 'minimize-btn';
+    minimizeBtn.style.cssText = `
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      width: 20px;
+      height: 20px;
+      background: rgba(0, 0, 0, 0.6);
+      color: white;
+      border: none;
+      border-radius: 3px;
+      cursor: pointer;
+      font-size: 12px;
+      line-height: 1;
+      z-index: 100;
+    `;
+
+    // Position panel relatively if not already
+    const panelStyle = window.getComputedStyle(panel);
+    if (panelStyle.position === 'static') {
+      panel.style.position = 'relative';
+    }
+
+    // Add click handler
+    let isMinimized = false;
+    const content = panel.querySelector('div:not(.minimize-btn)') as HTMLElement;
+
+    minimizeBtn.addEventListener('click', () => {
+      if (isMinimized) {
+        // Restore
+        if (content) content.style.display = 'block';
+        minimizeBtn.innerHTML = '−';
+        isMinimized = false;
+      } else {
+        // Minimize
+        if (content) content.style.display = 'none';
+        minimizeBtn.innerHTML = '+';
+        isMinimized = true;
+      }
+    });
+
+    panel.appendChild(minimizeBtn);
   }
 
   private async fixPerformanceMemoryCleanup(): Promise<any> {
@@ -1227,7 +1343,7 @@ class EnhancedAIAutoFixService {
 
     content.innerHTML = `
       <h2 style="margin: 0 0 20px 0; color: #333;">🔧 AI Auto-Fix Interface</h2>
-      
+
       <div style="margin-bottom: 24px;">
         <h3 style="color: #666; margin: 0 0 12px 0;">Detected Issues (${issues.length})</h3>
         ${issues.length === 0 ? '<p style="color: #888;">No issues detected</p>' : ''}
@@ -1246,7 +1362,7 @@ class EnhancedAIAutoFixService {
                 </p>
               </div>
               ${issue.autoFixable ? `
-                <button onclick="window.enhancedAutoFix.autoFix('${issue.id}')" 
+                <button onclick="window.enhancedAutoFix.autoFix('${issue.id}')"
                         style="background: #10b981; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 12px;">
                   Auto-Fix
                 </button>
@@ -1265,7 +1381,7 @@ class EnhancedAIAutoFixService {
               <p style="margin: 0 0 8px 0; font-size: 12px; color: #666;">${method.description}</p>
               <div style="display: flex; justify-content: space-between; align-items: center;">
                 <span style="font-size: 11px; color: #888;">${method.successRate}% success</span>
-                <button onclick="window.enhancedAutoFix.autoFix(undefined, '${method.id}')" 
+                <button onclick="window.enhancedAutoFix.autoFix(undefined, '${method.id}')"
                         style="background: #3b82f6; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-size: 11px;">
                   Apply
                 </button>
@@ -1276,11 +1392,11 @@ class EnhancedAIAutoFixService {
       </div>
 
       <div style="text-align: center;">
-        <button onclick="this.closest('.fix-modal').remove()" 
+        <button onclick="this.closest('.fix-modal').remove()"
                 style="background: #ef4444; color: white; border: none; padding: 12px 24px; border-radius: 6px; cursor: pointer; margin-right: 12px;">
           Close
         </button>
-        <button onclick="window.enhancedAutoFix.detectIssues().then(() => location.reload())" 
+        <button onclick="window.enhancedAutoFix.detectIssues().then(() => location.reload())"
                 style="background: #10b981; color: white; border: none; padding: 12px 24px; border-radius: 6px; cursor: pointer;">
           Rescan Issues
         </button>
@@ -1318,10 +1434,10 @@ class EnhancedAIAutoFixService {
     if (this.scanInterval) {
       clearInterval(this.scanInterval);
     }
-    
+
     const fixButton = document.getElementById('ai-auto-fix-button');
     fixButton?.remove();
-    
+
     this.detectedIssues.clear();
     this.fixHistory = [];
     this.rollbackData.clear();
