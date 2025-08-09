@@ -15,16 +15,16 @@ class QuickActionsSystem {
 
   initialize() {
     console.log('🚀 Initializing Quick Actions System...');
-    
+
     // Setup available actions
     this.setupActions();
-    
+
     // Create quick actions interface
     this.createQuickActionsInterface();
-    
+
     // Setup keyboard shortcuts
     this.setupKeyboardShortcuts();
-    
+
     console.log('✅ Quick Actions System operational');
   }
 
@@ -90,13 +90,13 @@ class QuickActionsSystem {
     container.innerHTML = `
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
         <h3 style="margin: 0; color: #ffffff; font-size: 16px; font-weight: bold;">⚡ Quick Actions</h3>
-        <button onclick="this.parentElement.parentElement.style.display='none'" 
+        <button onclick="this.parentElement.parentElement.style.display='none'"
                 style="background: none; border: none; color: #9ca3af; cursor: pointer; font-size: 18px;">−</button>
       </div>
-      
+
       <div id="quick-actions-buttons" style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px;">
         ${Array.from(this.actions.entries()).map(([id, action]) => `
-          <button onclick="window.quickActions.executeAction('${id}')" 
+          <button onclick="window.quickActions.executeAction('${id}')"
                   style="background: ${action.color}; color: white; border: none; padding: 12px; border-radius: 8px; cursor: pointer; font-size: 12px; font-weight: 500; text-align: left; transition: opacity 0.2s;"
                   onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">
             <div style="font-size: 16px; margin-bottom: 4px;">${action.icon}</div>
@@ -105,12 +105,12 @@ class QuickActionsSystem {
           </button>
         `).join('')}
       </div>
-      
+
       <div id="action-status" style="background: rgba(255,255,255,0.1); border-radius: 6px; padding: 8px; min-height: 60px; font-size: 12px;">
         <div style="color: #10b981; font-weight: bold; margin-bottom: 4px;">✅ Quick Actions Ready</div>
         <div style="color: #cccccc;">Click any action above to begin system maintenance</div>
       </div>
-      
+
       <div style="margin-top: 12px; font-size: 10px; color: #888888; text-align: center;">
         Press Ctrl+Shift+D for quick diagnosis
       </div>
@@ -181,7 +181,7 @@ class QuickActionsSystem {
       const ctx = canvas.getContext('2d');
       return ctx && canvas.width > 0 && canvas.height > 0;
     });
-    
+
     diagnostics.systems.push({
       name: 'Canvas Systems',
       status: workingCanvases.length === canvases.length ? 'healthy' : 'issues',
@@ -196,7 +196,7 @@ class QuickActionsSystem {
     // Check AI Systems
     let aiSystemStatus = 'unknown';
     let aiDetails = 'AI systems not detected';
-    
+
     if (window.aiCollaborationNetwork) {
       const stats = window.aiCollaborationNetwork.getNetworkStats();
       aiSystemStatus = stats.activeAgents > 0 ? 'healthy' : 'issues';
@@ -212,7 +212,7 @@ class QuickActionsSystem {
     // Check Database
     let dbStatus = 'healthy';
     let dbDetails = 'Database accessible';
-    
+
     try {
       localStorage.setItem('diagnostic-test', 'test');
       localStorage.removeItem('diagnostic-test');
@@ -230,18 +230,18 @@ class QuickActionsSystem {
     });
 
     // Check Performance
-    const memoryInfo = (performance as any).memory;
+    const memoryInfo = performance.memory;
     let perfStatus = 'healthy';
     let perfDetails = 'Performance metrics normal';
-    
+
     if (memoryInfo) {
       const usedMB = Math.round(memoryInfo.usedJSHeapSize / 1048576);
       const totalMB = Math.round(memoryInfo.totalJSHeapSize / 1048576);
       const usagePercent = (usedMB / totalMB) * 100;
-      
+
       perfStatus = usagePercent > 80 ? 'issues' : 'healthy';
       perfDetails = `Memory: ${usedMB}MB/${totalMB}MB (${usagePercent.toFixed(1)}%)`;
-      
+
       if (usagePercent > 80) {
         diagnostics.issues.push('High memory usage detected');
         diagnostics.recommendations.push('Run Performance Boost to optimize memory');
@@ -255,7 +255,7 @@ class QuickActionsSystem {
     });
 
     this.diagnosticResults.set('latest', diagnostics);
-    
+
     return {
       summary: `Diagnosed ${diagnostics.systems.length} systems`,
       details: diagnostics.systems,
@@ -540,20 +540,20 @@ class QuickActionsSystem {
     popup.innerHTML = `
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
         <h3 style="margin: 0; color: #10b981; font-size: 18px;">✅ ${actionName} Complete</h3>
-        <button onclick="this.parentElement.parentElement.remove()" 
+        <button onclick="this.parentElement.parentElement.remove()"
                 style="background: none; border: none; color: #9ca3af; cursor: pointer; font-size: 20px;">×</button>
       </div>
-      
+
       <div style="margin-bottom: 16px;">
         <div style="font-weight: bold; color: #ffffff; margin-bottom: 8px;">Summary:</div>
         <div style="color: #cccccc; margin-bottom: 12px;">${result.summary}</div>
       </div>
-      
+
       ${result.details && result.details.length > 0 ? `
         <div style="margin-bottom: 16px;">
           <div style="font-weight: bold; color: #ffffff; margin-bottom: 8px;">Details:</div>
           <div style="background: rgba(255,255,255,0.05); padding: 12px; border-radius: 6px;">
-            ${Array.isArray(result.details) ? 
+            ${Array.isArray(result.details) ?
               result.details.map(detail => `<div style="margin-bottom: 4px; color: #cccccc;">• ${detail}</div>`).join('') :
               result.details.map(system => `
                 <div style="margin-bottom: 8px;">
@@ -567,7 +567,7 @@ class QuickActionsSystem {
           </div>
         </div>
       ` : ''}
-      
+
       ${result.recommendations && result.recommendations.length > 0 ? `
         <div style="margin-bottom: 16px;">
           <div style="font-weight: bold; color: #f59e0b; margin-bottom: 8px;">Recommendations:</div>
@@ -576,9 +576,9 @@ class QuickActionsSystem {
           </div>
         </div>
       ` : ''}
-      
+
       <div style="text-align: center; margin-top: 20px;">
-        <button onclick="this.parentElement.remove()" 
+        <button onclick="this.parentElement.remove()"
                 style="background: #3b82f6; color: white; border: none; padding: 8px 24px; border-radius: 6px; cursor: pointer;">
           Close
         </button>
