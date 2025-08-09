@@ -786,21 +786,34 @@ class EnhancedCanvasViewer {
   }
 
   addAnomaly(canvasId, type, anomaly) {
-    const anomalyData = {
-      id: `anomaly-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
-      canvasId,
-      type,
-      ...anomaly,
-      timestamp: Date.now(),
-      resolved: false
-    };
+    try {
+      const anomalyData = {
+        id: `anomaly-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
+        canvasId,
+        type,
+        ...anomaly,
+        timestamp: Date.now(),
+        resolved: false
+      };
 
-    this.anomalies.set(anomalyData.id, anomalyData);
+      this.anomalies.set(anomalyData.id, anomalyData);
 
-    // Notify master controller
-    this.masterController.handleCanvasAnomaly(anomalyData);
+      // Save anomaly data if storage is available
+      this.savePatternData(`anomaly_${anomalyData.id}`, anomalyData);
 
-    console.log(`🚨 Anomaly detected: ${type} in ${canvasId}`, anomaly);
+      // Notify master controller with error handling
+      try {
+        if (this.masterController && typeof this.masterController.handleCanvasAnomaly === 'function') {
+          this.masterController.handleCanvasAnomaly(anomalyData);
+        }
+      } catch (error) {
+        console.warn('Failed to notify master controller of anomaly:', error);
+      }
+
+      console.log(`🚨 Anomaly detected: ${type} in ${canvasId}`, anomaly);
+    } catch (error) {
+      console.error('Failed to add anomaly:', error);
+    }
   }
 
   showViewer() {
