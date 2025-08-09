@@ -146,6 +146,71 @@ class EnhancedCanvasViewer {
     }
   }
 
+  checkDrawingAnomalies(canvasId, activity) {
+    const canvasData = this.canvasElements.get(canvasId);
+    if (!canvasData) return;
+
+    const recentActivities = canvasData.movements.slice(-10);
+    const currentTime = Date.now();
+
+    // Check for rapid drawing (too many operations in short time)
+    const rapidActivities = recentActivities.filter(a =>
+      currentTime - a.timestamp < 1000 // Last second
+    );
+
+    if (rapidActivities.length > 20) {
+      this.addAnomaly(canvasId, 'rapid_drawing', {
+        type: 'rapid_drawing',
+        count: rapidActivities.length,
+        method: activity.method,
+        severity: 'medium',
+        description: `Rapid drawing detected: ${rapidActivities.length} operations in 1 second`
+      });
+    }
+
+    // Check for repetitive patterns
+    const methodCounts = {};
+    recentActivities.forEach(a => {
+      methodCounts[a.method] = (methodCounts[a.method] || 0) + 1;
+    });
+
+    Object.entries(methodCounts).forEach(([method, count]) => {
+      if (count > 15) { // Same method called too many times
+        this.addAnomaly(canvasId, 'repetitive_drawing', {
+          type: 'repetitive_drawing',
+          method,
+          count,
+          severity: 'low',
+          description: `Repetitive ${method} calls: ${count} times`
+        });
+      }
+    });
+
+    // Check for suspicious argument patterns
+    if (activity.args && activity.args.length > 0) {
+      const suspiciousArgs = this.checkSuspiciousArgs(activity.args);
+      if (suspiciousArgs) {
+        this.addAnomaly(canvasId, 'suspicious_args', {
+          type: 'suspicious_args',
+          method: activity.method,
+          args: activity.args,
+          severity: 'low',
+          description: `Suspicious arguments in ${activity.method}`
+        });
+      }
+    }
+  }
+
+  checkSuspiciousArgs(args) {
+    // Check for extremely large values or NaN/Infinity
+    return args.some(arg => {
+      if (typeof arg === 'number') {
+        return !isFinite(arg) || Math.abs(arg) > 10000;
+      }
+      return false;
+    });
+  }
+
   onCanvasChange(canvasId) {
     const canvasData = this.canvasElements.get(canvasId);
     if (!canvasData) return;
