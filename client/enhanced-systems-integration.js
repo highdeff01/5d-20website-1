@@ -420,9 +420,68 @@ function performHealthCheck() {
     issues.push('3D entity detection not working');
   }
 
+  // Safe storage health check
+  checkStorageHealth().then(storageIssues => {
+    if (storageIssues.length > 0) {
+      console.warn('💾 Storage issues detected:', storageIssues);
+    }
+  }).catch(error => {
+    console.warn('Storage health check failed:', error);
+  });
+
   if (issues.length > 0) {
     console.warn('🔍 Health check found issues:', issues);
   }
+}
+
+async function checkStorageHealth() {
+  const issues = [];
+
+  try {
+    // Check localStorage
+    try {
+      const testKey = '__storage_test__';
+      localStorage.setItem(testKey, 'test');
+      localStorage.removeItem(testKey);
+    } catch (error) {
+      issues.push('localStorage access failed');
+    }
+
+    // Check sessionStorage
+    try {
+      const testKey = '__session_test__';
+      sessionStorage.setItem(testKey, 'test');
+      sessionStorage.removeItem(testKey);
+    } catch (error) {
+      issues.push('sessionStorage access failed');
+    }
+
+    // Check IndexedDB availability (without actually using it)
+    if (!('indexedDB' in window)) {
+      issues.push('IndexedDB not available');
+    }
+
+    // Safe storage estimate check
+    if ('storage' in navigator && 'estimate' in navigator.storage) {
+      try {
+        const estimate = await Promise.race([
+          navigator.storage.estimate(),
+          new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 5000))
+        ]);
+
+        if (!estimate || typeof estimate.usage !== 'number' || typeof estimate.quota !== 'number') {
+          issues.push('Storage estimate returned invalid data');
+        }
+      } catch (error) {
+        issues.push(`Storage estimate failed: ${error.message}`);
+      }
+    }
+
+  } catch (error) {
+    issues.push(`Storage health check error: ${error.message}`);
+  }
+
+  return issues;
 }
 
 // Command implementations
@@ -460,7 +519,7 @@ async function fixCanvasErrors(parameters) {
 }
 
 async function organizeHomepage(parameters) {
-  console.log('🏠 Organizing homepage...');
+  console.log('���� Organizing homepage...');
 
   // Create tabbed system if it doesn't exist
   if (!document.querySelector('.tabbed-canvas-container')) {
