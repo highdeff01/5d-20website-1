@@ -21,22 +21,72 @@ class EnhancedCanvasViewer {
   initialize() {
     console.log('🚀 Initializing Enhanced Canvas Viewer...');
 
-    // Setup canvas detection
-    this.detectAllCanvases();
+    try {
+      // Setup canvas detection
+      this.detectAllCanvases();
 
-    // Create viewer interface
-    this.createViewerInterface();
+      // Create viewer interface
+      this.createViewerInterface();
 
-    // Setup anomaly detection
-    this.setupAnomalyDetection();
+      // Setup anomaly detection
+      this.setupAnomalyDetection();
 
-    // Setup movement tracking
-    this.setupMovementTracking();
+      // Setup movement tracking
+      this.setupMovementTracking();
 
-    // Start monitoring
-    this.startMonitoring();
+      // Setup storage with error handling
+      this.setupStorage();
 
-    console.log('✅ Enhanced Canvas Viewer operational');
+      // Start monitoring
+      this.startMonitoring();
+
+      console.log('✅ Enhanced Canvas Viewer operational');
+    } catch (error) {
+      console.error('❌ Failed to initialize Enhanced Canvas Viewer:', error);
+      // Continue with basic functionality
+      this.isActive = true;
+    }
+  }
+
+  setupStorage() {
+    // Setup storage for patterns and anomalies with fallback
+    try {
+      // Try to use localStorage as fallback for IndexedDB
+      this.storageAvailable = true;
+      this.storageType = 'localStorage';
+      console.log('📦 Using localStorage for pattern storage');
+    } catch (error) {
+      console.warn('⚠️ Storage not available, using memory only:', error);
+      this.storageAvailable = false;
+      this.storageType = 'memory';
+    }
+  }
+
+  savePatternData(key, data) {
+    if (!this.storageAvailable) return;
+
+    try {
+      if (this.storageType === 'localStorage') {
+        localStorage.setItem(`canvasViewer_${key}`, JSON.stringify(data));
+      }
+    } catch (error) {
+      console.warn('Failed to save pattern data:', error);
+    }
+  }
+
+  loadPatternData(key) {
+    if (!this.storageAvailable) return null;
+
+    try {
+      if (this.storageType === 'localStorage') {
+        const data = localStorage.getItem(`canvasViewer_${key}`);
+        return data ? JSON.parse(data) : null;
+      }
+    } catch (error) {
+      console.warn('Failed to load pattern data:', error);
+    }
+
+    return null;
   }
 
   detectAllCanvases() {
