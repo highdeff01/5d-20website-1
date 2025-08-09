@@ -1074,7 +1074,7 @@ class MasterAIController {
       <!-- Enhanced Status Grid -->
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; margin-bottom: 25px;">
         <div style="background: rgba(16, 185, 129, 0.1); border: 1px solid #10b981; border-radius: 8px; padding: 14px;">
-          <h3 style="margin: 0 0 6px 0; color: #10b981; font-size: 14px;">🔧 Negative Field Status</h3>
+          <h3 style="margin: 0 0 6px 0; color: #10b981; font-size: 14px;">��� Negative Field Status</h3>
           <div style="font-size: 20px; font-weight: bold; color: #10b981;">${this.negativeFieldFixed ? 'FIXED' : 'ACTIVE'}</div>
           <div style="font-size: 11px; color: #ccc;">Spiral prevention: ${this.negativeFieldController?.spiralPrevention ? 'ON' : 'OFF'}</div>
         </div>
@@ -1201,8 +1201,11 @@ class MasterAIController {
   }
 
   createAIManagementContent() {
+    const componentAgents = this.agentManager ? Array.from(this.agentManager.componentAgents.entries()) : [];
+    const specializedAgents = this.agentManager ? Array.from(this.agentManager.agents.entries()) : [];
+
     return `
-      <h1 style="margin: 0 0 20px 0; color: #8b5cf6; font-size: 24px;">🤖 AI Management Center</h1>
+      <h1 style="margin: 0 0 20px 0; color: #8b5cf6; font-size: 24px;">🤖 Enhanced AI Management Center</h1>
 
       <div style="margin-bottom: 20px;">
         <div style="display: flex; gap: 12px; margin-bottom: 16px;">
@@ -1222,11 +1225,98 @@ class MasterAIController {
                   style="background: #8b5cf6; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer;">
             ➕ Create AI
           </button>
+          <button onclick="window.masterAI.pingAllComponents()"
+                  style="background: #ec4899; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer;">
+            📡 Ping All
+          </button>
         </div>
       </div>
 
+      <!-- Specialized Agents Section -->
+      <div style="background: rgba(255, 255, 255, 0.05); border-radius: 8px; padding: 16px; margin-bottom: 20px;">
+        <h3 style="margin: 0 0 12px 0; color: #ffffff;">🎯 Specialized AI Agents</h3>
+        <div id="specialized-agents-list">
+          ${specializedAgents.map(([id, agent]) => `
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px; margin-bottom: 8px; background: rgba(139, 92, 246, 0.1); border-radius: 6px; border: 1px solid #8b5cf6;">
+              <div>
+                <div style="font-weight: bold; color: #8b5cf6;">${agent.name}</div>
+                <div style="font-size: 12px; color: #ccc;">
+                  Status: <span style="color: ${agent.status === 'active' ? '#10b981' : '#ef4444'}">${agent.status}</span> |
+                  Specialization: ${agent.specialization} |
+                  Tasks: ${agent.currentTasks.length} |
+                  Completed: ${agent.completedTasks}
+                </div>
+                <div style="font-size: 11px; color: #999;">
+                  Efficiency: ${Math.round(agent.performance.efficiency)}% |
+                  Success Rate: ${Math.round(agent.performance.successRate)}%
+                </div>
+              </div>
+              <div style="display: flex; gap: 6px;">
+                <button onclick="window.masterAI.assignTaskToAgent('${id}', prompt('Task type:'), prompt('Task data:'))"
+                        style="background: #3b82f6; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-size: 11px;">
+                  Assign Task
+                </button>
+                <button onclick="window.masterAI.inspectAgent('${id}')"
+                        style="background: #10b981; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-size: 11px;">
+                  Inspect
+                </button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+
+      <!-- Component Agents Section -->
+      <div style="background: rgba(255, 255, 255, 0.05); border-radius: 8px; padding: 16px; margin-bottom: 20px;">
+        <h3 style="margin: 0 0 12px 0; color: #ffffff;">🔧 Component-Specific Agents</h3>
+        <div style="font-size: 12px; color: #ccc; margin-bottom: 12px;">
+          Send specific instructions to individual components for targeted repairs and improvements.
+        </div>
+        <div id="component-agents-list">
+          ${componentAgents.map(([id, agent]) => `
+            <div style="padding: 12px; margin-bottom: 8px; background: rgba(16, 185, 129, 0.1); border-radius: 6px; border: 1px solid #10b981;">
+              <div style="display: flex; justify-content: between; align-items: center; margin-bottom: 8px;">
+                <div>
+                  <div style="font-weight: bold; color: #10b981;">${agent.name}</div>
+                  <div style="font-size: 11px; color: #ccc;">
+                    Messages: ${agent.messages.length} |
+                    Repairs: ${agent.repairs.length} |
+                    Status: ${agent.status}
+                  </div>
+                </div>
+              </div>
+
+              <div style="display: flex; gap: 8px; margin-top: 8px;">
+                <input type="text" id="message-${id}" placeholder="Send instruction to ${agent.componentId}..."
+                       style="flex: 1; padding: 6px; background: rgba(0,0,0,0.3); border: 1px solid #555; border-radius: 4px; color: white;">
+                <button onclick="window.masterAI.sendComponentMessage('${id}', document.getElementById('message-${id}').value)"
+                        style="background: #10b981; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 11px;">
+                  💌 Send
+                </button>
+                <button onclick="window.masterAI.encourageComponent('${id}')"
+                        style="background: #f59e0b; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 11px;">
+                  🎯 Encourage
+                </button>
+                <button onclick="window.masterAI.requestStrategy('${id}')"
+                        style="background: #8b5cf6; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 11px;">
+                  📋 Strategy
+                </button>
+              </div>
+
+              <!-- Component Progress -->
+              <div style="margin-top: 8px; padding: 8px; background: rgba(0,0,0,0.2); border-radius: 4px;">
+                <div style="font-size: 11px; color: #ccc;">Current: ${agent.progress.current}</div>
+                <div style="font-size: 11px; color: #ccc;">Goals: ${agent.progress.goals.length}</div>
+                <div style="font-size: 11px; color: #ccc;">Strategies: ${agent.strategies.length}</div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+
+      <!-- Traditional AI Systems -->
       <div style="background: rgba(255, 255, 255, 0.05); border-radius: 8px; padding: 16px;">
-        <h3 style="margin: 0 0 12px 0; color: #ffffff;">Registered AI Systems</h3>
+        <h3 style="margin: 0 0 12px 0; color: #ffffff;">🏛️ Traditional AI Systems</h3>
         <div id="ai-systems-list">
           ${Array.from(this.aiAgents.entries()).map(([id, ai]) => `
             <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px; margin-bottom: 8px; background: rgba(255,255,255,0.05); border-radius: 6px;">
