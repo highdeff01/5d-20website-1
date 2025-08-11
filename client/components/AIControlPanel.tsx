@@ -53,7 +53,7 @@ const AIControlPanel = () => {
             {/* Canvas Control */}
             <Link to="/canvas-control">
               <Button variant="ghost" className="w-full justify-start text-white hover:bg-slate-800">
-                <Canvas className="h-4 w-4 mr-2 text-blue-400" />
+                <Palette className="h-4 w-4 mr-2 text-blue-400" />
                 Canvas Control
                 <Badge variant="outline" className="ml-auto bg-green-900 text-green-300 border-green-600">
                   Active
