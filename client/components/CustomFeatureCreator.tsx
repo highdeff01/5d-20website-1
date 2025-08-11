@@ -5,10 +5,10 @@ import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { 
-  Code, 
-  Play, 
-  Download, 
+import {
+  Code,
+  Play,
+  Download,
   Upload,
   Save,
   Copy,
@@ -20,7 +20,8 @@ import {
   Zap,
   Brain,
   Eye,
-  Activity
+  Activity,
+  Terminal
 } from "lucide-react";
 
 interface CustomFeature {
@@ -112,10 +113,10 @@ class CanvasAutoResize {
   resizeCanvas(canvas) {
     const parent = canvas.parentElement;
     const rect = parent.getBoundingClientRect();
-    
+
     canvas.width = rect.width;
     canvas.height = rect.height;
-    
+
     // Trigger custom event
     canvas.dispatchEvent(new CustomEvent('canvasResize', {
       detail: { width: rect.width, height: rect.height }
@@ -213,7 +214,7 @@ class AdvancedErrorLogger {
 
   logError(errorInfo) {
     this.errors.push(errorInfo);
-    
+
     // Keep only recent errors
     if (this.errors.length > this.maxErrors) {
       this.errors.shift();
@@ -227,7 +228,7 @@ class AdvancedErrorLogger {
 
   isCritical(errorInfo) {
     const criticalKeywords = ['crash', 'fatal', 'critical', 'cannot read property'];
-    return criticalKeywords.some(keyword => 
+    return criticalKeywords.some(keyword =>
       errorInfo.message.toLowerCase().includes(keyword)
     );
   }
@@ -305,7 +306,7 @@ class PerformanceMonitor {
 
   startMonitoring() {
     if (this.isMonitoring) return;
-    
+
     this.isMonitoring = true;
     this.monitoringInterval = setInterval(() => {
       this.collectMetrics();
@@ -483,7 +484,7 @@ class AIEntitySimulator {
 
   createEntities() {
     const entityTypes = ['explorer', 'guardian', 'analyzer', 'creator'];
-    
+
     for (let i = 0; i < 5; i++) {
       const entity = {
         id: \`entity-\${i}\`,
@@ -514,7 +515,7 @@ class AIEntitySimulator {
 
   startSimulation() {
     if (this.isRunning) return;
-    
+
     this.isRunning = true;
     this.animate();
   }
@@ -530,7 +531,7 @@ class AIEntitySimulator {
     if (!this.isRunning) return;
 
     this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
-    
+
     // Update and draw entities
     this.entities.forEach(entity => {
       this.updateEntity(entity);
@@ -571,7 +572,7 @@ class AIEntitySimulator {
           entity.vy = (Math.random() - 0.5) * 3;
         }
         break;
-      
+
       case 'guardian':
         // Move towards center
         const centerX = this.canvas.width / 2;
@@ -581,14 +582,14 @@ class AIEntitySimulator {
         entity.vx += dx * 0.001;
         entity.vy += dy * 0.001;
         break;
-      
+
       case 'analyzer':
         // Circular movement
         const time = Date.now() / 1000;
         entity.vx = Math.cos(time + entity.id.length) * 2;
         entity.vy = Math.sin(time + entity.id.length) * 2;
         break;
-      
+
       case 'creator':
         // Follow other entities
         const nearest = this.findNearestEntity(entity);
@@ -618,7 +619,7 @@ class AIEntitySimulator {
         const dx = other.x - entity.x;
         const dy = other.y - entity.y;
         const distance = Math.sqrt(dx * dx + dy * dy);
-        
+
         if (distance < minDistance) {
           minDistance = distance;
           nearest = other;
@@ -631,7 +632,7 @@ class AIEntitySimulator {
 
   drawEntity(entity) {
     this.ctx.save();
-    
+
     // Draw entity
     this.ctx.fillStyle = entity.color;
     this.ctx.beginPath();
@@ -657,7 +658,7 @@ class AIEntitySimulator {
           const dx = other.x - entity.x;
           const dy = other.y - entity.y;
           const distance = Math.sqrt(dx * dx + dy * dy);
-          
+
           if (distance < 100) {
             this.ctx.beginPath();
             this.ctx.moveTo(entity.x, entity.y);
@@ -756,7 +757,7 @@ aiEntitySimulator.initialize();`,
 
     const updatedFeatures = [...features, feature];
     saveFeatures(updatedFeatures);
-    
+
     setNewFeature({ name: '', description: '', category: 'utility', code: '', dependencies: '' });
     setIsCreating(false);
     setExecutionOutput(prev => prev + `✨ Created feature: ${feature.name}\n`);
@@ -792,12 +793,12 @@ aiEntitySimulator.initialize();`,
 
       // Execute the code
       eval(safeCode);
-      
+
       setExecutionOutput(prev => prev + `✅ ${feature.name} executed successfully!\n`);
-      
+
       // Update usage statistics
-      const updatedFeatures = features.map(f => 
-        f.id === featureId 
+      const updatedFeatures = features.map(f =>
+        f.id === featureId
           ? { ...f, usageCount: f.usageCount + 1, isActive: true }
           : f
       );
@@ -816,14 +817,14 @@ aiEntitySimulator.initialize();`,
 
     const updatedTests = await Promise.all(feature.testCases.map(async (testCase) => {
       const startTime = Date.now();
-      
+
       try {
         // Simulate test execution
         await new Promise(resolve => setTimeout(resolve, 500 + Math.random() * 1000));
-        
+
         const success = Math.random() > 0.2; // 80% success rate
         const duration = Date.now() - startTime;
-        
+
         if (success) {
           setExecutionOutput(prev => prev + `  ✅ ${testCase.name} - PASSED (${duration}ms)\n`);
           return { ...testCase, status: 'passed' as const, duration, actualOutput: testCase.expectedOutput };
@@ -839,14 +840,14 @@ aiEntitySimulator.initialize();`,
     }));
 
     setTestResults(updatedTests);
-    
+
     const passedTests = updatedTests.filter(test => test.status === 'passed').length;
     const successRate = (passedTests / updatedTests.length) * 100;
-    
+
     setExecutionOutput(prev => prev + `\n📊 Test Results: ${passedTests}/${updatedTests.length} passed (${successRate.toFixed(1)}%)\n`);
-    
+
     // Update feature success rate
-    const updatedFeatures = features.map(f => 
+    const updatedFeatures = features.map(f =>
       f.id === featureId ? { ...f, successRate } : f
     );
     saveFeatures(updatedFeatures);
@@ -869,7 +870,7 @@ aiEntitySimulator.initialize();`,
       ...feature,
       exportedAt: new Date().toISOString()
     };
-    
+
     const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -893,7 +894,7 @@ aiEntitySimulator.initialize();`,
             Create, test, and share custom features with visual interface and code editor
           </CardDescription>
         </CardHeader>
-        
+
         <CardContent>
           <Tabs defaultValue="templates" className="space-y-6">
             <TabsList className="grid w-full grid-cols-5 bg-slate-800">
@@ -917,13 +918,13 @@ aiEntitySimulator.initialize();`,
                         {template.description}
                       </CardDescription>
                     </CardHeader>
-                    
+
                     <CardContent>
                       <div className="space-y-3">
                         <Badge variant="outline" className="bg-slate-700 text-slate-300">
                           {template.category}
                         </Badge>
-                        
+
                         <Button
                           onClick={() => useTemplate(template)}
                           className="w-full bg-purple-600 hover:bg-purple-700"
@@ -956,8 +957,8 @@ aiEntitySimulator.initialize();`,
                             {getCategoryIcon(feature.category)}
                             <CardTitle className="text-sm text-white">{feature.name}</CardTitle>
                           </div>
-                          <Badge 
-                            variant="outline" 
+                          <Badge
+                            variant="outline"
                             className={feature.isActive ? 'bg-green-900 text-green-300 border-green-600' : 'bg-gray-900 text-gray-300 border-gray-600'}
                           >
                             {feature.isActive ? 'Active' : 'Inactive'}
@@ -967,7 +968,7 @@ aiEntitySimulator.initialize();`,
                           {feature.description}
                         </CardDescription>
                       </CardHeader>
-                      
+
                       <CardContent>
                         <div className="space-y-3">
                           <div className="text-xs text-slate-400">
@@ -986,7 +987,7 @@ aiEntitySimulator.initialize();`,
                               <span>{feature.version}</span>
                             </div>
                           </div>
-                          
+
                           <div className="flex gap-2">
                             <Button
                               size="sm"
@@ -1032,7 +1033,7 @@ aiEntitySimulator.initialize();`,
                     Build and configure your custom feature with code editor
                   </CardDescription>
                 </CardHeader>
-                
+
                 <CardContent className="space-y-4">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
@@ -1044,7 +1045,7 @@ aiEntitySimulator.initialize();`,
                         className="bg-slate-700 border-slate-600 text-white"
                       />
                     </div>
-                    
+
                     <div>
                       <label className="text-sm text-slate-300 mb-2 block">Category</label>
                       <select
@@ -1061,7 +1062,7 @@ aiEntitySimulator.initialize();`,
                       </select>
                     </div>
                   </div>
-                  
+
                   <div>
                     <label className="text-sm text-slate-300 mb-2 block">Description</label>
                     <Textarea
@@ -1072,7 +1073,7 @@ aiEntitySimulator.initialize();`,
                       rows={3}
                     />
                   </div>
-                  
+
                   <div>
                     <label className="text-sm text-slate-300 mb-2 block">Dependencies (comma-separated)</label>
                     <Input
@@ -1082,7 +1083,7 @@ aiEntitySimulator.initialize();`,
                       className="bg-slate-700 border-slate-600 text-white"
                     />
                   </div>
-                  
+
                   <div>
                     <label className="text-sm text-slate-300 mb-2 block">Code</label>
                     <Textarea
@@ -1093,7 +1094,7 @@ aiEntitySimulator.initialize();`,
                       rows={15}
                     />
                   </div>
-                  
+
                   <div className="flex gap-2">
                     <Button
                       onClick={createFeature}
@@ -1123,7 +1124,7 @@ aiEntitySimulator.initialize();`,
                     Test Results
                   </CardTitle>
                 </CardHeader>
-                
+
                 <CardContent>
                   {testResults.length === 0 ? (
                     <div className="text-center py-8 text-slate-400">
@@ -1143,10 +1144,10 @@ aiEntitySimulator.initialize();`,
                                   Duration: {test.duration}ms
                                 </p>
                               </div>
-                              <Badge 
-                                variant="outline" 
+                              <Badge
+                                variant="outline"
                                 className={
-                                  test.status === 'passed' 
+                                  test.status === 'passed'
                                     ? 'bg-green-900 text-green-300 border-green-600'
                                     : test.status === 'failed'
                                     ? 'bg-red-900 text-red-300 border-red-600'
@@ -1192,7 +1193,7 @@ aiEntitySimulator.initialize();`,
                     </Button>
                   </div>
                 </CardHeader>
-                
+
                 <CardContent>
                   <div className="bg-slate-900 border border-slate-600 rounded-lg p-4 min-h-96 max-h-96 overflow-y-auto">
                     <pre className="text-sm text-slate-300 whitespace-pre-wrap font-mono">
