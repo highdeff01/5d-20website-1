@@ -13,7 +13,8 @@ import {
   Zap,
   Shield,
   Eye,
-  Layers
+  Layers,
+  Bot
 } from "lucide-react";
 import { Link } from "react-router-dom";
 
