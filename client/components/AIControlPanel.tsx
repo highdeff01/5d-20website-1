@@ -2,12 +2,12 @@ import { useState } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { 
-  Canvas, 
-  Bell, 
-  Brain, 
-  Activity, 
-  BarChart3, 
+import {
+  Canvas,
+  Bell,
+  Brain,
+  Activity,
+  BarChart3,
   Settings,
   ChevronRight,
   Zap,
@@ -45,7 +45,7 @@ const AIControlPanel = () => {
             </CardDescription>
           )}
         </CardHeader>
-        
+
         {!isMinimized && (
           <CardContent className="space-y-3">
             {/* Canvas Control */}
@@ -66,6 +66,17 @@ const AIControlPanel = () => {
                 AI Notifications
                 <Badge variant="outline" className="ml-auto bg-red-900 text-red-300 border-red-600">
                   3
+                </Badge>
+              </Button>
+            </Link>
+
+            {/* Popups & Modals */}
+            <Link to="/popups-modals">
+              <Button variant="ghost" className="w-full justify-start text-white hover:bg-slate-800">
+                <Layers className="h-4 w-4 mr-2 text-indigo-400" />
+                Popups & Modals
+                <Badge variant="outline" className="ml-auto bg-blue-900 text-blue-300 border-blue-600">
+                  6
                 </Badge>
               </Button>
             </Link>
