@@ -85,7 +85,12 @@ const CanvasControlCenter = () => {
           </TabsList>
 
           <TabsContent value="overview" className="space-y-6">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {/* AI Status Display */}
+              <div className="lg:col-span-1">
+                <AIStatusDisplay showDetails={false} />
+              </div>
+
               <Card className="bg-slate-800 border-slate-700">
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2 text-green-400">
@@ -98,26 +103,8 @@ const CanvasControlCenter = () => {
                     <Badge variant="outline" className="bg-green-900 text-green-300 border-green-600">
                       Active
                     </Badge>
-                    <p className="text-sm text-slate-300">3 canvas instances running</p>
-                    <p className="text-sm text-slate-300">Last update: 2s ago</p>
-                  </div>
-                </CardContent>
-              </Card>
-
-              <Card className="bg-slate-800 border-slate-700">
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2 text-blue-400">
-                    <Brain className="h-5 w-5" />
-                    AI Monitoring
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="space-y-2">
-                    <Badge variant="outline" className="bg-blue-900 text-blue-300 border-blue-600">
-                      Monitoring
-                    </Badge>
-                    <p className="text-sm text-slate-300">47 anomalies detected</p>
-                    <p className="text-sm text-slate-300">Last scan: 1s ago</p>
+                    <p className="text-sm text-slate-300">Enhanced canvas running</p>
+                    <p className="text-sm text-slate-300">Real-time monitoring active</p>
                   </div>
                 </CardContent>
               </Card>
@@ -134,8 +121,8 @@ const CanvasControlCenter = () => {
                     <Badge variant="outline" className="bg-purple-900 text-purple-300 border-purple-600">
                       Tracking
                     </Badge>
-                    <p className="text-sm text-slate-300">15 patterns identified</p>
-                    <p className="text-sm text-slate-300">Spiral prevention: ON</p>
+                    <p className="text-sm text-slate-300">Entity patterns detected</p>
+                    <p className="text-sm text-slate-300">Auto-fix enabled</p>
                   </div>
                 </CardContent>
               </Card>
