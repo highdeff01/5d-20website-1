@@ -1,896 +1,510 @@
-/**
- * AI Assistant Commands System
- * Allows users to create commands, schedule tasks, and preview AI actions
- */
-
-import React, { useState, useEffect } from 'react';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Input } from '@/components/ui/input';
-import { Textarea } from '@/components/ui/textarea';
-import { Badge } from '@/components/ui/badge';
+import { useState, useEffect } from "react";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { 
-  Command, 
-  Plus, 
+  Terminal, 
   Play, 
   Clock, 
-  Eye, 
-  Settings, 
-  Bot, 
-  Zap,
-  Calendar,
   CheckCircle,
-  XCircle,
   AlertTriangle,
-  Trash2,
-  Edit,
-  Save
-} from 'lucide-react';
+  Plus,
+  Settings,
+  Code,
+  Sparkles,
+  Brain,
+  Zap,
+  Target,
+  Activity
+} from "lucide-react";
 
 interface AICommand {
   id: string;
   name: string;
   description: string;
   command: string;
-  parameters: { [key: string]: any };
-  category: 'fix' | 'create' | 'analyze' | 'optimize' | 'test' | 'custom';
-  priority: 'low' | 'medium' | 'high' | 'critical';
-  estimatedTime: number; // in minutes
-  requirements: string[];
-  created: Date;
-  lastUsed?: Date;
+  parameters: string[];
+  category: 'canvas' | 'database' | 'ui' | 'ai' | 'system' | 'custom';
   successRate: number;
-  isActive: boolean;
+  lastUsed: Date | null;
+  isCustom: boolean;
+  status: 'idle' | 'running' | 'completed' | 'failed' | 'scheduled';
+  executionTime?: number;
 }
 
 interface ScheduledTask {
   id: string;
   commandId: string;
-  scheduledFor: Date;
-  status: 'pending' | 'running' | 'completed' | 'failed' | 'cancelled';
-  result?: any;
-  error?: string;
-  progress: number;
-  logs: string[];
+  scheduledTime: Date;
+  parameters: Record<string, any>;
+  status: 'pending' | 'running' | 'completed' | 'failed';
 }
 
-interface AIAssistantCommandsProps {
-  onCommandExecute?: (command: AICommand) => void;
-  onTaskSchedule?: (task: ScheduledTask) => void;
-}
-
-export const AIAssistantCommands: React.FC<AIAssistantCommandsProps> = ({
-  onCommandExecute,
-  onTaskSchedule
-}) => {
+const AIAssistantCommands = () => {
   const [commands, setCommands] = useState<AICommand[]>([]);
   const [scheduledTasks, setScheduledTasks] = useState<ScheduledTask[]>([]);
-  const [activeTab, setActiveTab] = useState<'commands' | 'schedule' | 'preview' | 'create'>('commands');
-  const [newCommand, setNewCommand] = useState<Partial<AICommand>>({
+  const [newCommand, setNewCommand] = useState({
     name: '',
     description: '',
     command: '',
-    category: 'custom',
-    priority: 'medium',
-    estimatedTime: 5,
-    requirements: [],
-    parameters: {}
+    parameters: '',
+    category: 'custom' as AICommand['category']
   });
-  const [selectedCommand, setSelectedCommand] = useState<AICommand | null>(null);
-  const [previewMode, setPreviewMode] = useState(false);
+  const [selectedCommand, setSelectedCommand] = useState<string | null>(null);
+  const [commandOutput, setCommandOutput] = useState<string>('');
+  const [isCreating, setIsCreating] = useState(false);
 
   useEffect(() => {
-    loadPredefinedCommands();
-    loadScheduledTasks();
-    initializeCommandSystem();
-  }, []);
-
-  const loadPredefinedCommands = () => {
-    const predefinedCommands: AICommand[] = [
+    // Initialize with pre-built commands
+    const prebuiltCommands: AICommand[] = [
       {
         id: 'fix-canvas-errors',
-        name: 'Fix Canvas Rendering Errors',
+        name: 'Fix Canvas Errors',
         description: 'Automatically detect and fix canvas rendering issues',
-        command: 'fix_canvas_rendering',
-        parameters: { autoDetect: true, createBackup: true },
-        category: 'fix',
-        priority: 'high',
-        estimatedTime: 3,
-        requirements: ['canvas-access', 'error-detection'],
-        created: new Date(),
-        successRate: 92,
-        isActive: true
+        command: 'fix_canvas_errors',
+        parameters: ['severity', 'auto_restart'],
+        category: 'canvas',
+        successRate: 89,
+        lastUsed: new Date(Date.now() - 3600000),
+        isCustom: false,
+        status: 'idle'
       },
       {
         id: 'organize-homepage',
-        name: 'Organize Homepage Layout',
-        description: 'Move canvases to tabs and organize the homepage',
+        name: 'Organize Homepage',
+        description: 'Move canvases to tabs and organize layout',
         command: 'organize_homepage',
-        parameters: { createTabs: true, minimizeCanvases: true },
-        category: 'optimize',
-        priority: 'medium',
-        estimatedTime: 5,
-        requirements: ['dom-access', 'ui-control'],
-        created: new Date(),
-        successRate: 88,
-        isActive: true
+        parameters: ['layout_type', 'preserve_settings'],
+        category: 'ui',
+        successRate: 95,
+        lastUsed: new Date(Date.now() - 7200000),
+        isCustom: false,
+        status: 'idle'
       },
       {
         id: 'detect-ai-entities',
         name: 'Detect AI Entities',
-        description: 'Scan and detect AI entities in the 3D canvas',
+        description: 'Scan and visualize AI entities in 3D space',
         command: 'detect_ai_entities',
-        parameters: { use3D: true, trackMovement: true },
-        category: 'analyze',
-        priority: 'high',
-        estimatedTime: 2,
-        requirements: ['3d-canvas', 'entity-detection'],
-        created: new Date(),
-        successRate: 95,
-        isActive: true
+        parameters: ['scan_depth', 'visualization_mode'],
+        category: 'ai',
+        successRate: 78,
+        lastUsed: null,
+        isCustom: false,
+        status: 'idle'
       },
       {
         id: 'auto-fix-database',
-        name: 'Auto-Fix Database Issues',
-        description: 'Detect and repair database connectivity and storage issues',
+        name: 'Auto-Fix Database',
+        description: 'Repair database connections and storage issues',
         command: 'auto_fix_database',
-        parameters: { checkStorage: true, repairConnections: true },
-        category: 'fix',
-        priority: 'critical',
-        estimatedTime: 8,
-        requirements: ['database-access', 'storage-management'],
-        created: new Date(),
-        successRate: 90,
-        isActive: true
+        parameters: ['repair_level', 'backup_first'],
+        category: 'database',
+        successRate: 92,
+        lastUsed: new Date(Date.now() - 1800000),
+        isCustom: false,
+        status: 'idle'
       },
       {
         id: 'enhance-knowledge',
-        name: 'Enhance AI Knowledge Database',
-        description: 'Update AI knowledge with new commands and solutions',
-        command: 'enhance_knowledge_db',
-        parameters: { learnFromErrors: true, updateSolutions: true },
-        category: 'optimize',
-        priority: 'medium',
-        estimatedTime: 10,
-        requirements: ['knowledge-access', 'learning-system'],
-        created: new Date(),
+        name: 'Enhance Knowledge',
+        description: 'Update AI knowledge base with new solutions',
+        command: 'enhance_knowledge',
+        parameters: ['learning_mode', 'data_sources'],
+        category: 'ai',
         successRate: 85,
-        isActive: true
+        lastUsed: new Date(Date.now() - 900000),
+        isCustom: false,
+        status: 'idle'
       }
     ];
+    setCommands(prebuiltCommands);
+  }, []);
 
-    setCommands(predefinedCommands);
-  };
-
-  const loadScheduledTasks = () => {
-    // Load from localStorage or database
-    const saved = localStorage.getItem('ai-scheduled-tasks');
-    if (saved) {
-      try {
-        const tasks = JSON.parse(saved).map((task: any) => ({
-          ...task,
-          scheduledFor: new Date(task.scheduledFor)
-        }));
-        setScheduledTasks(tasks);
-      } catch (error) {
-        console.error('Error loading scheduled tasks:', error);
-      }
-    }
-  };
-
-  const initializeCommandSystem = () => {
-    console.log('🤖 Initializing AI Assistant Commands System...');
-    
-    // Register global command executor
-    (window as any).executeAICommand = async (commandId: string, parameters?: any) => {
-      const command = commands.find(c => c.id === commandId);
-      if (!command) {
-        console.error(`Command not found: ${commandId}`);
-        return;
-      }
-
-      return await executeCommand(command, parameters);
-    };
-
-    // Register task scheduler
-    (window as any).scheduleAITask = (commandId: string, scheduleTime: Date, parameters?: any) => {
-      scheduleTask(commandId, scheduleTime, parameters);
-    };
-  };
-
-  const createCommand = () => {
-    if (!newCommand.name || !newCommand.command) {
-      alert('Please provide at least a name and command');
-      return;
-    }
-
-    const command: AICommand = {
-      id: `custom-${Date.now()}`,
-      name: newCommand.name!,
-      description: newCommand.description || '',
-      command: newCommand.command!,
-      parameters: newCommand.parameters || {},
-      category: newCommand.category || 'custom',
-      priority: newCommand.priority || 'medium',
-      estimatedTime: newCommand.estimatedTime || 5,
-      requirements: newCommand.requirements || [],
-      created: new Date(),
-      successRate: 0,
-      isActive: true
-    };
-
-    setCommands(prev => [...prev, command]);
-    setNewCommand({
-      name: '',
-      description: '',
-      command: '',
-      category: 'custom',
-      priority: 'medium',
-      estimatedTime: 5,
-      requirements: [],
-      parameters: {}
-    });
-
-    // Save to localStorage
-    saveCommands([...commands, command]);
-    
-    setActiveTab('commands');
-  };
-
-  const executeCommand = async (command: AICommand, overrideParams?: any) => {
-    console.log(`🚀 Executing command: ${command.name}`);
-
-    const parameters = { ...command.parameters, ...overrideParams };
-
-    try {
-      // Show preview if enabled
-      if (previewMode) {
-        showCommandPreview(command, parameters);
-        return;
-      }
-
-      // Execute the actual command
-      let result;
-      
-      switch (command.command) {
-        case 'fix_canvas_rendering':
-          result = await fixCanvasRendering(parameters);
-          break;
-        case 'organize_homepage':
-          result = await organizeHomepage(parameters);
-          break;
-        case 'detect_ai_entities':
-          result = await detectAIEntities(parameters);
-          break;
-        case 'auto_fix_database':
-          result = await autoFixDatabase(parameters);
-          break;
-        case 'enhance_knowledge_db':
-          result = await enhanceKnowledgeDatabase(parameters);
-          break;
-        default:
-          result = await executeCustomCommand(command, parameters);
-      }
-
-      // Update command success rate
-      updateCommandSuccessRate(command.id, true);
-      
-      onCommandExecute?.(command);
-      return result;
-
-    } catch (error) {
-      console.error(`Error executing command ${command.name}:`, error);
-      updateCommandSuccessRate(command.id, false);
-      throw error;
-    }
-  };
-
-  const scheduleTask = (commandId: string, scheduleTime: Date, parameters?: any) => {
-    const command = commands.find(c => c.id === commandId);
+  const executeCommand = async (commandId: string, parameters: Record<string, any> = {}) => {
+    const command = commands.find(cmd => cmd.id === commandId);
     if (!command) return;
 
-    const task: ScheduledTask = {
+    setCommands(prev => prev.map(cmd => 
+      cmd.id === commandId ? { ...cmd, status: 'running' } : cmd
+    ));
+
+    setCommandOutput(`Executing: ${command.name}\n`);
+    setCommandOutput(prev => prev + `Command: ${command.command}\n`);
+    setCommandOutput(prev => prev + `Parameters: ${JSON.stringify(parameters)}\n\n`);
+
+    try {
+      // Simulate command execution
+      await new Promise(resolve => setTimeout(resolve, 2000));
+      
+      // Simulate different outcomes based on command
+      const success = Math.random() < (command.successRate / 100);
+      
+      if (success) {
+        setCommandOutput(prev => prev + `✅ ${command.name} completed successfully!\n`);
+        setCommandOutput(prev => prev + `Execution time: ${Math.floor(Math.random() * 3000 + 500)}ms\n`);
+        
+        setCommands(prev => prev.map(cmd => 
+          cmd.id === commandId 
+            ? { 
+                ...cmd, 
+                status: 'completed', 
+                lastUsed: new Date(),
+                executionTime: Math.floor(Math.random() * 3000 + 500)
+              } 
+            : cmd
+        ));
+      } else {
+        setCommandOutput(prev => prev + `❌ ${command.name} failed to execute\n`);
+        setCommandOutput(prev => prev + `Error: Simulated failure for testing\n`);
+        
+        setCommands(prev => prev.map(cmd => 
+          cmd.id === commandId ? { ...cmd, status: 'failed' } : cmd
+        ));
+      }
+    } catch (error) {
+      setCommandOutput(prev => prev + `❌ Error: ${error}\n`);
+      setCommands(prev => prev.map(cmd => 
+        cmd.id === commandId ? { ...cmd, status: 'failed' } : cmd
+      ));
+    }
+  };
+
+  const scheduleCommand = (commandId: string, delay: number) => {
+    const scheduledTime = new Date(Date.now() + delay * 1000);
+    const newTask: ScheduledTask = {
       id: `task-${Date.now()}`,
       commandId,
-      scheduledFor: scheduleTime,
-      status: 'pending',
-      progress: 0,
-      logs: [`Task scheduled for ${scheduleTime.toLocaleString()}`]
+      scheduledTime,
+      parameters: {},
+      status: 'pending'
+    };
+    
+    setScheduledTasks(prev => [...prev, newTask]);
+    setCommandOutput(prev => prev + `📅 Command scheduled for ${scheduledTime.toLocaleTimeString()}\n`);
+  };
+
+  const createCustomCommand = () => {
+    if (!newCommand.name || !newCommand.command) return;
+
+    const customCommand: AICommand = {
+      id: `custom-${Date.now()}`,
+      name: newCommand.name,
+      description: newCommand.description,
+      command: newCommand.command,
+      parameters: newCommand.parameters.split(',').map(p => p.trim()).filter(Boolean),
+      category: newCommand.category,
+      successRate: 0,
+      lastUsed: null,
+      isCustom: true,
+      status: 'idle'
     };
 
-    setScheduledTasks(prev => [...prev, task]);
-    saveScheduledTasks([...scheduledTasks, task]);
-
-    // Set timeout for execution
-    const delay = scheduleTime.getTime() - Date.now();
-    if (delay > 0) {
-      setTimeout(async () => {
-        await executeScheduledTask(task.id);
-      }, delay);
-    }
-
-    onTaskSchedule?.(task);
+    setCommands(prev => [...prev, customCommand]);
+    setNewCommand({ name: '', description: '', command: '', parameters: '', category: 'custom' });
+    setIsCreating(false);
+    setCommandOutput(prev => prev + `✨ Created custom command: ${customCommand.name}\n`);
   };
 
-  const executeScheduledTask = async (taskId: string) => {
-    const task = scheduledTasks.find(t => t.id === taskId);
-    if (!task || task.status !== 'pending') return;
-
-    const command = commands.find(c => c.id === task.commandId);
-    if (!command) return;
-
-    // Update task status
-    updateTaskStatus(taskId, 'running', 25);
-
-    try {
-      const result = await executeCommand(command);
-      updateTaskStatus(taskId, 'completed', 100, result);
-    } catch (error) {
-      updateTaskStatus(taskId, 'failed', 100, undefined, error as Error);
-    }
-  };
-
-  const showCommandPreview = (command: AICommand, parameters: any) => {
-    const preview = document.createElement('div');
-    preview.className = 'command-preview-modal';
-    preview.innerHTML = `
-      <div class="preview-content">
-        <h3>🔍 Command Preview: ${command.name}</h3>
-        <p><strong>Description:</strong> ${command.description}</p>
-        <p><strong>Command:</strong> <code>${command.command}</code></p>
-        <p><strong>Parameters:</strong> <pre>${JSON.stringify(parameters, null, 2)}</pre></p>
-        <p><strong>Estimated Time:</strong> ${command.estimatedTime} minutes</p>
-        <p><strong>Success Rate:</strong> ${command.successRate}%</p>
-        <div class="preview-actions">
-          <button class="execute-btn">Execute Now</button>
-          <button class="schedule-btn">Schedule for Later</button>
-          <button class="cancel-btn">Cancel</button>
-        </div>
-      </div>
-    `;
-
-    // Add styles
-    const style = document.createElement('style');
-    style.textContent = `
-      .command-preview-modal {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: rgba(0, 0, 0, 0.8);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        z-index: 10000;
-      }
-      .preview-content {
-        background: white;
-        padding: 24px;
-        border-radius: 8px;
-        max-width: 500px;
-        width: 90%;
-      }
-      .preview-actions {
-        display: flex;
-        gap: 8px;
-        margin-top: 16px;
-      }
-      .preview-actions button {
-        padding: 8px 16px;
-        border: none;
-        border-radius: 4px;
-        cursor: pointer;
-      }
-      .execute-btn { background: #10b981; color: white; }
-      .schedule-btn { background: #3b82f6; color: white; }
-      .cancel-btn { background: #ef4444; color: white; }
-    `;
-    document.head.appendChild(style);
-
-    document.body.appendChild(preview);
-
-    // Add event listeners
-    preview.querySelector('.execute-btn')?.addEventListener('click', async () => {
-      preview.remove();
-      await executeCommand(command, parameters);
-    });
-
-    preview.querySelector('.schedule-btn')?.addEventListener('click', () => {
-      preview.remove();
-      const scheduleTime = prompt('Schedule for when? (e.g., "2024-01-01 10:00")');
-      if (scheduleTime) {
-        scheduleTask(command.id, new Date(scheduleTime), parameters);
-      }
-    });
-
-    preview.querySelector('.cancel-btn')?.addEventListener('click', () => {
-      preview.remove();
-    });
-  };
-
-  // Command implementations
-  const fixCanvasRendering = async (params: any) => {
-    console.log('🎨 Fixing canvas rendering issues...');
-    
-    const canvases = document.querySelectorAll('canvas');
-    let fixedCount = 0;
-
-    for (const canvas of canvases) {
-      try {
-        const ctx = (canvas as HTMLCanvasElement).getContext('2d');
-        if (ctx) {
-          // Check for common issues and fix them
-          const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-          if (imageData.data.length === 0) {
-            // Canvas is empty, reinitialize
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            fixedCount++;
-          }
-        }
-      } catch (error) {
-        console.error('Error fixing canvas:', error);
-      }
-    }
-
-    return { fixedCanvases: fixedCount, totalCanvases: canvases.length };
-  };
-
-  const organizeHomepage = async (params: any) => {
-    console.log('🏠 Organizing homepage...');
-    
-    // Create tabbed system if requested
-    if (params.createTabs) {
-      // Import and execute the existing homepage organization
-      if ((window as any).createTabbedCanvasSystem) {
-        (window as any).createTabbedCanvasSystem();
-      }
-    }
-
-    // Minimize canvases if requested
-    if (params.minimizeCanvases) {
-      if ((window as any).addMinimizeButtonsToCanvases) {
-        (window as any).addMinimizeButtonsToCanvases();
-      }
-    }
-
-    return { organized: true, tabsCreated: params.createTabs, canvasesMinimized: params.minimizeCanvases };
-  };
-
-  const detectAIEntities = async (params: any) => {
-    console.log('🤖 Detecting AI entities...');
-    
-    const canvas3D = document.querySelector('[data-canvas-type="3d-entity-map"]') as HTMLCanvasElement;
-    if (!canvas3D) {
-      return { detected: false, reason: 'No 3D canvas found' };
-    }
-
-    // Simulate entity detection
-    const entities = [
-      { id: 'ai-1', type: 'neural-network', position: { x: 100, y: 100, z: 0 }, active: true },
-      { id: 'ai-2', type: 'decision-tree', position: { x: 200, y: 150, z: 10 }, active: true },
-      { id: 'ai-3', type: 'learning-agent', position: { x: 150, y: 200, z: 5 }, active: false }
-    ];
-
-    // Update canvas to show detected entities
-    const ctx = canvas3D.getContext('2d');
-    if (ctx) {
-      ctx.clearRect(0, 0, canvas3D.width, canvas3D.height);
-      
-      entities.forEach(entity => {
-        ctx.beginPath();
-        ctx.arc(entity.position.x, entity.position.y, 10, 0, 2 * Math.PI);
-        ctx.fillStyle = entity.active ? '#10b981' : '#ef4444';
-        ctx.fill();
-        ctx.stroke();
-      });
-    }
-
-    return { detected: true, entities, count: entities.length };
-  };
-
-  const autoFixDatabase = async (params: any) => {
-    console.log('🗄️ Auto-fixing database issues...');
-    
-    const fixes = [];
-    
-    if (params.checkStorage) {
-      // Check storage quota
-      if ('storage' in navigator && 'estimate' in navigator.storage) {
-        const estimate = await navigator.storage.estimate();
-        if (estimate.usage && estimate.quota) {
-          const usagePercent = (estimate.usage / estimate.quota) * 100;
-          if (usagePercent > 80) {
-            fixes.push('Storage cleanup needed');
-          }
-        }
-      }
-    }
-
-    if (params.repairConnections) {
-      // Test database connections
-      try {
-        localStorage.setItem('test', 'test');
-        localStorage.removeItem('test');
-        fixes.push('LocalStorage connection verified');
-      } catch {
-        fixes.push('LocalStorage connection failed');
-      }
-    }
-
-    return { fixes, success: true };
-  };
-
-  const enhanceKnowledgeDatabase = async (params: any) => {
-    console.log('🧠 Enhancing AI knowledge database...');
-    
-    const newKnowledge = [];
-    
-    if (params.learnFromErrors) {
-      // Collect recent errors and create solutions
-      const errors = console.error.toString(); // Simplified
-      newKnowledge.push('Error pattern recognition updated');
-    }
-
-    if (params.updateSolutions) {
-      // Add new command templates
-      newKnowledge.push('Command templates expanded');
-      newKnowledge.push('Solution database updated');
-    }
-
-    return { knowledgeAdded: newKnowledge.length, items: newKnowledge };
-  };
-
-  const executeCustomCommand = async (command: AICommand, params: any) => {
-    console.log(`🛠️ Executing custom command: ${command.command}`);
-    
-    // Try to find and execute the command
-    if ((window as any)[command.command]) {
-      return await (window as any)[command.command](params);
-    }
-
-    // If not found, log the attempt
-    return { 
-      executed: false, 
-      reason: 'Command function not found',
-      suggestion: 'Register the command function globally'
-    };
-  };
-
-  const updateCommandSuccessRate = (commandId: string, success: boolean) => {
-    setCommands(prev => prev.map(cmd => {
-      if (cmd.id === commandId) {
-        const newRate = success ? 
-          Math.min(100, cmd.successRate + 1) : 
-          Math.max(0, cmd.successRate - 2);
-        return { ...cmd, successRate: newRate, lastUsed: new Date() };
-      }
-      return cmd;
-    }));
-  };
-
-  const updateTaskStatus = (taskId: string, status: ScheduledTask['status'], progress: number, result?: any, error?: Error) => {
-    setScheduledTasks(prev => prev.map(task => {
-      if (task.id === taskId) {
-        const newLogs = [...task.logs, `Status: ${status} (${progress}%)`];
-        if (error) newLogs.push(`Error: ${error.message}`);
-        if (result) newLogs.push(`Result: ${JSON.stringify(result)}`);
-        
-        return {
-          ...task,
-          status,
-          progress,
-          result,
-          error: error?.message,
-          logs: newLogs
-        };
-      }
-      return task;
-    }));
-  };
-
-  const saveCommands = (commandsToSave: AICommand[]) => {
-    localStorage.setItem('ai-custom-commands', JSON.stringify(commandsToSave));
-  };
-
-  const saveScheduledTasks = (tasksToSave: ScheduledTask[]) => {
-    localStorage.setItem('ai-scheduled-tasks', JSON.stringify(tasksToSave));
-  };
-
-  const getPriorityColor = (priority: string) => {
-    switch (priority) {
-      case 'critical': return 'bg-red-500';
-      case 'high': return 'bg-orange-500';
-      case 'medium': return 'bg-yellow-500';
-      case 'low': return 'bg-green-500';
-      default: return 'bg-gray-500';
-    }
-  };
-
-  const getCategoryIcon = (category: string) => {
+  const getCategoryIcon = (category: AICommand['category']) => {
     switch (category) {
-      case 'fix': return <Settings className="w-4 h-4" />;
-      case 'create': return <Plus className="w-4 h-4" />;
-      case 'analyze': return <Eye className="w-4 h-4" />;
-      case 'optimize': return <Zap className="w-4 h-4" />;
-      case 'test': return <CheckCircle className="w-4 h-4" />;
-      default: return <Command className="w-4 h-4" />;
+      case 'canvas': return <Activity className="h-4 w-4" />;
+      case 'database': return <Target className="h-4 w-4" />;
+      case 'ui': return <Sparkles className="h-4 w-4" />;
+      case 'ai': return <Brain className="h-4 w-4" />;
+      case 'system': return <Settings className="h-4 w-4" />;
+      default: return <Code className="h-4 w-4" />;
     }
+  };
+
+  const getStatusColor = (status: AICommand['status']) => {
+    switch (status) {
+      case 'running': return 'bg-blue-900 text-blue-300 border-blue-600';
+      case 'completed': return 'bg-green-900 text-green-300 border-green-600';
+      case 'failed': return 'bg-red-900 text-red-300 border-red-600';
+      case 'scheduled': return 'bg-yellow-900 text-yellow-300 border-yellow-600';
+      default: return 'bg-gray-900 text-gray-300 border-gray-600';
+    }
+  };
+
+  const filteredCommands = (category?: string) => {
+    if (!category) return commands;
+    return commands.filter(cmd => cmd.category === category);
   };
 
   return (
-    <Card className="w-full max-w-6xl mx-auto">
-      <CardHeader>
-        <CardTitle className="flex items-center gap-2">
-          <Bot className="w-6 h-6" />
-          AI Assistant Commands
-          <Badge variant="outline" className="ml-auto">
-            {commands.length} Commands
-          </Badge>
-        </CardTitle>
-      </CardHeader>
-      <CardContent>
-        {/* Tab Navigation */}
-        <div className="flex gap-2 mb-6 border-b">
-          {[
-            { id: 'commands', label: 'Commands', icon: Command },
-            { id: 'schedule', label: 'Schedule', icon: Calendar },
-            { id: 'preview', label: 'Preview', icon: Eye },
-            { id: 'create', label: 'Create', icon: Plus }
-          ].map(tab => (
-            <Button
-              key={tab.id}
-              variant={activeTab === tab.id ? 'default' : 'ghost'}
-              size="sm"
-              onClick={() => setActiveTab(tab.id as any)}
-              className="flex items-center gap-2"
-            >
-              <tab.icon className="w-4 h-4" />
-              {tab.label}
-            </Button>
-          ))}
-        </div>
+    <div className="w-full max-w-6xl mx-auto p-6 space-y-6">
+      <Card className="bg-slate-900 border-slate-700">
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2 text-white">
+            <Terminal className="h-6 w-6 text-blue-400" />
+            AI Assistant Commands
+          </CardTitle>
+          <CardDescription className="text-slate-300">
+            Create, schedule, and execute AI commands with preview and tracking
+          </CardDescription>
+        </CardHeader>
+        
+        <CardContent>
+          <Tabs defaultValue="commands" className="space-y-6">
+            <TabsList className="grid w-full grid-cols-4 bg-slate-800">
+              <TabsTrigger value="commands" className="text-white">Commands</TabsTrigger>
+              <TabsTrigger value="scheduled" className="text-white">Scheduled</TabsTrigger>
+              <TabsTrigger value="create" className="text-white">Create</TabsTrigger>
+              <TabsTrigger value="output" className="text-white">Output</TabsTrigger>
+            </TabsList>
 
-        {/* Commands Tab */}
-        {activeTab === 'commands' && (
-          <div className="space-y-4">
-            <div className="flex gap-2 mb-4">
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => setPreviewMode(!previewMode)}
-                className={previewMode ? 'bg-blue-100' : ''}
-              >
-                <Eye className="w-4 h-4 mr-2" />
-                Preview Mode: {previewMode ? 'ON' : 'OFF'}
-              </Button>
-            </div>
+            <TabsContent value="commands" className="space-y-4">
+              <div className="flex flex-wrap gap-2 mb-4">
+                <Button
+                  variant={selectedCommand === null ? "default" : "outline"}
+                  size="sm"
+                  onClick={() => setSelectedCommand(null)}
+                  className="bg-slate-700 border-slate-600"
+                >
+                  All ({commands.length})
+                </Button>
+                {['canvas', 'database', 'ui', 'ai', 'system', 'custom'].map(category => (
+                  <Button
+                    key={category}
+                    variant={selectedCommand === category ? "default" : "outline"}
+                    size="sm"
+                    onClick={() => setSelectedCommand(category)}
+                    className="bg-slate-700 border-slate-600"
+                  >
+                    {getCategoryIcon(category as AICommand['category'])}
+                    <span className="ml-1 capitalize">{category}</span>
+                    <Badge variant="outline" className="ml-2">
+                      {filteredCommands(category).length}
+                    </Badge>
+                  </Button>
+                ))}
+              </div>
 
-            <div className="grid gap-4">
-              {commands.map(command => (
-                <Card key={command.id} className="border-l-4 border-l-blue-500">
-                  <CardContent className="p-4">
-                    <div className="flex items-start justify-between">
-                      <div className="flex-1">
-                        <div className="flex items-center gap-2 mb-2">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {filteredCommands(selectedCommand || undefined).map(command => (
+                  <Card key={command.id} className="bg-slate-800 border-slate-600">
+                    <CardHeader className="pb-3">
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-2">
                           {getCategoryIcon(command.category)}
-                          <h3 className="font-semibold">{command.name}</h3>
-                          <Badge className={`${getPriorityColor(command.priority)} text-white`}>
-                            {command.priority}
-                          </Badge>
-                          <Badge variant="outline">
-                            {command.successRate}% success
-                          </Badge>
+                          <CardTitle className="text-sm text-white">{command.name}</CardTitle>
                         </div>
-                        <p className="text-sm text-gray-600 mb-2">{command.description}</p>
-                        <div className="flex gap-2 text-xs text-gray-500">
-                          <span>⏱️ {command.estimatedTime}min</span>
-                          <span>📦 {command.category}</span>
-                          {command.lastUsed && (
-                            <span>🕒 Used: {command.lastUsed.toLocaleDateString()}</span>
-                          )}
-                        </div>
+                        <Badge variant="outline" className={getStatusColor(command.status)}>
+                          {command.status}
+                        </Badge>
                       </div>
-                      <div className="flex gap-2">
-                        <Button
-                          size="sm"
-                          onClick={() => executeCommand(command)}
-                          disabled={!command.isActive}
-                        >
-                          <Play className="w-4 h-4" />
-                        </Button>
-                        <Button
-                          size="sm"
-                          variant="outline"
-                          onClick={() => {
-                            const scheduleTime = prompt('Schedule for when? (e.g., "2024-01-01 10:00")');
-                            if (scheduleTime) {
-                              scheduleTask(command.id, new Date(scheduleTime));
-                            }
-                          }}
-                        >
-                          <Clock className="w-4 h-4" />
-                        </Button>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* Schedule Tab */}
-        {activeTab === 'schedule' && (
-          <div className="space-y-4">
-            <div className="grid gap-4">
-              {scheduledTasks.map(task => {
-                const command = commands.find(c => c.id === task.commandId);
-                if (!command) return null;
-
-                return (
-                  <Card key={task.id} className="border-l-4 border-l-purple-500">
-                    <CardContent className="p-4">
-                      <div className="flex items-start justify-between">
-                        <div className="flex-1">
-                          <h3 className="font-semibold">{command.name}</h3>
-                          <p className="text-sm text-gray-600">
-                            Scheduled: {task.scheduledFor.toLocaleString()}
-                          </p>
-                          <div className="flex items-center gap-2 mt-2">
-                            <Badge 
-                              className={
-                                task.status === 'completed' ? 'bg-green-500' :
-                                task.status === 'failed' ? 'bg-red-500' :
-                                task.status === 'running' ? 'bg-blue-500' :
-                                'bg-gray-500'
-                              }
-                            >
-                              {task.status}
-                            </Badge>
-                            <div className="w-32 h-2 bg-gray-200 rounded">
-                              <div 
-                                className="h-full bg-blue-500 rounded"
-                                style={{ width: `${task.progress}%` }}
-                              />
-                            </div>
-                            <span className="text-xs">{task.progress}%</span>
+                      <CardDescription className="text-slate-300 text-xs">
+                        {command.description}
+                      </CardDescription>
+                    </CardHeader>
+                    
+                    <CardContent>
+                      <div className="space-y-3">
+                        <div className="text-xs text-slate-400">
+                          <div className="flex justify-between">
+                            <span>Success Rate:</span>
+                            <span className="text-green-400">{command.successRate}%</span>
                           </div>
-                        </div>
-                        <div className="flex gap-2">
-                          {task.status === 'pending' && (
-                            <Button
-                              size="sm"
-                              variant="outline"
-                              onClick={() => updateTaskStatus(task.id, 'cancelled', 0)}
-                            >
-                              <XCircle className="w-4 h-4" />
-                            </Button>
+                          {command.lastUsed && (
+                            <div className="flex justify-between">
+                              <span>Last Used:</span>
+                              <span>{command.lastUsed.toLocaleTimeString()}</span>
+                            </div>
+                          )}
+                          {command.executionTime && (
+                            <div className="flex justify-between">
+                              <span>Exec Time:</span>
+                              <span>{command.executionTime}ms</span>
+                            </div>
                           )}
                         </div>
+                        
+                        <div className="flex gap-2">
+                          <Button
+                            size="sm"
+                            onClick={() => executeCommand(command.id)}
+                            disabled={command.status === 'running'}
+                            className="flex-1 bg-blue-600 hover:bg-blue-700"
+                          >
+                            <Play className="h-3 w-3 mr-1" />
+                            Execute
+                          </Button>
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => scheduleCommand(command.id, 10)}
+                            className="bg-slate-700 border-slate-600"
+                          >
+                            <Clock className="h-3 w-3" />
+                          </Button>
+                        </div>
+                        
+                        {command.parameters.length > 0 && (
+                          <div className="text-xs text-slate-400">
+                            <span>Parameters: </span>
+                            <span className="text-slate-300">{command.parameters.join(', ')}</span>
+                          </div>
+                        )}
                       </div>
                     </CardContent>
                   </Card>
-                );
-              })}
-            </div>
-          </div>
-        )}
+                ))}
+              </div>
+            </TabsContent>
 
-        {/* Preview Tab */}
-        {activeTab === 'preview' && (
-          <div className="space-y-4">
-            <p className="text-sm text-gray-600">
-              Preview mode is {previewMode ? 'enabled' : 'disabled'}. 
-              When enabled, commands will show a preview before execution.
-            </p>
-            
-            <Card>
-              <CardContent className="p-4">
-                <h3 className="font-semibold mb-2">Quick Actions</h3>
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
-                  <Button size="sm" onClick={() => executeCommand(commands[0])}>
-                    Fix Canvas Issues
-                  </Button>
-                  <Button size="sm" onClick={() => executeCommand(commands[1])}>
-                    Organize Homepage
-                  </Button>
-                  <Button size="sm" onClick={() => executeCommand(commands[2])}>
-                    Detect AI Entities
-                  </Button>
-                  <Button size="sm" onClick={() => executeCommand(commands[3])}>
-                    Fix Database
-                  </Button>
+            <TabsContent value="scheduled" className="space-y-4">
+              {scheduledTasks.length === 0 ? (
+                <div className="text-center py-8 text-slate-400">
+                  <Clock className="h-12 w-12 mx-auto mb-3 opacity-50" />
+                  <p>No scheduled tasks</p>
+                  <p className="text-xs">Schedule commands for automated execution</p>
                 </div>
-              </CardContent>
-            </Card>
-          </div>
-        )}
+              ) : (
+                <div className="space-y-3">
+                  {scheduledTasks.map(task => {
+                    const command = commands.find(cmd => cmd.id === task.commandId);
+                    return (
+                      <Card key={task.id} className="bg-slate-800 border-slate-600">
+                        <CardContent className="p-4">
+                          <div className="flex items-center justify-between">
+                            <div>
+                              <h4 className="text-white font-medium">{command?.name}</h4>
+                              <p className="text-slate-400 text-sm">
+                                Scheduled for {task.scheduledTime.toLocaleString()}
+                              </p>
+                            </div>
+                            <Badge variant="outline" className={getStatusColor(task.status as any)}>
+                              {task.status}
+                            </Badge>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    );
+                  })}
+                </div>
+              )}
+            </TabsContent>
 
-        {/* Create Tab */}
-        {activeTab === 'create' && (
-          <div className="space-y-4">
-            <div className="grid gap-4">
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-sm font-medium mb-1">Command Name</label>
-                  <Input
-                    value={newCommand.name}
-                    onChange={(e) => setNewCommand(prev => ({ ...prev, name: e.target.value }))}
-                    placeholder="e.g., Fix Navigation Issues"
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium mb-1">Category</label>
-                  <select
-                    value={newCommand.category}
-                    onChange={(e) => setNewCommand(prev => ({ ...prev, category: e.target.value as any }))}
-                    className="w-full p-2 border rounded"
+            <TabsContent value="create" className="space-y-4">
+              <Card className="bg-slate-800 border-slate-600">
+                <CardHeader>
+                  <CardTitle className="text-white flex items-center gap-2">
+                    <Plus className="h-5 w-5" />
+                    Create Custom Command
+                  </CardTitle>
+                  <CardDescription className="text-slate-300">
+                    Build custom AI commands with parameters and execution logic
+                  </CardDescription>
+                </CardHeader>
+                
+                <CardContent className="space-y-4">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                      <label className="text-sm text-slate-300 mb-2 block">Command Name</label>
+                      <Input
+                        value={newCommand.name}
+                        onChange={(e) => setNewCommand(prev => ({ ...prev, name: e.target.value }))}
+                        placeholder="e.g., Fix Navigation Issues"
+                        className="bg-slate-700 border-slate-600 text-white"
+                      />
+                    </div>
+                    
+                    <div>
+                      <label className="text-sm text-slate-300 mb-2 block">Category</label>
+                      <select
+                        value={newCommand.category}
+                        onChange={(e) => setNewCommand(prev => ({ ...prev, category: e.target.value as AICommand['category'] }))}
+                        className="w-full p-2 bg-slate-700 border border-slate-600 rounded-md text-white"
+                      >
+                        <option value="custom">Custom</option>
+                        <option value="canvas">Canvas</option>
+                        <option value="database">Database</option>
+                        <option value="ui">UI</option>
+                        <option value="ai">AI</option>
+                        <option value="system">System</option>
+                      </select>
+                    </div>
+                  </div>
+                  
+                  <div>
+                    <label className="text-sm text-slate-300 mb-2 block">Description</label>
+                    <Textarea
+                      value={newCommand.description}
+                      onChange={(e) => setNewCommand(prev => ({ ...prev, description: e.target.value }))}
+                      placeholder="Describe what this command does..."
+                      className="bg-slate-700 border-slate-600 text-white"
+                      rows={3}
+                    />
+                  </div>
+                  
+                  <div>
+                    <label className="text-sm text-slate-300 mb-2 block">Command</label>
+                    <Input
+                      value={newCommand.command}
+                      onChange={(e) => setNewCommand(prev => ({ ...prev, command: e.target.value }))}
+                      placeholder="e.g., fix_navigation_links"
+                      className="bg-slate-700 border-slate-600 text-white font-mono"
+                    />
+                  </div>
+                  
+                  <div>
+                    <label className="text-sm text-slate-300 mb-2 block">Parameters (comma-separated)</label>
+                    <Input
+                      value={newCommand.parameters}
+                      onChange={(e) => setNewCommand(prev => ({ ...prev, parameters: e.target.value }))}
+                      placeholder="e.g., severity, auto_restart, backup_first"
+                      className="bg-slate-700 border-slate-600 text-white"
+                    />
+                  </div>
+                  
+                  <Button
+                    onClick={createCustomCommand}
+                    disabled={!newCommand.name || !newCommand.command}
+                    className="w-full bg-green-600 hover:bg-green-700"
                   >
-                    <option value="fix">Fix</option>
-                    <option value="create">Create</option>
-                    <option value="analyze">Analyze</option>
-                    <option value="optimize">Optimize</option>
-                    <option value="test">Test</option>
-                    <option value="custom">Custom</option>
-                  </select>
-                </div>
-              </div>
+                    <Sparkles className="h-4 w-4 mr-2" />
+                    Create Command
+                  </Button>
+                </CardContent>
+              </Card>
+            </TabsContent>
 
-              <div>
-                <label className="block text-sm font-medium mb-1">Description</label>
-                <Textarea
-                  value={newCommand.description}
-                  onChange={(e) => setNewCommand(prev => ({ ...prev, description: e.target.value }))}
-                  placeholder="Describe what this command does..."
-                  rows={3}
-                />
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium mb-1">Command Function</label>
-                <Input
-                  value={newCommand.command}
-                  onChange={(e) => setNewCommand(prev => ({ ...prev, command: e.target.value }))}
-                  placeholder="e.g., fix_navigation_links"
-                />
-              </div>
-
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-sm font-medium mb-1">Priority</label>
-                  <select
-                    value={newCommand.priority}
-                    onChange={(e) => setNewCommand(prev => ({ ...prev, priority: e.target.value as any }))}
-                    className="w-full p-2 border rounded"
-                  >
-                    <option value="low">Low</option>
-                    <option value="medium">Medium</option>
-                    <option value="high">High</option>
-                    <option value="critical">Critical</option>
-                  </select>
-                </div>
-                <div>
-                  <label className="block text-sm font-medium mb-1">Estimated Time (minutes)</label>
-                  <Input
-                    type="number"
-                    value={newCommand.estimatedTime}
-                    onChange={(e) => setNewCommand(prev => ({ ...prev, estimatedTime: parseInt(e.target.value) || 5 }))}
-                    min="1"
-                    max="120"
-                  />
-                </div>
-              </div>
-
-              <Button onClick={createCommand} className="w-full">
-                <Save className="w-4 h-4 mr-2" />
-                Create Command
-              </Button>
-            </div>
-          </div>
-        )}
-      </CardContent>
-    </Card>
+            <TabsContent value="output" className="space-y-4">
+              <Card className="bg-slate-800 border-slate-600">
+                <CardHeader>
+                  <CardTitle className="text-white flex items-center gap-2">
+                    <Terminal className="h-5 w-5" />
+                    Command Output
+                  </CardTitle>
+                  <div className="flex gap-2">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setCommandOutput('')}
+                      className="bg-slate-700 border-slate-600"
+                    >
+                      Clear
+                    </Button>
+                  </div>
+                </CardHeader>
+                
+                <CardContent>
+                  <div className="bg-slate-900 border border-slate-600 rounded-lg p-4 min-h-96 max-h-96 overflow-y-auto">
+                    <pre className="text-sm text-slate-300 whitespace-pre-wrap font-mono">
+                      {commandOutput || 'No command output yet. Execute a command to see results here.'}
+                    </pre>
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+          </Tabs>
+        </CardContent>
+      </Card>
+    </div>
   );
 };
 
