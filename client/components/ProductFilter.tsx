@@ -89,9 +89,11 @@ export default function ProductFilter({
   };
 
   const getActiveFiltersCount = () => {
+    if (!filters) return 0;
+
     let count = 0;
-    if (filters.categories.length > 0) count++;
-    if (filters.priceRange.min > 0 || filters.priceRange.max < 1000) count++;
+    if (filters.categories?.length > 0) count++;
+    if (filters.priceRange?.min > 0 || filters.priceRange?.max < 1000) count++;
     if (filters.sortBy !== "featured") count++;
     if (filters.inStockOnly) count++;
     return count;
