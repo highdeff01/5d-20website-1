@@ -41,16 +41,12 @@ import { useShoppingCart } from "@/hooks/useShoppingCart";
 import { useUserAuth } from "@/hooks/useUserAuth";
 import BackToTop from "@/components/BackToTop";
 import AIChat from "@/components/AIChat";
-import RealAIAutoFixAlerts from "@/components/RealAIAutoFixAlerts";
 import AuthSection from "@/components/AuthSection";
 import QuickOfferButton from "@/components/QuickOfferButton";
 import QuickPurchaseModal from "@/components/QuickPurchaseModal";
 import NotificationBell from "@/components/NotificationBell";
 import FavoritesService from "@/services/FavoritesService";
 import GuestSalesSection from "@/components/GuestSalesSection";
-import { EnhancedTaskDashboard } from "@/components/EnhancedTaskDashboard";
-import { ReverseThinkingControls } from "@/components/ReverseThinkingControls";
-import ComprehensiveAIControlCenter from "@/components/ComprehensiveAIControlCenter";
 import EnhancedShoppingCartService from "@/services/EnhancedShoppingCartService";
 import CartNotification from "@/components/CartNotification";
 import { aiLikesViewsTracker } from "@/services/AILikesViewsTracker";
@@ -2256,7 +2252,7 @@ function Index() {
                 <div className="relative">
                   <div className="w-full h-64 bg-gradient-to-br from-green-500 to-emerald-600 flex items-center justify-center">
                     <div className="text-center text-white">
-                      <div className="text-6xl mb-4">💼</div>
+                      <div className="text-6xl mb-4">����</div>
                       <h3 className="text-2xl font-bold">Start Selling</h3>
                       <p className="text-sm opacity-90">Join our marketplace</p>
                     </div>
