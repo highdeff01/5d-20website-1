@@ -121,7 +121,7 @@ const QuickPurchaseModal: React.FC<QuickPurchaseModalProps> = ({
           <div className="space-y-4">
             <div className="relative">
               <img
-                src={product.images[0]}
+                src={product.images?.[0] || '/placeholder.svg'}
                 alt={product.name}
                 className="w-full h-48 object-cover rounded-lg"
               />
