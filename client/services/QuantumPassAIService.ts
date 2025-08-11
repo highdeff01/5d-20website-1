@@ -72,7 +72,12 @@ class QuantumPassAIService {
     this.initializeSystemCommands();
     this.initializeAgents();
     this.confidenceScoring = AIConfidenceScoring.getInstance();
-    this.selfFixingSystem = AISelfFixingSystem.getInstance();
+
+    // Initialize self-fixing system after a short delay to ensure proper setup
+    setTimeout(() => {
+      this.selfFixingSystem = AISelfFixingSystem.getInstance();
+    }, 100);
+
     this.setupOnlineStatusMonitoring();
   }
 
@@ -916,21 +921,38 @@ class QuantumPassAIService {
   }
 
   public getSelfFixingStatus(): any {
-    return this.selfFixingSystem.getSystemHealth();
+    try {
+      return this.selfFixingSystem?.getSystemHealth() || { totalErrors: 0, successRate: 0, isLoopModeActive: false };
+    } catch (error) {
+      console.warn('Error getting self-fixing status:', error);
+      return { totalErrors: 0, successRate: 0, isLoopModeActive: false };
+    }
   }
 
   public startSelfFixingLoop(): void {
-    this.selfFixingSystem.startLoopMode();
+    try {
+      this.selfFixingSystem?.startLoopMode();
+    } catch (error) {
+      console.warn('Error starting self-fixing loop:', error);
+    }
   }
 
   public stopSelfFixingLoop(): void {
-    this.selfFixingSystem.stopLoopMode();
+    try {
+      this.selfFixingSystem?.stopLoopMode();
+    } catch (error) {
+      console.warn('Error stopping self-fixing loop:', error);
+    }
   }
 
   public cleanup(): void {
     // Stop self-fixing loop
-    if (this.selfFixingSystem.isLoopModeRunning()) {
-      this.selfFixingSystem.stopLoopMode();
+    try {
+      if (this.selfFixingSystem?.isLoopModeRunning()) {
+        this.selfFixingSystem.stopLoopMode();
+      }
+    } catch (error) {
+      console.warn('Error stopping self-fixing system during cleanup:', error);
     }
 
     // Clear online status callbacks
