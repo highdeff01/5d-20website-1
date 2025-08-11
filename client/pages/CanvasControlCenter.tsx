@@ -24,6 +24,7 @@ import { ReverseThinkingControls } from "@/components/ReverseThinkingControls";
 import ComprehensiveAIControlCenter from "@/components/ComprehensiveAIControlCenter";
 import EnhancedAICanvasViewer from "@/components/EnhancedAICanvasViewer";
 import AIStatusDisplay from "@/components/AIStatusDisplay";
+import ErrorBoundary from "@/components/ErrorBoundary";
 
 const CanvasControlCenter = () => {
   const [activeCanvas, setActiveCanvas] = useState("main");
@@ -157,7 +158,9 @@ const CanvasControlCenter = () => {
           </TabsContent>
 
           <TabsContent value="canvas-viewer" className="space-y-6">
-            <EnhancedAICanvasViewer />
+            <ErrorBoundary>
+              <EnhancedAICanvasViewer />
+            </ErrorBoundary>
           </TabsContent>
 
           <TabsContent value="anomaly-detection" className="space-y-6">
