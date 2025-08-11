@@ -238,7 +238,7 @@ class AISelfFixingSystem {
     const originalConsoleError = console.error;
     console.error = (...args) => {
       originalConsoleError.apply(console, args);
-      
+
       if (args.length > 0 && typeof args[0] === 'string') {
         this.handleDetectedError({
           id: `console_error_${Date.now()}`,
@@ -252,33 +252,41 @@ class AISelfFixingSystem {
       }
     };
 
-    // Monitor fetch errors
+    // Monitor fetch errors with better error handling
     const originalFetch = window.fetch;
     window.fetch = async (...args) => {
       try {
         const response = await originalFetch.apply(window, args);
         if (!response.ok) {
-          this.handleDetectedError({
-            id: `fetch_error_${Date.now()}`,
-            type: 'api',
-            severity: response.status >= 500 ? 'high' : 'medium',
-            message: `HTTP ${response.status}: ${response.statusText}`,
-            location: args[0]?.toString() || 'Unknown URL',
-            timestamp: new Date(),
-            context: { status: response.status, url: args[0] }
-          });
+          // Only log errors for non-AI service endpoints to avoid noise
+          const url = args[0]?.toString() || '';
+          if (!url.includes('quantumpass.io') && !url.includes('ollama')) {
+            this.handleDetectedError({
+              id: `fetch_error_${Date.now()}`,
+              type: 'api',
+              severity: response.status >= 500 ? 'high' : 'medium',
+              message: `HTTP ${response.status}: ${response.statusText}`,
+              location: url,
+              timestamp: new Date(),
+              context: { status: response.status, url: args[0] }
+            });
+          }
         }
         return response;
       } catch (error) {
-        this.handleDetectedError({
-          id: `network_error_${Date.now()}`,
-          type: 'api',
-          severity: 'high',
-          message: `Network error: ${error}`,
-          location: args[0]?.toString() || 'Unknown URL',
-          timestamp: new Date(),
-          context: { error, url: args[0] }
-        });
+        // Only log network errors for non-AI service endpoints
+        const url = args[0]?.toString() || '';
+        if (!url.includes('quantumpass.io') && !url.includes('ollama')) {
+          this.handleDetectedError({
+            id: `network_error_${Date.now()}`,
+            type: 'api',
+            severity: 'medium', // Reduced severity for network issues
+            message: `Network error: ${error.message || error}`,
+            location: url,
+            timestamp: new Date(),
+            context: { error: error.message || error.toString(), url: args[0] }
+          });
+        }
         throw error;
       }
     };
@@ -286,9 +294,9 @@ class AISelfFixingSystem {
 
   private async handleDetectedError(error: SystemError) {
     console.warn('🚨 System Error Detected:', error);
-    
+
     this.detectedErrors.push(error);
-    
+
     // Notify error monitors
     this.errorMonitors.forEach(monitor => {
       try {
@@ -314,7 +322,7 @@ class AISelfFixingSystem {
 
     // Check if similar error was recently fixed successfully
     const recentFixes = this.fixingHistory.filter(
-      attempt => 
+      attempt =>
         attempt.timestamp.getTime() > Date.now() - (30 * 60 * 1000) &&
         attempt.result.success
     );
@@ -352,7 +360,7 @@ class AISelfFixingSystem {
     for (const strategy of sortedStrategies) {
       try {
         console.log(`🔄 Trying strategy: ${strategy.name}`);
-        
+
         const startTime = Date.now();
         const result = await strategy.execute(error, context);
         result.timeToFix = Date.now() - startTime;
@@ -370,7 +378,7 @@ class AISelfFixingSystem {
 
         if (result.success) {
           console.log('✅ Fix successful:', strategy.name);
-          
+
           // Test the fix
           const testResults = await this.testFix(error, result);
           result.testResults = testResults;
@@ -426,7 +434,7 @@ class AISelfFixingSystem {
   }
 
   private findApplicableStrategies(error: SystemError, context: FixingContext): FixingStrategy[] {
-    return this.fixingStrategies.filter(strategy => 
+    return this.fixingStrategies.filter(strategy =>
       strategy.conditions(error, context)
     );
   }
@@ -511,7 +519,7 @@ class AISelfFixingSystem {
     let confidence = 0.7;
 
     actions.push('Analyzing runtime error context');
-    
+
     if (error.message.includes('undefined')) {
       actions.push('Detected undefined variable/property access');
       actions.push('Adding null checks and default values');
@@ -570,7 +578,7 @@ class AISelfFixingSystem {
     let confidence = 0.65;
 
     actions.push('Analyzing API connectivity issue');
-    
+
     if (error.context?.status >= 500) {
       actions.push('Server error detected - implementing retry logic');
       confidence = 0.70;
@@ -738,7 +746,7 @@ class AISelfFixingSystem {
     try {
       // 1. Scan for new errors
       const newErrors = await this.scanForErrors();
-      
+
       // 2. Prioritize errors by severity and impact
       const prioritizedErrors = this.prioritizeErrors(newErrors);
 
@@ -746,7 +754,7 @@ class AISelfFixingSystem {
       for (const error of prioritizedErrors.slice(0, 3)) { // Fix max 3 per iteration
         if (this.shouldAttemptFixInLoop(error)) {
           await this.attemptAutoFix(error);
-          
+
           // Cooldown between fixes
           await new Promise(resolve => setTimeout(resolve, this.loopModeConfig.cooldownPeriod));
         }
@@ -764,10 +772,10 @@ class AISelfFixingSystem {
     // Return unresolved errors
     const unresolvedErrors = this.detectedErrors.filter(error => {
       const recentAttempts = this.fixingHistory.filter(
-        attempt => attempt.errorId === error.id && 
+        attempt => attempt.errorId === error.id &&
                   attempt.timestamp.getTime() > Date.now() - (60 * 60 * 1000)
       );
-      
+
       return recentAttempts.length === 0 || !recentAttempts.some(attempt => attempt.result.success);
     });
 
@@ -778,10 +786,10 @@ class AISelfFixingSystem {
     return errors.sort((a, b) => {
       const severityWeight = { critical: 4, high: 3, medium: 2, low: 1 };
       const typeWeight = { syntax: 1, runtime: 3, ui: 2, api: 3, performance: 1, logic: 2, data: 2 };
-      
+
       const scoreA = severityWeight[a.severity] * 10 + typeWeight[a.type];
       const scoreB = severityWeight[b.severity] * 10 + typeWeight[b.type];
-      
+
       return scoreB - scoreA;
     });
   }
@@ -809,7 +817,7 @@ class AISelfFixingSystem {
     }
 
     const successfulFixes = this.fixingHistory.filter(
-      attempt => attempt.result.success && 
+      attempt => attempt.result.success &&
                 attempt.timestamp.getTime() > Date.now() - (60 * 60 * 1000)
     );
 
@@ -874,8 +882,8 @@ class AISelfFixingSystem {
       totalFixes: recentFixes.length,
       successRate: recentFixes.length > 0 ? successfulFixes.length / recentFixes.length : 0,
       criticalErrors: recentErrors.filter(e => e.severity === 'critical').length,
-      averageFixTime: successfulFixes.length > 0 
-        ? successfulFixes.reduce((sum, fix) => sum + fix.result.timeToFix, 0) / successfulFixes.length 
+      averageFixTime: successfulFixes.length > 0
+        ? successfulFixes.reduce((sum, fix) => sum + fix.result.timeToFix, 0) / successfulFixes.length
         : 0,
       isLoopModeActive: this.isLoopModeActive
     };
