@@ -34,6 +34,255 @@ interface Notification {
   priority: 'low' | 'medium' | 'high' | 'critical';
 }
 
+const AutoFixDashboard = () => {
+  const [autoFixService] = useState(() => EnhancedAIAutoFixService.getInstance());
+  const [issues, setIssues] = useState([]);
+  const [stats, setStats] = useState(null);
+  const [fixHistory, setFixHistory] = useState([]);
+
+  useEffect(() => {
+    autoFixService.startMonitoring();
+
+    const interval = setInterval(() => {
+      setIssues(autoFixService.getDetectedIssues());
+      setStats(autoFixService.getStatistics());
+      setFixHistory(autoFixService.getFixHistory());
+    }, 2000);
+
+    return () => {
+      clearInterval(interval);
+      autoFixService.stopMonitoring();
+    };
+  }, [autoFixService]);
+
+  return (
+    <div className="space-y-6">
+      <Card className="bg-slate-800 border-slate-700">
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <Wrench className="h-5 w-5 text-green-400" />
+            Enhanced Auto-Fix System
+          </CardTitle>
+          <CardDescription>
+            Automatic issue detection and resolution with 16 fix methods
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+            <div className="bg-slate-900 border border-slate-600 rounded-lg p-4">
+              <h4 className="font-semibold text-blue-400 mb-2">Current Issues</h4>
+              <div className="text-2xl font-bold text-blue-400">{issues.length}</div>
+              <p className="text-xs text-slate-400">Active problems</p>
+            </div>
+            <div className="bg-slate-900 border border-slate-600 rounded-lg p-4">
+              <h4 className="font-semibold text-green-400 mb-2">Success Rate</h4>
+              <div className="text-2xl font-bold text-green-400">{stats?.successRate?.toFixed(1) || 0}%</div>
+              <p className="text-xs text-slate-400">Fix success rate</p>
+            </div>
+            <div className="bg-slate-900 border border-slate-600 rounded-lg p-4">
+              <h4 className="font-semibold text-purple-400 mb-2">Total Fixes</h4>
+              <div className="text-2xl font-bold text-purple-400">{stats?.totalFixes || 0}</div>
+              <p className="text-xs text-slate-400">Applied fixes</p>
+            </div>
+            <div className="bg-slate-900 border border-slate-600 rounded-lg p-4">
+              <h4 className="font-semibold text-yellow-400 mb-2">Critical Issues</h4>
+              <div className="text-2xl font-bold text-yellow-400">{stats?.criticalIssues || 0}</div>
+              <p className="text-xs text-slate-400">Needs attention</p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <h4 className="font-semibold mb-3 text-white">Recent Issues</h4>
+              <div className="space-y-2 max-h-64 overflow-y-auto">
+                {issues.slice(0, 5).map((issue: any) => (
+                  <div key={issue.id} className="bg-slate-900 border border-slate-600 rounded-lg p-3">
+                    <div className="flex items-center justify-between mb-1">
+                      <span className="text-sm font-medium text-white">{issue.type}</span>
+                      <Badge variant="outline" className={
+                        issue.severity === 'critical' ? 'bg-red-900 text-red-300 border-red-600' :
+                        issue.severity === 'high' ? 'bg-orange-900 text-orange-300 border-orange-600' :
+                        issue.severity === 'medium' ? 'bg-yellow-900 text-yellow-300 border-yellow-600' :
+                        'bg-blue-900 text-blue-300 border-blue-600'
+                      }>
+                        {issue.severity}
+                      </Badge>
+                    </div>
+                    <p className="text-xs text-slate-400">{issue.description}</p>
+                    {issue.autoFixable && (
+                      <Button
+                        size="sm"
+                        onClick={() => autoFixService.autoFixIssue(issue)}
+                        className="mt-2 bg-green-600 hover:bg-green-700"
+                      >
+                        Auto-Fix
+                      </Button>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <h4 className="font-semibold mb-3 text-white">Fix History</h4>
+              <div className="space-y-2 max-h-64 overflow-y-auto">
+                {fixHistory.slice(-5).map((fix: any, index) => (
+                  <div key={index} className="bg-slate-900 border border-slate-600 rounded-lg p-3">
+                    <div className="flex items-center justify-between mb-1">
+                      <span className="text-sm font-medium text-white">{fix.result.methodUsed}</span>
+                      <Badge variant="outline" className={
+                        fix.result.success
+                          ? 'bg-green-900 text-green-300 border-green-600'
+                          : 'bg-red-900 text-red-300 border-red-600'
+                      }>
+                        {fix.result.success ? 'Success' : 'Failed'}
+                      </Badge>
+                    </div>
+                    <p className="text-xs text-slate-400">{fix.issue.description}</p>
+                    <p className="text-xs text-slate-500">
+                      {fix.timestamp.toLocaleTimeString()} • {fix.result.executionTime}ms
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+};
+
+const KnowledgeDashboard = () => {
+  const [knowledgeDB] = useState(() => EnhancedAIKnowledgeDatabase.getInstance());
+  const [searchQuery, setSearchQuery] = useState('');
+  const [searchResults, setSearchResults] = useState([]);
+  const [stats, setStats] = useState(null);
+  const [recommendations, setRecommendations] = useState([]);
+
+  useEffect(() => {
+    setStats(knowledgeDB.getStatistics());
+    setRecommendations(knowledgeDB.getRecommendations(['canvas', 'ai', 'fix'], 5));
+  }, [knowledgeDB]);
+
+  const handleSearch = () => {
+    if (searchQuery.trim()) {
+      const results = knowledgeDB.searchKnowledge(searchQuery);
+      setSearchResults(results);
+    }
+  };
+
+  return (
+    <div className="space-y-6">
+      <Card className="bg-slate-800 border-slate-700">
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <BookOpen className="h-5 w-5 text-blue-400" />
+            AI Knowledge Database
+          </CardTitle>
+          <CardDescription>
+            Enhanced knowledge base with auto-learning and pattern recognition
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+            <div className="bg-slate-900 border border-slate-600 rounded-lg p-4">
+              <h4 className="font-semibold text-blue-400 mb-2">Total Entries</h4>
+              <div className="text-2xl font-bold text-blue-400">{stats?.totalEntries || 0}</div>
+              <p className="text-xs text-slate-400">Knowledge items</p>
+            </div>
+            <div className="bg-slate-900 border border-slate-600 rounded-lg p-4">
+              <h4 className="font-semibold text-green-400 mb-2">Effectiveness</h4>
+              <div className="text-2xl font-bold text-green-400">{stats?.averageEffectiveness?.toFixed(1) || 0}%</div>
+              <p className="text-xs text-slate-400">Average effectiveness</p>
+            </div>
+            <div className="bg-slate-900 border border-slate-600 rounded-lg p-4">
+              <h4 className="font-semibold text-purple-400 mb-2">Patterns</h4>
+              <div className="text-2xl font-bold text-purple-400">{stats?.learningPatterns || 0}</div>
+              <p className="text-xs text-slate-400">Learning patterns</p>
+            </div>
+            <div className="bg-slate-900 border border-slate-600 rounded-lg p-4">
+              <h4 className="font-semibold text-yellow-400 mb-2">Interactions</h4>
+              <div className="text-2xl font-bold text-yellow-400">{stats?.userInteractions || 0}</div>
+              <p className="text-xs text-slate-400">User interactions</p>
+            </div>
+          </div>
+
+          <div className="mb-6">
+            <div className="flex gap-2">
+              <Input
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search knowledge base..."
+                className="bg-slate-700 border-slate-600 text-white"
+                onKeyPress={(e) => e.key === 'Enter' && handleSearch()}
+              />
+              <Button onClick={handleSearch} className="bg-blue-600 hover:bg-blue-700">
+                <Search className="h-4 w-4" />
+              </Button>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <h4 className="font-semibold mb-3 text-white">Recommended Knowledge</h4>
+              <div className="space-y-2 max-h-64 overflow-y-auto">
+                {recommendations.map((entry: any) => (
+                  <div key={entry.id} className="bg-slate-900 border border-slate-600 rounded-lg p-3">
+                    <div className="flex items-center justify-between mb-1">
+                      <span className="text-sm font-medium text-white">{entry.title}</span>
+                      <Badge variant="outline" className="bg-blue-900 text-blue-300 border-blue-600">
+                        {entry.type}
+                      </Badge>
+                    </div>
+                    <p className="text-xs text-slate-400">{entry.description}</p>
+                    <div className="flex items-center justify-between mt-2">
+                      <span className="text-xs text-slate-500">Effectiveness: {entry.effectiveness}%</span>
+                      <span className="text-xs text-slate-500">Used: {entry.usageCount} times</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <h4 className="font-semibold mb-3 text-white">Search Results</h4>
+              <div className="space-y-2 max-h-64 overflow-y-auto">
+                {searchResults.length === 0 ? (
+                  <div className="text-center py-8 text-slate-400">
+                    <BookOpen className="h-8 w-8 mx-auto mb-2 opacity-50" />
+                    <p className="text-sm">No search results</p>
+                    <p className="text-xs">Try searching for commands, solutions, or patterns</p>
+                  </div>
+                ) : (
+                  searchResults.map((entry: any) => (
+                    <div key={entry.id} className="bg-slate-900 border border-slate-600 rounded-lg p-3">
+                      <div className="flex items-center justify-between mb-1">
+                        <span className="text-sm font-medium text-white">{entry.title}</span>
+                        <Badge variant="outline" className="bg-green-900 text-green-300 border-green-600">
+                          {entry.category}
+                        </Badge>
+                      </div>
+                      <p className="text-xs text-slate-400">{entry.description}</p>
+                      <div className="flex flex-wrap gap-1 mt-2">
+                        {entry.tags.slice(0, 3).map((tag: string) => (
+                          <Badge key={tag} variant="outline" className="text-xs bg-slate-700 text-slate-300">
+                            {tag}
+                          </Badge>
+                        ))}
+                      </div>
+                    </div>
+                  ))
+                )}
+              </div>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+};
+
 const AINotificationsHub = () => {
   const [notifications, setNotifications] = useState<Notification[]>([]);
   const [filter, setFilter] = useState('all');
