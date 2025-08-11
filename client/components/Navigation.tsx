@@ -51,6 +51,12 @@ export default function Navigation({
                 POPUPS
               </Link>
               <Link
+                to="/quantumpass-model"
+                className="hover:text-primary transition-colors"
+              >
+                QUANTUM AI
+              </Link>
+              <Link
                 to="/about"
                 className="hover:text-primary transition-colors"
               >
