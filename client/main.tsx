@@ -83,6 +83,7 @@ import AIManagementHub from "./pages/AIManagementHub";
 import CanvasControlCenter from "./pages/CanvasControlCenter";
 import AINotificationsHub from "./pages/AINotificationsHub";
 import PopupsAndModals from "./pages/PopupsAndModals";
+import QuantumPassModel from "./pages/QuantumPassModel";
 
 // Core components
 import AppInitializer from "./components/AppInitializer";
