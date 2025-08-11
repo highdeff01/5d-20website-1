@@ -145,7 +145,7 @@ const AINotificationsHub = () => {
         </div>
 
         <Tabs defaultValue="notifications" className="space-y-6">
-          <TabsList className="grid w-full grid-cols-5 bg-slate-800">
+          <TabsList className="grid w-full grid-cols-7 bg-slate-800">
             <TabsTrigger value="notifications" className="flex items-center gap-2">
               <Bell className="h-4 w-4" />
               Notifications
@@ -157,6 +157,14 @@ const AINotificationsHub = () => {
             <TabsTrigger value="system-status" className="flex items-center gap-2">
               <Zap className="h-4 w-4" />
               System Status
+            </TabsTrigger>
+            <TabsTrigger value="auto-fix" className="flex items-center gap-2">
+              <Wrench className="h-4 w-4" />
+              Auto-Fix
+            </TabsTrigger>
+            <TabsTrigger value="knowledge" className="flex items-center gap-2">
+              <BookOpen className="h-4 w-4" />
+              Knowledge
             </TabsTrigger>
             <TabsTrigger value="security" className="flex items-center gap-2">
               <Shield className="h-4 w-4" />
