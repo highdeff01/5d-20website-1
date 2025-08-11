@@ -2981,6 +2981,13 @@ function Index() {
                   📱 Popups & Modals
                 </Link>
                 <Link
+                  to="/quantumpass-model"
+                  className="block text-lg font-medium text-yellow-600 hover:text-yellow-700 transition-colors"
+                  onClick={() => setShowMobileMenu(false)}
+                >
+                  🤖 QuantumPass AI
+                </Link>
+                <Link
                   to="/favorites"
                   className="block text-lg font-medium text-gray-800 hover:text-red-500 transition-colors"
                   onClick={() => setShowMobileMenu(false)}
