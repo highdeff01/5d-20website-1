@@ -4,20 +4,24 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
-import { 
-  Bell, 
-  AlertTriangle, 
-  CheckCircle, 
-  Info, 
-  Settings, 
+import {
+  Bell,
+  AlertTriangle,
+  CheckCircle,
+  Info,
+  Settings,
   Filter,
   Search,
   Trash2,
   RefreshCw,
   Brain,
   Zap,
-  Shield
+  Shield,
+  Wrench,
+  BookOpen
 } from "lucide-react";
+import EnhancedAIAutoFixService from "@/services/EnhancedAIAutoFixService";
+import EnhancedAIKnowledgeDatabase from "@/services/EnhancedAIKnowledgeDatabase";
 
 interface Notification {
   id: string;
@@ -101,21 +105,21 @@ const AINotificationsHub = () => {
   };
 
   const filteredNotifications = notifications.filter(notification => {
-    const matchesFilter = filter === 'all' || 
+    const matchesFilter = filter === 'all' ||
       (filter === 'unread' && !notification.read) ||
       (filter === 'read' && notification.read) ||
       notification.type === filter;
-    
+
     const matchesSearch = notification.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
       notification.message.toLowerCase().includes(searchTerm.toLowerCase()) ||
       notification.source.toLowerCase().includes(searchTerm.toLowerCase());
-    
+
     return matchesFilter && matchesSearch;
   });
 
   const markAsRead = (id: string) => {
-    setNotifications(prev => 
-      prev.map(notif => 
+    setNotifications(prev =>
+      prev.map(notif =>
         notif.id === id ? { ...notif, read: true } : notif
       )
     );
@@ -228,8 +232,8 @@ const AINotificationsHub = () => {
                       <div
                         key={notification.id}
                         className={`p-4 rounded-lg border transition-all hover:bg-slate-700 ${
-                          notification.read 
-                            ? 'bg-slate-800 border-slate-600' 
+                          notification.read
+                            ? 'bg-slate-800 border-slate-600'
                             : 'bg-slate-700 border-slate-500'
                         }`}
                       >
@@ -241,8 +245,8 @@ const AINotificationsHub = () => {
                                 <h4 className={`font-semibold ${!notification.read ? 'text-white' : 'text-slate-300'}`}>
                                   {notification.title}
                                 </h4>
-                                <Badge 
-                                  variant="outline" 
+                                <Badge
+                                  variant="outline"
                                   className={`text-xs ${getPriorityColor(notification.priority)}`}
                                 >
                                   {notification.priority}
@@ -302,7 +306,7 @@ const AINotificationsHub = () => {
                         </div>
                         <p className="text-xs text-slate-400">Monitoring canvas anomalies and patterns</p>
                       </div>
-                      
+
                       <div className="bg-slate-900 border border-slate-600 rounded-lg p-3">
                         <div className="flex items-center justify-between mb-2">
                           <span className="text-sm font-medium">AI Consciousness</span>
@@ -325,7 +329,7 @@ const AINotificationsHub = () => {
                         </div>
                         <p className="text-xs text-slate-400">New behavior pattern identified and catalogued</p>
                       </div>
-                      
+
                       <div className="bg-slate-900 border border-slate-600 rounded-lg p-3">
                         <div className="flex items-center gap-2 mb-1">
                           <Zap className="h-4 w-4 text-yellow-400" />
@@ -471,7 +475,7 @@ const AINotificationsHub = () => {
                         </Button>
                       </div>
                     </div>
-                    
+
                     <div className="space-y-4">
                       <h4 className="font-semibold">System Configuration</h4>
                       <div className="space-y-3">
