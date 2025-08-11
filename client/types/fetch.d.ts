@@ -1,9 +1,7 @@
-// Type declaration for extended fetch interface
+// Type declaration for global original fetch reference
 declare global {
   interface Window {
-    fetch: typeof fetch & {
-      __original__?: typeof fetch;
-    };
+    __originalFetch?: typeof fetch;
   }
 }
 

@@ -257,7 +257,7 @@ class QuantumPassAIService {
   private async testConnection(): Promise<boolean> {
     try {
       // Use original fetch to avoid self-fixing system interference
-      const originalFetch = window.fetch.__original__ || window.fetch;
+      const originalFetch = (window as any).__originalFetch || window.fetch;
 
       // First try a simple health check endpoint
       const healthEndpoint = this.config.endpoint.replace('/chat', '/health');
@@ -278,7 +278,7 @@ class QuantumPassAIService {
     } catch (error) {
       // If health endpoint fails, try a minimal chat request
       try {
-        const originalFetch = window.fetch.__original__ || window.fetch;
+        const originalFetch = (window as any).__originalFetch || window.fetch;
         const controller = new AbortController();
         const timeoutId = setTimeout(() => controller.abort(), 3000);
 
@@ -801,8 +801,8 @@ class QuantumPassAIService {
       const startTime = Date.now();
       const healthEndpoint = this.config.endpoint.replace('/chat', '/health');
 
-      // Use native fetch directly to avoid self-fixing system interference
-      const originalFetch = window.fetch.__original__ || window.fetch;
+      // Use original fetch to avoid self-fixing system interference
+      const originalFetch = (window as any).__originalFetch || window.fetch;
 
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 2000); // 2 second timeout for ping
