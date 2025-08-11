@@ -33,6 +33,18 @@ export default function Navigation({
                 COLLECTIONS
               </Link>
               <Link
+                to="/canvas-control"
+                className="hover:text-primary transition-colors"
+              >
+                CANVAS
+              </Link>
+              <Link
+                to="/ai-notifications"
+                className="hover:text-primary transition-colors"
+              >
+                AI ALERTS
+              </Link>
+              <Link
                 to="/about"
                 className="hover:text-primary transition-colors"
               >
