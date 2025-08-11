@@ -542,7 +542,12 @@ class AIConfidenceScoring {
 
   // Getters and utility methods
   public getConfidenceHistory(): ConfidenceScore[] {
-    return [...this.confidenceHistory];
+    try {
+      return [...this.confidenceHistory];
+    } catch (error) {
+      console.warn('Error getting confidence history:', error);
+      return [];
+    }
   }
 
   public getRecentPerformance(days: number = 7): ConfidenceScore[] {
@@ -569,10 +574,20 @@ class AIConfidenceScoring {
   }
 
   public getAverageConfidence(days: number = 7): number {
-    const recent = this.getRecentPerformance(days);
-    if (recent.length === 0) return 0;
+    try {
+      const recent = this.getRecentPerformance(days);
+      if (recent.length === 0) return 0;
 
-    return recent.reduce((sum, score) => sum + score.overallScore, 0) / recent.length;
+      const total = recent.reduce((sum, score) => {
+        const scoreValue = typeof score.overallScore === 'number' ? score.overallScore : 0;
+        return sum + scoreValue;
+      }, 0);
+
+      return total / recent.length;
+    } catch (error) {
+      console.warn('Error calculating average confidence:', error);
+      return 0;
+    }
   }
 
   public getErrorPatterns(): Map<string, number> {
@@ -588,10 +603,15 @@ class AIConfidenceScoring {
   }
 
   public clearHistory(): void {
-    this.confidenceHistory = [];
-    this.errorPatterns.clear();
-    this.successPatterns.clear();
-    this.saveData();
+    try {
+      this.confidenceHistory = [];
+      this.errorPatterns.clear();
+      this.successPatterns.clear();
+      this.saveData();
+      console.log('AI confidence history cleared');
+    } catch (error) {
+      console.error('Error clearing confidence history:', error);
+    }
   }
 }
 
