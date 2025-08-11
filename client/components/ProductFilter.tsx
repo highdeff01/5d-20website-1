@@ -144,12 +144,12 @@ export default function ProductFilter({
                   >
                     <input
                       type="checkbox"
-                      checked={filters.categories.includes(category)}
+                      checked={filters?.categories?.includes(category) || false}
                       onChange={() => handleCategoryToggle(category)}
                       className="rounded border-gray-300 text-pink-600 focus:ring-pink-500"
                     />
                     <span className="text-sm font-medium">{category}</span>
-                    {filters.categories.includes(category) && (
+                    {filters?.categories?.includes(category) && (
                       <Check className="w-4 h-4 text-green-500 ml-auto" />
                     )}
                   </label>
@@ -170,7 +170,7 @@ export default function ProductFilter({
                   <Input
                     type="number"
                     placeholder="$0"
-                    value={filters.priceRange.min || ""}
+                    value={filters?.priceRange?.min || ""}
                     onChange={(e) => handlePriceChange("min", e.target.value)}
                     className="text-sm"
                   />
