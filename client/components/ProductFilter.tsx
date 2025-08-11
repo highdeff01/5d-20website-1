@@ -182,7 +182,7 @@ export default function ProductFilter({
                   <Input
                     type="number"
                     placeholder="$1000"
-                    value={filters.priceRange.max || ""}
+                    value={filters?.priceRange?.max || ""}
                     onChange={(e) => handlePriceChange("max", e.target.value)}
                     className="text-sm"
                   />
