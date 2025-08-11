@@ -260,54 +260,68 @@ class QuantumPassAIService {
   }
 
   private async testConnection(): Promise<boolean> {
-    try {
-      // Use original fetch to avoid self-fixing system interference
-      const originalFetch = (window as any).__originalFetch || window.fetch;
-
-      // First try a simple health check endpoint
+    // Use XMLHttpRequest to completely avoid any fetch interference
+    return new Promise<boolean>((resolve) => {
+      const xhr = new XMLHttpRequest();
       const healthEndpoint = this.config.endpoint.replace('/chat', '/health');
 
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 3000); // 3 second timeout
+      // Set timeout
+      xhr.timeout = 3000;
 
-      const response = await originalFetch(healthEndpoint, {
-        method: 'GET',
-        headers: {
-          'Accept': 'application/json',
-        },
-        signal: controller.signal
-      });
+      xhr.onload = () => {
+        resolve(xhr.status >= 200 && xhr.status < 300);
+      };
 
-      clearTimeout(timeoutId);
-      return response.ok;
-    } catch (error) {
-      // If health endpoint fails, try a minimal chat request
+      xhr.onerror = () => {
+        // If health endpoint fails, try a minimal chat request
+        this.testChatEndpoint().then(resolve).catch(() => resolve(false));
+      };
+
+      xhr.ontimeout = () => {
+        resolve(false);
+      };
+
+      xhr.onabort = () => {
+        resolve(false);
+      };
+
       try {
-        const originalFetch = (window as any).__originalFetch || window.fetch;
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 3000);
-
-        const response = await originalFetch(this.config.endpoint, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json',
-          },
-          body: JSON.stringify({
-            model: this.config.model,
-            messages: [{ role: 'user', content: 'ping' }],
-            stream: false
-          }),
-          signal: controller.signal
-        });
-
-        clearTimeout(timeoutId);
-        return response.ok;
-      } catch (secondError) {
-        // Don't log these errors as they're expected when service is offline
-        return false;
+        xhr.open('GET', healthEndpoint);
+        xhr.setRequestHeader('Accept', 'application/json');
+        xhr.send();
+      } catch (error) {
+        resolve(false);
       }
-    }
+    });
+  }
+
+  private async testChatEndpoint(): Promise<boolean> {
+    return new Promise<boolean>((resolve) => {
+      const xhr = new XMLHttpRequest();
+
+      xhr.timeout = 3000;
+
+      xhr.onload = () => {
+        resolve(xhr.status >= 200 && xhr.status < 300);
+      };
+
+      xhr.onerror = () => resolve(false);
+      xhr.ontimeout = () => resolve(false);
+      xhr.onabort = () => resolve(false);
+
+      try {
+        xhr.open('POST', this.config.endpoint);
+        xhr.setRequestHeader('Content-Type', 'application/json');
+        xhr.setRequestHeader('Accept', 'application/json');
+        xhr.send(JSON.stringify({
+          model: this.config.model,
+          messages: [{ role: 'user', content: 'ping' }],
+          stream: false
+        }));
+      } catch (error) {
+        resolve(false);
+      }
+    });
   }
 
   private startAgentMonitoring() {
@@ -493,7 +507,7 @@ class QuantumPassAIService {
     response += "🌐 **Current Status: Offline Mode**\n";
     response += "Available offline capabilities:\n";
     response += "• Local data processing and analysis\n";
-    response += "• Browser-based computations\n";
+    response += "��� Browser-based computations\n";
     response += "• Client-side debugging assistance\n";
     response += "• Cached response patterns\n";
     response += "• System health monitoring\n\n";
@@ -762,11 +776,8 @@ class QuantumPassAIService {
     // Periodic connectivity checks with error handling
     setInterval(async () => {
       try {
-        // Only ping if we're not already in the middle of a ping
-        if (Date.now() - this.lastPingAttempt >= 5000) {
-          const online = await this.pingService();
-          this.updateOnlineStatus(online);
-        }
+        const online = await this.pingService();
+        this.updateOnlineStatus(online);
       } catch (error) {
         console.warn('Ping service error:', error);
         this.updateOnlineStatus(false);
@@ -802,41 +813,44 @@ class QuantumPassAIService {
     }
     this.lastPingAttempt = now;
 
-    try {
+    // Use XMLHttpRequest to completely avoid any fetch interference
+    return new Promise<boolean>((resolve) => {
+      const xhr = new XMLHttpRequest();
       const startTime = Date.now();
       const healthEndpoint = this.config.endpoint.replace('/chat', '/health');
 
-      // Use original fetch to avoid self-fixing system interference
-      const originalFetch = (window as any).__originalFetch || window.fetch;
+      // Set timeout
+      xhr.timeout = 2000;
 
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 2000); // 2 second timeout for ping
+      xhr.onload = () => {
+        this.lastPingTime = Date.now() - startTime;
+        resolve(xhr.status >= 200 && xhr.status < 300);
+      };
 
-      const response = await originalFetch(healthEndpoint, {
-        method: 'GET',
-        headers: {
-          'Accept': 'application/json',
-        },
-        signal: controller.signal
-      });
+      xhr.onerror = () => {
+        this.lastPingTime = -1;
+        resolve(false);
+      };
 
-      clearTimeout(timeoutId);
-      this.lastPingTime = Date.now() - startTime;
-      return response.ok;
-    } catch (error) {
-      // If ping fails, set offline and log the reason (but don't throw)
-      this.lastPingTime = -1;
+      xhr.ontimeout = () => {
+        this.lastPingTime = -1;
+        resolve(false);
+      };
 
-      // Only log significant errors, not network timeouts
-      if (error.name === 'AbortError') {
-        // Timeout is expected for offline services
-      } else if (error.name === 'TypeError' && error.message.includes('Failed to fetch')) {
-        // Network error is expected when service is offline
-      } else {
-        console.log('🌐 AI ping failed:', error.message);
+      xhr.onabort = () => {
+        this.lastPingTime = -1;
+        resolve(false);
+      };
+
+      try {
+        xhr.open('GET', healthEndpoint);
+        xhr.setRequestHeader('Accept', 'application/json');
+        xhr.send();
+      } catch (error) {
+        this.lastPingTime = -1;
+        resolve(false);
       }
-      return false;
-    }
+    });
   }
 
   private updateOnlineStatus(online: boolean) {
