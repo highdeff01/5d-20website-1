@@ -255,13 +255,16 @@ class QuantumPassAIService {
 
   private async testConnection(): Promise<boolean> {
     try {
+      // Use original fetch to avoid self-fixing system interference
+      const originalFetch = window.fetch.__original__ || window.fetch;
+
       // First try a simple health check endpoint
       const healthEndpoint = this.config.endpoint.replace('/chat', '/health');
 
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 3000); // 3 second timeout
 
-      const response = await fetch(healthEndpoint, {
+      const response = await originalFetch(healthEndpoint, {
         method: 'GET',
         headers: {
           'Accept': 'application/json',
@@ -274,10 +277,11 @@ class QuantumPassAIService {
     } catch (error) {
       // If health endpoint fails, try a minimal chat request
       try {
+        const originalFetch = window.fetch.__original__ || window.fetch;
         const controller = new AbortController();
         const timeoutId = setTimeout(() => controller.abort(), 3000);
 
-        const response = await fetch(this.config.endpoint, {
+        const response = await originalFetch(this.config.endpoint, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -294,7 +298,7 @@ class QuantumPassAIService {
         clearTimeout(timeoutId);
         return response.ok;
       } catch (secondError) {
-        console.warn('AI endpoint connection failed:', secondError);
+        // Don't log these errors as they're expected when service is offline
         return false;
       }
     }
@@ -786,10 +790,13 @@ class QuantumPassAIService {
       const startTime = Date.now();
       const healthEndpoint = this.config.endpoint.replace('/chat', '/health');
 
+      // Use native fetch directly to avoid self-fixing system interference
+      const originalFetch = window.fetch.__original__ || window.fetch;
+
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 2000); // 2 second timeout for ping
 
-      const response = await fetch(healthEndpoint, {
+      const response = await originalFetch(healthEndpoint, {
         method: 'GET',
         headers: {
           'Accept': 'application/json',
@@ -801,12 +808,16 @@ class QuantumPassAIService {
       this.lastPingTime = Date.now() - startTime;
       return response.ok;
     } catch (error) {
-      // If ping fails, set offline and log the reason
+      // If ping fails, set offline and log the reason (but don't throw)
       this.lastPingTime = -1;
+
+      // Only log significant errors, not network timeouts
       if (error.name === 'AbortError') {
-        console.log('🌐 AI ping timeout - service may be slow or unreachable');
+        // Timeout is expected for offline services
+      } else if (error.name === 'TypeError' && error.message.includes('Failed to fetch')) {
+        // Network error is expected when service is offline
       } else {
-        console.log('🌐 AI ping failed - service appears offline');
+        console.log('🌐 AI ping failed:', error.message);
       }
       return false;
     }

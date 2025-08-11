@@ -254,13 +254,21 @@ class AISelfFixingSystem {
 
     // Monitor fetch errors with better error handling
     const originalFetch = window.fetch;
+
+    // Store reference to original fetch for internal use
+    if (!window.fetch.__original__) {
+      window.fetch.__original__ = originalFetch;
+    }
+
     window.fetch = async (...args) => {
       try {
         const response = await originalFetch.apply(window, args);
         if (!response.ok) {
           // Only log errors for non-AI service endpoints to avoid noise
           const url = args[0]?.toString() || '';
-          if (!url.includes('quantumpass.io') && !url.includes('ollama')) {
+          const isAIService = url.includes('quantumpass.io') || url.includes('ollama') || url.includes('health');
+
+          if (!isAIService) {
             this.handleDetectedError({
               id: `fetch_error_${Date.now()}`,
               type: 'api',
@@ -274,13 +282,17 @@ class AISelfFixingSystem {
         }
         return response;
       } catch (error) {
-        // Only log network errors for non-AI service endpoints
+        // Only log network errors for non-AI service endpoints and non-expected errors
         const url = args[0]?.toString() || '';
-        if (!url.includes('quantumpass.io') && !url.includes('ollama')) {
+        const isAIService = url.includes('quantumpass.io') || url.includes('ollama') || url.includes('health');
+        const isExpectedError = error.name === 'AbortError' ||
+                                (error.name === 'TypeError' && error.message.includes('Failed to fetch'));
+
+        if (!isAIService && !isExpectedError) {
           this.handleDetectedError({
             id: `network_error_${Date.now()}`,
             type: 'api',
-            severity: 'medium', // Reduced severity for network issues
+            severity: 'medium',
             message: `Network error: ${error.message || error}`,
             location: url,
             timestamp: new Date(),
