@@ -3,17 +3,22 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { 
-  Canvas, 
-  Activity, 
-  Eye, 
-  Settings, 
-  BarChart3, 
+import {
+  Canvas,
+  Activity,
+  Eye,
+  Settings,
+  BarChart3,
   Zap,
   Brain,
   Target,
-  Layers
+  Layers,
+  Code,
+  Sparkles
 } from "lucide-react";
+import EnhancedCanvasMinimizer from "@/components/EnhancedCanvasMinimizer";
+import AIAssistantCommands from "@/components/AIAssistantCommands";
+import CustomFeatureCreator from "@/components/CustomFeatureCreator";
 
 const CanvasControlCenter = () => {
   const [activeCanvas, setActiveCanvas] = useState("main");
@@ -122,8 +127,8 @@ const CanvasControlCenter = () => {
               </CardHeader>
               <CardContent>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                  <Button 
-                    variant="outline" 
+                  <Button
+                    variant="outline"
                     className="bg-slate-700 border-slate-600 hover:bg-slate-600"
                     onClick={() => setIsMonitoring(!isMonitoring)}
                   >
@@ -187,7 +192,7 @@ const CanvasControlCenter = () => {
                         </div>
                       </div>
                     </div>
-                    
+
                     <div className="bg-slate-900 border border-slate-600 rounded-lg p-4">
                       <h4 className="font-semibold mb-2">Detection Settings</h4>
                       <div className="space-y-2 text-sm">
@@ -282,13 +287,13 @@ const CanvasControlCenter = () => {
                     <div className="text-2xl font-bold text-green-400 mb-1">98.5%</div>
                     <p className="text-xs text-slate-400">Overall system uptime</p>
                   </div>
-                  
+
                   <div className="bg-slate-900 border border-slate-600 rounded-lg p-4">
                     <h4 className="font-semibold mb-2 text-blue-400">Processing Speed</h4>
                     <div className="text-2xl font-bold text-blue-400 mb-1">45ms</div>
                     <p className="text-xs text-slate-400">Average response time</p>
                   </div>
-                  
+
                   <div className="bg-slate-900 border border-slate-600 rounded-lg p-4">
                     <h4 className="font-semibold mb-2 text-purple-400">Error Rate</h4>
                     <div className="text-2xl font-bold text-purple-400 mb-1">0.02%</div>
@@ -322,7 +327,7 @@ const CanvasControlCenter = () => {
                         </Button>
                       </div>
                     </div>
-                    
+
                     <div className="space-y-4">
                       <h4 className="font-semibold">Canvas Configuration</h4>
                       <div className="space-y-3">
