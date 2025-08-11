@@ -101,6 +101,13 @@ interface SystemMetrics {
 }
 
 const QuantumPassModel = () => {
+  // AI Services
+  const [aiService] = useState(() => QuantumPassAIService.getInstance());
+  const [confidenceScoring] = useState(() => AIConfidenceScoring.getInstance());
+  const [selfFixingSystem] = useState(() => AISelfFixingSystem.getInstance());
+  const [aiStatus, setAiStatus] = useState({ isOnline: false, status: 'connecting', lastPing: 0 });
+  const [confidenceMetrics, setConfidenceMetrics] = useState({ average: 0, recent: [], patterns: { errors: [], success: [] } });
+
   // Core state
   const [messages, setMessages] = useState<Message[]>([]);
   const [inputMessage, setInputMessage] = useState('');
@@ -135,6 +142,28 @@ const QuantumPassModel = () => {
     systemAccess: true,
     continuousLearning: true
   });
+
+  // Initialize AI services
+  useEffect(() => {
+    const initializeAI = async () => {
+      await aiService.initialize();
+
+      const updateStatus = () => {
+        const status = aiService.getOnlineStatus();
+        setAiStatus(status);
+
+        const metrics = aiService.getConfidenceMetrics();
+        setConfidenceMetrics(metrics);
+      };
+
+      updateStatus();
+      const statusInterval = setInterval(updateStatus, 5000);
+
+      return () => clearInterval(statusInterval);
+    };
+
+    initializeAI();
+  }, [aiService]);
 
   // Initialize AI agents
   useEffect(() => {
@@ -369,23 +398,83 @@ const QuantumPassModel = () => {
     };
 
     setMessages(prev => [...prev, newMessage]);
+    const userInput = inputMessage;
     setInputMessage('');
     setIsLoading(true);
 
     try {
-      // Simulate AI response
-      setTimeout(() => {
-        const aiResponse: Message = {
-          id: `msg-${Date.now()}-ai`,
-          role: 'assistant',
-          content: `I've processed your message "${inputMessage}" ${uploadedFiles.length > 0 ? `and ${uploadedFiles.length} uploaded file(s)` : ''}. I'm analyzing the content and will provide insights based on the QuantumPass model capabilities.`,
-          timestamp: new Date()
-        };
-        setMessages(prev => [...prev, aiResponse]);
-        setIsLoading(false);
-      }, 2000);
+      // Prepare file data for AI service
+      const fileData = uploadedFiles.map(file => ({
+        name: file.name,
+        type: file.type,
+        size: file.size,
+        content: file.content,
+        hash: file.hash
+      }));
+
+      // Send message with confidence scoring
+      const aiResult = await aiService.sendConfidentMessage(
+        userInput,
+        fileData.length > 0 ? fileData : undefined,
+        0.6 // minimum confidence threshold
+      );
+
+      const aiResponse: Message = {
+        id: `msg-${Date.now()}-ai`,
+        role: 'assistant',
+        content: aiResult.response,
+        timestamp: new Date(),
+        metadata: {
+          confidence: aiResult.confidence,
+          onlineStatus: aiStatus.isOnline,
+          processingTime: aiStatus.lastPing
+        }
+      };
+
+      setMessages(prev => [...prev, aiResponse]);
+
+      // Update confidence metrics
+      const metrics = aiService.getConfidenceMetrics();
+      setConfidenceMetrics(metrics);
+
+      // Clear uploaded files after processing
+      setUploadedFiles([]);
+
+      // Update agent states based on AI response
+      if (aiResult.confidence.overallScore > 0.7) {
+        setAiAgents(prev => prev.map(agent =>
+          agent.type === 'analyzer'
+            ? {
+                ...agent,
+                status: 'active',
+                task: 'Analysis completed successfully',
+                performance: {
+                  ...agent.performance,
+                  tasksCompleted: agent.performance.tasksCompleted + 1
+                }
+              }
+            : agent
+        ));
+      } else {
+        // Low confidence - trigger self-fixing
+        if (selfFixingSystem.isLoopModeRunning()) {
+          console.log('🔧 Low confidence response detected - self-fixing system active');
+        }
+      }
+
     } catch (error) {
-      console.error('Error sending message:', error);
+      console.error('Error sending message to AI:', error);
+
+      const errorResponse: Message = {
+        id: `msg-${Date.now()}-error`,
+        role: 'assistant',
+        content: `Error communicating with AI service: ${error.message}. ${aiStatus.isOnline ? 'Service is online but request failed.' : 'Service appears to be offline.'} Please try again or check the AI Management Hub for system status.`,
+        timestamp: new Date(),
+        metadata: { error: true, onlineStatus: aiStatus.isOnline }
+      };
+
+      setMessages(prev => [...prev, errorResponse]);
+    } finally {
       setIsLoading(false);
     }
   };
