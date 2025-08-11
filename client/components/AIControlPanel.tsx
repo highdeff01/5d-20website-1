@@ -82,6 +82,17 @@ const AIControlPanel = () => {
               </Button>
             </Link>
 
+            {/* QuantumPass Model */}
+            <Link to="/quantumpass-model">
+              <Button variant="ghost" className="w-full justify-start text-white hover:bg-slate-800">
+                <Bot className="h-4 w-4 mr-2 text-yellow-400" />
+                QuantumPass AI
+                <Badge variant="outline" className="ml-auto bg-yellow-900 text-yellow-300 border-yellow-600">
+                  New
+                </Badge>
+              </Button>
+            </Link>
+
             {/* System Status */}
             <div className="space-y-2">
               <div className="flex items-center justify-between px-3 py-2 bg-slate-800 rounded-lg">
