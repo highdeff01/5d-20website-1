@@ -2974,6 +2974,13 @@ function Index() {
                   🔔 AI Notifications
                 </Link>
                 <Link
+                  to="/popups-modals"
+                  className="block text-lg font-medium text-indigo-600 hover:text-indigo-700 transition-colors"
+                  onClick={() => setShowMobileMenu(false)}
+                >
+                  📱 Popups & Modals
+                </Link>
+                <Link
                   to="/favorites"
                   className="block text-lg font-medium text-gray-800 hover:text-red-500 transition-colors"
                   onClick={() => setShowMobileMenu(false)}
