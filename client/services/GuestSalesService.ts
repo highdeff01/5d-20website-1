@@ -239,6 +239,57 @@ class GuestSalesService {
   }
 
   /**
+   * Migrate guest sales to a new user account
+   */
+  migrateGuestSales(newUser: any, allSales: any[] = []): any[] {
+    try {
+      const guestSales = this.getGuestSales();
+
+      if (guestSales.length === 0) {
+        return allSales; // No guest sales to migrate
+      }
+
+      console.log(`🔄 Migrating ${guestSales.length} guest sales to user account`);
+
+      // Convert guest sales to user sales format
+      const migratedSales = guestSales.map(guestSale => ({
+        id: guestSale.id,
+        userId: newUser.id,
+        userEmail: newUser.email,
+        userName: newUser.name || newUser.username,
+        productId: guestSale.productId,
+        productName: guestSale.productName,
+        productImage: guestSale.productImage,
+        amount: guestSale.amount,
+        commission: guestSale.commission,
+        platformFee: guestSale.platformFee,
+        netAmount: guestSale.netAmount,
+        date: guestSale.date,
+        status: guestSale.status,
+        paymentMethod: guestSale.paymentMethod,
+        buyerEmail: guestSale.buyerEmail,
+        buyerName: guestSale.buyerName,
+        shippingAddress: guestSale.shippingAddress,
+        trackingNumber: guestSale.trackingNumber,
+        migratedFromGuest: true
+      }));
+
+      // Combine with existing sales
+      const updatedSales = [...allSales, ...migratedSales];
+
+      // Clear guest data after successful migration
+      this.clearGuestData();
+
+      console.log(`✅ Successfully migrated ${migratedSales.length} guest sales`);
+      return updatedSales;
+
+    } catch (error) {
+      console.error('❌ Error migrating guest sales:', error);
+      return allSales; // Return original sales array on error
+    }
+  }
+
+  /**
    * Get guest analytics
    */
   getGuestAnalytics() {
