@@ -135,13 +135,32 @@ class DatabaseHealthMonitor {
   }
 
   private getStorageSize(storage: Storage): number {
-    let totalSize = 0;
-    for (let key in storage) {
-      if (storage.hasOwnProperty(key)) {
-        totalSize += storage[key].length + key.length;
+    try {
+      if (!storage) {
+        return 0;
       }
+
+      let totalSize = 0;
+      const keys = Object.keys(storage);
+
+      for (const key of keys) {
+        try {
+          const value = storage.getItem(key);
+          if (value !== null) {
+            totalSize += value.length + key.length;
+          }
+        } catch (itemError) {
+          // Skip individual items that can't be read
+          console.warn(`Failed to read storage item "${key}":`, itemError);
+          continue;
+        }
+      }
+
+      return totalSize;
+    } catch (error) {
+      console.warn("Failed to calculate storage size:", error);
+      return 0;
     }
-    return totalSize;
   }
 
   private startMonitoring(): void {
