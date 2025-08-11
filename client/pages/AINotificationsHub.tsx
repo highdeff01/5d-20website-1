@@ -424,6 +424,14 @@ const AINotificationsHub = () => {
             </Card>
           </TabsContent>
 
+          <TabsContent value="auto-fix" className="space-y-6">
+            <AutoFixDashboard />
+          </TabsContent>
+
+          <TabsContent value="knowledge" className="space-y-6">
+            <KnowledgeDashboard />
+          </TabsContent>
+
           <TabsContent value="security" className="space-y-6">
             <Card className="bg-slate-800 border-slate-700">
               <CardHeader>
