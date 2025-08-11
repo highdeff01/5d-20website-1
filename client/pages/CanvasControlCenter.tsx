@@ -19,6 +19,9 @@ import {
 import EnhancedCanvasMinimizer from "@/components/EnhancedCanvasMinimizer";
 import AIAssistantCommands from "@/components/AIAssistantCommands";
 import CustomFeatureCreator from "@/components/CustomFeatureCreator";
+import { EnhancedTaskDashboard } from "@/components/EnhancedTaskDashboard";
+import { ReverseThinkingControls } from "@/components/ReverseThinkingControls";
+import ComprehensiveAIControlCenter from "@/components/ComprehensiveAIControlCenter";
 
 const CanvasControlCenter = () => {
   const [activeCanvas, setActiveCanvas] = useState("main");
