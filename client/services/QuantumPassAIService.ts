@@ -1,3 +1,6 @@
+import AIConfidenceScoring, { ConfidenceScore, AICallResult } from './AIConfidenceScoring';
+import AISelfFixingSystem from './AISelfFixingSystem';
+
 interface QuantumPassConfig {
   endpoint: string;
   model: string;
