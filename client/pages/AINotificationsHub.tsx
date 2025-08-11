@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import EnhancedAIAutoFixService from "@/services/EnhancedAIAutoFixService";
 import EnhancedAIKnowledgeDatabase from "@/services/EnhancedAIKnowledgeDatabase";
+import RealAIAutoFixAlerts from "@/components/RealAIAutoFixAlerts";
 
 interface Notification {
   id: string;
