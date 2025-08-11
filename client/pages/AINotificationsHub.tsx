@@ -395,34 +395,38 @@ const AINotificationsHub = () => {
         </div>
 
         <Tabs defaultValue="notifications" className="space-y-6">
-          <TabsList className="grid w-full grid-cols-7 bg-slate-800">
-            <TabsTrigger value="notifications" className="flex items-center gap-2">
-              <Bell className="h-4 w-4" />
-              Notifications
+          <TabsList className="grid w-full grid-cols-4 lg:grid-cols-8 bg-slate-800 text-xs">
+            <TabsTrigger value="notifications" className="flex items-center gap-1">
+              <Bell className="h-3 w-3" />
+              <span className="hidden sm:inline">Notifications</span>
             </TabsTrigger>
-            <TabsTrigger value="ai-alerts" className="flex items-center gap-2">
-              <Brain className="h-4 w-4" />
-              AI Alerts
+            <TabsTrigger value="alerts" className="flex items-center gap-1">
+              <AlertTriangle className="h-3 w-3" />
+              <span className="hidden sm:inline">Alerts</span>
             </TabsTrigger>
-            <TabsTrigger value="system-status" className="flex items-center gap-2">
-              <Zap className="h-4 w-4" />
-              System Status
+            <TabsTrigger value="ai-alerts" className="flex items-center gap-1">
+              <Brain className="h-3 w-3" />
+              <span className="hidden sm:inline">AI Alerts</span>
             </TabsTrigger>
-            <TabsTrigger value="auto-fix" className="flex items-center gap-2">
-              <Wrench className="h-4 w-4" />
-              Auto-Fix
+            <TabsTrigger value="system-status" className="flex items-center gap-1">
+              <Zap className="h-3 w-3" />
+              <span className="hidden sm:inline">Status</span>
             </TabsTrigger>
-            <TabsTrigger value="knowledge" className="flex items-center gap-2">
-              <BookOpen className="h-4 w-4" />
-              Knowledge
+            <TabsTrigger value="auto-fix" className="flex items-center gap-1">
+              <Wrench className="h-3 w-3" />
+              <span className="hidden sm:inline">Auto-Fix</span>
             </TabsTrigger>
-            <TabsTrigger value="security" className="flex items-center gap-2">
-              <Shield className="h-4 w-4" />
-              Security
+            <TabsTrigger value="knowledge" className="flex items-center gap-1">
+              <BookOpen className="h-3 w-3" />
+              <span className="hidden sm:inline">Knowledge</span>
             </TabsTrigger>
-            <TabsTrigger value="settings" className="flex items-center gap-2">
-              <Settings className="h-4 w-4" />
-              Settings
+            <TabsTrigger value="security" className="flex items-center gap-1">
+              <Shield className="h-3 w-3" />
+              <span className="hidden sm:inline">Security</span>
+            </TabsTrigger>
+            <TabsTrigger value="settings" className="flex items-center gap-1">
+              <Settings className="h-3 w-3" />
+              <span className="hidden sm:inline">Settings</span>
             </TabsTrigger>
           </TabsList>
 
