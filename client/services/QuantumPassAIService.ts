@@ -55,6 +55,7 @@ class QuantumPassAIService {
   private isOnline = false;
   private connectionStatus = 'connecting';
   private lastPingTime = 0;
+  private lastPingAttempt = 0;
   private onlineStatusCallbacks: Set<Function> = new Set();
   private networkListeners: { handleOnline: () => void; handleOffline: () => void } | null = null;
 
@@ -756,8 +757,11 @@ class QuantumPassAIService {
     // Periodic connectivity checks with error handling
     setInterval(async () => {
       try {
-        const online = await this.pingService();
-        this.updateOnlineStatus(online);
+        // Only ping if we're not already in the middle of a ping
+        if (Date.now() - this.lastPingAttempt >= 5000) {
+          const online = await this.pingService();
+          this.updateOnlineStatus(online);
+        }
       } catch (error) {
         console.warn('Ping service error:', error);
         this.updateOnlineStatus(false);
@@ -786,6 +790,13 @@ class QuantumPassAIService {
   }
 
   private async pingService(): Promise<boolean> {
+    // Rate limiting: don't ping more than once every 5 seconds
+    const now = Date.now();
+    if (now - this.lastPingAttempt < 5000) {
+      return this.isOnline;
+    }
+    this.lastPingAttempt = now;
+
     try {
       const startTime = Date.now();
       const healthEndpoint = this.config.endpoint.replace('/chat', '/health');
