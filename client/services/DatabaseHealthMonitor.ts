@@ -216,26 +216,70 @@ class DatabaseHealthMonitor {
     const testValue = { timestamp: Date.now() };
 
     try {
-      // Write test
-      storage.setItem(testKey, JSON.stringify(testValue));
-      db.operations.writes++;
+      // Check if storage is available first
+      if (!storage) {
+        throw new Error("Storage not available");
+      }
 
-      // Read test
+      // Write test with quota handling
+      try {
+        storage.setItem(testKey, JSON.stringify(testValue));
+        db.operations.writes++;
+      } catch (writeError) {
+        // Handle quota exceeded or storage disabled
+        if (writeError.name === 'QuotaExceededError' || writeError.code === 22) {
+          db.status = "warning";
+          console.warn(`Storage quota exceeded for ${db.id}`);
+          return;
+        }
+        throw writeError;
+      }
+
+      // Read test with enhanced validation
       const retrieved = storage.getItem(testKey);
       db.operations.reads++;
 
-      if (!retrieved) {
-        throw new Error("Read test failed");
+      if (retrieved === null || retrieved === undefined) {
+        // Try to clean up before failing
+        try {
+          storage.removeItem(testKey);
+        } catch (cleanupError) {
+          console.warn("Failed to cleanup test key:", cleanupError);
+        }
+        throw new Error("Read test failed - value not found");
+      }
+
+      // Validate retrieved data
+      try {
+        const parsed = JSON.parse(retrieved);
+        if (!parsed.timestamp || typeof parsed.timestamp !== 'number') {
+          throw new Error("Read test failed - invalid data format");
+        }
+      } catch (parseError) {
+        throw new Error("Read test failed - corrupted data");
       }
 
       // Clean up
       storage.removeItem(testKey);
       db.operations.deletes++;
 
-      // Update size
-      db.size = this.getStorageSize(storage);
+      // Update size safely
+      try {
+        db.size = this.getStorageSize(storage);
+      } catch (sizeError) {
+        console.warn("Failed to get storage size:", sizeError);
+        db.size = 0;
+      }
     } catch (error) {
       db.operations.errors++;
+
+      // Handle specific storage errors gracefully
+      if (error.message.includes("quota") || error.message.includes("storage")) {
+        db.status = "warning";
+        console.warn(`Storage issue for ${db.id}:`, error.message);
+        return;
+      }
+
       throw error;
     }
   }
@@ -346,7 +390,7 @@ class DatabaseHealthMonitor {
 
       if (db.operations.errors > 10) {
         recommendations.push(
-          `⚠️ ${db.name} has high error rate (${db.operations.errors} errors)`,
+          `⚠��� ${db.name} has high error rate (${db.operations.errors} errors)`,
         );
       }
     });
