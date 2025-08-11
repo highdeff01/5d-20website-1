@@ -904,6 +904,28 @@ class QuantumPassAIService {
   public stopSelfFixingLoop(): void {
     this.selfFixingSystem.stopLoopMode();
   }
+
+  public cleanup(): void {
+    // Stop self-fixing loop
+    if (this.selfFixingSystem.isLoopModeRunning()) {
+      this.selfFixingSystem.stopLoopMode();
+    }
+
+    // Clear online status callbacks
+    this.onlineStatusCallbacks.clear();
+
+    // Remove network event listeners
+    if (this.networkListeners) {
+      window.removeEventListener('online', this.networkListeners.handleOnline);
+      window.removeEventListener('offline', this.networkListeners.handleOffline);
+      this.networkListeners = null;
+    }
+
+    // Save conversation before cleanup
+    this.saveConversationHistory();
+
+    console.log('🧹 QuantumPass AI Service cleaned up');
+  }
 }
 
 export default QuantumPassAIService;
