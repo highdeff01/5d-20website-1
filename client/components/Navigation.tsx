@@ -45,6 +45,12 @@ export default function Navigation({
                 AI ALERTS
               </Link>
               <Link
+                to="/popups-modals"
+                className="hover:text-primary transition-colors"
+              >
+                POPUPS
+              </Link>
+              <Link
                 to="/about"
                 className="hover:text-primary transition-colors"
               >
