@@ -39,38 +39,46 @@ const CanvasControlCenter = () => {
         </div>
 
         <Tabs defaultValue="overview" className="space-y-6">
-          <TabsList className="grid w-full grid-cols-8 bg-slate-800">
-            <TabsTrigger value="overview" className="flex items-center gap-2">
-              <Eye className="h-4 w-4" />
-              Overview
+          <TabsList className="grid w-full grid-cols-5 lg:grid-cols-10 bg-slate-800 text-xs">
+            <TabsTrigger value="overview" className="flex items-center gap-1">
+              <Eye className="h-3 w-3" />
+              <span className="hidden sm:inline">Overview</span>
             </TabsTrigger>
-            <TabsTrigger value="canvas-viewer" className="flex items-center gap-2">
-              <Canvas className="h-4 w-4" />
-              Canvas Viewer
+            <TabsTrigger value="canvas-viewer" className="flex items-center gap-1">
+              <Canvas className="h-3 w-3" />
+              <span className="hidden sm:inline">Viewer</span>
             </TabsTrigger>
-            <TabsTrigger value="minimizer" className="flex items-center gap-2">
-              <Layers className="h-4 w-4" />
-              Minimizer
+            <TabsTrigger value="minimizer" className="flex items-center gap-1">
+              <Layers className="h-3 w-3" />
+              <span className="hidden sm:inline">Minimizer</span>
             </TabsTrigger>
-            <TabsTrigger value="anomaly-detection" className="flex items-center gap-2">
-              <Target className="h-4 w-4" />
-              Anomaly Detection
+            <TabsTrigger value="anomaly-detection" className="flex items-center gap-1">
+              <Target className="h-3 w-3" />
+              <span className="hidden sm:inline">Anomaly</span>
             </TabsTrigger>
-            <TabsTrigger value="movement-tracking" className="flex items-center gap-2">
-              <Activity className="h-4 w-4" />
-              Movement Tracking
+            <TabsTrigger value="movement-tracking" className="flex items-center gap-1">
+              <Activity className="h-3 w-3" />
+              <span className="hidden sm:inline">Movement</span>
             </TabsTrigger>
-            <TabsTrigger value="commands" className="flex items-center gap-2">
-              <Code className="h-4 w-4" />
-              AI Commands
+            <TabsTrigger value="commands" className="flex items-center gap-1">
+              <Code className="h-3 w-3" />
+              <span className="hidden sm:inline">Commands</span>
             </TabsTrigger>
-            <TabsTrigger value="creator" className="flex items-center gap-2">
-              <Sparkles className="h-4 w-4" />
-              Feature Creator
+            <TabsTrigger value="creator" className="flex items-center gap-1">
+              <Sparkles className="h-3 w-3" />
+              <span className="hidden sm:inline">Creator</span>
             </TabsTrigger>
-            <TabsTrigger value="settings" className="flex items-center gap-2">
-              <Settings className="h-4 w-4" />
-              Settings
+            <TabsTrigger value="tasks" className="flex items-center gap-1">
+              <Brain className="h-3 w-3" />
+              <span className="hidden sm:inline">Tasks</span>
+            </TabsTrigger>
+            <TabsTrigger value="control-center" className="flex items-center gap-1">
+              <Zap className="h-3 w-3" />
+              <span className="hidden sm:inline">Control</span>
+            </TabsTrigger>
+            <TabsTrigger value="settings" className="flex items-center gap-1">
+              <Settings className="h-3 w-3" />
+              <span className="hidden sm:inline">Settings</span>
             </TabsTrigger>
           </TabsList>
 
