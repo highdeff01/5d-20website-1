@@ -4,13 +4,13 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Progress } from '@/components/ui/progress';
-import { 
-  Palette, 
-  Play, 
-  Pause, 
-  RotateCcw, 
-  Zap, 
-  Eye, 
+import {
+  Palette,
+  Play,
+  Pause,
+  RotateCcw,
+  Zap,
+  Eye,
   Target,
   Activity,
   Brain,
@@ -89,11 +89,21 @@ const EnhancedAICanvasViewer: React.FC = () => {
 
   useEffect(() => {
     initializeCanvas();
-    setupAIMonitoring();
-    
+
+    let cleanup: (() => void) | undefined;
+
+    setupAIMonitoring().then(cleanupFn => {
+      cleanup = cleanupFn;
+    }).catch(error => {
+      console.error('AI monitoring setup failed:', error);
+    });
+
     return () => {
       if (animationRef.current) {
         cancelAnimationFrame(animationRef.current);
+      }
+      if (cleanup) {
+        cleanup();
       }
     };
   }, []);
@@ -105,7 +115,7 @@ const EnhancedAICanvasViewer: React.FC = () => {
     };
 
     aiService.onOnlineStatusChange(statusCallback);
-    
+
     return () => {
       aiService.offOnlineStatusChange(statusCallback);
     };
@@ -146,21 +156,64 @@ const EnhancedAICanvasViewer: React.FC = () => {
   });
 
   const setupAIMonitoring = async () => {
-    // Initialize AI services
-    await aiService.initialize();
-    
-    // Start self-fixing system monitoring
-    if (autoFixEnabled) {
-      selfFixingSystem.startLoopMode();
-    }
+    try {
+      console.log('🔧 Setting up AI monitoring for canvas...');
 
-    // Monitor anomalies
-    setInterval(() => {
-      if (isMonitoring) {
-        detectAnomalies();
-        updateMetrics();
+      // Initialize AI services with timeout
+      const initPromise = aiService.initialize();
+      const timeoutPromise = new Promise<boolean>(resolve =>
+        setTimeout(() => resolve(false), 10000) // 10 second timeout
+      );
+
+      const initialized = await Promise.race([initPromise, timeoutPromise]);
+
+      if (initialized) {
+        console.log('✅ AI services initialized for canvas');
+      } else {
+        console.warn('⚠️ AI services initialization timeout - running in limited mode');
       }
-    }, 2000);
+
+      // Start self-fixing system monitoring (works offline)
+      if (autoFixEnabled) {
+        try {
+          selfFixingSystem.startLoopMode();
+          console.log('🔄 Self-fixing loop mode started');
+        } catch (error) {
+          console.warn('Self-fixing system start failed:', error);
+        }
+      }
+
+      // Monitor anomalies (works offline)
+      const monitoringInterval = setInterval(() => {
+        if (isMonitoring) {
+          try {
+            detectAnomalies();
+            updateMetrics();
+          } catch (error) {
+            console.warn('Monitoring update failed:', error);
+          }
+        }
+      }, 2000);
+
+      // Store interval for cleanup
+      return () => {
+        clearInterval(monitoringInterval);
+      };
+
+    } catch (error) {
+      console.error('Error setting up AI monitoring:', error);
+
+      // Continue with basic monitoring even if AI setup fails
+      const basicInterval = setInterval(() => {
+        if (isMonitoring) {
+          updateMetrics();
+        }
+      }, 2000);
+
+      return () => {
+        clearInterval(basicInterval);
+      };
+    }
   };
 
   const startAnimation = useCallback(() => {
@@ -182,7 +235,7 @@ const EnhancedAICanvasViewer: React.FC = () => {
 
     updateEntities();
     renderCanvas();
-    
+
     animationRef.current = requestAnimationFrame(animate);
   };
 
@@ -258,12 +311,12 @@ const EnhancedAICanvasViewer: React.FC = () => {
     // Draw entities
     entities.forEach(entity => {
       ctx.save();
-      
+
       // Entity shadow/glow based on confidence
       const alpha = entity.confidence;
       ctx.shadowColor = entity.color;
       ctx.shadowBlur = 10 * alpha;
-      
+
       // Entity body
       ctx.fillStyle = entity.color;
       ctx.globalAlpha = alpha;
@@ -303,13 +356,13 @@ const EnhancedAICanvasViewer: React.FC = () => {
     // Draw anomaly zones
     anomalies.forEach(anomaly => {
       ctx.save();
-      ctx.strokeStyle = anomaly.severity === 'critical' ? '#dc2626' : 
+      ctx.strokeStyle = anomaly.severity === 'critical' ? '#dc2626' :
                         anomaly.severity === 'high' ? '#ea580c' :
                         anomaly.severity === 'medium' ? '#ca8a04' : '#65a30d';
       ctx.lineWidth = 2;
       ctx.setLineDash([10, 5]);
       ctx.globalAlpha = 0.3;
-      
+
       // Draw anomaly boundary
       const affectedEntities = entities.filter(e => anomaly.entities.includes(e.id));
       if (affectedEntities.length > 0) {
@@ -317,17 +370,17 @@ const EnhancedAICanvasViewer: React.FC = () => {
         const maxX = Math.max(...affectedEntities.map(e => e.x)) + 20;
         const minY = Math.min(...affectedEntities.map(e => e.y)) - 20;
         const maxY = Math.max(...affectedEntities.map(e => e.y)) + 20;
-        
+
         ctx.strokeRect(minX, minY, maxX - minX, maxY - minY);
       }
-      
+
       ctx.restore();
     });
 
     // Draw metrics overlay
     ctx.fillStyle = 'rgba(15, 23, 42, 0.8)';
     ctx.fillRect(10, 10, 200, 120);
-    
+
     ctx.fillStyle = '#e2e8f0';
     ctx.font = '12px monospace';
     ctx.fillText(`Entities: ${entities.length}`, 20, 30);
@@ -590,14 +643,14 @@ const EnhancedAICanvasViewer: React.FC = () => {
                   Enhanced AI Canvas Viewer
                 </span>
                 <div className="flex items-center gap-2">
-                  <Badge 
+                  <Badge
                     variant={aiOnlineStatus.isOnline ? "default" : "destructive"}
                     className={aiOnlineStatus.isOnline ? "bg-green-600" : "bg-red-600"}
                   >
                     {aiOnlineStatus.isOnline ? 'AI Online' : 'AI Offline'}
                   </Badge>
                   <Badge variant="outline" className="text-blue-300 border-blue-600">
-                    {metrics.confidenceScore > 0.7 ? 'High Confidence' : 
+                    {metrics.confidenceScore > 0.7 ? 'High Confidence' :
                      metrics.confidenceScore > 0.4 ? 'Medium Confidence' : 'Low Confidence'}
                   </Badge>
                 </div>
@@ -624,9 +677,9 @@ const EnhancedAICanvasViewer: React.FC = () => {
                     <Zap className="h-4 w-4" />
                     Add Entity
                   </Button>
-                  <Button 
+                  <Button
                     onClick={() => handleAIQuery('Analyze current canvas state')}
-                    variant="outline" 
+                    variant="outline"
                     className="flex items-center gap-2"
                   >
                     <Brain className="h-4 w-4" />
@@ -817,7 +870,7 @@ const EnhancedAICanvasViewer: React.FC = () => {
                   {anomalies.map(anomaly => (
                     <div key={anomaly.id} className="p-3 border border-slate-600 rounded-lg">
                       <div className="flex items-center justify-between mb-2">
-                        <Badge 
+                        <Badge
                           variant={
                             anomaly.severity === 'critical' ? 'destructive' :
                             anomaly.severity === 'high' ? 'destructive' :
@@ -902,7 +955,7 @@ const EnhancedAICanvasViewer: React.FC = () => {
                     {autoFixEnabled ? 'Enabled' : 'Disabled'}
                   </Badge>
                 </div>
-                <Button 
+                <Button
                   onClick={() => handleAIQuery('Perform system health check')}
                   className="w-full"
                   variant="outline"
