@@ -594,6 +594,39 @@ const QuantumPassModel = () => {
                                 📎 {message.files.length} file(s) attached
                               </div>
                             )}
+                            {message.metadata?.confidence && message.role === 'assistant' && (
+                              <div className="mt-2 flex items-center gap-2 text-xs">
+                                <Badge
+                                  variant="outline"
+                                  className={
+                                    message.metadata.confidence.overallScore > 0.7
+                                      ? "bg-green-900 text-green-300 border-green-600"
+                                      : message.metadata.confidence.overallScore > 0.4
+                                      ? "bg-yellow-900 text-yellow-300 border-yellow-600"
+                                      : "bg-red-900 text-red-300 border-red-600"
+                                  }
+                                >
+                                  Confidence: {(message.metadata.confidence.overallScore * 100).toFixed(0)}%
+                                </Badge>
+                                {message.metadata.onlineStatus && (
+                                  <Badge variant="outline" className="bg-green-900 text-green-300 border-green-600">
+                                    Online
+                                  </Badge>
+                                )}
+                                {message.metadata.processingTime > 0 && (
+                                  <span className="text-slate-400">
+                                    {message.metadata.processingTime}ms
+                                  </span>
+                                )}
+                              </div>
+                            )}
+                            {message.metadata?.error && (
+                              <div className="mt-2">
+                                <Badge variant="destructive" className="text-xs">
+                                  Error Response
+                                </Badge>
+                              </div>
+                            )}
                           </div>
                         </div>
                       ))}
