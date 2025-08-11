@@ -126,6 +126,7 @@ const App = () => (
             <Route path="/canvas-control" element={<CanvasControlCenter />} />
             <Route path="/ai-notifications" element={<AINotificationsHub />} />
             <Route path="/popups-modals" element={<PopupsAndModals />} />
+            <Route path="/quantumpass-model" element={<QuantumPassModel />} />
 
             {/* Admin routes */}
             <Route path="/admin/products" element={<ProductUpload />} />
