@@ -1,0 +1,1139 @@
+import { useState, useEffect, useRef, useCallback } from "react";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Progress } from "@/components/ui/progress";
+import { 
+  Bot, 
+  Upload, 
+  MessageSquare, 
+  Settings, 
+  Activity, 
+  Brain,
+  Zap,
+  Code,
+  Play,
+  Pause,
+  Square,
+  FileText,
+  Image,
+  Folder,
+  Eye,
+  Target,
+  Network,
+  Database,
+  Monitor,
+  Cpu,
+  HardDrive,
+  Users,
+  Shield,
+  AlertTriangle,
+  CheckCircle,
+  Send,
+  Trash2,
+  Download,
+  RefreshCw,
+  Layers,
+  Map,
+  GitBranch
+} from "lucide-react";
+
+interface Message {
+  id: string;
+  role: 'user' | 'assistant' | 'system';
+  content: string;
+  timestamp: Date;
+  files?: FileInfo[];
+  metadata?: any;
+}
+
+interface FileInfo {
+  id: string;
+  name: string;
+  type: string;
+  size: number;
+  content: string | ArrayBuffer;
+  hash: string;
+  uploadTime: Date;
+  processed: boolean;
+}
+
+interface AIAgent {
+  id: string;
+  name: string;
+  type: 'monitor' | 'fixer' | 'navigator' | 'analyzer' | 'creator';
+  status: 'active' | 'idle' | 'working' | 'error';
+  task: string;
+  lastActivity: Date;
+  capabilities: string[];
+  performance: {
+    tasksCompleted: number;
+    successRate: number;
+    averageTime: number;
+  };
+}
+
+interface CanvasEntity {
+  id: string;
+  name: string;
+  mass: number;
+  position: { x: number; y: number };
+  velocity: { x: number; y: number };
+  connections: string[];
+  lastInteraction: Date;
+  status: 'active' | 'idle' | 'processing';
+}
+
+interface SystemMetrics {
+  cpu: number;
+  memory: number;
+  storage: number;
+  network: number;
+  activeProcesses: number;
+  errors: number;
+  uptime: number;
+}
+
+const QuantumPassModel = () => {
+  // Core state
+  const [messages, setMessages] = useState<Message[]>([]);
+  const [inputMessage, setInputMessage] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+  const [uploadedFiles, setUploadedFiles] = useState<FileInfo[]>([]);
+  const [uploadProgress, setUploadProgress] = useState(0);
+  
+  // AI Agents state
+  const [aiAgents, setAiAgents] = useState<AIAgent[]>([]);
+  const [selectedAgent, setSelectedAgent] = useState<string | null>(null);
+  
+  // Canvas state
+  const [canvasEntities, setCanvasEntities] = useState<CanvasEntity[]>([]);
+  const [artificialMass, setArtificialMass] = useState(0);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  
+  // System state
+  const [systemMetrics, setSystemMetrics] = useState<SystemMetrics>({
+    cpu: 0, memory: 0, storage: 0, network: 0, 
+    activeProcesses: 0, errors: 0, uptime: 0
+  });
+  const [isSystemMonitoring, setIsSystemMonitoring] = useState(true);
+  
+  // Settings state
+  const [modelSettings, setModelSettings] = useState({
+    endpoint: 'https://ai.quantumpass.io/ollama/api/chat',
+    model: 'qwen2.5vl:7b',
+    temperature: 0.7,
+    maxTokens: 4000,
+    contextWindow: 10000,
+    autoFix: true,
+    systemAccess: true,
+    continuousLearning: true
+  });
+
+  // Initialize AI agents
+  useEffect(() => {
+    const initialAgents: AIAgent[] = [
+      {
+        id: 'monitor-001',
+        name: 'System Monitor',
+        type: 'monitor',
+        status: 'active',
+        task: 'Monitoring system performance and health',
+        lastActivity: new Date(),
+        capabilities: ['performance tracking', 'error detection', 'resource monitoring'],
+        performance: { tasksCompleted: 1247, successRate: 98.2, averageTime: 150 }
+      },
+      {
+        id: 'fixer-001',
+        name: 'Auto Fixer',
+        type: 'fixer',
+        status: 'idle',
+        task: 'Standing by for error detection',
+        lastActivity: new Date(),
+        capabilities: ['error resolution', 'code fixing', 'system repair'],
+        performance: { tasksCompleted: 342, successRate: 94.1, averageTime: 2300 }
+      },
+      {
+        id: 'navigator-001',
+        name: 'Web Navigator',
+        type: 'navigator',
+        status: 'working',
+        task: 'Analyzing current page structure',
+        lastActivity: new Date(),
+        capabilities: ['page navigation', 'element detection', 'interaction simulation'],
+        performance: { tasksCompleted: 89, successRate: 96.6, averageTime: 1800 }
+      },
+      {
+        id: 'analyzer-001',
+        name: 'Data Analyzer',
+        type: 'analyzer',
+        status: 'active',
+        task: 'Processing uploaded files',
+        lastActivity: new Date(),
+        capabilities: ['data analysis', 'pattern recognition', 'insight generation'],
+        performance: { tasksCompleted: 567, successRate: 97.8, averageTime: 890 }
+      },
+      {
+        id: 'creator-001',
+        name: 'Code Creator',
+        type: 'creator',
+        status: 'idle',
+        task: 'Ready for code generation',
+        lastActivity: new Date(),
+        capabilities: ['code generation', 'app creation', 'feature development'],
+        performance: { tasksCompleted: 123, successRate: 92.7, averageTime: 4500 }
+      }
+    ];
+    setAiAgents(initialAgents);
+  }, []);
+
+  // Initialize canvas entities
+  useEffect(() => {
+    const entities: CanvasEntity[] = [
+      {
+        id: 'quantum-core',
+        name: 'QuantumPass Core',
+        mass: 100,
+        position: { x: 400, y: 300 },
+        velocity: { x: 0, y: 0 },
+        connections: ['monitor-001', 'fixer-001'],
+        lastInteraction: new Date(),
+        status: 'active'
+      }
+    ];
+    setCanvasEntities(entities);
+  }, []);
+
+  // System monitoring
+  useEffect(() => {
+    if (!isSystemMonitoring) return;
+
+    const monitoringInterval = setInterval(() => {
+      setSystemMetrics(prev => ({
+        cpu: 20 + Math.random() * 60,
+        memory: 40 + Math.random() * 40,
+        storage: 65 + Math.random() * 10,
+        network: 10 + Math.random() * 80,
+        activeProcesses: Math.floor(50 + Math.random() * 100),
+        errors: Math.floor(Math.random() * 5),
+        uptime: prev.uptime + 1
+      }));
+
+      // Update agent activities
+      setAiAgents(prev => prev.map(agent => ({
+        ...agent,
+        lastActivity: new Date(),
+        status: Math.random() > 0.1 ? agent.status : 'working'
+      })));
+    }, 2000);
+
+    return () => clearInterval(monitoringInterval);
+  }, [isSystemMonitoring]);
+
+  // Canvas animation
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const animate = () => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      
+      // Draw background grid
+      ctx.strokeStyle = '#1e293b';
+      ctx.lineWidth = 1;
+      for (let x = 0; x < canvas.width; x += 50) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, canvas.height);
+        ctx.stroke();
+      }
+      for (let y = 0; y < canvas.height; y += 50) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(canvas.width, y);
+        ctx.stroke();
+      }
+
+      // Draw entities
+      canvasEntities.forEach(entity => {
+        ctx.beginPath();
+        ctx.arc(entity.position.x, entity.position.y, Math.sqrt(entity.mass), 0, 2 * Math.PI);
+        ctx.fillStyle = entity.status === 'active' ? '#3b82f6' : 
+                       entity.status === 'processing' ? '#f59e0b' : '#6b7280';
+        ctx.fill();
+        ctx.strokeStyle = '#ffffff';
+        ctx.stroke();
+
+        // Draw entity name
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '12px Arial';
+        ctx.textAlign = 'center';
+        ctx.fillText(entity.name, entity.position.x, entity.position.y - 20);
+        
+        // Draw mass value
+        ctx.fillText(`M: ${entity.mass}`, entity.position.x, entity.position.y + 25);
+      });
+
+      // Draw connections
+      canvasEntities.forEach(entity => {
+        entity.connections.forEach(connectionId => {
+          const connectedEntity = canvasEntities.find(e => e.id === connectionId);
+          if (connectedEntity) {
+            ctx.beginPath();
+            ctx.moveTo(entity.position.x, entity.position.y);
+            ctx.lineTo(connectedEntity.position.x, connectedEntity.position.y);
+            ctx.strokeStyle = '#059669';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+          }
+        });
+      });
+
+      requestAnimationFrame(animate);
+    };
+
+    animate();
+  }, [canvasEntities]);
+
+  const handleFileUpload = useCallback(async (files: FileList) => {
+    setUploadProgress(0);
+    const newFiles: FileInfo[] = [];
+
+    for (let i = 0; i < files.length; i++) {
+      const file = files[i];
+      const fileInfo: FileInfo = {
+        id: `file-${Date.now()}-${i}`,
+        name: file.name,
+        type: file.type,
+        size: file.size,
+        content: '',
+        hash: '',
+        uploadTime: new Date(),
+        processed: false
+      };
+
+      try {
+        // Read file content
+        if (file.type.startsWith('text/') || file.name.endsWith('.py') || file.name.endsWith('.js')) {
+          fileInfo.content = await file.text();
+        } else {
+          fileInfo.content = await file.arrayBuffer();
+        }
+
+        // Generate hash
+        const buffer = typeof fileInfo.content === 'string' 
+          ? new TextEncoder().encode(fileInfo.content)
+          : new Uint8Array(fileInfo.content as ArrayBuffer);
+        
+        const hashBuffer = await crypto.subtle.digest('SHA-256', buffer);
+        fileInfo.hash = Array.from(new Uint8Array(hashBuffer))
+          .map(b => b.toString(16).padStart(2, '0'))
+          .join('');
+
+        newFiles.push(fileInfo);
+        setUploadProgress(((i + 1) / files.length) * 100);
+      } catch (error) {
+        console.error(`Error processing file ${file.name}:`, error);
+      }
+    }
+
+    setUploadedFiles(prev => [...prev, ...newFiles]);
+    setUploadProgress(0);
+
+    // Notify analyzer agent
+    setAiAgents(prev => prev.map(agent => 
+      agent.type === 'analyzer' 
+        ? { ...agent, status: 'working', task: `Processing ${newFiles.length} new files` }
+        : agent
+    ));
+  }, []);
+
+  const sendMessage = async () => {
+    if (!inputMessage.trim() && uploadedFiles.length === 0) return;
+
+    const newMessage: Message = {
+      id: `msg-${Date.now()}`,
+      role: 'user',
+      content: inputMessage,
+      timestamp: new Date(),
+      files: uploadedFiles.length > 0 ? uploadedFiles : undefined
+    };
+
+    setMessages(prev => [...prev, newMessage]);
+    setInputMessage('');
+    setIsLoading(true);
+
+    try {
+      // Simulate AI response
+      setTimeout(() => {
+        const aiResponse: Message = {
+          id: `msg-${Date.now()}-ai`,
+          role: 'assistant',
+          content: `I've processed your message "${inputMessage}" ${uploadedFiles.length > 0 ? `and ${uploadedFiles.length} uploaded file(s)` : ''}. I'm analyzing the content and will provide insights based on the QuantumPass model capabilities.`,
+          timestamp: new Date()
+        };
+        setMessages(prev => [...prev, aiResponse]);
+        setIsLoading(false);
+      }, 2000);
+    } catch (error) {
+      console.error('Error sending message:', error);
+      setIsLoading(false);
+    }
+  };
+
+  const createNewEntity = () => {
+    const newEntity: CanvasEntity = {
+      id: `entity-${Date.now()}`,
+      name: `Agent ${canvasEntities.length + 1}`,
+      mass: 50 + Math.random() * 50,
+      position: { 
+        x: 100 + Math.random() * 600, 
+        y: 100 + Math.random() * 400 
+      },
+      velocity: { x: 0, y: 0 },
+      connections: [],
+      lastInteraction: new Date(),
+      status: 'active'
+    };
+    setCanvasEntities(prev => [...prev, newEntity]);
+    setArtificialMass(prev => prev + newEntity.mass);
+  };
+
+  const getAgentStatusColor = (status: string) => {
+    switch (status) {
+      case 'active': return 'bg-green-900 text-green-300 border-green-600';
+      case 'working': return 'bg-blue-900 text-blue-300 border-blue-600';
+      case 'error': return 'bg-red-900 text-red-300 border-red-600';
+      default: return 'bg-gray-900 text-gray-300 border-gray-600';
+    }
+  };
+
+  const getAgentTypeIcon = (type: string) => {
+    switch (type) {
+      case 'monitor': return <Monitor className="h-4 w-4" />;
+      case 'fixer': return <Zap className="h-4 w-4" />;
+      case 'navigator': return <Map className="h-4 w-4" />;
+      case 'analyzer': return <Brain className="h-4 w-4" />;
+      case 'creator': return <Code className="h-4 w-4" />;
+      default: return <Bot className="h-4 w-4" />;
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900 text-white p-6">
+      <div className="max-w-7xl mx-auto">
+        <div className="mb-8">
+          <h1 className="text-4xl font-bold mb-2 flex items-center gap-3">
+            <Bot className="h-10 w-10 text-blue-400" />
+            QuantumPass AI Model
+          </h1>
+          <p className="text-slate-300">Advanced AI system with multi-file processing, autonomous agents, and system control</p>
+        </div>
+
+        <Tabs defaultValue="chat" className="space-y-6">
+          <TabsList className="grid w-full grid-cols-7 bg-slate-800">
+            <TabsTrigger value="chat" className="flex items-center gap-2">
+              <MessageSquare className="h-4 w-4" />
+              Chat
+            </TabsTrigger>
+            <TabsTrigger value="agents" className="flex items-center gap-2">
+              <Users className="h-4 w-4" />
+              AI Agents
+            </TabsTrigger>
+            <TabsTrigger value="canvas" className="flex items-center gap-2">
+              <Layers className="h-4 w-4" />
+              Canvas
+            </TabsTrigger>
+            <TabsTrigger value="files" className="flex items-center gap-2">
+              <FileText className="h-4 w-4" />
+              Files
+            </TabsTrigger>
+            <TabsTrigger value="system" className="flex items-center gap-2">
+              <Monitor className="h-4 w-4" />
+              System
+            </TabsTrigger>
+            <TabsTrigger value="goals" className="flex items-center gap-2">
+              <Target className="h-4 w-4" />
+              Goals
+            </TabsTrigger>
+            <TabsTrigger value="settings" className="flex items-center gap-2">
+              <Settings className="h-4 w-4" />
+              Settings
+            </TabsTrigger>
+          </TabsList>
+
+          <TabsContent value="chat" className="space-y-6">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              {/* Chat Interface */}
+              <div className="lg:col-span-2">
+                <Card className="bg-slate-800 border-slate-700 h-[600px] flex flex-col">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <MessageSquare className="h-5 w-5 text-blue-400" />
+                      QuantumPass Chat Interface
+                    </CardTitle>
+                    <CardDescription>
+                      Chat with the AI model, upload files, and get comprehensive responses
+                    </CardDescription>
+                  </CardHeader>
+                  
+                  <CardContent className="flex-1 flex flex-col">
+                    {/* Messages */}
+                    <div className="flex-1 overflow-y-auto space-y-4 mb-4 max-h-96">
+                      {messages.map(message => (
+                        <div key={message.id} className={`flex ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}>
+                          <div className={`max-w-[80%] p-3 rounded-lg ${
+                            message.role === 'user' 
+                              ? 'bg-blue-600 text-white' 
+                              : 'bg-slate-700 text-slate-100'
+                          }`}>
+                            <div className="text-sm font-medium mb-1">
+                              {message.role === 'user' ? 'You' : 'QuantumPass AI'}
+                            </div>
+                            <div className="text-sm">{message.content}</div>
+                            {message.files && (
+                              <div className="mt-2 text-xs opacity-75">
+                                📎 {message.files.length} file(s) attached
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                      ))}
+                      
+                      {isLoading && (
+                        <div className="flex justify-start">
+                          <div className="bg-slate-700 text-slate-100 p-3 rounded-lg">
+                            <div className="flex items-center gap-2">
+                              <RefreshCw className="h-4 w-4 animate-spin" />
+                              QuantumPass AI is thinking...
+                            </div>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+
+                    {/* Upload Progress */}
+                    {uploadProgress > 0 && (
+                      <div className="mb-4">
+                        <Progress value={uploadProgress} className="w-full" />
+                        <p className="text-sm text-slate-400 mt-1">Uploading files... {uploadProgress.toFixed(1)}%</p>
+                      </div>
+                    )}
+
+                    {/* File Upload Area */}
+                    <div className="mb-4">
+                      <div 
+                        className="border-2 border-dashed border-slate-600 rounded-lg p-4 text-center hover:border-blue-400 transition-colors"
+                        onDrop={(e) => {
+                          e.preventDefault();
+                          const files = e.dataTransfer.files;
+                          if (files.length > 0) {
+                            handleFileUpload(files);
+                          }
+                        }}
+                        onDragOver={(e) => e.preventDefault()}
+                      >
+                        <Upload className="h-8 w-8 mx-auto mb-2 text-slate-400" />
+                        <p className="text-sm text-slate-400">Drop files here or click to upload</p>
+                        <input
+                          type="file"
+                          multiple
+                          className="hidden"
+                          onChange={(e) => {
+                            if (e.target.files) {
+                              handleFileUpload(e.target.files);
+                            }
+                          }}
+                          id="file-upload"
+                        />
+                        <label htmlFor="file-upload" className="cursor-pointer">
+                          <Button variant="outline" className="mt-2 bg-slate-700 border-slate-600">
+                            <Upload className="h-4 w-4 mr-2" />
+                            Select Files
+                          </Button>
+                        </label>
+                      </div>
+                    </div>
+
+                    {/* Chat Input */}
+                    <div className="flex gap-2">
+                      <Textarea
+                        value={inputMessage}
+                        onChange={(e) => setInputMessage(e.target.value)}
+                        placeholder="Type your message to QuantumPass AI..."
+                        className="flex-1 bg-slate-700 border-slate-600 text-white resize-none"
+                        rows={2}
+                        onKeyPress={(e) => {
+                          if (e.key === 'Enter' && !e.shiftKey) {
+                            e.preventDefault();
+                            sendMessage();
+                          }
+                        }}
+                      />
+                      <Button 
+                        onClick={sendMessage} 
+                        disabled={isLoading || (!inputMessage.trim() && uploadedFiles.length === 0)}
+                        className="bg-blue-600 hover:bg-blue-700"
+                      >
+                        <Send className="h-4 w-4" />
+                      </Button>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              {/* Live Metrics */}
+              <div className="space-y-4">
+                <Card className="bg-slate-800 border-slate-700">
+                  <CardHeader>
+                    <CardTitle className="text-sm">System Metrics</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-3">
+                    <div className="space-y-2">
+                      <div className="flex justify-between text-sm">
+                        <span>CPU</span>
+                        <span>{systemMetrics.cpu.toFixed(1)}%</span>
+                      </div>
+                      <Progress value={systemMetrics.cpu} className="h-2" />
+                    </div>
+                    
+                    <div className="space-y-2">
+                      <div className="flex justify-between text-sm">
+                        <span>Memory</span>
+                        <span>{systemMetrics.memory.toFixed(1)}%</span>
+                      </div>
+                      <Progress value={systemMetrics.memory} className="h-2" />
+                    </div>
+                    
+                    <div className="space-y-2">
+                      <div className="flex justify-between text-sm">
+                        <span>Storage</span>
+                        <span>{systemMetrics.storage.toFixed(1)}%</span>
+                      </div>
+                      <Progress value={systemMetrics.storage} className="h-2" />
+                    </div>
+                    
+                    <div className="text-xs text-slate-400 pt-2 border-t border-slate-600">
+                      <div>Active Processes: {systemMetrics.activeProcesses}</div>
+                      <div>Errors: {systemMetrics.errors}</div>
+                      <div>Uptime: {Math.floor(systemMetrics.uptime / 60)}m</div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="bg-slate-800 border-slate-700">
+                  <CardHeader>
+                    <CardTitle className="text-sm">Quick Actions</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-2">
+                    <Button variant="outline" className="w-full bg-slate-700 border-slate-600 text-sm">
+                      <Play className="h-3 w-3 mr-2" />
+                      Run System Scan
+                    </Button>
+                    <Button variant="outline" className="w-full bg-slate-700 border-slate-600 text-sm">
+                      <Zap className="h-3 w-3 mr-2" />
+                      Auto-Fix Issues
+                    </Button>
+                    <Button variant="outline" className="w-full bg-slate-700 border-slate-600 text-sm">
+                      <Brain className="h-3 w-3 mr-2" />
+                      Analyze Data
+                    </Button>
+                  </CardContent>
+                </Card>
+              </div>
+            </div>
+          </TabsContent>
+
+          <TabsContent value="agents" className="space-y-6">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              {/* Agent List */}
+              <div className="lg:col-span-2">
+                <Card className="bg-slate-800 border-slate-700">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Users className="h-5 w-5 text-purple-400" />
+                      AI Agents ({aiAgents.length})
+                    </CardTitle>
+                    <CardDescription>
+                      Autonomous AI agents working continuously in the background
+                    </CardDescription>
+                  </CardHeader>
+                  
+                  <CardContent>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      {aiAgents.map(agent => (
+                        <Card key={agent.id} className="bg-slate-700 border-slate-600">
+                          <CardContent className="p-4">
+                            <div className="flex items-center justify-between mb-3">
+                              <div className="flex items-center gap-2">
+                                {getAgentTypeIcon(agent.type)}
+                                <span className="font-medium">{agent.name}</span>
+                              </div>
+                              <Badge variant="outline" className={getAgentStatusColor(agent.status)}>
+                                {agent.status}
+                              </Badge>
+                            </div>
+                            
+                            <p className="text-sm text-slate-300 mb-3">{agent.task}</p>
+                            
+                            <div className="text-xs text-slate-400 space-y-1">
+                              <div>Tasks: {agent.performance.tasksCompleted}</div>
+                              <div>Success: {agent.performance.successRate}%</div>
+                              <div>Avg Time: {agent.performance.averageTime}ms</div>
+                            </div>
+                            
+                            <div className="flex gap-2 mt-3">
+                              <Button 
+                                size="sm" 
+                                variant="outline" 
+                                className="bg-slate-600 border-slate-500 text-xs"
+                                onClick={() => setSelectedAgent(agent.id)}
+                              >
+                                <Eye className="h-3 w-3 mr-1" />
+                                Details
+                              </Button>
+                              <Button 
+                                size="sm" 
+                                variant="outline" 
+                                className="bg-slate-600 border-slate-500 text-xs"
+                              >
+                                <Settings className="h-3 w-3 mr-1" />
+                                Config
+                              </Button>
+                            </div>
+                          </CardContent>
+                        </Card>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              {/* Agent Details */}
+              <div>
+                <Card className="bg-slate-800 border-slate-700">
+                  <CardHeader>
+                    <CardTitle className="text-sm">Agent Management</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <Button className="w-full bg-purple-600 hover:bg-purple-700">
+                      <Plus className="h-4 w-4 mr-2" />
+                      Create New Agent
+                    </Button>
+                    
+                    <div className="space-y-2">
+                      <Button variant="outline" className="w-full bg-slate-700 border-slate-600 text-sm">
+                        <Play className="h-3 w-3 mr-2" />
+                        Start All Agents
+                      </Button>
+                      <Button variant="outline" className="w-full bg-slate-700 border-slate-600 text-sm">
+                        <Pause className="h-3 w-3 mr-2" />
+                        Pause All Agents
+                      </Button>
+                      <Button variant="outline" className="w-full bg-slate-700 border-slate-600 text-sm">
+                        <RefreshCw className="h-3 w-3 mr-2" />
+                        Restart Agents
+                      </Button>
+                    </div>
+                    
+                    {selectedAgent && (
+                      <div className="pt-4 border-t border-slate-600">
+                        <h4 className="font-medium mb-2">Selected Agent</h4>
+                        {(() => {
+                          const agent = aiAgents.find(a => a.id === selectedAgent);
+                          return agent ? (
+                            <div className="text-sm space-y-2">
+                              <div>ID: {agent.id}</div>
+                              <div>Type: {agent.type}</div>
+                              <div>Status: {agent.status}</div>
+                              <div className="text-xs text-slate-400">
+                                Capabilities:
+                                {agent.capabilities.map((cap, idx) => (
+                                  <Badge key={idx} variant="outline" className="ml-1 text-xs">
+                                    {cap}
+                                  </Badge>
+                                ))}
+                              </div>
+                            </div>
+                          ) : null;
+                        })()}
+                      </div>
+                    )}
+                  </CardContent>
+                </Card>
+              </div>
+            </div>
+          </TabsContent>
+
+          <TabsContent value="canvas" className="space-y-6">
+            <Card className="bg-slate-800 border-slate-700">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <Layers className="h-5 w-5 text-green-400" />
+                  Artificial Mass Canvas
+                </CardTitle>
+                <CardDescription>
+                  Visual representation of AI entities and their interactions with mass detection
+                </CardDescription>
+              </CardHeader>
+              
+              <CardContent>
+                <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
+                  <div className="lg:col-span-3">
+                    <canvas
+                      ref={canvasRef}
+                      width={800}
+                      height={500}
+                      className="border border-slate-600 rounded-lg bg-slate-900 w-full"
+                    />
+                  </div>
+                  
+                  <div className="space-y-4">
+                    <Card className="bg-slate-700 border-slate-600">
+                      <CardContent className="p-4">
+                        <h4 className="font-medium mb-2">Canvas Metrics</h4>
+                        <div className="text-sm space-y-2">
+                          <div>Entities: {canvasEntities.length}</div>
+                          <div>Total Mass: {artificialMass.toFixed(1)}</div>
+                          <div>Active: {canvasEntities.filter(e => e.status === 'active').length}</div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                    
+                    <div className="space-y-2">
+                      <Button 
+                        onClick={createNewEntity}
+                        className="w-full bg-green-600 hover:bg-green-700"
+                      >
+                        <Plus className="h-4 w-4 mr-2" />
+                        Add Entity
+                      </Button>
+                      <Button variant="outline" className="w-full bg-slate-700 border-slate-600">
+                        <Target className="h-4 w-4 mr-2" />
+                        Detect Mass
+                      </Button>
+                      <Button variant="outline" className="w-full bg-slate-700 border-slate-600">
+                        <Network className="h-4 w-4 mr-2" />
+                        Map Connections
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          <TabsContent value="files" className="space-y-6">
+            <Card className="bg-slate-800 border-slate-700">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <FileText className="h-5 w-5 text-yellow-400" />
+                  File Management
+                </CardTitle>
+                <CardDescription>
+                  Uploaded files with advanced processing capabilities
+                </CardDescription>
+              </CardHeader>
+              
+              <CardContent>
+                {uploadedFiles.length === 0 ? (
+                  <div className="text-center py-8 text-slate-400">
+                    <FileText className="h-12 w-12 mx-auto mb-3 opacity-50" />
+                    <p>No files uploaded yet</p>
+                    <p className="text-sm">Use the chat interface to upload files</p>
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {uploadedFiles.map(file => (
+                      <Card key={file.id} className="bg-slate-700 border-slate-600">
+                        <CardContent className="p-4">
+                          <div className="flex items-center gap-2 mb-2">
+                            <FileText className="h-4 w-4 text-blue-400" />
+                            <span className="font-medium text-sm truncate">{file.name}</span>
+                          </div>
+                          
+                          <div className="text-xs text-slate-400 space-y-1">
+                            <div>Type: {file.type}</div>
+                            <div>Size: {(file.size / 1024).toFixed(1)} KB</div>
+                            <div>Hash: {file.hash.substring(0, 8)}...</div>
+                          </div>
+                          
+                          <div className="flex gap-2 mt-3">
+                            <Button size="sm" variant="outline" className="bg-slate-600 border-slate-500 text-xs flex-1">
+                              <Eye className="h-3 w-3 mr-1" />
+                              View
+                            </Button>
+                            <Button size="sm" variant="outline" className="bg-slate-600 border-slate-500 text-xs">
+                              <Trash2 className="h-3 w-3" />
+                            </Button>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    ))}
+                  </div>
+                )}
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          <TabsContent value="system" className="space-y-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <Card className="bg-slate-800 border-slate-700">
+                <CardHeader>
+                  <CardTitle className="text-sm">System Control</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-3">
+                  <Button variant="outline" className="w-full bg-slate-700 border-slate-600">
+                    <Code className="h-4 w-4 mr-2" />
+                    Create App
+                  </Button>
+                  <Button variant="outline" className="w-full bg-slate-700 border-slate-600">
+                    <Zap className="h-4 w-4 mr-2" />
+                    Fix App
+                  </Button>
+                  <Button variant="outline" className="w-full bg-slate-700 border-slate-600">
+                    <Settings className="h-4 w-4 mr-2" />
+                    Control App
+                  </Button>
+                  <Button variant="outline" className="w-full bg-slate-700 border-slate-600">
+                    <GitBranch className="h-4 w-4 mr-2" />
+                    Virtual Env
+                  </Button>
+                </CardContent>
+              </Card>
+
+              <Card className="bg-slate-800 border-slate-700">
+                <CardHeader>
+                  <CardTitle className="text-sm">Navigation Control</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-3">
+                  <Button variant="outline" className="w-full bg-slate-700 border-slate-600">
+                    <Map className="h-4 w-4 mr-2" />
+                    Navigate Page
+                  </Button>
+                  <Button variant="outline" className="w-full bg-slate-700 border-slate-600">
+                    <Eye className="h-4 w-4 mr-2" />
+                    Analyze Page
+                  </Button>
+                  <Button variant="outline" className="w-full bg-slate-700 border-slate-600">
+                    <Target className="h-4 w-4 mr-2" />
+                    Click Element
+                  </Button>
+                  <Button variant="outline" className="w-full bg-slate-700 border-slate-600">
+                    <Image className="h-4 w-4 mr-2" />
+                    Screenshot
+                  </Button>
+                </CardContent>
+              </Card>
+
+              <Card className="bg-slate-800 border-slate-700">
+                <CardHeader>
+                  <CardTitle className="text-sm">Auto-Fix Tools</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-3">
+                  <Button variant="outline" className="w-full bg-slate-700 border-slate-600">
+                    <AlertTriangle className="h-4 w-4 mr-2" />
+                    Detect Errors
+                  </Button>
+                  <Button variant="outline" className="w-full bg-slate-700 border-slate-600">
+                    <CheckCircle className="h-4 w-4 mr-2" />
+                    Run Tests
+                  </Button>
+                  <Button variant="outline" className="w-full bg-slate-700 border-slate-600">
+                    <RefreshCw className="h-4 w-4 mr-2" />
+                    Auto Repair
+                  </Button>
+                  <Button variant="outline" className="w-full bg-slate-700 border-slate-600">
+                    <Shield className="h-4 w-4 mr-2" />
+                    Security Scan
+                  </Button>
+                </CardContent>
+              </Card>
+            </div>
+          </TabsContent>
+
+          <TabsContent value="goals" className="space-y-6">
+            <Card className="bg-slate-800 border-slate-700">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <Target className="h-5 w-5 text-red-400" />
+                  Goals & Tasks Management
+                </CardTitle>
+                <CardDescription>
+                  Set goals, create tasks, and track AI progress
+                </CardDescription>
+              </CardHeader>
+              
+              <CardContent>
+                <div className="space-y-4">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <Card className="bg-slate-700 border-slate-600">
+                      <CardContent className="p-4">
+                        <h4 className="font-medium mb-2">Active Goals</h4>
+                        <div className="space-y-2 text-sm">
+                          <div className="flex items-center justify-between">
+                            <span>System Optimization</span>
+                            <Badge variant="outline" className="bg-blue-900 text-blue-300">75%</Badge>
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span>Error Reduction</span>
+                            <Badge variant="outline" className="bg-green-900 text-green-300">90%</Badge>
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span>Feature Development</span>
+                            <Badge variant="outline" className="bg-yellow-900 text-yellow-300">45%</Badge>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="bg-slate-700 border-slate-600">
+                      <CardContent className="p-4">
+                        <h4 className="font-medium mb-2">Task Queue</h4>
+                        <div className="space-y-2 text-sm">
+                          <div>🔄 Processing uploaded files</div>
+                          <div>⏳ Analyzing system performance</div>
+                          <div>🔍 Scanning for errors</div>
+                          <div>📊 Generating reports</div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+
+                  <div className="flex gap-2">
+                    <Input 
+                      placeholder="Create new goal or task..." 
+                      className="flex-1 bg-slate-700 border-slate-600"
+                    />
+                    <Button className="bg-red-600 hover:bg-red-700">
+                      <Plus className="h-4 w-4 mr-2" />
+                      Add Goal
+                    </Button>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          <TabsContent value="settings" className="space-y-6">
+            <Card className="bg-slate-800 border-slate-700">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <Settings className="h-5 w-5 text-gray-400" />
+                  QuantumPass Model Settings
+                </CardTitle>
+                <CardDescription>
+                  Configure AI model parameters and system behavior
+                </CardDescription>
+              </CardHeader>
+              
+              <CardContent className="space-y-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="space-y-4">
+                    <h4 className="font-medium">Model Configuration</h4>
+                    
+                    <div>
+                      <label className="text-sm text-slate-300 mb-2 block">API Endpoint</label>
+                      <Input 
+                        value={modelSettings.endpoint}
+                        onChange={(e) => setModelSettings(prev => ({ ...prev, endpoint: e.target.value }))}
+                        className="bg-slate-700 border-slate-600"
+                      />
+                    </div>
+                    
+                    <div>
+                      <label className="text-sm text-slate-300 mb-2 block">Model Name</label>
+                      <Input 
+                        value={modelSettings.model}
+                        onChange={(e) => setModelSettings(prev => ({ ...prev, model: e.target.value }))}
+                        className="bg-slate-700 border-slate-600"
+                      />
+                    </div>
+                    
+                    <div>
+                      <label className="text-sm text-slate-300 mb-2 block">Temperature: {modelSettings.temperature}</label>
+                      <input
+                        type="range"
+                        min="0"
+                        max="1"
+                        step="0.1"
+                        value={modelSettings.temperature}
+                        onChange={(e) => setModelSettings(prev => ({ ...prev, temperature: parseFloat(e.target.value) }))}
+                        className="w-full"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="space-y-4">
+                    <h4 className="font-medium">System Settings</h4>
+                    
+                    <div className="space-y-3">
+                      <label className="flex items-center gap-2">
+                        <input 
+                          type="checkbox"
+                          checked={modelSettings.autoFix}
+                          onChange={(e) => setModelSettings(prev => ({ ...prev, autoFix: e.target.checked }))}
+                        />
+                        <span className="text-sm">Auto-Fix Enabled</span>
+                      </label>
+                      
+                      <label className="flex items-center gap-2">
+                        <input 
+                          type="checkbox"
+                          checked={modelSettings.systemAccess}
+                          onChange={(e) => setModelSettings(prev => ({ ...prev, systemAccess: e.target.checked }))}
+                        />
+                        <span className="text-sm">System Access</span>
+                      </label>
+                      
+                      <label className="flex items-center gap-2">
+                        <input 
+                          type="checkbox"
+                          checked={modelSettings.continuousLearning}
+                          onChange={(e) => setModelSettings(prev => ({ ...prev, continuousLearning: e.target.checked }))}
+                        />
+                        <span className="text-sm">Continuous Learning</span>
+                      </label>
+                      
+                      <label className="flex items-center gap-2">
+                        <input 
+                          type="checkbox"
+                          checked={isSystemMonitoring}
+                          onChange={(e) => setIsSystemMonitoring(e.target.checked)}
+                        />
+                        <span className="text-sm">System Monitoring</span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex gap-2">
+                  <Button className="bg-green-600 hover:bg-green-700">
+                    <CheckCircle className="h-4 w-4 mr-2" />
+                    Save Settings
+                  </Button>
+                  <Button variant="outline" className="bg-slate-700 border-slate-600">
+                    <RefreshCw className="h-4 w-4 mr-2" />
+                    Reset to Default
+                  </Button>
+                  <Button variant="outline" className="bg-slate-700 border-slate-600">
+                    <Download className="h-4 w-4 mr-2" />
+                    Export Config
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+        </Tabs>
+      </div>
+    </div>
+  );
+};
+
+export default QuantumPassModel;
