@@ -219,7 +219,7 @@ export default function ProductFilter({
                       className="text-pink-600 focus:ring-pink-500"
                     />
                     <span className="text-sm font-medium">{option.label}</span>
-                    {filters.sortBy === option.value && (
+                    {filters?.sortBy === option.value && (
                       <Check className="w-4 h-4 text-green-500 ml-auto" />
                     )}
                   </label>
@@ -235,7 +235,7 @@ export default function ProductFilter({
               <label className="flex items-center space-x-3 cursor-pointer hover:bg-gray-50 p-2 rounded">
                 <input
                   type="checkbox"
-                  checked={filters.inStockOnly}
+                  checked={filters?.inStockOnly || false}
                   onChange={(e) =>
                     setFilters((prev) => ({
                       ...prev,
@@ -245,7 +245,7 @@ export default function ProductFilter({
                   className="rounded border-gray-300 text-pink-600 focus:ring-pink-500"
                 />
                 <span className="text-sm font-medium">In Stock Only</span>
-                {filters.inStockOnly && (
+                {filters?.inStockOnly && (
                   <Check className="w-4 h-4 text-green-500 ml-auto" />
                 )}
               </label>
