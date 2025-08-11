@@ -57,6 +57,12 @@ export default function Navigation({
                 QUANTUM AI
               </Link>
               <Link
+                to="/AIManagementHub"
+                className="hover:text-primary transition-colors"
+              >
+                AI HUB
+              </Link>
+              <Link
                 to="/about"
                 className="hover:text-primary transition-colors"
               >
