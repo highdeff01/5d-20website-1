@@ -312,6 +312,18 @@ const CanvasControlCenter = () => {
             </Card>
           </TabsContent>
 
+            <TabsContent value="minimizer" className="space-y-6">
+            <EnhancedCanvasMinimizer />
+          </TabsContent>
+
+          <TabsContent value="commands" className="space-y-6">
+            <AIAssistantCommands />
+          </TabsContent>
+
+          <TabsContent value="creator" className="space-y-6">
+            <CustomFeatureCreator />
+          </TabsContent>
+
           <TabsContent value="settings" className="space-y-6">
             <Card className="bg-slate-800 border-slate-700">
               <CardHeader>
