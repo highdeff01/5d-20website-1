@@ -23,6 +23,7 @@ import { EnhancedTaskDashboard } from "@/components/EnhancedTaskDashboard";
 import { ReverseThinkingControls } from "@/components/ReverseThinkingControls";
 import ComprehensiveAIControlCenter from "@/components/ComprehensiveAIControlCenter";
 import EnhancedAICanvasViewer from "@/components/EnhancedAICanvasViewer";
+import AIStatusDisplay from "@/components/AIStatusDisplay";
 
 const CanvasControlCenter = () => {
   const [activeCanvas, setActiveCanvas] = useState("main");
