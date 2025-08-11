@@ -82,6 +82,7 @@ import AIManagementHub from "./pages/AIManagementHub";
 // New organized pages
 import CanvasControlCenter from "./pages/CanvasControlCenter";
 import AINotificationsHub from "./pages/AINotificationsHub";
+import PopupsAndModals from "./pages/PopupsAndModals";
 
 // Core components
 import AppInitializer from "./components/AppInitializer";
@@ -111,7 +112,7 @@ const App = () => (
             <Route path="/collections" element={<Collections />} />
             <Route path="/enhanced-collections" element={<EnhancedCollections />} />
             <Route path="/collections/:collectionId" element={<CollectionDetail />} />
-            
+
             {/* Shop routes */}
             <Route path="/shop/jewelry" element={<Jewelry />} />
             <Route path="/shop/home-kitchen" element={<HomeKitchen />} />
@@ -119,11 +120,11 @@ const App = () => (
             <Route path="/shop/shoes-accessories" element={<ShoesAccessories />} />
             <Route path="/shop/beauty" element={<Beauty />} />
             <Route path="/shop/:username" element={<UserShop />} />
-            
+
             {/* AI Control Center routes */}
             <Route path="/canvas-control" element={<CanvasControlCenter />} />
             <Route path="/ai-notifications" element={<AINotificationsHub />} />
-            
+
             {/* Admin routes */}
             <Route path="/admin/products" element={<ProductUpload />} />
             <Route path="/admin/product-upload" element={<ProductUpload />} />
@@ -148,11 +149,11 @@ const App = () => (
             <Route path="/admin/navigation-analytics" element={<NavigationAnalytics />} />
             <Route path="/admin/monitoring" element={<MonitoringDashboard />} />
             <Route path="/admin/live-monitoring" element={<LiveMonitoringDashboard />} />
-            
+
             {/* AI and marketplace routes */}
             <Route path="/ai-marketplace" element={<AIMarketplace />} />
             <Route path="/ai-management" element={<AIManagementHub />} />
-            
+
             {/* User routes */}
             <Route path="/profile" element={<UserProfile />} />
             <Route path="/dashboard" element={<UserDashboard />} />
@@ -161,7 +162,7 @@ const App = () => (
             <Route path="/live-community" element={<LiveCommunity />} />
             <Route path="/social-accounts" element={<SocialAccounts />} />
             <Route path="/product/:productId" element={<ProductPage />} />
-            
+
             {/* Static pages */}
             <Route path="/about" element={<AboutUs />} />
             <Route path="/contact" element={<Contact />} />
@@ -186,7 +187,7 @@ const App = () => (
             <Route path="/guest-upload" element={<GuestUpload />} />
             <Route path="/auth-test" element={<AuthTest />} />
             <Route path="/offers" element={<LiveOffers />} />
-            
+
             {/* Catch-all route - MUST BE LAST */}
             <Route path="*" element={<NotFound />} />
           </Routes>
@@ -201,7 +202,7 @@ const initializeEssentialServices = async () => {
   try {
     // Initialize admin account
     AdminAccountService;
-    
+
     console.log("✅ Essential services initialized");
   } catch (error) {
     console.error("❌ Error initializing essential services:", error);
