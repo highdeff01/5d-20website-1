@@ -2964,6 +2964,20 @@ function Index() {
                   Collections
                 </Link>
                 <Link
+                  to="/canvas-control"
+                  className="block text-lg font-medium text-blue-600 hover:text-blue-700 transition-colors"
+                  onClick={() => setShowMobileMenu(false)}
+                >
+                  🎨 Canvas Control
+                </Link>
+                <Link
+                  to="/ai-notifications"
+                  className="block text-lg font-medium text-purple-600 hover:text-purple-700 transition-colors"
+                  onClick={() => setShowMobileMenu(false)}
+                >
+                  🔔 AI Notifications
+                </Link>
+                <Link
                   to="/favorites"
                   className="block text-lg font-medium text-gray-800 hover:text-red-500 transition-colors"
                   onClick={() => setShowMobileMenu(false)}
