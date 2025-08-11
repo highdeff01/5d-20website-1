@@ -713,8 +713,69 @@ const QuantumPassModel = () => {
                 </Card>
               </div>
 
-              {/* Live Metrics */}
+              {/* AI Status & Metrics */}
               <div className="space-y-4">
+                <Card className="bg-slate-800 border-slate-700">
+                  <CardHeader>
+                    <CardTitle className="text-sm flex items-center gap-2">
+                      <Brain className="h-4 w-4 text-purple-400" />
+                      AI Status
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm">Connection</span>
+                      <Badge
+                        variant="outline"
+                        className={aiStatus.isOnline
+                          ? "bg-green-900 text-green-300 border-green-600"
+                          : "bg-red-900 text-red-300 border-red-600"
+                        }
+                      >
+                        {aiStatus.isOnline ? 'Online' : 'Offline'}
+                      </Badge>
+                    </div>
+
+                    <div className="space-y-2">
+                      <div className="flex justify-between text-sm">
+                        <span>Confidence Avg</span>
+                        <span>{(confidenceMetrics.average * 100).toFixed(0)}%</span>
+                      </div>
+                      <Progress value={confidenceMetrics.average * 100} className="h-2" />
+                    </div>
+
+                    {aiStatus.lastPing > 0 && (
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm">Response Time</span>
+                        <Badge variant="outline" className="bg-blue-900 text-blue-300 border-blue-600">
+                          {aiStatus.lastPing}ms
+                        </Badge>
+                      </div>
+                    )}
+
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm">Self-Fixing</span>
+                      <Badge
+                        variant="outline"
+                        className={selfFixingSystem.isLoopModeRunning()
+                          ? "bg-green-900 text-green-300 border-green-600"
+                          : "bg-gray-900 text-gray-300 border-gray-600"
+                        }
+                      >
+                        {selfFixingSystem.isLoopModeRunning() ? 'Active' : 'Inactive'}
+                      </Badge>
+                    </div>
+
+                    {confidenceMetrics.recent.length > 0 && (
+                      <div className="text-xs text-slate-400 pt-2 border-t border-slate-600">
+                        <div>Recent Calls: {confidenceMetrics.recent.length}</div>
+                        <div>Success Rate: {(confidenceMetrics.recent.filter(r => r.overallScore > 0.6).length / confidenceMetrics.recent.length * 100).toFixed(0)}%</div>
+                        <div>Avg Score: {(confidenceMetrics.recent.reduce((sum, r) => sum + r.overallScore, 0) / confidenceMetrics.recent.length * 100).toFixed(0)}%</div>
+                      </div>
+                    )}
+                  </CardContent>
+                </Card>
+
                 <Card className="bg-slate-800 border-slate-700">
                   <CardHeader>
                     <CardTitle className="text-sm">System Metrics</CardTitle>
