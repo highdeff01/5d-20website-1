@@ -34,7 +34,15 @@ export default function ProductFilter({
   onApplyFilters,
   currentFilters,
 }: ProductFilterProps) {
-  const [filters, setFilters] = useState<FilterOptions>(currentFilters);
+  // Default filters to prevent undefined errors
+  const defaultFilters: FilterOptions = {
+    categories: [],
+    priceRange: { min: 0, max: 1000 },
+    sortBy: "featured",
+    inStockOnly: false,
+  };
+
+  const [filters, setFilters] = useState<FilterOptions>(currentFilters || defaultFilters);
 
   const categories = [
     "Clothing",
