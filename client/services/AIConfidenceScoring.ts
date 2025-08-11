@@ -50,7 +50,12 @@ class AIConfidenceScoring {
     try {
       const saved = localStorage.getItem('ai_confidence_history');
       if (saved) {
-        this.confidenceHistory = JSON.parse(saved);
+        const parsed = JSON.parse(saved);
+        // Ensure all timestamps are Date objects
+        this.confidenceHistory = parsed.map((score: any) => ({
+          ...score,
+          timestamp: score.timestamp instanceof Date ? score.timestamp : new Date(score.timestamp)
+        }));
       }
 
       const patterns = localStorage.getItem('ai_error_patterns');
@@ -69,7 +74,13 @@ class AIConfidenceScoring {
 
   private saveData() {
     try {
-      localStorage.setItem('ai_confidence_history', JSON.stringify(this.confidenceHistory));
+      // Ensure all timestamps are properly serialized
+      const historyToSave = this.confidenceHistory.map(score => ({
+        ...score,
+        timestamp: score.timestamp instanceof Date ? score.timestamp.toISOString() : score.timestamp
+      }));
+
+      localStorage.setItem('ai_confidence_history', JSON.stringify(historyToSave));
       localStorage.setItem('ai_error_patterns', JSON.stringify([...this.errorPatterns.entries()]));
       localStorage.setItem('ai_success_patterns', JSON.stringify([...this.successPatterns.entries()]));
     } catch (error) {
@@ -163,15 +174,15 @@ class AIConfidenceScoring {
     // Check for relevant keywords from input
     const inputWords = inputQuery.toLowerCase().split(/\s+/);
     const responseWords = aiResponse.toLowerCase().split(/\s+/);
-    
-    const relevantWords = inputWords.filter(word => 
+
+    const relevantWords = inputWords.filter(word =>
       word.length > 3 && responseWords.some(rWord => rWord.includes(word))
     );
-    
+
     score += Math.min(0.3, relevantWords.length * 0.05);
 
     // Check for error indicators
-    if (aiResponse.toLowerCase().includes('error') || 
+    if (aiResponse.toLowerCase().includes('error') ||
         aiResponse.toLowerCase().includes('sorry') ||
         aiResponse.toLowerCase().includes('cannot')) {
       score -= 0.2;
@@ -198,7 +209,7 @@ class AIConfidenceScoring {
         score += 0.1;
       }
 
-      if (context.recentActions && context.recentActions.some((action: string) => 
+      if (context.recentActions && context.recentActions.some((action: string) =>
         aiResponse.toLowerCase().includes(action.toLowerCase()))) {
         score += 0.1;
       }
@@ -218,11 +229,11 @@ class AIConfidenceScoring {
     }
 
     // Check if query is a request and response indicates action
-    if (inputQuery.toLowerCase().includes('create') || 
+    if (inputQuery.toLowerCase().includes('create') ||
         inputQuery.toLowerCase().includes('fix') ||
         inputQuery.toLowerCase().includes('help')) {
-      
-      if (aiResponse.toLowerCase().includes('will') || 
+
+      if (aiResponse.toLowerCase().includes('will') ||
           aiResponse.toLowerCase().includes('can') ||
           aiResponse.toLowerCase().includes('here')) {
         score += 0.3;
@@ -230,7 +241,7 @@ class AIConfidenceScoring {
     }
 
     // Check for completeness indicators
-    if (aiResponse.toLowerCase().includes('complete') || 
+    if (aiResponse.toLowerCase().includes('complete') ||
         aiResponse.toLowerCase().includes('done') ||
         aiResponse.toLowerCase().includes('finished')) {
       score += 0.2;
@@ -242,7 +253,7 @@ class AIConfidenceScoring {
   private calculateErrorRate(inputQuery: string): number {
     const similarQueries = this.findSimilarQueries(inputQuery);
     const totalQueries = similarQueries.length;
-    
+
     if (totalQueries === 0) return 0.5; // No historical data
 
     const errorQueries = similarQueries.filter(score => score.overallScore < 0.3).length;
@@ -264,7 +275,7 @@ class AIConfidenceScoring {
     let score = 0.6;
 
     // Positive indicators
-    if (aiResponse.toLowerCase().includes('help') || 
+    if (aiResponse.toLowerCase().includes('help') ||
         aiResponse.toLowerCase().includes('assist') ||
         aiResponse.toLowerCase().includes('solution')) {
       score += 0.2;
@@ -306,8 +317,8 @@ class AIConfidenceScoring {
   }
 
   private generateRecommendations(
-    metrics: ConfidenceMetrics, 
-    inputQuery: string, 
+    metrics: ConfidenceMetrics,
+    inputQuery: string,
     aiResponse: string
   ): string[] {
     const recommendations: string[] = [];
@@ -366,7 +377,7 @@ class AIConfidenceScoring {
 
   private findSimilarQueries(inputQuery: string): ConfidenceScore[] {
     const queryWords = inputQuery.toLowerCase().split(/\s+/);
-    
+
     return this.confidenceHistory.filter(score => {
       const scoreWords = score.inputQuery.toLowerCase().split(/\s+/);
       const commonWords = queryWords.filter(word => scoreWords.includes(word));
@@ -376,7 +387,7 @@ class AIConfidenceScoring {
 
   private updatePatterns(inputQuery: string, aiResponse: string, score: number) {
     const queryPattern = this.extractPattern(inputQuery);
-    
+
     if (score < 0.3) {
       this.errorPatterns.set(queryPattern, (this.errorPatterns.get(queryPattern) || 0) + 1);
     } else if (score > 0.7) {
@@ -395,7 +406,7 @@ class AIConfidenceScoring {
     if (recent.length === 0) return;
 
     const avgScore = recent.reduce((sum, score) => sum + score.overallScore, 0) / recent.length;
-    
+
     if (avgScore < 0.5) {
       console.warn('🚨 AI Performance Alert: Recent performance below threshold');
       this.triggerPerformanceAlert(avgScore);
@@ -405,9 +416,20 @@ class AIConfidenceScoring {
   private updateErrorPatterns() {
     // Clean old patterns and identify trending issues
     const now = Date.now();
-    this.confidenceHistory = this.confidenceHistory.filter(
-      score => now - score.timestamp.getTime() < 7 * 24 * 60 * 60 * 1000 // Keep 7 days
-    );
+    this.confidenceHistory = this.confidenceHistory.filter(score => {
+      try {
+        // Handle both Date objects and string timestamps
+        const timestamp = score.timestamp instanceof Date
+          ? score.timestamp.getTime()
+          : new Date(score.timestamp).getTime();
+
+        // Keep scores from last 7 days, but skip invalid timestamps
+        return !isNaN(timestamp) && (now - timestamp < 7 * 24 * 60 * 60 * 1000);
+      } catch (error) {
+        console.warn('Error processing timestamp during cleanup:', error);
+        return false; // Remove entries with invalid timestamps
+      }
+    });
   }
 
   private generatePreventiveRecommendations() {
@@ -440,10 +462,10 @@ class AIConfidenceScoring {
     while (attempt < maxRetries) {
       try {
         const startTime = Date.now();
-        
+
         // Make the actual AI call (this would integrate with your AI service)
         const response = await this.simulateAICall(query, context);
-        
+
         const executionTime = Date.now() - startTime;
         const confidenceScore = await this.evaluateAICall(query, response, executionTime, context);
 
@@ -464,11 +486,11 @@ class AIConfidenceScoring {
 
         // Apply auto-fix suggestions for next attempt
         query = this.refineQueryForRetry(query, confidenceScore);
-        
+
       } catch (error) {
         attempt++;
         console.error(`AI call attempt ${attempt} failed:`, error);
-        
+
         if (attempt === maxRetries) {
           return {
             success: false,
@@ -491,7 +513,7 @@ class AIConfidenceScoring {
   private async simulateAICall(query: string, context?: any): Promise<string> {
     // This would be replaced with actual AI service call
     await new Promise(resolve => setTimeout(resolve, 1000 + Math.random() * 2000));
-    
+
     const responses = [
       `I understand your query about "${query}". Here's a comprehensive response based on the context provided.`,
       `Based on your request "${query}", I can help you with several approaches and solutions.`,
@@ -499,7 +521,7 @@ class AIConfidenceScoring {
       `Thank you for your question about "${query}". Let me provide you with detailed assistance.`
     ];
 
-    return responses[Math.floor(Math.random() * responses.length)] + 
+    return responses[Math.floor(Math.random() * responses.length)] +
            (context ? ` Context: ${JSON.stringify(context).substring(0, 100)}...` : '');
   }
 
@@ -525,13 +547,31 @@ class AIConfidenceScoring {
 
   public getRecentPerformance(days: number = 7): ConfidenceScore[] {
     const cutoff = Date.now() - (days * 24 * 60 * 60 * 1000);
-    return this.confidenceHistory.filter(score => score.timestamp.getTime() > cutoff);
+    return this.confidenceHistory.filter(score => {
+      try {
+        // Handle both Date objects and string timestamps
+        const timestamp = score.timestamp instanceof Date
+          ? score.timestamp.getTime()
+          : new Date(score.timestamp).getTime();
+
+        // Check if timestamp is valid
+        if (isNaN(timestamp)) {
+          console.warn('Invalid timestamp in confidence score:', score.timestamp);
+          return false;
+        }
+
+        return timestamp > cutoff;
+      } catch (error) {
+        console.warn('Error processing timestamp in confidence score:', error);
+        return false;
+      }
+    });
   }
 
   public getAverageConfidence(days: number = 7): number {
     const recent = this.getRecentPerformance(days);
     if (recent.length === 0) return 0;
-    
+
     return recent.reduce((sum, score) => sum + score.overallScore, 0) / recent.length;
   }
 

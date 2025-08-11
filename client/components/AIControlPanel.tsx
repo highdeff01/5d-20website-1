@@ -36,16 +36,25 @@ const AIControlPanel = () => {
   useEffect(() => {
     // Monitor AI status
     const updateStatus = () => {
-      const status = aiService.getOnlineStatus();
-      setAiStatus(status);
+      try {
+        const status = aiService.getOnlineStatus();
+        setAiStatus(status);
 
-      const confidence = confidenceScoring.getAverageConfidence(1);
-      setConfidenceAverage(confidence);
+        const confidence = confidenceScoring.getAverageConfidence(1);
+        setConfidenceAverage(confidence);
 
-      setSelfFixingActive(selfFixingSystem.isLoopModeRunning());
+        setSelfFixingActive(selfFixingSystem.isLoopModeRunning());
 
-      const health = selfFixingSystem.getSystemHealth();
-      setSystemHealth(health);
+        const health = selfFixingSystem.getSystemHealth();
+        setSystemHealth(health);
+      } catch (error) {
+        console.warn('Error updating AI status in control panel:', error);
+        // Set safe defaults on error
+        setAiStatus({ isOnline: false, status: 'error', lastPing: -1 });
+        setConfidenceAverage(0);
+        setSelfFixingActive(false);
+        setSystemHealth({ successRate: 0, totalErrors: 0 });
+      }
     };
 
     updateStatus();
