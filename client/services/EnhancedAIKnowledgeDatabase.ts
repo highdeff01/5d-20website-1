@@ -1,97 +1,54 @@
-/**
- * Enhanced AI Knowledge Database
- * Stores commands, solutions, custom features, and learning patterns
- * Provides AI with expanding knowledge base for better problem solving
- */
-
 interface KnowledgeEntry {
   id: string;
-  type: 'command' | 'solution' | 'pattern' | 'feature' | 'fix-method' | 'user-workflow';
+  type: 'command' | 'solution' | 'pattern' | 'feature' | 'error' | 'insight' | 'strategy';
   title: string;
   description: string;
   content: any;
   tags: string[];
   category: string;
   difficulty: 'beginner' | 'intermediate' | 'advanced' | 'expert';
-  successRate: number;
+  effectiveness: number; // 0-100
   usageCount: number;
-  created: Date;
-  lastUsed?: Date;
-  userRating: number;
-  isActive: boolean;
-  dependencies: string[];
+  lastUsed: Date | null;
+  createdAt: Date;
+  updatedAt: Date;
+  source: 'user' | 'ai' | 'system' | 'learning';
+  confidence: number; // 0-100
   relatedEntries: string[];
-}
-
-interface CustomFeature {
-  id: string;
-  name: string;
-  description: string;
-  category: 'ui' | 'automation' | 'analysis' | 'integration' | 'optimization';
-  implementation: {
-    code: string;
-    language: 'javascript' | 'typescript' | 'css' | 'html';
-    framework?: string;
-  };
-  requirements: string[];
-  testCases: TestCase[];
-  documentation: string;
-  version: string;
-  author: string;
-  isPublic: boolean;
-  likes: number;
-  downloads: number;
-  created: Date;
-  lastUpdated: Date;
-}
-
-interface TestCase {
-  id: string;
-  name: string;
-  input: any;
-  expectedOutput: any;
-  actualOutput?: any;
-  passed?: boolean;
-  executedAt?: Date;
 }
 
 interface LearningPattern {
   id: string;
   pattern: string;
+  frequency: number;
+  success_rate: number;
   context: string[];
-  frequency: number;
-  effectiveness: number;
-  lastObserved: Date;
-  variations: string[];
-}
-
-interface UserWorkflow {
-  id: string;
-  name: string;
-  steps: WorkflowStep[];
   triggers: string[];
-  frequency: number;
-  successRate: number;
-  averageTime: number;
-  optimizationSuggestions: string[];
+  outcomes: string[];
+  lastSeen: Date;
 }
 
-interface WorkflowStep {
+interface UserInteraction {
   id: string;
   action: string;
-  parameters: any;
-  expectedDuration: number;
-  successCriteria: string[];
+  context: Record<string, any>;
+  timestamp: Date;
+  result: 'success' | 'failure' | 'partial';
+  learnings: string[];
 }
 
 class EnhancedAIKnowledgeDatabase {
   private static instance: EnhancedAIKnowledgeDatabase;
-  private knowledge: Map<string, KnowledgeEntry> = new Map();
-  private customFeatures: Map<string, CustomFeature> = new Map();
+  private knowledgeBase: Map<string, KnowledgeEntry> = new Map();
   private learningPatterns: Map<string, LearningPattern> = new Map();
-  private userWorkflows: Map<string, UserWorkflow> = new Map();
+  private userInteractions: UserInteraction[] = [];
   private searchIndex: Map<string, Set<string>> = new Map();
-  private initialized = false;
+  private isLearning = false;
+
+  constructor() {
+    this.initializeKnowledgeBase();
+    this.buildSearchIndex();
+  }
 
   static getInstance(): EnhancedAIKnowledgeDatabase {
     if (!EnhancedAIKnowledgeDatabase.instance) {
@@ -100,691 +57,433 @@ class EnhancedAIKnowledgeDatabase {
     return EnhancedAIKnowledgeDatabase.instance;
   }
 
-  async initialize() {
-    if (this.initialized) return;
-    
-    console.log('🧠 Enhanced AI Knowledge Database: Initializing...');
-    
-    await this.loadBaseKnowledge();
-    await this.loadCustomFeatures();
-    await this.loadLearningPatterns();
-    await this.loadUserWorkflows();
-    this.buildSearchIndex();
-    this.setupAutoLearning();
-    
-    // Register global functions
-    (window as any).aiKnowledge = this;
-    (window as any).searchKnowledge = this.search.bind(this);
-    (window as any).addKnowledge = this.addEntry.bind(this);
-    (window as any).createCustomFeature = this.createCustomFeature.bind(this);
-    
-    this.initialized = true;
-    console.log('✅ AI Knowledge Database initialized');
-  }
-
-  private async loadBaseKnowledge() {
-    const baseEntries: KnowledgeEntry[] = [
-      // Canvas Commands
+  private initializeKnowledgeBase() {
+    const initialEntries: KnowledgeEntry[] = [
       {
-        id: 'canvas-fix-negative-radius',
-        type: 'fix-method',
-        title: 'Fix Canvas Negative Radius Error',
-        description: 'Prevents IndexSizeError by validating radius values',
+        id: 'canvas-spiral-fix',
+        type: 'solution',
+        title: 'Canvas Spiral Pattern Fix',
+        description: 'Solution for detecting and fixing spiral movement patterns in canvas',
         content: {
-          code: 'radius = Math.max(1, Math.abs(radius))',
-          solution: 'Add validation before arc/circle operations',
-          prevention: 'Always validate numeric inputs for canvas operations'
+          steps: [
+            'Detect circular movement patterns',
+            'Calculate movement velocity',
+            'Apply counter-spiral algorithm',
+            'Reset entity positions if needed'
+          ],
+          code: 'function fixSpiralPattern(entity) { /* implementation */ }',
+          parameters: ['sensitivity', 'reset_threshold']
         },
-        tags: ['canvas', 'error-fix', 'radius', 'validation'],
-        category: 'canvas-fixes',
+        tags: ['canvas', 'movement', 'spiral', 'fix'],
+        category: 'canvas',
+        difficulty: 'intermediate',
+        effectiveness: 87,
+        usageCount: 0,
+        lastUsed: null,
+        createdAt: new Date(),
+        updatedAt: new Date(),
+        source: 'system',
+        confidence: 85,
+        relatedEntries: ['canvas-entity-reset', 'movement-tracking']
+      },
+      {
+        id: 'database-cleanup',
+        type: 'command',
+        title: 'Database Storage Cleanup',
+        description: 'Command to clean up storage and free space',
+        content: {
+          command: 'cleanup_storage',
+          description: 'Removes temporary files and clears cache',
+          parameters: ['aggressive', 'backup_first'],
+          execution_time: '2-5 seconds'
+        },
+        tags: ['database', 'storage', 'cleanup', 'maintenance'],
+        category: 'database',
         difficulty: 'beginner',
-        successRate: 95,
+        effectiveness: 92,
         usageCount: 0,
-        created: new Date(),
-        userRating: 5,
-        isActive: true,
-        dependencies: ['canvas-context'],
-        relatedEntries: ['canvas-size-validation', 'canvas-error-handling']
+        lastUsed: null,
+        createdAt: new Date(),
+        updatedAt: new Date(),
+        source: 'system',
+        confidence: 95,
+        relatedEntries: ['storage-monitoring']
       },
-      
       {
-        id: 'database-unlimited-storage',
-        type: 'solution',
-        title: 'Implement Unlimited Database Storage',
-        description: 'Use chunking and multiple routes for unlimited storage',
+        id: 'ui-responsive-fix',
+        type: 'pattern',
+        title: 'Responsive UI Fix Pattern',
+        description: 'Pattern for fixing responsive layout issues',
         content: {
-          strategy: 'Split large data into chunks across multiple storage types',
-          routes: ['localStorage', 'sessionStorage', 'IndexedDB', 'memory'],
-          chunkSize: '50KB',
-          implementation: 'UnlimitedDatabaseService class'
+          pattern_type: 'responsive_fix',
+          conditions: ['screen_size_change', 'layout_break'],
+          actions: ['recalculate_layout', 'apply_media_queries', 'refresh_components'],
+          success_indicators: ['proper_layout', 'no_overflow', 'functional_navigation']
         },
-        tags: ['database', 'storage', 'unlimited', 'chunking'],
-        category: 'database-solutions',
-        difficulty: 'advanced',
-        successRate: 88,
-        usageCount: 0,
-        created: new Date(),
-        userRating: 5,
-        isActive: true,
-        dependencies: ['browser-storage-apis'],
-        relatedEntries: ['storage-quota-management', 'data-persistence']
-      },
-
-      {
-        id: 'ui-canvas-minimize-system',
-        type: 'feature',
-        title: 'Canvas Minimize/Maximize System',
-        description: 'Add minimize/maximize functionality to all canvases',
-        content: {
-          components: ['minimize button', 'animation transitions', 'tab dock'],
-          interactions: ['click to minimize', 'tab to restore', 'drag to move'],
-          persistence: 'remember minimized state'
-        },
-        tags: ['ui', 'canvas', 'minimize', 'user-experience'],
-        category: 'ui-enhancements',
+        tags: ['ui', 'responsive', 'layout', 'mobile'],
+        category: 'ui',
         difficulty: 'intermediate',
-        successRate: 90,
+        effectiveness: 78,
         usageCount: 0,
-        created: new Date(),
-        userRating: 4,
-        isActive: true,
-        dependencies: ['dom-manipulation', 'css-animations'],
-        relatedEntries: ['ui-drag-system', 'canvas-controls']
+        lastUsed: null,
+        createdAt: new Date(),
+        updatedAt: new Date(),
+        source: 'system',
+        confidence: 80,
+        relatedEntries: ['layout-optimization']
       },
-
       {
-        id: 'ai-entity-detection-3d',
-        type: 'command',
-        title: '3D AI Entity Detection',
-        description: 'Detect and visualize AI entities in 3D space',
-        content: {
-          method: 'scan canvas for entity patterns',
-          visualization: 'colored circles with type labels',
-          states: ['active', 'idle', 'processing'],
-          tracking: 'position and movement monitoring'
-        },
-        tags: ['ai-entities', '3d', 'detection', 'visualization'],
-        category: 'ai-systems',
-        difficulty: 'expert',
-        successRate: 75,
-        usageCount: 0,
-        created: new Date(),
-        userRating: 4,
-        isActive: true,
-        dependencies: ['3d-canvas', 'entity-system'],
-        relatedEntries: ['ai-entity-interaction', 'canvas-3d-rendering']
-      },
-
-      {
-        id: 'homepage-organization-tabs',
-        type: 'solution',
-        title: 'Organize Homepage with Tabs',
-        description: 'Move canvases to organized tab system',
-        content: {
-          tabCategories: ['AI Control', 'Field Manipulation', 'Database Monitor', 'System Health'],
-          benefits: ['reduced clutter', 'better organization', 'improved performance'],
-          implementation: 'createTabbedCanvasSystem function'
-        },
-        tags: ['homepage', 'tabs', 'organization', 'ui-improvement'],
-        category: 'ui-organization',
-        difficulty: 'intermediate',
-        successRate: 92,
-        usageCount: 0,
-        created: new Date(),
-        userRating: 5,
-        isActive: true,
-        dependencies: ['dom-manipulation', 'tab-system'],
-        relatedEntries: ['ui-canvas-minimize-system', 'homepage-optimization']
-      },
-
-      {
-        id: 'error-click-details-system',
+        id: 'ai-consciousness-enhancement',
         type: 'feature',
-        title: 'Clickable Error Details System',
-        description: 'Make errors and warnings clickable for detailed information',
+        title: 'AI Consciousness Enhancement',
+        description: 'Feature for enhancing AI awareness and learning',
         content: {
-          features: ['error details modal', 'AI task assignment', 'progress tracking'],
-          interactions: ['click for details', 'assign to AI', 'track resolution'],
-          automation: 'auto-suggest fixes based on error type'
+          components: ['mouse_tracker', 'ocr_monitor', 'context_analyzer'],
+          capabilities: ['real_time_learning', 'pattern_recognition', 'predictive_assistance'],
+          implementation: 'consciousness_system.js',
+          dependencies: ['mouse_events', 'screen_capture', 'ml_models']
         },
-        tags: ['errors', 'debugging', 'user-experience', 'automation'],
-        category: 'debugging-tools',
-        difficulty: 'advanced',
-        successRate: 85,
-        usageCount: 0,
-        created: new Date(),
-        userRating: 4,
-        isActive: true,
-        dependencies: ['error-monitoring', 'ai-task-system'],
-        relatedEntries: ['auto-fix-system', 'error-tracking']
-      },
-
-      {
-        id: 'negative-pattern-analysis',
-        type: 'command',
-        title: 'Negative Pattern Analysis',
-        description: 'Detect, hypothesize, and generate insights from negative patterns',
-        content: {
-          steps: ['detect patterns', 'hypothesize sources', 'generate inferences'],
-          algorithms: ['pattern recognition', 'correlation analysis', 'trend detection'],
-          outputs: ['identified patterns', 'root cause hypotheses', 'actionable insights']
-        },
-        tags: ['analysis', 'patterns', 'negative-feedback', 'insights'],
-        category: 'analysis-tools',
+        tags: ['ai', 'consciousness', 'learning', 'enhancement'],
+        category: 'ai',
         difficulty: 'expert',
-        successRate: 78,
+        effectiveness: 73,
         usageCount: 0,
-        created: new Date(),
-        userRating: 4,
-        isActive: true,
-        dependencies: ['data-analysis', 'pattern-recognition'],
-        relatedEntries: ['data-mining', 'trend-analysis']
+        lastUsed: null,
+        createdAt: new Date(),
+        updatedAt: new Date(),
+        source: 'system',
+        confidence: 75,
+        relatedEntries: ['learning-patterns', 'user-interaction-tracking']
+      },
+      {
+        id: 'performance-optimization',
+        type: 'strategy',
+        title: 'Performance Optimization Strategy',
+        description: 'Comprehensive strategy for optimizing system performance',
+        content: {
+          phases: ['analysis', 'identification', 'optimization', 'validation'],
+          techniques: ['memory_cleanup', 'cpu_optimization', 'network_caching'],
+          metrics: ['load_time', 'memory_usage', 'cpu_usage', 'user_satisfaction'],
+          tools: ['performance_monitor', 'profiler', 'analytics']
+        },
+        tags: ['performance', 'optimization', 'strategy', 'monitoring'],
+        category: 'performance',
+        difficulty: 'advanced',
+        effectiveness: 85,
+        usageCount: 0,
+        lastUsed: null,
+        createdAt: new Date(),
+        updatedAt: new Date(),
+        source: 'system',
+        confidence: 88,
+        relatedEntries: ['memory-management', 'cpu-optimization']
+      },
+      {
+        id: 'error-handling-best-practices',
+        type: 'insight',
+        title: 'Error Handling Best Practices',
+        description: 'Best practices for handling and recovering from errors',
+        content: {
+          principles: ['graceful_degradation', 'user_feedback', 'automatic_recovery'],
+          techniques: ['try_catch_blocks', 'error_boundaries', 'fallback_mechanisms'],
+          monitoring: ['error_tracking', 'performance_impact', 'user_experience'],
+          recovery: ['rollback_mechanisms', 'alternative_paths', 'manual_intervention']
+        },
+        tags: ['error', 'handling', 'best-practices', 'recovery'],
+        category: 'system',
+        difficulty: 'advanced',
+        effectiveness: 90,
+        usageCount: 0,
+        lastUsed: null,
+        createdAt: new Date(),
+        updatedAt: new Date(),
+        source: 'system',
+        confidence: 92,
+        relatedEntries: ['error-recovery', 'system-reliability']
+      },
+      {
+        id: 'custom-feature-creation',
+        type: 'feature',
+        title: 'Custom Feature Creation Framework',
+        description: 'Framework for creating and managing custom features',
+        content: {
+          workflow: ['design', 'implement', 'test', 'deploy', 'monitor'],
+          components: ['feature_builder', 'code_generator', 'test_runner', 'deployment_manager'],
+          templates: ['canvas_tools', 'ui_components', 'data_processors', 'ai_assistants'],
+          validation: ['syntax_check', 'functionality_test', 'performance_test', 'security_scan']
+        },
+        tags: ['custom', 'feature', 'creation', 'framework'],
+        category: 'development',
+        difficulty: 'expert',
+        effectiveness: 82,
+        usageCount: 0,
+        lastUsed: null,
+        createdAt: new Date(),
+        updatedAt: new Date(),
+        source: 'system',
+        confidence: 85,
+        relatedEntries: ['feature-templates', 'code-generation']
       }
     ];
 
-    baseEntries.forEach(entry => this.knowledge.set(entry.id, entry));
-    console.log(`📚 Loaded ${baseEntries.length} base knowledge entries`);
-  }
-
-  private async loadCustomFeatures() {
-    // Load from localStorage
-    const saved = localStorage.getItem('ai-custom-features');
-    if (saved) {
-      try {
-        const features = JSON.parse(saved);
-        features.forEach((feature: CustomFeature) => {
-          this.customFeatures.set(feature.id, feature);
-        });
-        console.log(`🛠️ Loaded ${features.length} custom features`);
-      } catch (error) {
-        console.warn('Error loading custom features:', error);
-      }
-    }
-  }
-
-  private async loadLearningPatterns() {
-    // Load from localStorage
-    const saved = localStorage.getItem('ai-learning-patterns');
-    if (saved) {
-      try {
-        const patterns = JSON.parse(saved);
-        patterns.forEach((pattern: LearningPattern) => {
-          this.learningPatterns.set(pattern.id, pattern);
-        });
-        console.log(`🧩 Loaded ${patterns.length} learning patterns`);
-      } catch (error) {
-        console.warn('Error loading learning patterns:', error);
-      }
-    }
-  }
-
-  private async loadUserWorkflows() {
-    // Load from localStorage
-    const saved = localStorage.getItem('ai-user-workflows');
-    if (saved) {
-      try {
-        const workflows = JSON.parse(saved);
-        workflows.forEach((workflow: UserWorkflow) => {
-          this.userWorkflows.set(workflow.id, workflow);
-        });
-        console.log(`🔄 Loaded ${workflows.length} user workflows`);
-      } catch (error) {
-        console.warn('Error loading user workflows:', error);
-      }
-    }
+    initialEntries.forEach(entry => {
+      this.knowledgeBase.set(entry.id, entry);
+    });
   }
 
   private buildSearchIndex() {
-    // Build search index for fast lookups
     this.searchIndex.clear();
     
-    for (const entry of this.knowledge.values()) {
-      const terms = [
-        ...entry.title.toLowerCase().split(' '),
-        ...entry.description.toLowerCase().split(' '),
+    this.knowledgeBase.forEach((entry, id) => {
+      const searchTerms = [
         ...entry.tags,
-        entry.category
-      ];
-      
-      terms.forEach(term => {
+        entry.title.toLowerCase().split(' '),
+        entry.description.toLowerCase().split(' '),
+        entry.category,
+        entry.type
+      ].flat().filter(term => term.length > 2);
+
+      searchTerms.forEach(term => {
         if (!this.searchIndex.has(term)) {
           this.searchIndex.set(term, new Set());
         }
-        this.searchIndex.get(term)!.add(entry.id);
-      });
-    }
-    
-    console.log(`🔍 Built search index with ${this.searchIndex.size} terms`);
-  }
-
-  private setupAutoLearning() {
-    // Monitor user interactions for learning
-    const observer = new MutationObserver((mutations) => {
-      mutations.forEach((mutation) => {
-        if (mutation.type === 'childList') {
-          this.observeUserInteractions(mutation);
-        }
+        this.searchIndex.get(term)!.add(id);
       });
     });
-
-    observer.observe(document.body, {
-      childList: true,
-      subtree: true
-    });
-
-    // Monitor errors for pattern learning
-    window.addEventListener('error', (event) => {
-      this.learnFromError(event.error, event.message);
-    });
-
-    console.log('🤖 Auto-learning system activated');
   }
 
-  private observeUserInteractions(mutation: MutationRecord) {
-    // Learn from user interaction patterns
-    mutation.addedNodes.forEach((node) => {
-      if (node.nodeType === Node.ELEMENT_NODE) {
-        const element = node as Element;
-        
-        // Detect if user created new features
-        if (element.classList.contains('user-created') || element.dataset.userCreated) {
-          this.learnFromUserCreation(element);
-        }
-        
-        // Learn from repeated actions
-        if (element.classList.contains('ai-generated') || element.dataset.aiGenerated) {
-          this.learnFromAIAction(element);
-        }
-      }
-    });
-  }
-
-  private learnFromError(error: Error, message: string) {
-    const patternId = `error-${error.name.toLowerCase()}`;
-    const pattern = this.learningPatterns.get(patternId) || {
-      id: patternId,
-      pattern: error.name,
-      context: [message],
-      frequency: 0,
-      effectiveness: 0,
-      lastObserved: new Date(),
-      variations: []
-    };
-
-    pattern.frequency++;
-    pattern.lastObserved = new Date();
-    if (!pattern.variations.includes(message)) {
-      pattern.variations.push(message);
-    }
-
-    this.learningPatterns.set(patternId, pattern);
-    this.savePatterns();
-  }
-
-  private learnFromUserCreation(element: Element) {
-    // Learn from user-created elements
-    const feature: Partial<CustomFeature> = {
-      name: element.tagName.toLowerCase() + '-user-creation',
-      description: 'User created feature observed',
-      category: 'ui',
-      implementation: {
-        code: element.outerHTML,
-        language: 'html'
-      },
-      created: new Date()
-    };
-
-    // Could be enhanced to create actual custom features
-    console.log('📝 Learning from user creation:', feature.name);
-  }
-
-  private learnFromAIAction(element: Element) {
-    // Learn from AI-generated actions
-    const actionType = element.dataset.aiAction || 'unknown';
-    const patternId = `ai-action-${actionType}`;
-    
-    const pattern = this.learningPatterns.get(patternId) || {
-      id: patternId,
-      pattern: actionType,
-      context: [],
-      frequency: 0,
-      effectiveness: 0,
-      lastObserved: new Date(),
-      variations: []
-    };
-
-    pattern.frequency++;
-    pattern.lastObserved = new Date();
-    
-    this.learningPatterns.set(patternId, pattern);
-    this.savePatterns();
-  }
-
-  public search(query: string, category?: string, type?: string): KnowledgeEntry[] {
-    const terms = query.toLowerCase().split(' ');
-    const results = new Map<string, number>();
-
-    // Search in index
-    terms.forEach(term => {
-      const entries = this.searchIndex.get(term);
-      if (entries) {
-        entries.forEach(entryId => {
-          results.set(entryId, (results.get(entryId) || 0) + 1);
-        });
-      }
-    });
-
-    // Filter and sort results
-    const filteredResults = Array.from(this.knowledge.values())
-      .filter(entry => {
-        if (!results.has(entry.id)) return false;
-        if (category && entry.category !== category) return false;
-        if (type && entry.type !== type) return false;
-        return entry.isActive;
-      })
-      .sort((a, b) => {
-        const scoreA = results.get(a.id) || 0;
-        const scoreB = results.get(b.id) || 0;
-        if (scoreA !== scoreB) return scoreB - scoreA;
-        return b.successRate - a.successRate;
-      });
-
-    return filteredResults;
-  }
-
-  public addEntry(entry: Partial<KnowledgeEntry>): string {
-    const id = entry.id || `entry-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
-    
-    const knowledgeEntry: KnowledgeEntry = {
+  public addKnowledge(entry: Omit<KnowledgeEntry, 'id' | 'createdAt' | 'updatedAt'>): string {
+    const id = `${entry.type}-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
+    const fullEntry: KnowledgeEntry = {
+      ...entry,
       id,
-      type: entry.type || 'command',
-      title: entry.title || 'Untitled',
-      description: entry.description || '',
-      content: entry.content || {},
-      tags: entry.tags || [],
-      category: entry.category || 'general',
-      difficulty: entry.difficulty || 'beginner',
-      successRate: entry.successRate || 0,
-      usageCount: entry.usageCount || 0,
-      created: entry.created || new Date(),
-      lastUsed: entry.lastUsed,
-      userRating: entry.userRating || 3,
-      isActive: entry.isActive !== false,
-      dependencies: entry.dependencies || [],
-      relatedEntries: entry.relatedEntries || []
+      createdAt: new Date(),
+      updatedAt: new Date()
     };
 
-    this.knowledge.set(id, knowledgeEntry);
-    this.updateSearchIndex(knowledgeEntry);
-    this.saveKnowledge();
+    this.knowledgeBase.set(id, fullEntry);
+    this.updateSearchIndex(fullEntry);
     
-    console.log(`📚 Added knowledge entry: ${knowledgeEntry.title}`);
+    console.log(`📚 Knowledge added: ${entry.title}`);
     return id;
   }
 
-  public createCustomFeature(feature: Partial<CustomFeature>): string {
-    const id = feature.id || `feature-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
-    
-    const customFeature: CustomFeature = {
-      id,
-      name: feature.name || 'Unnamed Feature',
-      description: feature.description || '',
-      category: feature.category || 'ui',
-      implementation: feature.implementation || {
-        code: '',
-        language: 'javascript'
-      },
-      requirements: feature.requirements || [],
-      testCases: feature.testCases || [],
-      documentation: feature.documentation || '',
-      version: feature.version || '1.0.0',
-      author: feature.author || 'User',
-      isPublic: feature.isPublic !== false,
-      likes: feature.likes || 0,
-      downloads: feature.downloads || 0,
-      created: feature.created || new Date(),
-      lastUpdated: feature.lastUpdated || new Date()
+  public updateKnowledge(id: string, updates: Partial<KnowledgeEntry>): boolean {
+    const existing = this.knowledgeBase.get(id);
+    if (!existing) return false;
+
+    const updated: KnowledgeEntry = {
+      ...existing,
+      ...updates,
+      updatedAt: new Date()
     };
 
-    this.customFeatures.set(id, customFeature);
-    this.saveCustomFeatures();
+    this.knowledgeBase.set(id, updated);
+    this.updateSearchIndex(updated);
     
-    // Also add to knowledge base
-    this.addEntry({
-      type: 'feature',
-      title: customFeature.name,
-      description: customFeature.description,
-      content: {
-        implementation: customFeature.implementation,
-        requirements: customFeature.requirements,
-        testCases: customFeature.testCases
-      },
-      tags: ['custom-feature', customFeature.category],
-      category: 'custom-features',
-      difficulty: 'intermediate'
-    });
-    
-    console.log(`🛠️ Created custom feature: ${customFeature.name}`);
-    return id;
+    console.log(`📚 Knowledge updated: ${updated.title}`);
+    return true;
   }
 
-  public executeCustomFeature(featureId: string, parameters?: any): Promise<any> {
-    const feature = this.customFeatures.get(featureId);
-    if (!feature) {
-      throw new Error(`Custom feature ${featureId} not found`);
+  public getKnowledge(id: string): KnowledgeEntry | null {
+    const entry = this.knowledgeBase.get(id);
+    if (entry) {
+      // Update usage statistics
+      entry.usageCount++;
+      entry.lastUsed = new Date();
+      this.knowledgeBase.set(id, entry);
+    }
+    return entry || null;
+  }
+
+  public searchKnowledge(query: string, filters?: {
+    type?: string;
+    category?: string;
+    difficulty?: string;
+    minEffectiveness?: number;
+  }): KnowledgeEntry[] {
+    const searchTerms = query.toLowerCase().split(' ').filter(term => term.length > 2);
+    const candidateIds = new Set<string>();
+
+    // Find entries matching search terms
+    searchTerms.forEach(term => {
+      const matches = this.searchIndex.get(term);
+      if (matches) {
+        matches.forEach(id => candidateIds.add(id));
+      }
+    });
+
+    // Get candidate entries and apply filters
+    let results = Array.from(candidateIds)
+      .map(id => this.knowledgeBase.get(id))
+      .filter(entry => entry !== undefined) as KnowledgeEntry[];
+
+    if (filters) {
+      if (filters.type) {
+        results = results.filter(entry => entry.type === filters.type);
+      }
+      if (filters.category) {
+        results = results.filter(entry => entry.category === filters.category);
+      }
+      if (filters.difficulty) {
+        results = results.filter(entry => entry.difficulty === filters.difficulty);
+      }
+      if (filters.minEffectiveness) {
+        results = results.filter(entry => entry.effectiveness >= filters.minEffectiveness);
+      }
     }
 
-    return new Promise((resolve, reject) => {
-      try {
-        // Create a safe execution environment
-        const context = {
-          parameters,
-          console: {
-            log: (...args: any[]) => console.log(`[${feature.name}]`, ...args),
-            warn: (...args: any[]) => console.warn(`[${feature.name}]`, ...args),
-            error: (...args: any[]) => console.error(`[${feature.name}]`, ...args)
-          },
-          document,
-          window: {
-            // Provide limited window access
-            localStorage,
-            sessionStorage,
-            setTimeout,
-            clearTimeout,
-            setInterval,
-            clearInterval
-          }
-        };
-
-        // Execute the feature code
-        const func = new Function('context', `
-          const { parameters, console, document, window } = context;
-          ${feature.implementation.code}
-        `);
-
-        const result = func(context);
-        
-        // Update usage statistics
-        feature.downloads++;
-        this.saveCustomFeatures();
-        
-        resolve(result);
-      } catch (error) {
-        reject(error);
+    // Sort by relevance and effectiveness
+    return results.sort((a, b) => {
+      const relevanceA = this.calculateRelevance(a, searchTerms);
+      const relevanceB = this.calculateRelevance(b, searchTerms);
+      
+      if (relevanceA !== relevanceB) {
+        return relevanceB - relevanceA;
       }
+      
+      return b.effectiveness - a.effectiveness;
     });
   }
 
-  public testCustomFeature(featureId: string): Promise<{ passed: number; failed: number; results: any[] }> {
-    const feature = this.customFeatures.get(featureId);
-    if (!feature) {
-      throw new Error(`Custom feature ${featureId} not found`);
+  private calculateRelevance(entry: KnowledgeEntry, searchTerms: string[]): number {
+    let score = 0;
+    const entryText = `${entry.title} ${entry.description} ${entry.tags.join(' ')}`.toLowerCase();
+
+    searchTerms.forEach(term => {
+      if (entry.title.toLowerCase().includes(term)) score += 10;
+      if (entry.description.toLowerCase().includes(term)) score += 5;
+      if (entry.tags.some(tag => tag.includes(term))) score += 3;
+      if (entryText.includes(term)) score += 1;
+    });
+
+    return score;
+  }
+
+  public getRecommendations(context: string[], limit: number = 5): KnowledgeEntry[] {
+    const scored = Array.from(this.knowledgeBase.values()).map(entry => {
+      let score = 0;
+      
+      // Context matching
+      context.forEach(contextItem => {
+        if (entry.tags.includes(contextItem.toLowerCase())) score += 5;
+        if (entry.category === contextItem.toLowerCase()) score += 3;
+        if (entry.title.toLowerCase().includes(contextItem.toLowerCase())) score += 2;
+      });
+
+      // Boost based on effectiveness and usage
+      score += entry.effectiveness * 0.1;
+      score += Math.min(entry.usageCount * 0.5, 10);
+
+      return { entry, score };
+    });
+
+    return scored
+      .sort((a, b) => b.score - a.score)
+      .slice(0, limit)
+      .map(item => item.entry);
+  }
+
+  public learnFromInteraction(interaction: UserInteraction): void {
+    this.userInteractions.push(interaction);
+
+    // Extract patterns from interaction
+    const pattern = this.extractPattern(interaction);
+    if (pattern) {
+      this.updateLearningPattern(pattern);
     }
 
-    return new Promise(async (resolve) => {
-      const results = [];
-      let passed = 0;
-      let failed = 0;
-
-      for (const testCase of feature.testCases) {
-        try {
-          const result = await this.executeCustomFeature(featureId, testCase.input);
-          const testPassed = JSON.stringify(result) === JSON.stringify(testCase.expectedOutput);
-          
-          if (testPassed) {
-            passed++;
-          } else {
-            failed++;
-          }
-
-          results.push({
-            testCase: testCase.name,
-            passed: testPassed,
-            expected: testCase.expectedOutput,
-            actual: result
-          });
-        } catch (error) {
-          failed++;
-          results.push({
-            testCase: testCase.name,
-            passed: false,
-            error: (error as Error).message
-          });
-        }
-      }
-
-      resolve({ passed, failed, results });
-    });
-  }
-
-  public suggestImprovements(query: string): string[] {
-    const suggestions: string[] = [];
-    const relatedEntries = this.search(query);
-    
-    // Analyze patterns and suggest improvements
-    relatedEntries.forEach(entry => {
-      if (entry.successRate < 80) {
-        suggestions.push(`Improve success rate for "${entry.title}" (currently ${entry.successRate}%)`);
-      }
-      
-      if (entry.usageCount === 0) {
-        suggestions.push(`"${entry.title}" has never been used - consider promotion or removal`);
-      }
-      
-      if (entry.dependencies.length > 3) {
-        suggestions.push(`"${entry.title}" has many dependencies - consider simplification`);
-      }
-    });
-    
-    // Suggest new features based on gaps
-    const categories = new Set(relatedEntries.map(e => e.category));
-    const missingCategories = ['automation', 'testing', 'deployment'].filter(cat => !categories.has(cat));
-    
-    missingCategories.forEach(category => {
-      suggestions.push(`Consider adding ${category} solutions for "${query}"`);
-    });
-    
-    return suggestions;
-  }
-
-  public getRecommendations(context: 'error' | 'feature-request' | 'optimization', details: any): KnowledgeEntry[] {
-    let searchTerms: string[] = [];
-    
-    switch (context) {
-      case 'error':
-        searchTerms = [details.type, 'fix', 'error', 'solution'];
-        break;
-      case 'feature-request':
-        searchTerms = [details.feature, 'implementation', 'example'];
-        break;
-      case 'optimization':
-        searchTerms = [details.area, 'optimization', 'performance'];
-        break;
-    }
-    
-    const recommendations = this.search(searchTerms.join(' '))
-      .filter(entry => entry.successRate > 70)
-      .slice(0, 5);
-    
-    return recommendations;
-  }
-
-  public exportKnowledge(): string {
-    const exportData = {
-      knowledge: Array.from(this.knowledge.values()),
-      customFeatures: Array.from(this.customFeatures.values()),
-      learningPatterns: Array.from(this.learningPatterns.values()),
-      userWorkflows: Array.from(this.userWorkflows.values()),
-      exportedAt: new Date().toISOString(),
-      version: '1.0.0'
-    };
-    
-    return JSON.stringify(exportData, null, 2);
-  }
-
-  public importKnowledge(data: string): void {
-    try {
-      const importData = JSON.parse(data);
-      
-      if (importData.knowledge) {
-        importData.knowledge.forEach((entry: KnowledgeEntry) => {
-          this.knowledge.set(entry.id, entry);
-        });
-      }
-      
-      if (importData.customFeatures) {
-        importData.customFeatures.forEach((feature: CustomFeature) => {
-          this.customFeatures.set(feature.id, feature);
-        });
-      }
-      
-      if (importData.learningPatterns) {
-        importData.learningPatterns.forEach((pattern: LearningPattern) => {
-          this.learningPatterns.set(pattern.id, pattern);
-        });
-      }
-      
-      if (importData.userWorkflows) {
-        importData.userWorkflows.forEach((workflow: UserWorkflow) => {
-          this.userWorkflows.set(workflow.id, workflow);
-        });
-      }
-      
-      this.buildSearchIndex();
-      this.saveAll();
-      
-      console.log('📥 Knowledge imported successfully');
-    } catch (error) {
-      console.error('Error importing knowledge:', error);
-      throw error;
+    // Generate insights if we have enough data
+    if (this.userInteractions.length % 10 === 0) {
+      this.generateInsights();
     }
   }
 
-  public getStats(): any {
+  private extractPattern(interaction: UserInteraction): LearningPattern | null {
+    // Simple pattern extraction - can be enhanced with ML
+    const patternId = `${interaction.action}_${interaction.result}`;
+    
     return {
-      totalEntries: this.knowledge.size,
-      customFeatures: this.customFeatures.size,
-      learningPatterns: this.learningPatterns.size,
-      userWorkflows: this.userWorkflows.size,
-      categories: Array.from(new Set(Array.from(this.knowledge.values()).map(e => e.category))),
-      mostUsed: Array.from(this.knowledge.values())
-        .sort((a, b) => b.usageCount - a.usageCount)
-        .slice(0, 5)
-        .map(e => ({ title: e.title, usageCount: e.usageCount })),
-      averageSuccessRate: Array.from(this.knowledge.values())
-        .reduce((sum, entry) => sum + entry.successRate, 0) / this.knowledge.size
+      id: patternId,
+      pattern: interaction.action,
+      frequency: 1,
+      success_rate: interaction.result === 'success' ? 100 : 0,
+      context: Object.keys(interaction.context),
+      triggers: [interaction.action],
+      outcomes: [interaction.result],
+      lastSeen: interaction.timestamp
     };
   }
 
-  private updateSearchIndex(entry: KnowledgeEntry) {
-    const terms = [
-      ...entry.title.toLowerCase().split(' '),
-      ...entry.description.toLowerCase().split(' '),
-      ...entry.tags,
-      entry.category
-    ];
+  private updateLearningPattern(newPattern: LearningPattern): void {
+    const existing = this.learningPatterns.get(newPattern.id);
     
-    terms.forEach(term => {
+    if (existing) {
+      existing.frequency++;
+      existing.lastSeen = newPattern.lastSeen;
+      
+      // Update success rate
+      const total = existing.frequency;
+      const successes = newPattern.outcomes[0] === 'success' ? 1 : 0;
+      existing.success_rate = ((existing.success_rate * (total - 1)) + (successes * 100)) / total;
+      
+      // Merge context and triggers
+      existing.context = [...new Set([...existing.context, ...newPattern.context])];
+      existing.triggers = [...new Set([...existing.triggers, ...newPattern.triggers])];
+      existing.outcomes = [...new Set([...existing.outcomes, ...newPattern.outcomes])];
+    } else {
+      this.learningPatterns.set(newPattern.id, newPattern);
+    }
+  }
+
+  private generateInsights(): void {
+    console.log('📊 Generating insights from user interactions...');
+
+    // Analyze patterns for insights
+    const patterns = Array.from(this.learningPatterns.values());
+    
+    patterns.forEach(pattern => {
+      if (pattern.frequency >= 5 && pattern.success_rate < 50) {
+        // Low success rate pattern - create improvement insight
+        this.addKnowledge({
+          type: 'insight',
+          title: `Improvement Needed: ${pattern.pattern}`,
+          description: `Pattern "${pattern.pattern}" has low success rate (${pattern.success_rate}%). Consider optimization.`,
+          content: {
+            pattern_analysis: pattern,
+            suggestions: ['Review implementation', 'Add error handling', 'Improve user guidance'],
+            priority: 'high'
+          },
+          tags: ['improvement', 'low-success', pattern.pattern],
+          category: 'optimization',
+          difficulty: 'intermediate',
+          effectiveness: 0,
+          usageCount: 0,
+          lastUsed: null,
+          source: 'learning',
+          confidence: 75,
+          relatedEntries: []
+        });
+      }
+    });
+  }
+
+  private updateSearchIndex(entry: KnowledgeEntry): void {
+    // Remove old references
+    this.searchIndex.forEach((ids, term) => {
+      ids.delete(entry.id);
+    });
+
+    // Add new references
+    const searchTerms = [
+      ...entry.tags,
+      entry.title.toLowerCase().split(' '),
+      entry.description.toLowerCase().split(' '),
+      entry.category,
+      entry.type
+    ].flat().filter(term => term.length > 2);
+
+    searchTerms.forEach(term => {
       if (!this.searchIndex.has(term)) {
         this.searchIndex.set(term, new Set());
       }
@@ -792,60 +491,71 @@ class EnhancedAIKnowledgeDatabase {
     });
   }
 
-  private saveKnowledge() {
+  public exportKnowledge(): string {
+    const exportData = {
+      knowledgeBase: Array.from(this.knowledgeBase.entries()),
+      learningPatterns: Array.from(this.learningPatterns.entries()),
+      userInteractions: this.userInteractions,
+      timestamp: new Date().toISOString()
+    };
+
+    return JSON.stringify(exportData, null, 2);
+  }
+
+  public importKnowledge(data: string): boolean {
     try {
-      localStorage.setItem('ai-knowledge-base', JSON.stringify(Array.from(this.knowledge.values())));
+      const parsed = JSON.parse(data);
+      
+      if (parsed.knowledgeBase) {
+        parsed.knowledgeBase.forEach(([id, entry]: [string, KnowledgeEntry]) => {
+          this.knowledgeBase.set(id, entry);
+        });
+      }
+
+      if (parsed.learningPatterns) {
+        parsed.learningPatterns.forEach(([id, pattern]: [string, LearningPattern]) => {
+          this.learningPatterns.set(id, pattern);
+        });
+      }
+
+      if (parsed.userInteractions) {
+        this.userInteractions.push(...parsed.userInteractions);
+      }
+
+      this.buildSearchIndex();
+      console.log('📚 Knowledge import completed');
+      return true;
     } catch (error) {
-      console.warn('Error saving knowledge base:', error);
+      console.error('❌ Knowledge import failed:', error);
+      return false;
     }
   }
 
-  private saveCustomFeatures() {
-    try {
-      localStorage.setItem('ai-custom-features', JSON.stringify(Array.from(this.customFeatures.values())));
-    } catch (error) {
-      console.warn('Error saving custom features:', error);
-    }
-  }
+  public getStatistics() {
+    const categories = new Map<string, number>();
+    const types = new Map<string, number>();
+    let totalEffectiveness = 0;
+    let totalUsage = 0;
 
-  private savePatterns() {
-    try {
-      localStorage.setItem('ai-learning-patterns', JSON.stringify(Array.from(this.learningPatterns.values())));
-    } catch (error) {
-      console.warn('Error saving learning patterns:', error);
-    }
-  }
+    this.knowledgeBase.forEach(entry => {
+      categories.set(entry.category, (categories.get(entry.category) || 0) + 1);
+      types.set(entry.type, (types.get(entry.type) || 0) + 1);
+      totalEffectiveness += entry.effectiveness;
+      totalUsage += entry.usageCount;
+    });
 
-  private saveWorkflows() {
-    try {
-      localStorage.setItem('ai-user-workflows', JSON.stringify(Array.from(this.userWorkflows.values())));
-    } catch (error) {
-      console.warn('Error saving user workflows:', error);
-    }
-  }
-
-  private saveAll() {
-    this.saveKnowledge();
-    this.saveCustomFeatures();
-    this.savePatterns();
-    this.saveWorkflows();
-  }
-
-  public getAllEntries(): KnowledgeEntry[] {
-    return Array.from(this.knowledge.values());
-  }
-
-  public getAllCustomFeatures(): CustomFeature[] {
-    return Array.from(this.customFeatures.values());
-  }
-
-  public getAllPatterns(): LearningPattern[] {
-    return Array.from(this.learningPatterns.values());
-  }
-
-  public getAllWorkflows(): UserWorkflow[] {
-    return Array.from(this.userWorkflows.values());
+    return {
+      totalEntries: this.knowledgeBase.size,
+      categoriesBreakdown: Object.fromEntries(categories),
+      typesBreakdown: Object.fromEntries(types),
+      averageEffectiveness: this.knowledgeBase.size > 0 ? totalEffectiveness / this.knowledgeBase.size : 0,
+      totalUsage,
+      learningPatterns: this.learningPatterns.size,
+      userInteractions: this.userInteractions.length,
+      searchTerms: this.searchIndex.size
+    };
   }
 }
 
 export default EnhancedAIKnowledgeDatabase;
+export type { KnowledgeEntry, LearningPattern, UserInteraction };
