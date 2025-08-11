@@ -42,7 +42,8 @@ import {
   RefreshCw,
   Layers,
   Map,
-  GitBranch
+  GitBranch,
+  Plus
 } from "lucide-react";
 
 interface Message {
