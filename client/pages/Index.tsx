@@ -55,6 +55,7 @@ import EnhancedShoppingCartService from "@/services/EnhancedShoppingCartService"
 import CartNotification from "@/components/CartNotification";
 import { aiLikesViewsTracker } from "@/services/AILikesViewsTracker";
 import { AIClickLogger } from "@/services/AIClickLogger";
+import AIControlPanel from "@/components/AIControlPanel";
 
 function Index() {
   // COMPLETE SITE WITH ALL PRODUCTS - v2024.1209.2
