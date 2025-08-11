@@ -45,7 +45,7 @@ const CanvasControlCenter = () => {
               <span className="hidden sm:inline">Overview</span>
             </TabsTrigger>
             <TabsTrigger value="canvas-viewer" className="flex items-center gap-1">
-              <Canvas className="h-3 w-3" />
+              <Palette className="h-3 w-3" />
               <span className="hidden sm:inline">Viewer</span>
             </TabsTrigger>
             <TabsTrigger value="minimizer" className="flex items-center gap-1">
