@@ -335,6 +335,46 @@ const CanvasControlCenter = () => {
             <CustomFeatureCreator />
           </TabsContent>
 
+          <TabsContent value="tasks" className="space-y-6">
+            <Card className="bg-slate-800 border-slate-700">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <Brain className="h-5 w-5 text-purple-400" />
+                  Enhanced Task Dashboard
+                </CardTitle>
+                <CardDescription>Advanced task management and reverse thinking controls</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-6">
+                  <EnhancedTaskDashboard />
+                  <div className="border-t border-slate-600 pt-6">
+                    <h3 className="text-lg font-semibold text-white mb-4">Reverse Thinking Controls</h3>
+                    <ReverseThinkingControls />
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          <TabsContent value="control-center" className="space-y-6">
+            <Card className="bg-slate-800 border-slate-700">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <Zap className="h-5 w-5 text-yellow-400" />
+                  Comprehensive AI Control Center
+                </CardTitle>
+                <CardDescription>
+                  Full system control • Collections fix • 5D consciousness • Map visualization • Concurrency modulation
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="max-h-[80vh] overflow-y-auto">
+                  <ComprehensiveAIControlCenter />
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+
           <TabsContent value="settings" className="space-y-6">
             <Card className="bg-slate-800 border-slate-700">
               <CardHeader>
