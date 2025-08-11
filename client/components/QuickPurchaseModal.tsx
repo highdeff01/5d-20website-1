@@ -47,6 +47,12 @@ const QuickPurchaseModal: React.FC<QuickPurchaseModalProps> = ({
   className = "",
 }) => {
   const { currentUser } = useUserAuth();
+
+  // Safety check - return null if product is invalid
+  if (!product || !product.id) {
+    console.warn('QuickPurchaseModal: Invalid product provided');
+    return null;
+  }
   const [isOpen, setIsOpen] = useState(false);
   const [purchaseComplete, setPurchaseComplete] = useState(false);
 
