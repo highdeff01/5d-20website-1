@@ -36,7 +36,7 @@ const CanvasControlCenter = () => {
         </div>
 
         <Tabs defaultValue="overview" className="space-y-6">
-          <TabsList className="grid w-full grid-cols-6 bg-slate-800">
+          <TabsList className="grid w-full grid-cols-8 bg-slate-800">
             <TabsTrigger value="overview" className="flex items-center gap-2">
               <Eye className="h-4 w-4" />
               Overview
@@ -44,6 +44,10 @@ const CanvasControlCenter = () => {
             <TabsTrigger value="canvas-viewer" className="flex items-center gap-2">
               <Canvas className="h-4 w-4" />
               Canvas Viewer
+            </TabsTrigger>
+            <TabsTrigger value="minimizer" className="flex items-center gap-2">
+              <Layers className="h-4 w-4" />
+              Minimizer
             </TabsTrigger>
             <TabsTrigger value="anomaly-detection" className="flex items-center gap-2">
               <Target className="h-4 w-4" />
@@ -53,9 +57,13 @@ const CanvasControlCenter = () => {
               <Activity className="h-4 w-4" />
               Movement Tracking
             </TabsTrigger>
-            <TabsTrigger value="metrics" className="flex items-center gap-2">
-              <BarChart3 className="h-4 w-4" />
-              Metrics
+            <TabsTrigger value="commands" className="flex items-center gap-2">
+              <Code className="h-4 w-4" />
+              AI Commands
+            </TabsTrigger>
+            <TabsTrigger value="creator" className="flex items-center gap-2">
+              <Sparkles className="h-4 w-4" />
+              Feature Creator
             </TabsTrigger>
             <TabsTrigger value="settings" className="flex items-center gap-2">
               <Settings className="h-4 w-4" />
