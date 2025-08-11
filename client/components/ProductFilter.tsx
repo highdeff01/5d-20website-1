@@ -189,8 +189,8 @@ export default function ProductFilter({
                 </div>
               </div>
               <div className="mt-3 text-sm text-gray-600">
-                Showing products from ${filters.priceRange.min} to $
-                {filters.priceRange.max}
+                Showing products from ${filters?.priceRange?.min || 0} to $
+                {filters?.priceRange?.max || 1000}
               </div>
             </CardContent>
           </Card>
