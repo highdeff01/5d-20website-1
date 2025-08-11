@@ -124,6 +124,7 @@ const App = () => (
             {/* AI Control Center routes */}
             <Route path="/canvas-control" element={<CanvasControlCenter />} />
             <Route path="/ai-notifications" element={<AINotificationsHub />} />
+            <Route path="/popups-modals" element={<PopupsAndModals />} />
 
             {/* Admin routes */}
             <Route path="/admin/products" element={<ProductUpload />} />
