@@ -323,9 +323,9 @@ const Settings: React.FC = () => {
             <p className="text-gray-600 mb-4">
               You need to be signed in to access settings.
             </p>
-            <Link to="/auth">
-              <Button className="w-full">Sign In</Button>
-            </Link>
+            <Button asChild className="w-full">
+              <Link to="/auth">Sign In</Link>
+            </Button>
           </CardContent>
         </Card>
       </div>
@@ -339,12 +339,12 @@ const Settings: React.FC = () => {
         <div className="container mx-auto px-6 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-4">
-              <Link to="/dashboard">
-                <Button variant="ghost" size="sm">
+              <Button asChild variant="ghost" size="sm">
+                <Link to="/dashboard">
                   <ArrowLeft className="w-4 h-4 mr-2" />
                   Back to Dashboard
-                </Button>
-              </Link>
+                </Link>
+              </Button>
               <div>
                 <h1 className="text-2xl font-bold text-gray-900 flex items-center">
                   <Settings className="w-6 h-6 mr-2 text-blue-600" />
