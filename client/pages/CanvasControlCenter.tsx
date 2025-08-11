@@ -32,7 +32,7 @@ const CanvasControlCenter = () => {
       <div className="max-w-7xl mx-auto">
         <div className="mb-8">
           <h1 className="text-4xl font-bold mb-2 flex items-center gap-3">
-            <Canvas className="h-10 w-10 text-blue-400" />
+            <Palette className="h-10 w-10 text-blue-400" />
             Canvas Control Center
           </h1>
           <p className="text-slate-300">Monitor and control all AI canvas operations</p>
