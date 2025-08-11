@@ -22,6 +22,7 @@ import CustomFeatureCreator from "@/components/CustomFeatureCreator";
 import { EnhancedTaskDashboard } from "@/components/EnhancedTaskDashboard";
 import { ReverseThinkingControls } from "@/components/ReverseThinkingControls";
 import ComprehensiveAIControlCenter from "@/components/ComprehensiveAIControlCenter";
+import EnhancedAICanvasViewer from "@/components/EnhancedAICanvasViewer";
 
 const CanvasControlCenter = () => {
   const [activeCanvas, setActiveCanvas] = useState("main");
@@ -168,21 +169,7 @@ const CanvasControlCenter = () => {
           </TabsContent>
 
           <TabsContent value="canvas-viewer" className="space-y-6">
-            <Card className="bg-slate-800 border-slate-700">
-              <CardHeader>
-                <CardTitle>Enhanced Canvas Viewer</CardTitle>
-                <CardDescription>Real-time canvas visualization with anomaly detection</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <div className="bg-slate-900 border border-slate-600 rounded-lg p-4 min-h-96">
-                  <div className="flex items-center justify-center h-80 text-slate-400">
-                    Canvas visualization will be rendered here
-                    <br />
-                    <span className="text-sm">Connect enhanced canvas viewer component</span>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
+            <EnhancedAICanvasViewer />
           </TabsContent>
 
           <TabsContent value="anomaly-detection" className="space-y-6">
