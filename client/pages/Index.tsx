@@ -1338,7 +1338,7 @@ function Index() {
                 />
                 <div className="absolute top-3 left-3">
                   <Badge className="bg-green-500 text-white text-sm">
-                    ✨ Just Added
+                    �� Just Added
                   </Badge>
                 </div>
               </div>
@@ -3299,6 +3299,7 @@ function Index() {
               <p>• Canvas tools → <Link to="/canvas-control" className="text-blue-300 hover:underline">Canvas Control</Link></p>
               <p>• AI alerts → <Link to="/ai-notifications" className="text-blue-300 hover:underline">AI Notifications</Link></p>
               <p>• Popups → <Link to="/popups-modals" className="text-blue-300 hover:underline">Popups & Modals</Link></p>
+              <p>• AI Model → <Link to="/quantumpass-model" className="text-yellow-300 hover:underline">QuantumPass AI</Link></p>
             </div>
           </CardContent>
         </Card>
