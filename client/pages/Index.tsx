@@ -3287,6 +3287,9 @@ function Index() {
         </div>
       )}
 
+      {/* AI Control Panel */}
+      <AIControlPanel />
+
       {/* Back to Top Component */}
       <BackToTop />
       <AIChat position="bottom-right" />
