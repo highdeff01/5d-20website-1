@@ -1714,6 +1714,38 @@ export class InteractiveAIVisualization {
     console.log(`🎮 Started dragging AI: ${entityId}`);
   }
 
+  private findSnapTargets(entityId: string): Position3D[] {
+    const snapTargets: Position3D[] = [];
+    const currentEntity = this.state.ai_entities.get(entityId);
+
+    if (!currentEntity) return snapTargets;
+
+    // Add snap targets for other AI entities within range
+    this.state.ai_entities.forEach((entity, id) => {
+      if (id !== entityId && entity.drag_handle?.snap_enabled) {
+        const distance = Math.sqrt(
+          Math.pow(entity.position_3d.x - currentEntity.position_3d.x, 2) +
+          Math.pow(entity.position_3d.y - currentEntity.position_3d.y, 2)
+        );
+
+        // Only include entities within snap range (100 pixels)
+        if (distance <= 100) {
+          snapTargets.push(entity.position_3d);
+        }
+      }
+    });
+
+    // Add grid snap points if enabled
+    if (currentEntity.drag_handle?.grid_snap) {
+      const gridSize = 50;
+      const nearX = Math.round(currentEntity.position_3d.x / gridSize) * gridSize;
+      const nearY = Math.round(currentEntity.position_3d.y / gridSize) * gridSize;
+      snapTargets.push({ x: nearX, y: nearY, z: currentEntity.position_3d.z });
+    }
+
+    return snapTargets;
+  }
+
   private updateDragOperation(currentPosition: Position3D): void {
     if (!this.dragState.target) return;
 

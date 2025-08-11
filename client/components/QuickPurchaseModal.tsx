@@ -176,11 +176,11 @@ const QuickPurchaseModal: React.FC<QuickPurchaseModalProps> = ({
               <h4 className="font-medium text-gray-800 mb-2">Seller</h4>
               <div className="flex items-center space-x-2">
                 <div className="w-8 h-8 bg-purple-500 rounded-full flex items-center justify-center text-white text-sm font-bold">
-                  {product.sellerName.charAt(0).toUpperCase()}
+                  {product.sellerName?.charAt(0)?.toUpperCase() || 'S'}
                 </div>
                 <div>
                   <p className="font-medium text-gray-800">
-                    {product.sellerName}
+                    {product.sellerName || 'Unknown Seller'}
                   </p>
                   <div className="flex items-center space-x-1 text-xs text-gray-500">
                     <Star className="w-3 h-3 fill-yellow-400 text-yellow-400" />
