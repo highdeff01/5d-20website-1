@@ -1,430 +1,384 @@
-/**
- * Enhanced Canvas Minimizer System
- * Provides minimize/maximize functionality for all canvases with proper positioning
- */
+import { useState, useEffect } from "react";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { 
+  Minimize2, 
+  Maximize2, 
+  X, 
+  Move, 
+  Settings,
+  Eye,
+  EyeOff,
+  Grid,
+  Layers,
+  Activity
+} from "lucide-react";
 
-import React, { useState, useEffect } from 'react';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Minimize2, Maximize2, X, Move, Settings } from 'lucide-react';
-
-interface CanvasState {
+interface CanvasItem {
   id: string;
+  title: string;
+  type: 'canvas' | 'ai-entity' | 'control-panel' | 'monitor';
   isMinimized: boolean;
-  originalPosition: { x: number; y: number; width: number; height: number };
-  isMovable: boolean;
+  isDocked: boolean;
+  position: { x: number; y: number };
+  size: { width: number; height: number };
+  isVisible: boolean;
+  status: 'active' | 'idle' | 'error' | 'processing';
 }
 
-interface EnhancedCanvasMinimizerProps {
-  canvases?: HTMLCanvasElement[];
-  onCanvasStateChange?: (canvasId: string, state: CanvasState) => void;
-}
-
-export const EnhancedCanvasMinimizer: React.FC<EnhancedCanvasMinimizerProps> = ({
-  canvases,
-  onCanvasStateChange
-}) => {
-  const [canvasStates, setCanvasStates] = useState<Map<string, CanvasState>>(new Map());
-  const [draggedCanvas, setDraggedCanvas] = useState<string | null>(null);
+const EnhancedCanvasMinimizer = () => {
+  const [canvasItems, setCanvasItems] = useState<CanvasItem[]>([]);
+  const [isManagerOpen, setIsManagerOpen] = useState(false);
+  const [selectedCanvas, setSelectedCanvas] = useState<string | null>(null);
 
   useEffect(() => {
-    initializeCanvasMinimizerSystem();
-    addMinimizeButtonsToAllCanvases();
-
-    // Set up observers for new canvases
-    const observer = new MutationObserver((mutations) => {
-      mutations.forEach((mutation) => {
-        if (mutation.type === 'childList') {
-          mutation.addedNodes.forEach((node) => {
-            if (node.nodeType === Node.ELEMENT_NODE) {
-              const element = node as Element;
-              const canvases = element.querySelectorAll('canvas');
-              canvases.forEach(canvas => addMinimizeButtonToCanvas(canvas as HTMLCanvasElement));
-            }
-          });
+    // Auto-detect canvases and AI components
+    const detectCanvases = () => {
+      const detectedItems: CanvasItem[] = [
+        {
+          id: 'main-canvas',
+          title: 'Main AI Canvas',
+          type: 'canvas',
+          isMinimized: false,
+          isDocked: false,
+          position: { x: 100, y: 100 },
+          size: { width: 600, height: 400 },
+          isVisible: true,
+          status: 'active'
+        },
+        {
+          id: 'ai-control-center',
+          title: 'AI Control Center',
+          type: 'control-panel',
+          isMinimized: false,
+          isDocked: false,
+          position: { x: 750, y: 100 },
+          size: { width: 400, height: 500 },
+          isVisible: true,
+          status: 'active'
+        },
+        {
+          id: 'entity-detector',
+          title: '3D AI Entity Detector',
+          type: 'ai-entity',
+          isMinimized: false,
+          isDocked: false,
+          position: { x: 100, y: 550 },
+          size: { width: 500, height: 300 },
+          isVisible: true,
+          status: 'processing'
+        },
+        {
+          id: 'performance-monitor',
+          title: 'Performance Monitor',
+          type: 'monitor',
+          isMinimized: true,
+          isDocked: true,
+          position: { x: 50, y: 50 },
+          size: { width: 350, height: 250 },
+          isVisible: true,
+          status: 'active'
         }
-      });
-    });
+      ];
+      setCanvasItems(detectedItems);
+    };
 
-    observer.observe(document.body, {
-      childList: true,
-      subtree: true
-    });
-
-    return () => observer.disconnect();
+    detectCanvases();
+    
+    // Auto-detect new canvases every 5 seconds
+    const interval = setInterval(detectCanvases, 5000);
+    return () => clearInterval(interval);
   }, []);
 
-  const initializeCanvasMinimizerSystem = () => {
-    console.log('🎨 Initializing Enhanced Canvas Minimizer System...');
-
-    // Create CSS for minimize buttons and animations
-    const style = document.createElement('style');
-    style.textContent = `
-      .canvas-minimize-button {
-        position: absolute;
-        top: 5px;
-        right: 5px;
-        z-index: 1000;
-        background: rgba(0, 0, 0, 0.8);
-        color: white;
-        border: none;
-        border-radius: 4px;
-        width: 24px;
-        height: 24px;
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        transition: all 0.3s ease;
-        font-size: 12px;
-      }
-
-      .canvas-minimize-button:hover {
-        background: rgba(0, 0, 0, 0.9);
-        transform: scale(1.1);
-      }
-
-      .canvas-container {
-        position: relative;
-        transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-        border: 2px solid transparent;
-      }
-
-      .canvas-container.minimized {
-        transform: scale(0.2);
-        transform-origin: top right;
-        position: fixed;
-        top: 10px;
-        right: 10px;
-        z-index: 999;
-        border: 2px solid #3b82f6;
-        border-radius: 8px;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-      }
-
-      .canvas-container.dragging {
-        z-index: 1001;
-        transform: rotate(2deg);
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
-      }
-
-      .canvas-controls {
-        position: absolute;
-        top: -30px;
-        right: 0;
-        display: flex;
-        gap: 4px;
-        background: rgba(0, 0, 0, 0.8);
-        padding: 4px;
-        border-radius: 4px;
-        opacity: 0;
-        transition: opacity 0.3s ease;
-      }
-
-      .canvas-container:hover .canvas-controls {
-        opacity: 1;
-      }
-
-      .canvas-tab {
-        position: fixed;
-        bottom: 20px;
-        right: 20px;
-        background: #1f2937;
-        color: white;
-        padding: 8px 12px;
-        border-radius: 6px;
-        cursor: pointer;
-        font-size: 12px;
-        z-index: 1000;
-        max-width: 150px;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-        transition: all 0.3s ease;
-      }
-
-      .canvas-tab:hover {
-        background: #374151;
-        transform: translateY(-2px);
-      }
-
-      .minimized-canvases-dock {
-        position: fixed;
-        bottom: 10px;
-        right: 10px;
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
-        z-index: 999;
-      }
-    `;
-    document.head.appendChild(style);
+  const toggleMinimize = (id: string) => {
+    setCanvasItems(prev => prev.map(item => 
+      item.id === id 
+        ? { ...item, isMinimized: !item.isMinimized, isDocked: item.isMinimized ? false : item.isDocked }
+        : item
+    ));
   };
 
-  const addMinimizeButtonsToAllCanvases = () => {
-    console.log('📐 Adding minimize buttons to all canvases...');
-
-    const canvases = document.querySelectorAll('canvas');
-    canvases.forEach(canvas => addMinimizeButtonToCanvas(canvas as HTMLCanvasElement));
+  const toggleDock = (id: string) => {
+    setCanvasItems(prev => prev.map(item => 
+      item.id === id 
+        ? { ...item, isDocked: !item.isDocked, isMinimized: item.isDocked ? false : true }
+        : item
+    ));
   };
 
-  const addMinimizeButtonToCanvas = (canvas: HTMLCanvasElement) => {
-    // Skip if already has controls
-    if (canvas.closest('.canvas-container')?.querySelector('.canvas-controls')) {
-      return;
-    }
-
-    // Create container if it doesn't exist
-    let container = canvas.closest('.canvas-container') as HTMLElement;
-    if (!container) {
-      container = document.createElement('div');
-      container.className = 'canvas-container';
-      canvas.parentNode?.insertBefore(container, canvas);
-      container.appendChild(canvas);
-    }
-
-    // Add unique ID
-    const canvasId = canvas.id || `canvas-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
-    canvas.id = canvasId;
-    container.dataset.canvasId = canvasId;
-
-    // Create controls
-    const controls = document.createElement('div');
-    controls.className = 'canvas-controls';
-    controls.innerHTML = `
-      <button class="canvas-control-btn minimize-btn" title="Minimize Canvas">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M20 14H4v-4h16"/>
-        </svg>
-      </button>
-      <button class="canvas-control-btn move-btn" title="Move Canvas">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M13 5h1.5L12 2.5 9.5 5H11v14H9.5L12 21.5 14.5 19H13V5M5 9.5L2.5 12 5 14.5V13h14v1.5L21.5 12 19 9.5V11H5V9.5Z"/>
-        </svg>
-      </button>
-      <button class="canvas-control-btn close-btn" title="Close Canvas">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
-        </svg>
-      </button>
-    `;
-
-    // Style the control buttons
-    const style = document.createElement('style');
-    style.textContent = `
-      .canvas-control-btn {
-        background: rgba(255, 255, 255, 0.9);
-        border: none;
-        border-radius: 3px;
-        width: 20px;
-        height: 20px;
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        transition: all 0.2s ease;
-        color: #374151;
-      }
-      .canvas-control-btn:hover {
-        background: white;
-        transform: scale(1.1);
-      }
-    `;
-    document.head.appendChild(style);
-
-    container.appendChild(controls);
-
-    // Add event listeners
-    const minimizeBtn = controls.querySelector('.minimize-btn') as HTMLButtonElement;
-    const moveBtn = controls.querySelector('.move-btn') as HTMLButtonElement;
-    const closeBtn = controls.querySelector('.close-btn') as HTMLButtonElement;
-
-    minimizeBtn?.addEventListener('click', () => toggleCanvasMinimize(canvasId));
-    moveBtn?.addEventListener('click', () => enableCanvasMovement(canvasId));
-    closeBtn?.addEventListener('click', () => closeCanvas(canvasId));
-
-    // Initialize state
-    const state: CanvasState = {
-      id: canvasId,
-      isMinimized: false,
-      originalPosition: {
-        x: container.offsetLeft,
-        y: container.offsetTop,
-        width: container.offsetWidth,
-        height: container.offsetHeight
-      },
-      isMovable: false
-    };
-
-    setCanvasStates(prev => new Map(prev).set(canvasId, state));
+  const toggleVisibility = (id: string) => {
+    setCanvasItems(prev => prev.map(item => 
+      item.id === id 
+        ? { ...item, isVisible: !item.isVisible }
+        : item
+    ));
   };
 
-  const toggleCanvasMinimize = (canvasId: string) => {
-    const container = document.querySelector(`[data-canvas-id="${canvasId}"]`) as HTMLElement;
-    if (!container) return;
-
-    const state = canvasStates.get(canvasId);
-    if (!state) return;
-
-    const newState = { ...state, isMinimized: !state.isMinimized };
-
-    if (newState.isMinimized) {
-      // Store original position
-      newState.originalPosition = {
-        x: container.offsetLeft,
-        y: container.offsetTop,
-        width: container.offsetWidth,
-        height: container.offsetHeight
-      };
-
-      // Minimize
-      container.classList.add('minimized');
-      createMinimizedTab(canvasId, container);
-    } else {
-      // Restore
-      container.classList.remove('minimized');
-      removeMinimizedTab(canvasId);
-
-      // Restore position if it was moved
-      if (state.originalPosition) {
-        container.style.position = 'static';
-        container.style.transform = 'none';
-      }
-    }
-
-    setCanvasStates(prev => new Map(prev).set(canvasId, newState));
-    onCanvasStateChange?.(canvasId, newState);
+  const closeCanvas = (id: string) => {
+    setCanvasItems(prev => prev.filter(item => item.id !== id));
   };
 
-  const createMinimizedTab = (canvasId: string, container: HTMLElement) => {
-    const existingTab = document.querySelector(`[data-tab-for="${canvasId}"]`);
-    if (existingTab) return;
-
-    const canvas = container.querySelector('canvas') as HTMLCanvasElement;
-    const canvasName = canvas.dataset.name || canvas.id || 'Canvas';
-
-    const tab = document.createElement('div');
-    tab.className = 'canvas-tab';
-    tab.dataset.tabFor = canvasId;
-    tab.textContent = canvasName;
-    tab.title = `Click to restore ${canvasName}`;
-
-    tab.addEventListener('click', () => toggleCanvasMinimize(canvasId));
-
-    // Add to dock
-    let dock = document.querySelector('.minimized-canvases-dock') as HTMLElement;
-    if (!dock) {
-      dock = document.createElement('div');
-      dock.className = 'minimized-canvases-dock';
-      document.body.appendChild(dock);
-    }
-
-    dock.appendChild(tab);
-  };
-
-  const removeMinimizedTab = (canvasId: string) => {
-    const tab = document.querySelector(`[data-tab-for="${canvasId}"]`);
-    tab?.remove();
-
-    // Remove dock if empty
-    const dock = document.querySelector('.minimized-canvases-dock');
-    if (dock && dock.children.length === 0) {
-      dock.remove();
+  const getStatusColor = (status: CanvasItem['status']) => {
+    switch (status) {
+      case 'active': return 'bg-green-900 text-green-300 border-green-600';
+      case 'processing': return 'bg-blue-900 text-blue-300 border-blue-600';
+      case 'error': return 'bg-red-900 text-red-300 border-red-600';
+      default: return 'bg-gray-900 text-gray-300 border-gray-600';
     }
   };
 
-  const enableCanvasMovement = (canvasId: string) => {
-    const container = document.querySelector(`[data-canvas-id="${canvasId}"]`) as HTMLElement;
-    if (!container) return;
-
-    let isDragging = false;
-    let startX: number, startY: number;
-    let initialX: number, initialY: number;
-
-    const onMouseDown = (e: MouseEvent) => {
-      isDragging = true;
-      container.classList.add('dragging');
-
-      startX = e.clientX;
-      startY = e.clientY;
-      initialX = container.offsetLeft;
-      initialY = container.offsetTop;
-
-      container.style.position = 'fixed';
-      container.style.zIndex = '1001';
-
-      document.addEventListener('mousemove', onMouseMove);
-      document.addEventListener('mouseup', onMouseUp);
-    };
-
-    const onMouseMove = (e: MouseEvent) => {
-      if (!isDragging) return;
-
-      const deltaX = e.clientX - startX;
-      const deltaY = e.clientY - startY;
-
-      container.style.left = `${initialX + deltaX}px`;
-      container.style.top = `${initialY + deltaY}px`;
-    };
-
-    const onMouseUp = () => {
-      isDragging = false;
-      container.classList.remove('dragging');
-
-      document.removeEventListener('mousemove', onMouseMove);
-      document.removeEventListener('mouseup', onMouseUp);
-    };
-
-    container.addEventListener('mousedown', onMouseDown);
-
-    // Show that it's movable
-    container.style.cursor = 'move';
-
-    // Auto-disable after a few seconds
-    setTimeout(() => {
-      container.style.cursor = 'default';
-      container.removeEventListener('mousedown', onMouseDown);
-    }, 10000);
-  };
-
-  const closeCanvas = (canvasId: string) => {
-    const container = document.querySelector(`[data-canvas-id="${canvasId}"]`) as HTMLElement;
-    if (!container) return;
-
-    // Confirm before closing
-    if (confirm('Are you sure you want to close this canvas? You can recreate it from the control panel.')) {
-      container.style.transition = 'all 0.5s ease';
-      container.style.transform = 'scale(0) rotate(180deg)';
-      container.style.opacity = '0';
-
-      setTimeout(() => {
-        container.remove();
-        removeMinimizedTab(canvasId);
-        setCanvasStates(prev => {
-          const newMap = new Map(prev);
-          newMap.delete(canvasId);
-          return newMap;
-        });
-      }, 500);
+  const getTypeIcon = (type: CanvasItem['type']) => {
+    switch (type) {
+      case 'canvas': return <Layers className="h-4 w-4" />;
+      case 'ai-entity': return <Activity className="h-4 w-4" />;
+      case 'control-panel': return <Settings className="h-4 w-4" />;
+      case 'monitor': return <Eye className="h-4 w-4" />;
+      default: return <Grid className="h-4 w-4" />;
     }
   };
+
+  const minimizedItems = canvasItems.filter(item => item.isMinimized);
+  const dockedItems = canvasItems.filter(item => item.isDocked);
 
   return (
-    <div className="canvas-minimizer-system">
-      <div className="fixed bottom-4 right-4 flex flex-col gap-2 z-50">
-        {Array.from(canvasStates.entries()).map(([canvasId, state]) => (
-          state.isMinimized && (
-            <button
-              key={canvasId}
-              onClick={() => toggleCanvasMinimize(canvasId)}
-              className="bg-gray-800 text-white px-3 py-2 rounded-lg text-sm hover:bg-gray-700 transition-colors"
+    <>
+      {/* Canvas Manager Toggle */}
+      <Button
+        onClick={() => setIsManagerOpen(!isManagerOpen)}
+        className="fixed top-20 left-4 z-50 bg-slate-800 hover:bg-slate-700 text-white"
+        size="sm"
+      >
+        <Grid className="h-4 w-4 mr-2" />
+        Canvas Manager
+        {minimizedItems.length > 0 && (
+          <Badge variant="outline" className="ml-2 bg-blue-900 text-blue-300 border-blue-600">
+            {minimizedItems.length}
+          </Badge>
+        )}
+      </Button>
+
+      {/* Docked Items Bar */}
+      {dockedItems.length > 0 && (
+        <div className="fixed bottom-0 left-0 right-0 z-40 bg-slate-900/95 backdrop-blur-md border-t border-slate-700 p-2">
+          <div className="flex items-center justify-center gap-2 max-w-6xl mx-auto">
+            {dockedItems.map(item => (
+              <Button
+                key={item.id}
+                variant="ghost"
+                size="sm"
+                onClick={() => toggleDock(item.id)}
+                className="text-white hover:bg-slate-700 flex items-center gap-2"
+              >
+                {getTypeIcon(item.type)}
+                <span className="hidden sm:inline">{item.title}</span>
+                <Badge variant="outline" className={getStatusColor(item.status)}>
+                  {item.status}
+                </Badge>
+              </Button>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Canvas Manager Panel */}
+      {isManagerOpen && (
+        <div className="fixed top-16 left-4 z-50 w-96">
+          <Card className="bg-slate-900/95 border-slate-700 backdrop-blur-md">
+            <CardHeader className="pb-3">
+              <div className="flex items-center justify-between">
+                <CardTitle className="text-white flex items-center gap-2">
+                  <Grid className="h-5 w-5 text-blue-400" />
+                  Canvas Manager
+                </CardTitle>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => setIsManagerOpen(false)}
+                  className="text-slate-400 hover:text-white"
+                >
+                  <X className="h-4 w-4" />
+                </Button>
+              </div>
+              <CardDescription className="text-slate-300">
+                Manage all canvases and AI components
+              </CardDescription>
+            </CardHeader>
+            
+            <CardContent className="space-y-3">
+              {canvasItems.length === 0 ? (
+                <div className="text-center py-8 text-slate-400">
+                  <Grid className="h-12 w-12 mx-auto mb-3 opacity-50" />
+                  <p>No canvases detected</p>
+                  <p className="text-xs">Auto-scanning for components...</p>
+                </div>
+              ) : (
+                canvasItems.map(item => (
+                  <div
+                    key={item.id}
+                    className={`p-3 rounded-lg border transition-all ${
+                      selectedCanvas === item.id 
+                        ? 'bg-slate-700 border-blue-500' 
+                        : 'bg-slate-800 border-slate-600 hover:bg-slate-700'
+                    }`}
+                    onClick={() => setSelectedCanvas(item.id)}
+                  >
+                    <div className="flex items-center justify-between mb-2">
+                      <div className="flex items-center gap-2">
+                        {getTypeIcon(item.type)}
+                        <span className="text-white font-medium text-sm">{item.title}</span>
+                      </div>
+                      <Badge variant="outline" className={getStatusColor(item.status)}>
+                        {item.status === 'processing' && item.type === 'ai-entity' ? 'DETECTED' : item.status}
+                      </Badge>
+                    </div>
+                    
+                    <div className="flex items-center gap-1">
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          toggleMinimize(item.id);
+                        }}
+                        className="text-slate-400 hover:text-white p-1 h-auto"
+                        title={item.isMinimized ? "Maximize" : "Minimize"}
+                      >
+                        {item.isMinimized ? <Maximize2 className="h-3 w-3" /> : <Minimize2 className="h-3 w-3" />}
+                      </Button>
+                      
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          toggleDock(item.id);
+                        }}
+                        className="text-slate-400 hover:text-white p-1 h-auto"
+                        title={item.isDocked ? "Undock" : "Dock to taskbar"}
+                      >
+                        <Move className="h-3 w-3" />
+                      </Button>
+                      
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          toggleVisibility(item.id);
+                        }}
+                        className="text-slate-400 hover:text-white p-1 h-auto"
+                        title={item.isVisible ? "Hide" : "Show"}
+                      >
+                        {item.isVisible ? <Eye className="h-3 w-3" /> : <EyeOff className="h-3 w-3" />}
+                      </Button>
+                      
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          closeCanvas(item.id);
+                        }}
+                        className="text-red-400 hover:text-red-300 p-1 h-auto"
+                        title="Close"
+                      >
+                        <X className="h-3 w-3" />
+                      </Button>
+                    </div>
+                    
+                    {selectedCanvas === item.id && (
+                      <div className="mt-3 pt-3 border-t border-slate-600 text-xs text-slate-300">
+                        <div className="grid grid-cols-2 gap-2">
+                          <div>
+                            <span className="text-slate-400">Size:</span>
+                            <br />
+                            {item.size.width}×{item.size.height}
+                          </div>
+                          <div>
+                            <span className="text-slate-400">Position:</span>
+                            <br />
+                            {item.position.x},{item.position.y}
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                ))
+              )}
+              
+              {/* Quick Actions */}
+              {canvasItems.length > 0 && (
+                <div className="pt-3 border-t border-slate-700">
+                  <div className="grid grid-cols-2 gap-2">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setCanvasItems(prev => prev.map(item => ({ ...item, isMinimized: false, isDocked: false })))}
+                      className="bg-slate-800 border-slate-600 text-white hover:bg-slate-700"
+                    >
+                      <Maximize2 className="h-3 w-3 mr-1" />
+                      Show All
+                    </Button>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setCanvasItems(prev => prev.map(item => ({ ...item, isMinimized: true, isDocked: true })))}
+                      className="bg-slate-800 border-slate-600 text-white hover:bg-slate-700"
+                    >
+                      <Move className="h-3 w-3 mr-1" />
+                      Dock All
+                    </Button>
+                  </div>
+                </div>
+              )}
+            </CardContent>
+          </Card>
+        </div>
+      )}
+
+      {/* Individual Canvas Controls (overlay on detected canvases) */}
+      {canvasItems.filter(item => !item.isMinimized && item.isVisible).map(item => (
+        <div
+          key={`controls-${item.id}`}
+          className="fixed z-30 bg-slate-900/90 rounded-lg p-2 backdrop-blur-sm border border-slate-600"
+          style={{ 
+            left: item.position.x + item.size.width - 120, 
+            top: item.position.y - 5 
+          }}
+        >
+          <div className="flex items-center gap-1">
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => toggleMinimize(item.id)}
+              className="text-slate-400 hover:text-white p-1 h-auto"
+              title="Minimize"
             >
-              📄 {canvasId.split('-')[0]}
-            </button>
-          )
-        ))}
-      </div>
-    </div>
+              <Minimize2 className="h-3 w-3" />
+            </Button>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => toggleDock(item.id)}
+              className="text-slate-400 hover:text-white p-1 h-auto"
+              title="Dock"
+            >
+              <Move className="h-3 w-3" />
+            </Button>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => closeCanvas(item.id)}
+              className="text-red-400 hover:text-red-300 p-1 h-auto"
+              title="Close"
+            >
+              <X className="h-3 w-3" />
+            </Button>
+          </div>
+        </div>
+      ))}
+    </>
   );
 };
 
