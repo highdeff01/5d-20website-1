@@ -2252,7 +2252,7 @@ function Index() {
                 <div className="relative">
                   <div className="w-full h-64 bg-gradient-to-br from-green-500 to-emerald-600 flex items-center justify-center">
                     <div className="text-center text-white">
-                      <div className="text-6xl mb-4">����</div>
+                      <div className="text-6xl mb-4">💼</div>
                       <h3 className="text-2xl font-bold">Start Selling</h3>
                       <p className="text-sm opacity-90">Join our marketplace</p>
                     </div>
@@ -3274,30 +3274,7 @@ function Index() {
         </div>
       )}
 
-      {/* AI Auto-Fix Control System */}
-      <RealAIAutoFixAlerts />
-
-      {/* Comprehensive AI Control Center */}
-      {currentUser?.isAdmin && (
-        <div className="fixed bottom-4 right-4 z-50 max-w-6xl">
-          <div className="bg-white rounded-lg shadow-2xl border-2 border-blue-300 max-h-[90vh] overflow-hidden">
-            <div className="bg-gradient-to-r from-blue-600 to-purple-600 text-white p-3">
-              <h3 className="font-bold text-sm">
-                🎮 Comprehensive AI Control Center
-              </h3>
-              <p className="text-xs opacity-90">
-                Full system control • Collections fix • 5D consciousness • Map
-                visualization • Concurrency modulation
-              </p>
-            </div>
-            <div className="h-[80vh] overflow-y-auto">
-              <ComprehensiveAIControlCenter />
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* AI Control Panel */}
+      {/* AI Control Panel - Quick Access Only */}
       <AIControlPanel />
 
       {/* Back to Top Component */}
