@@ -56,6 +56,7 @@ class QuantumPassAIService {
   private connectionStatus = 'connecting';
   private lastPingTime = 0;
   private onlineStatusCallbacks: Set<Function> = new Set();
+  private networkListeners: { handleOnline: () => void; handleOffline: () => void } | null = null;
 
   constructor() {
     this.config = {
@@ -217,46 +218,85 @@ class QuantumPassAIService {
     try {
       console.log('🚀 Initializing QuantumPass AI Service...');
 
-      // Test connection to AI endpoint
-      const testResponse = await this.testConnection();
-      if (!testResponse) {
+      // Test connection to AI endpoint with timeout
+      const testResponse = await Promise.race([
+        this.testConnection(),
+        new Promise<boolean>(resolve => setTimeout(() => resolve(false), 5000))
+      ]);
+
+      if (testResponse) {
+        console.log('✅ AI endpoint connection successful');
+        this.updateOnlineStatus(true);
+      } else {
         console.warn('⚠️ AI endpoint not available, running in offline mode');
+        this.updateOnlineStatus(false);
       }
 
-      // Start agent monitoring
+      // Start agent monitoring (works offline too)
       this.startAgentMonitoring();
 
       // Initialize conversation management
       this.loadConversationHistory();
 
+      // Start online status monitoring
+      this.setupOnlineStatusMonitoring();
+
       this.isInitialized = true;
-      console.log('✅ QuantumPass AI Service initialized successfully');
+      console.log('✅ QuantumPass AI Service initialized successfully (offline mode available)');
       return true;
     } catch (error) {
-      console.error('❌ Failed to initialize QuantumPass AI Service:', error);
-      return false;
+      console.error('❌ Error during AI Service initialization:', error);
+      // Still mark as initialized but in offline mode
+      this.isInitialized = true;
+      this.updateOnlineStatus(false);
+      return true; // Return true to allow offline functionality
     }
   }
 
   private async testConnection(): Promise<boolean> {
     try {
-      const response = await fetch(this.config.endpoint, {
-        method: 'POST',
+      // First try a simple health check endpoint
+      const healthEndpoint = this.config.endpoint.replace('/chat', '/health');
+
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 3000); // 3 second timeout
+
+      const response = await fetch(healthEndpoint, {
+        method: 'GET',
         headers: {
-          'Content-Type': 'application/json',
+          'Accept': 'application/json',
         },
-        body: JSON.stringify({
-          model: this.config.model,
-          messages: [{ role: 'user', content: 'test' }],
-          stream: false
-        }),
-        signal: AbortSignal.timeout(5000) // 5 second timeout for test
+        signal: controller.signal
       });
 
+      clearTimeout(timeoutId);
       return response.ok;
     } catch (error) {
-      console.warn('AI endpoint test failed:', error);
-      return false;
+      // If health endpoint fails, try a minimal chat request
+      try {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 3000);
+
+        const response = await fetch(this.config.endpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+          },
+          body: JSON.stringify({
+            model: this.config.model,
+            messages: [{ role: 'user', content: 'ping' }],
+            stream: false
+          }),
+          signal: controller.signal
+        });
+
+        clearTimeout(timeoutId);
+        return response.ok;
+      } catch (secondError) {
+        console.warn('AI endpoint connection failed:', secondError);
+        return false;
+      }
     }
   }
 
@@ -384,26 +424,71 @@ class QuantumPassAIService {
   }
 
   private generateFallbackResponse(content: string, files?: FileData[]): string {
-    const responses = [
-      "I understand your request and I'm processing it. As a QuantumPass AI model, I can help with various tasks including file analysis, system management, and problem-solving.",
-      "Thank you for your message. I'm analyzing the content and will provide assistance based on my advanced capabilities.",
-      "I've received your input and I'm working on providing you with comprehensive insights and solutions.",
-      "Your request is being processed by the QuantumPass AI system. I can assist with code generation, file analysis, and system optimization."
-    ];
+    const timestamp = new Date().toLocaleTimeString();
 
-    let response = responses[Math.floor(Math.random() * responses.length)];
+    // Enhanced offline responses based on content analysis
+    let response = `🤖 QuantumPass AI (Offline Mode - ${timestamp})\n\n`;
+
+    // Analyze content for specific keywords and provide relevant responses
+    const keywords = content.toLowerCase();
+
+    if (keywords.includes('error') || keywords.includes('debug') || keywords.includes('fix')) {
+      response += "🔧 **Error Analysis & Debugging**\n";
+      response += "I can help you debug and fix issues. While I'm currently offline, I can still provide general debugging strategies:\n\n";
+      response += "• Check console for error messages\n";
+      response += "• Verify network connectivity\n";
+      response += "• Review recent code changes\n";
+      response += "• Test in isolation to identify the source\n";
+      response += "• Check dependencies and imports\n\n";
+    }
+
+    if (keywords.includes('canvas') || keywords.includes('entity') || keywords.includes('anomaly')) {
+      response += "🎨 **Canvas & Entity Management**\n";
+      response += "For canvas-related operations:\n\n";
+      response += "• Use browser developer tools to inspect canvas rendering\n";
+      response += "• Monitor entity positions and velocities\n";
+      response += "• Check for anomaly detection patterns\n";
+      response += "• Verify canvas dimensions and scaling\n\n";
+    }
+
+    if (keywords.includes('test') || keywords.includes('performance') || keywords.includes('monitor')) {
+      response += "⚡ **Testing & Performance**\n";
+      response += "System monitoring recommendations:\n\n";
+      response += "• Monitor memory usage and CPU performance\n";
+      response += "• Run automated test suites\n";
+      response += "• Check network latency and response times\n";
+      response += "• Validate data integrity and consistency\n\n";
+    }
 
     if (files && files.length > 0) {
-      response += `\n\nI've detected ${files.length} uploaded file(s). I can analyze these files and provide insights about their content, structure, and potential optimizations.`;
+      response += `📁 **File Analysis (${files.length} file${files.length > 1 ? 's' : ''} detected)**\n`;
+      response += "While offline, I can still help you understand:\n\n";
+      files.forEach((file, index) => {
+        response += `${index + 1}. **${file.name}** (${file.type})\n`;
+        response += `   Size: ${(file.size / 1024).toFixed(1)} KB\n`;
+
+        // Basic file type analysis
+        if (file.type.startsWith('image/')) {
+          response += "   Type: Image file - can be analyzed for visual content\n";
+        } else if (file.type.includes('text') || file.type.includes('json')) {
+          response += "   Type: Text-based file - can be parsed for content analysis\n";
+        } else if (file.type.includes('pdf')) {
+          response += "   Type: PDF document - can be processed for text extraction\n";
+        }
+        response += "\n";
+      });
     }
 
-    if (content.toLowerCase().includes('fix') || content.toLowerCase().includes('error')) {
-      response += "\n\nI'm equipped with advanced error detection and fixing capabilities. I can analyze your system, identify issues, and propose solutions.";
-    }
+    // General offline capabilities
+    response += "🌐 **Current Status: Offline Mode**\n";
+    response += "Available offline capabilities:\n";
+    response += "• Local data processing and analysis\n";
+    response += "• Browser-based computations\n";
+    response += "• Client-side debugging assistance\n";
+    response += "• Cached response patterns\n";
+    response += "• System health monitoring\n\n";
 
-    if (content.toLowerCase().includes('create') || content.toLowerCase().includes('generate')) {
-      response += "\n\nI can help create applications, generate code, and develop new features based on your requirements.";
-    }
+    response += "💡 **Tip**: The system will automatically reconnect when the AI service becomes available. Your conversation history is preserved locally.";
 
     return response;
   }
@@ -662,34 +747,67 @@ class QuantumPassAIService {
 
   // Online Status Monitoring
   private setupOnlineStatusMonitoring() {
-    // Initial connection test
-    this.testConnection().then(online => {
-      this.updateOnlineStatus(online);
-    });
+    // Don't run initial connection test here - already done in initialize()
 
-    // Periodic connectivity checks
+    // Periodic connectivity checks with error handling
     setInterval(async () => {
-      const online = await this.pingService();
-      this.updateOnlineStatus(online);
+      try {
+        const online = await this.pingService();
+        this.updateOnlineStatus(online);
+      } catch (error) {
+        console.warn('Ping service error:', error);
+        this.updateOnlineStatus(false);
+      }
     }, 30000); // Check every 30 seconds
 
     // Listen for network status changes
-    window.addEventListener('online', () => this.updateOnlineStatus(true));
-    window.addEventListener('offline', () => this.updateOnlineStatus(false));
+    const handleOnline = () => {
+      console.log('🌐 Network connection restored');
+      // Test actual AI service when network comes back
+      this.testConnection().then(online => {
+        this.updateOnlineStatus(online);
+      });
+    };
+
+    const handleOffline = () => {
+      console.log('🌐 Network connection lost');
+      this.updateOnlineStatus(false);
+    };
+
+    window.addEventListener('online', handleOnline);
+    window.addEventListener('offline', handleOffline);
+
+    // Store event listeners for cleanup
+    this.networkListeners = { handleOnline, handleOffline };
   }
 
   private async pingService(): Promise<boolean> {
     try {
       const startTime = Date.now();
-      const response = await fetch(this.config.endpoint.replace('/chat', '/health'), {
+      const healthEndpoint = this.config.endpoint.replace('/chat', '/health');
+
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 2000); // 2 second timeout for ping
+
+      const response = await fetch(healthEndpoint, {
         method: 'GET',
-        signal: AbortSignal.timeout(5000)
+        headers: {
+          'Accept': 'application/json',
+        },
+        signal: controller.signal
       });
 
+      clearTimeout(timeoutId);
       this.lastPingTime = Date.now() - startTime;
       return response.ok;
     } catch (error) {
+      // If ping fails, set offline and log the reason
       this.lastPingTime = -1;
+      if (error.name === 'AbortError') {
+        console.log('🌐 AI ping timeout - service may be slow or unreachable');
+      } else {
+        console.log('🌐 AI ping failed - service appears offline');
+      }
       return false;
     }
   }
