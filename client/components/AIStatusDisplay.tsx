@@ -3,12 +3,12 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
-import { 
-  Wifi, 
-  WifiOff, 
-  RefreshCw, 
-  AlertTriangle, 
-  CheckCircle, 
+import {
+  Wifi,
+  WifiOff,
+  RefreshCw,
+  AlertTriangle,
+  CheckCircle,
   Clock,
   Brain,
   Activity,
@@ -35,10 +35,10 @@ interface AIServiceStatus {
   isInitialized: boolean;
 }
 
-const AIStatusDisplay: React.FC<AIStatusDisplayProps> = ({ 
-  showDetails = false, 
+const AIStatusDisplay: React.FC<AIStatusDisplayProps> = ({
+  showDetails = false,
   compact = false,
-  onStatusChange 
+  onStatusChange
 }) => {
   const [aiService] = useState(() => QuantumPassAIService.getInstance());
   const [confidenceScoring] = useState(() => AIConfidenceScoring.getInstance());
@@ -60,28 +60,30 @@ const AIStatusDisplay: React.FC<AIStatusDisplayProps> = ({
         const onlineStatus = aiService.getOnlineStatus();
         const confidenceMetrics = aiService.getConfidenceMetrics();
         const selfFixingStatus = aiService.getSelfFixingStatus();
-        
+
         const newStatus: AIServiceStatus = {
-          isOnline: onlineStatus.isOnline,
-          status: onlineStatus.status,
-          lastPing: onlineStatus.lastPing,
-          confidence: confidenceMetrics.average,
+          isOnline: onlineStatus?.isOnline ?? false,
+          status: onlineStatus?.status ?? 'unknown',
+          lastPing: onlineStatus?.lastPing ?? -1,
+          confidence: confidenceMetrics?.average ?? 0,
           selfFixingActive: selfFixingSystem.isLoopModeRunning(),
-          errorCount: selfFixingStatus.totalErrors || 0,
+          errorCount: selfFixingStatus?.totalErrors ?? 0,
           isInitialized: aiService.isReady()
         };
 
         setStatus(newStatus);
-        
+
         if (onStatusChange) {
           onStatusChange(newStatus);
         }
       } catch (error) {
         console.warn('Error updating AI status:', error);
+        const errorMessage = error instanceof Error ? error.message : 'Unknown error';
         setStatus(prev => ({
           ...prev,
-          lastError: error.message || 'Unknown error',
-          status: 'error'
+          lastError: errorMessage,
+          status: 'error',
+          isOnline: false
         }));
       }
     };
@@ -107,11 +109,11 @@ const AIStatusDisplay: React.FC<AIStatusDisplayProps> = ({
     try {
       // Force reinitialize AI service
       await aiService.initialize();
-      
+
       // Update status immediately
       const onlineStatus = aiService.getOnlineStatus();
       const confidenceMetrics = aiService.getConfidenceMetrics();
-      
+
       setStatus(prev => ({
         ...prev,
         isOnline: onlineStatus.isOnline,
@@ -135,19 +137,19 @@ const AIStatusDisplay: React.FC<AIStatusDisplayProps> = ({
     if (isRefreshing) {
       return <RefreshCw className="h-4 w-4 animate-spin" />;
     }
-    
+
     if (!status.isInitialized) {
       return <Clock className="h-4 w-4 text-yellow-500" />;
     }
-    
+
     if (status.isOnline) {
       return <Wifi className="h-4 w-4 text-green-500" />;
     }
-    
+
     if (status.lastError) {
       return <AlertTriangle className="h-4 w-4 text-red-500" />;
     }
-    
+
     return <WifiOff className="h-4 w-4 text-orange-500" />;
   };
 
@@ -240,7 +242,7 @@ const AIStatusDisplay: React.FC<AIStatusDisplayProps> = ({
             <Zap className="h-4 w-4 text-yellow-400" />
             <span className="text-sm">Self-Fixing</span>
           </div>
-          <Badge 
+          <Badge
             variant="outline"
             className={status.selfFixingActive
               ? "bg-green-900 text-green-300 border-green-600"
