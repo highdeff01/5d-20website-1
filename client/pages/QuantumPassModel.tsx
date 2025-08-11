@@ -6,12 +6,15 @@ import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Progress } from "@/components/ui/progress";
-import { 
-  Bot, 
-  Upload, 
-  MessageSquare, 
-  Settings, 
-  Activity, 
+import QuantumPassAIService from "@/services/QuantumPassAIService";
+import AIConfidenceScoring from "@/services/AIConfidenceScoring";
+import AISelfFixingSystem from "@/services/AISelfFixingSystem";
+import {
+  Bot,
+  Upload,
+  MessageSquare,
+  Settings,
+  Activity,
   Brain,
   Zap,
   Code,
@@ -104,23 +107,23 @@ const QuantumPassModel = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [uploadedFiles, setUploadedFiles] = useState<FileInfo[]>([]);
   const [uploadProgress, setUploadProgress] = useState(0);
-  
+
   // AI Agents state
   const [aiAgents, setAiAgents] = useState<AIAgent[]>([]);
   const [selectedAgent, setSelectedAgent] = useState<string | null>(null);
-  
+
   // Canvas state
   const [canvasEntities, setCanvasEntities] = useState<CanvasEntity[]>([]);
   const [artificialMass, setArtificialMass] = useState(0);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  
+
   // System state
   const [systemMetrics, setSystemMetrics] = useState<SystemMetrics>({
-    cpu: 0, memory: 0, storage: 0, network: 0, 
+    cpu: 0, memory: 0, storage: 0, network: 0,
     activeProcesses: 0, errors: 0, uptime: 0
   });
   const [isSystemMonitoring, setIsSystemMonitoring] = useState(true);
-  
+
   // Settings state
   const [modelSettings, setModelSettings] = useState({
     endpoint: 'https://ai.quantumpass.io/ollama/api/chat',
@@ -243,7 +246,7 @@ const QuantumPassModel = () => {
 
     const animate = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      
+
       // Draw background grid
       ctx.strokeStyle = '#1e293b';
       ctx.lineWidth = 1;
@@ -264,7 +267,7 @@ const QuantumPassModel = () => {
       canvasEntities.forEach(entity => {
         ctx.beginPath();
         ctx.arc(entity.position.x, entity.position.y, Math.sqrt(entity.mass), 0, 2 * Math.PI);
-        ctx.fillStyle = entity.status === 'active' ? '#3b82f6' : 
+        ctx.fillStyle = entity.status === 'active' ? '#3b82f6' :
                        entity.status === 'processing' ? '#f59e0b' : '#6b7280';
         ctx.fill();
         ctx.strokeStyle = '#ffffff';
@@ -275,7 +278,7 @@ const QuantumPassModel = () => {
         ctx.font = '12px Arial';
         ctx.textAlign = 'center';
         ctx.fillText(entity.name, entity.position.x, entity.position.y - 20);
-        
+
         // Draw mass value
         ctx.fillText(`M: ${entity.mass}`, entity.position.x, entity.position.y + 25);
       });
@@ -327,10 +330,10 @@ const QuantumPassModel = () => {
         }
 
         // Generate hash
-        const buffer = typeof fileInfo.content === 'string' 
+        const buffer = typeof fileInfo.content === 'string'
           ? new TextEncoder().encode(fileInfo.content)
           : new Uint8Array(fileInfo.content as ArrayBuffer);
-        
+
         const hashBuffer = await crypto.subtle.digest('SHA-256', buffer);
         fileInfo.hash = Array.from(new Uint8Array(hashBuffer))
           .map(b => b.toString(16).padStart(2, '0'))
@@ -347,8 +350,8 @@ const QuantumPassModel = () => {
     setUploadProgress(0);
 
     // Notify analyzer agent
-    setAiAgents(prev => prev.map(agent => 
-      agent.type === 'analyzer' 
+    setAiAgents(prev => prev.map(agent =>
+      agent.type === 'analyzer'
         ? { ...agent, status: 'working', task: `Processing ${newFiles.length} new files` }
         : agent
     ));
@@ -392,9 +395,9 @@ const QuantumPassModel = () => {
       id: `entity-${Date.now()}`,
       name: `Agent ${canvasEntities.length + 1}`,
       mass: 50 + Math.random() * 50,
-      position: { 
-        x: 100 + Math.random() * 600, 
-        y: 100 + Math.random() * 400 
+      position: {
+        x: 100 + Math.random() * 600,
+        y: 100 + Math.random() * 400
       },
       velocity: { x: 0, y: 0 },
       connections: [],
@@ -482,15 +485,15 @@ const QuantumPassModel = () => {
                       Chat with the AI model, upload files, and get comprehensive responses
                     </CardDescription>
                   </CardHeader>
-                  
+
                   <CardContent className="flex-1 flex flex-col">
                     {/* Messages */}
                     <div className="flex-1 overflow-y-auto space-y-4 mb-4 max-h-96">
                       {messages.map(message => (
                         <div key={message.id} className={`flex ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}>
                           <div className={`max-w-[80%] p-3 rounded-lg ${
-                            message.role === 'user' 
-                              ? 'bg-blue-600 text-white' 
+                            message.role === 'user'
+                              ? 'bg-blue-600 text-white'
                               : 'bg-slate-700 text-slate-100'
                           }`}>
                             <div className="text-sm font-medium mb-1">
@@ -505,7 +508,7 @@ const QuantumPassModel = () => {
                           </div>
                         </div>
                       ))}
-                      
+
                       {isLoading && (
                         <div className="flex justify-start">
                           <div className="bg-slate-700 text-slate-100 p-3 rounded-lg">
@@ -528,7 +531,7 @@ const QuantumPassModel = () => {
 
                     {/* File Upload Area */}
                     <div className="mb-4">
-                      <div 
+                      <div
                         className="border-2 border-dashed border-slate-600 rounded-lg p-4 text-center hover:border-blue-400 transition-colors"
                         onDrop={(e) => {
                           e.preventDefault();
@@ -576,8 +579,8 @@ const QuantumPassModel = () => {
                           }
                         }}
                       />
-                      <Button 
-                        onClick={sendMessage} 
+                      <Button
+                        onClick={sendMessage}
                         disabled={isLoading || (!inputMessage.trim() && uploadedFiles.length === 0)}
                         className="bg-blue-600 hover:bg-blue-700"
                       >
@@ -602,7 +605,7 @@ const QuantumPassModel = () => {
                       </div>
                       <Progress value={systemMetrics.cpu} className="h-2" />
                     </div>
-                    
+
                     <div className="space-y-2">
                       <div className="flex justify-between text-sm">
                         <span>Memory</span>
@@ -610,7 +613,7 @@ const QuantumPassModel = () => {
                       </div>
                       <Progress value={systemMetrics.memory} className="h-2" />
                     </div>
-                    
+
                     <div className="space-y-2">
                       <div className="flex justify-between text-sm">
                         <span>Storage</span>
@@ -618,7 +621,7 @@ const QuantumPassModel = () => {
                       </div>
                       <Progress value={systemMetrics.storage} className="h-2" />
                     </div>
-                    
+
                     <div className="text-xs text-slate-400 pt-2 border-t border-slate-600">
                       <div>Active Processes: {systemMetrics.activeProcesses}</div>
                       <div>Errors: {systemMetrics.errors}</div>
@@ -664,7 +667,7 @@ const QuantumPassModel = () => {
                       Autonomous AI agents working continuously in the background
                     </CardDescription>
                   </CardHeader>
-                  
+
                   <CardContent>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       {aiAgents.map(agent => (
@@ -679,28 +682,28 @@ const QuantumPassModel = () => {
                                 {agent.status}
                               </Badge>
                             </div>
-                            
+
                             <p className="text-sm text-slate-300 mb-3">{agent.task}</p>
-                            
+
                             <div className="text-xs text-slate-400 space-y-1">
                               <div>Tasks: {agent.performance.tasksCompleted}</div>
                               <div>Success: {agent.performance.successRate}%</div>
                               <div>Avg Time: {agent.performance.averageTime}ms</div>
                             </div>
-                            
+
                             <div className="flex gap-2 mt-3">
-                              <Button 
-                                size="sm" 
-                                variant="outline" 
+                              <Button
+                                size="sm"
+                                variant="outline"
                                 className="bg-slate-600 border-slate-500 text-xs"
                                 onClick={() => setSelectedAgent(agent.id)}
                               >
                                 <Eye className="h-3 w-3 mr-1" />
                                 Details
                               </Button>
-                              <Button 
-                                size="sm" 
-                                variant="outline" 
+                              <Button
+                                size="sm"
+                                variant="outline"
                                 className="bg-slate-600 border-slate-500 text-xs"
                               >
                                 <Settings className="h-3 w-3 mr-1" />
@@ -726,7 +729,7 @@ const QuantumPassModel = () => {
                       <Plus className="h-4 w-4 mr-2" />
                       Create New Agent
                     </Button>
-                    
+
                     <div className="space-y-2">
                       <Button variant="outline" className="w-full bg-slate-700 border-slate-600 text-sm">
                         <Play className="h-3 w-3 mr-2" />
@@ -741,7 +744,7 @@ const QuantumPassModel = () => {
                         Restart Agents
                       </Button>
                     </div>
-                    
+
                     {selectedAgent && (
                       <div className="pt-4 border-t border-slate-600">
                         <h4 className="font-medium mb-2">Selected Agent</h4>
@@ -782,7 +785,7 @@ const QuantumPassModel = () => {
                   Visual representation of AI entities and their interactions with mass detection
                 </CardDescription>
               </CardHeader>
-              
+
               <CardContent>
                 <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
                   <div className="lg:col-span-3">
@@ -793,7 +796,7 @@ const QuantumPassModel = () => {
                       className="border border-slate-600 rounded-lg bg-slate-900 w-full"
                     />
                   </div>
-                  
+
                   <div className="space-y-4">
                     <Card className="bg-slate-700 border-slate-600">
                       <CardContent className="p-4">
@@ -805,9 +808,9 @@ const QuantumPassModel = () => {
                         </div>
                       </CardContent>
                     </Card>
-                    
+
                     <div className="space-y-2">
-                      <Button 
+                      <Button
                         onClick={createNewEntity}
                         className="w-full bg-green-600 hover:bg-green-700"
                       >
@@ -840,7 +843,7 @@ const QuantumPassModel = () => {
                   Uploaded files with advanced processing capabilities
                 </CardDescription>
               </CardHeader>
-              
+
               <CardContent>
                 {uploadedFiles.length === 0 ? (
                   <div className="text-center py-8 text-slate-400">
@@ -857,13 +860,13 @@ const QuantumPassModel = () => {
                             <FileText className="h-4 w-4 text-blue-400" />
                             <span className="font-medium text-sm truncate">{file.name}</span>
                           </div>
-                          
+
                           <div className="text-xs text-slate-400 space-y-1">
                             <div>Type: {file.type}</div>
                             <div>Size: {(file.size / 1024).toFixed(1)} KB</div>
                             <div>Hash: {file.hash.substring(0, 8)}...</div>
                           </div>
-                          
+
                           <div className="flex gap-2 mt-3">
                             <Button size="sm" variant="outline" className="bg-slate-600 border-slate-500 text-xs flex-1">
                               <Eye className="h-3 w-3 mr-1" />
@@ -969,7 +972,7 @@ const QuantumPassModel = () => {
                   Set goals, create tasks, and track AI progress
                 </CardDescription>
               </CardHeader>
-              
+
               <CardContent>
                 <div className="space-y-4">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -1007,8 +1010,8 @@ const QuantumPassModel = () => {
                   </div>
 
                   <div className="flex gap-2">
-                    <Input 
-                      placeholder="Create new goal or task..." 
+                    <Input
+                      placeholder="Create new goal or task..."
                       className="flex-1 bg-slate-700 border-slate-600"
                     />
                     <Button className="bg-red-600 hover:bg-red-700">
@@ -1032,30 +1035,30 @@ const QuantumPassModel = () => {
                   Configure AI model parameters and system behavior
                 </CardDescription>
               </CardHeader>
-              
+
               <CardContent className="space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="space-y-4">
                     <h4 className="font-medium">Model Configuration</h4>
-                    
+
                     <div>
                       <label className="text-sm text-slate-300 mb-2 block">API Endpoint</label>
-                      <Input 
+                      <Input
                         value={modelSettings.endpoint}
                         onChange={(e) => setModelSettings(prev => ({ ...prev, endpoint: e.target.value }))}
                         className="bg-slate-700 border-slate-600"
                       />
                     </div>
-                    
+
                     <div>
                       <label className="text-sm text-slate-300 mb-2 block">Model Name</label>
-                      <Input 
+                      <Input
                         value={modelSettings.model}
                         onChange={(e) => setModelSettings(prev => ({ ...prev, model: e.target.value }))}
                         className="bg-slate-700 border-slate-600"
                       />
                     </div>
-                    
+
                     <div>
                       <label className="text-sm text-slate-300 mb-2 block">Temperature: {modelSettings.temperature}</label>
                       <input
@@ -1072,37 +1075,37 @@ const QuantumPassModel = () => {
 
                   <div className="space-y-4">
                     <h4 className="font-medium">System Settings</h4>
-                    
+
                     <div className="space-y-3">
                       <label className="flex items-center gap-2">
-                        <input 
+                        <input
                           type="checkbox"
                           checked={modelSettings.autoFix}
                           onChange={(e) => setModelSettings(prev => ({ ...prev, autoFix: e.target.checked }))}
                         />
                         <span className="text-sm">Auto-Fix Enabled</span>
                       </label>
-                      
+
                       <label className="flex items-center gap-2">
-                        <input 
+                        <input
                           type="checkbox"
                           checked={modelSettings.systemAccess}
                           onChange={(e) => setModelSettings(prev => ({ ...prev, systemAccess: e.target.checked }))}
                         />
                         <span className="text-sm">System Access</span>
                       </label>
-                      
+
                       <label className="flex items-center gap-2">
-                        <input 
+                        <input
                           type="checkbox"
                           checked={modelSettings.continuousLearning}
                           onChange={(e) => setModelSettings(prev => ({ ...prev, continuousLearning: e.target.checked }))}
                         />
                         <span className="text-sm">Continuous Learning</span>
                       </label>
-                      
+
                       <label className="flex items-center gap-2">
-                        <input 
+                        <input
                           type="checkbox"
                           checked={isSystemMonitoring}
                           onChange={(e) => setIsSystemMonitoring(e.target.checked)}
