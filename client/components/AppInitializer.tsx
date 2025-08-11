@@ -1,83 +1,39 @@
-// App Initializer Component
-// Starts real-time synchronization and system monitoring on app startup
+// Simplified App Initializer Component
+// Provides basic initialization without blocking app startup
 
 import { useEffect } from "react";
-import RealTimeSyncService from "../services/RealTimeSync";
-import MonitoringService from "../services/MonitoringService";
-import OffersService from "../services/OffersService";
-import TagAlongService from "../services/TagAlongService";
-import AIContentAnalyzer from "../services/AIContentAnalyzer";
-import UserNotificationService from "../services/UserNotificationService";
-import { initializeUserMigration } from "../utils/userMigration";
 
 const AppInitializer: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
   useEffect(() => {
-    const initializeServices = async () => {
+    const initializeBasicServices = async () => {
       try {
-        console.log("🚀 Initializing Lilly's Thrift services...");
+        console.log("🚀 Initializing basic services...");
 
-        // Start real-time synchronization
-        const syncService = RealTimeSyncService.getInstance();
-        syncService.startSync();
+        // Initialize enhanced AI services
+        const { default: EnhancedAIAutoFixService } = await import("../services/EnhancedAIAutoFixService");
+        const { default: EnhancedAIKnowledgeDatabase } = await import("../services/EnhancedAIKnowledgeDatabase");
 
-        // Start monitoring service
-        const monitoringService = MonitoringService.getInstance();
-        monitoringService.startMonitoring();
+        // Start auto-fix monitoring
+        const autoFix = EnhancedAIAutoFixService.getInstance();
+        autoFix.startMonitoring();
 
-        // Initialize offers service
-        const offersService = OffersService.getInstance();
-        console.log("📊 Offers service initialized");
+        // Initialize knowledge database
+        const knowledge = EnhancedAIKnowledgeDatabase.getInstance();
 
-        // Initialize tag along service
-        const tagAlongService = TagAlongService.getInstance();
-        console.log("🔗 Tag along service initialized");
+        console.log("✅ Enhanced AI services initialized");
+        console.log("🔧 Auto-fix monitoring started");
+        console.log("📚 Knowledge database ready");
 
-        // Initialize user migration for existing users
-        initializeUserMigration();
-
-        // Initialize AI services
-        console.log("🤖 AI Content Analyzer initialized");
-        console.log("🔔 User Notification Service initialized");
-
-        // Create welcome notification for existing users with products
-        setTimeout(() => {
-          const users = JSON.parse(localStorage.getItem("users") || "[]");
-          users.forEach((user: any) => {
-            if (user.productCount > 0) {
-              UserNotificationService.createSystemNotification(
-                user.id,
-                "🤖 AI Analysis Available",
-                "New AI-powered content analysis is now available! We can help optimize your product listings and detect improvements.",
-                "medium",
-              );
-            }
-          });
-        }, 3000); // Wait 3 seconds to ensure everything is loaded
-
-        console.log("✅ All services initialized successfully");
       } catch (error) {
-        console.error("❌ Error initializing services:", error);
+        console.warn("⚠️ Some services failed to initialize:", error);
+        // Don't block app loading for service failures
       }
     };
 
-    initializeServices();
-
-    // Cleanup on unmount
-    return () => {
-      const syncService = RealTimeSyncService.getInstance();
-      const monitoringService = MonitoringService.getInstance();
-      const offersService = OffersService.getInstance();
-      const tagAlongService = TagAlongService.getInstance();
-
-      syncService.stopSync();
-      monitoringService.stopMonitoring();
-      offersService.destroy();
-      tagAlongService.destroy();
-
-      console.log("🔄 Services stopped");
-    };
+    // Initialize services after a short delay to ensure app renders first
+    setTimeout(initializeBasicServices, 1000);
   }, []);
 
   return <>{children}</>;
