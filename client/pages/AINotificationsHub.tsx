@@ -546,6 +546,21 @@ const AINotificationsHub = () => {
                 </div>
               </CardContent>
             </Card>
+            </TabsContent>
+
+          <TabsContent value="alerts" className="space-y-6">
+            <Card className="bg-slate-800 border-slate-700">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <AlertTriangle className="h-5 w-5 text-red-400" />
+                  Real AI Auto-Fix Alerts
+                </CardTitle>
+                <CardDescription>Live system alerts and automatic fixes in progress</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <RealAIAutoFixAlerts />
+              </CardContent>
+            </Card>
           </TabsContent>
 
           <TabsContent value="ai-alerts" className="space-y-6">
