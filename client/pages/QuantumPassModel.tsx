@@ -815,20 +815,78 @@ const QuantumPassModel = () => {
 
                 <Card className="bg-slate-800 border-slate-700">
                   <CardHeader>
-                    <CardTitle className="text-sm">Quick Actions</CardTitle>
+                    <CardTitle className="text-sm">AI Quick Actions</CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-2">
-                    <Button variant="outline" className="w-full bg-slate-700 border-slate-600 text-sm">
+                    <Button
+                      variant="outline"
+                      className="w-full bg-slate-700 border-slate-600 text-sm"
+                      onClick={async () => {
+                        setInputMessage("Run a comprehensive system scan and provide a detailed report on current status, performance metrics, and any detected issues.");
+                        await sendMessage();
+                      }}
+                    >
                       <Play className="h-3 w-3 mr-2" />
-                      Run System Scan
+                      AI System Scan
                     </Button>
-                    <Button variant="outline" className="w-full bg-slate-700 border-slate-600 text-sm">
+                    <Button
+                      variant="outline"
+                      className="w-full bg-slate-700 border-slate-600 text-sm"
+                      onClick={() => {
+                        if (selfFixingSystem.isLoopModeRunning()) {
+                          selfFixingSystem.stopLoopMode();
+                        } else {
+                          selfFixingSystem.startLoopMode();
+                        }
+                      }}
+                    >
                       <Zap className="h-3 w-3 mr-2" />
-                      Auto-Fix Issues
+                      {selfFixingSystem.isLoopModeRunning() ? 'Stop Auto-Fix' : 'Start Auto-Fix'}
                     </Button>
-                    <Button variant="outline" className="w-full bg-slate-700 border-slate-600 text-sm">
+                    <Button
+                      variant="outline"
+                      className="w-full bg-slate-700 border-slate-600 text-sm"
+                      onClick={async () => {
+                        const result = await aiService.sendConfidentMessage(
+                          "Analyze uploaded files and provide insights about patterns, structure, and recommendations.",
+                          undefined,
+                          0.8
+                        );
+                        const analysisMessage: Message = {
+                          id: `msg-${Date.now()}-analysis`,
+                          role: 'assistant',
+                          content: result.response,
+                          timestamp: new Date(),
+                          metadata: { confidence: result.confidence, analysisType: 'data' }
+                        };
+                        setMessages(prev => [...prev, analysisMessage]);
+                      }}
+                    >
                       <Brain className="h-3 w-3 mr-2" />
                       Analyze Data
+                    </Button>
+                    <Button
+                      variant="outline"
+                      className="w-full bg-slate-700 border-slate-600 text-sm"
+                      onClick={async () => {
+                        const healthCheck = selfFixingSystem.getSystemHealth();
+                        const statusMessage: Message = {
+                          id: `msg-${Date.now()}-health`,
+                          role: 'system',
+                          content: `🔍 Health Check Results:
+• Success Rate: ${(healthCheck.successRate * 100).toFixed(1)}%
+• Total Errors: ${healthCheck.totalErrors}
+• Self-Fixing: ${healthCheck.isLoopModeActive ? 'Active' : 'Inactive'}
+• AI Confidence: ${(confidenceMetrics.average * 100).toFixed(1)}%
+• Connection: ${aiStatus.isOnline ? 'Online' : 'Offline'}`,
+                          timestamp: new Date(),
+                          metadata: { healthCheck: true }
+                        };
+                        setMessages(prev => [...prev, statusMessage]);
+                      }}
+                    >
+                      <Shield className="h-3 w-3 mr-2" />
+                      Health Check
                     </Button>
                   </CardContent>
                 </Card>
