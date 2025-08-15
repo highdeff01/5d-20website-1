@@ -213,7 +213,7 @@ const QuantumPassModel = () => {
         task: 'Monitoring system performance and health',
         lastActivity: new Date(),
         capabilities: ['performance tracking', 'error detection', 'resource monitoring'],
-        performance: { tasksCompleted: 1247, successRate: 98.2, averageTime: 150 }
+        performance: { tasksCompleted: 0, successRate: 100, averageTime: 150 }
       },
       {
         id: 'fixer-001',
@@ -223,7 +223,7 @@ const QuantumPassModel = () => {
         task: 'Standing by for error detection',
         lastActivity: new Date(),
         capabilities: ['error resolution', 'code fixing', 'system repair'],
-        performance: { tasksCompleted: 342, successRate: 94.1, averageTime: 2300 }
+        performance: { tasksCompleted: 0, successRate: 100, averageTime: 2300 }
       },
       {
         id: 'navigator-001',
@@ -233,7 +233,7 @@ const QuantumPassModel = () => {
         task: 'Analyzing current page structure',
         lastActivity: new Date(),
         capabilities: ['page navigation', 'element detection', 'interaction simulation'],
-        performance: { tasksCompleted: 89, successRate: 96.6, averageTime: 1800 }
+        performance: { tasksCompleted: 0, successRate: 100, averageTime: 1800 }
       },
       {
         id: 'analyzer-001',
@@ -243,7 +243,7 @@ const QuantumPassModel = () => {
         task: 'Processing uploaded files',
         lastActivity: new Date(),
         capabilities: ['data analysis', 'pattern recognition', 'insight generation'],
-        performance: { tasksCompleted: 567, successRate: 97.8, averageTime: 890 }
+        performance: { tasksCompleted: 0, successRate: 100, averageTime: 890 }
       },
       {
         id: 'creator-001',
@@ -253,7 +253,7 @@ const QuantumPassModel = () => {
         task: 'Ready for code generation',
         lastActivity: new Date(),
         capabilities: ['code generation', 'app creation', 'feature development'],
-        performance: { tasksCompleted: 123, successRate: 92.7, averageTime: 4500 }
+        performance: { tasksCompleted: 0, successRate: 100, averageTime: 4500 }
       }
     ];
     setAiAgents(initialAgents);
