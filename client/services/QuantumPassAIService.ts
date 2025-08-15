@@ -77,8 +77,8 @@ class QuantumPassAIService {
 
   private loadConfiguration() {
     const defaultConfig = {
-      endpoint: 'https://ai.quantumpass.io/ollama/api/chat',
-      model: 'qwen2.5vl:7b',
+      endpoint: 'https://remote.quantumpass.io/api/chat',
+      model: 'llama3.1:latest',
       temperature: 0.7,
       maxTokens: 4000,
       contextWindow: 10000,
