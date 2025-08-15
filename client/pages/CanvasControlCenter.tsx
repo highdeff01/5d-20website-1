@@ -14,7 +14,8 @@ import {
   Target,
   Layers,
   Code,
-  Sparkles
+  Sparkles,
+  Users
 } from "lucide-react";
 import EnhancedCanvasMinimizer from "@/components/EnhancedCanvasMinimizer";
 import AIAssistantCommands from "@/components/AIAssistantCommands";
@@ -28,6 +29,7 @@ import ErrorBoundary from "@/components/ErrorBoundary";
 import AdvancedCanvasSettings from "@/components/AdvancedCanvasSettings";
 import InteractiveCanvasPlayground from "@/components/InteractiveCanvasPlayground";
 import CanvasMetricsDashboard from "@/components/CanvasMetricsDashboard";
+import AICanvasCollaborationHub from "@/components/AICanvasCollaborationHub";
 
 const CanvasControlCenter = () => {
   const [activeCanvas, setActiveCanvas] = useState("main");
@@ -45,7 +47,7 @@ const CanvasControlCenter = () => {
         </div>
 
         <Tabs defaultValue="overview" className="space-y-6">
-          <TabsList className="grid w-full grid-cols-6 lg:grid-cols-12 bg-slate-800 text-xs">
+          <TabsList className="grid w-full grid-cols-6 lg:grid-cols-13 bg-slate-800 text-xs">
             <TabsTrigger value="overview" className="flex items-center gap-1">
               <Eye className="h-3 w-3" />
               <span className="hidden sm:inline">Overview</span>
@@ -57,6 +59,10 @@ const CanvasControlCenter = () => {
             <TabsTrigger value="playground" className="flex items-center gap-1">
               <Sparkles className="h-3 w-3" />
               <span className="hidden sm:inline">Playground</span>
+            </TabsTrigger>
+            <TabsTrigger value="collaboration" className="flex items-center gap-1">
+              <Users className="h-3 w-3" />
+              <span className="hidden sm:inline">Collab</span>
             </TabsTrigger>
             <TabsTrigger value="minimizer" className="flex items-center gap-1">
               <Layers className="h-3 w-3" />
@@ -183,6 +189,12 @@ const CanvasControlCenter = () => {
           <TabsContent value="metrics" className="space-y-6">
             <ErrorBoundary>
               <CanvasMetricsDashboard />
+            </ErrorBoundary>
+          </TabsContent>
+
+          <TabsContent value="collaboration" className="space-y-6">
+            <ErrorBoundary>
+              <AICanvasCollaborationHub />
             </ErrorBoundary>
           </TabsContent>
 
