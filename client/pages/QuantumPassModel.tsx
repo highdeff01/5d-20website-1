@@ -863,7 +863,7 @@ If task is complete, confirm completion. If issues found, provide corrective act
         </div>
 
         <Tabs defaultValue="chat" className="space-y-6">
-          <TabsList className="grid w-full grid-cols-7 bg-slate-800">
+          <TabsList className="grid w-full grid-cols-8 bg-slate-800">
             <TabsTrigger value="chat" className="flex items-center gap-2">
               <MessageSquare className="h-4 w-4" />
               Chat
@@ -875,6 +875,10 @@ If task is complete, confirm completion. If issues found, provide corrective act
             <TabsTrigger value="canvas" className="flex items-center gap-2">
               <Layers className="h-4 w-4" />
               Canvas
+            </TabsTrigger>
+            <TabsTrigger value="browser" className="flex items-center gap-2">
+              <Globe className="h-4 w-4" />
+              Browser
             </TabsTrigger>
             <TabsTrigger value="files" className="flex items-center gap-2">
               <FileText className="h-4 w-4" />
