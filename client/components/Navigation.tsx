@@ -78,6 +78,7 @@ export default function Navigation({
             </div>
           </div>
           <div className="flex items-center space-x-4">
+            <AIConnectionStatus className="hidden lg:flex" />
             <Button variant="ghost" size="sm">
               <Search className="w-4 h-4" />
             </Button>
