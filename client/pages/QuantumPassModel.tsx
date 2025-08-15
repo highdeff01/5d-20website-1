@@ -3401,58 +3401,116 @@ If task is complete, confirm completion. If issues found, provide corrective act
                     <Download className="h-4 w-4 mr-2" />
                     Export Config
                   </Button>
-                  <Button
-                    onClick={async () => {
-                      setIsLoading(true);
-                      try {
-                        console.log('🔍 Manual AI Test - Endpoint:', modelSettings.endpoint);
-                        console.log('🔍 Manual AI Test - Model:', modelSettings.model);
+                    <Button
+                      onClick={async () => {
+                        setIsLoading(true);
+                        try {
+                          console.log('🔍 COMPREHENSIVE CONNECTION TEST');
+                          console.log('📍 Current Settings:');
+                          console.log('  - Endpoint:', modelSettings.endpoint);
+                          console.log('  - Model:', modelSettings.model);
+                          console.log('  - Internet:', navigator.onLine);
 
-                        // Force update configuration
-                        await aiService.updateConfiguration({
+                          // Step 1: Check internet
+                          if (!navigator.onLine) {
+                            alert('❌ NO INTERNET CONNECTION\n\nPlease:\n1. Check your network connection\n2. Refresh the page\n3. Try again');
+                            return;
+                          }
+
+                          // Step 2: Update configuration
+                          await aiService.updateConfiguration({
+                            endpoint: modelSettings.endpoint,
+                            model: modelSettings.model,
+                            temperature: modelSettings.temperature,
+                            maxTokens: modelSettings.maxTokens,
+                            contextWindow: modelSettings.contextWindow,
+                            timeout: 30000
+                          });
+
+                          // Step 3: Test connection
+                          console.log('🔗 Testing connection...');
+                          const connected = await aiService.forceConnectionTest();
+                          console.log('📊 Connection result:', connected);
+
+                          if (connected) {
+                            // Step 4: Test messaging
+                            console.log('💬 Testing messaging...');
+                            try {
+                              const testResponse = await aiService.sendMessage("Test connection - respond with OK");
+                              console.log('✅ Message response:', testResponse);
+
+                              const status = aiService.getOnlineStatus();
+                              setAiStatus(status);
+
+                              alert(`✅ AI FULLY CONNECTED!\n\nEndpoint: ${modelSettings.endpoint}\nModel: ${modelSettings.model}\nResponse: ${testResponse.substring(0, 150)}...`);
+                            } catch (msgError) {
+                              console.error('❌ Messaging failed:', msgError);
+                              alert(`⚠️ CONNECTED BUT MESSAGING FAILED\n\nConnection: ✅\nMessaging: ❌\nError: ${msgError.message}\n\nTry different model or endpoint`);
+                            }
+                          } else {
+                            // Step 5: Try alternatives
+                            console.log('🔄 Trying alternative endpoints...');
+                            const alternatives = [
+                              { url: 'https://remote.quantumpass.io/api/chat', name: 'Remote Server' },
+                              { url: 'https://ai.quantumpass.io/ollama/api/chat', name: 'AI Server' },
+                              { url: 'http://localhost:11434/api/chat', name: 'Local Ollama' },
+                              { url: 'http://localhost:1234/v1/chat/completions', name: 'Local LM Studio' }
+                            ];
+
+                            let foundWorking = false;
+                            for (const alt of alternatives) {
+                              console.log(`🔍 Testing ${alt.name}: ${alt.url}`);
+                              await aiService.updateConfiguration({ endpoint: alt.url });
+                              const altConnected = await aiService.forceConnectionTest();
+
+                              if (altConnected) {
+                                setModelSettings(prev => ({ ...prev, endpoint: alt.url }));
+                                alert(`✅ FOUND WORKING ENDPOINT!\n\n${alt.name}\n${alt.url}\n\nSettings updated automatically.`);
+                                foundWorking = true;
+                                break;
+                              }
+                            }
+
+                            if (!foundWorking) {
+                              alert(`❌ ALL ENDPOINTS FAILED\n\nTested:\n${alternatives.map(a => `• ${a.name}: ${a.url}`).join('\n')}\n\nSolutions:\n1. Check if AI service is running\n2. Verify network access\n3. Try custom endpoint\n4. Use offline mode`);
+                            }
+                          }
+
+                        } catch (error) {
+                          console.error('❌ Comprehensive test error:', error);
+                          alert(`❌ CONNECTION TEST FAILED\n\nError: ${error.message}\n\nStack: ${error.stack?.substring(0, 200)}...`);
+                        } finally {
+                          setIsLoading(false);
+                        }
+                      }}
+                      disabled={isLoading}
+                      className="w-full bg-red-600 hover:bg-red-700 mt-2"
+                    >
+                      <Network className="h-4 w-4 mr-2" />
+                      {isLoading ? 'TESTING ALL CONNECTIONS...' : 'COMPREHENSIVE CONNECTION TEST'}
+                    </Button>
+
+                    <Button
+                      onClick={() => {
+                        const diagnostics = {
+                          internet: navigator.onLine,
                           endpoint: modelSettings.endpoint,
                           model: modelSettings.model,
-                          temperature: modelSettings.temperature,
-                          maxTokens: modelSettings.maxTokens,
-                          contextWindow: modelSettings.contextWindow,
-                          timeout: 15000
-                        });
+                          aiStatus: aiStatus.isOnline,
+                          lastPing: aiStatus.lastPing,
+                          userAgent: navigator.userAgent.substring(0, 50),
+                          timestamp: new Date().toISOString()
+                        };
 
-                        // Force connection test
-                        const connected = await aiService.forceConnectionTest();
-                        console.log('🔍 Connection result:', connected);
-
-                        if (connected) {
-                          // Try sending a test message
-                          try {
-                            const testResponse = await aiService.sendMessage("Hello - this is a manual connection test");
-                            console.log('✅ Test message response:', testResponse);
-                            alert(`✅ AI CONNECTED!\nResponse: ${testResponse.substring(0, 100)}...`);
-                          } catch (msgError) {
-                            console.error('❌ Message test failed:', msgError);
-                            alert(`⚠️ Connected but messaging failed: ${msgError.message}`);
-                          }
-                        } else {
-                          alert('❌ AI CONNECTION FAILED\nCheck:\n1. Internet connection\n2. Endpoint URL\n3. Model name\n4. Server status');
-                        }
-
-                        // Update status
-                        const status = aiService.getOnlineStatus();
-                        setAiStatus(status);
-
-                      } catch (error) {
-                        console.error('❌ Manual test error:', error);
-                        alert(`❌ Test failed: ${error.message}`);
-                      } finally {
-                        setIsLoading(false);
-                      }
-                    }}
-                    disabled={isLoading}
-                    className="w-full bg-red-600 hover:bg-red-700 mt-2"
-                  >
-                    <Network className="h-4 w-4 mr-2" />
-                    {isLoading ? 'Testing...' : 'FORCE TEST AI CONNECTION'}
-                  </Button>
+                        console.log('🩺 DIAGNOSTICS:', diagnostics);
+                        alert(`🩺 CONNECTION DIAGNOSTICS\n\n• Internet: ${diagnostics.internet ? '✅ Online' : '❌ Offline'}\n• AI Status: ${diagnostics.aiStatus ? '✅ Connected' : '❌ Disconnected'}\n• Endpoint: ${diagnostics.endpoint}\n• Model: ${diagnostics.model}\n• Last Ping: ${diagnostics.lastPing}ms\n\nCheck console for full details`);
+                      }}
+                      variant="outline"
+                      className="w-full bg-slate-700 border-slate-600 mt-2"
+                    >
+                      <Activity className="h-4 w-4 mr-2" />
+                      Connection Diagnostics
+                    </Button>
                 </div>
               </CardContent>
             </Card>
