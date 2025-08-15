@@ -2418,6 +2418,118 @@ If task is complete, confirm completion. If issues found, provide corrective act
                   </Button>
                 </div>
 
+                <div className="space-y-4">
+                  <h4 className="font-medium">Internet Connection & Diagnostics</h4>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <Card className="bg-slate-700 border-slate-600">
+                      <CardContent className="p-4">
+                        <h5 className="font-medium mb-2 text-blue-300">Connection Test</h5>
+                        <p className="text-sm text-slate-400 mb-3">Test internet connectivity</p>
+                        <Button
+                          onClick={async () => {
+                            setIsLoading(true);
+                            try {
+                              const hasInternet = await fetch('https://www.google.com/favicon.ico', {
+                                method: 'GET',
+                                mode: 'no-cors',
+                                cache: 'no-cache'
+                              });
+                              alert('✅ Internet connection active');
+                            } catch (error) {
+                              alert('❌ No internet connection detected');
+                            } finally {
+                              setIsLoading(false);
+                            }
+                          }}
+                          disabled={isLoading}
+                          className="w-full bg-blue-600 hover:bg-blue-700"
+                        >
+                          <Network className="h-4 w-4 mr-2" />
+                          Test Internet
+                        </Button>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="bg-slate-700 border-slate-600">
+                      <CardContent className="p-4">
+                        <h5 className="font-medium mb-2 text-green-300">Auto Repair</h5>
+                        <p className="text-sm text-slate-400 mb-3">Detect and fix connection issues</p>
+                        <Button
+                          onClick={async () => {
+                            setIsLoading(true);
+                            try {
+                              // Force connection test and repair
+                              const connected = await aiService.forceConnectionTest();
+                              if (connected) {
+                                alert('✅ Connection repaired successfully');
+                              } else {
+                                // Try to repair by resetting configuration
+                                await aiService.updateConfiguration({
+                                  endpoint: modelSettings.endpoint,
+                                  model: modelSettings.model,
+                                  timeout: 15000
+                                });
+                                const retest = await aiService.forceConnectionTest();
+                                alert(retest ? '✅ Connection repaired after reset' : '❌ Unable to repair connection');
+                              }
+                            } catch (error) {
+                              alert(`❌ Repair failed: ${error.message}`);
+                            } finally {
+                              setIsLoading(false);
+                            }
+                          }}
+                          disabled={isLoading}
+                          className="w-full bg-green-600 hover:bg-green-700"
+                        >
+                          <RefreshCw className="h-4 w-4 mr-2" />
+                          Auto Repair
+                        </Button>
+                      </CardContent>
+                    </Card>
+                  </div>
+
+                  <Button
+                    onClick={async () => {
+                      setIsLoading(true);
+                      try {
+                        // Comprehensive diagnostics
+                        const results = [];
+
+                        // Test internet
+                        try {
+                          await fetch('https://www.google.com/favicon.ico', { method: 'GET', mode: 'no-cors' });
+                          results.push('✅ Internet: Connected');
+                        } catch {
+                          results.push('❌ Internet: Failed');
+                        }
+
+                        // Test AI endpoint
+                        const aiConnected = await aiService.testConnection();
+                        results.push(aiConnected ? '✅ AI Service: Connected' : '❌ AI Service: Failed');
+
+                        // Test agents
+                        const activeAgents = aiAgents.filter(a => a.status === 'working').length;
+                        results.push(`📊 Active Agents: ${activeAgents}/${aiAgents.length}`);
+
+                        // Test database
+                        const dbEntries = JSON.parse(localStorage.getItem('ai_agent_database') || '[]').length;
+                        results.push(`💾 Database Entries: ${dbEntries}`);
+
+                        alert('🔍 System Diagnostics:\n\n' + results.join('\n'));
+                      } catch (error) {
+                        alert(`❌ Diagnostics failed: ${error.message}`);
+                      } finally {
+                        setIsLoading(false);
+                      }
+                    }}
+                    disabled={isLoading}
+                    className="w-full bg-yellow-600 hover:bg-yellow-700"
+                  >
+                    <Activity className="h-4 w-4 mr-2" />
+                    Run Full Diagnostics
+                  </Button>
+                </div>
+
                 <div className="flex gap-2">
                   <Button onClick={saveSettings} className="bg-green-600 hover:bg-green-700">
                     <CheckCircle className="h-4 w-4 mr-2" />
