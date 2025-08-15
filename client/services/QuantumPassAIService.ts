@@ -585,7 +585,7 @@ class QuantumPassAIService {
     response += "��� Browser-based computations\n";
     response += "• Client-side debugging assistance\n";
     response += "• Cached response patterns\n";
-    response += "• System health monitoring\n\n";
+    response += "�� System health monitoring\n\n";
 
     response += "💡 **Tip**: The system will automatically reconnect when the AI service becomes available. Your conversation history is preserved locally.";
 
@@ -674,6 +674,15 @@ class QuantumPassAIService {
 
       case 'analyze_folder':
         return this.analyzeFolder(parameters?.path);
+
+      case 'activate_agent':
+        return this.activateAgent(parameters?.agentId);
+
+      case 'deactivate_agent':
+        return this.deactivateAgent(parameters?.agentId);
+
+      case 'reset_agent':
+        return this.resetAgent(parameters?.agentId);
 
       default:
         throw new Error(`Command ${command.id} not implemented`);
