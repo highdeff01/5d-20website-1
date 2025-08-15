@@ -537,6 +537,135 @@ const QuantumPassModel = () => {
     }
   };
 
+  // Model testing functions
+  const testModel = async (modelName: string) => {
+    setIsLoading(true);
+    try {
+      console.log(`Testing model: ${modelName}`);
+
+      // Create temporary config for testing
+      const testConfig = {
+        ...aiService.getConfiguration(),
+        model: modelName
+      };
+
+      // Update service config temporarily
+      await aiService.updateConfiguration(testConfig);
+
+      // Test connection
+      const isConnected = await aiService.forceConnectionTest();
+
+      if (isConnected) {
+        // Send test message
+        const testMessage = `Testing ${modelName} model. Please respond with "Test successful" if you receive this.`;
+        const response = await aiService.sendMessage(testMessage);
+
+        console.log(`✅ Model ${modelName} test successful:`, response);
+        alert(`✅ Model ${modelName} test successful!\nResponse: ${response.substring(0, 100)}...`);
+      } else {
+        console.log(`❌ Model ${modelName} connection failed`);
+        alert(`❌ Model ${modelName} connection failed`);
+      }
+    } catch (error) {
+      console.error(`❌ Model ${modelName} test error:`, error);
+      alert(`❌ Model ${modelName} test error: ${error.message}`);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const testAllModels = async () => {
+    const models = [modelSettings.models.primary, modelSettings.models.vision, modelSettings.models.testing];
+
+    for (const model of models) {
+      if (model) {
+        await testModel(model);
+        // Wait between tests
+        await new Promise(resolve => setTimeout(resolve, 2000));
+      }
+    }
+  };
+
+  // Agent control functions
+  const activateAgent = async (agentId: string) => {
+    setAiAgents(prev => prev.map(agent =>
+      agent.id === agentId
+        ? { ...agent, status: 'working', task: 'Agent activated by user', lastActivity: new Date() }
+        : agent
+    ));
+
+    try {
+      // Send activation command to AI service
+      const result = await aiService.executeSystemCommand('activate_agent', { agentId });
+      console.log(`Agent ${agentId} activated:`, result);
+    } catch (error) {
+      console.error(`Error activating agent ${agentId}:`, error);
+    }
+  };
+
+  const deactivateAgent = async (agentId: string) => {
+    setAiAgents(prev => prev.map(agent =>
+      agent.id === agentId
+        ? { ...agent, status: 'idle', task: 'Agent deactivated by user', lastActivity: new Date() }
+        : agent
+    ));
+
+    try {
+      const result = await aiService.executeSystemCommand('deactivate_agent', { agentId });
+      console.log(`Agent ${agentId} deactivated:`, result);
+    } catch (error) {
+      console.error(`Error deactivating agent ${agentId}:`, error);
+    }
+  };
+
+  const resetAgent = async (agentId: string) => {
+    setAiAgents(prev => prev.map(agent =>
+      agent.id === agentId
+        ? {
+            ...agent,
+            status: 'active',
+            task: 'Agent reset and ready',
+            lastActivity: new Date(),
+            performance: { ...agent.performance, successRate: 100 }
+          }
+        : agent
+    ));
+
+    try {
+      const result = await aiService.executeSystemCommand('reset_agent', { agentId });
+      console.log(`Agent ${agentId} reset:`, result);
+    } catch (error) {
+      console.error(`Error resetting agent ${agentId}:`, error);
+    }
+  };
+
+  // Settings save function
+  const saveSettings = async () => {
+    try {
+      await aiService.updateConfiguration({
+        endpoint: modelSettings.endpoint,
+        model: modelSettings.model,
+        temperature: modelSettings.temperature,
+        maxTokens: modelSettings.maxTokens,
+        contextWindow: modelSettings.contextWindow
+      });
+
+      // Test connection with new settings
+      const isConnected = await aiService.forceConnectionTest();
+
+      if (isConnected) {
+        alert('✅ Settings saved and connection verified!');
+        const status = aiService.getOnlineStatus();
+        setAiStatus(status);
+      } else {
+        alert('⚠️ Settings saved but connection failed. Check endpoint and model settings.');
+      }
+    } catch (error) {
+      console.error('Error saving settings:', error);
+      alert(`❌ Error saving settings: ${error.message}`);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900 text-white p-6">
       <div className="max-w-7xl mx-auto">
