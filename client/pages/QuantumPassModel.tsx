@@ -801,7 +801,21 @@ const QuantumPassModel = () => {
 
   // Specific task functions
   const performMonitoringTask = async (agentId: string): Promise<string> => {
+    const timestamp = new Date().toLocaleTimeString();
+
+    // Add detailed logging
+    const addAgentLog = (message: string) => {
+      setAgentLogs(prev => ({
+        ...prev,
+        [agentId]: [...(prev[agentId] || []), `[${timestamp}] ${message}`].slice(-10)
+      }));
+    };
+
+    addAgentLog('🔍 Starting monitoring sweep...');
+
     const errors = document.querySelectorAll('.error, [aria-invalid="true"]').length;
+    const networkStatus = navigator.onLine;
+    const aiOnline = aiStatus.isOnline;
 
     // Safe performance check
     let memoryUsage = 0;
@@ -810,19 +824,52 @@ const QuantumPassModel = () => {
         memoryUsage = Math.round((performance as any).memory.usedJSHeapSize / 1024 / 1024);
       }
     } catch (error) {
-      console.warn('Performance API not available:', error);
+      addAgentLog('⚠️ Performance API unavailable');
     }
 
     const metrics = {
       memory: memoryUsage,
       elements: document.querySelectorAll('*').length,
       errors: errors,
-      timestamp: new Date().toLocaleTimeString()
+      networkStatus,
+      aiOnline,
+      timestamp
     };
 
-    console.log(`📊 Monitor ${agentId} - Found ${errors} errors, ${metrics.elements} elements`);
+    // Log findings
+    addAgentLog(`📊 Found ${errors} DOM errors, ${metrics.elements} elements`);
+    addAgentLog(`💾 Memory usage: ${metrics.memory}MB`);
+    addAgentLog(`🌐 Network: ${networkStatus ? 'Online' : 'Offline'}`);
+    addAgentLog(`🤖 AI Status: ${aiOnline ? 'Connected' : 'Disconnected'}`);
 
-    return `[${metrics.timestamp}] Monitoring: ${errors} errors, ${metrics.elements} elements, ${metrics.memory}MB memory`;
+    if (errors > 0) {
+      addAgentLog(`🚨 ERROR ALERT: ${errors} issues detected, notifying repair agent`);
+
+      // Communicate with fixer agent
+      setTimeout(() => {
+        setAgentLogs(prev => ({
+          ...prev,
+          'fixer-001': [...(prev['fixer-001'] || []), `[${timestamp}] 📥 Received error report from monitor: ${errors} issues`].slice(-10)
+        }));
+      }, 1000);
+    }
+
+    if (!aiOnline) {
+      addAgentLog('🔧 AI OFFLINE - Attempting to communicate with repair systems');
+
+      // Try to contact main AI
+      try {
+        addAgentLog('📞 Attempting to contact main AI...');
+        const repairMessage = await aiService.sendMessage(`Monitor Agent ${agentId} reporting: Found ${errors} errors, AI status offline. Need immediate attention.`);
+        addAgentLog('✅ Successfully contacted main AI for repair guidance');
+      } catch (error) {
+        addAgentLog('❌ Failed to contact main AI - operating in autonomous mode');
+      }
+    }
+
+    console.log(`📊 Monitor ${agentId} - Complete scan:`, metrics);
+
+    return `[${timestamp}] MONITOR SCAN: ${errors} errors, ${metrics.elements} elements, ${metrics.memory}MB memory, Network: ${networkStatus ? 'OK' : 'DOWN'}, AI: ${aiOnline ? 'OK' : 'DOWN'}`;
   };
 
   const performFixingTask = async (agentId: string): Promise<string> => {
