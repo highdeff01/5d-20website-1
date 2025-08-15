@@ -60,7 +60,6 @@ import {
   Copy,
   ExternalLink,
   Info,
-  Warning,
   XCircle,
   Home
 } from "lucide-react";
@@ -284,7 +283,7 @@ const EnhancedAIManagementHub: React.FC = () => {
       if (Math.random() > 0.95) { // 5% chance every interval
         generateRandomAlert();
       }
-      
+
       // Auto-expire alerts
       if (alertSettings.autoExpire) {
         setSystemAlerts(prev => prev.filter(alert => {
@@ -304,7 +303,7 @@ const EnhancedAIManagementHub: React.FC = () => {
     const types: SystemAlert['type'][] = ['info', 'warning', 'error', 'success'];
     const categories: SystemAlert['category'][] = ['system', 'ai', 'canvas', 'user', 'security'];
     const priorities: SystemAlert['priority'][] = ['low', 'medium', 'high'];
-    
+
     const messages = {
       info: ['New feature available', 'System update scheduled', 'Performance report ready'],
       warning: ['High CPU usage detected', 'Memory threshold reached', 'Slow response times'],
@@ -344,13 +343,13 @@ const EnhancedAIManagementHub: React.FC = () => {
       if (!agent) return;
 
       const testPrompt = "Hello! This is a test message. Please respond with a confirmation that you're working properly and tell me about your capabilities.";
-      
+
       // Simulate API call
       const startTime = Date.now();
-      
+
       // For GPT-2, simulate long context processing
       if (agent.type === 'gpt2') {
-        const longContext = "This is a long conversation history that tests the agent's ability to maintain context over extended interactions. " + 
+        const longContext = "This is a long conversation history that tests the agent's ability to maintain context over extended interactions. " +
                           "Previous topics discussed include: AI development, neural networks, machine learning algorithms, and natural language processing. " +
                           "The agent should be able to reference this context in its response.";
         console.log('Testing GPT-2 with long context:', longContext);
@@ -382,8 +381,8 @@ const EnhancedAIManagementHub: React.FC = () => {
       setTestResults(prev => [testResult, ...prev.slice(0, 9)]); // Keep last 10 results
 
       // Update agent statistics
-      setAIAgents(prev => prev.map(a => 
-        a.id === agentId 
+      setAIAgents(prev => prev.map(a =>
+        a.id === agentId
           ? {
               ...a,
               statistics: {
@@ -413,7 +412,7 @@ const EnhancedAIManagementHub: React.FC = () => {
 
     } catch (error) {
       console.error('AI test failed:', error);
-      
+
       // Add error alert
       const errorAlert: SystemAlert = {
         id: `test-error-${Date.now()}`,
@@ -437,7 +436,7 @@ const EnhancedAIManagementHub: React.FC = () => {
   };
 
   const dismissAlert = (alertId: string) => {
-    setSystemAlerts(prev => prev.map(alert => 
+    setSystemAlerts(prev => prev.map(alert =>
       alert.id === alertId ? { ...alert, dismissed: true } : alert
     ));
   };
@@ -447,8 +446,8 @@ const EnhancedAIManagementHub: React.FC = () => {
   };
 
   const optimizeAgentMemory = (agentId: string) => {
-    setAIAgents(prev => prev.map(agent => 
-      agent.id === agentId 
+    setAIAgents(prev => prev.map(agent =>
+      agent.id === agentId
         ? {
             ...agent,
             performance: { ...agent.performance, memory_usage: Math.max(20, agent.performance.memory_usage - 30) },
@@ -456,7 +455,7 @@ const EnhancedAIManagementHub: React.FC = () => {
           }
         : agent
     ));
-    
+
     const alert: SystemAlert = {
       id: `optimize-${Date.now()}`,
       type: 'success',
@@ -478,10 +477,10 @@ const EnhancedAIManagementHub: React.FC = () => {
   };
 
   const retryConnection = (agentId: string) => {
-    setAIAgents(prev => prev.map(agent => 
+    setAIAgents(prev => prev.map(agent =>
       agent.id === agentId ? { ...agent, status: 'active' as const } : agent
     ));
-    
+
     const alert: SystemAlert = {
       id: `retry-${Date.now()}`,
       type: 'success',
@@ -506,7 +505,7 @@ const EnhancedAIManagementHub: React.FC = () => {
     if (alert.dismissed) return false;
     if (!alertSettings.categories[alert.category]) return false;
     if (!alertSettings.priority[alert.priority]) return false;
-    
+
     switch (alert.type) {
       case 'info': return alertSettings.showInfo;
       case 'warning': return alertSettings.showWarnings;
@@ -519,7 +518,7 @@ const EnhancedAIManagementHub: React.FC = () => {
   const getAlertIcon = (type: SystemAlert['type']) => {
     switch (type) {
       case 'info': return <Info className="h-4 w-4 text-blue-400" />;
-      case 'warning': return <Warning className="h-4 w-4 text-yellow-400" />;
+      case 'warning': return <AlertTriangle className="h-4 w-4 text-yellow-400" />;
       case 'error': return <XCircle className="h-4 w-4 text-red-400" />;
       case 'success': return <CheckCircle className="h-4 w-4 text-green-400" />;
     }
@@ -575,7 +574,7 @@ const EnhancedAIManagementHub: React.FC = () => {
                 <p className="text-slate-300 mt-2">Comprehensive AI agent management, testing, and system monitoring</p>
               </div>
             </div>
-            
+
             {/* Quick Stats */}
             <div className="grid grid-cols-3 gap-4 text-center">
               <div className="bg-slate-800 rounded-lg p-3">
@@ -771,13 +770,13 @@ const EnhancedAIManagementHub: React.FC = () => {
                         <span className="text-white">{agent.performance.accuracy}%</span>
                       </div>
                       <Progress value={agent.performance.accuracy} className="h-1" />
-                      
+
                       <div className="flex justify-between text-sm">
                         <span className="text-slate-300">Speed</span>
                         <span className="text-white">{agent.performance.speed}%</span>
                       </div>
                       <Progress value={agent.performance.speed} className="h-1" />
-                      
+
                       <div className="flex justify-between text-sm">
                         <span className="text-slate-300">Memory</span>
                         <span className={agent.performance.memory_usage > 70 ? "text-red-400" : "text-white"}>
@@ -897,7 +896,7 @@ const EnhancedAIManagementHub: React.FC = () => {
                       <div className="flex items-center space-x-2">
                         <Switch
                           checked={alertSettings.showInfo}
-                          onCheckedChange={(checked) => 
+                          onCheckedChange={(checked) =>
                             setAlertSettings(prev => ({ ...prev, showInfo: checked }))
                           }
                         />
@@ -906,7 +905,7 @@ const EnhancedAIManagementHub: React.FC = () => {
                       <div className="flex items-center space-x-2">
                         <Switch
                           checked={alertSettings.showWarnings}
-                          onCheckedChange={(checked) => 
+                          onCheckedChange={(checked) =>
                             setAlertSettings(prev => ({ ...prev, showWarnings: checked }))
                           }
                         />
@@ -915,7 +914,7 @@ const EnhancedAIManagementHub: React.FC = () => {
                       <div className="flex items-center space-x-2">
                         <Switch
                           checked={alertSettings.showErrors}
-                          onCheckedChange={(checked) => 
+                          onCheckedChange={(checked) =>
                             setAlertSettings(prev => ({ ...prev, showErrors: checked }))
                           }
                         />
@@ -924,7 +923,7 @@ const EnhancedAIManagementHub: React.FC = () => {
                       <div className="flex items-center space-x-2">
                         <Switch
                           checked={alertSettings.showSuccess}
-                          onCheckedChange={(checked) => 
+                          onCheckedChange={(checked) =>
                             setAlertSettings(prev => ({ ...prev, showSuccess: checked }))
                           }
                         />
@@ -940,9 +939,9 @@ const EnhancedAIManagementHub: React.FC = () => {
                         <div key={category} className="flex items-center space-x-2">
                           <Switch
                             checked={enabled}
-                            onCheckedChange={(checked) => 
-                              setAlertSettings(prev => ({ 
-                                ...prev, 
+                            onCheckedChange={(checked) =>
+                              setAlertSettings(prev => ({
+                                ...prev,
                                 categories: { ...prev.categories, [category]: checked }
                               }))
                             }
@@ -960,9 +959,9 @@ const EnhancedAIManagementHub: React.FC = () => {
                         <div key={priority} className="flex items-center space-x-2">
                           <Switch
                             checked={enabled}
-                            onCheckedChange={(checked) => 
-                              setAlertSettings(prev => ({ 
-                                ...prev, 
+                            onCheckedChange={(checked) =>
+                              setAlertSettings(prev => ({
+                                ...prev,
                                 priority: { ...prev.priority, [priority]: checked }
                               }))
                             }
@@ -979,7 +978,7 @@ const EnhancedAIManagementHub: React.FC = () => {
                       <div className="flex items-center space-x-2">
                         <Switch
                           checked={alertSettings.autoExpire}
-                          onCheckedChange={(checked) => 
+                          onCheckedChange={(checked) =>
                             setAlertSettings(prev => ({ ...prev, autoExpire: checked }))
                           }
                         />
@@ -988,7 +987,7 @@ const EnhancedAIManagementHub: React.FC = () => {
                       <div className="flex items-center space-x-2">
                         <Switch
                           checked={alertSettings.soundEnabled}
-                          onCheckedChange={(checked) => 
+                          onCheckedChange={(checked) =>
                             setAlertSettings(prev => ({ ...prev, soundEnabled: checked }))
                           }
                         />
@@ -997,7 +996,7 @@ const EnhancedAIManagementHub: React.FC = () => {
                       <div className="flex items-center space-x-2">
                         <Switch
                           checked={alertSettings.desktopNotifications}
-                          onCheckedChange={(checked) => 
+                          onCheckedChange={(checked) =>
                             setAlertSettings(prev => ({ ...prev, desktopNotifications: checked }))
                           }
                         />
@@ -1006,7 +1005,7 @@ const EnhancedAIManagementHub: React.FC = () => {
                       <div className="flex items-center space-x-2">
                         <Switch
                           checked={alertSettings.emailNotifications}
-                          onCheckedChange={(checked) => 
+                          onCheckedChange={(checked) =>
                             setAlertSettings(prev => ({ ...prev, emailNotifications: checked }))
                           }
                         />
@@ -1036,8 +1035,8 @@ const EnhancedAIManagementHub: React.FC = () => {
                           <Badge variant="outline" className="text-xs">
                             {alert.category}
                           </Badge>
-                          <Badge 
-                            variant={alert.priority === 'critical' ? 'destructive' : 'outline'} 
+                          <Badge
+                            variant={alert.priority === 'critical' ? 'destructive' : 'outline'}
                             className="text-xs"
                           >
                             {alert.priority}
@@ -1055,9 +1054,9 @@ const EnhancedAIManagementHub: React.FC = () => {
                         {alert.actions && (
                           <div className="flex gap-2 mt-3">
                             {alert.actions.map((action, index) => (
-                              <Button 
-                                key={index} 
-                                size="sm" 
+                              <Button
+                                key={index}
+                                size="sm"
                                 variant="outline"
                                 onClick={action.action}
                                 className="text-xs"
@@ -1080,7 +1079,7 @@ const EnhancedAIManagementHub: React.FC = () => {
                   </div>
                 </Alert>
               ))}
-              
+
               {filteredAlerts.length === 0 && (
                 <Card className="bg-slate-800 border-slate-700">
                   <CardContent className="text-center py-12">
@@ -1137,7 +1136,7 @@ const EnhancedAIManagementHub: React.FC = () => {
                     <BarChart3 className="h-5 w-5" />
                     Recent Test Results
                   </h3>
-                  
+
                   {testResults.map(result => (
                     <Card key={result.id} className="bg-slate-900 border-slate-600">
                       <CardContent className="p-4">
@@ -1153,7 +1152,7 @@ const EnhancedAIManagementHub: React.FC = () => {
                             {result.timestamp.toLocaleString()}
                           </div>
                         </div>
-                        
+
                         <div className="space-y-2">
                           <div>
                             <div className="text-xs text-slate-400 mb-1">Test Prompt:</div>
@@ -1161,14 +1160,14 @@ const EnhancedAIManagementHub: React.FC = () => {
                               {result.prompt}
                             </div>
                           </div>
-                          
+
                           <div>
                             <div className="text-xs text-slate-400 mb-1">AI Response:</div>
                             <div className="text-sm text-white bg-slate-800 rounded p-2">
                               {result.response}
                             </div>
                           </div>
-                          
+
                           <div className="grid grid-cols-3 gap-4 text-xs">
                             <div>
                               <span className="text-slate-400">Context Length:</span>
@@ -1187,7 +1186,7 @@ const EnhancedAIManagementHub: React.FC = () => {
                       </CardContent>
                     </Card>
                   ))}
-                  
+
                   {testResults.length === 0 && (
                     <Card className="bg-slate-900 border-slate-600">
                       <CardContent className="text-center py-12">
@@ -1220,7 +1219,7 @@ const EnhancedAIManagementHub: React.FC = () => {
                         <Label className="text-slate-300">Show Grid</Label>
                         <Switch
                           checked={canvasSettings.showGrid}
-                          onCheckedChange={(checked) => 
+                          onCheckedChange={(checked) =>
                             setCanvasSettings(prev => ({ ...prev, showGrid: checked }))
                           }
                         />
@@ -1229,7 +1228,7 @@ const EnhancedAIManagementHub: React.FC = () => {
                         <Label className="text-slate-300">Show Entity Trails</Label>
                         <Switch
                           checked={canvasSettings.showTrails}
-                          onCheckedChange={(checked) => 
+                          onCheckedChange={(checked) =>
                             setCanvasSettings(prev => ({ ...prev, showTrails: checked }))
                           }
                         />
@@ -1238,7 +1237,7 @@ const EnhancedAIManagementHub: React.FC = () => {
                         <Label className="text-slate-300">Auto Save</Label>
                         <Switch
                           checked={canvasSettings.autoSave}
-                          onCheckedChange={(checked) => 
+                          onCheckedChange={(checked) =>
                             setCanvasSettings(prev => ({ ...prev, autoSave: checked }))
                           }
                         />
@@ -1253,7 +1252,7 @@ const EnhancedAIManagementHub: React.FC = () => {
                         <Label className="text-slate-300">Max Entities: {canvasSettings.maxEntities}</Label>
                         <Slider
                           value={[canvasSettings.maxEntities]}
-                          onValueChange={([value]) => 
+                          onValueChange={([value]) =>
                             setCanvasSettings(prev => ({ ...prev, maxEntities: value }))
                           }
                           min={10}
@@ -1266,7 +1265,7 @@ const EnhancedAIManagementHub: React.FC = () => {
                         <Label className="text-slate-300">Real-time Sync</Label>
                         <Switch
                           checked={canvasSettings.realTimeSync}
-                          onCheckedChange={(checked) => 
+                          onCheckedChange={(checked) =>
                             setCanvasSettings(prev => ({ ...prev, realTimeSync: checked }))
                           }
                         />
@@ -1275,7 +1274,7 @@ const EnhancedAIManagementHub: React.FC = () => {
                         <Label className="text-slate-300">Collaboration Mode</Label>
                         <Switch
                           checked={canvasSettings.collaborationMode}
-                          onCheckedChange={(checked) => 
+                          onCheckedChange={(checked) =>
                             setCanvasSettings(prev => ({ ...prev, collaborationMode: checked }))
                           }
                         />
