@@ -80,6 +80,7 @@ import LiveCommunity from "./pages/LiveCommunity";
 import AIManagementHub from "./pages/AIManagementHub";
 import AIStatus from "./pages/AIStatus";
 import EnhancedAIManagementHub from "./pages/EnhancedAIManagementHub";
+import UltraAIManagementHub from "./pages/UltraAIManagementHub";
 
 // New organized pages
 import CanvasControlCenter from "./pages/CanvasControlCenter";
@@ -161,6 +162,7 @@ const App = () => (
             <Route path="/AIManagementHub" element={<AIManagementHub />} />
             <Route path="/ai-status" element={<AIStatus />} />
             <Route path="/enhanced-ai-hub" element={<EnhancedAIManagementHub />} />
+            <Route path="/ultra-ai-hub" element={<UltraAIManagementHub />} />
 
             {/* User routes */}
             <Route path="/profile" element={<UserProfile />} />
