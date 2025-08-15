@@ -694,7 +694,7 @@ const QuantumPassModel = () => {
       ));
 
       console.log('✅ Task assigned successfully:', result);
-      alert(`��� Task assigned to ${aiAgents.find(a => a.id === agentId)?.name}`);
+      alert(`✅ Task assigned to ${aiAgents.find(a => a.id === agentId)?.name}`);
 
       // Clear task assignment form
       setTaskAssignment({
@@ -1417,6 +1417,23 @@ If task is complete, confirm completion. If issues found, provide corrective act
                                     </div>
                                   </div>
 
+                                  {/* AI Overseer Assignment */}
+                                  <div>
+                                    <label className="text-xs text-slate-400 mb-1 block">AI Overseer Control</label>
+                                    <Button
+                                      size="sm"
+                                      className="w-full bg-purple-600 hover:bg-purple-700 text-xs mb-2"
+                                      onClick={() => assignAIOverseer(agent.id)}
+                                      disabled={isLoading || agent.task.includes('[AI OVERSEER ACTIVE]')}
+                                    >
+                                      <Brain className="h-3 w-3 mr-1" />
+                                      {agent.task.includes('[AI OVERSEER ACTIVE]') ? 'AI Overseer Active' : 'Assign AI Overseer'}
+                                    </Button>
+                                    <p className="text-xs text-slate-500">
+                                      Main AI will oversee this agent, monitor progress, and manage tasks until completion
+                                    </p>
+                                  </div>
+
                                   {/* AI Connection Settings */}
                                   <div>
                                     <label className="text-xs text-slate-400 mb-1 block">AI Connection Settings</label>
@@ -1425,6 +1442,10 @@ If task is complete, confirm completion. If issues found, provide corrective act
                                         size="sm"
                                         variant="outline"
                                         className="bg-slate-600 border-slate-500 text-xs"
+                                        onClick={async () => {
+                                          const isConnected = await aiService.testConnection();
+                                          alert(isConnected ? '✅ Agent connection OK' : '❌ Agent connection failed');
+                                        }}
                                       >
                                         <Network className="h-3 w-3 mr-1" />
                                         Test Connection
@@ -1433,6 +1454,11 @@ If task is complete, confirm completion. If issues found, provide corrective act
                                         size="sm"
                                         variant="outline"
                                         className="bg-slate-600 border-slate-500 text-xs"
+                                        onClick={async () => {
+                                          await aiService.forceConnectionTest();
+                                          const status = aiService.getOnlineStatus();
+                                          setAiStatus(status);
+                                        }}
                                       >
                                         <RefreshCw className="h-3 w-3 mr-1" />
                                         Reconnect
