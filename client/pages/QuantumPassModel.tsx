@@ -138,6 +138,43 @@ const QuantumPassModel = () => {
     { id: 'tab-2', title: 'Stack Overflow', url: 'https://stackoverflow.com', active: false }
   ]);
 
+  // Progress tracking state
+  const [progressTasks, setProgressTasks] = useState([
+    {
+      id: 'task-1',
+      title: 'System Monitoring',
+      description: 'Monitor system performance and detect errors',
+      assignedAgent: 'monitor-001',
+      progress: 85,
+      status: 'in_progress',
+      notes: ['Started monitoring at startup', 'Detected 3 performance issues', 'Memory usage stable'],
+      startTime: new Date(),
+      estimatedCompletion: new Date(Date.now() + 30 * 60 * 1000)
+    },
+    {
+      id: 'task-2',
+      title: 'Error Fixing',
+      description: 'Automatically detect and fix application errors',
+      assignedAgent: 'fixer-001',
+      progress: 0,
+      status: 'pending',
+      notes: ['Waiting for error detection'],
+      startTime: null,
+      estimatedCompletion: null
+    },
+    {
+      id: 'task-3',
+      title: 'Data Analysis',
+      description: 'Analyze uploaded files and user interactions',
+      assignedAgent: 'analyzer-001',
+      progress: 45,
+      status: 'in_progress',
+      notes: ['Processing user upload queue', 'Found 2 data patterns'],
+      startTime: new Date(Date.now() - 15 * 60 * 1000),
+      estimatedCompletion: new Date(Date.now() + 20 * 60 * 1000)
+    }
+  ]);
+
   // Canvas state
   const [canvasEntities, setCanvasEntities] = useState<CanvasEntity[]>([]);
   const [artificialMass, setArtificialMass] = useState(0);
@@ -2997,7 +3034,7 @@ If task is complete, confirm completion. If issues found, provide corrective act
 
                         // Test AI endpoint
                         const aiConnected = await aiService.testConnection();
-                        results.push(aiConnected ? '✅ AI Service: Connected' : '❌ AI Service: Failed');
+                        results.push(aiConnected ? '�� AI Service: Connected' : '❌ AI Service: Failed');
 
                         // Test agents
                         const activeAgents = aiAgents.filter(a => a.status === 'working').length;
