@@ -76,38 +76,40 @@ class QuantumPassAIService {
   }
 
   private loadConfiguration() {
+    const defaultConfig = {
+      endpoint: 'https://ai.quantumpass.io/ollama/api/chat',
+      model: 'qwen2.5vl:7b',
+      temperature: 0.7,
+      maxTokens: 4000,
+      contextWindow: 10000,
+      timeout: 300000
+    };
+
     try {
       const saved = localStorage.getItem('ai_api_config');
-      if (saved) {
+      if (saved && saved.trim() !== '') {
         const savedConfig = JSON.parse(saved);
-        this.config = {
-          endpoint: savedConfig.endpoint || 'https://ai.quantumpass.io/ollama/api/chat',
-          model: savedConfig.model || 'qwen2.5vl:7b',
-          temperature: savedConfig.temperature || 0.7,
-          maxTokens: savedConfig.maxTokens || 4000,
-          contextWindow: savedConfig.contextWindow || 10000,
-          timeout: savedConfig.timeout || 300000
-        };
+        if (typeof savedConfig === 'object' && savedConfig !== null) {
+          this.config = {
+            endpoint: savedConfig.endpoint || defaultConfig.endpoint,
+            model: savedConfig.model || defaultConfig.model,
+            temperature: typeof savedConfig.temperature === 'number' ? savedConfig.temperature : defaultConfig.temperature,
+            maxTokens: typeof savedConfig.maxTokens === 'number' ? savedConfig.maxTokens : defaultConfig.maxTokens,
+            contextWindow: typeof savedConfig.contextWindow === 'number' ? savedConfig.contextWindow : defaultConfig.contextWindow,
+            timeout: typeof savedConfig.timeout === 'number' ? savedConfig.timeout : defaultConfig.timeout
+          };
+        } else {
+          console.warn('Invalid AI configuration format, using defaults');
+          this.config = defaultConfig;
+        }
       } else {
-        this.config = {
-          endpoint: 'https://ai.quantumpass.io/ollama/api/chat',
-          model: 'qwen2.5vl:7b',
-          temperature: 0.7,
-          maxTokens: 4000,
-          contextWindow: 10000,
-          timeout: 300000
-        };
+        this.config = defaultConfig;
       }
     } catch (error) {
-      console.error('Failed to load AI configuration:', error);
-      this.config = {
-        endpoint: 'https://ai.quantumpass.io/ollama/api/chat',
-        model: 'qwen2.5vl:7b',
-        temperature: 0.7,
-        maxTokens: 4000,
-        contextWindow: 10000,
-        timeout: 300000
-      };
+      console.error('Failed to load AI configuration, clearing corrupted data:', error);
+      // Clear corrupted configuration and use defaults
+      localStorage.removeItem('ai_api_config');
+      this.config = defaultConfig;
     }
   }
 
