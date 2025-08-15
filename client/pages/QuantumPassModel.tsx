@@ -2381,7 +2381,7 @@ If task is complete, confirm completion. If issues found, provide corrective act
                         setMessages(prev => [...prev, controlMessage]);
                         alert('✅ AI has taken control of the application');
                       } catch (error) {
-                        console.error('❌ Control Error:', error);
+                        console.error('�� Control Error:', error);
                         alert(`❌ Error: ${error.message}`);
                       } finally {
                         setIsLoading(false);
@@ -2670,58 +2670,227 @@ If task is complete, confirm completion. If issues found, provide corrective act
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <Target className="h-5 w-5 text-red-400" />
-                  Goals & Tasks Management
+                  Progress Tracking & Goals
                 </CardTitle>
                 <CardDescription>
-                  Set goals, create tasks, and track AI progress
+                  Real-time progress display with goals, notes, and agent assignments
                 </CardDescription>
               </CardHeader>
 
               <CardContent>
-                <div className="space-y-4">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <Card className="bg-slate-700 border-slate-600">
-                      <CardContent className="p-4">
-                        <h4 className="font-medium mb-2">Active Goals</h4>
-                        <div className="space-y-2 text-sm">
-                          <div className="flex items-center justify-between">
-                            <span>System Optimization</span>
-                            <Badge variant="outline" className="bg-blue-900 text-blue-300">75%</Badge>
+                <div className="space-y-6">
+                  {/* Progress Tasks List */}
+                  <div className="space-y-4">
+                    <h4 className="font-medium">Active Tasks & Progress</h4>
+                    {progressTasks.map(task => (
+                      <Card key={task.id} className="bg-slate-700 border-slate-600">
+                        <CardContent className="p-4">
+                          <div className="flex items-center justify-between mb-3">
+                            <div className="flex items-center gap-2">
+                              <Badge variant="outline" className={
+                                task.status === 'completed' ? 'bg-green-900 text-green-300' :
+                                task.status === 'in_progress' ? 'bg-blue-900 text-blue-300' :
+                                task.status === 'pending' ? 'bg-yellow-900 text-yellow-300' :
+                                'bg-red-900 text-red-300'
+                              }>
+                                {task.status.replace('_', ' ').toUpperCase()}
+                              </Badge>
+                              <span className="font-medium">{task.title}</span>
+                            </div>
+                            <Badge variant="outline" className="bg-slate-600 text-slate-300">
+                              {task.assignedAgent}
+                            </Badge>
                           </div>
-                          <div className="flex items-center justify-between">
-                            <span>Error Reduction</span>
-                            <Badge variant="outline" className="bg-green-900 text-green-300">90%</Badge>
-                          </div>
-                          <div className="flex items-center justify-between">
-                            <span>Feature Development</span>
-                            <Badge variant="outline" className="bg-yellow-900 text-yellow-300">45%</Badge>
-                          </div>
-                        </div>
-                      </CardContent>
-                    </Card>
 
-                    <Card className="bg-slate-700 border-slate-600">
-                      <CardContent className="p-4">
-                        <h4 className="font-medium mb-2">Task Queue</h4>
-                        <div className="space-y-2 text-sm">
-                          <div>🔄 Processing uploaded files</div>
-                          <div>⏳ Analyzing system performance</div>
-                          <div>🔍 Scanning for errors</div>
-                          <div>📊 Generating reports</div>
-                        </div>
-                      </CardContent>
-                    </Card>
+                          <p className="text-sm text-slate-300 mb-3">{task.description}</p>
+
+                          {/* Progress Bar */}
+                          <div className="mb-3">
+                            <div className="flex justify-between text-xs text-slate-400 mb-1">
+                              <span>Progress</span>
+                              <span>{task.progress}%</span>
+                            </div>
+                            <Progress value={task.progress} className="h-2" />
+                          </div>
+
+                          {/* Notes Section */}
+                          <div className="mb-3">
+                            <h5 className="text-xs text-slate-400 mb-2">Progress Notes:</h5>
+                            <div className="space-y-1">
+                              {task.notes.map((note, index) => (
+                                <div key={index} className="text-xs text-slate-300 flex items-center gap-2">
+                                  <div className="w-1 h-1 bg-slate-500 rounded-full"></div>
+                                  {note}
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          {/* Timing Information */}
+                          <div className="grid grid-cols-2 gap-4 text-xs text-slate-400">
+                            <div>
+                              <span className="text-slate-500">Started:</span> {task.startTime ? task.startTime.toLocaleString() : 'Not started'}
+                            </div>
+                            <div>
+                              <span className="text-slate-500">ETA:</span> {task.estimatedCompletion ? task.estimatedCompletion.toLocaleTimeString() : 'N/A'}
+                            </div>
+                          </div>
+
+                          {/* Task Actions */}
+                          <div className="flex gap-2 mt-3">
+                            <Button
+                              size="sm"
+                              variant="outline"
+                              className="bg-slate-600 border-slate-500 text-xs"
+                              onClick={() => {
+                                const newNote = prompt('Add progress note:');
+                                if (newNote) {
+                                  setProgressTasks(prev => prev.map(t =>
+                                    t.id === task.id
+                                      ? { ...t, notes: [...t.notes, `[${new Date().toLocaleTimeString()}] ${newNote}`] }
+                                      : t
+                                  ));
+                                }
+                              }}
+                            >
+                              <Plus className="h-3 w-3 mr-1" />
+                              Add Note
+                            </Button>
+                            <Button
+                              size="sm"
+                              variant="outline"
+                              className="bg-blue-600 border-blue-500 text-xs"
+                              onClick={() => {
+                                const newProgress = prompt('Update progress (0-100):');
+                                if (newProgress && !isNaN(parseInt(newProgress))) {
+                                  setProgressTasks(prev => prev.map(t =>
+                                    t.id === task.id
+                                      ? { ...t, progress: Math.min(100, Math.max(0, parseInt(newProgress))) }
+                                      : t
+                                  ));
+                                }
+                              }}
+                            >
+                              <Activity className="h-3 w-3 mr-1" />
+                              Update Progress
+                            </Button>
+                            <Button
+                              size="sm"
+                              variant="outline"
+                              className="bg-green-600 border-green-500 text-xs"
+                              onClick={() => {
+                                if (task.status !== 'completed') {
+                                  setProgressTasks(prev => prev.map(t =>
+                                    t.id === task.id
+                                      ? {
+                                          ...t,
+                                          status: 'completed',
+                                          progress: 100,
+                                          notes: [...t.notes, `[${new Date().toLocaleTimeString()}] Task completed by user`]
+                                        }
+                                      : t
+                                  ));
+                                }
+                              }}
+                              disabled={task.status === 'completed'}
+                            >
+                              <CheckCircle className="h-3 w-3 mr-1" />
+                              Complete
+                            </Button>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    ))}
                   </div>
 
-                  <div className="flex gap-2">
-                    <Input
-                      placeholder="Create new goal or task..."
-                      className="flex-1 bg-slate-700 border-slate-600"
-                    />
-                    <Button className="bg-red-600 hover:bg-red-700">
-                      <Plus className="h-4 w-4 mr-2" />
-                      Add Goal
-                    </Button>
+                  {/* Add New Task */}
+                  <Card className="bg-slate-700 border-slate-600">
+                    <CardContent className="p-4">
+                      <h4 className="font-medium mb-3">Create New Task</h4>
+                      <div className="space-y-3">
+                        <Input
+                          placeholder="Task title..."
+                          className="bg-slate-600 border-slate-500 text-white"
+                        />
+                        <Textarea
+                          placeholder="Task description..."
+                          className="bg-slate-600 border-slate-500 text-white resize-none"
+                          rows={2}
+                        />
+                        <div className="grid grid-cols-2 gap-2">
+                          <select className="bg-slate-600 border-slate-500 text-white rounded p-2 text-sm">
+                            <option value="">Assign to agent...</option>
+                            {aiAgents.map(agent => (
+                              <option key={agent.id} value={agent.id}>
+                                {agent.name} ({agent.type})
+                              </option>
+                            ))}
+                          </select>
+                          <Button
+                            onClick={() => {
+                              const newTask = {
+                                id: `task-${Date.now()}`,
+                                title: 'New Task',
+                                description: 'User created task',
+                                assignedAgent: 'system',
+                                progress: 0,
+                                status: 'pending' as const,
+                                notes: ['Task created by user'],
+                                startTime: new Date(),
+                                estimatedCompletion: null
+                              };
+                              setProgressTasks(prev => [...prev, newTask]);
+                            }}
+                            className="bg-red-600 hover:bg-red-700"
+                          >
+                            <Plus className="h-4 w-4 mr-2" />
+                            Create Task
+                          </Button>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Summary Stats */}
+                  <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <Card className="bg-slate-700 border-slate-600">
+                      <CardContent className="p-3">
+                        <div className="text-center">
+                          <div className="text-2xl font-bold text-blue-400">{progressTasks.length}</div>
+                          <div className="text-xs text-slate-400">Total Tasks</div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                    <Card className="bg-slate-700 border-slate-600">
+                      <CardContent className="p-3">
+                        <div className="text-center">
+                          <div className="text-2xl font-bold text-green-400">
+                            {progressTasks.filter(t => t.status === 'completed').length}
+                          </div>
+                          <div className="text-xs text-slate-400">Completed</div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                    <Card className="bg-slate-700 border-slate-600">
+                      <CardContent className="p-3">
+                        <div className="text-center">
+                          <div className="text-2xl font-bold text-yellow-400">
+                            {progressTasks.filter(t => t.status === 'in_progress').length}
+                          </div>
+                          <div className="text-xs text-slate-400">In Progress</div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                    <Card className="bg-slate-700 border-slate-600">
+                      <CardContent className="p-3">
+                        <div className="text-center">
+                          <div className="text-2xl font-bold text-slate-400">
+                            {Math.round(progressTasks.reduce((acc, t) => acc + t.progress, 0) / progressTasks.length)}%
+                          </div>
+                          <div className="text-xs text-slate-400">Avg Progress</div>
+                        </div>
+                      </CardContent>
+                    </Card>
                   </div>
                 </div>
               </CardContent>
