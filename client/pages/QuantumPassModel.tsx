@@ -1084,15 +1084,39 @@ const QuantumPassModel = () => {
                     </Button>
 
                     <div className="space-y-2">
-                      <Button variant="outline" className="w-full bg-slate-700 border-slate-600 text-sm">
+                      <Button
+                        variant="outline"
+                        className="w-full bg-green-700 border-green-600 text-sm"
+                        onClick={async () => {
+                          for (const agent of aiAgents) {
+                            await activateAgent(agent.id);
+                          }
+                        }}
+                      >
                         <Play className="h-3 w-3 mr-2" />
                         Start All Agents
                       </Button>
-                      <Button variant="outline" className="w-full bg-slate-700 border-slate-600 text-sm">
+                      <Button
+                        variant="outline"
+                        className="w-full bg-orange-700 border-orange-600 text-sm"
+                        onClick={async () => {
+                          for (const agent of aiAgents) {
+                            await deactivateAgent(agent.id);
+                          }
+                        }}
+                      >
                         <Pause className="h-3 w-3 mr-2" />
                         Pause All Agents
                       </Button>
-                      <Button variant="outline" className="w-full bg-slate-700 border-slate-600 text-sm">
+                      <Button
+                        variant="outline"
+                        className="w-full bg-blue-700 border-blue-600 text-sm"
+                        onClick={async () => {
+                          for (const agent of aiAgents) {
+                            await resetAgent(agent.id);
+                          }
+                        }}
+                      >
                         <RefreshCw className="h-3 w-3 mr-2" />
                         Restart Agents
                       </Button>
