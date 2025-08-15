@@ -745,7 +745,7 @@ const QuantumPassModel = () => {
             taskResult = 'Performing general tasks...';
         }
 
-        // Update agent with task result
+        // Update agent with task result and increment counter
         setAiAgents(prev => prev.map(a =>
           a.id === agentId
             ? {
@@ -754,11 +754,27 @@ const QuantumPassModel = () => {
                 lastActivity: new Date(),
                 performance: {
                   ...a.performance,
-                  tasksCompleted: a.performance.tasksCompleted + 1
+                  tasksCompleted: a.performance.tasksCompleted + 1,
+                  successRate: Math.min(100, a.performance.successRate + Math.random() * 2)
                 }
               }
             : a
         ));
+
+        // Update progress tracking if task exists
+        setProgressTasks(prev => prev.map(task => {
+          if (task.assignedAgent === agentId && task.status === 'in_progress') {
+            const progressIncrement = Math.floor(Math.random() * 15) + 5; // 5-20% increment
+            const newProgress = Math.min(100, task.progress + progressIncrement);
+            return {
+              ...task,
+              progress: newProgress,
+              notes: [...task.notes, `[${new Date().toLocaleTimeString()}] ${taskResult}`],
+              status: newProgress >= 100 ? 'completed' : 'in_progress'
+            };
+          }
+          return task;
+        }));
 
       } catch (error) {
         console.error(`Task error for agent ${agentId}:`, error);
