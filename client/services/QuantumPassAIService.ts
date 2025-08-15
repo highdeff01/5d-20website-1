@@ -719,6 +719,21 @@ class QuantumPassAIService {
       case 'reset_agent':
         return this.resetAgent(parameters?.agentId);
 
+      case 'update_agent_task':
+        return this.updateAgentTask(parameters?.agentId, parameters?.task);
+
+      case 'stop_agent_task':
+        return this.stopAgentTask(parameters?.agentId);
+
+      case 'skip_agent_task':
+        return this.skipAgentTask(parameters?.agentId);
+
+      case 'stop_all_tasks':
+        return this.stopAllTasks();
+
+      case 'assign_task':
+        return this.assignTask(parameters?.agentId, parameters?.task, parameters?.priority);
+
       default:
         throw new Error(`Command ${command.id} not implemented`);
     }
