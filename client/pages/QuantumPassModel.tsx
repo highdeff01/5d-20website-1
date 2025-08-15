@@ -163,12 +163,19 @@ const QuantumPassModel = () => {
     models: {
       primary: 'llama3.1:latest',
       vision: 'qwen7b:latest',
-      testing: 'gpt2:latest'
+      testing: 'gpt2-medium',
+      backup: 'gpt2'
     },
     multiModelEnabled: true,
     visionEnabled: true,
     ocrEnabled: true,
-    screenShotInterval: 5000
+    screenShotInterval: 5000,
+    backupMethods: {
+      transformersEnabled: false,
+      pipelineEnabled: false,
+      localModelPath: '',
+      fallbackToLocal: true
+    }
   });
 
   // Initialize AI services
