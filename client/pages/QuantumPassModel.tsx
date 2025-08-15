@@ -1227,6 +1227,8 @@ const QuantumPassModel = () => {
                                   <div>
                                     <label className="text-xs text-slate-400 mb-1 block">Helper Data & Context</label>
                                     <Textarea
+                                      value={taskAssignment.contextData}
+                                      onChange={(e) => setTaskAssignment(prev => ({ ...prev, contextData: e.target.value }))}
                                       placeholder="Add context, data, or instructions to help this agent..."
                                       className="bg-slate-600 border-slate-500 text-white resize-none text-sm"
                                       rows={3}
@@ -1234,6 +1236,12 @@ const QuantumPassModel = () => {
                                     <Button
                                       size="sm"
                                       className="mt-2 bg-purple-600 hover:bg-purple-700 text-xs"
+                                      onClick={() => {
+                                        if (taskAssignment.contextData.trim()) {
+                                          addContextDataToAgent(agent.id, taskAssignment.contextData);
+                                        }
+                                      }}
+                                      disabled={!taskAssignment.contextData.trim()}
                                     >
                                       <Database className="h-3 w-3 mr-1" />
                                       Add Context Data
@@ -1715,7 +1723,7 @@ const QuantumPassModel = () => {
                         <div className="space-y-2 text-sm">
                           <div>🔄 Processing uploaded files</div>
                           <div>⏳ Analyzing system performance</div>
-                          <div>�� Scanning for errors</div>
+                          <div>🔍 Scanning for errors</div>
                           <div>📊 Generating reports</div>
                         </div>
                       </CardContent>
