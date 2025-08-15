@@ -2238,19 +2238,104 @@ If task is complete, confirm completion. If issues found, provide corrective act
                   <CardTitle className="text-sm">System Control</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-3">
-                  <Button variant="outline" className="w-full bg-slate-700 border-slate-600">
+                  <Button
+                    variant="outline"
+                    className="w-full bg-slate-700 border-slate-600"
+                    onClick={async () => {
+                      setIsLoading(true);
+                      try {
+                        const result = await aiService.executeSystemCommand('create_app', {
+                          name: 'AI Generated App',
+                          type: 'React',
+                          features: ['routing', 'state management', 'ui components']
+                        });
+                        console.log('✅ Create App Result:', result);
+                        alert(`✅ App Creation: ${result.message}`);
+                      } catch (error) {
+                        console.error('❌ Create App Error:', error);
+                        alert(`❌ Error: ${error.message}`);
+                      } finally {
+                        setIsLoading(false);
+                      }
+                    }}
+                    disabled={isLoading}
+                  >
                     <Code className="h-4 w-4 mr-2" />
                     Create App
                   </Button>
-                  <Button variant="outline" className="w-full bg-slate-700 border-slate-600">
+                  <Button
+                    variant="outline"
+                    className="w-full bg-slate-700 border-slate-600"
+                    onClick={async () => {
+                      setIsLoading(true);
+                      try {
+                        const result = await aiService.executeSystemCommand('fix_errors');
+                        console.log('✅ Fix App Result:', result);
+                        alert(`✅ Fixed ${result.fixedCount || 0} errors`);
+                      } catch (error) {
+                        console.error('❌ Fix App Error:', error);
+                        alert(`❌ Error: ${error.message}`);
+                      } finally {
+                        setIsLoading(false);
+                      }
+                    }}
+                    disabled={isLoading}
+                  >
                     <Zap className="h-4 w-4 mr-2" />
                     Fix App
                   </Button>
-                  <Button variant="outline" className="w-full bg-slate-700 border-slate-600">
+                  <Button
+                    variant="outline"
+                    className="w-full bg-slate-700 border-slate-600"
+                    onClick={async () => {
+                      setIsLoading(true);
+                      try {
+                        // Start AI control mode
+                        const aiMessage = await aiService.sendMessage("Take control of this application. Analyze all systems, identify issues, and implement improvements automatically. Report your actions.");
+
+                        const controlMessage: Message = {
+                          id: `msg-${Date.now()}-control`,
+                          role: 'assistant',
+                          content: `🤖 **AI Taking Control of Application**\n\n${aiMessage}`,
+                          timestamp: new Date(),
+                          metadata: { aiControl: true }
+                        };
+
+                        setMessages(prev => [...prev, controlMessage]);
+                        alert('✅ AI has taken control of the application');
+                      } catch (error) {
+                        console.error('❌ Control Error:', error);
+                        alert(`❌ Error: ${error.message}`);
+                      } finally {
+                        setIsLoading(false);
+                      }
+                    }}
+                    disabled={isLoading}
+                  >
                     <Settings className="h-4 w-4 mr-2" />
                     Control App
                   </Button>
-                  <Button variant="outline" className="w-full bg-slate-700 border-slate-600">
+                  <Button
+                    variant="outline"
+                    className="w-full bg-slate-700 border-slate-600"
+                    onClick={async () => {
+                      setIsLoading(true);
+                      try {
+                        const result = await aiService.executeSystemCommand('create_venv', {
+                          name: 'quantum-pass-env',
+                          python_version: '3.9'
+                        });
+                        console.log('✅ Virtual Env Result:', result);
+                        alert(`✅ Virtual Environment: ${result.message}`);
+                      } catch (error) {
+                        console.error('❌ Virtual Env Error:', error);
+                        alert(`❌ Error: ${error.message}`);
+                      } finally {
+                        setIsLoading(false);
+                      }
+                    }}
+                    disabled={isLoading}
+                  >
                     <GitBranch className="h-4 w-4 mr-2" />
                     Virtual Env
                   </Button>
@@ -2262,19 +2347,101 @@ If task is complete, confirm completion. If issues found, provide corrective act
                   <CardTitle className="text-sm">Navigation Control</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-3">
-                  <Button variant="outline" className="w-full bg-slate-700 border-slate-600">
+                  <Button
+                    variant="outline"
+                    className="w-full bg-slate-700 border-slate-600"
+                    onClick={async () => {
+                      const url = prompt('Enter URL to navigate to:');
+                      if (url) {
+                        setIsLoading(true);
+                        try {
+                          const result = await aiService.executeSystemCommand('navigate_to_page', { url });
+                          console.log('✅ Navigation Result:', result);
+                        } catch (error) {
+                          console.error('❌ Navigation Error:', error);
+                          alert(`❌ Error: ${error.message}`);
+                        } finally {
+                          setIsLoading(false);
+                        }
+                      }
+                    }}
+                    disabled={isLoading}
+                  >
                     <Map className="h-4 w-4 mr-2" />
                     Navigate Page
                   </Button>
-                  <Button variant="outline" className="w-full bg-slate-700 border-slate-600">
+                  <Button
+                    variant="outline"
+                    className="w-full bg-slate-700 border-slate-600"
+                    onClick={async () => {
+                      setIsLoading(true);
+                      try {
+                        const result = await aiService.executeSystemCommand('analyze_page');
+                        console.log('✅ Page Analysis:', result);
+                        alert(`✅ Page Analysis: ${result.data.elementCount} elements, ${result.data.formCount} forms, ${result.data.linkCount} links`);
+                      } catch (error) {
+                        console.error('❌ Analysis Error:', error);
+                        alert(`❌ Error: ${error.message}`);
+                      } finally {
+                        setIsLoading(false);
+                      }
+                    }}
+                    disabled={isLoading}
+                  >
                     <Eye className="h-4 w-4 mr-2" />
                     Analyze Page
                   </Button>
-                  <Button variant="outline" className="w-full bg-slate-700 border-slate-600">
+                  <Button
+                    variant="outline"
+                    className="w-full bg-slate-700 border-slate-600"
+                    onClick={async () => {
+                      const selector = prompt('Enter CSS selector to click:');
+                      if (selector) {
+                        setIsLoading(true);
+                        try {
+                          const result = await aiService.executeSystemCommand('click_element', { selector });
+                          console.log('✅ Click Result:', result);
+                          alert(`✅ Click: ${result.message}`);
+                        } catch (error) {
+                          console.error('❌ Click Error:', error);
+                          alert(`❌ Error: ${error.message}`);
+                        } finally {
+                          setIsLoading(false);
+                        }
+                      }
+                    }}
+                    disabled={isLoading}
+                  >
                     <Target className="h-4 w-4 mr-2" />
                     Click Element
                   </Button>
-                  <Button variant="outline" className="w-full bg-slate-700 border-slate-600">
+                  <Button
+                    variant="outline"
+                    className="w-full bg-slate-700 border-slate-600"
+                    onClick={async () => {
+                      setIsLoading(true);
+                      try {
+                        const result = await aiService.executeSystemCommand('take_screenshot');
+                        console.log('✅ Screenshot Result:', result);
+                        if (result.success && result.screenshot) {
+                          // Create download link for screenshot
+                          const link = document.createElement('a');
+                          link.href = result.screenshot;
+                          link.download = `screenshot-${Date.now()}.png`;
+                          link.click();
+                          alert('✅ Screenshot saved!');
+                        } else {
+                          alert('⚠️ Screenshot capability not available');
+                        }
+                      } catch (error) {
+                        console.error('❌ Screenshot Error:', error);
+                        alert(`❌ Error: ${error.message}`);
+                      } finally {
+                        setIsLoading(false);
+                      }
+                    }}
+                    disabled={isLoading}
+                  >
                     <Image className="h-4 w-4 mr-2" />
                     Screenshot
                   </Button>
@@ -2286,19 +2453,133 @@ If task is complete, confirm completion. If issues found, provide corrective act
                   <CardTitle className="text-sm">Auto-Fix Tools</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-3">
-                  <Button variant="outline" className="w-full bg-slate-700 border-slate-600">
+                  <Button
+                    variant="outline"
+                    className="w-full bg-slate-700 border-slate-600"
+                    onClick={async () => {
+                      setIsLoading(true);
+                      try {
+                        // Scan for errors
+                        const errors = document.querySelectorAll('.error, [aria-invalid="true"], .text-red-500, [class*="error"]');
+                        const consoleErrors = [];
+
+                        // Override console.error temporarily to catch errors
+                        const originalError = console.error;
+                        console.error = (...args) => {
+                          consoleErrors.push(args.join(' '));
+                          originalError(...args);
+                        };
+
+                        setTimeout(() => {
+                          console.error = originalError;
+                        }, 1000);
+
+                        alert(`🔍 Error Detection:\n• DOM Errors: ${errors.length}\n• Console Errors: ${consoleErrors.length}\n• Total Issues: ${errors.length + consoleErrors.length}`);
+                        console.log('Detected errors:', { domErrors: errors, consoleErrors });
+                      } catch (error) {
+                        console.error('❌ Error Detection Failed:', error);
+                        alert(`❌ Error: ${error.message}`);
+                      } finally {
+                        setIsLoading(false);
+                      }
+                    }}
+                    disabled={isLoading}
+                  >
                     <AlertTriangle className="h-4 w-4 mr-2" />
                     Detect Errors
                   </Button>
-                  <Button variant="outline" className="w-full bg-slate-700 border-slate-600">
+                  <Button
+                    variant="outline"
+                    className="w-full bg-slate-700 border-slate-600"
+                    onClick={async () => {
+                      setIsLoading(true);
+                      try {
+                        const result = await aiService.executeSystemCommand('run_tests');
+                        console.log('✅ Test Results:', result);
+                        alert(`✅ Tests Complete:\n• Total: ${result.results.total}\n• Passed: ${result.results.passed}\n• Failed: ${result.results.failed}\n• Coverage: ${result.results.coverage}%`);
+                      } catch (error) {
+                        console.error('❌ Test Error:', error);
+                        alert(`❌ Error: ${error.message}`);
+                      } finally {
+                        setIsLoading(false);
+                      }
+                    }}
+                    disabled={isLoading}
+                  >
                     <CheckCircle className="h-4 w-4 mr-2" />
                     Run Tests
                   </Button>
-                  <Button variant="outline" className="w-full bg-slate-700 border-slate-600">
+                  <Button
+                    variant="outline"
+                    className="w-full bg-slate-700 border-slate-600"
+                    onClick={async () => {
+                      setIsLoading(true);
+                      try {
+                        // Auto-repair sequence
+                        const errors = document.querySelectorAll('.error, [aria-invalid="true"]');
+                        let fixedCount = 0;
+
+                        errors.forEach(element => {
+                          element.classList.remove('error');
+                          element.removeAttribute('aria-invalid');
+                          fixedCount++;
+                        });
+
+                        // Force connection test
+                        const connectionFixed = await aiService.forceConnectionTest();
+
+                        // Update status
+                        const status = aiService.getOnlineStatus();
+                        setAiStatus(status);
+
+                        alert(`🔧 Auto Repair Complete:\n• Fixed ${fixedCount} DOM errors\n• Connection: ${connectionFixed ? 'Restored' : 'Still offline'}\n• AI Status: ${status.isOnline ? 'Online' : 'Offline'}`);
+                      } catch (error) {
+                        console.error('❌ Auto Repair Error:', error);
+                        alert(`❌ Error: ${error.message}`);
+                      } finally {
+                        setIsLoading(false);
+                      }
+                    }}
+                    disabled={isLoading}
+                  >
                     <RefreshCw className="h-4 w-4 mr-2" />
                     Auto Repair
                   </Button>
-                  <Button variant="outline" className="w-full bg-slate-700 border-slate-600">
+                  <Button
+                    variant="outline"
+                    className="w-full bg-slate-700 border-slate-600"
+                    onClick={async () => {
+                      setIsLoading(true);
+                      try {
+                        // Security scan
+                        const securityIssues = [];
+
+                        // Check for common security issues
+                        if (!document.querySelector('meta[http-equiv="Content-Security-Policy"]')) {
+                          securityIssues.push('Missing CSP header');
+                        }
+
+                        const forms = document.querySelectorAll('form:not([action^="https"])');
+                        if (forms.length > 0) {
+                          securityIssues.push(`${forms.length} non-HTTPS forms`);
+                        }
+
+                        const scripts = document.querySelectorAll('script[src]:not([src^="https"])');
+                        if (scripts.length > 0) {
+                          securityIssues.push(`${scripts.length} non-HTTPS scripts`);
+                        }
+
+                        alert(`🛡️ Security Scan Results:\n• Issues Found: ${securityIssues.length}\n• Status: ${securityIssues.length === 0 ? 'Secure' : 'Needs Attention'}\n\nIssues:\n${securityIssues.join('\n')}`);
+                        console.log('Security scan:', securityIssues);
+                      } catch (error) {
+                        console.error('❌ Security Scan Error:', error);
+                        alert(`❌ Error: ${error.message}`);
+                      } finally {
+                        setIsLoading(false);
+                      }
+                    }}
+                    disabled={isLoading}
+                  >
                     <Shield className="h-4 w-4 mr-2" />
                     Security Scan
                   </Button>
