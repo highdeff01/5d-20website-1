@@ -949,6 +949,110 @@ class QuantumPassAIService {
     this.onlineStatusCallbacks.delete(callback);
   }
 
+  public async checkOnlineStatus(): Promise<boolean> {
+    return await this.pingService();
+  }
+
+  public async testConnection(): Promise<boolean> {
+    try {
+      console.log('🔍 Testing AI connection...');
+
+      const testPayload = {
+        model: this.config.model,
+        messages: [
+          {
+            role: 'user',
+            content: 'Hello! This is a connection test. Please respond with "Connected" if you receive this.'
+          }
+        ],
+        temperature: 0.1,
+        max_tokens: 10,
+        stream: false
+      };
+
+      // Use XMLHttpRequest to avoid any fetch wrapper interference
+      const isConnected = await new Promise<boolean>((resolve) => {
+        const xhr = new XMLHttpRequest();
+        const timeout = setTimeout(() => {
+          xhr.abort();
+          resolve(false);
+        }, this.config.timeout || 10000);
+
+        xhr.onload = () => {
+          clearTimeout(timeout);
+          try {
+            if (xhr.status >= 200 && xhr.status < 300) {
+              const response = JSON.parse(xhr.responseText);
+              console.log('✅ AI connection test successful:', response);
+              resolve(true);
+            } else {
+              console.log('❌ AI connection test failed:', xhr.status, xhr.responseText);
+              resolve(false);
+            }
+          } catch (error) {
+            console.log('❌ AI connection test parse error:', error);
+            resolve(false);
+          }
+        };
+
+        xhr.onerror = () => {
+          clearTimeout(timeout);
+          console.log('❌ AI connection test network error');
+          resolve(false);
+        };
+
+        xhr.ontimeout = () => {
+          clearTimeout(timeout);
+          console.log('❌ AI connection test timeout');
+          resolve(false);
+        };
+
+        xhr.onabort = () => {
+          clearTimeout(timeout);
+          resolve(false);
+        };
+
+        try {
+          xhr.open('POST', this.config.endpoint, true);
+          xhr.setRequestHeader('Content-Type', 'application/json');
+          xhr.setRequestHeader('Accept', 'application/json');
+
+          // Add API key if available
+          const savedConfig = localStorage.getItem('ai_api_config');
+          if (savedConfig) {
+            try {
+              const config = JSON.parse(savedConfig);
+              if (config.apiKey) {
+                xhr.setRequestHeader('Authorization', `Bearer ${config.apiKey}`);
+              }
+            } catch (e) {
+              console.warn('Failed to parse API config for auth header');
+            }
+          }
+
+          xhr.send(JSON.stringify(testPayload));
+        } catch (error) {
+          clearTimeout(timeout);
+          console.log('❌ AI connection test error:', error);
+          resolve(false);
+        }
+      });
+
+      this.updateOnlineStatus(isConnected);
+      return isConnected;
+
+    } catch (error) {
+      console.error('❌ AI connection test failed:', error);
+      this.updateOnlineStatus(false);
+      return false;
+    }
+  }
+
+  public async forceConnectionTest(): Promise<boolean> {
+    this.lastPingAttempt = 0; // Reset rate limiting
+    return await this.testConnection();
+  }
+
   // Enhanced AI capabilities with confidence scoring
   public async sendConfidentMessage(content: string, files?: FileData[], minConfidence: number = 0.7): Promise<{ response: string; confidence: ConfidenceScore }> {
     const result = await this.confidenceScoring.makeConfidentAICall(
