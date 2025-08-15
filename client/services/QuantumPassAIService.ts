@@ -569,62 +569,51 @@ class QuantumPassAIService {
   }
 
   public async sendMessage(content: string, files?: FileData[]): Promise<string> {
-    try {
-      const userMessage: AIMessage = {
-        role: 'user',
-        content,
+    console.log('📤 Sending message:', content.substring(0, 50) + '...');
+
+    const userMessage: AIMessage = {
+      role: 'user',
+      content,
+      timestamp: new Date(),
+      files
+    };
+
+    this.conversation.push(userMessage);
+
+    // Check if online before attempting API call
+    if (!this.isOnline) {
+      console.log('🔌 AI offline - using fallback response');
+      const fallbackResponse = this.generateFallbackResponse(content, files);
+      const assistantMessage: AIMessage = {
+        role: 'assistant',
+        content: fallbackResponse,
         timestamp: new Date(),
-        files
+        metadata: { fallback: true, offline: true }
       };
+      this.conversation.push(assistantMessage);
+      this.saveConversationHistory();
+      return fallbackResponse;
+    }
 
-      this.conversation.push(userMessage);
-
-      // Use confidence scoring for enhanced AI calls
-      const aiResult = await this.confidenceScoring.makeConfidentAICall(
-        content,
-        {
-          currentPage: window.location.pathname,
-          files: files,
-          conversationLength: this.conversation.length,
-          agentStates: this.agents.map(a => ({ id: a.id, status: a.status }))
-        },
-        3 // max retries
-      );
+    try {
+      // Direct API call without confidence scoring to simplify debugging
+      const response = await this.makeDirectAPICall(content, files);
 
       const assistantMessage: AIMessage = {
         role: 'assistant',
-        content: aiResult.response,
+        content: response,
         timestamp: new Date(),
-        metadata: {
-          confidence: aiResult.confidenceScore,
-          fallback: !aiResult.success
-        }
+        metadata: { success: true }
       };
 
       this.conversation.push(assistantMessage);
       this.saveConversationHistory();
 
-      // Log confidence metrics
-      console.log(`💬 AI Response Confidence: ${(aiResult.confidenceScore.overallScore * 100).toFixed(1)}%`);
+      console.log('✅ AI response received:', response.substring(0, 50) + '...');
+      return response;
 
-      if (aiResult.confidenceScore.riskLevel === 'high') {
-        console.warn('⚠️ Low confidence response - consider retry or alternative approach');
-      }
-
-      return aiResult.response;
     } catch (error) {
-      console.error('Error sending message to AI:', error);
-
-      // Report error to self-fixing system
-      this.selfFixingSystem.handleDetectedError({
-        id: `ai_message_error_${Date.now()}`,
-        type: 'api',
-        severity: 'medium',
-        message: `AI message error: ${error}`,
-        location: 'QuantumPassAIService.sendMessage',
-        timestamp: new Date(),
-        context: { content, files, error: error.toString() }
-      } as any);
+      console.error('❌ AI API error:', error);
 
       // Fallback response
       const fallbackResponse = this.generateFallbackResponse(content, files);
@@ -636,8 +625,73 @@ class QuantumPassAIService {
       };
 
       this.conversation.push(assistantMessage);
+      this.saveConversationHistory();
       return fallbackResponse;
     }
+  }
+
+  private async makeDirectAPICall(content: string, files?: FileData[]): Promise<string> {
+    return new Promise<string>((resolve, reject) => {
+      const xhr = new XMLHttpRequest();
+      const payload = {
+        model: this.config.model,
+        messages: [
+          {
+            role: 'user',
+            content: content
+          }
+        ],
+        temperature: this.config.temperature,
+        max_tokens: this.config.maxTokens,
+        stream: false
+      };
+
+      xhr.timeout = this.config.timeout || 30000;
+
+      xhr.onload = () => {
+        try {
+          if (xhr.status >= 200 && xhr.status < 300) {
+            const response = JSON.parse(xhr.responseText);
+
+            // Handle different response formats
+            let messageContent = '';
+            if (response.choices && response.choices[0] && response.choices[0].message) {
+              messageContent = response.choices[0].message.content;
+            } else if (response.message && response.message.content) {
+              messageContent = response.message.content;
+            } else if (response.response) {
+              messageContent = response.response;
+            } else if (typeof response === 'string') {
+              messageContent = response;
+            } else {
+              messageContent = 'AI response received but format not recognized';
+            }
+
+            resolve(messageContent);
+          } else {
+            reject(new Error(`HTTP ${xhr.status}: ${xhr.responseText}`));
+          }
+        } catch (parseError) {
+          reject(new Error(`Response parse error: ${parseError.message}`));
+        }
+      };
+
+      xhr.onerror = () => reject(new Error('Network error'));
+      xhr.ontimeout = () => reject(new Error('Request timeout'));
+
+      try {
+        xhr.open('POST', this.config.endpoint);
+        xhr.setRequestHeader('Content-Type', 'application/json');
+        xhr.setRequestHeader('Accept', 'application/json');
+
+        console.log('🔗 Making API call to:', this.config.endpoint);
+        console.log('📋 Payload:', JSON.stringify(payload, null, 2));
+
+        xhr.send(JSON.stringify(payload));
+      } catch (error) {
+        reject(error);
+      }
+    });
   }
 
   private prepareMessageContent(message: AIMessage): string {
