@@ -175,6 +175,15 @@ const QuantumPassModel = () => {
     }
   ]);
 
+  // Agent activity logs
+  const [agentLogs, setAgentLogs] = useState<{[agentId: string]: string[]}>({
+    'monitor-001': [],
+    'fixer-001': [],
+    'navigator-001': [],
+    'analyzer-001': [],
+    'creator-001': []
+  });
+
   // Canvas state
   const [canvasEntities, setCanvasEntities] = useState<CanvasEntity[]>([]);
   const [artificialMass, setArtificialMass] = useState(0);
