@@ -1870,24 +1870,54 @@ If task is complete, confirm completion. If issues found, provide corrective act
                                     </div>
                                   </div>
 
-                                  {/* Agent Capabilities */}
-                                  <div>
-                                    <label className="text-xs text-slate-400 mb-1 block">Capabilities</label>
-                                    <div className="flex flex-wrap gap-1">
-                                      {agent.capabilities.map((cap, idx) => (
-                                        <Badge key={idx} variant="outline" className="text-xs bg-slate-600 border-slate-500">
-                                          {cap}
-                                        </Badge>
-                                      ))}
-                                    </div>
-                                  </div>
+                              {/* Agent Capabilities */}
+                              <div>
+                                <label className="text-xs text-slate-400 mb-1 block">Capabilities</label>
+                                <div className="flex flex-wrap gap-1">
+                                  {agent.capabilities.map((cap, idx) => (
+                                    <Badge key={idx} variant="outline" className="text-xs bg-slate-600 border-slate-500">
+                                      {cap}
+                                    </Badge>
+                                  ))}
                                 </div>
-                              )}
+                              </div>
+
+                              {/* Real-time Activity Log */}
+                              <div>
+                                <label className="text-xs text-slate-400 mb-1 block">Live Activity Feed</label>
+                                <div className="bg-slate-800 rounded p-2 max-h-32 overflow-y-auto">
+                                  {agentLogs[agent.id]?.length > 0 ? (
+                                    agentLogs[agent.id].slice(-5).map((log, idx) => (
+                                      <div key={idx} className="text-xs text-slate-300 mb-1 font-mono">
+                                        {log}
+                                      </div>
+                                    ))
+                                  ) : (
+                                    <div className="text-xs text-slate-500 italic">
+                                      {agent.status === 'working' ? 'Starting activity monitoring...' : 'Agent inactive'}
+                                    </div>
+                                  )}
+                                </div>
+                                <Button
+                                  size="sm"
+                                  variant="outline"
+                                  className="w-full mt-2 bg-slate-600 border-slate-500 text-xs"
+                                  onClick={() => {
+                                    console.log(`Agent ${agent.id} full activity log:`, agentLogs[agent.id]);
+                                    alert(`📊 ${agent.name} Activity Log\n\n${agentLogs[agent.id]?.slice(-10).join('\n') || 'No activity recorded'}\n\nCheck console for full log`);
+                                  }}
+                                >
+                                  <Eye className="h-3 w-3 mr-1" />
+                                  View Full Log
+                                </Button>
+                              </div>
                             </div>
-                          </CardContent>
-                        </Card>
-                      ))}
-                    </div>
+                          )}
+                        </div>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
                   </CardContent>
                 </Card>
               </div>
