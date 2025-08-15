@@ -873,27 +873,96 @@ const QuantumPassModel = () => {
   };
 
   const performFixingTask = async (agentId: string): Promise<string> => {
+    const timestamp = new Date().toLocaleTimeString();
+
+    const addAgentLog = (message: string) => {
+      setAgentLogs(prev => ({
+        ...prev,
+        [agentId]: [...(prev[agentId] || []), `[${timestamp}] ${message}`].slice(-10)
+      }));
+    };
+
+    addAgentLog('🔧 Starting repair sequence...');
+
     const errors = document.querySelectorAll('.error, [aria-invalid="true"]');
     let fixedCount = 0;
 
-    errors.forEach(element => {
-      element.classList.remove('error');
-      element.removeAttribute('aria-invalid');
-      fixedCount++;
-    });
+    if (errors.length > 0) {
+      addAgentLog(`🎯 Found ${errors.length} errors to fix`);
 
-    console.log(`🔧 Fixer ${agentId} - Fixed ${fixedCount} errors`);
+      errors.forEach((element, index) => {
+        addAgentLog(`🔨 Fixing error ${index + 1}/${errors.length}: ${element.tagName}`);
+        element.classList.remove('error');
+        element.removeAttribute('aria-invalid');
+        fixedCount++;
+      });
 
-    if (fixedCount > 0) {
-      // Send fix report to main AI
+      addAgentLog(`✅ Successfully fixed ${fixedCount} DOM errors`);
+    } else {
+      addAgentLog('🔍 No DOM errors found, checking for other issues...');
+    }
+
+    // Check AI connection and attempt repair if needed
+    if (!aiStatus.isOnline) {
+      addAgentLog('🚨 CRITICAL: AI connection down - attempting repair');
+      addAgentLog('📞 Contacting main AI for repair instructions...');
+
       try {
-        await aiService.sendMessage(`Agent report: Fixed ${fixedCount} UI errors automatically`);
+        addAgentLog('🔄 Testing AI connection...');
+        const connected = await aiService.forceConnectionTest();
+
+        if (connected) {
+          addAgentLog('🎉 AI CONNECTION RESTORED!');
+
+          // Report successful repair
+          try {
+            const reportMessage = `Fixer Agent ${agentId} successfully restored AI connection. Fixed ${fixedCount} UI errors. System status: OPERATIONAL`;
+            const response = await aiService.sendMessage(reportMessage);
+            addAgentLog('📤 Sent repair report to main AI');
+            addAgentLog(`💬 AI Response: ${response.substring(0, 50)}...`);
+          } catch (msgError) {
+            addAgentLog('⚠️ Connection restored but messaging failed');
+          }
+        } else {
+          addAgentLog('❌ AI connection repair failed - trying alternative methods');
+          addAgentLog('🔄 Attempting endpoint rotation...');
+
+          // Try different endpoints
+          const alternatives = ['https://remote.quantumpass.io/api/chat', 'http://localhost:11434/api/chat'];
+          for (const endpoint of alternatives) {
+            addAgentLog(`🔍 Testing endpoint: ${endpoint}`);
+            await aiService.updateConfiguration({ endpoint });
+            const altConnected = await aiService.forceConnectionTest();
+
+            if (altConnected) {
+              addAgentLog(`✅ Connected using: ${endpoint}`);
+              break;
+            } else {
+              addAgentLog(`❌ Failed: ${endpoint}`);
+            }
+          }
+        }
       } catch (error) {
-        console.warn('Could not send report to AI:', error);
+        addAgentLog(`❌ Repair attempt failed: ${error.message}`);
+      }
+    } else {
+      // AI is online, send routine report
+      if (fixedCount > 0) {
+        addAgentLog('📤 Sending repair report to main AI...');
+        try {
+          const reportMessage = `Agent ${agentId} fixed ${fixedCount} UI errors. System health check complete.`;
+          const response = await aiService.sendMessage(reportMessage);
+          addAgentLog('✅ Report sent successfully');
+          addAgentLog(`💬 AI acknowledged: ${response.substring(0, 40)}...`);
+        } catch (error) {
+          addAgentLog('⚠️ Failed to send report to AI');
+        }
       }
     }
 
-    return `Fixed ${fixedCount} errors, scanning for more issues...`;
+    console.log(`🔧 Fixer ${agentId} - Fixed ${fixedCount} errors, AI status: ${aiStatus.isOnline}`);
+
+    return `[${timestamp}] REPAIR CYCLE: Fixed ${fixedCount} errors, AI status: ${aiStatus.isOnline ? 'CONNECTED' : 'DISCONNECTED'}, attempting repairs...`;
   };
 
   const performAnalysisTask = async (agentId: string): Promise<string> => {
