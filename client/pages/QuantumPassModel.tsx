@@ -2381,7 +2381,7 @@ If task is complete, confirm completion. If issues found, provide corrective act
                         setMessages(prev => [...prev, controlMessage]);
                         alert('✅ AI has taken control of the application');
                       } catch (error) {
-                        console.error('�� Control Error:', error);
+                        console.error('❌ Control Error:', error);
                         alert(`❌ Error: ${error.message}`);
                       } finally {
                         setIsLoading(false);
@@ -2551,7 +2551,7 @@ If task is complete, confirm completion. If issues found, provide corrective act
                           console.error = originalError;
                         }, 1000);
 
-                        alert(`🔍 Error Detection:\n• DOM Errors: ${errors.length}\n• Console Errors: ${consoleErrors.length}\n• Total Issues: ${errors.length + consoleErrors.length}`);
+                        alert(`��� Error Detection:\n• DOM Errors: ${errors.length}\n• Console Errors: ${consoleErrors.length}\n• Total Issues: ${errors.length + consoleErrors.length}`);
                         console.log('Detected errors:', { domErrors: errors, consoleErrors });
                       } catch (error) {
                         console.error('❌ Error Detection Failed:', error);
@@ -2949,14 +2949,32 @@ If task is complete, confirm completion. If issues found, provide corrective act
 
                     <div>
                       <label className="text-sm text-slate-300 mb-2 block">Testing Model</label>
-                      <Input
+                      <select
                         value={modelSettings.models.testing}
                         onChange={(e) => setModelSettings(prev => ({
                           ...prev,
                           models: { ...prev.models, testing: e.target.value }
                         }))}
+                        className="w-full bg-slate-700 border-slate-600 text-white rounded p-2"
+                      >
+                        <option value="gpt2">GPT2 (Small)</option>
+                        <option value="gpt2-medium">GPT2 Medium</option>
+                        <option value="gpt2-large">GPT2 Large</option>
+                        <option value="gpt2-xl">GPT2 XL</option>
+                        <option value="distilgpt2">DistilGPT2</option>
+                      </select>
+                    </div>
+
+                    <div>
+                      <label className="text-sm text-slate-300 mb-2 block">Backup Model</label>
+                      <Input
+                        value={modelSettings.models.backup}
+                        onChange={(e) => setModelSettings(prev => ({
+                          ...prev,
+                          models: { ...prev.models, backup: e.target.value }
+                        }))}
                         className="bg-slate-700 border-slate-600"
-                        placeholder="gpt2:latest"
+                        placeholder="gpt2"
                       />
                     </div>
 
