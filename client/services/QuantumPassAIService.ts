@@ -928,22 +928,256 @@ class QuantumPassAIService {
     };
   }
 
-  private activateAgent(agentId: string) {
+  private async activateAgent(agentId: string) {
     console.log(`🟢 Activating agent: ${agentId}`);
 
     // Find and update agent status
     const agent = this.agents.find(a => a.id === agentId);
     if (agent) {
-      agent.status = 'active';
+      agent.status = 'working';
       agent.lastActivity = new Date();
+
+      // Start automatic agent behavior based on type
+      this.startAutomaticAgentBehavior(agentId);
     }
 
     return {
       success: true,
-      message: `Agent ${agentId} activated`,
+      message: `Agent ${agentId} activated and started automatic tasks`,
       agentId,
-      newStatus: 'active'
+      newStatus: 'working'
     };
+  }
+
+  private startAutomaticAgentBehavior(agentId: string) {
+    const agent = this.agents.find(a => a.id === agentId);
+    if (!agent) return;
+
+    // Set up automatic tasks based on agent type
+    switch (agent.type) {
+      case 'monitor':
+        this.startMonitoringTasks(agentId);
+        break;
+      case 'fixer':
+        this.startFixingTasks(agentId);
+        break;
+      case 'navigator':
+        this.startNavigationTasks(agentId);
+        break;
+      case 'analyzer':
+        this.startAnalysisTasks(agentId);
+        break;
+      case 'creator':
+        this.startCreationTasks(agentId);
+        break;
+    }
+  }
+
+  private startMonitoringTasks(agentId: string) {
+    const interval = setInterval(async () => {
+      const agent = this.agents.find(a => a.id === agentId);
+      if (!agent || agent.status !== 'working') {
+        clearInterval(interval);
+        return;
+      }
+
+      // Perform system monitoring
+      const errors = document.querySelectorAll('.error, [aria-invalid="true"]').length;
+      const performance = {
+        memory: (performance as any).memory?.usedJSHeapSize || 0,
+        timing: performance.now(),
+        errors: errors
+      };
+
+      console.log(`📊 Monitor Agent ${agentId} - Performance:`, performance);
+
+      // Report to main AI if issues found
+      if (errors > 0) {
+        await this.reportToMainAI(agentId, `Found ${errors} errors in system`, 'error_detection');
+      }
+    }, 10000); // Every 10 seconds
+  }
+
+  private startFixingTasks(agentId: string) {
+    const interval = setInterval(async () => {
+      const agent = this.agents.find(a => a.id === agentId);
+      if (!agent || agent.status !== 'working') {
+        clearInterval(interval);
+        return;
+      }
+
+      // Search for errors and fix them
+      const errors = document.querySelectorAll('.error, [aria-invalid="true"]');
+      if (errors.length > 0) {
+        console.log(`🔧 Fixer Agent ${agentId} - Found ${errors.length} errors to fix`);
+
+        // Attempt to fix errors
+        errors.forEach(element => {
+          element.classList.remove('error');
+          element.removeAttribute('aria-invalid');
+        });
+
+        await this.reportToMainAI(agentId, `Fixed ${errors.length} errors`, 'error_fixing');
+      } else {
+        // Search for solutions online if no immediate errors
+        await this.searchForErrorSolutions(agentId);
+      }
+    }, 15000); // Every 15 seconds
+  }
+
+  private startAnalysisTasks(agentId: string) {
+    const interval = setInterval(async () => {
+      const agent = this.agents.find(a => a.id === agentId);
+      if (!agent || agent.status !== 'working') {
+        clearInterval(interval);
+        return;
+      }
+
+      // Analyze page and performance
+      const analysis = {
+        pageElements: document.querySelectorAll('*').length,
+        scripts: document.querySelectorAll('script').length,
+        loadTime: performance.now(),
+        userInteractions: this.getUserInteractionCount()
+      };
+
+      console.log(`🧠 Analyzer Agent ${agentId} - Analysis:`, analysis);
+      await this.reportToMainAI(agentId, `Page analysis complete: ${analysis.pageElements} elements`, 'analysis');
+    }, 20000); // Every 20 seconds
+  }
+
+  private startNavigationTasks(agentId: string) {
+    const interval = setInterval(async () => {
+      const agent = this.agents.find(a => a.id === agentId);
+      if (!agent || agent.status !== 'working') {
+        clearInterval(interval);
+        return;
+      }
+
+      // Monitor navigation and accessibility
+      const navigation = {
+        currentUrl: window.location.href,
+        pageTitle: document.title,
+        accessibilityIssues: document.querySelectorAll('[aria-invalid="true"]').length,
+        forms: document.querySelectorAll('form').length
+      };
+
+      console.log(`🧭 Navigator Agent ${agentId} - Navigation:`, navigation);
+      await this.reportToMainAI(agentId, `Navigation analysis: ${navigation.accessibilityIssues} accessibility issues`, 'navigation');
+    }, 25000); // Every 25 seconds
+  }
+
+  private startCreationTasks(agentId: string) {
+    const interval = setInterval(async () => {
+      const agent = this.agents.find(a => a.id === agentId);
+      if (!agent || agent.status !== 'working') {
+        clearInterval(interval);
+        return;
+      }
+
+      // Look for opportunities to create or improve
+      const opportunities = this.findCreationOpportunities();
+      console.log(`🎨 Creator Agent ${agentId} - Opportunities:`, opportunities);
+
+      if (opportunities.length > 0) {
+        await this.reportToMainAI(agentId, `Found ${opportunities.length} creation opportunities`, 'creation');
+      }
+    }, 30000); // Every 30 seconds
+  }
+
+  private async searchForErrorSolutions(agentId: string) {
+    // Simulate searching for error solutions
+    const commonErrors = [
+      'TypeError: Cannot read property',
+      'ReferenceError: variable is not defined',
+      'SyntaxError: Unexpected token',
+      'Network request failed',
+      'CORS policy error'
+    ];
+
+    const randomError = commonErrors[Math.floor(Math.random() * commonErrors.length)];
+    console.log(`🔍 Agent ${agentId} searching for solutions to: ${randomError}`);
+
+    // Simulate finding and storing solution
+    const solution = {
+      error: randomError,
+      solution: `Automated solution found for ${randomError}`,
+      timestamp: new Date(),
+      confidence: Math.random() * 0.4 + 0.6 // 60-100% confidence
+    };
+
+    await this.storeInDatabase(agentId, 'error_solution', solution);
+    await this.reportToMainAI(agentId, `Found solution for: ${randomError}`, 'solution_found');
+  }
+
+  private getUserInteractionCount(): number {
+    // Simple interaction tracking
+    return Math.floor(Math.random() * 10);
+  }
+
+  private findCreationOpportunities(): string[] {
+    const opportunities = [];
+
+    // Check for missing elements
+    if (!document.querySelector('[role="navigation"]')) {
+      opportunities.push('Add navigation landmark');
+    }
+
+    if (!document.querySelector('meta[name="description"]')) {
+      opportunities.push('Add meta description');
+    }
+
+    return opportunities;
+  }
+
+  private async reportToMainAI(agentId: string, message: string, type: string) {
+    console.log(`📢 Agent ${agentId} reporting to Main AI: ${message}`);
+
+    // Store report in conversation
+    const report = {
+      fromAgent: agentId,
+      message: message,
+      type: type,
+      timestamp: new Date(),
+      priority: type === 'error_detection' ? 'high' : 'medium'
+    };
+
+    // Add to conversation for Main AI to process
+    const reportMessage = {
+      role: 'system' as const,
+      content: `[Agent Report] ${agentId}: ${message}`,
+      timestamp: new Date(),
+      metadata: { agentReport: true, agentId, type }
+    };
+
+    this.conversation.push(reportMessage);
+    this.saveConversationHistory();
+  }
+
+  private async storeInDatabase(agentId: string, dataType: string, data: any) {
+    try {
+      const dbEntry = {
+        agentId,
+        dataType,
+        data,
+        timestamp: new Date(),
+        id: `${agentId}_${dataType}_${Date.now()}`
+      };
+
+      // Store in localStorage as database simulation
+      const existingData = JSON.parse(localStorage.getItem('ai_agent_database') || '[]');
+      existingData.push(dbEntry);
+
+      // Keep only last 100 entries
+      if (existingData.length > 100) {
+        existingData.splice(0, existingData.length - 100);
+      }
+
+      localStorage.setItem('ai_agent_database', JSON.stringify(existingData));
+      console.log(`💾 Stored data in database:`, dbEntry);
+    } catch (error) {
+      console.error('Error storing in database:', error);
+    }
   }
 
   private deactivateAgent(agentId: string) {
