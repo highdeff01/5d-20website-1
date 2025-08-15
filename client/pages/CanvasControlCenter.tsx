@@ -25,6 +25,9 @@ import ComprehensiveAIControlCenter from "@/components/ComprehensiveAIControlCen
 import EnhancedAICanvasViewer from "@/components/EnhancedAICanvasViewer";
 import AIStatusDisplay from "@/components/AIStatusDisplay";
 import ErrorBoundary from "@/components/ErrorBoundary";
+import AdvancedCanvasSettings from "@/components/AdvancedCanvasSettings";
+import InteractiveCanvasPlayground from "@/components/InteractiveCanvasPlayground";
+import CanvasMetricsDashboard from "@/components/CanvasMetricsDashboard";
 
 const CanvasControlCenter = () => {
   const [activeCanvas, setActiveCanvas] = useState("main");
@@ -42,7 +45,7 @@ const CanvasControlCenter = () => {
         </div>
 
         <Tabs defaultValue="overview" className="space-y-6">
-          <TabsList className="grid w-full grid-cols-5 lg:grid-cols-10 bg-slate-800 text-xs">
+          <TabsList className="grid w-full grid-cols-6 lg:grid-cols-12 bg-slate-800 text-xs">
             <TabsTrigger value="overview" className="flex items-center gap-1">
               <Eye className="h-3 w-3" />
               <span className="hidden sm:inline">Overview</span>
@@ -51,9 +54,17 @@ const CanvasControlCenter = () => {
               <Palette className="h-3 w-3" />
               <span className="hidden sm:inline">Viewer</span>
             </TabsTrigger>
+            <TabsTrigger value="playground" className="flex items-center gap-1">
+              <Sparkles className="h-3 w-3" />
+              <span className="hidden sm:inline">Playground</span>
+            </TabsTrigger>
             <TabsTrigger value="minimizer" className="flex items-center gap-1">
               <Layers className="h-3 w-3" />
               <span className="hidden sm:inline">Minimizer</span>
+            </TabsTrigger>
+            <TabsTrigger value="metrics" className="flex items-center gap-1">
+              <BarChart3 className="h-3 w-3" />
+              <span className="hidden sm:inline">Metrics</span>
             </TabsTrigger>
             <TabsTrigger value="anomaly-detection" className="flex items-center gap-1">
               <Target className="h-3 w-3" />
@@ -160,6 +171,18 @@ const CanvasControlCenter = () => {
           <TabsContent value="canvas-viewer" className="space-y-6">
             <ErrorBoundary>
               <EnhancedAICanvasViewer />
+            </ErrorBoundary>
+          </TabsContent>
+
+          <TabsContent value="playground" className="space-y-6">
+            <ErrorBoundary>
+              <InteractiveCanvasPlayground />
+            </ErrorBoundary>
+          </TabsContent>
+
+          <TabsContent value="metrics" className="space-y-6">
+            <ErrorBoundary>
+              <CanvasMetricsDashboard />
             </ErrorBoundary>
           </TabsContent>
 
@@ -354,47 +377,9 @@ const CanvasControlCenter = () => {
           </TabsContent>
 
           <TabsContent value="settings" className="space-y-6">
-            <Card className="bg-slate-800 border-slate-700">
-              <CardHeader>
-                <CardTitle>Canvas Settings</CardTitle>
-                <CardDescription>Configure canvas behavior and monitoring options</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-6">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div className="space-y-4">
-                      <h4 className="font-semibold">Monitoring Settings</h4>
-                      <div className="space-y-3">
-                        <Button variant="outline" className="w-full justify-start bg-slate-700 border-slate-600">
-                          Enable Real-time Monitoring
-                        </Button>
-                        <Button variant="outline" className="w-full justify-start bg-slate-700 border-slate-600">
-                          Configure Anomaly Detection
-                        </Button>
-                        <Button variant="outline" className="w-full justify-start bg-slate-700 border-slate-600">
-                          Set Movement Thresholds
-                        </Button>
-                      </div>
-                    </div>
-
-                    <div className="space-y-4">
-                      <h4 className="font-semibold">Canvas Configuration</h4>
-                      <div className="space-y-3">
-                        <Button variant="outline" className="w-full justify-start bg-slate-700 border-slate-600">
-                          Canvas Resolution Settings
-                        </Button>
-                        <Button variant="outline" className="w-full justify-start bg-slate-700 border-slate-600">
-                          Entity Behavior Rules
-                        </Button>
-                        <Button variant="outline" className="w-full justify-start bg-slate-700 border-slate-600">
-                          Export/Import Settings
-                        </Button>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
+            <ErrorBoundary>
+              <AdvancedCanvasSettings />
+            </ErrorBoundary>
           </TabsContent>
         </Tabs>
       </div>
