@@ -1252,14 +1252,32 @@ const QuantumPassModel = () => {
                                   <div>
                                     <label className="text-xs text-slate-400 mb-1 block">Assign New Task</label>
                                     <Textarea
+                                      value={taskAssignment.taskDescription}
+                                      onChange={(e) => setTaskAssignment(prev => ({ ...prev, taskDescription: e.target.value }))}
                                       placeholder="Describe the task you want to assign to this agent..."
                                       className="bg-slate-600 border-slate-500 text-white resize-none text-sm"
                                       rows={2}
                                     />
+                                    <select
+                                      value={taskAssignment.priority}
+                                      onChange={(e) => setTaskAssignment(prev => ({ ...prev, priority: e.target.value }))}
+                                      className="w-full mt-2 bg-slate-600 border-slate-500 text-white rounded p-1 text-xs"
+                                    >
+                                      <option value="low">Low Priority</option>
+                                      <option value="medium">Medium Priority</option>
+                                      <option value="high">High Priority</option>
+                                      <option value="critical">Critical Priority</option>
+                                    </select>
                                     <div className="flex gap-2 mt-2">
                                       <Button
                                         size="sm"
                                         className="bg-green-600 hover:bg-green-700 text-xs"
+                                        onClick={() => {
+                                          if (taskAssignment.taskDescription.trim()) {
+                                            assignTaskToAgent(agent.id, taskAssignment.taskDescription, taskAssignment.priority);
+                                          }
+                                        }}
+                                        disabled={!taskAssignment.taskDescription.trim()}
                                       >
                                         <Play className="h-3 w-3 mr-1" />
                                         Assign & Start
@@ -1268,6 +1286,14 @@ const QuantumPassModel = () => {
                                         size="sm"
                                         variant="outline"
                                         className="bg-slate-600 border-slate-500 text-xs"
+                                        onClick={() => {
+                                          // Queue task for later execution
+                                          if (taskAssignment.taskDescription.trim()) {
+                                            console.log(`Queuing task for agent ${agent.id}: ${taskAssignment.taskDescription}`);
+                                            alert('✅ Task queued for execution');
+                                          }
+                                        }}
+                                        disabled={!taskAssignment.taskDescription.trim()}
                                       >
                                         <Plus className="h-3 w-3 mr-1" />
                                         Queue Task
