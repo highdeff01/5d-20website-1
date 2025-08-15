@@ -82,7 +82,6 @@ import {
   Image,
   FilePlus,
   FolderPlus,
-  Link,
   Unlink,
   CloudUpload,
   CloudDownload,
@@ -135,7 +134,7 @@ interface UltraAISettings {
   maxTokens: number;
   contextWindow: number;
   timeout: number;
-  
+
   // Agent Communication Settings
   agentToAgentTalk: boolean;
   actionToCompletionMethod: 'immediate' | 'queued' | 'priority' | 'distributed';
@@ -147,7 +146,7 @@ interface UltraAISettings {
   priorityRouting: boolean;
   loadBalancing: boolean;
   failoverEnabled: boolean;
-  
+
   // Performance & Rendering Settings
   renderingBoost: boolean;
   databaseSyncSpeed: number;
@@ -157,7 +156,7 @@ interface UltraAISettings {
   reorganizationEnabled: boolean;
   autoRouting: boolean;
   reroutingThreshold: number;
-  
+
   // Dictionary & Language Settings
   dictionarySyncEnabled: boolean;
   appendMode: 'merge' | 'replace' | 'append';
@@ -165,7 +164,7 @@ interface UltraAISettings {
   vocabularyExpansion: boolean;
   semanticAnalysis: boolean;
   contextualUnderstanding: boolean;
-  
+
   // Canvas & Visual Settings
   canvasInteraction: boolean;
   massGainVisualization: boolean;
@@ -173,20 +172,20 @@ interface UltraAISettings {
   visualFeedback: boolean;
   entityTracking: boolean;
   behaviorAnalytics: boolean;
-  
+
   // Custom Agent Creation
   customAgentCreation: boolean;
   scratchBuildMode: boolean;
   helloWorldStart: boolean;
   featureIncremental: boolean;
   errorFixingAI: boolean;
-  
+
   // Database AI Integration
   databaseAIEnabled: boolean;
   databaseFeatures: boolean;
   dataIntegrity: boolean;
   backupStrategies: 'continuous' | 'scheduled' | 'manual';
-  
+
   // Advanced Control Settings
   maintenanceMode: boolean;
   debugLevel: 'basic' | 'verbose' | 'trace';
@@ -198,7 +197,7 @@ interface UltraAISettings {
   encryptionEnabled: boolean;
   authenticationRequired: boolean;
   rateLimiting: boolean;
-  
+
   // Experimental Features
   quantumComputing: boolean;
   neuralNetworkOptimization: boolean;
@@ -246,7 +245,7 @@ const UltraAIManagementHub: React.FC = () => {
     maxTokens: 4000,
     contextWindow: 10000,
     timeout: 300000,
-    
+
     // Agent Communication Settings
     agentToAgentTalk: true,
     actionToCompletionMethod: 'priority',
@@ -258,7 +257,7 @@ const UltraAIManagementHub: React.FC = () => {
     priorityRouting: true,
     loadBalancing: true,
     failoverEnabled: true,
-    
+
     // Performance & Rendering Settings
     renderingBoost: true,
     databaseSyncSpeed: 75,
@@ -268,7 +267,7 @@ const UltraAIManagementHub: React.FC = () => {
     reorganizationEnabled: true,
     autoRouting: true,
     reroutingThreshold: 80,
-    
+
     // Dictionary & Language Settings
     dictionarySyncEnabled: true,
     appendMode: 'merge',
@@ -276,7 +275,7 @@ const UltraAIManagementHub: React.FC = () => {
     vocabularyExpansion: true,
     semanticAnalysis: true,
     contextualUnderstanding: true,
-    
+
     // Canvas & Visual Settings
     canvasInteraction: true,
     massGainVisualization: true,
@@ -284,20 +283,20 @@ const UltraAIManagementHub: React.FC = () => {
     visualFeedback: true,
     entityTracking: true,
     behaviorAnalytics: true,
-    
+
     // Custom Agent Creation
     customAgentCreation: true,
     scratchBuildMode: false,
     helloWorldStart: true,
     featureIncremental: true,
     errorFixingAI: true,
-    
+
     // Database AI Integration
     databaseAIEnabled: true,
     databaseFeatures: true,
     dataIntegrity: true,
     backupStrategies: 'continuous',
-    
+
     // Advanced Control Settings
     maintenanceMode: false,
     debugLevel: 'verbose',
@@ -309,7 +308,7 @@ const UltraAIManagementHub: React.FC = () => {
     encryptionEnabled: true,
     authenticationRequired: false,
     rateLimiting: true,
-    
+
     // Experimental Features
     quantumComputing: false,
     neuralNetworkOptimization: true,
@@ -402,7 +401,7 @@ const UltraAIManagementHub: React.FC = () => {
   const saveSettings = () => {
     try {
       localStorage.setItem('ultra_ai_settings', JSON.stringify(settings));
-      
+
       // Apply settings to AI service
       const aiService = QuantumPassAIService.getInstance();
       aiService.updateConfiguration({
@@ -413,7 +412,7 @@ const UltraAIManagementHub: React.FC = () => {
         contextWindow: settings.contextWindow,
         timeout: settings.timeout
       });
-      
+
       console.log('✅ Ultra AI settings saved and applied');
     } catch (error) {
       console.error('❌ Failed to save settings:', error);
@@ -471,7 +470,7 @@ const UltraAIManagementHub: React.FC = () => {
               }
             }
           });
-          
+
           entity.vx += fx;
           entity.vy += fy;
         }
@@ -501,7 +500,7 @@ const UltraAIManagementHub: React.FC = () => {
       // Draw entities
       updated.forEach(entity => {
         ctx.beginPath();
-        
+
         // Glow effect for AI entities
         if (entity.type === 'ai' && settings.visualFeedback) {
           ctx.shadowColor = entity.color;
@@ -509,12 +508,12 @@ const UltraAIManagementHub: React.FC = () => {
         } else {
           ctx.shadowBlur = 0;
         }
-        
+
         ctx.fillStyle = entity.color;
         ctx.globalAlpha = 0.8 + entity.activity * 0.2;
         ctx.arc(entity.x, entity.y, entity.size, 0, Math.PI * 2);
         ctx.fill();
-        
+
         // Draw connections between AI entities
         if (entity.type === 'ai' && settings.entityTracking) {
           updated.forEach(other => {
@@ -562,9 +561,9 @@ const UltraAIManagementHub: React.FC = () => {
 
   const createCustomAgent = async () => {
     if (!newAgentConfig.name) return;
-    
+
     setIsCreatingAgent(true);
-    
+
     try {
       const agentId = `custom-${Date.now()}`;
       const newAgent: AIAgent = {
@@ -589,18 +588,18 @@ const UltraAIManagementHub: React.FC = () => {
       // Simulate agent creation process
       for (let progress = 0; progress <= 100; progress += 10) {
         await new Promise(resolve => setTimeout(resolve, 200));
-        setAgents(prev => prev.map(agent => 
-          agent.id === agentId 
+        setAgents(prev => prev.map(agent =>
+          agent.id === agentId
             ? { ...agent, creationProgress: progress }
             : agent
         ));
       }
 
       // Finalize agent
-      setAgents(prev => prev.map(agent => 
-        agent.id === agentId 
-          ? { 
-              ...agent, 
+      setAgents(prev => prev.map(agent =>
+        agent.id === agentId
+          ? {
+              ...agent,
               status: 'active' as const,
               creationProgress: undefined,
               performance: { accuracy: 75, speed: 80, reliability: 85, memory_usage: 30 }
@@ -667,7 +666,7 @@ const UltraAIManagementHub: React.FC = () => {
                 <p className="text-slate-300 mt-2">Complete AI ecosystem control with 50+ advanced settings and features</p>
               </div>
             </div>
-            
+
             <div className="flex items-center gap-4">
               <AIConnectionStatus />
               <Button onClick={saveSettings} className="bg-green-600 hover:bg-green-700">
@@ -1441,8 +1440,8 @@ const UltraAIManagementHub: React.FC = () => {
                               <span className="text-sm font-medium text-white">{feature.name}</span>
                               <Switch
                                 checked={feature.enabled}
-                                onCheckedChange={(checked) => 
-                                  setDatabaseFeatures(prev => 
+                                onCheckedChange={(checked) =>
+                                  setDatabaseFeatures(prev =>
                                     prev.map(f => f.id === feature.id ? { ...f, enabled: checked } : f)
                                   )
                                 }
@@ -1523,7 +1522,7 @@ const UltraAIManagementHub: React.FC = () => {
 
                   <div className="space-y-4">
                     <h4 className="font-semibold">Create New Agent</h4>
-                    
+
                     <div>
                       <Label htmlFor="agentName">Agent Name</Label>
                       <Input
@@ -1575,8 +1574,8 @@ const UltraAIManagementHub: React.FC = () => {
                       />
                     </div>
 
-                    <Button 
-                      onClick={createCustomAgent} 
+                    <Button
+                      onClick={createCustomAgent}
                       disabled={isCreatingAgent || !newAgentConfig.name}
                       className="w-full"
                     >
@@ -1607,14 +1606,14 @@ const UltraAIManagementHub: React.FC = () => {
                             <Badge className={getStatusColor(agent.status)}>{agent.status}</Badge>
                           </div>
                           <div className="text-xs text-slate-400 mb-2">{agent.type} • {agent.capabilities.join(', ')}</div>
-                          
+
                           {agent.creationProgress !== undefined && (
                             <div className="mb-2">
                               <div className="text-xs text-slate-300 mb-1">Creation Progress</div>
                               <Progress value={agent.creationProgress} className="h-1" />
                             </div>
                           )}
-                          
+
                           <div className="grid grid-cols-2 gap-2 text-xs">
                             <div>
                               <span className="text-slate-400">Accuracy:</span>
