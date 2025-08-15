@@ -1770,6 +1770,243 @@ If task is complete, confirm completion. If issues found, provide corrective act
             </Card>
           </TabsContent>
 
+          <TabsContent value="browser" className="space-y-6">
+            <Card className="bg-slate-800 border-slate-700">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <Globe className="h-5 w-5 text-blue-400" />
+                  AI-Powered Web Browser
+                </CardTitle>
+                <CardDescription>
+                  Let AI agents search for error solutions and gather learning data
+                </CardDescription>
+              </CardHeader>
+
+              <CardContent>
+                <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
+                  {/* Browser Interface */}
+                  <div className="lg:col-span-3">
+                    {/* Browser Tabs */}
+                    <div className="flex gap-2 mb-4">
+                      {browseTabs.map(tab => (
+                        <div
+                          key={tab.id}
+                          className={`px-3 py-2 rounded-t-lg text-sm cursor-pointer flex items-center gap-2 ${
+                            tab.active ? 'bg-slate-700 text-white' : 'bg-slate-600 text-slate-300'
+                          }`}
+                          onClick={() => {
+                            setBrowseTabs(prev => prev.map(t => ({ ...t, active: t.id === tab.id })));
+                            setBrowserUrl(tab.url);
+                          }}
+                        >
+                          <Globe className="h-3 w-3" />
+                          {tab.title}
+                        </div>
+                      ))}
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        className="bg-slate-600 border-slate-500"
+                        onClick={() => {
+                          const newTab = {
+                            id: `tab-${Date.now()}`,
+                            title: 'New Tab',
+                            url: 'https://www.google.com',
+                            active: true
+                          };
+                          setBrowseTabs(prev => [...prev.map(t => ({ ...t, active: false })), newTab]);
+                          setBrowserUrl(newTab.url);
+                        }}
+                      >
+                        <Plus className="h-3 w-3" />
+                      </Button>
+                    </div>
+
+                    {/* Address Bar */}
+                    <div className="flex gap-2 mb-4">
+                      <Input
+                        value={browserUrl}
+                        onChange={(e) => setBrowserUrl(e.target.value)}
+                        className="bg-slate-700 border-slate-600 text-white"
+                        placeholder="Enter URL or search query..."
+                        onKeyPress={(e) => {
+                          if (e.key === 'Enter') {
+                            const currentTab = browseTabs.find(t => t.active);
+                            if (currentTab) {
+                              setBrowseTabs(prev => prev.map(t =>
+                                t.id === currentTab.id ? { ...t, url: browserUrl, title: browserUrl.split('/')[2] || 'Page' } : t
+                              ));
+                            }
+                          }
+                        }}
+                      />
+                      <Button
+                        onClick={() => {
+                          const currentTab = browseTabs.find(t => t.active);
+                          if (currentTab) {
+                            setBrowseTabs(prev => prev.map(t =>
+                              t.id === currentTab.id ? { ...t, url: browserUrl, title: browserUrl.split('/')[2] || 'Page' } : t
+                            ));
+                          }
+                        }}
+                        className="bg-blue-600 hover:bg-blue-700"
+                      >
+                        <ExternalLink className="h-4 w-4" />
+                      </Button>
+                    </div>
+
+                    {/* Browser Frame */}
+                    <div className="border border-slate-600 rounded-lg bg-white h-96 overflow-hidden">
+                      <iframe
+                        src={browserUrl}
+                        className="w-full h-full"
+                        title="AI Browser"
+                        sandbox="allow-scripts allow-same-origin allow-forms"
+                      />
+                    </div>
+
+                    {/* Quick Error Search */}
+                    <div className="mt-4 p-4 bg-slate-700 rounded-lg">
+                      <h4 className="font-medium mb-2 text-yellow-400">AI Error Search Assistant</h4>
+                      <div className="flex gap-2">
+                        <Input
+                          value={searchQuery}
+                          onChange={(e) => setSearchQuery(e.target.value)}
+                          placeholder="Describe error or search for solutions..."
+                          className="bg-slate-600 border-slate-500 text-white"
+                        />
+                        <Button
+                          onClick={async () => {
+                            if (searchQuery.trim()) {
+                              const searchUrl = `https://stackoverflow.com/search?q=${encodeURIComponent(searchQuery)}`;
+                              setBrowserUrl(searchUrl);
+
+                              // Auto-assign agent to research
+                              const message = `Research and find solutions for: "${searchQuery}". Document findings and create implementation scripts.`;
+                              await assignTaskToAgent('analyzer-001', message, 'high');
+                            }
+                          }}
+                          className="bg-red-600 hover:bg-red-700"
+                          disabled={!searchQuery.trim()}
+                        >
+                          <Search className="h-4 w-4 mr-2" />
+                          Search & Assign Agent
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Browser Controls */}
+                  <div className="space-y-4">
+                    <Card className="bg-slate-700 border-slate-600">
+                      <CardContent className="p-4">
+                        <h4 className="font-medium mb-3">Quick Actions</h4>
+                        <div className="space-y-2">
+                          <Button
+                            size="sm"
+                            className="w-full bg-orange-600 hover:bg-orange-700 text-xs"
+                            onClick={() => setBrowserUrl('https://stackoverflow.com')}
+                          >
+                            <Search className="h-3 w-3 mr-1" />
+                            Stack Overflow
+                          </Button>
+                          <Button
+                            size="sm"
+                            className="w-full bg-purple-600 hover:bg-purple-700 text-xs"
+                            onClick={() => setBrowserUrl('https://github.com')}
+                          >
+                            <Code className="h-3 w-3 mr-1" />
+                            GitHub
+                          </Button>
+                          <Button
+                            size="sm"
+                            className="w-full bg-blue-600 hover:bg-blue-700 text-xs"
+                            onClick={() => setBrowserUrl('https://developer.mozilla.org')}
+                          >
+                            <FileText className="h-3 w-3 mr-1" />
+                            MDN Docs
+                          </Button>
+                          <Button
+                            size="sm"
+                            className="w-full bg-green-600 hover:bg-green-700 text-xs"
+                            onClick={() => setBrowserUrl('https://www.npmjs.com')}
+                          >
+                            <Database className="h-3 w-3 mr-1" />
+                            NPM Registry
+                          </Button>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="bg-slate-700 border-slate-600">
+                      <CardContent className="p-4">
+                        <h4 className="font-medium mb-3">AI Research Tasks</h4>
+                        <div className="space-y-2">
+                          <Button
+                            size="sm"
+                            className="w-full bg-red-600 hover:bg-red-700 text-xs"
+                            onClick={async () => {
+                              setBrowserUrl('https://console.cloud.google.com');
+                              await assignTaskToAgent('analyzer-001', 'Research cloud deployment best practices and create deployment scripts', 'high');
+                            }}
+                          >
+                            <Brain className="h-3 w-3 mr-1" />
+                            Research Cloud Deploy
+                          </Button>
+                          <Button
+                            size="sm"
+                            className="w-full bg-yellow-600 hover:bg-yellow-700 text-xs"
+                            onClick={async () => {
+                              setBrowserUrl('https://owasp.org');
+                              await assignTaskToAgent('fixer-001', 'Research security vulnerabilities and create fixing strategies', 'critical');
+                            }}
+                          >
+                            <Shield className="h-3 w-3 mr-1" />
+                            Security Research
+                          </Button>
+                          <Button
+                            size="sm"
+                            className="w-full bg-indigo-600 hover:bg-indigo-700 text-xs"
+                            onClick={async () => {
+                              setBrowserUrl('https://web.dev');
+                              await assignTaskToAgent('monitor-001', 'Research performance optimization techniques and implement improvements', 'medium');
+                            }}
+                          >
+                            <Zap className="h-3 w-3 mr-1" />
+                            Performance Research
+                          </Button>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="bg-slate-700 border-slate-600">
+                      <CardContent className="p-4">
+                        <h4 className="font-medium mb-3">Learning Database</h4>
+                        <div className="text-xs text-slate-400 space-y-1">
+                          <div>Stored Solutions: {JSON.parse(localStorage.getItem('ai_agent_database') || '[]').length}</div>
+                          <div>Active Research: {aiAgents.filter(a => a.status === 'working').length} agents</div>
+                          <div>Success Rate: {Math.round(aiAgents.reduce((acc, a) => acc + a.performance.successRate, 0) / aiAgents.length)}%</div>
+                        </div>
+                        <Button
+                          size="sm"
+                          className="w-full mt-2 bg-purple-600 hover:bg-purple-700 text-xs"
+                          onClick={() => {
+                            const database = JSON.parse(localStorage.getItem('ai_agent_database') || '[]');
+                            console.log('AI Database:', database);
+                            alert(`Database contains ${database.length} entries. Check console for details.`);
+                          }}
+                        >
+                          <Database className="h-3 w-3 mr-1" />
+                          View Database
+                        </Button>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+
           <TabsContent value="files" className="space-y-6">
             <Card className="bg-slate-800 border-slate-700">
               <CardHeader>
