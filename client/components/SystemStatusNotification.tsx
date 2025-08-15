@@ -155,10 +155,7 @@ const SystemStatusNotification: React.FC = () => {
             <Bot className="w-3 h-3 mr-2 text-purple-500" />
             AI Monitoring
           </span>
-          <Badge className="bg-green-100 text-green-800 text-xs">
-            <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse mr-1"></div>
-            Live
-          </Badge>
+          <AIConnectionStatus showPopover={false} />
         </div>
 
         {/* Offers System */}
