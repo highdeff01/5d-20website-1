@@ -118,9 +118,11 @@ class QuantumPassAIService {
 
     // Save to localStorage
     try {
-      localStorage.setItem('ai_api_config', JSON.stringify(this.config));
+      const configToSave = JSON.stringify(this.config);
+      localStorage.setItem('ai_api_config', configToSave);
     } catch (error) {
       console.error('Failed to save AI configuration:', error);
+      throw new Error('Failed to save configuration: ' + (error as Error).message);
     }
 
     // Restart online status monitoring with new configuration
