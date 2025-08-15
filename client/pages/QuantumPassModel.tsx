@@ -1370,7 +1370,7 @@ const QuantumPassModel = () => {
               <CardContent className="space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="space-y-4">
-                    <h4 className="font-medium">Model Configuration</h4>
+                    <h4 className="font-medium">Primary Model Configuration</h4>
 
                     <div>
                       <label className="text-sm text-slate-300 mb-2 block">API Endpoint</label>
@@ -1378,15 +1378,43 @@ const QuantumPassModel = () => {
                         value={modelSettings.endpoint}
                         onChange={(e) => setModelSettings(prev => ({ ...prev, endpoint: e.target.value }))}
                         className="bg-slate-700 border-slate-600"
+                        placeholder="https://remote.quantumpass.io/api/chat"
                       />
                     </div>
 
                     <div>
-                      <label className="text-sm text-slate-300 mb-2 block">Model Name</label>
+                      <label className="text-sm text-slate-300 mb-2 block">Primary Model (Non-Vision)</label>
                       <Input
                         value={modelSettings.model}
                         onChange={(e) => setModelSettings(prev => ({ ...prev, model: e.target.value }))}
                         className="bg-slate-700 border-slate-600"
+                        placeholder="llama3.1:latest"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="text-sm text-slate-300 mb-2 block">Vision Model</label>
+                      <Input
+                        value={modelSettings.models.vision}
+                        onChange={(e) => setModelSettings(prev => ({
+                          ...prev,
+                          models: { ...prev.models, vision: e.target.value }
+                        }))}
+                        className="bg-slate-700 border-slate-600"
+                        placeholder="qwen7b:latest"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="text-sm text-slate-300 mb-2 block">Testing Model</label>
+                      <Input
+                        value={modelSettings.models.testing}
+                        onChange={(e) => setModelSettings(prev => ({
+                          ...prev,
+                          models: { ...prev.models, testing: e.target.value }
+                        }))}
+                        className="bg-slate-700 border-slate-600"
+                        placeholder="gpt2:latest"
                       />
                     </div>
 
@@ -1405,9 +1433,36 @@ const QuantumPassModel = () => {
                   </div>
 
                   <div className="space-y-4">
-                    <h4 className="font-medium">System Settings</h4>
+                    <h4 className="font-medium">Multi-Model & Vision Settings</h4>
 
                     <div className="space-y-3">
+                      <label className="flex items-center gap-2">
+                        <input
+                          type="checkbox"
+                          checked={modelSettings.multiModelEnabled}
+                          onChange={(e) => setModelSettings(prev => ({ ...prev, multiModelEnabled: e.target.checked }))}
+                        />
+                        <span className="text-sm">Multi-Model Support (2-3 models)</span>
+                      </label>
+
+                      <label className="flex items-center gap-2">
+                        <input
+                          type="checkbox"
+                          checked={modelSettings.visionEnabled}
+                          onChange={(e) => setModelSettings(prev => ({ ...prev, visionEnabled: e.target.checked }))}
+                        />
+                        <span className="text-sm">Vision Model Enabled</span>
+                      </label>
+
+                      <label className="flex items-center gap-2">
+                        <input
+                          type="checkbox"
+                          checked={modelSettings.ocrEnabled}
+                          onChange={(e) => setModelSettings(prev => ({ ...prev, ocrEnabled: e.target.checked }))}
+                        />
+                        <span className="text-sm">OCR Processing (Separate)</span>
+                      </label>
+
                       <label className="flex items-center gap-2">
                         <input
                           type="checkbox"
@@ -1444,15 +1499,109 @@ const QuantumPassModel = () => {
                         <span className="text-sm">System Monitoring</span>
                       </label>
                     </div>
+
+                    <div>
+                      <label className="text-sm text-slate-300 mb-2 block">Screenshot Interval (ms): {modelSettings.screenShotInterval}</label>
+                      <input
+                        type="range"
+                        min="1000"
+                        max="30000"
+                        step="1000"
+                        value={modelSettings.screenShotInterval}
+                        onChange={(e) => setModelSettings(prev => ({ ...prev, screenShotInterval: parseInt(e.target.value) }))}
+                        className="w-full"
+                      />
+                    </div>
                   </div>
                 </div>
 
+                <div className="space-y-4">
+                  <h4 className="font-medium">Model Testing</h4>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <Card className="bg-slate-700 border-slate-600">
+                      <CardContent className="p-4">
+                        <h5 className="font-medium mb-2 text-blue-300">Primary Model Test</h5>
+                        <p className="text-sm text-slate-400 mb-3">Test {modelSettings.model}</p>
+                        <Button
+                          onClick={() => testModel(modelSettings.model)}
+                          disabled={isLoading}
+                          className="w-full bg-blue-600 hover:bg-blue-700"
+                        >
+                          <Play className="h-4 w-4 mr-2" />
+                          Test Primary
+                        </Button>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="bg-slate-700 border-slate-600">
+                      <CardContent className="p-4">
+                        <h5 className="font-medium mb-2 text-green-300">Vision Model Test</h5>
+                        <p className="text-sm text-slate-400 mb-3">Test {modelSettings.models.vision}</p>
+                        <Button
+                          onClick={() => testModel(modelSettings.models.vision)}
+                          disabled={isLoading}
+                          className="w-full bg-green-600 hover:bg-green-700"
+                        >
+                          <Eye className="h-4 w-4 mr-2" />
+                          Test Vision
+                        </Button>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="bg-slate-700 border-slate-600">
+                      <CardContent className="p-4">
+                        <h5 className="font-medium mb-2 text-orange-300">Testing Model Test</h5>
+                        <p className="text-sm text-slate-400 mb-3">Test {modelSettings.models.testing}</p>
+                        <Button
+                          onClick={() => testModel(modelSettings.models.testing)}
+                          disabled={isLoading}
+                          className="w-full bg-orange-600 hover:bg-orange-700"
+                        >
+                          <Zap className="h-4 w-4 mr-2" />
+                          Test GPT2
+                        </Button>
+                      </CardContent>
+                    </Card>
+                  </div>
+
+                  <Button
+                    onClick={testAllModels}
+                    disabled={isLoading}
+                    className="w-full bg-purple-600 hover:bg-purple-700"
+                  >
+                    <RefreshCw className="h-4 w-4 mr-2" />
+                    Test All Models
+                  </Button>
+                </div>
+
                 <div className="flex gap-2">
-                  <Button className="bg-green-600 hover:bg-green-700">
+                  <Button onClick={saveSettings} className="bg-green-600 hover:bg-green-700">
                     <CheckCircle className="h-4 w-4 mr-2" />
                     Save Settings
                   </Button>
-                  <Button variant="outline" className="bg-slate-700 border-slate-600">
+                  <Button
+                    variant="outline"
+                    className="bg-slate-700 border-slate-600"
+                    onClick={() => setModelSettings({
+                      endpoint: 'https://remote.quantumpass.io/api/chat',
+                      model: 'llama3.1:latest',
+                      temperature: 0.7,
+                      maxTokens: 4000,
+                      contextWindow: 10000,
+                      autoFix: true,
+                      systemAccess: true,
+                      continuousLearning: true,
+                      models: {
+                        primary: 'llama3.1:latest',
+                        vision: 'qwen7b:latest',
+                        testing: 'gpt2:latest'
+                      },
+                      multiModelEnabled: true,
+                      visionEnabled: true,
+                      ocrEnabled: true,
+                      screenShotInterval: 5000
+                    })}
+                  >
                     <RefreshCw className="h-4 w-4 mr-2" />
                     Reset to Default
                   </Button>
