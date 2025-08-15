@@ -130,6 +130,14 @@ const QuantumPassModel = () => {
     contextData: ''
   });
 
+  // Browser state
+  const [browserUrl, setBrowserUrl] = useState('https://www.google.com');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [browseTabs, setBrowseTabs] = useState([
+    { id: 'tab-1', title: 'Google', url: 'https://www.google.com', active: true },
+    { id: 'tab-2', title: 'Stack Overflow', url: 'https://stackoverflow.com', active: false }
+  ]);
+
   // Canvas state
   const [canvasEntities, setCanvasEntities] = useState<CanvasEntity[]>([]);
   const [artificialMass, setArtificialMass] = useState(0);
