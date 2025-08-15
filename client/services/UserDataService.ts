@@ -141,6 +141,72 @@ class UserDataService {
     }
   }
 
+  // Load user preferences from storage
+  async loadUserPreferences(userId: string): Promise<any> {
+    try {
+      // Load user preferences from localStorage
+      const userPreferences = this.getUserData(userId, "preferences") || {};
+
+      // Default preferences structure
+      const defaultPreferences = {
+        theme: "dark",
+        notifications: {
+          email: true,
+          push: true,
+          aiAlerts: true,
+          systemUpdates: true
+        },
+        privacy: {
+          profileVisibility: "public",
+          showActivity: true,
+          allowAnalytics: true
+        },
+        ai: {
+          autoFix: true,
+          learningMode: true,
+          confidenceThreshold: 0.7,
+          responseTime: 100
+        },
+        canvas: {
+          showGrid: true,
+          showTrails: true,
+          autoSave: true,
+          maxEntities: 100
+        },
+        language: "en",
+        timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+        accessibility: {
+          highContrast: false,
+          largeText: false,
+          reducedMotion: false
+        }
+      };
+
+      // Merge with defaults
+      const mergedPreferences = { ...defaultPreferences, ...userPreferences };
+
+      // Validate with AI
+      const validatedPreferences = await this.aiService.validateUserPreferences(
+        mergedPreferences,
+        userId
+      );
+
+      return validatedPreferences;
+    } catch (error) {
+      console.error("Error loading user preferences:", error);
+      return {
+        theme: "dark",
+        notifications: { email: true, push: true, aiAlerts: true, systemUpdates: true },
+        privacy: { profileVisibility: "public", showActivity: true, allowAnalytics: true },
+        ai: { autoFix: true, learningMode: true, confidenceThreshold: 0.7, responseTime: 100 },
+        canvas: { showGrid: true, showTrails: true, autoSave: true, maxEntities: 100 },
+        language: "en",
+        timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+        accessibility: { highContrast: false, largeText: false, reducedMotion: false }
+      };
+    }
+  }
+
   // Load user-specific collections (My Collections + Default Collections)
   async loadUserCollections(userId: string): Promise<any[]> {
     try {
