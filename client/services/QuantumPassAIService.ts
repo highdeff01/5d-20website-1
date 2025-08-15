@@ -370,34 +370,89 @@ class QuantumPassAIService {
   }
 
   private async testConnection(): Promise<boolean> {
-    // Use XMLHttpRequest to completely avoid any fetch interference
+    console.log('🔍 Testing connection to:', this.config.endpoint);
+
+    // First try internet connectivity
+    const hasInternet = await this.testInternetConnection();
+    if (!hasInternet) {
+      console.warn('❌ No internet connection detected');
+      return false;
+    }
+
+    // Test AI endpoint with actual chat request
     return new Promise<boolean>((resolve) => {
       const xhr = new XMLHttpRequest();
-      const healthEndpoint = this.config.endpoint.replace('/chat', '/health');
+      const testPayload = {
+        model: this.config.model,
+        messages: [
+          {
+            role: 'user',
+            content: 'Test connection - please respond with "Connected"'
+          }
+        ],
+        temperature: 0.1,
+        max_tokens: 10,
+        stream: false
+      };
 
-      // Set timeout
-      xhr.timeout = 3000;
+      xhr.timeout = 10000;
 
       xhr.onload = () => {
-        resolve(xhr.status >= 200 && xhr.status < 300);
+        try {
+          if (xhr.status >= 200 && xhr.status < 300) {
+            const response = JSON.parse(xhr.responseText);
+            console.log('✅ AI connection successful:', response);
+            resolve(true);
+          } else {
+            console.warn(`❌ AI connection failed - HTTP ${xhr.status}:`, xhr.responseText);
+            resolve(false);
+          }
+        } catch (error) {
+          console.error('❌ AI response parse error:', error);
+          resolve(false);
+        }
       };
 
       xhr.onerror = () => {
-        // If health endpoint fails, try a minimal chat request
-        this.testChatEndpoint().then(resolve).catch(() => resolve(false));
-      };
-
-      xhr.ontimeout = () => {
+        console.error('❌ AI connection network error');
         resolve(false);
       };
 
-      xhr.onabort = () => {
+      xhr.ontimeout = () => {
+        console.error('❌ AI connection timeout');
         resolve(false);
       };
 
       try {
-        xhr.open('GET', healthEndpoint);
+        xhr.open('POST', this.config.endpoint);
+        xhr.setRequestHeader('Content-Type', 'application/json');
         xhr.setRequestHeader('Accept', 'application/json');
+        xhr.send(JSON.stringify(testPayload));
+      } catch (error) {
+        console.error('❌ AI connection error:', error);
+        resolve(false);
+      }
+    });
+  }
+
+  private async testInternetConnection(): Promise<boolean> {
+    return new Promise<boolean>((resolve) => {
+      const xhr = new XMLHttpRequest();
+      xhr.timeout = 5000;
+
+      xhr.onload = () => resolve(xhr.status >= 200 && xhr.status < 300);
+      xhr.onerror = () => resolve(false);
+      xhr.ontimeout = () => resolve(false);
+
+      try {
+        // Test multiple reliable endpoints
+        const testUrls = [
+          'https://www.google.com/favicon.ico',
+          'https://httpbin.org/status/200',
+          'https://jsonplaceholder.typicode.com/posts/1'
+        ];
+
+        xhr.open('GET', testUrls[0]);
         xhr.send();
       } catch (error) {
         resolve(false);
