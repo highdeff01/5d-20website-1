@@ -2312,7 +2312,7 @@ If task is complete, confirm completion. If issues found, provide corrective act
                     {/* Quick Error Search */}
                     <div className="mt-4 p-4 bg-slate-700 rounded-lg">
                       <h4 className="font-medium mb-2 text-yellow-400">AI Error Search Assistant</h4>
-                      <div className="flex gap-2">
+                      <div className="flex gap-2 mb-3">
                         <Input
                           value={searchQuery}
                           onChange={(e) => setSearchQuery(e.target.value)}
@@ -2337,6 +2337,27 @@ If task is complete, confirm completion. If issues found, provide corrective act
                           Search & Assign Agent
                         </Button>
                       </div>
+
+                      <div className="text-xs text-slate-400">
+                        <div>🔍 Browser Status: {navigator.onLine ? 'Online' : 'Offline'}</div>
+                        <div>🌐 Current URL: {browserUrl.substring(0, 50)}...</div>
+                        <div>📡 AI Connection: {aiStatus.isOnline ? 'Connected' : 'Disconnected'}</div>
+                      </div>
+
+                      <Button
+                        onClick={() => {
+                          const iframe = document.querySelector('iframe[title="AI Browser"]') as HTMLIFrameElement;
+                          if (iframe) {
+                            iframe.src = iframe.src; // Force reload
+                            console.log('🔄 Browser reloaded');
+                          }
+                        }}
+                        variant="outline"
+                        className="w-full mt-2 bg-slate-600 border-slate-500 text-xs"
+                      >
+                        <RefreshCw className="h-3 w-3 mr-1" />
+                        Force Reload Browser
+                      </Button>
                     </div>
                   </div>
 
