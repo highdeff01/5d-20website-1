@@ -157,6 +157,8 @@ const App = () => (
             <Route path="/ai-marketplace" element={<AIMarketplace />} />
             <Route path="/ai-management" element={<AIManagementHub />} />
             <Route path="/AIManagementHub" element={<AIManagementHub />} />
+            <Route path="/ai-status" element={<AIStatus />} />
+            <Route path="/enhanced-ai-hub" element={<EnhancedAIManagementHub />} />
 
             {/* User routes */}
             <Route path="/profile" element={<UserProfile />} />
