@@ -3666,6 +3666,76 @@ If task is complete, confirm completion. If issues found, provide corrective act
                       <Activity className="h-4 w-4 mr-2" />
                       Connection Diagnostics
                     </Button>
+
+                    <Button
+                      onClick={async () => {
+                        setIsLoading(true);
+                        try {
+                          console.log('🧪 IMMEDIATE TEST AND DEBUG');
+
+                          // Test 1: Agent Activity
+                          console.log('👥 Testing agent activity...');
+                          for (const agent of aiAgents) {
+                            if (agent.status === 'working') {
+                              await activateAgent(agent.id);
+                              console.log(`✅ Agent ${agent.id} reactivated`);
+                            }
+                          }
+
+                          // Test 2: Browser Frame
+                          console.log('🌐 Testing browser frame...');
+                          const iframe = document.querySelector('iframe[title="AI Browser"]') as HTMLIFrameElement;
+                          if (iframe) {
+                            console.log('📍 Browser iframe found:', iframe.src);
+                            try {
+                              iframe.src = 'https://www.example.com';
+                              setTimeout(() => {
+                                iframe.src = 'https://www.google.com';
+                                console.log('🔄 Browser iframe refreshed');
+                              }, 2000);
+                            } catch (iframeError) {
+                              console.error('Browser iframe error:', iframeError);
+                            }
+                          } else {
+                            console.log('❌ Browser iframe not found');
+                          }
+
+                          // Test 3: Direct API call
+                          console.log('🔗 Testing direct API call...');
+                          try {
+                            const directResponse = await fetch(modelSettings.endpoint, {
+                              method: 'POST',
+                              headers: {
+                                'Content-Type': 'application/json',
+                              },
+                              body: JSON.stringify({
+                                model: modelSettings.model,
+                                messages: [{ role: 'user', content: 'Test' }],
+                                stream: false
+                              })
+                            });
+                            console.log('📡 Direct API response status:', directResponse.status);
+                            const responseText = await directResponse.text();
+                            console.log('📄 Direct API response:', responseText.substring(0, 200));
+                          } catch (apiError) {
+                            console.error('❌ Direct API test failed:', apiError);
+                          }
+
+                          alert('🧪 IMMEDIATE TEST COMPLETE\n\nCheck console for detailed results:\n• Agent reactivation\n• Browser frame test\n• Direct API call test\n\nAgent activity should now show in AI Agents tab');
+
+                        } catch (error) {
+                          console.error('Test error:', error);
+                          alert(`❌ Test failed: ${error.message}`);
+                        } finally {
+                          setIsLoading(false);
+                        }
+                      }}
+                      disabled={isLoading}
+                      className="w-full bg-yellow-600 hover:bg-yellow-700 mt-2"
+                    >
+                      <Zap className="h-4 w-4 mr-2" />
+                      {isLoading ? 'TESTING...' : 'IMMEDIATE TEST & DEBUG'}
+                    </Button>
                 </div>
               </CardContent>
             </Card>
