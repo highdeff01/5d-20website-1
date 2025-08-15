@@ -479,28 +479,32 @@ class QuantumPassAIService {
   }
 
   private async testInternetConnection(): Promise<boolean> {
-    return new Promise<boolean>((resolve) => {
-      const xhr = new XMLHttpRequest();
-      xhr.timeout = 5000;
+    try {
+      // Use fetch with no-cors mode to avoid CORS issues
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 5000);
 
-      xhr.onload = () => resolve(xhr.status >= 200 && xhr.status < 300);
-      xhr.onerror = () => resolve(false);
-      xhr.ontimeout = () => resolve(false);
+      await fetch('https://www.google.com/favicon.ico', {
+        method: 'HEAD',
+        mode: 'no-cors',
+        cache: 'no-cache',
+        signal: controller.signal
+      });
 
-      try {
-        // Test multiple reliable endpoints
-        const testUrls = [
-          'https://www.google.com/favicon.ico',
-          'https://httpbin.org/status/200',
-          'https://jsonplaceholder.typicode.com/posts/1'
-        ];
+      clearTimeout(timeoutId);
+      console.log('✅ Internet connection verified');
+      return true;
+    } catch (error) {
+      console.warn('❌ Internet connection test failed:', error);
 
-        xhr.open('GET', testUrls[0]);
-        xhr.send();
-      } catch (error) {
-        resolve(false);
+      // Fallback test using navigator.onLine
+      if (typeof navigator !== 'undefined' && navigator.onLine !== undefined) {
+        console.log('📡 Using navigator.onLine fallback:', navigator.onLine);
+        return navigator.onLine;
       }
-    });
+
+      return false;
+    }
   }
 
   private async testChatEndpoint(): Promise<boolean> {
