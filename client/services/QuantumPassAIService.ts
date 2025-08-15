@@ -223,6 +223,29 @@ class QuantumPassAIService {
         description: 'Analyze entire folder structure and contents',
         category: 'file',
         requiresConfirmation: false
+      },
+
+      // Agent commands
+      {
+        id: 'activate_agent',
+        command: 'activate_agent',
+        description: 'Activate a specific AI agent',
+        category: 'system',
+        requiresConfirmation: false
+      },
+      {
+        id: 'deactivate_agent',
+        command: 'deactivate_agent',
+        description: 'Deactivate a specific AI agent',
+        category: 'system',
+        requiresConfirmation: false
+      },
+      {
+        id: 'reset_agent',
+        command: 'reset_agent',
+        description: 'Reset a specific AI agent to default state',
+        category: 'system',
+        requiresConfirmation: false
       }
     ];
   }
