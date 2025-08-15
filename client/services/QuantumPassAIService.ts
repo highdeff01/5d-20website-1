@@ -246,6 +246,41 @@ class QuantumPassAIService {
         description: 'Reset a specific AI agent to default state',
         category: 'system',
         requiresConfirmation: false
+      },
+      {
+        id: 'update_agent_task',
+        command: 'update_agent_task',
+        description: 'Update the current task of a specific AI agent',
+        category: 'system',
+        requiresConfirmation: false
+      },
+      {
+        id: 'stop_agent_task',
+        command: 'stop_agent_task',
+        description: 'Stop the current task of a specific AI agent',
+        category: 'system',
+        requiresConfirmation: false
+      },
+      {
+        id: 'skip_agent_task',
+        command: 'skip_agent_task',
+        description: 'Skip the current task and move to next',
+        category: 'system',
+        requiresConfirmation: false
+      },
+      {
+        id: 'stop_all_tasks',
+        command: 'stop_all_tasks',
+        description: 'Stop all agent tasks',
+        category: 'system',
+        requiresConfirmation: true
+      },
+      {
+        id: 'assign_task',
+        command: 'assign_task',
+        description: 'Assign a new task to a specific agent',
+        category: 'system',
+        requiresConfirmation: false
       }
     ];
   }
