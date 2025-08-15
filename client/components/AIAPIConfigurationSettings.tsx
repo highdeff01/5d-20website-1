@@ -131,12 +131,22 @@ const AIAPIConfigurationSettings: React.FC = () => {
   const loadConfiguration = () => {
     try {
       const saved = localStorage.getItem('ai_api_config');
-      if (saved) {
+      if (saved && saved.trim() !== '') {
         const parsedConfig = JSON.parse(saved);
-        setConfig({ ...defaultConfig, ...parsedConfig });
+        if (typeof parsedConfig === 'object' && parsedConfig !== null) {
+          setConfig({ ...defaultConfig, ...parsedConfig });
+        } else {
+          console.warn('Invalid configuration format in localStorage, using defaults');
+          setConfig(defaultConfig);
+        }
+      } else {
+        setConfig(defaultConfig);
       }
     } catch (error) {
       console.error('Failed to load AI configuration:', error);
+      // Clear the corrupted data and use defaults
+      localStorage.removeItem('ai_api_config');
+      setConfig(defaultConfig);
     }
   };
 
