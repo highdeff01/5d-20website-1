@@ -271,9 +271,30 @@ const QuantumPassModel = () => {
         connections: ['monitor-001', 'fixer-001'],
         lastInteraction: new Date(),
         status: 'active'
+      },
+      {
+        id: 'ai-node-1',
+        name: 'AI Node Alpha',
+        mass: 75,
+        position: { x: 200, y: 200 },
+        velocity: { x: 1, y: 0 },
+        connections: ['quantum-core'],
+        lastInteraction: new Date(),
+        status: 'processing'
+      },
+      {
+        id: 'ai-node-2',
+        name: 'AI Node Beta',
+        mass: 60,
+        position: { x: 600, y: 400 },
+        velocity: { x: -1, y: 1 },
+        connections: ['quantum-core'],
+        lastInteraction: new Date(),
+        status: 'active'
       }
     ];
     setCanvasEntities(entities);
+    setArtificialMass(entities.reduce((sum, e) => sum + e.mass, 0));
   }, []);
 
   // System monitoring
