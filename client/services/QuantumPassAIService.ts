@@ -333,40 +333,83 @@ class QuantumPassAIService {
   public async initialize(): Promise<boolean> {
     try {
       console.log('🚀 Initializing QuantumPass AI Service...');
+      console.log('🔗 Testing endpoint:', this.config.endpoint);
+      console.log('🤖 Using model:', this.config.model);
 
-      // Test connection to AI endpoint with timeout
-      const testResponse = await Promise.race([
-        this.testConnection(),
-        new Promise<boolean>(resolve => setTimeout(() => resolve(false), 5000))
-      ]);
+      // Force update status to connecting
+      this.updateOnlineStatus(false);
+      this.connectionStatus = 'connecting';
+
+      // Test connection with detailed logging
+      console.log('🔍 Starting connection test...');
+      const testResponse = await this.testConnection();
 
       if (testResponse) {
-        console.log('✅ AI endpoint connection successful');
+        console.log('✅ AI endpoint connection successful!');
         this.updateOnlineStatus(true);
+
+        // Test with actual message
+        try {
+          const testMessage = await this.sendMessage("Hello - connection test");
+          console.log('✅ Test message successful:', testMessage);
+        } catch (msgError) {
+          console.warn('⚠️ Connection OK but messaging failed:', msgError);
+        }
       } else {
-        console.warn('⚠️ AI endpoint not available, running in offline mode');
+        console.error('❌ AI endpoint connection failed');
         this.updateOnlineStatus(false);
+
+        // Try alternative endpoints
+        await this.tryAlternativeEndpoints();
       }
 
-      // Start agent monitoring (works offline too)
+      // Start agent monitoring
       this.startAgentMonitoring();
 
       // Initialize conversation management
       this.loadConversationHistory();
 
-      // Start online status monitoring
+      // Start online status monitoring with more frequent checks
       this.setupOnlineStatusMonitoring();
 
       this.isInitialized = true;
-      console.log('✅ QuantumPass AI Service initialized successfully (offline mode available)');
+      console.log('✅ QuantumPass AI Service initialized');
       return true;
     } catch (error) {
-      console.error('❌ Error during AI Service initialization:', error);
-      // Still mark as initialized but in offline mode
+      console.error('❌ Critical error during AI Service initialization:', error);
       this.isInitialized = true;
       this.updateOnlineStatus(false);
-      return true; // Return true to allow offline functionality
+      return false;
     }
+  }
+
+  private async tryAlternativeEndpoints(): Promise<void> {
+    console.log('🔄 Trying alternative endpoints...');
+
+    const alternatives = [
+      'https://remote.quantumpass.io/api/chat',
+      'https://ai.quantumpass.io/ollama/api/chat',
+      'http://localhost:11434/api/chat'
+    ];
+
+    for (const endpoint of alternatives) {
+      if (endpoint === this.config.endpoint) continue;
+
+      console.log(`🔍 Testing alternative: ${endpoint}`);
+      const originalEndpoint = this.config.endpoint;
+      this.config.endpoint = endpoint;
+
+      const connected = await this.testConnection();
+      if (connected) {
+        console.log(`✅ Alternative endpoint works: ${endpoint}`);
+        this.updateOnlineStatus(true);
+        return;
+      } else {
+        this.config.endpoint = originalEndpoint;
+      }
+    }
+
+    console.warn('⚠️ No working endpoints found');
   }
 
   private async testConnection(): Promise<boolean> {
