@@ -45,7 +45,6 @@ import {
   Copy,
   ExternalLink,
   Info,
-  Warning,
   XCircle,
   Home,
   Users,
