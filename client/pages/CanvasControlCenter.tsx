@@ -30,6 +30,7 @@ import AdvancedCanvasSettings from "@/components/AdvancedCanvasSettings";
 import InteractiveCanvasPlayground from "@/components/InteractiveCanvasPlayground";
 import CanvasMetricsDashboard from "@/components/CanvasMetricsDashboard";
 import AICanvasCollaborationHub from "@/components/AICanvasCollaborationHub";
+import AIAPIConfigurationSettings from "@/components/AIAPIConfigurationSettings";
 
 const CanvasControlCenter = () => {
   const [activeCanvas, setActiveCanvas] = useState("main");
@@ -502,9 +503,24 @@ const CanvasControlCenter = () => {
           </TabsContent>
 
           <TabsContent value="settings" className="space-y-6">
-            <ErrorBoundary>
-              <AdvancedCanvasSettings />
-            </ErrorBoundary>
+            <Tabs defaultValue="canvas" className="space-y-4">
+              <TabsList className="grid w-full grid-cols-2 bg-slate-700">
+                <TabsTrigger value="canvas">Canvas Settings</TabsTrigger>
+                <TabsTrigger value="api">AI API Configuration</TabsTrigger>
+              </TabsList>
+
+              <TabsContent value="canvas">
+                <ErrorBoundary>
+                  <AdvancedCanvasSettings />
+                </ErrorBoundary>
+              </TabsContent>
+
+              <TabsContent value="api">
+                <ErrorBoundary>
+                  <AIAPIConfigurationSettings />
+                </ErrorBoundary>
+              </TabsContent>
+            </Tabs>
           </TabsContent>
         </Tabs>
       </div>

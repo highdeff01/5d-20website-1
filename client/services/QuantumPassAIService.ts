@@ -60,14 +60,8 @@ class QuantumPassAIService {
   private networkListeners: { handleOnline: () => void; handleOffline: () => void } | null = null;
 
   constructor() {
-    this.config = {
-      endpoint: 'https://ai.quantumpass.io/ollama/api/chat',
-      model: 'qwen2.5vl:7b',
-      temperature: 0.7,
-      maxTokens: 4000,
-      contextWindow: 10000,
-      timeout: 300000
-    };
+    // Load configuration from localStorage or use defaults
+    this.loadConfiguration();
 
     this.initializeSystemCommands();
     this.initializeAgents();
@@ -79,6 +73,60 @@ class QuantumPassAIService {
     }, 100);
 
     this.setupOnlineStatusMonitoring();
+  }
+
+  private loadConfiguration() {
+    try {
+      const saved = localStorage.getItem('ai_api_config');
+      if (saved) {
+        const savedConfig = JSON.parse(saved);
+        this.config = {
+          endpoint: savedConfig.endpoint || 'https://ai.quantumpass.io/ollama/api/chat',
+          model: savedConfig.model || 'qwen2.5vl:7b',
+          temperature: savedConfig.temperature || 0.7,
+          maxTokens: savedConfig.maxTokens || 4000,
+          contextWindow: savedConfig.contextWindow || 10000,
+          timeout: savedConfig.timeout || 300000
+        };
+      } else {
+        this.config = {
+          endpoint: 'https://ai.quantumpass.io/ollama/api/chat',
+          model: 'qwen2.5vl:7b',
+          temperature: 0.7,
+          maxTokens: 4000,
+          contextWindow: 10000,
+          timeout: 300000
+        };
+      }
+    } catch (error) {
+      console.error('Failed to load AI configuration:', error);
+      this.config = {
+        endpoint: 'https://ai.quantumpass.io/ollama/api/chat',
+        model: 'qwen2.5vl:7b',
+        temperature: 0.7,
+        maxTokens: 4000,
+        contextWindow: 10000,
+        timeout: 300000
+      };
+    }
+  }
+
+  public async updateConfiguration(newConfig: Partial<QuantumPassConfig>): Promise<void> {
+    this.config = { ...this.config, ...newConfig };
+
+    // Save to localStorage
+    try {
+      localStorage.setItem('ai_api_config', JSON.stringify(this.config));
+    } catch (error) {
+      console.error('Failed to save AI configuration:', error);
+    }
+
+    // Restart online status monitoring with new configuration
+    this.setupOnlineStatusMonitoring();
+  }
+
+  public getConfiguration(): QuantumPassConfig {
+    return { ...this.config };
   }
 
   static getInstance(): QuantumPassAIService {
