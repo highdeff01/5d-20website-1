@@ -43,7 +43,10 @@ import {
   Layers,
   Map,
   GitBranch,
-  Plus
+  Plus,
+  Globe,
+  Search,
+  ExternalLink
 } from "lucide-react";
 
 interface Message {
