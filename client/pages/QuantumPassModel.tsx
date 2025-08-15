@@ -995,12 +995,12 @@ const QuantumPassModel = () => {
                       AI Agents ({aiAgents.length})
                     </CardTitle>
                     <CardDescription>
-                      Autonomous AI agents working continuously in the background
+                      Autonomous AI agents with advanced task management and control
                     </CardDescription>
                   </CardHeader>
 
                   <CardContent>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 gap-4">
                       {aiAgents.map(agent => (
                         <Card key={agent.id} className="bg-slate-700 border-slate-600">
                           <CardContent className="p-4">
@@ -1014,54 +1014,229 @@ const QuantumPassModel = () => {
                               </Badge>
                             </div>
 
-                            <p className="text-sm text-slate-300 mb-3">{agent.task}</p>
+                            <div className="space-y-3">
+                              {/* Current Task Display & Edit */}
+                              <div>
+                                <label className="text-xs text-slate-400 mb-1 block">Current Task</label>
+                                {selectedAgent === agent.id ? (
+                                  <div className="space-y-2">
+                                    <Textarea
+                                      value={agent.task}
+                                      onChange={(e) => {
+                                        setAiAgents(prev => prev.map(a =>
+                                          a.id === agent.id ? { ...a, task: e.target.value } : a
+                                        ));
+                                      }}
+                                      className="bg-slate-600 border-slate-500 text-white resize-none text-sm"
+                                      rows={2}
+                                    />
+                                    <div className="flex gap-2">
+                                      <Button
+                                        size="sm"
+                                        onClick={async () => {
+                                          await aiService.executeSystemCommand('update_agent_task', {
+                                            agentId: agent.id,
+                                            task: agent.task
+                                          });
+                                          setSelectedAgent(null);
+                                        }}
+                                        className="bg-green-600 hover:bg-green-700 text-xs"
+                                      >
+                                        <CheckCircle className="h-3 w-3 mr-1" />
+                                        Update Task
+                                      </Button>
+                                      <Button
+                                        size="sm"
+                                        variant="outline"
+                                        onClick={() => setSelectedAgent(null)}
+                                        className="bg-slate-600 border-slate-500 text-xs"
+                                      >
+                                        Cancel
+                                      </Button>
+                                    </div>
+                                  </div>
+                                ) : (
+                                  <p className="text-sm text-slate-300 cursor-pointer hover:text-white transition-colors"
+                                     onClick={() => setSelectedAgent(agent.id)}>
+                                    {agent.task}
+                                  </p>
+                                )}
+                              </div>
 
-                            <div className="text-xs text-slate-400 space-y-1">
-                              <div>Tasks: {agent.performance.tasksCompleted}</div>
-                              <div>Success: {agent.performance.successRate}%</div>
-                              <div>Avg Time: {agent.performance.averageTime}ms</div>
-                            </div>
+                              {/* Performance Metrics */}
+                              <div className="grid grid-cols-3 gap-2 text-xs text-slate-400">
+                                <div>
+                                  <div>Tasks: {agent.performance.tasksCompleted}</div>
+                                  <div>Success: {agent.performance.successRate}%</div>
+                                </div>
+                                <div>
+                                  <div>Avg Time: {agent.performance.averageTime}ms</div>
+                                  <div>Last: {agent.lastActivity.toLocaleTimeString()}</div>
+                                </div>
+                                <div>
+                                  <div>Type: {agent.type}</div>
+                                  <div>Caps: {agent.capabilities.length}</div>
+                                </div>
+                              </div>
 
-                            <div className="flex gap-2 mt-3">
-                              <Button
-                                size="sm"
-                                variant="outline"
-                                className="bg-slate-600 border-slate-500 text-xs"
-                                onClick={() => setSelectedAgent(agent.id)}
-                              >
-                                <Eye className="h-3 w-3 mr-1" />
-                                Details
-                              </Button>
-                              {agent.status === 'active' ? (
+                              {/* Agent Controls */}
+                              <div className="flex gap-2">
                                 <Button
                                   size="sm"
                                   variant="outline"
-                                  className="bg-red-600 border-red-500 text-xs"
-                                  onClick={() => deactivateAgent(agent.id)}
+                                  className="bg-slate-600 border-slate-500 text-xs"
+                                  onClick={() => setSelectedAgent(selectedAgent === agent.id ? null : agent.id)}
                                 >
-                                  <Pause className="h-3 w-3 mr-1" />
-                                  Stop
+                                  <Settings className="h-3 w-3 mr-1" />
+                                  {selectedAgent === agent.id ? 'Close' : 'Edit'}
                                 </Button>
-                              ) : (
+
+                                {agent.status === 'active' ? (
+                                  <Button
+                                    size="sm"
+                                    variant="outline"
+                                    className="bg-red-600 border-red-500 text-xs"
+                                    onClick={() => deactivateAgent(agent.id)}
+                                  >
+                                    <Pause className="h-3 w-3 mr-1" />
+                                    Stop
+                                  </Button>
+                                ) : (
+                                  <Button
+                                    size="sm"
+                                    variant="outline"
+                                    className="bg-green-600 border-green-500 text-xs"
+                                    onClick={() => activateAgent(agent.id)}
+                                  >
+                                    <Play className="h-3 w-3 mr-1" />
+                                    Start
+                                  </Button>
+                                )}
+
                                 <Button
                                   size="sm"
                                   variant="outline"
-                                  className="bg-green-600 border-green-500 text-xs"
-                                  onClick={() => activateAgent(agent.id)}
+                                  className="bg-orange-600 border-orange-500 text-xs"
+                                  onClick={async () => {
+                                    setAiAgents(prev => prev.map(a =>
+                                      a.id === agent.id ? { ...a, task: 'Task stopped by user', status: 'idle' } : a
+                                    ));
+                                    await aiService.executeSystemCommand('stop_agent_task', { agentId: agent.id });
+                                  }}
                                 >
-                                  <Play className="h-3 w-3 mr-1" />
-                                  Start
+                                  <Square className="h-3 w-3 mr-1" />
+                                  Stop Task
                                 </Button>
+
+                                <Button
+                                  size="sm"
+                                  variant="outline"
+                                  className="bg-yellow-600 border-yellow-500 text-xs"
+                                  onClick={async () => {
+                                    setAiAgents(prev => prev.map(a =>
+                                      a.id === agent.id ? { ...a, task: 'Skipping to next task...', status: 'working' } : a
+                                    ));
+                                    await aiService.executeSystemCommand('skip_agent_task', { agentId: agent.id });
+                                  }}
+                                >
+                                  <GitBranch className="h-3 w-3 mr-1" />
+                                  Skip
+                                </Button>
+
+                                <Button
+                                  size="sm"
+                                  variant="outline"
+                                  className="bg-blue-600 border-blue-500 text-xs"
+                                  onClick={() => resetAgent(agent.id)}
+                                >
+                                  <RefreshCw className="h-3 w-3 mr-1" />
+                                  Reset
+                                </Button>
+                              </div>
+
+                              {/* Expanded Agent Details */}
+                              {selectedAgent === agent.id && (
+                                <div className="pt-3 border-t border-slate-600 space-y-3">
+                                  {/* Add Helper Data/Details */}
+                                  <div>
+                                    <label className="text-xs text-slate-400 mb-1 block">Helper Data & Context</label>
+                                    <Textarea
+                                      placeholder="Add context, data, or instructions to help this agent..."
+                                      className="bg-slate-600 border-slate-500 text-white resize-none text-sm"
+                                      rows={3}
+                                    />
+                                    <Button
+                                      size="sm"
+                                      className="mt-2 bg-purple-600 hover:bg-purple-700 text-xs"
+                                    >
+                                      <Database className="h-3 w-3 mr-1" />
+                                      Add Context Data
+                                    </Button>
+                                  </div>
+
+                                  {/* Task Assignment */}
+                                  <div>
+                                    <label className="text-xs text-slate-400 mb-1 block">Assign New Task</label>
+                                    <Textarea
+                                      placeholder="Describe the task you want to assign to this agent..."
+                                      className="bg-slate-600 border-slate-500 text-white resize-none text-sm"
+                                      rows={2}
+                                    />
+                                    <div className="flex gap-2 mt-2">
+                                      <Button
+                                        size="sm"
+                                        className="bg-green-600 hover:bg-green-700 text-xs"
+                                      >
+                                        <Play className="h-3 w-3 mr-1" />
+                                        Assign & Start
+                                      </Button>
+                                      <Button
+                                        size="sm"
+                                        variant="outline"
+                                        className="bg-slate-600 border-slate-500 text-xs"
+                                      >
+                                        <Plus className="h-3 w-3 mr-1" />
+                                        Queue Task
+                                      </Button>
+                                    </div>
+                                  </div>
+
+                                  {/* AI Connection Settings */}
+                                  <div>
+                                    <label className="text-xs text-slate-400 mb-1 block">AI Connection Settings</label>
+                                    <div className="grid grid-cols-2 gap-2">
+                                      <Button
+                                        size="sm"
+                                        variant="outline"
+                                        className="bg-slate-600 border-slate-500 text-xs"
+                                      >
+                                        <Network className="h-3 w-3 mr-1" />
+                                        Test Connection
+                                      </Button>
+                                      <Button
+                                        size="sm"
+                                        variant="outline"
+                                        className="bg-slate-600 border-slate-500 text-xs"
+                                      >
+                                        <RefreshCw className="h-3 w-3 mr-1" />
+                                        Reconnect
+                                      </Button>
+                                    </div>
+                                  </div>
+
+                                  {/* Agent Capabilities */}
+                                  <div>
+                                    <label className="text-xs text-slate-400 mb-1 block">Capabilities</label>
+                                    <div className="flex flex-wrap gap-1">
+                                      {agent.capabilities.map((cap, idx) => (
+                                        <Badge key={idx} variant="outline" className="text-xs bg-slate-600 border-slate-500">
+                                          {cap}
+                                        </Badge>
+                                      ))}
+                                    </div>
+                                  </div>
+                                </div>
                               )}
-                              <Button
-                                size="sm"
-                                variant="outline"
-                                className="bg-orange-600 border-orange-500 text-xs"
-                                onClick={() => resetAgent(agent.id)}
-                              >
-                                <RefreshCw className="h-3 w-3 mr-1" />
-                                Reset
-                              </Button>
                             </div>
                           </CardContent>
                         </Card>
@@ -1071,16 +1246,33 @@ const QuantumPassModel = () => {
                 </Card>
               </div>
 
-              {/* Agent Details */}
-              <div>
+              {/* Advanced Agent Management */}
+              <div className="space-y-4">
                 <Card className="bg-slate-800 border-slate-700">
                   <CardHeader>
-                    <CardTitle className="text-sm">Agent Management</CardTitle>
+                    <CardTitle className="text-sm">Agent Creation & Management</CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-4">
-                    <Button className="w-full bg-purple-600 hover:bg-purple-700">
+                    <Button
+                      className="w-full bg-purple-600 hover:bg-purple-700"
+                      onClick={() => {
+                        // Create new sub-AI with full task management
+                        const newAgent: AIAgent = {
+                          id: `sub-ai-${Date.now()}`,
+                          name: `Sub-AI ${aiAgents.length + 1}`,
+                          type: 'creator',
+                          status: 'idle',
+                          task: 'Hello World - Sub-AI created and ready for task assignment',
+                          lastActivity: new Date(),
+                          capabilities: ['task_execution', 'data_processing', 'communication', 'learning'],
+                          performance: { tasksCompleted: 0, successRate: 100, averageTime: 0 }
+                        };
+                        setAiAgents(prev => [...prev, newAgent]);
+                        setSelectedAgent(newAgent.id);
+                      }}
+                    >
                       <Plus className="h-4 w-4 mr-2" />
-                      Create New Agent
+                      Create Sub-AI Agent
                     </Button>
 
                     <div className="space-y-2">
@@ -1110,6 +1302,21 @@ const QuantumPassModel = () => {
                       </Button>
                       <Button
                         variant="outline"
+                        className="w-full bg-red-700 border-red-600 text-sm"
+                        onClick={async () => {
+                          setAiAgents(prev => prev.map(agent => ({
+                            ...agent,
+                            task: 'All tasks stopped by user',
+                            status: 'idle' as any
+                          })));
+                          await aiService.executeSystemCommand('stop_all_tasks', {});
+                        }}
+                      >
+                        <Square className="h-3 w-3 mr-2" />
+                        Stop All Tasks
+                      </Button>
+                      <Button
+                        variant="outline"
                         className="w-full bg-blue-700 border-blue-600 text-sm"
                         onClick={async () => {
                           for (const agent of aiAgents) {
@@ -1118,33 +1325,96 @@ const QuantumPassModel = () => {
                         }}
                       >
                         <RefreshCw className="h-3 w-3 mr-2" />
-                        Restart Agents
+                        Restart All Agents
                       </Button>
                     </div>
+                  </CardContent>
+                </Card>
 
-                    {selectedAgent && (
-                      <div className="pt-4 border-t border-slate-600">
-                        <h4 className="font-medium mb-2">Selected Agent</h4>
-                        {(() => {
-                          const agent = aiAgents.find(a => a.id === selectedAgent);
-                          return agent ? (
-                            <div className="text-sm space-y-2">
-                              <div>ID: {agent.id}</div>
-                              <div>Type: {agent.type}</div>
-                              <div>Status: {agent.status}</div>
-                              <div className="text-xs text-slate-400">
-                                Capabilities:
-                                {agent.capabilities.map((cap, idx) => (
-                                  <Badge key={idx} variant="outline" className="ml-1 text-xs">
-                                    {cap}
-                                  </Badge>
-                                ))}
-                              </div>
-                            </div>
-                          ) : null;
-                        })()}
-                      </div>
-                    )}
+                <Card className="bg-slate-800 border-slate-700">
+                  <CardHeader>
+                    <CardTitle className="text-sm">Task Assignment Center</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div>
+                      <label className="text-xs text-slate-400 mb-1 block">Select Agent</label>
+                      <select className="w-full bg-slate-700 border-slate-600 text-white rounded p-2 text-sm">
+                        <option value="">Choose an agent...</option>
+                        {aiAgents.map(agent => (
+                          <option key={agent.id} value={agent.id}>
+                            {agent.name} ({agent.status})
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div>
+                      <label className="text-xs text-slate-400 mb-1 block">Task Description</label>
+                      <Textarea
+                        placeholder="Describe the task in detail..."
+                        className="bg-slate-700 border-slate-600 text-white resize-none text-sm"
+                        rows={3}
+                      />
+                    </div>
+
+                    <div>
+                      <label className="text-xs text-slate-400 mb-1 block">Priority Level</label>
+                      <select className="w-full bg-slate-700 border-slate-600 text-white rounded p-2 text-sm">
+                        <option value="low">Low Priority</option>
+                        <option value="medium">Medium Priority</option>
+                        <option value="high">High Priority</option>
+                        <option value="critical">Critical Priority</option>
+                      </select>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-2">
+                      <Button size="sm" className="bg-green-600 hover:bg-green-700 text-xs">
+                        <Play className="h-3 w-3 mr-1" />
+                        Assign Now
+                      </Button>
+                      <Button size="sm" variant="outline" className="bg-slate-700 border-slate-600 text-xs">
+                        <Plus className="h-3 w-3 mr-1" />
+                        Queue Task
+                      </Button>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="bg-slate-800 border-slate-700">
+                  <CardHeader>
+                    <CardTitle className="text-sm">Global AI Settings</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-3">
+                    <div className="space-y-2">
+                      <label className="flex items-center gap-2 text-sm">
+                        <input type="checkbox" className="rounded" defaultChecked />
+                        Auto-assign tasks
+                      </label>
+                      <label className="flex items-center gap-2 text-sm">
+                        <input type="checkbox" className="rounded" defaultChecked />
+                        Agent communication
+                      </label>
+                      <label className="flex items-center gap-2 text-sm">
+                        <input type="checkbox" className="rounded" />
+                        Load balancing
+                      </label>
+                      <label className="flex items-center gap-2 text-sm">
+                        <input type="checkbox" className="rounded" defaultChecked />
+                        Error auto-recovery
+                      </label>
+                    </div>
+
+                    <Button
+                      variant="outline"
+                      className="w-full bg-slate-700 border-slate-600 text-sm"
+                      onClick={async () => {
+                        const healthStatus = await aiService.testConnection();
+                        alert(healthStatus ? '✅ All agents online' : '❌ Connection issues detected');
+                      }}
+                    >
+                      <Shield className="h-3 w-3 mr-2" />
+                      Test All Connections
+                    </Button>
                   </CardContent>
                 </Card>
               </div>
