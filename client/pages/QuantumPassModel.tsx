@@ -157,6 +157,15 @@ const QuantumPassModel = () => {
   // Initialize AI services
   useEffect(() => {
     const initializeAI = async () => {
+      // Update AI service configuration with new settings
+      await aiService.updateConfiguration({
+        endpoint: modelSettings.endpoint,
+        model: modelSettings.model,
+        temperature: modelSettings.temperature,
+        maxTokens: modelSettings.maxTokens,
+        contextWindow: modelSettings.contextWindow
+      });
+
       await aiService.initialize();
 
       const updateStatus = () => {
@@ -174,7 +183,7 @@ const QuantumPassModel = () => {
     };
 
     initializeAI();
-  }, [aiService]);
+  }, [aiService, modelSettings.endpoint, modelSettings.model]);
 
   // Initialize AI agents
   useEffect(() => {
