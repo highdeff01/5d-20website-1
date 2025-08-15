@@ -694,7 +694,7 @@ const QuantumPassModel = () => {
       ));
 
       console.log('✅ Task assigned successfully:', result);
-      alert(`✅ Task assigned to ${aiAgents.find(a => a.id === agentId)?.name}`);
+      alert(`��� Task assigned to ${aiAgents.find(a => a.id === agentId)?.name}`);
 
       // Clear task assignment form
       setTaskAssignment({
@@ -730,6 +730,122 @@ const QuantumPassModel = () => {
       console.error('Error adding context data:', error);
       alert(`❌ Error adding context data: ${error.message}`);
     }
+  };
+
+  // AI Overseer functionality
+  const assignAIOverseer = async (agentId: string) => {
+    try {
+      setIsLoading(true);
+
+      // Get current agent status
+      const agent = aiAgents.find(a => a.id === agentId);
+      if (!agent) return;
+
+      // Send to main AI for oversight
+      const overseerRequest = `Please oversee and manage agent "${agent.name}" (ID: ${agentId}).
+Current task: ${agent.task}
+Agent type: ${agent.type}
+Status: ${agent.status}
+Performance: ${agent.performance.successRate}% success rate
+
+Please:
+1. Analyze the agent's current progress
+2. Determine if task reassignment is needed
+3. Provide specific instructions for optimization
+4. Monitor until completion
+5. Report back with results and recommendations
+
+Take full management control of this agent and ensure task completion.`;
+
+      const response = await aiService.sendMessage(overseerRequest);
+
+      // Update agent to show AI oversight
+      setAiAgents(prev => prev.map(a =>
+        a.id === agentId
+          ? {
+              ...a,
+              task: `[AI OVERSEER ACTIVE] ${a.task}`,
+              status: 'working',
+              lastActivity: new Date()
+            }
+          : a
+      ));
+
+      // Add overseer message to chat
+      const overseerMessage: Message = {
+        id: `msg-${Date.now()}-overseer`,
+        role: 'assistant',
+        content: `🤖 **AI Overseer Assigned to ${agent.name}**\n\n${response}`,
+        timestamp: new Date(),
+        metadata: { overseerActive: true, managedAgent: agentId }
+      };
+
+      setMessages(prev => [...prev, overseerMessage]);
+
+      // Start automatic progress monitoring
+      startProgressMonitoring(agentId);
+
+      alert(`✅ AI Overseer assigned to ${agent.name}`);
+
+    } catch (error) {
+      console.error('Error assigning AI overseer:', error);
+      alert(`❌ Error assigning AI overseer: ${error.message}`);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const startProgressMonitoring = (agentId: string) => {
+    const monitoringInterval = setInterval(async () => {
+      try {
+        const agent = aiAgents.find(a => a.id === agentId);
+        if (!agent || !agent.task.includes('[AI OVERSEER ACTIVE]')) {
+          clearInterval(monitoringInterval);
+          return;
+        }
+
+        // Get progress update from AI
+        const progressCheck = `Check progress on agent "${agent.name}" (ID: ${agentId}).
+Current status: ${agent.status}
+Last activity: ${agent.lastActivity.toLocaleString()}
+
+Please provide:
+1. Progress assessment (0-100%)
+2. Any needed task adjustments
+3. Performance recommendations
+4. Next steps or completion status
+
+If task is complete, confirm completion. If issues found, provide corrective actions.`;
+
+        const progressResponse = await aiService.sendMessage(progressCheck);
+
+        // Update agent based on AI response
+        const progressPercentage = extractProgressPercentage(progressResponse);
+
+        setAiAgents(prev => prev.map(a =>
+          a.id === agentId
+            ? {
+                ...a,
+                performance: {
+                  ...a.performance,
+                  successRate: Math.max(a.performance.successRate, progressPercentage)
+                },
+                lastActivity: new Date()
+              }
+            : a
+        ));
+
+        console.log(`📊 Progress update for ${agent.name}: ${progressPercentage}%`);
+
+      } catch (error) {
+        console.error('Error in progress monitoring:', error);
+      }
+    }, 30000); // Check every 30 seconds
+  };
+
+  const extractProgressPercentage = (response: string): number => {
+    const match = response.match(/(\d+)%/);
+    return match ? parseInt(match[1]) : 50; // Default to 50% if not found
   };
 
   return (
