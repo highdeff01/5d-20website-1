@@ -78,6 +78,8 @@ import MemberChat from "./pages/MemberChat";
 import Settings from "./pages/Settings";
 import LiveCommunity from "./pages/LiveCommunity";
 import AIManagementHub from "./pages/AIManagementHub";
+import AIStatus from "./pages/AIStatus";
+import EnhancedAIManagementHub from "./pages/EnhancedAIManagementHub";
 
 // New organized pages
 import CanvasControlCenter from "./pages/CanvasControlCenter";
