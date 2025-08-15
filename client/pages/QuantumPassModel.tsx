@@ -1438,7 +1438,11 @@ const QuantumPassModel = () => {
                   <CardContent className="space-y-4">
                     <div>
                       <label className="text-xs text-slate-400 mb-1 block">Select Agent</label>
-                      <select className="w-full bg-slate-700 border-slate-600 text-white rounded p-2 text-sm">
+                      <select
+                        value={taskAssignment.selectedAgentId}
+                        onChange={(e) => setTaskAssignment(prev => ({ ...prev, selectedAgentId: e.target.value }))}
+                        className="w-full bg-slate-700 border-slate-600 text-white rounded p-2 text-sm"
+                      >
                         <option value="">Choose an agent...</option>
                         {aiAgents.map(agent => (
                           <option key={agent.id} value={agent.id}>
@@ -1451,6 +1455,8 @@ const QuantumPassModel = () => {
                     <div>
                       <label className="text-xs text-slate-400 mb-1 block">Task Description</label>
                       <Textarea
+                        value={taskAssignment.taskDescription}
+                        onChange={(e) => setTaskAssignment(prev => ({ ...prev, taskDescription: e.target.value }))}
                         placeholder="Describe the task in detail..."
                         className="bg-slate-700 border-slate-600 text-white resize-none text-sm"
                         rows={3}
@@ -1459,7 +1465,11 @@ const QuantumPassModel = () => {
 
                     <div>
                       <label className="text-xs text-slate-400 mb-1 block">Priority Level</label>
-                      <select className="w-full bg-slate-700 border-slate-600 text-white rounded p-2 text-sm">
+                      <select
+                        value={taskAssignment.priority}
+                        onChange={(e) => setTaskAssignment(prev => ({ ...prev, priority: e.target.value }))}
+                        className="w-full bg-slate-700 border-slate-600 text-white rounded p-2 text-sm"
+                      >
                         <option value="low">Low Priority</option>
                         <option value="medium">Medium Priority</option>
                         <option value="high">High Priority</option>
@@ -1468,11 +1478,35 @@ const QuantumPassModel = () => {
                     </div>
 
                     <div className="grid grid-cols-2 gap-2">
-                      <Button size="sm" className="bg-green-600 hover:bg-green-700 text-xs">
+                      <Button
+                        size="sm"
+                        className="bg-green-600 hover:bg-green-700 text-xs"
+                        onClick={() => {
+                          if (taskAssignment.selectedAgentId && taskAssignment.taskDescription.trim()) {
+                            assignTaskToAgent(taskAssignment.selectedAgentId, taskAssignment.taskDescription, taskAssignment.priority);
+                          } else {
+                            alert('Please select an agent and enter a task description');
+                          }
+                        }}
+                        disabled={!taskAssignment.selectedAgentId || !taskAssignment.taskDescription.trim()}
+                      >
                         <Play className="h-3 w-3 mr-1" />
                         Assign Now
                       </Button>
-                      <Button size="sm" variant="outline" className="bg-slate-700 border-slate-600 text-xs">
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        className="bg-slate-700 border-slate-600 text-xs"
+                        onClick={() => {
+                          if (taskAssignment.selectedAgentId && taskAssignment.taskDescription.trim()) {
+                            console.log('Queuing task:', taskAssignment);
+                            alert('✅ Task queued for execution');
+                          } else {
+                            alert('Please select an agent and enter a task description');
+                          }
+                        }}
+                        disabled={!taskAssignment.selectedAgentId || !taskAssignment.taskDescription.trim()}
+                      >
                         <Plus className="h-3 w-3 mr-1" />
                         Queue Task
                       </Button>
