@@ -135,14 +135,23 @@ const QuantumPassModel = () => {
 
   // Settings state
   const [modelSettings, setModelSettings] = useState({
-    endpoint: 'https://ai.quantumpass.io/ollama/api/chat',
-    model: 'qwen2.5vl:7b',
+    endpoint: 'https://remote.quantumpass.io/api/chat',
+    model: 'llama3.1:latest',
     temperature: 0.7,
     maxTokens: 4000,
     contextWindow: 10000,
     autoFix: true,
     systemAccess: true,
-    continuousLearning: true
+    continuousLearning: true,
+    models: {
+      primary: 'llama3.1:latest',
+      vision: 'qwen7b:latest',
+      testing: 'gpt2:latest'
+    },
+    multiModelEnabled: true,
+    visionEnabled: true,
+    ocrEnabled: true,
+    screenShotInterval: 5000
   });
 
   // Initialize AI services
