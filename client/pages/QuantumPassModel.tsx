@@ -2120,13 +2120,38 @@ If task is complete, confirm completion. If issues found, provide corrective act
                     </div>
 
                     {/* Browser Frame */}
-                    <div className="border border-slate-600 rounded-lg bg-white h-96 overflow-hidden">
-                      <iframe
-                        src={browserUrl}
-                        className="w-full h-full"
-                        title="AI Browser"
-                        sandbox="allow-scripts allow-same-origin allow-forms"
-                      />
+                    <div className="border border-slate-600 rounded-lg bg-slate-900 h-96 overflow-hidden relative">
+                      {navigator.onLine === false ? (
+                        <div className="flex items-center justify-center h-full text-center">
+                          <div>
+                            <AlertTriangle className="h-12 w-12 mx-auto mb-4 text-red-400" />
+                            <h3 className="text-lg font-medium text-white mb-2">No Internet Connection</h3>
+                            <p className="text-slate-400 mb-4">Cannot load web content without internet access</p>
+                            <Button
+                              onClick={() => window.location.reload()}
+                              className="bg-blue-600 hover:bg-blue-700"
+                            >
+                              <RefreshCw className="h-4 w-4 mr-2" />
+                              Retry Connection
+                            </Button>
+                          </div>
+                        </div>
+                      ) : (
+                        <>
+                          <iframe
+                            src={browserUrl}
+                            className="w-full h-full bg-white"
+                            title="AI Browser"
+                            sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+                            onError={() => {
+                              console.warn('Browser iframe failed to load:', browserUrl);
+                            }}
+                          />
+                          <div className="absolute top-2 right-2 bg-slate-800 bg-opacity-90 rounded px-2 py-1 text-xs text-slate-300">
+                            {navigator.onLine ? '🟢 Online' : '🔴 Offline'}
+                          </div>
+                        </>
+                      )}
                     </div>
 
                     {/* Quick Error Search */}
