@@ -733,15 +733,27 @@ const QuantumPassModel = () => {
   // Specific task functions
   const performMonitoringTask = async (agentId: string): Promise<string> => {
     const errors = document.querySelectorAll('.error, [aria-invalid="true"]').length;
-    const performance = {
-      memory: Math.round((performance as any).memory?.usedJSHeapSize / 1024 / 1024) || 0,
+
+    // Safe performance check
+    let memoryUsage = 0;
+    try {
+      if (typeof performance !== 'undefined' && (performance as any).memory) {
+        memoryUsage = Math.round((performance as any).memory.usedJSHeapSize / 1024 / 1024);
+      }
+    } catch (error) {
+      console.warn('Performance API not available:', error);
+    }
+
+    const metrics = {
+      memory: memoryUsage,
       elements: document.querySelectorAll('*').length,
-      errors: errors
+      errors: errors,
+      timestamp: new Date().toLocaleTimeString()
     };
 
-    console.log(`📊 Monitor ${agentId} - Found ${errors} errors, ${performance.elements} elements`);
+    console.log(`📊 Monitor ${agentId} - Found ${errors} errors, ${metrics.elements} elements`);
 
-    return `Monitoring: ${errors} errors, ${performance.elements} elements, ${performance.memory}MB memory`;
+    return `[${metrics.timestamp}] Monitoring: ${errors} errors, ${metrics.elements} elements, ${metrics.memory}MB memory`;
   };
 
   const performFixingTask = async (agentId: string): Promise<string> => {
