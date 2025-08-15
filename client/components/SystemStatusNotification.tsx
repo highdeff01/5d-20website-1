@@ -12,6 +12,7 @@ import {
   Move,
 } from "lucide-react";
 import { useUserAuth } from "../hooks/useUserAuth";
+import AIConnectionStatus from "./AIConnectionStatus";
 
 const SystemStatusNotification: React.FC = () => {
   const { user, allUsers } = useUserAuth();
