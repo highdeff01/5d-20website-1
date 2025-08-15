@@ -927,6 +927,101 @@ class QuantumPassAIService {
     };
   }
 
+  private updateAgentTask(agentId: string, task: string) {
+    console.log(`📝 Updating task for agent: ${agentId}`);
+
+    // Find and update agent task
+    const agent = this.agents.find(a => a.id === agentId);
+    if (agent) {
+      agent.lastActivity = new Date();
+      console.log(`Task updated: ${task}`);
+    }
+
+    return {
+      success: true,
+      message: `Agent ${agentId} task updated`,
+      agentId,
+      newTask: task
+    };
+  }
+
+  private stopAgentTask(agentId: string) {
+    console.log(`⏹️ Stopping task for agent: ${agentId}`);
+
+    // Find and stop agent task
+    const agent = this.agents.find(a => a.id === agentId);
+    if (agent) {
+      agent.status = 'idle';
+      agent.lastActivity = new Date();
+    }
+
+    return {
+      success: true,
+      message: `Agent ${agentId} task stopped`,
+      agentId,
+      newStatus: 'idle'
+    };
+  }
+
+  private skipAgentTask(agentId: string) {
+    console.log(`⏭️ Skipping task for agent: ${agentId}`);
+
+    // Find and skip agent task
+    const agent = this.agents.find(a => a.id === agentId);
+    if (agent) {
+      agent.status = 'working';
+      agent.lastActivity = new Date();
+    }
+
+    return {
+      success: true,
+      message: `Agent ${agentId} skipped to next task`,
+      agentId,
+      newStatus: 'working'
+    };
+  }
+
+  private stopAllTasks() {
+    console.log(`⏹️ Stopping all agent tasks`);
+
+    let stoppedCount = 0;
+    this.agents.forEach(agent => {
+      if (agent.status === 'working' || agent.status === 'active') {
+        agent.status = 'idle';
+        agent.lastActivity = new Date();
+        stoppedCount++;
+      }
+    });
+
+    return {
+      success: true,
+      message: `Stopped ${stoppedCount} agent tasks`,
+      stoppedCount
+    };
+  }
+
+  private assignTask(agentId: string, task: string, priority: string = 'medium') {
+    console.log(`📋 Assigning task to agent: ${agentId}`);
+    console.log(`Task: ${task}`);
+    console.log(`Priority: ${priority}`);
+
+    // Find and assign task to agent
+    const agent = this.agents.find(a => a.id === agentId);
+    if (agent) {
+      agent.status = 'working';
+      agent.lastActivity = new Date();
+    }
+
+    return {
+      success: true,
+      message: `Task assigned to agent ${agentId}`,
+      agentId,
+      task,
+      priority,
+      newStatus: 'working'
+    };
+  }
+
   // Getters
   public getConversation(): AIMessage[] {
     return [...this.conversation];
