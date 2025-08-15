@@ -120,6 +120,12 @@ const QuantumPassModel = () => {
   // AI Agents state
   const [aiAgents, setAiAgents] = useState<AIAgent[]>([]);
   const [selectedAgent, setSelectedAgent] = useState<string | null>(null);
+  const [taskAssignment, setTaskAssignment] = useState({
+    selectedAgentId: '',
+    taskDescription: '',
+    priority: 'medium',
+    contextData: ''
+  });
 
   // Canvas state
   const [canvasEntities, setCanvasEntities] = useState<CanvasEntity[]>([]);
