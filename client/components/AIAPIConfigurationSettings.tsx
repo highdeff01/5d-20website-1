@@ -38,22 +38,22 @@ interface AIAPIConfig {
   maxTokens: number;
   contextWindow: number;
   timeout: number;
-  
+
   // Advanced Settings
   topP: number;
   frequencyPenalty: number;
   presencePenalty: number;
   stopSequences: string[];
-  
+
   // Connection Settings
   retryAttempts: number;
   retryDelay: number;
   maxConcurrentRequests: number;
   rateLimitPerMinute: number;
-  
+
   // Custom Headers
   customHeaders: { [key: string]: string };
-  
+
   // Provider-specific settings
   provider: 'ollama' | 'openai' | 'anthropic' | 'custom';
   baseURL: string;
@@ -143,7 +143,7 @@ const AIAPIConfigurationSettings: React.FC = () => {
   const saveConfiguration = async () => {
     try {
       localStorage.setItem('ai_api_config', JSON.stringify(config));
-      
+
       // Update the QuantumPassAIService configuration
       const aiService = QuantumPassAIService.getInstance();
       await aiService.updateConfiguration({
@@ -154,7 +154,7 @@ const AIAPIConfigurationSettings: React.FC = () => {
         contextWindow: config.contextWindow,
         timeout: config.timeout
       });
-      
+
       setHasUnsavedChanges(false);
       setTestResult('Configuration saved successfully!');
     } catch (error) {
@@ -176,7 +176,7 @@ const AIAPIConfigurationSettings: React.FC = () => {
   const testConnection = async () => {
     setIsTesting(true);
     setTestResult('');
-    
+
     try {
       // Create a temporary service instance with the current config
       const testPayload = {
@@ -530,9 +530,18 @@ const AIAPIConfigurationSettings: React.FC = () => {
                       value={JSON.stringify(config.customHeaders, null, 2)}
                       onChange={(e) => {
                         try {
+                          if (e.target.value.trim() === '') {
+                            updateConfig('customHeaders', {});
+                            return;
+                          }
                           const parsed = JSON.parse(e.target.value);
-                          updateConfig('customHeaders', parsed);
-                        } catch {}
+                          if (typeof parsed === 'object' && parsed !== null && !Array.isArray(parsed)) {
+                            updateConfig('customHeaders', parsed);
+                          }
+                        } catch (error) {
+                          console.warn('Invalid JSON in custom headers:', error);
+                          // Don't update config with invalid JSON
+                        }
                       }}
                       placeholder='{"X-Custom-Header": "value"}'
                       className="mt-1"
@@ -625,7 +634,7 @@ const AIAPIConfigurationSettings: React.FC = () => {
 
                     {testResult && (
                       <div className={`p-4 rounded-lg ${
-                        testResult.includes('✅') ? 'bg-green-900/30 border border-green-600' : 
+                        testResult.includes('✅') ? 'bg-green-900/30 border border-green-600' :
                         'bg-red-900/30 border border-red-600'
                       }`}>
                         <pre className="text-sm whitespace-pre-wrap">{testResult}</pre>
