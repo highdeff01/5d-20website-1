@@ -1032,13 +1032,35 @@ const QuantumPassModel = () => {
                                 <Eye className="h-3 w-3 mr-1" />
                                 Details
                               </Button>
+                              {agent.status === 'active' ? (
+                                <Button
+                                  size="sm"
+                                  variant="outline"
+                                  className="bg-red-600 border-red-500 text-xs"
+                                  onClick={() => deactivateAgent(agent.id)}
+                                >
+                                  <Pause className="h-3 w-3 mr-1" />
+                                  Stop
+                                </Button>
+                              ) : (
+                                <Button
+                                  size="sm"
+                                  variant="outline"
+                                  className="bg-green-600 border-green-500 text-xs"
+                                  onClick={() => activateAgent(agent.id)}
+                                >
+                                  <Play className="h-3 w-3 mr-1" />
+                                  Start
+                                </Button>
+                              )}
                               <Button
                                 size="sm"
                                 variant="outline"
-                                className="bg-slate-600 border-slate-500 text-xs"
+                                className="bg-orange-600 border-orange-500 text-xs"
+                                onClick={() => resetAgent(agent.id)}
                               >
-                                <Settings className="h-3 w-3 mr-1" />
-                                Config
+                                <RefreshCw className="h-3 w-3 mr-1" />
+                                Reset
                               </Button>
                             </div>
                           </CardContent>
