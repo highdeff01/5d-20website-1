@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Menu, Search, Smartphone } from "lucide-react";
 import ShoppingCart from "@/components/ShoppingCart";
 import { useShoppingCart } from "@/hooks/useShoppingCart";
+import AIConnectionStatus from "@/components/AIConnectionStatus";
 
 interface NavigationProps {
   onShowMobileMenu: () => void;
