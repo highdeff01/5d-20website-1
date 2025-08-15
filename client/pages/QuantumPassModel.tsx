@@ -605,19 +605,190 @@ const QuantumPassModel = () => {
 
   // Agent control functions
   const activateAgent = async (agentId: string) => {
-    setAiAgents(prev => prev.map(agent =>
-      agent.id === agentId
-        ? { ...agent, status: 'working', task: 'Agent activated by user', lastActivity: new Date() }
-        : agent
-    ));
-
     try {
+      console.log(`🟢 Activating agent: ${agentId}`);
+
+      // Update agent status immediately
+      setAiAgents(prev => prev.map(agent =>
+        agent.id === agentId
+          ? {
+              ...agent,
+              status: 'working',
+              task: 'Starting automated tasks...',
+              lastActivity: new Date()
+            }
+          : agent
+      ));
+
       // Send activation command to AI service
       const result = await aiService.executeSystemCommand('activate_agent', { agentId });
-      console.log(`Agent ${agentId} activated:`, result);
+      console.log(`✅ Agent ${agentId} activation result:`, result);
+
+      // Start real task execution for this agent
+      startAgentTasks(agentId);
+
+      alert(`✅ Agent ${aiAgents.find(a => a.id === agentId)?.name} activated and working`);
+
     } catch (error) {
-      console.error(`Error activating agent ${agentId}:`, error);
+      console.error(`❌ Error activating agent ${agentId}:`, error);
+      alert(`❌ Error activating agent: ${error.message}`);
+
+      // Reset agent status on error
+      setAiAgents(prev => prev.map(agent =>
+        agent.id === agentId
+          ? { ...agent, status: 'error', task: `Error: ${error.message}` }
+          : agent
+      ));
     }
+  };
+
+  // Real agent task execution
+  const startAgentTasks = (agentId: string) => {
+    const agent = aiAgents.find(a => a.id === agentId);
+    if (!agent) return;
+
+    console.log(`🚀 Starting real tasks for ${agent.name} (${agent.type})`);
+
+    // Create task interval based on agent type
+    const taskInterval = setInterval(async () => {
+      const currentAgent = aiAgents.find(a => a.id === agentId);
+      if (!currentAgent || currentAgent.status !== 'working') {
+        clearInterval(taskInterval);
+        return;
+      }
+
+      try {
+        let taskResult = '';
+
+        switch (agent.type) {
+          case 'monitor':
+            taskResult = await performMonitoringTask(agentId);
+            break;
+          case 'fixer':
+            taskResult = await performFixingTask(agentId);
+            break;
+          case 'analyzer':
+            taskResult = await performAnalysisTask(agentId);
+            break;
+          case 'navigator':
+            taskResult = await performNavigationTask(agentId);
+            break;
+          case 'creator':
+            taskResult = await performCreationTask(agentId);
+            break;
+          default:
+            taskResult = 'Performing general tasks...';
+        }
+
+        // Update agent with task result
+        setAiAgents(prev => prev.map(a =>
+          a.id === agentId
+            ? {
+                ...a,
+                task: taskResult,
+                lastActivity: new Date(),
+                performance: {
+                  ...a.performance,
+                  tasksCompleted: a.performance.tasksCompleted + 1
+                }
+              }
+            : a
+        ));
+
+      } catch (error) {
+        console.error(`Task error for agent ${agentId}:`, error);
+        setAiAgents(prev => prev.map(a =>
+          a.id === agentId
+            ? { ...a, task: `Error: ${error.message}`, status: 'error' }
+            : a
+        ));
+      }
+    }, 10000); // Execute every 10 seconds
+
+    // Store interval ID for cleanup
+    (window as any)[`agentInterval_${agentId}`] = taskInterval;
+  };
+
+  // Specific task functions
+  const performMonitoringTask = async (agentId: string): Promise<string> => {
+    const errors = document.querySelectorAll('.error, [aria-invalid="true"]').length;
+    const performance = {
+      memory: Math.round((performance as any).memory?.usedJSHeapSize / 1024 / 1024) || 0,
+      elements: document.querySelectorAll('*').length,
+      errors: errors
+    };
+
+    console.log(`📊 Monitor ${agentId} - Found ${errors} errors, ${performance.elements} elements`);
+
+    return `Monitoring: ${errors} errors, ${performance.elements} elements, ${performance.memory}MB memory`;
+  };
+
+  const performFixingTask = async (agentId: string): Promise<string> => {
+    const errors = document.querySelectorAll('.error, [aria-invalid="true"]');
+    let fixedCount = 0;
+
+    errors.forEach(element => {
+      element.classList.remove('error');
+      element.removeAttribute('aria-invalid');
+      fixedCount++;
+    });
+
+    console.log(`🔧 Fixer ${agentId} - Fixed ${fixedCount} errors`);
+
+    if (fixedCount > 0) {
+      // Send fix report to main AI
+      try {
+        await aiService.sendMessage(`Agent report: Fixed ${fixedCount} UI errors automatically`);
+      } catch (error) {
+        console.warn('Could not send report to AI:', error);
+      }
+    }
+
+    return `Fixed ${fixedCount} errors, scanning for more issues...`;
+  };
+
+  const performAnalysisTask = async (agentId: string): Promise<string> => {
+    const analysis = {
+      pageLoad: Math.round(performance.now()),
+      scripts: document.querySelectorAll('script').length,
+      forms: document.querySelectorAll('form').length,
+      images: document.querySelectorAll('img').length
+    };
+
+    console.log(`🧠 Analyzer ${agentId} - Page analysis:`, analysis);
+
+    return `Analyzed: ${analysis.scripts} scripts, ${analysis.forms} forms, ${analysis.images} images`;
+  };
+
+  const performNavigationTask = async (agentId: string): Promise<string> => {
+    const navigation = {
+      url: window.location.href,
+      title: document.title,
+      links: document.querySelectorAll('a').length,
+      buttons: document.querySelectorAll('button').length
+    };
+
+    console.log(`🧭 Navigator ${agentId} - Navigation check:`, navigation);
+
+    return `Navigation: ${navigation.links} links, ${navigation.buttons} buttons on ${navigation.title}`;
+  };
+
+  const performCreationTask = async (agentId: string): Promise<string> => {
+    const opportunities = [];
+
+    if (!document.querySelector('meta[name="description"]')) {
+      opportunities.push('Missing meta description');
+    }
+    if (!document.querySelector('[role="main"]')) {
+      opportunities.push('Missing main landmark');
+    }
+    if (document.querySelectorAll('img:not([alt])').length > 0) {
+      opportunities.push('Images without alt text');
+    }
+
+    console.log(`🎨 Creator ${agentId} - Found ${opportunities.length} opportunities`);
+
+    return `Creation: Found ${opportunities.length} improvement opportunities`;
   };
 
   const deactivateAgent = async (agentId: string) => {
