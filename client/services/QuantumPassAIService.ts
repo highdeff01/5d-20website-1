@@ -585,7 +585,7 @@ class QuantumPassAIService {
     response += "��� Browser-based computations\n";
     response += "• Client-side debugging assistance\n";
     response += "• Cached response patterns\n";
-    response += "�� System health monitoring\n\n";
+    response += "• System health monitoring\n\n";
 
     response += "💡 **Tip**: The system will automatically reconnect when the AI service becomes available. Your conversation history is preserved locally.";
 
@@ -820,6 +820,60 @@ class QuantumPassAIService {
       success: true,
       message: `Folder analyzed: ${path}`,
       analysis
+    };
+  }
+
+  private activateAgent(agentId: string) {
+    console.log(`🟢 Activating agent: ${agentId}`);
+
+    // Find and update agent status
+    const agent = this.agents.find(a => a.id === agentId);
+    if (agent) {
+      agent.status = 'active';
+      agent.lastActivity = new Date();
+    }
+
+    return {
+      success: true,
+      message: `Agent ${agentId} activated`,
+      agentId,
+      newStatus: 'active'
+    };
+  }
+
+  private deactivateAgent(agentId: string) {
+    console.log(`🔴 Deactivating agent: ${agentId}`);
+
+    // Find and update agent status
+    const agent = this.agents.find(a => a.id === agentId);
+    if (agent) {
+      agent.status = 'idle';
+      agent.lastActivity = new Date();
+    }
+
+    return {
+      success: true,
+      message: `Agent ${agentId} deactivated`,
+      agentId,
+      newStatus: 'idle'
+    };
+  }
+
+  private resetAgent(agentId: string) {
+    console.log(`🔄 Resetting agent: ${agentId}`);
+
+    // Find and reset agent
+    const agent = this.agents.find(a => a.id === agentId);
+    if (agent) {
+      agent.status = 'active';
+      agent.lastActivity = new Date();
+    }
+
+    return {
+      success: true,
+      message: `Agent ${agentId} reset successfully`,
+      agentId,
+      newStatus: 'active'
     };
   }
 
