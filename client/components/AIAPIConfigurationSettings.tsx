@@ -251,15 +251,28 @@ const AIAPIConfigurationSettings: React.FC = () => {
       const reader = new FileReader();
       reader.onload = (e) => {
         try {
-          const imported = JSON.parse(e.target?.result as string);
+          const content = e.target?.result as string;
+          if (!content) {
+            setTestResult('Failed to import configuration: Empty file');
+            return;
+          }
+          const imported = JSON.parse(content);
+          if (typeof imported !== 'object' || imported === null) {
+            setTestResult('Failed to import configuration: Invalid configuration format');
+            return;
+          }
           setConfig({ ...defaultConfig, ...imported });
           setHasUnsavedChanges(true);
+          setTestResult('Configuration imported successfully!');
         } catch (error) {
-          setTestResult('Failed to import configuration: Invalid JSON');
+          console.error('Import error:', error);
+          setTestResult(`Failed to import configuration: ${(error as Error).message}`);
         }
       };
       reader.readAsText(file);
     }
+    // Reset the input value so the same file can be selected again
+    event.target.value = '';
   };
 
   const copyEndpoint = () => {
