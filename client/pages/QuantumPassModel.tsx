@@ -672,6 +672,66 @@ const QuantumPassModel = () => {
     }
   };
 
+  // Task assignment handlers
+  const assignTaskToAgent = async (agentId: string, task: string, priority: string = 'medium') => {
+    try {
+      const result = await aiService.executeSystemCommand('assign_task', {
+        agentId,
+        task,
+        priority
+      });
+
+      // Update agent state
+      setAiAgents(prev => prev.map(agent =>
+        agent.id === agentId
+          ? {
+              ...agent,
+              task: task,
+              status: 'working',
+              lastActivity: new Date()
+            }
+          : agent
+      ));
+
+      console.log('✅ Task assigned successfully:', result);
+      alert(`✅ Task assigned to ${aiAgents.find(a => a.id === agentId)?.name}`);
+
+      // Clear task assignment form
+      setTaskAssignment({
+        selectedAgentId: '',
+        taskDescription: '',
+        priority: 'medium',
+        contextData: ''
+      });
+
+    } catch (error) {
+      console.error('Error assigning task:', error);
+      alert(`❌ Error assigning task: ${error.message}`);
+    }
+  };
+
+  const addContextDataToAgent = async (agentId: string, contextData: string) => {
+    try {
+      // Update agent with context data
+      setAiAgents(prev => prev.map(agent =>
+        agent.id === agentId
+          ? {
+              ...agent,
+              task: `${agent.task} | Context: ${contextData.substring(0, 50)}...`,
+              lastActivity: new Date()
+            }
+          : agent
+      ));
+
+      console.log(`✅ Context data added to agent ${agentId}`);
+      alert('✅ Context data added to agent');
+
+    } catch (error) {
+      console.error('Error adding context data:', error);
+      alert(`❌ Error adding context data: ${error.message}`);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900 text-white p-6">
       <div className="max-w-7xl mx-auto">
@@ -1655,7 +1715,7 @@ const QuantumPassModel = () => {
                         <div className="space-y-2 text-sm">
                           <div>🔄 Processing uploaded files</div>
                           <div>⏳ Analyzing system performance</div>
-                          <div>🔍 Scanning for errors</div>
+                          <div>�� Scanning for errors</div>
                           <div>📊 Generating reports</div>
                         </div>
                       </CardContent>
