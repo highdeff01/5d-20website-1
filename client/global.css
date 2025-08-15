@@ -1,11 +1,9 @@
 @import "./draggable.css";
+@import './styles/text-fixes.css';
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
-/* Import text visibility fixes */
-@import './styles/text-fixes.css';
 
 /* Product Image Enhancements */
 .product-image {
