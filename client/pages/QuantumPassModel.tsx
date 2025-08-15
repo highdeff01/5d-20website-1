@@ -3017,6 +3017,58 @@ If task is complete, confirm completion. If issues found, provide corrective act
                     <Download className="h-4 w-4 mr-2" />
                     Export Config
                   </Button>
+                  <Button
+                    onClick={async () => {
+                      setIsLoading(true);
+                      try {
+                        console.log('🔍 Manual AI Test - Endpoint:', modelSettings.endpoint);
+                        console.log('🔍 Manual AI Test - Model:', modelSettings.model);
+
+                        // Force update configuration
+                        await aiService.updateConfiguration({
+                          endpoint: modelSettings.endpoint,
+                          model: modelSettings.model,
+                          temperature: modelSettings.temperature,
+                          maxTokens: modelSettings.maxTokens,
+                          contextWindow: modelSettings.contextWindow,
+                          timeout: 15000
+                        });
+
+                        // Force connection test
+                        const connected = await aiService.forceConnectionTest();
+                        console.log('🔍 Connection result:', connected);
+
+                        if (connected) {
+                          // Try sending a test message
+                          try {
+                            const testResponse = await aiService.sendMessage("Hello - this is a manual connection test");
+                            console.log('✅ Test message response:', testResponse);
+                            alert(`✅ AI CONNECTED!\nResponse: ${testResponse.substring(0, 100)}...`);
+                          } catch (msgError) {
+                            console.error('❌ Message test failed:', msgError);
+                            alert(`⚠️ Connected but messaging failed: ${msgError.message}`);
+                          }
+                        } else {
+                          alert('❌ AI CONNECTION FAILED\nCheck:\n1. Internet connection\n2. Endpoint URL\n3. Model name\n4. Server status');
+                        }
+
+                        // Update status
+                        const status = aiService.getOnlineStatus();
+                        setAiStatus(status);
+
+                      } catch (error) {
+                        console.error('❌ Manual test error:', error);
+                        alert(`❌ Test failed: ${error.message}`);
+                      } finally {
+                        setIsLoading(false);
+                      }
+                    }}
+                    disabled={isLoading}
+                    className="w-full bg-red-600 hover:bg-red-700 mt-2"
+                  >
+                    <Network className="h-4 w-4 mr-2" />
+                    {isLoading ? 'Testing...' : 'FORCE TEST AI CONNECTION'}
+                  </Button>
                 </div>
               </CardContent>
             </Card>
