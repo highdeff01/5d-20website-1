@@ -86,23 +86,33 @@ export const handleAIChat: RequestHandler = async (req, res) => {
       }
     }
 
-    // GPT-2 via Hugging Face Inference API (if key present)
-    if (provider === 'gpt2' || model === 'gpt2') {
-      const hfKey = process.env.HUGGINGFACE_API_KEY;
-      try {
-        if (hfKey) {
-          const prompt = messages.map((m: any) => `${m.role}: ${m.content}`).join('\n') + '\nassistant:';
-          const resp = await fetch('https://api-inference.huggingface.co/models/gpt2', {
+    // GPT-2 via Hugging Face Inference API (supports gpt2, gpt2-medium/large/xl, distilgpt2)
+    {
+      const modelStr = typeof model === 'string' ? model.toLowerCase() : '';
+      const baseModel = (modelStr.split(':')[0] || '').trim();
+      const isGpt2Family = ['gpt2','gpt2-medium','gpt2-large','gpt2-xl','distilgpt2'].includes(baseModel);
+
+      if (provider === 'gpt2' || isGpt2Family) {
+        const hfKey = process.env.HUGGINGFACE_API_KEY;
+        const prompt = messages.map((m: any) => `${m.role}: ${m.content}`).join('\n') + '\nassistant:';
+        const targetModel = baseModel || 'gpt2';
+        const hfUrl = `https://api-inference.huggingface.co/models/${targetModel}`;
+        try {
+          const headersWithKey: Record<string,string> = { 'Content-Type': 'application/json' };
+          if (hfKey) headersWithKey['Authorization'] = `Bearer ${hfKey}`;
+
+          const resp = await fetch(hfUrl, {
             method: 'POST',
-            headers: {
-              'Authorization': `Bearer ${hfKey}`,
-              'Content-Type': 'application/json'
-            },
+            headers: headersWithKey,
             body: JSON.stringify({
               inputs: prompt,
-              parameters: { max_new_tokens: Math.min(200, max_tokens || 200), temperature: typeof temperature === 'number' ? temperature : 0.7 }
+              parameters: {
+                max_new_tokens: Math.min(200, typeof max_tokens === 'number' ? max_tokens : 200),
+                temperature: typeof temperature === 'number' ? temperature : 0.7
+              }
             })
           });
+
           if (resp.ok) {
             const data = await resp.json();
             const text = Array.isArray(data) ? (data[0]?.generated_text || '') : (data?.generated_text || JSON.stringify(data));
@@ -114,16 +124,16 @@ export const handleAIChat: RequestHandler = async (req, res) => {
             const errText = await resp.text();
             console.warn('HuggingFace gpt2 error:', resp.status, errText);
           }
+        } catch (e) {
+          console.warn('HuggingFace gpt2 call failed:', e);
         }
-      } catch (e) {
-        console.warn('HuggingFace gpt2 call failed:', e);
-      }
 
-      // Fallback local backup (degraded)
-      const prefix = "[GPT-2 Backup]";
-      const summary = String(lastUserMessage).split(/\s+/).slice(0, 40).join(' ');
-      const content = `${prefix} ${summary}\n\nThis is a backup response generated locally to ensure continuity when primary models are unavailable.`;
-      return res.status(200).json(buildUnifiedResponse(content));
+        // Fallback local backup (degraded)
+        const prefix = "[GPT-2 Backup]";
+        const summary = String(lastUserMessage).split(/\s+/).slice(0, 40).join(' ');
+        const content = `${prefix} ${summary}\n\nThis is a backup response generated locally to ensure continuity when primary models are unavailable.`;
+        return res.status(200).json(buildUnifiedResponse(content));
+      }
     }
 
     // Default simulated response
