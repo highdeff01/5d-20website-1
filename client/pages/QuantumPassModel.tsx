@@ -198,7 +198,7 @@ const QuantumPassModel = () => {
 
   // Settings state
   const [modelSettings, setModelSettings] = useState({
-    endpoint: 'https://remote.quantumpass.io/api/chat',
+    endpoint: '/api/ai/chat',
     model: 'llama3.1:latest',
     temperature: 0.7,
     maxTokens: 4000,
@@ -2596,7 +2596,7 @@ If task is complete, confirm completion. If issues found, provide corrective act
                         };
 
                         setMessages(prev => [...prev, controlMessage]);
-                        alert('✅ AI has taken control of the application');
+                        alert('�� AI has taken control of the application');
                       } catch (error) {
                         console.error('❌ Control Error:', error);
                         alert(`❌ Error: ${error.message}`);
@@ -2768,7 +2768,7 @@ If task is complete, confirm completion. If issues found, provide corrective act
                           console.error = originalError;
                         }, 1000);
 
-                        alert(`🔍 Error Detection:\n• DOM Errors: ${errors.length}\n• Console Errors: ${consoleErrors.length}\n• Total Issues: ${errors.length + consoleErrors.length}`);
+                        alert(`���� Error Detection:\n• DOM Errors: ${errors.length}\n• Console Errors: ${consoleErrors.length}\n• Total Issues: ${errors.length + consoleErrors.length}`);
                         console.log('Detected errors:', { domErrors: errors, consoleErrors });
                       } catch (error) {
                         console.error('❌ Error Detection Failed:', error);
