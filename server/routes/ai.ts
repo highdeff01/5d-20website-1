@@ -1,5 +1,4 @@
 import type { RequestHandler } from "express";
-import { pipeline } from '@xenova/transformers';
 
 // Cache local GPT-2 family pipelines to avoid reloading
 const GPT2_NAME_MAP: Record<string, string> = {
@@ -10,18 +9,31 @@ const GPT2_NAME_MAP: Record<string, string> = {
   'distilgpt2': 'Xenova/distilgpt2',
 };
 const localPipelines: Record<string, any> = {};
+let transformersImport: Promise<any> | null = null;
 
 async function getLocalGpt2Pipeline(model: string) {
-  const key = GPT2_NAME_MAP[model] || GPT2_NAME_MAP['gpt2'];
-  if (!localPipelines[key]) {
-    localPipelines[key] = await pipeline('text-generation', key, { quantized: true });
+  try {
+    if (!transformersImport) {
+      transformersImport = import('@xenova/transformers');
+    }
+    const mod = await transformersImport;
+    const pipe = (mod as any)?.pipeline;
+    if (typeof pipe !== 'function') return null;
+    const key = GPT2_NAME_MAP[model] || GPT2_NAME_MAP['gpt2'];
+    if (!localPipelines[key]) {
+      localPipelines[key] = await pipe('text-generation', key, { quantized: true });
+    }
+    return localPipelines[key];
+  } catch (e) {
+    console.warn('Transformers.js not available or failed to load:', e);
+    return null;
   }
-  return localPipelines[key];
 }
 
 async function tryLocalGpt2(model: string, prompt: string, maxNew?: number, temperature?: number): Promise<string | null> {
   try {
     const gen = await getLocalGpt2Pipeline(model);
+    if (!gen) return null;
     const out = await gen(prompt, {
       max_new_tokens: Math.min(200, typeof maxNew === 'number' ? maxNew : 200),
       temperature: typeof temperature === 'number' ? temperature : 0.7,
