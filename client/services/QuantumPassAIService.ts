@@ -480,29 +480,36 @@ class QuantumPassAIService {
 
   private async testInternetConnection(): Promise<boolean> {
     try {
-      // Use fetch with no-cors mode to avoid CORS issues
+      // Primary check: external reachability (may fail in sandboxed environments)
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 5000);
-
       await fetch('https://www.google.com/favicon.ico', {
         method: 'HEAD',
         mode: 'no-cors',
         cache: 'no-cache',
         signal: controller.signal
       });
-
       clearTimeout(timeoutId);
       console.log('✅ Internet connection verified');
       return true;
     } catch (error) {
-      console.warn('❌ Internet connection test failed:', error);
+      console.warn('❌ External internet test failed, trying local health endpoint:', error);
+      // Fallback: local server health indicates usable connectivity for in-app AI
+      try {
+        const res = await fetch('/api/ai/health', { method: 'GET', cache: 'no-cache' });
+        if (res.ok) {
+          console.log('✅ Local AI health OK');
+          return true;
+        }
+      } catch (e) {
+        // ignore
+      }
 
       // Fallback test using navigator.onLine
       if (typeof navigator !== 'undefined' && navigator.onLine !== undefined) {
         console.log('📡 Using navigator.onLine fallback:', navigator.onLine);
         return navigator.onLine;
       }
-
       return false;
     }
   }
@@ -582,7 +589,7 @@ class QuantumPassAIService {
 
     // Check if online before attempting API call
     if (!this.isOnline) {
-      console.log('🔌 AI offline - using fallback response');
+      console.log('���� AI offline - using fallback response');
       const fallbackResponse = this.generateFallbackResponse(content, files);
       const assistantMessage: AIMessage = {
         role: 'assistant',
@@ -1110,7 +1117,7 @@ class QuantumPassAIService {
       // Search for errors and fix them
       const errors = document.querySelectorAll('.error, [aria-invalid="true"]');
       if (errors.length > 0) {
-        console.log(`🔧 Fixer Agent ${agentId} - Found ${errors.length} errors to fix`);
+        console.log(`�� Fixer Agent ${agentId} - Found ${errors.length} errors to fix`);
 
         // Attempt to fix errors
         errors.forEach(element => {
