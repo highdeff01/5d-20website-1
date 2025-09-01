@@ -1584,8 +1584,8 @@ class QuantumPassAIService {
 
   public getOnlineStatus(): { isOnline: boolean; status: string; lastPing: number; endpoint?: string; model?: string; fallbackActive?: boolean } {
     return {
-      isOnline: this.isOnline,
-      status: this.connectionStatus,
+      isOnline: this.isOnline && !this.fallbackActive,
+      status: this.fallbackActive ? 'backup' : this.connectionStatus,
       lastPing: this.lastPingTime,
       endpoint: this.config?.endpoint,
       model: this.fallbackActive ? 'gpt2' : this.config?.model,
