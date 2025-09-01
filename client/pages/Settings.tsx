@@ -1268,6 +1268,7 @@ const Settings: React.FC = () => {
                     {/* We directly render component via dynamic import pattern would be overkill here */}
                     {/* Using require is not available; we rely on build to resolve alias */}
                     {/* So we import at top normally in this file? Simpler: inline import component. */}
+                    <AIAPIConfigurationSettings />
                   </div>
                 </div>
               </CardContent>
