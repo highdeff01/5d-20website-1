@@ -110,7 +110,7 @@ const QuantumPassModel = () => {
   const [aiService] = useState(() => QuantumPassAIService.getInstance());
   const [confidenceScoring] = useState(() => AIConfidenceScoring.getInstance());
   const [selfFixingSystem] = useState(() => AISelfFixingSystem.getInstance());
-  const [aiStatus, setAiStatus] = useState({ isOnline: false, status: 'connecting', lastPing: 0 });
+  const [aiStatus, setAiStatus] = useState({ isOnline: false, status: 'connecting', lastPing: 0, endpoint: '', model: '', fallbackActive: false });
   const [confidenceMetrics, setConfidenceMetrics] = useState({ average: 0, recent: [], patterns: { errors: [], success: [] } });
 
   // Core state
@@ -2596,7 +2596,7 @@ If task is complete, confirm completion. If issues found, provide corrective act
                         };
 
                         setMessages(prev => [...prev, controlMessage]);
-                        alert('�� AI has taken control of the application');
+                        alert('✅ AI has taken control of the application');
                       } catch (error) {
                         console.error('❌ Control Error:', error);
                         alert(`❌ Error: ${error.message}`);
@@ -2619,7 +2619,7 @@ If task is complete, confirm completion. If issues found, provide corrective act
                           name: 'quantum-pass-env',
                           python_version: '3.9'
                         });
-                        console.log('✅ Virtual Env Result:', result);
+                        console.log('��� Virtual Env Result:', result);
                         alert(`✅ Virtual Environment: ${result.message}`);
                       } catch (error) {
                         console.error('❌ Virtual Env Error:', error);
@@ -2768,7 +2768,7 @@ If task is complete, confirm completion. If issues found, provide corrective act
                           console.error = originalError;
                         }, 1000);
 
-                        alert(`���� Error Detection:\n• DOM Errors: ${errors.length}\n• Console Errors: ${consoleErrors.length}\n• Total Issues: ${errors.length + consoleErrors.length}`);
+                        alert(`🔍 Error Detection:\n• DOM Errors: ${errors.length}\n• Console Errors: ${consoleErrors.length}\n• Total Issues: ${errors.length + consoleErrors.length}`);
                         console.log('Detected errors:', { domErrors: errors, consoleErrors });
                       } catch (error) {
                         console.error('❌ Error Detection Failed:', error);
