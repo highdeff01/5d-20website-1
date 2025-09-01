@@ -1474,6 +1474,7 @@ const EnhancedCollections: React.FC = () => {
       {/* AI System Status */}
       <RealAIAutoFixAlerts />
       <AICollaborationStatus />
+      <AICollaborationSettings />
       <LiveValidationStatus />
 
       {/* Product Popout */}
