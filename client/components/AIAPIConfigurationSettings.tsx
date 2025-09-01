@@ -440,19 +440,29 @@ const AIAPIConfigurationSettings: React.FC = () => {
 
                   <div>
                     <Label htmlFor="model">Model Name</Label>
-                    <Select
-                      value={config.model}
-                      onValueChange={(value) => updateConfig('model', value)}
-                    >
-                      <SelectTrigger className="mt-1">
-                        <SelectValue />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {predefinedModels[config.provider as keyof typeof predefinedModels].map(model => (
-                          <SelectItem key={model} value={model}>{model}</SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
+                    {Array.isArray((predefinedModels as any)[config.provider]) && (predefinedModels as any)[config.provider].length > 0 ? (
+                      <Select
+                        value={config.model}
+                        onValueChange={(value) => updateConfig('model', value)}
+                      >
+                        <SelectTrigger className="mt-1">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {(predefinedModels as any)[config.provider].map((model: string) => (
+                            <SelectItem key={model} value={model}>{model}</SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    ) : (
+                      <Input
+                        id="model"
+                        value={config.model}
+                        onChange={(e) => updateConfig('model', e.target.value)}
+                        placeholder="Enter model name"
+                        className="mt-1"
+                      />
+                    )}
                   </div>
 
                   <div>
