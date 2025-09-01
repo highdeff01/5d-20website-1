@@ -71,7 +71,10 @@ const AIStatusDisplay: React.FC<AIStatusDisplayProps> = ({
           confidence: confidenceMetrics?.average ?? 0,
           selfFixingActive: selfFixingSystem.isLoopModeRunning(),
           errorCount: selfFixingStatus?.totalErrors ?? 0,
-          isInitialized: aiService.isReady()
+          isInitialized: aiService.isReady(),
+          endpoint: onlineStatus?.endpoint,
+          model: onlineStatus?.model,
+          fallbackActive: onlineStatus?.fallbackActive
         };
 
         setStatus(newStatus);
