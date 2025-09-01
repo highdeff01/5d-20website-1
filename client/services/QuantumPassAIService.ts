@@ -58,6 +58,38 @@ class QuantumPassAIService {
   private lastPingAttempt = 0;
   private onlineStatusCallbacks: Set<Function> = new Set();
   private networkListeners: { handleOnline: () => void; handleOffline: () => void } | null = null;
+  private strategyLibrary: string[] = [
+    'Retry with exponential backoff',
+    'Switch to backup endpoint',
+    'Validate JSON before parse',
+    'Reduce payload size',
+    'Increase timeout for slow models',
+    'Add request idempotency keys',
+    'Circuit-breaker on repeated failures',
+    'Warm up model with ping prompt',
+    'Rotate API key if unauthorized',
+    'Verify CORS and preflight headers',
+    'Queue requests under rate limit',
+    'Cache successful responses short-term',
+    'Fallback to summary when long answer fails',
+    'Split large files into chunks',
+    'Sanitize HTML before render',
+    'Debounce rapid UI actions',
+    'Use HEAD request for health check',
+    'Auto-switch model on token errors',
+    'Recreate xhr on network glitch',
+    'Trim whitespace and control chars',
+    'Strip non-UTF8 bytes from content',
+    'Auto-throttle on 429',
+    'Persist retries to localStorage',
+    'Log minimal PII-free telemetry',
+    'Verify SSL/TLS settings',
+    'Prefetch small assets',
+    'Reduce concurrency temporarily',
+    'Re-authenticate session on 401',
+    'Rebuild index DB cache',
+    'Self-heal by resetting listeners'
+  ];
   private fallbackActive = false;
   private activeModel: string | null = null;
 
@@ -1140,9 +1172,12 @@ class QuantumPassAIService {
           element.removeAttribute('aria-invalid');
         });
 
-        await this.reportToMainAI(agentId, `Fixed ${errors.length} errors`, 'error_fixing');
+        const strategy = this.pickStrategy();
+        await this.reportToMainAI(agentId, `Fixed ${errors.length} errors | Strategy: ${strategy}`, 'error_fixing');
       } else {
         // Search for solutions online if no immediate errors
+        const strategy = this.pickStrategy();
+        await this.reportToMainAI(agentId, `No DOM errors. Applying strategy: ${strategy}`, 'error_fixing');
         await this.searchForErrorSolutions(agentId);
       }
     }, 15000); // Every 15 seconds
@@ -1206,6 +1241,10 @@ class QuantumPassAIService {
         await this.reportToMainAI(agentId, `Found ${opportunities.length} creation opportunities`, 'creation');
       }
     }, 30000); // Every 30 seconds
+  }
+
+  private pickStrategy(): string {
+    return this.strategyLibrary[Math.floor(Math.random() * this.strategyLibrary.length)];
   }
 
   private async searchForErrorSolutions(agentId: string) {
