@@ -231,6 +231,36 @@ const AIStatusDisplay: React.FC<AIStatusDisplayProps> = ({
           </div>
         )}
 
+        {/* Active Endpoint */}
+        {status.endpoint && (
+          <div className="flex items-center justify-between">
+            <span className="text-sm">Active Endpoint</span>
+            <Badge variant="outline" className="bg-purple-900 text-purple-300 border-purple-600 max-w-[60%] truncate">
+              {status.endpoint}
+            </Badge>
+          </div>
+        )}
+
+        {/* Model */}
+        {status.model && (
+          <div className="flex items-center justify-between">
+            <span className="text-sm">Model</span>
+            <Badge variant="outline" className="bg-cyan-900 text-cyan-300 border-cyan-600">
+              {status.model}
+            </Badge>
+          </div>
+        )}
+
+        {/* Fallback Indicator */}
+        {status.fallbackActive && (
+          <div className="flex items-center justify-between">
+            <span className="text-sm">Fallback</span>
+            <Badge variant="outline" className="bg-amber-900 text-amber-300 border-amber-600">
+              Backup (gpt2)
+            </Badge>
+          </div>
+        )}
+
         {/* Confidence Score */}
         {status.confidence > 0 && (
           <div className="space-y-2">
