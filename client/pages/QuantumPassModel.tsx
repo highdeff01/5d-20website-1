@@ -3562,7 +3562,7 @@ If task is complete, confirm completion. If issues found, provide corrective act
                       models: {
                         primary: 'llama3.1:latest',
                         vision: 'qwen7b:latest',
-                        testing: 'gpt2:latest'
+                        testing: 'gpt2'
                       },
                       multiModelEnabled: true,
                       visionEnabled: true,
