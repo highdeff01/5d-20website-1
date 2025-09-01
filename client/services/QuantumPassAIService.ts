@@ -1716,26 +1716,33 @@ class QuantumPassAIService {
     return await this.testConnection();
   }
 
-  // Enhanced AI capabilities with confidence scoring
+  // Enhanced AI capabilities with confidence scoring (real API + scoring)
   public async sendConfidentMessage(content: string, files?: FileData[], minConfidence: number = 0.7): Promise<{ response: string; confidence: ConfidenceScore }> {
-    const result = await this.confidenceScoring.makeConfidentAICall(
-      content,
-      {
-        currentPage: window.location.pathname,
-        files: files,
-        conversationLength: this.conversation.length,
-        minConfidence
-      },
-      5 // max retries for confident responses
-    );
+    const context = {
+      currentPage: typeof window !== 'undefined' ? window.location.pathname : '',
+      files: files,
+      conversationLength: this.conversation.length,
+      minConfidence
+    };
 
-    if (result.confidenceScore.overallScore < minConfidence) {
-      console.warn(`⚠️ Response confidence ${(result.confidenceScore.overallScore * 100).toFixed(1)}% below threshold ${(minConfidence * 100).toFixed(1)}%`);
+    const start = Date.now();
+    let responseText = '';
+    try {
+      responseText = await this.makeDirectAPICall(content, files);
+    } catch (e) {
+      // fallback to offline generator if API fails
+      responseText = this.generateFallbackResponse(content, files);
+    }
+    const execTime = Date.now() - start;
+
+    const score = await this.confidenceScoring.evaluateAICall(content, responseText, execTime, context);
+    if (score.overallScore < minConfidence) {
+      console.warn(`⚠️ Response confidence ${(score.overallScore * 100).toFixed(1)}% below threshold ${(minConfidence * 100).toFixed(1)}%`);
     }
 
     return {
-      response: result.response,
-      confidence: result.confidenceScore
+      response: responseText,
+      confidence: score
     };
   }
 
