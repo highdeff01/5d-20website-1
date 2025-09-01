@@ -160,6 +160,7 @@ const AIStatusDisplay: React.FC<AIStatusDisplayProps> = ({
   };
 
   const getStatusColor = () => {
+    if (status.fallbackActive) return 'bg-amber-900 text-amber-300 border-amber-600';
     if (status.isOnline) return 'bg-green-900 text-green-300 border-green-600';
     if (status.lastError) return 'bg-red-900 text-red-300 border-red-600';
     if (!status.isInitialized) return 'bg-yellow-900 text-yellow-300 border-yellow-600';
@@ -169,6 +170,7 @@ const AIStatusDisplay: React.FC<AIStatusDisplayProps> = ({
   const getStatusText = () => {
     if (isRefreshing) return 'Refreshing...';
     if (!status.isInitialized) return 'Initializing...';
+    if (status.fallbackActive) return 'Backup';
     if (status.isOnline) return 'Online';
     if (status.lastError) return 'Error';
     return 'Offline';
