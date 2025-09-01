@@ -3109,7 +3109,7 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
       // Add to command history
       setCommandHistory((prev) => [
         {
-          id: Date.now(),
+          id: `${Date.now()}_${uniqueIdRef.current++}_${Math.random().toString(36).slice(2,6)}`,
           command: command.command,
           result,
           timestamp: new Date(),
@@ -4711,7 +4711,7 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
 
             <div className="p-2 bg-gray-100 rounded text-xs">
               <div className="font-medium">Debug Info:</div>
-              <div>Canvas: {canvasRef.current ? "�� Found" : "❌ Missing"}</div>
+              <div>Canvas: {canvasRef.current ? "✅ Found" : "❌ Missing"}</div>
               <div>AIs: {aiEntities.length} total</div>
               <div>Active Tab: {activeTab}</div>
               <div>Map View: {mapView}</div>
