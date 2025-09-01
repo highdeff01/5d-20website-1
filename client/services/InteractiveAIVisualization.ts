@@ -1143,8 +1143,12 @@ export class InteractiveAIVisualization {
         movement_trail: {
           enabled: true,
           max_points: 50,
+          trail_points: [],
           current_points: [],
+          fade_duration: 2000,
+          color_gradient: { start: this.hexToRgba(ai.color) },
           trail_color: this.hexToRgba(ai.color),
+          particle_trail: false,
         },
         interaction_radius: 80,
         drag_handle: {
@@ -2359,7 +2363,8 @@ export class InteractiveAIVisualization {
       movementTrail.current_points || movementTrail.trail_points || [];
     if (trailPoints.length < 2) return;
 
-    ctx.strokeStyle = `rgba(${movementTrail.color_gradient.start.r}, ${movementTrail.color_gradient.start.g}, ${movementTrail.color_gradient.start.b}, 0.8)`;
+    const baseColor = (movementTrail?.color_gradient?.start) || movementTrail?.trail_color || { r: 0, g: 255, b: 255, a: 1 };
+    ctx.strokeStyle = `rgba(${baseColor.r}, ${baseColor.g}, ${baseColor.b}, 0.8)`;
     ctx.lineWidth = 2;
 
     ctx.beginPath();
@@ -2374,7 +2379,7 @@ export class InteractiveAIVisualization {
       );
       const opacity = (i / trailPoints.length) * 0.8;
 
-      ctx.strokeStyle = `rgba(${movementTrail.color_gradient.start.r}, ${movementTrail.color_gradient.start.g}, ${movementTrail.color_gradient.start.b}, ${opacity})`;
+      ctx.strokeStyle = `rgba(${baseColor.r}, ${baseColor.g}, ${baseColor.b}, ${opacity})`;
       ctx.lineTo(point.x, point.y);
       ctx.stroke();
 
