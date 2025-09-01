@@ -468,7 +468,10 @@ class QuantumPassAIService {
     // Test AI endpoint with actual chat request
     return new Promise<boolean>((resolve) => {
       const xhr = new XMLHttpRequest();
-      const testPayload = {
+      const lowerModel = (this.config.model || '').toLowerCase();
+      const baseModel = (lowerModel.split(':')[0] || '').trim();
+      const isGpt2Family = ['gpt2','gpt2-medium','gpt2-large','gpt2-xl','distilgpt2'].includes(baseModel);
+      const testPayload: any = {
         model: this.config.model,
         messages: [
           {
@@ -480,6 +483,9 @@ class QuantumPassAIService {
         max_tokens: 10,
         stream: false
       };
+      if (isGpt2Family) {
+        testPayload.provider = 'gpt2';
+      }
 
       xhr.timeout = 10000;
 
