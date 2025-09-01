@@ -174,6 +174,7 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
   const clickTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const initRetryCountRef = useRef<number>(0);
+  const uniqueIdRef = useRef<number>(0);
 
   useEffect(() => {
     // Delay initialization to ensure canvas is ready
