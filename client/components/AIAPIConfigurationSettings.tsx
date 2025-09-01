@@ -124,6 +124,9 @@ const AIAPIConfigurationSettings: React.FC = () => {
   const [isTesting, setIsTesting] = useState(false);
   const [testResult, setTestResult] = useState<string>('');
   const [activeTab, setActiveTab] = useState<'basic' | 'advanced' | 'connection' | 'test'>('basic');
+  const [testPrompt, setTestPrompt] = useState<string>('Summarize QuantumPass features in one short paragraph.');
+  const [testOutput, setTestOutput] = useState<string>('');
+  const [testLoading, setTestLoading] = useState<boolean>(false);
   const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
 
   useEffect(() => {
@@ -187,6 +190,16 @@ const AIAPIConfigurationSettings: React.FC = () => {
     setHasUnsavedChanges(true);
   };
 
+  const parseContentFromResponse = (data: any): string => {
+    try {
+      if (data?.choices?.[0]?.message?.content) return data.choices[0].message.content;
+      if (data?.message?.content) return data.message.content;
+      if (typeof data?.response === 'string') return data.response;
+      if (typeof data === 'string') return data;
+    } catch {}
+    return '';
+  };
+
   const testConnection = async () => {
     setIsTesting(true);
     setTestResult('');
@@ -208,7 +221,13 @@ const AIAPIConfigurationSettings: React.FC = () => {
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), config.timeout);
 
-      const response = await fetch(config.endpoint, {
+      // Ensure endpoint normalization for ollama chat
+      let endpoint = config.endpoint;
+      if (config.provider === 'ollama' && !/\/api\/chat$/.test(endpoint)) {
+        endpoint = endpoint.replace(/\/$/, '') + '/api/chat';
+      }
+
+      const response = await fetch(endpoint, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -223,8 +242,16 @@ const AIAPIConfigurationSettings: React.FC = () => {
 
       if (response.ok) {
         const data = await response.json();
-        setTestResult(`✅ Connection successful! Model: ${config.model}, Response: ${data.message?.content || 'Connected'}`);
-        setIsConnected(true);
+        const content = parseContentFromResponse(data);
+        const contentOk = typeof content === 'string' && content.trim().length > 1;
+        const looksPlaceholder = /^(Connected\.|\[GPT-2 Backup\])/.test(content || '') || /please respond/i.test(content || '');
+        if (contentOk && !looksPlaceholder) {
+          setTestResult(`✅ Connection successful! Model: ${config.model}\n\n${content.substring(0, 500)}`);
+          setIsConnected(true);
+        } else {
+          setTestResult(`⚠️ Endpoint reachable but response looks placeholder or empty. Please verify server/model.`);
+          setIsConnected(false);
+        }
       } else {
         const errorText = await response.text();
         setTestResult(`❌ Connection failed: ${response.status} ${response.statusText} - ${errorText}`);
@@ -372,8 +399,14 @@ const AIAPIConfigurationSettings: React.FC = () => {
                       value={config.provider}
                       onValueChange={(value: any) => {
                         updateConfig('provider', value);
-                        updateConfig('endpoint', predefinedEndpoints[value as keyof typeof predefinedEndpoints]);
-                        updateConfig('model', predefinedModels[value as keyof typeof predefinedModels][0]);
+                        // Normalize endpoint for provider
+                        let ep = predefinedEndpoints[value as keyof typeof predefinedEndpoints] || '/api/ai/chat';
+                        if (value === 'ollama' && !/\/api\/chat$/.test(ep)) {
+                          ep = ep.replace(/\/$/, '') + '/api/chat';
+                        }
+                        updateConfig('endpoint', ep);
+                        const firstModel = (predefinedModels as any)[value]?.[0] || config.model;
+                        updateConfig('model', firstModel);
                       }}
                     >
                       <SelectTrigger className="mt-1">
@@ -682,8 +715,88 @@ const AIAPIConfigurationSettings: React.FC = () => {
                     </div>
                   </div>
                 </CardContent>
-              </Card>
-            </TabsContent>
+          </Card>
+
+          {/* Inline Chat Test */}
+          <Card className="bg-slate-900 border-slate-600">
+            <CardHeader>
+              <CardTitle className="text-lg flex items-center gap-2">
+                <TestTube className="h-5 w-5" />
+                Inline Chat Test
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-3">
+                <Textarea
+                  value={testPrompt}
+                  onChange={(e) => setTestPrompt(e.target.value)}
+                  placeholder="Type a test prompt to send to the configured model..."
+                  rows={3}
+                />
+                <div className="flex gap-2">
+                  <Button disabled={testLoading} onClick={async () => {
+                    setTestLoading(true);
+                    setTestOutput('');
+                    setTestResult('');
+                    try {
+                      let endpoint = config.endpoint;
+                      if (config.provider === 'ollama' && !/\/api\/chat$/.test(endpoint)) {
+                        endpoint = endpoint.replace(/\/$/, '') + '/api/chat';
+                      }
+                      const resp = await fetch(endpoint, {
+                        method: 'POST',
+                        headers: {
+                          'Content-Type': 'application/json',
+                          ...(config.apiKey ? { 'Authorization': `Bearer ${config.apiKey}` } : {}),
+                        },
+                        body: JSON.stringify({
+                          provider: config.provider === 'backup' ? 'gpt2' : (config.provider === 'torch' ? 'torch' : undefined),
+                          model: config.model,
+                          messages: [{ role: 'user', content: testPrompt }],
+                          temperature: config.temperature,
+                          max_tokens: Math.min(512, config.maxTokens || 512),
+                        }),
+                      });
+                      if (!resp.ok) {
+                        const text = await resp.text();
+                        setTestResult(`❌ Chat failed: ${resp.status} ${resp.statusText} - ${text}`);
+                      } else {
+                        const data = await resp.json();
+                        const content = parseContentFromResponse(data);
+                        const contentOk = typeof content === 'string' && content.trim().length > 1;
+                        const looksPlaceholder = /^(Connected\.|\[GPT-2 Backup\])/.test(content || '') || /please respond/i.test(content || '');
+                        if (contentOk && !looksPlaceholder) {
+                          setTestOutput(content);
+                          setTestResult('✅ Chat succeeded');
+                        } else {
+                          setTestResult('⚠️ Chat succeeded but response looks placeholder/empty.');
+                        }
+                      }
+                    } catch (e: any) {
+                      setTestResult(`❌ Chat error: ${e.message || e}`);
+                    } finally {
+                      setTestLoading(false);
+                    }
+                  }}>
+                    {testLoading ? 'Sending...' : 'Send Test Chat'}
+                  </Button>
+                </div>
+
+                {testOutput && (
+                  <div className="p-3 bg-slate-800 rounded-md text-sm whitespace-pre-wrap">
+                    {testOutput}
+                  </div>
+                )}
+
+                {testResult && (
+                  <div className={`p-2 rounded ${testResult.startsWith('✅') ? 'bg-green-900/30 border border-green-600' : testResult.startsWith('⚠️') ? 'bg-amber-900/30 border border-amber-600' : 'bg-red-900/30 border border-red-600' }`}>
+                    {testResult}
+                  </div>
+                )}
+              </div>
+            </CardContent>
+          </Card>
+        </TabsContent>
           </Tabs>
         </CardContent>
       </Card>
