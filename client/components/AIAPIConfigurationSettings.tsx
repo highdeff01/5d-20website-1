@@ -111,7 +111,7 @@ const predefinedEndpoints = {
   ollama: 'https://ai.quantumpass.io/ollama/api/chat',
   openai: 'https://api.openai.com/v1/chat/completions',
   anthropic: 'https://api.anthropic.com/v1/messages',
-  custom: ''
+  custom: '/api/ai/chat'
 };
 
 const AIAPIConfigurationSettings: React.FC = () => {
