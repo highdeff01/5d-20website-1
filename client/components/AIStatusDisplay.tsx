@@ -33,6 +33,9 @@ interface AIServiceStatus {
   errorCount: number;
   lastError?: string;
   isInitialized: boolean;
+  endpoint?: string;
+  model?: string;
+  fallbackActive?: boolean;
 }
 
 const AIStatusDisplay: React.FC<AIStatusDisplayProps> = ({
