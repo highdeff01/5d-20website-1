@@ -486,15 +486,19 @@ class QuantumPassAIService {
       xhr.onload = () => {
         try {
           if (xhr.status >= 200 && xhr.status < 300) {
-            const response = JSON.parse(xhr.responseText);
-            console.log('✅ AI connection successful:', response);
+            try {
+              const response = JSON.parse(xhr.responseText);
+              console.log('✅ AI connection successful:', response);
+            } catch (parseErr) {
+              console.warn('⚠️ AI response parse warning (treating as success):', parseErr);
+            }
             resolve(true);
           } else {
             console.warn(`❌ AI connection failed - HTTP ${xhr.status}:`, xhr.responseText);
             resolve(false);
           }
         } catch (error) {
-          console.error('❌ AI response parse error:', error);
+          console.error('❌ AI response handling error:', error);
           resolve(false);
         }
       };
