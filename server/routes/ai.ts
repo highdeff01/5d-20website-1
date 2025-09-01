@@ -1,4 +1,39 @@
 import type { RequestHandler } from "express";
+import { pipeline } from '@xenova/transformers';
+
+// Cache local GPT-2 family pipelines to avoid reloading
+const GPT2_NAME_MAP: Record<string, string> = {
+  'gpt2': 'Xenova/gpt2',
+  'gpt2-medium': 'Xenova/gpt2-medium',
+  'gpt2-large': 'Xenova/gpt2-large',
+  'gpt2-xl': 'Xenova/gpt2-xl',
+  'distilgpt2': 'Xenova/distilgpt2',
+};
+const localPipelines: Record<string, any> = {};
+
+async function getLocalGpt2Pipeline(model: string) {
+  const key = GPT2_NAME_MAP[model] || GPT2_NAME_MAP['gpt2'];
+  if (!localPipelines[key]) {
+    localPipelines[key] = await pipeline('text-generation', key, { quantized: true });
+  }
+  return localPipelines[key];
+}
+
+async function tryLocalGpt2(model: string, prompt: string, maxNew?: number, temperature?: number): Promise<string | null> {
+  try {
+    const gen = await getLocalGpt2Pipeline(model);
+    const out = await gen(prompt, {
+      max_new_tokens: Math.min(200, typeof maxNew === 'number' ? maxNew : 200),
+      temperature: typeof temperature === 'number' ? temperature : 0.7,
+    });
+    const text = Array.isArray(out) ? (out[0]?.generated_text || '') : (out?.generated_text || '');
+    const content = (text || '').split('assistant:').pop()?.trim() || text || ' ';
+    if (content.trim().length > 1) return content;
+  } catch (e) {
+    console.warn('Local Transformers gpt2 failed:', e);
+  }
+  return null;
+}
 
 function buildUnifiedResponse(content: string) {
   return {
@@ -97,35 +132,45 @@ export const handleAIChat: RequestHandler = async (req, res) => {
         const prompt = messages.map((m: any) => `${m.role}: ${m.content}`).join('\n') + '\nassistant:';
         const targetModel = baseModel || 'gpt2';
         const hfUrl = `https://api-inference.huggingface.co/models/${targetModel}`;
+        let delivered = false;
         try {
           const headersWithKey: Record<string,string> = { 'Content-Type': 'application/json' };
           if (hfKey) headersWithKey['Authorization'] = `Bearer ${hfKey}`;
 
-          const resp = await fetch(hfUrl, {
-            method: 'POST',
-            headers: headersWithKey,
-            body: JSON.stringify({
-              inputs: prompt,
-              parameters: {
-                max_new_tokens: Math.min(200, typeof max_tokens === 'number' ? max_tokens : 200),
-                temperature: typeof temperature === 'number' ? temperature : 0.7
-              }
-            })
-          });
+          if (hfKey) {
+            const resp = await fetch(hfUrl, {
+              method: 'POST',
+              headers: headersWithKey,
+              body: JSON.stringify({
+                inputs: prompt,
+                parameters: {
+                  max_new_tokens: Math.min(200, typeof max_tokens === 'number' ? max_tokens : 200),
+                  temperature: typeof temperature === 'number' ? temperature : 0.7
+                }
+              })
+            });
 
-          if (resp.ok) {
-            const data = await resp.json();
-            const text = Array.isArray(data) ? (data[0]?.generated_text || '') : (data?.generated_text || JSON.stringify(data));
-            const content = (text || '').split('assistant:').pop()?.trim() || text || ' ';
-            if (content.trim().length > 1) {
-              return res.status(200).json(buildUnifiedResponse(content));
+            if (resp.ok) {
+              const data = await resp.json();
+              const text = Array.isArray(data) ? (data[0]?.generated_text || '') : (data?.generated_text || JSON.stringify(data));
+              const content = (text || '').split('assistant:').pop()?.trim() || text || ' ';
+              if (content.trim().length > 1) {
+                delivered = true;
+                return res.status(200).json(buildUnifiedResponse(content));
+              }
+            } else {
+              const errText = await resp.text();
+              console.warn('HuggingFace gpt2 error:', resp.status, errText);
             }
-          } else {
-            const errText = await resp.text();
-            console.warn('HuggingFace gpt2 error:', resp.status, errText);
           }
         } catch (e) {
           console.warn('HuggingFace gpt2 call failed:', e);
+        }
+
+        // If no HF key or HF failed, try local Transformers.js
+        const localContent = await tryLocalGpt2(targetModel, prompt, max_tokens, temperature);
+        if (localContent) {
+          return res.status(200).json(buildUnifiedResponse(localContent));
         }
 
         // Fallback local backup (degraded)
