@@ -58,6 +58,8 @@ class QuantumPassAIService {
   private lastPingAttempt = 0;
   private onlineStatusCallbacks: Set<Function> = new Set();
   private networkListeners: { handleOnline: () => void; handleOffline: () => void } | null = null;
+  private fallbackActive = false;
+  private activeModel: string | null = null;
 
   constructor() {
     // Load configuration from localStorage or use defaults
@@ -387,9 +389,12 @@ class QuantumPassAIService {
     console.log('🔄 Trying alternative endpoints...');
 
     const alternatives = [
+      'https://remote.quantumpass.io/ollama',
+      'https://remote.quantumpass.io/ollama/api/chat',
       'https://remote.quantumpass.io/api/chat',
       'https://ai.quantumpass.io/ollama/api/chat',
-      'http://localhost:11434/api/chat'
+      'http://localhost:11434/api/chat',
+      '/api/ai/chat'
     ];
 
     for (const endpoint of alternatives) {
@@ -410,6 +415,12 @@ class QuantumPassAIService {
     }
 
     console.warn('⚠️ No working endpoints found');
+
+    // Engage local backup with GPT-2 style responses via proxy
+    console.log('🛟 Engaging backup AI (gpt2 via local proxy)');
+    this.config.endpoint = '/api/ai/chat';
+    this.fallbackActive = true;
+    this.activeModel = 'gpt2';
   }
 
   private async testConnection(): Promise<boolean> {
@@ -589,7 +600,7 @@ class QuantumPassAIService {
 
     // Check if online before attempting API call
     if (!this.isOnline) {
-      console.log('���� AI offline - using fallback response');
+      console.log('🔌 AI offline - using fallback response');
       const fallbackResponse = this.generateFallbackResponse(content, files);
       const assistantMessage: AIMessage = {
         role: 'assistant',
@@ -640,8 +651,9 @@ class QuantumPassAIService {
   private async makeDirectAPICall(content: string, files?: FileData[]): Promise<string> {
     return new Promise<string>((resolve, reject) => {
       const xhr = new XMLHttpRequest();
-      const payload = {
-        model: this.config.model,
+      const modelToUse = this.fallbackActive ? 'gpt2' : this.config.model;
+      const payload: any = {
+        model: modelToUse,
         messages: [
           {
             role: 'user',
@@ -652,6 +664,9 @@ class QuantumPassAIService {
         max_tokens: this.config.maxTokens,
         stream: false
       };
+      if (this.fallbackActive) {
+        payload.provider = 'gpt2';
+      }
 
       xhr.timeout = this.config.timeout || 30000;
 
@@ -1117,7 +1132,7 @@ class QuantumPassAIService {
       // Search for errors and fix them
       const errors = document.querySelectorAll('.error, [aria-invalid="true"]');
       if (errors.length > 0) {
-        console.log(`�� Fixer Agent ${agentId} - Found ${errors.length} errors to fix`);
+        console.log(`🔧 Fixer Agent ${agentId} - Found ${errors.length} errors to fix`);
 
         // Attempt to fix errors
         errors.forEach(element => {
@@ -1438,6 +1453,9 @@ class QuantumPassAIService {
 
   public updateConfig(newConfig: Partial<QuantumPassConfig>): void {
     this.config = { ...this.config, ...newConfig };
+    // Reset fallback if user changes endpoint/model manually
+    this.fallbackActive = false;
+    this.activeModel = null;
   }
 
   public clearConversation(): void {
@@ -1561,11 +1579,14 @@ class QuantumPassAIService {
     }
   }
 
-  public getOnlineStatus(): { isOnline: boolean; status: string; lastPing: number } {
+  public getOnlineStatus(): { isOnline: boolean; status: string; lastPing: number; endpoint?: string; model?: string; fallbackActive?: boolean } {
     return {
       isOnline: this.isOnline,
       status: this.connectionStatus,
-      lastPing: this.lastPingTime
+      lastPing: this.lastPingTime,
+      endpoint: this.config?.endpoint,
+      model: this.fallbackActive ? 'gpt2' : this.config?.model,
+      fallbackActive: this.fallbackActive
     };
   }
 
