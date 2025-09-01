@@ -55,7 +55,7 @@ interface AIAPIConfig {
   customHeaders: { [key: string]: string };
 
   // Provider-specific settings
-  provider: 'ollama' | 'openai' | 'anthropic' | 'custom';
+  provider: 'ollama' | 'openai' | 'anthropic' | 'custom' | 'backup' | 'torch';
   baseURL: string;
 }
 
@@ -104,13 +104,17 @@ const predefinedModels = {
     'claude-3-opus-20240229',
     'claude-3-sonnet-20240229',
     'claude-3-haiku-20240307'
-  ]
+  ],
+  backup: ['gpt2'],
+  torch: ['torch-qa']
 };
 
 const predefinedEndpoints = {
-  ollama: 'https://ai.quantumpass.io/ollama/api/chat',
+  ollama: 'https://remote.quantumpass.io/ollama',
   openai: 'https://api.openai.com/v1/chat/completions',
   anthropic: 'https://api.anthropic.com/v1/messages',
+  backup: '/api/ai/chat',
+  torch: '/api/ai/chat',
   custom: '/api/ai/chat'
 };
 
@@ -376,9 +380,11 @@ const AIAPIConfigurationSettings: React.FC = () => {
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="ollama">Ollama (Local/Self-hosted)</SelectItem>
+                        <SelectItem value="ollama">Ollama (Remote/Local)</SelectItem>
                         <SelectItem value="openai">OpenAI</SelectItem>
                         <SelectItem value="anthropic">Anthropic Claude</SelectItem>
+                        <SelectItem value="backup">Backup (GPT-2)</SelectItem>
+                        <SelectItem value="torch">Custom PyTorch (TORCH_MODEL_URL)</SelectItem>
                         <SelectItem value="custom">Custom Endpoint</SelectItem>
                       </SelectContent>
                     </Select>
@@ -409,7 +415,7 @@ const AIAPIConfigurationSettings: React.FC = () => {
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
-                        {predefinedModels[config.provider].map(model => (
+                        {predefinedModels[config.provider as keyof typeof predefinedModels].map(model => (
                           <SelectItem key={model} value={model}>{model}</SelectItem>
                         ))}
                       </SelectContent>
