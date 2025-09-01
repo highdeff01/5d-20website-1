@@ -3147,7 +3147,7 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
     const aiResponse = await generateAIResponse(userMessage);
     setChatHistory((prev) => [
       {
-        id: Date.now() + 1,
+        id: `${Date.now()}_${uniqueIdRef.current++}_${Math.random().toString(36).slice(2,6)}`,
         type: "ai",
         content: aiResponse,
         timestamp: new Date(),
