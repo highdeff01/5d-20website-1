@@ -62,6 +62,30 @@ export const handleAIChat: RequestHandler = async (req, res) => {
       }
     }
 
+    // Optional Torch provider proxy (custom PyTorch model service)
+    if (provider === 'torch') {
+      const torchUrl = process.env.TORCH_MODEL_URL;
+      if (torchUrl) {
+        try {
+          const resp = await fetch(torchUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ model, messages, temperature, max_tokens }),
+          });
+          if (!resp.ok) {
+            const text = await resp.text();
+            return res.status(502).send(text);
+          }
+          const data = await resp.json();
+          return res.status(200).json(data);
+        } catch (e) {
+          console.warn('Torch provider failed, falling back to backup:', e);
+        }
+      } else {
+        console.warn('TORCH_MODEL_URL not configured, falling back to backup');
+      }
+    }
+
     // GPT-2 backup style response (deterministic, light-weight)
     if (provider === 'gpt2' || model === 'gpt2') {
       const prefix = "[GPT-2 Backup]";
