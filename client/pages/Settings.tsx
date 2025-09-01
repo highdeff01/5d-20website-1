@@ -379,7 +379,7 @@ const Settings: React.FC = () => {
           onValueChange={setActiveTab}
           className="space-y-6"
         >
-          <TabsList className="grid w-full grid-cols-6 bg-white rounded-xl p-1 shadow-sm">
+          <TabsList className="grid w-full grid-cols-7 bg-white rounded-xl p-1 shadow-sm">
             <TabsTrigger
               value="overview"
               className="flex items-center space-x-2"
@@ -406,6 +406,10 @@ const Settings: React.FC = () => {
             <TabsTrigger value="ai" className="flex items-center space-x-2">
               <Bot className="w-4 h-4" />
               <span>AI</span>
+            </TabsTrigger>
+            <TabsTrigger value="ai-api" className="flex items-center space-x-2">
+              <Settings className="w-4 h-4" />
+              <span>AI API</span>
             </TabsTrigger>
           </TabsList>
 
