@@ -1515,7 +1515,10 @@ class QuantumPassAIService {
     return new Promise<boolean>((resolve) => {
       const xhr = new XMLHttpRequest();
       const startTime = Date.now();
-      const healthEndpoint = this.config.endpoint.replace('/chat', '/health');
+      let healthEndpoint = this.config.endpoint;
+      if (healthEndpoint.includes('/api/ai/chat')) healthEndpoint = healthEndpoint.replace('/api/ai/chat', '/api/ai/health');
+      else if (healthEndpoint.includes('/api/chat')) healthEndpoint = healthEndpoint.replace('/api/chat', '/api/health');
+      else if (!/\/?health$/.test(healthEndpoint)) healthEndpoint = healthEndpoint.replace(/\/?$/, '/health');
 
       // Set timeout
       xhr.timeout = 2000;
@@ -1632,8 +1635,19 @@ class QuantumPassAIService {
           try {
             if (xhr.status >= 200 && xhr.status < 300) {
               const response = JSON.parse(xhr.responseText);
-              console.log('✅ AI connection test successful:', response);
-              resolve(true);
+              // Extract content in a provider-agnostic way
+              let messageContent = '';
+              try {
+                if (response?.choices?.[0]?.message?.content) messageContent = response.choices[0].message.content;
+                else if (response?.message?.content) messageContent = response.message.content;
+                else if (typeof response?.response === 'string') messageContent = response.response;
+                else if (typeof response === 'string') messageContent = response;
+              } catch {}
+              const contentOk = typeof messageContent === 'string' && messageContent.trim().length > 1;
+              const looksPlaceholder = /^(Connected\.|\[GPT-2 Backup\])/.test(messageContent || '') || /please respond/i.test(messageContent || '');
+              const success = contentOk && !looksPlaceholder;
+              console.log('🔎 Connection content check:', { contentOk, looksPlaceholder, length: messageContent?.length });
+              resolve(success);
             } else {
               console.log('❌ AI connection test failed:', xhr.status, xhr.responseText);
               resolve(false);
