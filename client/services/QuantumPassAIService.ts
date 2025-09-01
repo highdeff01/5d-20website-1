@@ -684,6 +684,9 @@ class QuantumPassAIService {
     return new Promise<string>((resolve, reject) => {
       const xhr = new XMLHttpRequest();
       const modelToUse = this.fallbackActive ? 'gpt2' : this.config.model;
+      const lower = (modelToUse || '').toLowerCase();
+      const baseModel = (lower.split(':')[0] || '').trim();
+      const isGpt2Family = ['gpt2','gpt2-medium','gpt2-large','gpt2-xl','distilgpt2'].includes(baseModel);
       const payload: any = {
         model: modelToUse,
         messages: [
@@ -696,7 +699,7 @@ class QuantumPassAIService {
         max_tokens: this.config.maxTokens,
         stream: false
       };
-      if (this.fallbackActive) {
+      if (this.fallbackActive || isGpt2Family) {
         payload.provider = 'gpt2';
       }
 
