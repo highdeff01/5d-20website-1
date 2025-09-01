@@ -86,8 +86,40 @@ export const handleAIChat: RequestHandler = async (req, res) => {
       }
     }
 
-    // GPT-2 backup style response (deterministic, light-weight)
+    // GPT-2 via Hugging Face Inference API (if key present)
     if (provider === 'gpt2' || model === 'gpt2') {
+      const hfKey = process.env.HUGGINGFACE_API_KEY;
+      try {
+        if (hfKey) {
+          const prompt = messages.map((m: any) => `${m.role}: ${m.content}`).join('\n') + '\nassistant:';
+          const resp = await fetch('https://api-inference.huggingface.co/models/gpt2', {
+            method: 'POST',
+            headers: {
+              'Authorization': `Bearer ${hfKey}`,
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+              inputs: prompt,
+              parameters: { max_new_tokens: Math.min(200, max_tokens || 200), temperature: typeof temperature === 'number' ? temperature : 0.7 }
+            })
+          });
+          if (resp.ok) {
+            const data = await resp.json();
+            const text = Array.isArray(data) ? (data[0]?.generated_text || '') : (data?.generated_text || JSON.stringify(data));
+            const content = (text || '').split('assistant:').pop()?.trim() || text || ' ';
+            if (content.trim().length > 1) {
+              return res.status(200).json(buildUnifiedResponse(content));
+            }
+          } else {
+            const errText = await resp.text();
+            console.warn('HuggingFace gpt2 error:', resp.status, errText);
+          }
+        }
+      } catch (e) {
+        console.warn('HuggingFace gpt2 call failed:', e);
+      }
+
+      // Fallback local backup (degraded)
       const prefix = "[GPT-2 Backup]";
       const summary = String(lastUserMessage).split(/\s+/).slice(0, 40).join(' ');
       const content = `${prefix} ${summary}\n\nThis is a backup response generated locally to ensure continuity when primary models are unavailable.`;
