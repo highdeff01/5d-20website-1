@@ -60,8 +60,8 @@ interface AIAPIConfig {
 }
 
 const defaultConfig: AIAPIConfig = {
-  endpoint: 'https://ai.quantumpass.io/ollama/api/chat',
-  model: 'qwen2.5vl:7b',
+  endpoint: '/api/ai/chat',
+  model: 'llama3.1:latest',
   apiKey: '',
   temperature: 0.7,
   maxTokens: 4000,
@@ -76,8 +76,8 @@ const defaultConfig: AIAPIConfig = {
   maxConcurrentRequests: 5,
   rateLimitPerMinute: 60,
   customHeaders: {},
-  provider: 'ollama',
-  baseURL: 'https://ai.quantumpass.io'
+  provider: 'custom',
+  baseURL: ''
 };
 
 const predefinedModels = {
