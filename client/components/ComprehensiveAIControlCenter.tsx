@@ -3128,7 +3128,7 @@ export const ComprehensiveAIControlCenter: React.FC = () => {
     if (!userMessage.trim()) return;
 
     const message = {
-      id: Date.now(),
+      id: `${Date.now()}_${uniqueIdRef.current++}_${Math.random().toString(36).slice(2,6)}`,
       type: "user",
       content: userMessage,
       timestamp: new Date(),
