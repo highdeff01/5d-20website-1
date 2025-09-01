@@ -73,6 +73,7 @@ import LiveValidationStatus from "../components/LiveValidationStatus";
 import AIAutoFixService from "../services/AIAutoFixService";
 import AIAutoFixNotifications from "../components/AIAutoFixNotifications";
 import AICollaborationStatus from "../components/AICollaborationStatus";
+import AICollaborationSettings from "../components/AICollaborationSettings";
 import MobilePreviewControls from "../components/MobilePreviewControls";
 import RealAIAutoFixAlerts from "../components/RealAIAutoFixAlerts";
 import ComprehensiveAIControlCenter from "../components/ComprehensiveAIControlCenter";
