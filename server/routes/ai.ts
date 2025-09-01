@@ -18,7 +18,7 @@ export const handleAIHealth: RequestHandler = (_req, res) => {
 
 export const handleAIChat: RequestHandler = async (req, res) => {
   try {
-    const { model, messages, temperature, max_tokens } = req.body || {};
+    const { model, messages, temperature, max_tokens, provider } = req.body || {};
 
     // Basic validation
     if (!messages || !Array.isArray(messages) || messages.length === 0) {
@@ -31,7 +31,7 @@ export const handleAIChat: RequestHandler = async (req, res) => {
     // If you want to call external providers, add your integration below (guarded by env vars).
 
     // Example OpenAI proxy (disabled by default; enable by setting OPENAI_API_KEY)
-    const useOpenAI = !!process.env.OPENAI_API_KEY && (req.headers["x-ai-provider"] === "openai" || (req.body?.provider === "openai"));
+    const useOpenAI = !!process.env.OPENAI_API_KEY && (req.headers["x-ai-provider"] === "openai" || provider === "openai");
 
     if (useOpenAI) {
       try {
@@ -58,10 +58,19 @@ export const handleAIChat: RequestHandler = async (req, res) => {
         return res.status(200).json(data);
       } catch (err) {
         // Fall through to simulated response if provider call fails
-        console.warn("OpenAI proxy failed, falling back to simulated response:", err);
+        console.warn("OpenAI proxy failed, falling back to simulated/backup response:", err);
       }
     }
 
+    // GPT-2 backup style response (deterministic, light-weight)
+    if (provider === 'gpt2' || model === 'gpt2') {
+      const prefix = "[GPT-2 Backup]";
+      const summary = String(lastUserMessage).split(/\s+/).slice(0, 40).join(' ');
+      const content = `${prefix} ${summary}\n\nThis is a backup response generated locally to ensure continuity when primary models are unavailable.`;
+      return res.status(200).json(buildUnifiedResponse(content));
+    }
+
+    // Default simulated response
     const content = `Connected. Model: ${model || "unknown"}. Temperature: ${typeof temperature === "number" ? temperature : 0.7}. Received: ${String(lastUserMessage).slice(0, 200)}`;
     return res.status(200).json(buildUnifiedResponse(content));
   } catch (error) {
