@@ -173,18 +173,19 @@ class QuantumPassAIService {
    * clears fallback flags so the client will attempt to use the configured model.
    */
   public switchToGPT(model?: string) {
-    const targetModel = model || 'gpt-3.5-turbo';
+    // For this app we allow a client-side override that forces GPT-2 (backup) operation only.
+    const targetModel = model || 'gpt2';
     try {
       this.config.model = targetModel;
-      this.fallbackActive = false;
-      // Keep endpoint unchanged (use local proxy /api/ai/chat) so we don't require external keys
+      // Enable fallback mode so the client uses the local GPT-2 provider path
+      this.fallbackActive = true;
+      // Ensure endpoint points to local proxy so external plan/keys aren't required
       if (!this.config.endpoint) this.config.endpoint = '/api/ai/chat';
-      console.log(`🔁 Switched AI model to ${targetModel} (client override)`);
-      // Persist to localStorage so UI reflects change across reloads
+      console.log(`🔁 Switched AI model to ${targetModel} (client override - GPT-2 only)`);
       try {
         localStorage.setItem('ai_api_config', JSON.stringify(this.config));
       } catch (e) {
-        // ignore
+        // ignore storage errors
       }
       return { success: true, model: targetModel };
     } catch (error) {
@@ -413,7 +414,7 @@ class QuantumPassAIService {
           const testMessage = await this.sendMessage("Hello - connection test");
           console.log('✅ Test message successful:', testMessage);
         } catch (msgError) {
-          console.warn('⚠️ Connection OK but messaging failed:', msgError);
+          console.warn('��️ Connection OK but messaging failed:', msgError);
         }
       } else {
         console.error('❌ AI endpoint connection failed');
