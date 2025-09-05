@@ -414,7 +414,7 @@ class QuantumPassAIService {
           const testMessage = await this.sendMessage("Hello - connection test");
           console.log('✅ Test message successful:', testMessage);
         } catch (msgError) {
-          console.warn('��️ Connection OK but messaging failed:', msgError);
+          console.warn('⚠️ Connection OK but messaging failed:', msgError);
         }
       } else {
         console.error('❌ AI endpoint connection failed');
@@ -760,6 +760,36 @@ class QuantumPassAIService {
             } else {
               messageContent = 'AI response received but format not recognized';
             }
+
+            // Sanitize responses: remove role labels and collapse repeated phrases
+            const sanitize = (s: string) => {
+              if (!s) return '';
+              // Remove explicit role labels like "user:", "assistant:", "system:"
+              s = s.replace(/\b(user|assistant|system):\s*/gi, '');
+
+              // Collapse large repeated blocks (20-200 chars) that repeat consecutively
+              try {
+                s = s.replace(/(.{20,200}?)(\s*\1){1,}/gs, '$1');
+              } catch (e) {
+                // fallback if JS engine doesn't support s-flag in regex
+                s = s.replace(/(.{20,200}?)(\s*\1){1,}/g, '$1');
+              }
+
+              // Collapse short repeated words sequences (e.g., word repeated many times)
+              s = s.replace(/(\b\w+\b)(\s+\1){4,}/gi, '$1');
+
+              // Remove long runs of identical short phrases separated by colons or commas
+              s = s.replace(/((?:\b\w+\b[,:]?\s?){3,50})(\s*\1){1,}/gi, '$1');
+
+              // Normalize whitespace
+              s = s.replace(/\s{2,}/g, ' ').trim();
+
+              // Truncate excessive length
+              if (s.length > 2000) s = s.substring(0, 2000) + '...';
+              return s;
+            };
+
+            messageContent = sanitize(String(messageContent));
 
             resolve(messageContent);
           } else {
