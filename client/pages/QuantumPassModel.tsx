@@ -1446,19 +1446,21 @@ If task is complete, confirm completion. If issues found, provide corrective act
                         </Button>
                         <Button
                           onClick={() => {
-                            const res = aiService.switchToGPT('gpt-3.5-turbo');
+                            const res = aiService.switchToGPT('gpt2');
                             const sysMsg: Message = {
-                              id: `msg-${Date.now()}-sys-model`
-                              , role: 'system', content: `Model switched to ${res.model} (client override)`, timestamp: new Date()
+                              id: `msg-${Date.now()}-sys-model`,
+                              role: 'system',
+                              content: `Model switched to ${res.model} (client override - GPT-2 only)`,
+                              timestamp: new Date()
                             };
                             setMessages(prev => [...prev, sysMsg]);
                             // update status display
-                            setAiStatus(prev => ({ ...prev, model: res.model || 'gpt-3.5-turbo' }));
+                            setAiStatus(prev => ({ ...prev, model: res.model || 'gpt2', fallbackActive: true }));
                           }}
                           variant="outline"
                           className="bg-slate-700 border-slate-600 text-sm"
                         >
-                          Switch to GPT
+                          Use GPT-2 (Backup)
                         </Button>
                       </div>
                     </div>
