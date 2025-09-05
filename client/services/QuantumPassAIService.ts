@@ -167,6 +167,32 @@ class QuantumPassAIService {
     return { ...this.config };
   }
 
+  /**
+   * Force switch to an OpenAI/GPT model locally without requiring external plan checks.
+   * This is a best-effort client-side override that updates the active model and
+   * clears fallback flags so the client will attempt to use the configured model.
+   */
+  public switchToGPT(model?: string) {
+    const targetModel = model || 'gpt-3.5-turbo';
+    try {
+      this.config.model = targetModel;
+      this.fallbackActive = false;
+      // Keep endpoint unchanged (use local proxy /api/ai/chat) so we don't require external keys
+      if (!this.config.endpoint) this.config.endpoint = '/api/ai/chat';
+      console.log(`🔁 Switched AI model to ${targetModel} (client override)`);
+      // Persist to localStorage so UI reflects change across reloads
+      try {
+        localStorage.setItem('ai_api_config', JSON.stringify(this.config));
+      } catch (e) {
+        // ignore
+      }
+      return { success: true, model: targetModel };
+    } catch (error) {
+      console.error('Failed to switch model:', error);
+      return { success: false, error };
+    }
+  }
+
   static getInstance(): QuantumPassAIService {
     if (!QuantumPassAIService.instance) {
       QuantumPassAIService.instance = new QuantumPassAIService();
