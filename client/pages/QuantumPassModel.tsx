@@ -1436,13 +1436,31 @@ If task is complete, confirm completion. If issues found, provide corrective act
                           }
                         }}
                       />
-                      <Button
-                        onClick={sendMessage}
-                        disabled={isLoading || (!inputMessage.trim() && uploadedFiles.length === 0)}
-                        className="bg-blue-600 hover:bg-blue-700"
-                      >
-                        <Send className="h-4 w-4" />
-                      </Button>
+                      <div className="flex flex-col gap-2">
+                        <Button
+                          onClick={sendMessage}
+                          disabled={isLoading || (!inputMessage.trim() && uploadedFiles.length === 0)}
+                          className="bg-blue-600 hover:bg-blue-700"
+                        >
+                          <Send className="h-4 w-4" />
+                        </Button>
+                        <Button
+                          onClick={() => {
+                            const res = aiService.switchToGPT('gpt-3.5-turbo');
+                            const sysMsg: Message = {
+                              id: `msg-${Date.now()}-sys-model`
+                              , role: 'system', content: `Model switched to ${res.model} (client override)`, timestamp: new Date()
+                            };
+                            setMessages(prev => [...prev, sysMsg]);
+                            // update status display
+                            setAiStatus(prev => ({ ...prev, model: res.model || 'gpt-3.5-turbo' }));
+                          }}
+                          variant="outline"
+                          className="bg-slate-700 border-slate-600 text-sm"
+                        >
+                          Switch to GPT
+                        </Button>
+                      </div>
                     </div>
                   </CardContent>
                 </Card>
