@@ -2560,12 +2560,6 @@ export class InteractiveAIVisualization {
     }
   }
 
-  public setViewMode(
-    mode: "3d" | "5d" | "overlay" | "height_perspective",
-  ): void {
-    this.state.view_mode = mode;
-    console.log(`🎮 View mode changed to: ${mode}`);
-  }
 
   public enableUserDragging(enabled: boolean): void {
     this.state.ai_entities.forEach((entity) => {
