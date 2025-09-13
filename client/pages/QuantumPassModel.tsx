@@ -111,6 +111,10 @@ const QuantumPassModel = () => {
   const [aiService] = useState(() => QuantumPassAIService.getInstance());
   const [confidenceScoring] = useState(() => AIConfidenceScoring.getInstance());
   const [selfFixingSystem] = useState(() => AISelfFixingSystem.getInstance());
+  const [taskEngine] = useState(() => AgentTaskEngine.getInstance());
+  const [offlineMode, setOfflineMode] = useState<boolean>(taskEngine.getOfflineMode());
+  const [queuedTasks, setQueuedTasks] = useState<AgentTask[]>(taskEngine.listQueue());
+  const [goals, setGoals] = useState<Goal[]>(taskEngine.listGoals());
   const [aiStatus, setAiStatus] = useState({ isOnline: false, status: 'connecting', lastPing: 0, endpoint: '', model: '', fallbackActive: false });
   const [confidenceMetrics, setConfidenceMetrics] = useState({ average: 0, recent: [], patterns: { errors: [], success: [] } });
 
@@ -656,7 +660,7 @@ const QuantumPassModel = () => {
         alert(`✅ Model ${modelName} test successful!\nResponse: ${response.substring(0, 100)}...`);
       } else {
         console.log(`❌ Model ${modelName} connection failed`);
-        alert(`��� Model ${modelName} connection failed`);
+        alert(`❌ Model ${modelName} connection failed`);
       }
     } catch (error) {
       console.error(`❌ Model ${modelName} test error:`, error);
@@ -3763,7 +3767,7 @@ If task is complete, confirm completion. If issues found, provide corrective act
                             console.error('❌ Direct API test failed:', apiError);
                           }
 
-                          alert('🧪 IMMEDIATE TEST COMPLETE\n\nCheck console for detailed results:\n• Agent reactivation\n• Browser frame test\n• Direct API call test\n\nAgent activity should now show in AI Agents tab');
+                          alert('🧪 IMMEDIATE TEST COMPLETE\n\nCheck console for detailed results:\n• Agent reactivation\n��� Browser frame test\n• Direct API call test\n\nAgent activity should now show in AI Agents tab');
 
                         } catch (error) {
                           console.error('Test error:', error);
