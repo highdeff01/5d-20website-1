@@ -1313,14 +1313,6 @@ export class MultiLayerCoordination {
     return this.completedTasks.slice(-limit);
   }
 
-  public pauseLayer(layerId: string): boolean {
-    const layer = this.layers.get(layerId);
-    if (layer) {
-      layer.status = "paused";
-      return true;
-    }
-    return false;
-  }
 
   public resumeLayer(layerId: string): boolean {
     const layer = this.layers.get(layerId);
