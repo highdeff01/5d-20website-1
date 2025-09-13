@@ -15,6 +15,7 @@ import {
   Zap
 } from 'lucide-react';
 import QuantumPassAIService from '@/services/QuantumPassAIService';
+import AgentTaskEngine from '@/services/AgentTaskEngine';
 import AIConfidenceScoring from '@/services/AIConfidenceScoring';
 import AISelfFixingSystem from '@/services/AISelfFixingSystem';
 
@@ -46,6 +47,9 @@ const AIStatusDisplay: React.FC<AIStatusDisplayProps> = ({
   const [aiService] = useState(() => QuantumPassAIService.getInstance());
   const [confidenceScoring] = useState(() => AIConfidenceScoring.getInstance());
   const [selfFixingSystem] = useState(() => AISelfFixingSystem.getInstance());
+  const [engine] = useState(() => AgentTaskEngine.getInstance());
+  const [offline, setOffline] = useState<boolean>(engine.getOfflineMode());
+  const [queueCount, setQueueCount] = useState<number>(engine.listQueue().length);
   const [status, setStatus] = useState<AIServiceStatus>({
     isOnline: false,
     status: 'initializing',
@@ -100,12 +104,21 @@ const AIStatusDisplay: React.FC<AIStatusDisplayProps> = ({
     // Set up periodic updates
     const interval = setInterval(updateStatus, 3000);
 
+    // Poll engine state for queued tasks/offline flag
+    const qInt = setInterval(() => {
+      try {
+        setOffline(engine.getOfflineMode());
+        setQueueCount(engine.listQueue().length);
+      } catch {}
+    }, 2000);
+
     // Listen for AI status changes
     const statusCallback = () => updateStatus();
     aiService.onOnlineStatusChange(statusCallback);
 
     return () => {
       clearInterval(interval);
+      clearInterval(qInt as any);
       aiService.offOnlineStatusChange(statusCallback);
     };
   }, [aiService, confidenceScoring, selfFixingSystem, onStatusChange]);
@@ -252,6 +265,20 @@ const AIStatusDisplay: React.FC<AIStatusDisplayProps> = ({
             </Badge>
           </div>
         )}
+
+        {/* Offline Mode and Queue */}
+        <div className="flex items-center justify-between">
+          <span className="text-sm">Offline Mode</span>
+          <Badge variant="outline" className={offline ? 'bg-amber-900 text-amber-300 border-amber-600' : 'bg-gray-900 text-gray-300 border-gray-600'}>
+            {offline ? 'Enabled' : 'Disabled'}
+          </Badge>
+        </div>
+        <div className="flex items-center justify-between">
+          <span className="text-sm">Queued Tasks</span>
+          <Badge variant="outline" className="bg-slate-700 text-slate-300 border-slate-600">
+            {queueCount}
+          </Badge>
+        </div>
 
         {/* Fallback Indicator */}
         {status.fallbackActive && (
