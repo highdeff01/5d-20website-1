@@ -2111,8 +2111,9 @@ If task is complete, confirm completion. If issues found, provide corrective act
                         className="bg-slate-700 border-slate-600 text-xs"
                         onClick={() => {
                           if (taskAssignment.selectedAgentId && taskAssignment.taskDescription.trim()) {
-                            console.log('Queuing task:', taskAssignment);
-                            alert('✅ Task queued for execution');
+                            const enq = taskEngine.enqueue({ agentId: taskAssignment.selectedAgentId!, description: taskAssignment.taskDescription, priority: taskAssignment.priority as any });
+                            setQueuedTasks(taskEngine.listQueue());
+                            alert(`✅ Task queued: ${enq.id}`);
                           } else {
                             alert('Please select an agent and enter a task description');
                           }
@@ -2339,7 +2340,7 @@ If task is complete, confirm completion. If issues found, provide corrective act
                             }}
                           />
                           <div className="absolute top-2 right-2 bg-slate-800 bg-opacity-90 rounded px-2 py-1 text-xs text-slate-300">
-                            {navigator.onLine ? '🟢 Online' : '🔴 Offline'}
+                            {navigator.onLine ? '��� Online' : '🔴 Offline'}
                           </div>
                         </>
                       )}
