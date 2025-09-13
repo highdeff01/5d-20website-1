@@ -1845,8 +1845,9 @@ If task is complete, confirm completion. If issues found, provide corrective act
                                         onClick={() => {
                                           // Queue task for later execution
                                           if (taskAssignment.taskDescription.trim()) {
-                                            console.log(`Queuing task for agent ${agent.id}: ${taskAssignment.taskDescription}`);
-                                            alert('✅ Task queued for execution');
+                                            const enq = taskEngine.enqueue({ agentId: agent.id, description: taskAssignment.taskDescription, priority: taskAssignment.priority as any });
+                                            setQueuedTasks(taskEngine.listQueue());
+                                            alert(`✅ Task queued: ${enq.id}`);
                                           }
                                         }}
                                         disabled={!taskAssignment.taskDescription.trim()}
@@ -2340,7 +2341,7 @@ If task is complete, confirm completion. If issues found, provide corrective act
                             }}
                           />
                           <div className="absolute top-2 right-2 bg-slate-800 bg-opacity-90 rounded px-2 py-1 text-xs text-slate-300">
-                            {navigator.onLine ? '��� Online' : '🔴 Offline'}
+                            {navigator.onLine ? '🟢 Online' : '🔴 Offline'}
                           </div>
                         </>
                       )}
@@ -3564,7 +3565,7 @@ If task is complete, confirm completion. If issues found, provide corrective act
                         const dbEntries = JSON.parse(localStorage.getItem('ai_agent_database') || '[]').length;
                         results.push(`💾 Database Entries: ${dbEntries}`);
 
-                        alert('🔍 System Diagnostics:\n\n' + results.join('\n'));
+                        alert('���� System Diagnostics:\n\n' + results.join('\n'));
                       } catch (error) {
                         alert(`❌ Diagnostics failed: ${error.message}`);
                       } finally {
