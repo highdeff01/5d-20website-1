@@ -482,7 +482,7 @@ class QuantumPassAIService {
     this.activeModel = 'gpt2';
   }
 
-  private async testConnection(): Promise<boolean> {
+  private async legacyTestConnection(): Promise<boolean> {
     console.log('🔍 Testing connection to:', this.config.endpoint);
 
     // First try internet connectivity
