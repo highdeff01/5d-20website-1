@@ -317,6 +317,17 @@ const QuantumPassModel = () => {
     setAiAgents(initialAgents);
   }, []);
 
+  // Start task engine and poll state
+  useEffect(() => {
+    taskEngine.start();
+    const qInt = setInterval(() => {
+      setQueuedTasks(taskEngine.listQueue());
+      setGoals(taskEngine.listGoals());
+    }, 1500);
+    return () => clearInterval(qInt);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   // Initialize canvas entities
   useEffect(() => {
     const entities: CanvasEntity[] = [
@@ -3767,7 +3778,7 @@ If task is complete, confirm completion. If issues found, provide corrective act
                             console.error('❌ Direct API test failed:', apiError);
                           }
 
-                          alert('🧪 IMMEDIATE TEST COMPLETE\n\nCheck console for detailed results:\n• Agent reactivation\n��� Browser frame test\n• Direct API call test\n\nAgent activity should now show in AI Agents tab');
+                          alert('🧪 IMMEDIATE TEST COMPLETE\n\nCheck console for detailed results:\n• Agent reactivation\n• Browser frame test\n• Direct API call test\n\nAgent activity should now show in AI Agents tab');
 
                         } catch (error) {
                           console.error('Test error:', error);
