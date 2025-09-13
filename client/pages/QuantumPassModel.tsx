@@ -199,7 +199,7 @@ const QuantumPassModel = () => {
   // Settings state
   const [modelSettings, setModelSettings] = useState({
     endpoint: '/api/ai/chat',
-    model: 'llama3.1:latest',
+    model: 'gpt2',
     temperature: 0.7,
     maxTokens: 4000,
     contextWindow: 10000,
@@ -207,7 +207,7 @@ const QuantumPassModel = () => {
     systemAccess: true,
     continuousLearning: true,
     models: {
-      primary: 'llama3.1:latest',
+      primary: 'gpt2',
       vision: 'qwen7b:latest',
       testing: 'gpt2-medium',
       backup: 'gpt2'
@@ -3167,7 +3167,7 @@ If task is complete, confirm completion. If issues found, provide corrective act
                         value={modelSettings.model}
                         onChange={(e) => setModelSettings(prev => ({ ...prev, model: e.target.value }))}
                         className="bg-slate-700 border-slate-600"
-                        placeholder="llama3.1:latest"
+                        placeholder="gpt2"
                       />
                     </div>
 
@@ -3571,8 +3571,8 @@ If task is complete, confirm completion. If issues found, provide corrective act
                     variant="outline"
                     className="bg-slate-700 border-slate-600"
                     onClick={() => setModelSettings({
-                      endpoint: 'https://remote.quantumpass.io/api/chat',
-                      model: 'llama3.1:latest',
+                      endpoint: '/api/ai/chat',
+                      model: 'gpt2',
                       temperature: 0.7,
                       maxTokens: 4000,
                       contextWindow: 10000,
@@ -3580,7 +3580,7 @@ If task is complete, confirm completion. If issues found, provide corrective act
                       systemAccess: true,
                       continuousLearning: true,
                       models: {
-                        primary: 'llama3.1:latest',
+                        primary: 'gpt2',
                         vision: 'qwen7b:latest',
                         testing: 'gpt2'
                       },
