@@ -3210,11 +3210,6 @@ export class InteractiveAIVisualization {
     }
   }
 
-  private handleMouseWheel(event: WheelEvent): void {
-    event.preventDefault();
-    const zoomFactor = event.deltaY > 0 ? 0.9 : 1.1;
-    this.adjustZoom(zoomFactor);
-  }
 
   private renderAIConnections(): void {
     if (!this.context3D || !this.connectionsEnabled) return;
