@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Progress } from "@/components/ui/progress";
 import QuantumPassAIService from "@/services/QuantumPassAIService";
+import AgentTaskEngine, { AgentTask, Goal } from "@/services/AgentTaskEngine";
 import AIConfidenceScoring from "@/services/AIConfidenceScoring";
 import AISelfFixingSystem from "@/services/AISelfFixingSystem";
 import AIStatusDisplay from "@/components/AIStatusDisplay";
@@ -655,7 +656,7 @@ const QuantumPassModel = () => {
         alert(`✅ Model ${modelName} test successful!\nResponse: ${response.substring(0, 100)}...`);
       } else {
         console.log(`❌ Model ${modelName} connection failed`);
-        alert(`❌ Model ${modelName} connection failed`);
+        alert(`��� Model ${modelName} connection failed`);
       }
     } catch (error) {
       console.error(`❌ Model ${modelName} test error:`, error);
