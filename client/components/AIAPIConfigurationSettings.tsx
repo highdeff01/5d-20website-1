@@ -61,7 +61,7 @@ interface AIAPIConfig {
 
 const defaultConfig: AIAPIConfig = {
   endpoint: '/api/ai/chat',
-  model: 'llama3.1:latest',
+  model: 'gpt2',
   apiKey: '',
   temperature: 0.7,
   maxTokens: 4000,
