@@ -742,15 +742,6 @@ export const EXPECTANCY_MAP = {
     topSellers: ["Evil Eye Beaded Bracelets", "Four Leaf Clover Bracelets"],
   },
 
-  // Legacy compatibility
-  Jewelry: {
-    expectedItems: 50,
-    currentItems: PRODUCT_DATABASE.filter((p) => p.collection === "Jewelry")
-      .length,
-    categories: ["Bracelets", "Rings", "Necklaces", "Earrings"],
-    priceRange: { min: 2.0, max: 10.0 },
-    topSellers: ["Pearl Earrings"],
-  },
 };
 
 // Generate template products from category structure
