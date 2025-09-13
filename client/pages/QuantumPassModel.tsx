@@ -2152,6 +2152,30 @@ If task is complete, confirm completion. If issues found, provide corrective act
                       </label>
                     </div>
 
+                    <div className="mt-3 p-2 bg-slate-700 rounded">
+                      <div className="flex items-center justify-between text-sm">
+                        <label className="flex items-center gap-2">
+                          <input
+                            type="checkbox"
+                            className="rounded"
+                            checked={offlineMode}
+                            onChange={(e) => {
+                              setOfflineMode(e.target.checked);
+                              taskEngine.setOfflineMode(e.target.checked);
+                              if (e.target.checked) taskEngine.start();
+                            }}
+                          />
+                          Offline Mode (Queue tasks, run with local GPT-2)
+                        </label>
+                        <span className="text-xs text-slate-300">Queued: {queuedTasks.length}</span>
+                      </div>
+                      <div className="grid grid-cols-3 gap-2 mt-2">
+                        <Button size="sm" variant="outline" className="bg-slate-600 border-slate-500 text-xs" onClick={() => taskEngine.start()}>Start Runner</Button>
+                        <Button size="sm" variant="outline" className="bg-slate-600 border-slate-500 text-xs" onClick={() => taskEngine.stop()}>Stop Runner</Button>
+                        <Button size="sm" variant="outline" className="bg-slate-600 border-slate-500 text-xs" onClick={() => { taskEngine.clearCompleted(); setQueuedTasks(taskEngine.listQueue()); }}>Clear Completed</Button>
+                      </div>
+                    </div>
+
                     <Button
                       variant="outline"
                       className="w-full bg-slate-700 border-slate-600 text-sm"
@@ -2827,7 +2851,7 @@ If task is complete, confirm completion. If issues found, provide corrective act
                       setIsLoading(true);
                       try {
                         const result = await aiService.executeSystemCommand('run_tests');
-                        console.log('✅ Test Results:', result);
+                        console.log('�� Test Results:', result);
                         alert(`✅ Tests Complete:\n• Total: ${result.results.total}\n• Passed: ${result.results.passed}\n• Failed: ${result.results.failed}\n• Coverage: ${result.results.coverage}%`);
                       } catch (error) {
                         console.error('❌ Test Error:', error);
@@ -3565,7 +3589,7 @@ If task is complete, confirm completion. If issues found, provide corrective act
                         const dbEntries = JSON.parse(localStorage.getItem('ai_agent_database') || '[]').length;
                         results.push(`💾 Database Entries: ${dbEntries}`);
 
-                        alert('���� System Diagnostics:\n\n' + results.join('\n'));
+                        alert('🔍 System Diagnostics:\n\n' + results.join('\n'));
                       } catch (error) {
                         alert(`❌ Diagnostics failed: ${error.message}`);
                       } finally {
