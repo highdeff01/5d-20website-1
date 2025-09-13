@@ -112,7 +112,7 @@ class QuantumPassAIService {
   private loadConfiguration() {
     const defaultConfig = {
       endpoint: '/api/ai/chat',
-      model: 'llama3.1:latest',
+      model: 'gpt2',
       temperature: 0.7,
       maxTokens: 4000,
       contextWindow: 10000,
@@ -791,7 +791,48 @@ class QuantumPassAIService {
 
             messageContent = sanitize(String(messageContent));
 
-            resolve(messageContent);
+            const looksPlaceholder = /^(Connected\.|\[GPT-2 Backup\])/i.test(messageContent || '') || /please respond/i.test(messageContent || '') || messageContent.trim().length <= 1 || /format not recognized/i.test(messageContent || '');
+
+            if (!this.fallbackActive && looksPlaceholder) {
+              // Attempt automatic GPT-2 fallback for a real response
+              (async () => {
+                try {
+                  console.log('🛟 Primary response looked placeholder/empty — attempting GPT-2 fallback');
+                  const fbPayload: any = {
+                    model: 'gpt2',
+                    provider: 'gpt2',
+                    messages: payload.messages,
+                    temperature: this.config.temperature,
+                    max_tokens: this.config.maxTokens,
+                    stream: false
+                  };
+                  const resp = await fetch('/api/ai/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                    body: JSON.stringify(fbPayload)
+                  });
+                  if (resp.ok) {
+                    const data = await resp.json();
+                    let fb = '';
+                    if (data?.choices?.[0]?.message?.content) fb = data.choices[0].message.content; else if (data?.message?.content) fb = data.message.content; else if (typeof data?.response === 'string') fb = data.response; else if (typeof data === 'string') fb = data; else fb = '';
+                    fb = sanitize(String(fb));
+                    if (fb && fb.trim().length > 0) {
+                      this.fallbackActive = true;
+                      this.activeModel = 'gpt2';
+                      resolve(fb);
+                      return;
+                    }
+                  }
+                  // If fallback failed, resolve with original content (even if placeholder)
+                  resolve(messageContent);
+                } catch (e) {
+                  console.warn('GPT-2 fallback attempt failed:', e);
+                  resolve(messageContent);
+                }
+              })();
+            } else {
+              resolve(messageContent);
+            }
           } else {
             reject(new Error(`HTTP ${xhr.status}: ${xhr.responseText}`));
           }
@@ -800,8 +841,85 @@ class QuantumPassAIService {
         }
       };
 
-      xhr.onerror = () => reject(new Error('Network error'));
-      xhr.ontimeout = () => reject(new Error('Request timeout'));
+      xhr.onerror = () => {
+        if (!this.fallbackActive) {
+          // Try GPT-2 fallback on network error
+          (async () => {
+            try {
+              console.log('🛟 Network error — attempting GPT-2 fallback');
+              const fbPayload: any = {
+                model: 'gpt2',
+                provider: 'gpt2',
+                messages: payload.messages,
+                temperature: this.config.temperature,
+                max_tokens: this.config.maxTokens,
+                stream: false
+              };
+              const resp = await fetch('/api/ai/chat', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                body: JSON.stringify(fbPayload)
+              });
+              if (resp.ok) {
+                const data = await resp.json();
+                let fb = '';
+                if (data?.choices?.[0]?.message?.content) fb = data.choices[0].message.content; else if (data?.message?.content) fb = data.message.content; else if (typeof data?.response === 'string') fb = data.response; else if (typeof data === 'string') fb = data; else fb = '';
+                fb = (fb || '').toString();
+                if (fb.trim().length > 0) {
+                  this.fallbackActive = true;
+                  this.activeModel = 'gpt2';
+                  resolve(fb);
+                  return;
+                }
+              }
+              reject(new Error('Network error'));
+            } catch (e) {
+              reject(new Error('Network error'));
+            }
+          })();
+        } else {
+          reject(new Error('Network error'));
+        }
+      };
+      xhr.ontimeout = () => {
+        if (!this.fallbackActive) {
+          (async () => {
+            try {
+              console.log('🛟 Request timeout — attempting GPT-2 fallback');
+              const fbPayload: any = {
+                model: 'gpt2',
+                provider: 'gpt2',
+                messages: payload.messages,
+                temperature: this.config.temperature,
+                max_tokens: this.config.maxTokens,
+                stream: false
+              };
+              const resp = await fetch('/api/ai/chat', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                body: JSON.stringify(fbPayload)
+              });
+              if (resp.ok) {
+                const data = await resp.json();
+                let fb = '';
+                if (data?.choices?.[0]?.message?.content) fb = data.choices[0].message.content; else if (data?.message?.content) fb = data.message.content; else if (typeof data?.response === 'string') fb = data.response; else if (typeof data === 'string') fb = data; else fb = '';
+                fb = (fb || '').toString();
+                if (fb.trim().length > 0) {
+                  this.fallbackActive = true;
+                  this.activeModel = 'gpt2';
+                  resolve(fb);
+                  return;
+                }
+              }
+              reject(new Error('Request timeout'));
+            } catch (e) {
+              reject(new Error('Request timeout'));
+            }
+          })();
+        } else {
+          reject(new Error('Request timeout'));
+        }
+      };
 
       try {
         xhr.open('POST', this.config.endpoint);
