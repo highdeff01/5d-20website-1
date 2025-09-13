@@ -3116,7 +3116,6 @@ export default function ProductUpload() {
         zara: "Clothing",
         "h&m": "Clothing",
         uniqlo: "Clothing",
-        nike: "Clothing",
       };
 
       const brandCategory = brandCategories[brandLower];
