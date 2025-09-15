@@ -834,7 +834,40 @@ class QuantumPassAIService {
               resolve(messageContent);
             }
           } else {
-            reject(new Error(`HTTP ${xhr.status}: ${xhr.responseText}`));
+            // Auto-recover from missing or misrouted endpoint
+            if (xhr.status === 404 || xhr.status === 405) {
+              (async () => {
+                try {
+                  console.warn(`AI endpoint ${this.config.endpoint} returned ${xhr.status}. Retrying via local fallback /api/ai/chat`);
+                  const original = this.config.endpoint;
+                  const fbEndpoint = '/api/ai/chat';
+                  if (original !== fbEndpoint) {
+                    this.config.endpoint = fbEndpoint;
+                    try { localStorage.setItem('ai_api_config', JSON.stringify(this.config)); } catch {}
+
+                    const resp = await fetch(fbEndpoint, {
+                      method: 'POST',
+                      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                      body: JSON.stringify(payload)
+                    });
+                    if (resp.ok) {
+                      const data = await resp.json();
+                      let fb = '';
+                      if (data?.choices?.[0]?.message?.content) fb = data.choices[0].message.content; else if (data?.message?.content) fb = data.message.content; else if (typeof data?.response === 'string') fb = data.response; else if (typeof data === 'string') fb = data; else fb = '';
+                      resolve(String(fb));
+                      return;
+                    }
+                    // restore if retry failed
+                    this.config.endpoint = original;
+                  }
+                } catch (e) {
+                  console.warn('Local fallback retry failed:', e);
+                }
+                reject(new Error(`HTTP ${xhr.status}: ${xhr.responseText}`));
+              })();
+            } else {
+              reject(new Error(`HTTP ${xhr.status}: ${xhr.responseText}`));
+            }
           }
         } catch (parseError) {
           reject(new Error(`Response parse error: ${parseError.message}`));
@@ -1877,7 +1910,20 @@ class QuantumPassAIService {
               resolve(true);
             } else {
               console.log('❌ AI connection test failed:', xhr.status, xhr.responseText);
-              resolve(false);
+              if (xhr.status === 404 || xhr.status === 405) {
+                (async () => {
+                  const prev = this.config.endpoint;
+                  this.config.endpoint = '/api/ai/chat';
+                  try { localStorage.setItem('ai_api_config', JSON.stringify(this.config)); } catch {}
+                  const ok = await this.testChatEndpoint();
+                  if (!ok) {
+                    this.config.endpoint = prev;
+                  }
+                  resolve(ok);
+                })();
+              } else {
+                resolve(false);
+              }
             }
           } catch (error) {
             console.log('❌ AI connection test parse error:', error);
