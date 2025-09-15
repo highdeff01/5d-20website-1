@@ -252,60 +252,66 @@ class AISelfFixingSystem {
       }
     };
 
+    // Avoid double-patching
+    if ((window as any).__fetchPatched) {
+      return;
+    }
+
     // Store original fetch before any modifications
     const originalFetch = window.fetch;
 
     // Create a global reference to the original fetch
     (window as any).__originalFetch = originalFetch;
 
-    // Monitor fetch errors with better error handling
+    // Monitor fetch errors only for internal API calls; bypass everything else (analytics, CDNs, external)
     window.fetch = async (...args) => {
-      // Check if this is an AI service call and should be bypassed
-      const url = args[0]?.toString() || '';
-      const isAIServiceCall = url.includes('quantumpass.io') ||
-                              url.includes('ollama') ||
-                              url.includes('health') ||
-                              url.includes('chat');
+      // Derive URL string
+      const req = args[0] as any;
+      const urlStr = typeof req === 'string' ? req : (req?.url ? String(req.url) : String(req));
 
-      // For AI service calls, use original fetch without monitoring
-      if (isAIServiceCall) {
-        return originalFetch.apply(window, args);
+      const isInternalApi = typeof urlStr === 'string' && (
+        urlStr.startsWith('/api/') ||
+        urlStr.includes('/.netlify/functions/api')
+      );
+
+      // Always bypass non-internal calls (reduces interference with analytics like FullStory, Sentry, etc.)
+      if (!isInternalApi) {
+        return originalFetch.apply(window, args as any);
       }
-      // For non-AI service calls, apply monitoring
+
       try {
-        const response = await originalFetch.apply(window, args);
+        const response = await originalFetch.apply(window, args as any);
         if (!response.ok) {
-          const url = args[0]?.toString() || '';
           this.handleDetectedError({
             id: `fetch_error_${Date.now()}`,
             type: 'api',
             severity: response.status >= 500 ? 'high' : 'medium',
             message: `HTTP ${response.status}: ${response.statusText}`,
-            location: url,
+            location: urlStr,
             timestamp: new Date(),
-            context: { status: response.status, url: args[0] }
+            context: { status: response.status, url: req }
           });
         }
         return response;
-      } catch (error) {
-        const url = args[0]?.toString() || '';
-        const isExpectedError = error.name === 'AbortError' ||
-                                (error.name === 'TypeError' && error.message.includes('Failed to fetch'));
-
-        if (!isExpectedError) {
+      } catch (error: any) {
+        // Swallow expected aborts only; otherwise rethrow so callers can handle
+        const isExpectedAbort = error?.name === 'AbortError';
+        if (!isExpectedAbort) {
           this.handleDetectedError({
             id: `network_error_${Date.now()}`,
             type: 'api',
             severity: 'medium',
-            message: `Network error: ${error.message || error}`,
-            location: url,
+            message: `Network error: ${error?.message || error}`,
+            location: urlStr,
             timestamp: new Date(),
-            context: { error: error.message || error.toString(), url: args[0] }
+            context: { error: error?.message || String(error), url: req }
           });
         }
         throw error;
       }
     };
+
+    (window as any).__fetchPatched = true;
   }
 
   private async handleDetectedError(error: SystemError) {
