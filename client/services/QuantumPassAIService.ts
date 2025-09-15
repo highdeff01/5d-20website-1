@@ -806,13 +806,31 @@ class QuantumPassAIService {
                     max_tokens: this.config.maxTokens,
                     stream: false
                   };
-                  const resp = await fetch('/api/ai/chat', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-                    body: JSON.stringify(fbPayload)
-                  });
-                  if (resp.ok) {
-                    const data = await resp.json();
+                  let data: any = null;
+                  try {
+                    const resp = await fetch('/api/ai/chat', {
+                      method: 'POST',
+                      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                      body: JSON.stringify(fbPayload)
+                    });
+                    if (resp.ok) {
+                      data = await resp.json();
+                    }
+                  } catch (e) {
+                    data = await new Promise((res) => {
+                      try {
+                        const xhr2 = new XMLHttpRequest();
+                        xhr2.open('POST', '/api/ai/chat');
+                        xhr2.setRequestHeader('Content-Type', 'application/json');
+                        xhr2.onload = () => {
+                          try { res(JSON.parse(xhr2.responseText)); } catch { res(null as any); }
+                        };
+                        xhr2.onerror = () => res(null as any);
+                        xhr2.send(JSON.stringify(fbPayload));
+                      } catch { res(null as any); }
+                    });
+                  }
+                  if (data) {
                     let fb = '';
                     if (data?.choices?.[0]?.message?.content) fb = data.choices[0].message.content; else if (data?.message?.content) fb = data.message.content; else if (typeof data?.response === 'string') fb = data.response; else if (typeof data === 'string') fb = data; else fb = '';
                     fb = sanitize(String(fb));
@@ -845,13 +863,31 @@ class QuantumPassAIService {
                     this.config.endpoint = fbEndpoint;
                     try { localStorage.setItem('ai_api_config', JSON.stringify(this.config)); } catch {}
 
-                    const resp = await fetch(fbEndpoint, {
-                      method: 'POST',
-                      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-                      body: JSON.stringify(payload)
-                    });
-                    if (resp.ok) {
-                      const data = await resp.json();
+                    let data: any = null;
+                    try {
+                      const resp = await fetch(fbEndpoint, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                        body: JSON.stringify(payload)
+                      });
+                      if (resp.ok) {
+                        data = await resp.json();
+                      }
+                    } catch (e) {
+                      data = await new Promise((res) => {
+                        try {
+                          const xhr2 = new XMLHttpRequest();
+                          xhr2.open('POST', fbEndpoint);
+                          xhr2.setRequestHeader('Content-Type', 'application/json');
+                          xhr2.onload = () => {
+                            try { res(JSON.parse(xhr2.responseText)); } catch { res(null as any); }
+                          };
+                          xhr2.onerror = () => res(null as any);
+                          xhr2.send(JSON.stringify(payload));
+                        } catch { res(null as any); }
+                      });
+                    }
+                    if (data) {
                       let fb = '';
                       if (data?.choices?.[0]?.message?.content) fb = data.choices[0].message.content; else if (data?.message?.content) fb = data.message.content; else if (typeof data?.response === 'string') fb = data.response; else if (typeof data === 'string') fb = data; else fb = '';
                       resolve(String(fb));
@@ -888,13 +924,31 @@ class QuantumPassAIService {
                 max_tokens: this.config.maxTokens,
                 stream: false
               };
-              const resp = await fetch('/api/ai/chat', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-                body: JSON.stringify(fbPayload)
-              });
-              if (resp.ok) {
-                const data = await resp.json();
+              let data: any = null;
+              try {
+                const resp = await fetch('/api/ai/chat', {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                  body: JSON.stringify(fbPayload)
+                });
+                if (resp.ok) {
+                  data = await resp.json();
+                }
+              } catch (e) {
+                data = await new Promise((res) => {
+                  try {
+                    const xhr2 = new XMLHttpRequest();
+                    xhr2.open('POST', '/api/ai/chat');
+                    xhr2.setRequestHeader('Content-Type', 'application/json');
+                    xhr2.onload = () => {
+                      try { res(JSON.parse(xhr2.responseText)); } catch { res(null as any); }
+                    };
+                    xhr2.onerror = () => res(null as any);
+                    xhr2.send(JSON.stringify(fbPayload));
+                  } catch { res(null as any); }
+                });
+              }
+              if (data) {
                 let fb = '';
                 if (data?.choices?.[0]?.message?.content) fb = data.choices[0].message.content; else if (data?.message?.content) fb = data.message.content; else if (typeof data?.response === 'string') fb = data.response; else if (typeof data === 'string') fb = data; else fb = '';
                 fb = (fb || '').toString();
@@ -927,13 +981,31 @@ class QuantumPassAIService {
                 max_tokens: this.config.maxTokens,
                 stream: false
               };
-              const resp = await fetch('/api/ai/chat', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-                body: JSON.stringify(fbPayload)
-              });
-              if (resp.ok) {
-                const data = await resp.json();
+              let data: any = null;
+              try {
+                const resp = await fetch('/api/ai/chat', {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                  body: JSON.stringify(fbPayload)
+                });
+                if (resp.ok) {
+                  data = await resp.json();
+                }
+              } catch (e) {
+                data = await new Promise((res) => {
+                  try {
+                    const xhr2 = new XMLHttpRequest();
+                    xhr2.open('POST', '/api/ai/chat');
+                    xhr2.setRequestHeader('Content-Type', 'application/json');
+                    xhr2.onload = () => {
+                      try { res(JSON.parse(xhr2.responseText)); } catch { res(null as any); }
+                    };
+                    xhr2.onerror = () => res(null as any);
+                    xhr2.send(JSON.stringify(fbPayload));
+                  } catch { res(null as any); }
+                });
+              }
+              if (data) {
                 let fb = '';
                 if (data?.choices?.[0]?.message?.content) fb = data.choices[0].message.content; else if (data?.message?.content) fb = data.message.content; else if (typeof data?.response === 'string') fb = data.response; else if (typeof data === 'string') fb = data; else fb = '';
                 fb = (fb || '').toString();
