@@ -1,7 +1,9 @@
 // Simplified App Initializer Component
 // Provides basic initialization without blocking app startup
+// DISABLED AUTO-SERVICES: No canvas, no auto-reload, clean homepage
 
 import { useEffect } from "react";
+import { disableAllCanvases } from "../utils/disableCanvas";
 
 const AppInitializer: React.FC<{ children: React.ReactNode }> = ({
   children,
@@ -9,31 +11,24 @@ const AppInitializer: React.FC<{ children: React.ReactNode }> = ({
   useEffect(() => {
     const initializeBasicServices = async () => {
       try {
-        console.log("🚀 Initializing basic services...");
+        console.log("🚀 App initializer started (services disabled for clean homepage)");
 
-        // Initialize enhanced AI services
-        const { default: EnhancedAIAutoFixService } = await import("../services/EnhancedAIAutoFixService");
-        const { default: EnhancedAIKnowledgeDatabase } = await import("../services/EnhancedAIKnowledgeDatabase");
+        // Activate canvas disabler immediately
+        disableAllCanvases();
 
-        // Start auto-fix monitoring
-        const autoFix = EnhancedAIAutoFixService.getInstance();
-        autoFix.startMonitoring();
+        // DISABLED: All auto-initializing services that create canvas or reload page
+        // Users can enable specific AI features from the AI Management Hub if needed
 
-        // Initialize knowledge database
-        const knowledge = EnhancedAIKnowledgeDatabase.getInstance();
-
-        console.log("✅ Enhanced AI services initialized");
-        console.log("🔧 Auto-fix monitoring started");
-        console.log("📚 Knowledge database ready");
+        console.log("✅ App initialized without intrusive services");
+        console.log("🚫 Canvas disabler active - all canvases blocked");
 
       } catch (error) {
-        console.warn("⚠️ Some services failed to initialize:", error);
-        // Don't block app loading for service failures
+        console.warn("⚠️ Initialization error:", error);
       }
     };
 
-    // Initialize services after a short delay to ensure app renders first
-    setTimeout(initializeBasicServices, 1000);
+    // Initialize services immediately
+    initializeBasicServices();
   }, []);
 
   return <>{children}</>;

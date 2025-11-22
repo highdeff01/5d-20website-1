@@ -3288,18 +3288,18 @@ function Index() {
         </div>
       )}
 
-      {/* Organization Notice */}
-      <div className="fixed top-24 right-4 z-40 max-w-sm">
-        <Card className="bg-blue-900/95 border-blue-600 backdrop-blur-md">
+      {/* Organization Notice - Always visible for all users */}
+      <div className={`fixed ${currentUser?.isAdmin ? 'top-[280px]' : 'top-24'} right-4 z-40 max-w-sm`}>
+        <Card className="bg-blue-900/95 border-blue-600 backdrop-blur-md shadow-2xl">
           <CardContent className="p-4">
             <h3 className="font-bold text-white mb-2 flex items-center gap-2">
               🎯 Organized Layout
             </h3>
             <div className="text-xs text-blue-100 space-y-1">
-              <p>• Canvas tools → <Link to="/canvas-control" className="text-blue-300 hover:underline">Canvas Control</Link></p>
-              <p>• AI alerts → <Link to="/ai-notifications" className="text-blue-300 hover:underline">AI Notifications</Link></p>
-              <p>• Popups → <Link to="/popups-modals" className="text-blue-300 hover:underline">Popups & Modals</Link></p>
-              <p>• AI Model → <Link to="/quantumpass-model" className="text-yellow-300 hover:underline">QuantumPass AI</Link></p>
+              <p>• Canvas tools → <Link to="/canvas-control" className="text-blue-300 hover:underline font-medium">Canvas Control</Link></p>
+              <p>• AI alerts → <Link to="/ai-notifications" className="text-blue-300 hover:underline font-medium">AI Notifications</Link></p>
+              <p>• Popups → <Link to="/popups-modals" className="text-blue-300 hover:underline font-medium">Popups & Modals</Link></p>
+              <p>• AI Model → <Link to="/quantumpass-model" className="text-yellow-300 hover:underline font-medium">QuantumPass AI</Link></p>
             </div>
           </CardContent>
         </Card>

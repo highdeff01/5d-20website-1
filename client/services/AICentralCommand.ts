@@ -12,7 +12,8 @@ import { aiConsciousnessMemory } from "./AIConsciousnessMemory";
 import { quantumGUISystem } from "./QuantumGUISystem";
 import { fiveDimensionalSystem } from "./FiveDimensionalSystem";
 import { advancedMouseScreenCapture } from "./AdvancedMouseScreenCapture";
-import { interactiveAIVisualization } from "./InteractiveAIVisualization";
+// REMOVED: import { interactiveAIVisualization } from "./InteractiveAIVisualization";
+// Access via window.interactiveAIVisualization instead (only available on Canvas page)
 import { reverseThinkingEngine } from "./ReverseThinkingEngine";
 import { fieldManipulationSystem } from "./FieldManipulationSystem";
 import { aiRegeneration } from "./AIRegeneration";
@@ -544,8 +545,12 @@ class AICentralCommand {
     );
   }
 
-  // Screenshot and OCR Monitoring
+  // Screenshot and OCR Monitoring - DISABLED to prevent errors and canvas creation
   private startScreenshotMonitoring(): void {
+    console.log("📸 Screenshot Monitor: DISABLED (preventing auto-analysis errors)");
+    return; // Exit early, don't start monitoring
+    
+    /* DISABLED CODE:
     if (this.screenshotInterval) return;
 
     this.screenshotInterval = setInterval(async () => {
@@ -555,6 +560,7 @@ class AICentralCommand {
     console.log(
       "📸 Screenshot Monitor: Started continuous visual monitoring (30s intervals)",
     );
+    */
   }
 
   private async captureAndAnalyzeScreen(): Promise<void> {
@@ -1216,7 +1222,7 @@ class AICentralCommand {
       (window as any).quantumGUISystem = quantumGUISystem;
       (window as any).fiveDimensionalSystem = fiveDimensionalSystem;
       (window as any).advancedMouseScreenCapture = advancedMouseScreenCapture;
-      (window as any).interactiveAIVisualization = interactiveAIVisualization;
+      // Note: interactiveAIVisualization only available on Canvas page
       (window as any).reverseThinkingEngine = reverseThinkingEngine;
       (window as any).fieldManipulationSystem = fieldManipulationSystem;
       (window as any).aiRegeneration = aiRegeneration;
@@ -1254,8 +1260,11 @@ class AICentralCommand {
       // Add AIs to visualization system
       this.addAIsToVisualization();
 
-      // Enable user dragging
-      interactiveAIVisualization.enableUserDragging(true);
+      // Enable user dragging (only if visualization exists on Canvas page)
+      const visualization = (window as any).interactiveAIVisualization;
+      if (visualization && typeof visualization.enableUserDragging === 'function') {
+        visualization.enableUserDragging(true);
+      }
 
       // Add AIs to 5D system
       this.add5DAIEntities();
@@ -1360,11 +1369,15 @@ class AICentralCommand {
         },
       ];
 
-      aiSystems.forEach((ai) => {
-        interactiveAIVisualization.addAIEntity(ai.id, ai.type, ai.position);
-      });
-
-      console.log("🎮 Added AI systems to interactive visualization");
+      const visualization = (window as any).interactiveAIVisualization;
+      if (visualization && typeof visualization.addAIEntity === 'function') {
+        aiSystems.forEach((ai) => {
+          visualization.addAIEntity(ai.id, ai.type, ai.position);
+        });
+        console.log("🎮 Added AI systems to interactive visualization");
+      } else {
+        console.log("ℹ️ Visualization not available (only on Canvas page)");
+      }
     } catch (error) {
       console.error("Failed to add AIs to visualization:", error);
     }
@@ -2672,44 +2685,22 @@ class AICentralCommand {
   }
 }
 
-// Export both instance and class for compatibility
-const centralCommandInstance = AICentralCommand.getInstance();
+// DISABLED: Export singleton to prevent auto-initialization
+// const centralCommandInstance = AICentralCommand.getInstance();
 
-// Create a wrapper that acts like both an instance and a class
-const compatibilityWrapper = Object.create(centralCommandInstance);
+// Factory function
+export const createAICentralCommand = () => {
+  return AICentralCommand.getInstance();
+};
 
-// Add getInstance method that returns the same instance
-compatibilityWrapper.getInstance = () => centralCommandInstance;
+// Dummy exports to prevent import errors
+export const aiCentralCommand = null as any;
+export default null as any;
 
-// Add all instance methods to the wrapper
-Object.getOwnPropertyNames(
-  Object.getPrototypeOf(centralCommandInstance),
-).forEach((name) => {
-  if (
-    name !== "constructor" &&
-    typeof centralCommandInstance[name] === "function"
-  ) {
-    try {
-      compatibilityWrapper[name] = centralCommandInstance[name].bind(
-        centralCommandInstance,
-      );
-    } catch (error) {
-      console.warn(`Could not bind method ${name}:`, error);
-    }
-  }
-});
-
-// Copy all instance properties
-Object.getOwnPropertyNames(centralCommandInstance).forEach((name) => {
-  if (typeof centralCommandInstance[name] !== "function") {
-    try {
-      compatibilityWrapper[name] = centralCommandInstance[name];
-    } catch (error) {
-      console.warn(`Could not copy property ${name}:`, error);
-    }
-  }
-});
-
-export default compatibilityWrapper;
 export { AICentralCommand };
-export const aiCentralCommand = centralCommandInstance;
+
+// Make factory available globally
+if (typeof window !== "undefined") {
+  (window as any).createAICentralCommand = createAICentralCommand;
+  console.log("🌐 AICentralCommand: Factory ready (instance not created)");
+}

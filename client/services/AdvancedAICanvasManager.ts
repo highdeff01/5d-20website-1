@@ -997,12 +997,20 @@ class AdvancedAICanvasManager {
   }
 }
 
-// Export singleton instance
-export const advancedAICanvasManager = AdvancedAICanvasManager.getInstance();
+// DISABLED: Export singleton instance to prevent auto-initialization
+// export const advancedAICanvasManager = AdvancedAICanvasManager.getInstance();
 
-// Make available globally
+// Factory function to create instance only when needed (e.g., on Canvas page)
+export const createAdvancedAICanvasManager = () => {
+  return AdvancedAICanvasManager.getInstance();
+};
+
+// Export a dummy for any code that tries to import it
+export const advancedAICanvasManager = null as any;
+
+// Make factory available globally
 if (typeof window !== "undefined") {
-  (window as any).advancedAICanvasManager = advancedAICanvasManager;
+  (window as any).createAdvancedAICanvasManager = createAdvancedAICanvasManager;
 }
 
 export default AdvancedAICanvasManager;

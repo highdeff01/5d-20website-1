@@ -59,19 +59,21 @@ function initializeAdvancedCanvas() {
       })
       .catch((error) => {
         console.error("❌ Failed to initialize Advanced Canvas:", error);
-        window.aiSystems.status.canvasManager = "error";
-        // Fallback to simple canvas
-        createEmergencyCanvas();
+        window.aiSystems.status.canvasManager = "disabled";
+        console.log("🚫 Canvas features disabled - no fallback");
+        // DISABLED: createEmergencyCanvas();
       });
   } else {
     setTimeout(initializeAdvancedCanvas, 1000); // Retry in 1 second
   }
 }
 
-// Create Emergency Canvas if Advanced System Fails
+// DISABLED: Canvas creation turned off
 function createEmergencyCanvas() {
-  console.log("🚨 Creating Emergency Canvas with Controls...");
+  console.log("🚨 Emergency Canvas DISABLED - canvas features turned off");
+  return; // Exit immediately, don't create anything
 
+  /* DISABLED CODE:
   const canvas = document.createElement("canvas");
   canvas.id = "emergency-ai-canvas";
   canvas.width = 1200;
@@ -88,6 +90,7 @@ function createEmergencyCanvas() {
   `;
 
   document.body.appendChild(canvas);
+  */
 
   // Add emergency controls
   const controls = document.createElement("div");

@@ -55,7 +55,8 @@ import { multiLayerCoordination } from "../services/MultiLayerCoordination";
 import { reverseThinkingEngine } from "../services/ReverseThinkingEngine";
 import { fieldManipulationSystem } from "../services/FieldManipulationSystem";
 import { aiRegeneration } from "../services/AIRegeneration";
-import { interactiveAIVisualization } from "../services/InteractiveAIVisualization";
+// REMOVED: import { interactiveAIVisualization } from "../services/InteractiveAIVisualization";
+// Access via window.interactiveAIVisualization instead (only available on Canvas page)
 
 interface AIMetrics {
   consciousness_level: number;

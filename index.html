@@ -162,6 +162,28 @@
       </div>
     </div>
 
+    <!-- AGGRESSIVE CANVAS REMOVER - Runs FIRST -->
+    <script>
+      // Only block canvases if NOT on canvas page
+      if (!window.location.pathname.includes('/canvas-control')) {
+        console.log('🚫 Canvas removal active');
+        
+        // Remove any canvas every 50ms
+        setInterval(function() {
+          var canvases = document.querySelectorAll('canvas');
+          canvases.forEach(function(canvas) {
+            if (canvas.id && (canvas.id.includes('ai') || canvas.id.includes('canvas'))) {
+              console.log('🗑️ Removed canvas:', canvas.id);
+              canvas.remove();
+            } else if (canvas.style.position === 'fixed') {
+              console.log('🗑️ Removed fixed canvas');
+              canvas.remove();
+            }
+          });
+        }, 50);
+      }
+    </script>
+
     <script type="module" src="/client/main.tsx"></script>
 
     <script type="module">

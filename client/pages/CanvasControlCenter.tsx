@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -31,10 +31,29 @@ import InteractiveCanvasPlayground from "@/components/InteractiveCanvasPlaygroun
 import CanvasMetricsDashboard from "@/components/CanvasMetricsDashboard";
 import AICanvasCollaborationHub from "@/components/AICanvasCollaborationHub";
 import AIAPIConfigurationSettings from "@/components/AIAPIConfigurationSettings";
+import CanvasGallery from "@/components/CanvasGallery";
+import { createAIVisualization } from "@/services/InteractiveAIVisualization";
 
 const CanvasControlCenter = () => {
   const [activeCanvas, setActiveCanvas] = useState("main");
   const [isMonitoring, setIsMonitoring] = useState(false);
+
+  // Initialize AI Visualization only on Canvas page
+  useEffect(() => {
+    console.log("🎨 Canvas Control Center mounted - initializing visualization");
+    
+    // Create visualization instance only for this page
+    const visualization = createAIVisualization();
+    
+    // Store in window for components to access
+    (window as any).interactiveAIVisualization = visualization;
+    
+    return () => {
+      console.log("🎨 Canvas Control Center unmounting - cleaning up");
+      // Cleanup when leaving page
+      (window as any).interactiveAIVisualization = null;
+    };
+  }, []);
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900 text-white p-6">
@@ -47,8 +66,12 @@ const CanvasControlCenter = () => {
           <p className="text-slate-300">Monitor and control all AI canvas operations</p>
         </div>
 
-        <Tabs defaultValue="overview" className="space-y-6">
-          <TabsList className="grid w-full grid-cols-6 lg:grid-cols-13 bg-slate-800 text-xs">
+        <Tabs defaultValue="gallery" className="space-y-6">
+          <TabsList className="grid w-full grid-cols-6 lg:grid-cols-14 bg-slate-800 text-xs">
+            <TabsTrigger value="gallery" className="flex items-center gap-1 bg-gradient-to-r from-blue-600 to-purple-600">
+              <Layers className="h-3 w-3" />
+              <span className="hidden sm:inline font-bold">Gallery (11)</span>
+            </TabsTrigger>
             <TabsTrigger value="overview" className="flex items-center gap-1">
               <Eye className="h-3 w-3" />
               <span className="hidden sm:inline">Overview</span>
@@ -102,6 +125,13 @@ const CanvasControlCenter = () => {
               <span className="hidden sm:inline">Settings</span>
             </TabsTrigger>
           </TabsList>
+
+          {/* NEW: Canvas Gallery - All 11 Canvases */}
+          <TabsContent value="gallery" className="space-y-6">
+            <ErrorBoundary>
+              <CanvasGallery />
+            </ErrorBoundary>
+          </TabsContent>
 
           <TabsContent value="overview" className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

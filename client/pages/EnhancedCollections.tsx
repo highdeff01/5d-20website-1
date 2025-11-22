@@ -232,17 +232,13 @@ const EnhancedCollections: React.FC = () => {
 
   const initializeAISystems = async () => {
     try {
-      console.log("🔧 Initializing AI systems for Collections page...");
-
-      // Initialize all AI systems
-      await aiCentralCommand.startSystem();
-
-      // Start AI-powered collection optimization
-      startCollectionOptimization();
-
-      console.log("✅ AI systems initialized for Collections");
+      console.log("🔧 AI systems disabled for clean page load");
+      // DISABLED: AI systems won't auto-start
+      // await aiCentralCommand.startSystem();
+      // startCollectionOptimization();
+      console.log("✅ Collections page loaded without AI services");
     } catch (error) {
-      console.error("❌ AI system initialization failed:", error);
+      console.error("❌ Initialization error:", error);
     }
   };
 
